@@ -76,11 +76,22 @@ function mostrarCartelera() {
   if (!lista) return;
   const hoy = hoyEnChile();
   const limite = Math.min(5, Math.max(1, parseInt(window.LIMITE_CARTELERA, 10) || 5));
-  const eventos = registros.filter(e => e.visibleCartelera !== false).sort((a,b) => b.fecha.localeCompare(a.fecha)).slice(0, limite);
+  const agenda = registros.filter(e => e.visibleCartelera !== false).flatMap(evento => [
+    evento, ...(evento.otrasFechas || []).map(parada => ({
+      ...evento, hora: "", direccion: "", entrada: "", ...parada
+    }))
+  ]);
+  const futuras = agenda.filter(e => e.fecha >= hoy).sort((a,b) => a.fecha.localeCompare(b.fecha));
+  const anteriores = agenda.filter(e => e.fecha < hoy).sort((a,b) => b.fecha.localeCompare(a.fecha));
+  const eventos = [...futuras, ...anteriores].slice(0, limite);
   const abierto = !!lista.querySelector("details[open]");
   lista.replaceChildren();
   const proximos = nodo("section", "eventos-proximos");
-  proximos.append(nodo("h3", "corte-cartelera", "Próximos eventos"));
+  const tituloProximos = nodo("h3", "corte-cartelera");
+  const estrella = nodo("span", "estrella");
+  estrella.setAttribute("aria-hidden", "true");
+  tituloProximos.append(estrella, "Próximos eventos");
+  proximos.append(tituloProximos);
   const pasados = nodo("details", "eventos-pasados");
   pasados.open = abierto;
   pasados.append(nodo("summary", "corte-cartelera", "Eventos pasados"));
@@ -103,7 +114,7 @@ function mostrarCartelera() {
       miniatura.append(aficheTipografico(evento));
     }
     const info = nodo("div", "ticket-info");
-    info.append(nodo("div", "meta", evento.sala + " / " + evento.ciudad), nodo("h3", "", evento.titulo));
+    info.append(nodo("div", "meta", [evento.sala, evento.ciudad].filter(Boolean).join(" / ")), nodo("h3", "", evento.titulo));
     if (evento.bandas?.length) info.append(nodo("p", "", evento.bandas.join(" · ")));
     info.append(nodo("p", "subdato", [evento.hora && evento.hora + " h", evento.direccion].filter(Boolean).join(" · ")));
     fila.append(dia, miniatura, info);
@@ -116,7 +127,10 @@ function mostrarCartelera() {
   }
   if (!proximos.querySelector("article")) proximos.append(nodo("p","ticket-vacio","Próxima fecha por anunciar"));
   lista.append(proximos);
-  if (pasados.querySelector("article")) lista.append(pasados);
+  if (anteriores.length) {
+    pasados.append(enlace("Ver archivo de tocatas", "colectivo.html#archivo", "enlace-linea"));
+    lista.append(pasados);
+  }
 }
 
 const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
@@ -161,3 +175,25 @@ function separarFlechas() {
 separarFlechas();
 addEventListener("scroll", separarFlechas, {passive:true});
 addEventListener("resize", separarFlechas);
+
+function iniciarCarruselDeInicio() {
+  const galeria = document.querySelector(".galeria-inicio");
+  if (!galeria) return;
+  const pista = galeria.querySelector(".pista-fotos");
+  const copia = pista.firstElementChild.cloneNode(true);
+  copia.setAttribute("aria-hidden", "true");
+  pista.append(copia);
+  const control = galeria.querySelector(".control-carrusel");
+  let enPausa = false;
+  function actualizar() {
+    control.hidden = movimientoReducido.matches;
+    copia.hidden = movimientoReducido.matches;
+    galeria.classList.toggle("en-movimiento", !movimientoReducido.matches);
+    galeria.classList.toggle("en-pausa", enPausa);
+    control.textContent = enPausa ? "Reanudar carrusel" : "Pausar carrusel";
+  }
+  control.addEventListener("click", () => { enPausa = !enPausa; actualizar(); });
+  movimientoReducido.addEventListener("change", actualizar);
+  actualizar();
+}
+iniciarCarruselDeInicio();

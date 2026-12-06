@@ -5,10 +5,11 @@ function normalizar(texto) {
 function iniciarArchivo() {
   const muro = document.getElementById("muro-archivo");
   if (!muro) return;
-  const eventos = registros.filter(e => e.fecha < hoyEnChile()).sort((a,b) => b.fecha.localeCompare(a.fecha));
+  const eventos = [...registros].sort((a,b) => b.fecha.localeCompare(a.fecha));
   const filtros = document.getElementById("filtros");
   const { consulta, ciudad, anio } = filtros.elements;
-  const ciudades = Array.from(new Set(eventos.map(e => e.ciudad))).sort((a,b) => a.localeCompare(b,"es"));
+  const ciudadesDe = evento => [evento.ciudad, ...(evento.otrasFechas || []).map(fecha => fecha.ciudad)].filter(Boolean);
+  const ciudades = Array.from(new Set(eventos.flatMap(ciudadesDe))).sort((a,b) => a.localeCompare(b,"es"));
   const anios = Array.from(new Set(eventos.map(e => e.fecha.slice(0,4)))).sort().reverse();
   ciudades.forEach(c => ciudad.add(new Option(c,c)));
   anios.forEach(a => anio.add(new Option(a,a)));
@@ -19,9 +20,9 @@ function iniciarArchivo() {
   function pintar() {
     const texto = normalizar(consulta.value);
     const seleccion = eventos.filter(e =>
-      (!ciudad.value || ciudad.value === e.ciudad) &&
+      (!ciudad.value || ciudadesDe(e).includes(ciudad.value)) &&
       (!anio.value || e.fecha.startsWith(anio.value)) &&
-      normalizar([e.titulo,e.sala,e.ciudad,...(e.bandas || [])].join(" ")).includes(texto)
+      normalizar([e.titulo,e.sala,...ciudadesDe(e),...(e.otrasFechas || []).map(f => f.sala),...(e.bandas || [])].join(" ")).includes(texto)
     );
     const cambios = new URLSearchParams();
     if (consulta.value) cambios.set("q",consulta.value);
@@ -43,7 +44,7 @@ function iniciarArchivo() {
         tarjeta.append(img);
       } else tarjeta.append(aficheTipografico(evento));
       const pie = nodo("div","afiche-pie");
-      pie.append(nodo("p","meta",evento.ciudad + " / " + evento.fecha.slice(0,4)),nodo("h3","",evento.titulo),nodo("p","afiche-fecha",fechaCL(evento.fecha,{day:"numeric",month:"long"})));
+      pie.append(nodo("p","meta",[ciudadesDe(evento).join(" · "), evento.fecha.slice(0,4)].filter(Boolean).join(" / ")),nodo("h3","",evento.titulo),nodo("p","afiche-fecha",fechaCL(evento.fecha,{day:"numeric",month:"long"})));
       tarjeta.append(pie);
       muro.append(tarjeta);
     }
@@ -147,10 +148,17 @@ function iniciarFicha() {
   const texto = nodo("div","desc-evento");
   texto.append(nodo("h1","",evento.titulo));
   const datos = nodo("dl","datos");
-  for (const [clave,valor] of [["Fecha",fechaCL(evento.fecha)],["Hora",evento.hora],["Lugar",[evento.sala,evento.direccion,evento.ciudad].filter(Boolean).join(" · ")]]) {
+  for (const [clave,valor] of [["Fecha",fechaCL(evento.fecha)],["Hora",evento.hora],["Lugar",[evento.sala,evento.direccion,evento.ciudad].filter(Boolean).join(" · ")],["Entrada", evento.precio],["Ticketera", evento.ticketera]]) {
     if (valor) datos.append(nodo("dt","",clave),nodo("dd","",valor));
   }
   texto.append(datos);
+  if (evento.otrasFechas?.length) {
+    const gira = nodo("ul", "fechas-gira");
+    for (const parada of [evento, ...evento.otrasFechas]) {
+      gira.append(nodo("li", "", [fechaCL(parada.fecha), parada.sala, parada.ciudad].filter(Boolean).join(" · ")));
+    }
+    texto.append(nodo("h2", "", "Fechas de la gira"), gira);
+  }
   if (evento.bandas?.length) {
     const bandas = nodo("ul","bandas");
     evento.bandas.forEach(b => bandas.append(nodo("li","",b)));
