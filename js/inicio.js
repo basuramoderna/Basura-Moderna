@@ -75,28 +75,7 @@ function mostrarCartelera(datos) {
   return futuras[0];
 }
 
-function iniciarCarruselDeInicio() {
-  const galeria = document.querySelector(".galeria-inicio");
-  if (!galeria) return;
-  const pista = galeria.querySelector(".pista-fotos");
-  const copia = pista.firstElementChild.cloneNode(true);
-  copia.setAttribute("aria-hidden", "true");
-  pista.append(copia);
-  const control = galeria.querySelector(".control-carrusel");
-  let enPausa = false;
-  function actualizar() {
-    control.hidden = movimientoReducido.matches;
-    copia.hidden = movimientoReducido.matches;
-    galeria.classList.toggle("en-movimiento", !movimientoReducido.matches);
-    galeria.classList.toggle("en-pausa", enPausa);
-    control.textContent = enPausa ? "Reanudar carrusel" : "Pausar carrusel";
-  }
-  control.addEventListener("click", () => { enPausa = !enPausa; actualizar(); });
-  movimientoReducido.addEventListener("change", actualizar);
-  actualizar();
-}
-
-iniciarCarruselDeInicio();
+document.querySelectorAll(".galeria-inicio .carrusel-fotos").forEach(iniciarCarrusel);
 window.datosListos.then(datos => {
   const pintar = () => {
     const proxima = mostrarCartelera(datos);

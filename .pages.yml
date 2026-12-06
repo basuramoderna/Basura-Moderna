@@ -66,6 +66,46 @@ content:
           - name: direccion
             label: Dirección
             type: string
+          - name: organiza
+            label: Organiza
+            description: Una casilla por organización. El enlace es opcional. Si lo dejas vacío, la ficha muestra «Basura Moderna».
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.nombre}"
+            fields:
+              - name: nombre
+                label: Nombre
+                type: string
+              - name: url
+                label: Enlace (opcional)
+                type: string
+                pattern:
+                  regex: '^$|^https?://.+'
+                  message: El enlace debe empezar con https://
+          - name: colabora
+            label: Colabora
+            description: Una casilla por colaboración. El enlace es opcional.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.nombre}"
+            fields:
+              - name: nombre
+                label: Nombre
+                type: string
+              - name: url
+                label: Enlace (opcional)
+                type: string
+                pattern:
+                  regex: '^$|^https?://.+'
+                  message: El enlace debe empezar con https://
+          - name: descripcion
+            label: Descripción
+            description: Explicación objetiva de la tocata. Aparece en la ficha antes de la lista de bandas.
+            type: text
           - name: bandas
             label: Bandas del cartel
             description: Una banda por casilla, en el orden del afiche.
@@ -78,15 +118,6 @@ content:
             pattern:
               regex: '^$|^https?://.+'
               message: El enlace debe empezar con https://
-          - name: precio
-            label: Precio (por ejemplo «Preventa $3.000 · General $5.000»)
-            type: string
-          - name: ticketera
-            label: Nombre de la ticketera
-            type: string
-          - name: aviso
-            label: Aviso de entrada (edades, condiciones)
-            type: text
           - name: afiche
             label: Afiche
             description: Sube el afiche en WEBP o JPG, idealmente de menos de 1 MB.
@@ -109,9 +140,7 @@ content:
             type: string
           - name: nota
             label: Nota de archivo
-            type: text
-          - name: cronica
-            label: Crónica de la fecha
+            description: Comentarios personales o adicionales del colectivo sobre la fecha. Si queda vacía, la ficha muestra «Aún no hay notas sobre esta fecha».
             type: text
           - name: otrasFechas
             label: Otras fechas de la gira (opcional)
@@ -360,6 +389,6 @@ content:
         type: number
       - name: marquesina
         label: Frases de la marquesina
-        description: En el inicio se suma sola la próxima tocata.
+        description: En el inicio se suma sola la próxima tocata. Escribe ~~así~~ para que una palabra salga tachada.
         type: string
         list: true

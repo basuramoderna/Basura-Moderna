@@ -32,7 +32,15 @@ function iniciarArchivo(tocatas) {
     document.getElementById("cuenta-archivo").textContent = seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas");
     muro.replaceChildren();
     if (!seleccion.length) muro.append(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra banda, ciudad o año."));
+    let anioActual = "";
     for (const evento of seleccion) {
+      const anioEvento = evento.fecha.slice(0, 4);
+      if (anioEvento !== anioActual) {
+        anioActual = anioEvento;
+        const separador = nodo("h3", "banner-anio");
+        separador.append(nodo("span", "", anioEvento));
+        muro.append(separador);
+      }
       const destino = fichaURL(evento.id) + (cambios.size ? "&" + cambios.toString() : "");
       const tarjeta = enlace("", destino, "afiche-card");
       if (evento.afiche) {
@@ -101,17 +109,12 @@ function registroFotografico(evento) {
   }));
   const marco = nodo("div", "carrusel-fotos");
   const pista = nodo("div", "pista-fotos");
-  for (let copia = 0; copia < 2; copia++) {
-    const grupo = nodo("div", "grupo-fotos");
-    if (copia) grupo.setAttribute("aria-hidden", "true");
-    fotos.forEach((foto, i) => {
-      const pie = foto.autor ? "Fotografía por " + foto.autor : "Fotografía del archivo";
-      const boton = visorDeImagen(foto.src, foto.alt || "", "Ampliar fotografía " + (i + 1), pie);
-      if (copia) boton.tabIndex = -1;
-      grupo.append(boton);
-    });
-    pista.append(grupo);
-  }
+  const grupo = nodo("div", "grupo-fotos");
+  fotos.forEach((foto, i) => {
+    const pie = foto.autor ? "Fotografía por " + foto.autor : "Fotografía del archivo";
+    grupo.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar fotografía " + (i + 1), pie));
+  });
+  pista.append(grupo);
   marco.append(pista);
   return marco;
 }
@@ -134,7 +137,6 @@ function iniciarFicha(tocatas, afichistas) {
     return;
   }
   document.title = evento.titulo + " — Basura Moderna";
-  const pasada = evento.fecha < hoyEnChile();
   const detalle = nodo("div", "detalle-evento");
   const figura = nodo("figure", "figura-afiche");
   if (evento.afiche) {
@@ -144,10 +146,14 @@ function iniciarFicha(tocatas, afichistas) {
   const texto = nodo("div", "desc-evento");
   texto.append(nodo("h1", "", evento.titulo));
   const datos = nodo("dl", "datos");
-  for (const [clave, valor] of [["Fecha", fechaCL(evento.fecha)], ["Hora", evento.hora], ["Lugar", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")], ["Entrada", evento.precio], ["Ticketera", evento.ticketera]]) {
-    if (valor) datos.append(nodo("dt", "", clave), nodo("dd", "", valor));
+  for (const [clave, valor] of [["Fecha", fechaCL(evento.fecha)], ["Hora", evento.hora && evento.hora + " h"], ["Lugar", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")], ["Organiza", listaConEnlaces(evento.organiza?.some(o => o && o.nombre) ? evento.organiza : ORGANIZA_POR_DEFECTO)], ["Colabora", listaConEnlaces(evento.colabora)]]) {
+    if (!valor) continue;
+    const dd = nodo("dd");
+    if (typeof valor === "string") dd.textContent = valor; else dd.append(valor);
+    datos.append(nodo("dt", "", clave), dd);
   }
   texto.append(datos);
+  if (evento.descripcion) texto.append(nodo("h2", "", "Descripción"), nodo("p", "descripcion-tocata", evento.descripcion));
   const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);
   if (paradas.length) {
     const gira = nodo("ul", "fechas-gira");
@@ -161,15 +167,31 @@ function iniciarFicha(tocatas, afichistas) {
     evento.bandas.forEach(b => bandas.append(nodo("li", "", b)));
     texto.append(nodo("h2", "", "En el cartel"), bandas);
   }
-  if (evento.nota) texto.append(nodo("h2", "", "Nota de archivo"), nodo("p", "", evento.nota));
-  if (evento.cronica) texto.append(nodo("h2", "", "Crónica de la fecha"), nodo("p", "", evento.cronica));
-  if (!pasada && evento.aviso) texto.append(nodo("p", "subdato", evento.aviso));
-  if (!pasada && urlExterna(evento.entrada)) texto.append(externo("Ir a la ticketera", evento.entrada, "boton rojo"));
+  const nota = nodo("div", "nota-archivo");
+  if (evento.nota) nota.append(nodo("p", "", evento.nota));
+  else nota.append(nodo("p", "nota-vacia", "Aún no hay notas sobre esta fecha."));
+  texto.append(nodo("h2", "", "Nota de archivo"), nota);
   const columna = nodo("div", "columna-afiche");
   columna.append(volver, figura);
   detalle.append(columna, texto);
   ficha.append(detalle);
-  texto.append(nodo("h2", "", "Registro fotográfico"), registroFotografico(evento));
+  const registro = registroFotografico(evento);
+  texto.append(nodo("h2", "", "Registro fotográfico"), registro);
+  iniciarCarrusel(registro);
+}
+
+const ORGANIZA_POR_DEFECTO = [{ nombre: "Basura Moderna", url: "https://www.instagram.com/basuramoderna.cl/" }];
+
+// Nombres separados por comas; los que tienen enlace se abren en otra pestaña.
+function listaConEnlaces(lista) {
+  const validos = (lista || []).filter(item => item && item.nombre);
+  if (!validos.length) return "";
+  const caja = document.createDocumentFragment();
+  validos.forEach((item, i) => {
+    if (i) caja.append(", ");
+    caja.append(urlExterna(item.url) ? externo(item.nombre, item.url) : document.createTextNode(item.nombre));
+  });
+  return caja;
 }
 
 window.datosListos.then(datos => {

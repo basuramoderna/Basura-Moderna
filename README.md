@@ -1,4 +1,4 @@
-# Basura Moderna — versión 3.1
+# Basura Moderna — versión 3.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -54,6 +54,20 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 | Textos fijos de cada página | archivos `.html` | VS Code |
 | Base: estructura, orden, legibilidad | `css/estilos.css` | VS Code |
 | Capa Y2K: fuentes, ventanas, stickers, movimiento | `css/capa-y2k.css` | VS Code |
+| Capa punk: títulos recortados, fotocopia, cintas, imperdibles, glitch | `css/capa-punk.css` | VS Code |
+
+## Fichas de tocata
+
+Cada ficha muestra Fecha, Hora, Lugar, Organiza y Colabora (esta última solo si tiene datos). Después vienen:
+
+- **Descripción:** explicación objetiva de la tocata. Si está vacía, no aparece.
+- **En el cartel:** las bandas.
+- **Nota de archivo:** comentarios personales o adicionales del colectivo. Si está vacía, se lee «Aún no hay notas sobre esta fecha».
+- **Registro fotográfico.**
+
+En **Organiza** y **Colabora** cada nombre puede llevar un enlace opcional. Si una tocata no tiene nada en Organiza, la ficha muestra «Basura Moderna».
+
+El precio, la ticketera y el aviso de edades ya no existen: el único dato de venta es el **enlace de entradas**, que alimenta el botón de la cartelera mientras la fecha está vigente.
 
 ## Créditos de afiches
 
@@ -71,16 +85,28 @@ Todo está en `assets/decoracion/`. Para cambiar una pieza, reemplaza el archivo
 - `rata-baila.gif`, `estrella-gira.gif`, `proxima.gif`, `en-obra.gif`: gifs animados. Que ningún gif parpadee más de tres veces por segundo.
 - `cursor-flecha.png` y `cursor-mano.png`: cursores de 32×32 px o menos.
 - `boton-*.png`: botones de 88×31 px del pie.
+- `fotocopia.webp` y `fotocopia-oscura.webp`: textura de tóner, clara y oscura.
+- `imperdible.webp`, `imperdible-2.webp`, `cinta.webp`, `cinta-amarilla.webp`: imperdibles y cinta adhesiva.
 
 La imagen que aparece al compartir enlaces en WhatsApp o Instagram es `assets/compartir.jpg` (1200×630 px).
 
+## Marquesina
+
+Las frases se editan en Panel → Ajustes del sitio. Escribe `~~así~~` para que una palabra salga tachada en rojo.
+
+## Títulos de sección
+
+Los títulos de sección se escriben en los `.html` y el sitio los arma solo con letras recortadas y cinta de obra. Quien usa lector de pantalla escucha la palabra completa.
+
 ## Sonidos
 
-Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido» de la esquina inferior izquierda; la elección queda guardada solo en el navegador de cada persona.
+Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Al hacer clic suena al azar un blip 8-bit, un scratch de disco o un golpe de bajo digital; al pasar el mouse, estática. Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido» de la esquina inferior izquierda; la elección queda guardada solo en el navegador de cada persona.
 
 ## Accesibilidad y movimiento
 
-Si una persona tiene activada la opción «reducir movimiento» en su sistema, el sitio se queda quieto: sin marquesina, sin estática, sin stickers en movimiento y sin gifs animados.
+Si una persona tiene activada la opción «reducir movimiento» en su sistema, el sitio se queda quieto: sin marquesina, sin estática, sin stickers ni cintas en movimiento, sin cortes de glitch y sin gifs animados.
+
+Los carruseles de fotos se detienen al pasar el mouse por encima; en el celular, se pausan y reanudan al tocarlos.
 
 ## Cuando estrenen dominio propio
 
@@ -94,6 +120,14 @@ El panel sigue funcionando igual con dominio propio, porque edita el repositorio
 ## Fuentes y licencias
 
 Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu) y Basura Pixel, una fuente original creada para el colectivo.
+
+## Cambios respecto a la 3.1
+
+**Nuevo:** `css/capa-punk.css`, piezas en `assets/decoracion/` (fotocopia, imperdibles, cintas). En `data/tocatas.json`, los campos `descripcion`, `organiza` y `colabora`. Las notas anteriores pasaron a `descripcion`; `nota` queda para comentarios del colectivo.
+
+**Eliminado de los datos y del panel:** `precio`, `ticketera`, `aviso` y `cronica` (unida a la nota de archivo).
+
+**Cambios visibles:** títulos de sección en mayúscula con letras recortadas y cinta de obra; bajada y manifiesto en negrita; ventanas sin botones falsos; buscador `BUSCAR_TOCATA`; banners de año en el archivo; carruseles en loop infinito sin barra ni botón; nueva ficha de tocata; sonidos de scratch y bajo.
 
 ## Cambios respecto a la 2.1
 

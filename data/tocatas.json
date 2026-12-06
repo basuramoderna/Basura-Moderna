@@ -8,6 +8,14 @@
       "sala": "Centro Cultural La Calera",
       "direccion": "",
       "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Gira de despedida de Flores. En La Calera presentan en vivo el disco «Sabiduría Pop».",
       "bandas": [
         "Flores"
       ],
@@ -24,15 +32,11 @@
         }
       ],
       "entrada": "",
-      "precio": "",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2026-12-05-hasta-nunca-flores.webp",
       "mini": "assets/afiches/2026-12-05-hasta-nunca-flores-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Gira de despedida de Flores. En La Calera presentan en vivo el disco «Sabiduría Pop».",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -44,6 +48,14 @@
       "sala": "Café Journal",
       "direccion": "Agua Santa 4",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Los Mollys llegan desde Melipilla para compartir cartel con Distorsionados, Fuera de Toque y Producto Chileno.",
       "bandas": [
         "Los Mollys",
         "Producto Chileno",
@@ -52,15 +64,11 @@
       ],
       "otrasFechas": [],
       "entrada": "https://www.portaldisc.com/evento/basuramodernaenjournal",
-      "precio": "Preventa $3.000 · General $5.000",
-      "ticketera": "PortalTicket",
-      "aviso": "Mayores de 18 años. Preventa $3.000 y general $5.000, más cargo.",
       "afiche": "assets/afiches/2026-12-04-rockabilly-de-menor.webp",
       "mini": "assets/afiches/2026-12-04-rockabilly-de-menor-mini.webp",
       "alt": "",
       "afichista": "Vicente \"Vroppet\" Bravo",
-      "nota": "Los Mollys llegan desde Melipilla para compartir cartel con Distorsionados, Fuera de Toque y Producto Chileno.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -72,6 +80,14 @@
       "sala": "Cassot Bar",
       "direccion": "Av. Ecuador 110",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Narrativa",
         "Cabro Yona",
@@ -81,15 +97,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $3.000 · General $5.000",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2026-11-13-valpo-is-yours.webp",
       "mini": "assets/afiches/2026-11-13-valpo-is-yours-mini.webp",
       "alt": "",
       "afichista": "Vicente \"Vroppet\" Bravo",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -101,6 +113,14 @@
       "sala": "Cassot Bar",
       "direccion": "Av. Ecuador 110",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Los Casi Algo",
         "Mañana Hay Ruido",
@@ -110,15 +130,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2026-11-07-gira-los-casi-algo.webp",
       "mini": "assets/afiches/2026-11-07-gira-los-casi-algo-mini.webp",
       "alt": "",
       "afichista": "Vicente \"Vroppet\" Bravo",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -130,6 +146,14 @@
       "sala": "Cassot Bar",
       "direccion": "Av. Ecuador 110",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Respuestas Negativas",
         "Blum",
@@ -138,15 +162,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2026-10-10-lala-fest.webp",
       "mini": "assets/afiches/2026-10-10-lala-fest-mini.webp",
       "alt": "",
       "afichista": "Bastián Suazo",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -158,6 +178,14 @@
       "sala": "Ex-Fábrica",
       "direccion": "",
       "ciudad": "Quilpué",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Diez proyectos compartieron el cartel de la Ex-Fábrica. La invitación impresa anunciaba entrada liberada y un aporte sugerido de $3.000.",
       "bandas": [
         "Légamo",
         "Refugio Ambulante",
@@ -172,15 +200,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2026-09-05-festival-basura.webp",
       "mini": "assets/afiches/2026-09-05-festival-basura-mini.webp",
       "alt": "Afiche verde ácido y magenta con una rata de pelo en llamas y lentes oscuros.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Diez proyectos compartieron el cartel de la Ex-Fábrica. La invitación impresa anunciaba entrada liberada y un aporte sugerido de $3.000.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -192,6 +216,14 @@
       "sala": "Sala Barcelona",
       "direccion": "General Cruz 357",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Matar a Grax",
         "Aquí Brillamos",
@@ -203,15 +235,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2026-08-22-2-anos-de-wareba.webp",
       "mini": "assets/afiches/2026-08-22-2-anos-de-wareba-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -223,6 +251,14 @@
       "sala": "Espacio La Compañía",
       "direccion": "Eusebio Lillo 409",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Phuyu y la Fantasma",
         "A Veces Milla",
@@ -231,15 +267,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo.webp",
       "mini": "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -251,6 +283,14 @@
       "sala": "Cassot Bar",
       "direccion": "Av. Ecuador 110",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Martina Montaldo",
         "Fórmula Rosa",
@@ -260,15 +300,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2026-07-04-martina-montaldo-en-valpo.webp",
       "mini": "assets/afiches/2026-07-04-martina-montaldo-en-valpo-mini.webp",
       "alt": "",
       "afichista": "Daniela \"Ceeridwen\" Velasquez",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -280,6 +316,14 @@
       "sala": "Bar Vienés",
       "direccion": "Viana 5",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Narcóticos",
         "Besar la Herida",
@@ -288,15 +332,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes.webp",
       "mini": "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -308,6 +348,14 @@
       "sala": "Centro Cultural Casa Polanco",
       "direccion": "Cicarelli 41, cerro Polanco",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Festival de mujeres y disidencias con música, poesía, teatro, artes gráficas y tatuaje.",
       "bandas": [
         "Javiera Electra",
         "Dadalú",
@@ -327,15 +375,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $3.000 · General $5.000",
-      "ticketera": "Portaldisc",
-      "aviso": "",
       "afiche": "assets/afiches/2026-06-06-festival-la-colorina.webp",
       "mini": "assets/afiches/2026-06-06-festival-la-colorina-mini.webp",
       "alt": "",
       "afichista": "Paula \"Malito\" Peña",
-      "nota": "Festival de mujeres y disidencias con música, poesía, teatro, artes gráficas y tatuaje.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -347,6 +391,14 @@
       "sala": "Café Journal",
       "direccion": "Agua Santa 4",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "La fecha reunió cuatro proyectos en Journal. Las letras de colores, las nubes y la cinta rosa del afiche están dibujadas como en una hoja de cuaderno.",
       "bandas": [
         "Fonosida",
         "Seba & El Monstruo",
@@ -355,15 +407,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2026-05-23-ternura-en-journal.webp",
       "mini": "assets/afiches/2026-05-23-ternura-en-journal-mini.webp",
       "alt": "Afiche pastel dibujado a mano con nubes, un lazo y los nombres de cuatro bandas.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "La fecha reunió cuatro proyectos en Journal. Las letras de colores, las nubes y la cinta rosa del afiche están dibujadas como en una hoja de cuaderno.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -375,6 +423,14 @@
       "sala": "Café Journal",
       "direccion": "Agua Santa 4",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Un caballo alado corona la fuente del afiche. En la parte superior, las cuatro bandas comparten el mismo cuerpo de letra.",
       "bandas": [
         "Conejo Esquizoide",
         "Yerko Urra",
@@ -383,15 +439,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2026-04-17-vina-del-math.webp",
       "mini": "assets/afiches/2026-04-17-vina-del-math-mini.webp",
       "alt": "Una fuente con un caballo alado en un jardín verde, enmarcada en rojo oscuro.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Un caballo alado corona la fuente del afiche. En la parte superior, las cuatro bandas comparten el mismo cuerpo de letra.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -403,6 +455,14 @@
       "sala": "Café Journal",
       "direccion": "Agua Santa 4",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Una rata modelada en 3D ocupa el centro de este cartel. Entre nombres de bandas aparecen barras de color, píxeles y una trama que recuerda a una pantalla antigua.",
       "bandas": [
         "Av. Matta",
         "La Divina Visitante",
@@ -411,15 +471,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2026-04-11-ratpunk.webp",
       "mini": "assets/afiches/2026-04-11-ratpunk-mini.webp",
       "alt": "Rata de malla tridimensional sobre píxeles azules y amarillos.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Una rata modelada en 3D ocupa el centro de este cartel. Entre nombres de bandas aparecen barras de color, píxeles y una trama que recuerda a una pantalla antigua.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -431,6 +487,14 @@
       "sala": "Bar Vienés",
       "direccion": "Viana 5",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "La Bebé",
         "Floresalegría",
@@ -439,15 +503,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "1 por $3.000 · 2 por $5.000",
-      "ticketera": "Portaldisc",
-      "aviso": "",
       "afiche": "assets/afiches/2026-03-21-retrovision.webp",
       "mini": "assets/afiches/2026-03-21-retrovision-mini.webp",
       "alt": "",
       "afichista": "Paula \"Malito\" Peña",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -459,6 +519,14 @@
       "sala": "Café Journal",
       "direccion": "Agua Santa 4",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Seba Encina y los Perros de la Calle",
         "Circodelik",
@@ -467,15 +535,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "1 por $3.000 · 2 por $5.000",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2026-03-06-ciudad-jardin.webp",
       "mini": "assets/afiches/2026-03-06-ciudad-jardin-mini.webp",
       "alt": "",
       "afichista": "Vicente \"Vroppet\" Bravo",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -487,6 +551,14 @@
       "sala": "Espacio La Compañía",
       "direccion": "Eusebio Lillo 409",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "La jornada también incluyó una feria gráfica y el lanzamiento de un fanzine.",
       "bandas": [
         "Las Flores del Mal",
         "Distancia Crítica",
@@ -497,15 +569,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "1 por $3.000 · 2 por $5.000",
-      "ticketera": "Portaldisc",
-      "aviso": "",
       "afiche": "assets/afiches/2026-02-07-has-sonado-con-esta-tocata.webp",
       "mini": "assets/afiches/2026-02-07-has-sonado-con-esta-tocata-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "La jornada también incluyó una feria gráfica y el lanzamiento de un fanzine.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -517,6 +585,14 @@
       "sala": "Teatro Journal",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Casas Viejas",
         "Calcopiritas",
@@ -525,15 +601,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2025-11-08-cuatro-vitrales.webp",
       "mini": "assets/afiches/2025-11-08-cuatro-vitrales-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -545,6 +617,14 @@
       "sala": "Teatro Journal",
       "direccion": "Agua Santa 4",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Playa Gótica figura en el cartel junto a Itamaldita y Alondra Nocturna. El afiche envuelve el nombre de la banda en púas negras y humo celeste.",
       "bandas": [
         "Playa Gótica",
         "Itamaldita",
@@ -552,15 +632,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2025-10-11-playa-gotica-en-vina.webp",
       "mini": "assets/afiches/2025-10-11-playa-gotica-en-vina-mini.webp",
       "alt": "Reptil rojo bajo una luna verde y una corona de púas sobre fondo naranjo.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Playa Gótica figura en el cartel junto a Itamaldita y Alondra Nocturna. El afiche envuelve el nombre de la banda en púas negras y humo celeste.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -572,6 +648,14 @@
       "sala": "Bar San Pedro",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Respuestas Negativas",
         "Columpios al Suelo",
@@ -579,15 +663,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalDisc",
-      "aviso": "",
       "afiche": "assets/afiches/2025-09-26-llevame-contigo-san-pedro.webp",
       "mini": "assets/afiches/2025-09-26-llevame-contigo-san-pedro-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -599,6 +679,14 @@
       "sala": "Von Bar",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Floresalegría",
         "Juana Ácido",
@@ -608,15 +696,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "1 por $3.000 · 2 por $5.000",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2025-09-13-pergola-de-las-flores.webp",
       "mini": "assets/afiches/2025-09-13-pergola-de-las-flores-mini.webp",
       "alt": "",
       "afichista": "Dalit \"Idratherbethinthanfamous\" Weiss",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -628,6 +712,14 @@
       "sala": "Bar San Pedro",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Distancia Crítica",
         "Amoracrema",
@@ -635,15 +727,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $3.000 · General $5.000",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2025-08-30-dragon-occidental.webp",
       "mini": "assets/afiches/2025-08-30-dragon-occidental-mini.webp",
       "alt": "",
       "afichista": "Victoria \"Tijerassssss\" Orrego",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -655,6 +743,14 @@
       "sala": "Sala Barcelona",
       "direccion": "",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Los Refrescos",
         "Aquí Brillamos",
@@ -665,15 +761,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalDisc",
-      "aviso": "",
       "afiche": "assets/afiches/2025-08-23-un-ano-de-wareba.webp",
       "mini": "assets/afiches/2025-08-23-un-ano-de-wareba-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -685,6 +777,14 @@
       "sala": "Von Bar",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Ruido de Rabia Sudaka",
         "Paila Submarina",
@@ -692,15 +792,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "1 por $3.000 · 2 por $5.000",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2025-08-16-morir-peleando.webp",
       "mini": "assets/afiches/2025-08-16-morir-peleando-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -712,21 +808,25 @@
       "sala": "Teatro Journal",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Hammuravi",
         "Flores"
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "$5.000",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2025-07-18-lanzamiento-hammuravi.webp",
       "mini": "assets/afiches/2025-07-18-lanzamiento-hammuravi-mini.webp",
       "alt": "",
       "afichista": "",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -738,6 +838,14 @@
       "sala": "Von Bar",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Seba & El Monstruo",
         "La Divina Visitante",
@@ -745,15 +853,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "1 por $3.000 · 2 por $5.000",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2025-07-12-crazy-diamond.webp",
       "mini": "assets/afiches/2025-07-12-crazy-diamond-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -765,6 +869,14 @@
       "sala": "Cervecería Húsar",
       "direccion": "",
       "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Tito Castro",
         "Seba Encina y los Perros de la Calle",
@@ -772,15 +884,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "$4.000 en puerta",
-      "ticketera": "Puerta",
-      "aviso": "",
       "afiche": "assets/afiches/2025-06-07-husar-de-los-monos.webp",
       "mini": "assets/afiches/2025-06-07-husar-de-los-monos-mini.webp",
       "alt": "",
       "afichista": "",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -792,6 +900,14 @@
       "sala": "Espacio Cultural Allende 1001",
       "direccion": "",
       "ciudad": "San Miguel",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Gabriela Arcos",
         "Costamora",
@@ -800,15 +916,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa 1 $5.000 · Preventa 2 $7.000 · General $10.000",
-      "ticketera": "PortalDisc",
-      "aviso": "",
       "afiche": "assets/afiches/2025-05-03-basura-invisible.webp",
       "mini": "assets/afiches/2025-05-03-basura-invisible-mini.webp",
       "alt": "",
       "afichista": "",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -820,6 +932,14 @@
       "sala": "Espacio La Compañía",
       "direccion": "Eusebio Lillo 409",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Phuyu y la Fantasma vino desde Chillán para la fecha de La Compañía. El afiche sitúa una antena azul entre colinas y casas.",
       "bandas": [
         "Phuyu y la Fantasma",
         "Légamo",
@@ -828,15 +948,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalDisc",
-      "aviso": "",
       "afiche": "assets/afiches/2025-04-12-antropofagia-en-valparaiso.webp",
       "mini": "assets/afiches/2025-04-12-antropofagia-en-valparaiso-mini.webp",
       "alt": "Un paisaje de colinas magenta y casas amarillas rodea una antena azul.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Phuyu y la Fantasma vino desde Chillán para la fecha de La Compañía. El afiche sitúa una antena azul entre colinas y casas.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -848,6 +964,14 @@
       "sala": "Teatro Journal",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Flores",
         "Alondra Noctvrna",
@@ -859,15 +983,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $4.000 · General $5.000",
-      "ticketera": "PortalDisc",
-      "aviso": "",
       "afiche": "assets/afiches/2025-03-08-flores-profondos.webp",
       "mini": "assets/afiches/2025-03-08-flores-profondos-mini.webp",
       "alt": "",
       "afichista": "Paula \"Malito\" Peña",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -879,6 +999,14 @@
       "sala": "Teatro Journal",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Flow Mila",
         "Violenta Esperanza",
@@ -888,15 +1016,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "1 por $3.000 · 2 por $5.000",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano.webp",
       "mini": "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano-mini.webp",
       "alt": "",
       "afichista": "Vicente \"Vroppet\" Bravo",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -908,6 +1032,14 @@
       "sala": "Espacio La Compañía",
       "direccion": "",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Enero",
         "El Mejor de los Camilos",
@@ -919,15 +1051,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalDisc",
-      "aviso": "",
       "afiche": "assets/afiches/2025-02-22-basura-atomika.webp",
       "mini": "assets/afiches/2025-02-22-basura-atomika-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -939,6 +1067,14 @@
       "sala": "Sala Barcelona",
       "direccion": "",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Supertriste",
         "Ishi",
@@ -951,15 +1087,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2025-02-22-valparaiso-broken-tour.webp",
       "mini": "assets/afiches/2025-02-22-valparaiso-broken-tour-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -971,6 +1103,14 @@
       "sala": "El Vagón Multiespacio",
       "direccion": "",
       "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "La Divina Visitante",
         "Flores",
@@ -984,15 +1124,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "$3.000",
-      "ticketera": "PortalDisc y puerta",
-      "aviso": "",
       "afiche": "assets/afiches/2025-02-08-aniversario-basura-moderna.webp",
       "mini": "assets/afiches/2025-02-08-aniversario-basura-moderna-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1004,6 +1140,14 @@
       "sala": "Teatro Journal",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Dadalú",
         "Rosita Pelua",
@@ -1012,15 +1156,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalDisc",
-      "aviso": "",
       "afiche": "assets/afiches/2025-01-25-viscerap.webp",
       "mini": "assets/afiches/2025-01-25-viscerap-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1032,6 +1172,14 @@
       "sala": "Espacio La Compañía",
       "direccion": "",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Heartgaze",
         "Fco. Chandía",
@@ -1041,15 +1189,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2025-01-11-vente-conmigo.webp",
       "mini": "assets/afiches/2025-01-11-vente-conmigo-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1061,6 +1205,14 @@
       "sala": "Von Concert",
       "direccion": "",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Flores",
         "Calcopiritas",
@@ -1070,15 +1222,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2024-12-06-you-so-fly.webp",
       "mini": "assets/afiches/2024-12-06-you-so-fly-mini.webp",
       "alt": "",
       "afichista": "",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1090,6 +1238,14 @@
       "sala": "Espacio La Compañía",
       "direccion": "Eusebio Lillo 409",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Basura Moderna y Unísono Records presentaron el primer Festival Rizoma. Dos esqueletos y una trama de flores enmarcan los seis nombres del cartel.",
       "bandas": [
         "Légamo",
         "Rosa Moribunda",
@@ -1100,15 +1256,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "PortalTickets",
-      "aviso": "",
       "afiche": "assets/afiches/2024-11-01-festival-rizoma.webp",
       "mini": "assets/afiches/2024-11-01-festival-rizoma-mini.webp",
       "alt": "Composición simétrica de flores, esqueletos y espirales sobre violetas y verdes.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Basura Moderna y Unísono Records presentaron el primer Festival Rizoma. Dos esqueletos y una trama de flores enmarcan los seis nombres del cartel.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1120,6 +1272,14 @@
       "sala": "Centro de Extensión Quinta Normal (CENTEX)",
       "direccion": "",
       "ciudad": "Quinta Normal",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Yambo",
         "Rosa Moribunda",
@@ -1128,15 +1288,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Entrada liberada",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2024-09-13-cuatro-actos-en-movimiento.webp",
       "mini": "assets/afiches/2024-09-13-cuatro-actos-en-movimiento-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1148,6 +1304,14 @@
       "sala": "Espacio La Compañía",
       "direccion": "Eusebio Lillo 409",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Itamaldita",
         "Chico Eléctrico",
@@ -1158,15 +1322,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $4.000 · General $5.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2024-09-07-compania-acustica.webp",
       "mini": "assets/afiches/2024-09-07-compania-acustica-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1178,6 +1338,14 @@
       "sala": "Cervecería Húsar",
       "direccion": "Vivanco 1530",
       "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Éfira",
         "Seba & El Monstruo",
@@ -1186,15 +1354,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "$3.000",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2024-09-06-caza-en-el-husar.webp",
       "mini": "assets/afiches/2024-09-06-caza-en-el-husar-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1206,21 +1370,25 @@
       "sala": "Journal",
       "direccion": "Agua Santa 4",
       "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Fother Muckers",
         "Flores"
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "Passline",
-      "aviso": "",
       "afiche": "assets/afiches/2024-08-10-flores-muckers.webp",
       "mini": "assets/afiches/2024-08-10-flores-muckers-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1232,6 +1400,14 @@
       "sala": "Terraza Miaw",
       "direccion": "",
       "ciudad": "",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Rocky Rambo",
         "Rosita Pelua",
@@ -1241,15 +1417,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2024-07-20-miaw-brat.webp",
       "mini": "assets/afiches/2024-07-20-miaw-brat-mini.webp",
       "alt": "",
       "afichista": "",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1261,6 +1433,14 @@
       "sala": "La Morada",
       "direccion": "Cumming 65",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Frucola Frappé",
         "Fórmula Rosa",
@@ -1271,15 +1451,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $4.000 · General $5.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2024-05-11-odisea-otonal.webp",
       "mini": "assets/afiches/2024-05-11-odisea-otonal-mini.webp",
       "alt": "",
       "afichista": "Raúl \"Wtv\" Castro",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1291,6 +1467,14 @@
       "sala": "Espacio La Compañía",
       "direccion": "Eusebio Lillo 409",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "El afiche anunciaba la primera visita de Candelabro a Valparaíso. La tocata compartió programa con una feria de artes visuales.",
       "bandas": [
         "Candelabro",
         "Confío en tus Amigos",
@@ -1299,15 +1483,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa 1 $5.000 · Preventa 2 $6.000 · General $7.000",
-      "ticketera": "Mensaje directo",
-      "aviso": "",
       "afiche": "assets/afiches/2024-04-13-candelabro-debuta-en-valpo.webp",
       "mini": "assets/afiches/2024-04-13-candelabro-debuta-en-valpo-mini.webp",
       "alt": "Un jinete grabado entre figuras curvas en turquesa y rosado.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "El afiche anunciaba la primera visita de Candelabro a Valparaíso. La tocata compartió programa con una feria de artes visuales.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1319,6 +1499,14 @@
       "sala": "Bar La Morada",
       "direccion": "Cumming 68",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Cristóbal Briceño",
         "El Mejor de los Camilos",
@@ -1330,15 +1518,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "$3.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2024-02-24-tocata-a-beneficio.webp",
       "mini": "assets/afiches/2024-02-24-tocata-a-beneficio-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1350,6 +1534,14 @@
       "sala": "El Vagón Multiespacio",
       "direccion": "Iriarte 71",
       "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Agonía",
         "Bastián Faisán",
@@ -1360,15 +1552,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Entrada liberada con aporte voluntario",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2023-11-11-vagon-de-despedida.webp",
       "mini": "assets/afiches/2023-11-11-vagon-de-despedida-mini.webp",
       "alt": "",
       "afichista": "Raúl \"Wtv\" Castro",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1380,6 +1568,14 @@
       "sala": "Casa Puerto Mayor",
       "direccion": "Cochrane 579",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Columpios al Suelo",
         "El Significado de las Flores",
@@ -1390,15 +1586,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa 1 $3.000 · Preventa 2 $4.000 · General $5.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-10-31-terror-en-el-puerto.webp",
       "mini": "assets/afiches/2023-10-31-terror-en-el-puerto-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1410,6 +1602,14 @@
       "sala": "El Vagón Multiespacio",
       "direccion": "",
       "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "La Divina Visitante",
         "Travis Moreno",
@@ -1418,15 +1618,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $3.000 · General $4.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-10-27-caleran-prog.webp",
       "mini": "assets/afiches/2023-10-27-caleran-prog-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1438,6 +1634,14 @@
       "sala": "Casa de la Cultura de Valparaíso",
       "direccion": "Errázuriz 1054",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Diego Rañileo",
         "Las Fuerzas Básicas",
@@ -1448,15 +1652,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa 1 $3.000 · Preventa 2 $4.000 · General $5.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-10-14-tornasol.webp",
       "mini": "assets/afiches/2023-10-14-tornasol-mini.webp",
       "alt": "",
       "afichista": "Raúl \"Wtv\" Castro",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1468,6 +1668,14 @@
       "sala": "Casa de la Cultura",
       "direccion": "Blanco 1063",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Itamaldita",
         "Transparente",
@@ -1478,15 +1686,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa 1 $4.000 · Preventa 2 $5.000 · General $6.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-09-16-antifonda-basura-moderna.webp",
       "mini": "assets/afiches/2023-09-16-antifonda-basura-moderna-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1498,6 +1702,14 @@
       "sala": "Casa de la Cultura de Valparaíso",
       "direccion": "Av. Errázuriz 1054",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Transparente",
         "Sabales",
@@ -1508,15 +1720,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $4.000 · General $5.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa.webp",
       "mini": "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1528,6 +1736,14 @@
       "sala": "El Vagón Multiespacio",
       "direccion": "Iriarte s/n, ex estación de trenes",
       "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Quazarax",
         "La Divina Visitante",
@@ -1540,15 +1756,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $4.000 · General $5.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-07-08-masacre-en-el-paraiso.webp",
       "mini": "assets/afiches/2023-07-08-masacre-en-el-paraiso-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1560,6 +1772,14 @@
       "sala": "Manduca",
       "direccion": "Roberto Espinoza 1906",
       "ciudad": "Santiago",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Flores",
         "Centella",
@@ -1570,15 +1790,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $5.000 · General $6.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-06-03-basura-moderna-en-santiago.webp",
       "mini": "assets/afiches/2023-06-03-basura-moderna-en-santiago-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1590,6 +1806,14 @@
       "sala": "Bar Del Puente a La Alameda",
       "direccion": "Av. 21 de Mayo 83",
       "ciudad": "Quillota",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Cristóbal Briceño",
         "Flores",
@@ -1597,15 +1821,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $6.000 · General $7.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-04-22-briceno-debuta-en-quillota.webp",
       "mini": "assets/afiches/2023-04-22-briceno-debuta-en-quillota-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1617,6 +1837,14 @@
       "sala": "Balmaceda Arte Joven",
       "direccion": "Colo Colo 1855",
       "ciudad": "Concepción",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Javiera Electra",
         "Tinta China",
@@ -1629,15 +1857,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $5.000 · General $6.000",
-      "ticketera": "Instagram @nosomosindiesfest",
-      "aviso": "",
       "afiche": "assets/afiches/2023-04-14-festival-no-somos-indies-2.webp",
       "mini": "assets/afiches/2023-04-14-festival-no-somos-indies-2-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1649,6 +1873,14 @@
       "sala": "Casa de la Cultura (ex Piedra Feliz)",
       "direccion": "Av. Errázuriz 1054",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Abducción",
         "El Significado de las Flores",
@@ -1661,15 +1893,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa 1 $4.000 · Preventa 2 $6.000 · General $8.000",
-      "ticketera": "Echomusic",
-      "aviso": "",
       "afiche": "assets/afiches/2023-04-07-indie-resurreccion.webp",
       "mini": "assets/afiches/2023-04-07-indie-resurreccion-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1681,6 +1909,14 @@
       "sala": "Casa Puerto Mayor",
       "direccion": "Cochrane 579",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Rosa Moribunda",
         "Travis Moreno",
@@ -1689,15 +1925,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa 1 $4.000 · Preventa 2 $5.000 · General $6.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-03-03-rosa-morena.webp",
       "mini": "assets/afiches/2023-03-03-rosa-morena-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1709,6 +1941,14 @@
       "sala": "Bar Del Puente a La Alameda",
       "direccion": "Av. 21 de Mayo 83",
       "ciudad": "Quillota",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "A Veces Milla",
         "Fabe",
@@ -1719,15 +1959,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Entrada liberada con aporte voluntario",
-      "ticketera": "",
-      "aviso": "",
       "afiche": "assets/afiches/2023-02-18-chirimoya-delirante.webp",
       "mini": "assets/afiches/2023-02-18-chirimoya-delirante-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1739,6 +1975,14 @@
       "sala": "Casa Puerto Mayor",
       "direccion": "Cochrane 579",
       "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "El afiche presentaba esta tocata como el debut del colectivo. También anotaba la procedencia de las bandas junto al nombre de cada una.",
       "bandas": [
         "Flores",
         "Ratarro y los Roedores",
@@ -1749,15 +1993,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $4.000 · General $5.000",
-      "ticketera": "Instagram @basuramoderna.cl",
-      "aviso": "",
       "afiche": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp",
       "mini": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna-mini.webp",
       "alt": "Afiche del debut del colectivo con letras onduladas fucsias, naranjas y violetas.",
       "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "El afiche presentaba esta tocata como el debut del colectivo. También anotaba la procedencia de las bandas junto al nombre de cada una.",
-      "cronica": "",
+      "nota": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1769,6 +2009,14 @@
       "sala": "Estudio Mirador",
       "direccion": "Millaray 200",
       "ciudad": "La Florida",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Flores",
         "Fórmula Rosa",
@@ -1778,15 +2026,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $4.000 · General $5.000",
-      "ticketera": "Instagram @formula.rosa",
-      "aviso": "",
       "afiche": "assets/afiches/2023-02-03-otro-dia-soleado.webp",
       "mini": "assets/afiches/2023-02-03-otro-dia-soleado-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     },
@@ -1798,6 +2042,14 @@
       "sala": "El Vagón Multiespacio",
       "direccion": "Iriarte 71",
       "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "",
       "bandas": [
         "Floresalegría",
         "Fórmula Rosa",
@@ -1814,15 +2066,11 @@
       ],
       "otrasFechas": [],
       "entrada": "",
-      "precio": "Preventa $3.000 · Puerta $4.000",
-      "ticketera": "Instagram @nosomosindiesfest",
-      "aviso": "",
       "afiche": "assets/afiches/2022-11-19-festival-no-somos-indies.webp",
       "mini": "assets/afiches/2022-11-19-festival-no-somos-indies-mini.webp",
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "cronica": "",
       "fotos": [],
       "visibleCartelera": true
     }
