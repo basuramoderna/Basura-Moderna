@@ -1,55 +1,79 @@
 <!doctype html>
-<html lang="es-CL" data-seccion="0">
+<html lang="es-CL">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111111">
-    <meta name="description" content="El portal del colectivo artístico Basura Moderna en la región de Valparaíso. Tocatas, archivo de afiches, Warén FM y Editorial Laucha y Habla Basura.">
+    <meta name="theme-color" content="#101010">
+    <!-- Sitio provisional en github.io: borra la línea «robots» cuando estrenen dominio propio. -->
+    <meta name="robots" content="noindex">
     <title>Basura Moderna — Tocatas, radio y gráfica independiente</title>
+    <meta name="description" content="Colectivo artístico de la región de Valparaíso. Tocatas, archivo de afiches, Warén FM y Editorial Laucha.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:site_name" content="Basura Moderna">
+    <meta property="og:title" content="Basura Moderna">
+    <meta property="og:description" content="Colectivo artístico de la región de Valparaíso. Tocatas, archivo de afiches, Warén FM y Editorial Laucha.">
+    <meta property="og:image" content="https://basuramoderna.github.io/Basura-Moderna/assets/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="La rata roja de Basura Moderna junto al logo del colectivo">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marcas/icono.png">
+    <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="css/estilos.css">
-    <script src="js/cartelera.js" defer></script>
-    <script src="js/contenido.js" defer></script>
-    <script src="js/portal.js" defer></script>
+    <link rel="stylesheet" href="css/capa-y2k.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/comun.js" defer></script>
+    <script src="js/inicio.js" defer></script>
   </head>
   <body class="pagina-inicio">
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <section class="portada">
-      <video class="video-fondo" muted playsinline loop preload="metadata" src="assets/videos/estatica-fina.webm" aria-hidden="true"></video>
+      <video class="video-fondo" muted playsinline loop preload="metadata" src="assets/videos/estatica-fina.webm" data-respaldo="assets/videos/estatica-fina.mp4" aria-hidden="true"></video>
       <div class="ancho portada-interior">
         <h1 class="raton-portada"><img src="assets/marcas/bm-inicial.webp" width="850" height="850" alt="Basura Moderna"></h1>
         <p class="bajada">Resistencia y <strong>autogestión desde la región de Valparaíso.</strong></p>
       </div>
+      <div class="stickers-portada" aria-hidden="true">
+        <img class="sticker sticker-1" src="assets/decoracion/sticker-rata-waren.webp" alt="">
+        <img class="sticker sticker-2" src="assets/decoracion/sticker-laucha.webp" alt="">
+        <img class="sticker sticker-3" src="assets/decoracion/sticker-bm-letras.webp" alt="">
+        <img class="gif-estrella e-1" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
+        <img class="gif-estrella e-2" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
+      </div>
     </section>
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
-        <a href="index.html" aria-current="page"><span aria-hidden="true" class="nav-icon ">⌂</span>Inicio</a>
+        <a href="index.html" aria-current="page"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
         <i aria-hidden="true"></i>
         <a href="colectivo.html"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
         <i aria-hidden="true"></i>
         <a href="waren-fm.html"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
         <i aria-hidden="true"></i>
-        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon ">▤</span>Editorial</a>
+        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
         <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
       </nav>
     </header>
+    <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <section class="ancho seccion cartelera" id="cartelera" aria-labelledby="cartelera-titulo">
-        <div class="titular">
-          <div class="linea-rayas" aria-hidden="true"></div>
-          <h2 id="cartelera-titulo">Cartelera</h2>
-          <div class="linea-rayas" aria-hidden="true"></div>
-        </div>
+        <div class="titular"><div class="linea-rayas" aria-hidden="true"></div><h2 id="cartelera-titulo">Cartelera</h2><div class="linea-rayas" aria-hidden="true"></div></div>
         <div id="lista-cartelera">
           <p>Consulta la fecha en <a href="https://www.instagram.com/basuramoderna.cl/">Instagram del colectivo</a>.</p>
         </div>
       </section>
       <section class="ancho seccion manifiesto" aria-labelledby="que-es-bm">
         <div class="titular"><div class="linea-rayas" aria-hidden="true"></div><h2 id="que-es-bm">QUÉ $%&amp;! ES BASURA MODERNA</h2><div class="linea-rayas" aria-hidden="true"></div></div>
-        <div class="manifiesto-texto"><p>Somos un colectivo artístico nacido en la ciudad de La Calera, compuesto por músicos, gestores culturales, ilustradores, fotógrafos y periodistas, todos de la región de Valparaíso.</p>
-        <p>Nuestro objetivo es generar movimiento, instancias y oportunidades desde la autogestión y el apoyo mutuo, y promover la cultura underground de las artes chilenas mediante la realización de eventos y contenido audiovisual, con una organización comprometida en derribar el abandono en el que se encuentran las disciplinas creativas actualmente.</p></div>
+        <div class="ventana ventana-manifiesto">
+          <div class="ventana-barra"><span>manifiesto.txt</span><i aria-hidden="true"><b>_</b><b>□</b><b>×</b></i></div>
+          <div class="ventana-cuerpo">
+            <div class="manifiesto-texto"><p>Somos un colectivo artístico nacido en la ciudad de La Calera, compuesto por músicos, gestores culturales, ilustradores, fotógrafos y periodistas, todos de la región de Valparaíso.</p>
+            <p>Nuestro objetivo es generar movimiento, instancias y oportunidades desde la autogestión y el apoyo mutuo, y promover la cultura underground de las artes chilenas mediante la realización de eventos y contenido audiovisual, con una organización comprometida en derribar el abandono en el que se encuentran las disciplinas creativas actualmente.</p></div>
+          </div>
+        </div>
+        <img class="sticker sticker-manifiesto" src="assets/decoracion/sticker-rata-roja.webp" alt="" aria-hidden="true">
         <div class="galeria-inicio" aria-label="Carrusel de fotos del colectivo" role="region">
           <div class="carrusel-fotos" id="fotos-inicio" tabindex="0" aria-label="Fotos de muestra">
             <div class="pista-fotos"><div class="grupo-fotos">
@@ -65,11 +89,7 @@
         </div>
       </section>
       <section class="ancho seccion portales" aria-labelledby="portales-titulo">
-        <div class="titular">
-          <div class="linea-rayas" aria-hidden="true"></div>
-          <h2 id="portales-titulo">Explorar</h2>
-          <div class="linea-rayas" aria-hidden="true"></div>
-        </div>
+        <div class="titular"><div class="linea-rayas" aria-hidden="true"></div><h2 id="portales-titulo">Explorar</h2><div class="linea-rayas" aria-hidden="true"></div></div>
         <div class="portales-grid">
           <a class="portal-card" href="colectivo.html">
             <div class="portal-arte collage collage-colectivo" aria-hidden="true">
@@ -86,6 +106,7 @@
             </div>
             <div class="portal-txt">
               <div>
+                <span class="portal-ruta" aria-hidden="true">C:\BASURA\TOCATAS</span>
                 <h3>TOCATAS BM</h3>
                 <p>Registro de afiches y tocatas</p>
               </div>
@@ -107,6 +128,7 @@
             </div>
             <div class="portal-txt">
               <div>
+                <span class="portal-ruta" aria-hidden="true">C:\BASURA\RADIO</span>
                 <h3>WARÉN FM</h3>
                 <p>Radios bootleg y videos</p>
               </div>
@@ -128,6 +150,7 @@
             </div>
             <div class="portal-txt">
               <div>
+                <span class="portal-ruta" aria-hidden="true">C:\BASURA\LAUCHA</span>
                 <h3>EDITORIAL LAUCHA</h3>
                 <p>Fanzines y gráfica impresa</p>
               </div>
@@ -149,6 +172,7 @@
             </div>
             <div class="portal-txt">
               <div>
+                <span class="portal-ruta" aria-hidden="true">C:\BASURA\FORO</span>
                 <h3>HABLA BASURA</h3>
                 <p>Noticias y columnas de opinión</p>
               </div>
@@ -160,8 +184,14 @@
       <section class="ancho seccion contacto" aria-labelledby="contacto-titulo">
         <div class="titular"><div class="linea-rayas" aria-hidden="true"></div><h2 id="contacto-titulo">Contáctanos</h2><div class="linea-rayas" aria-hidden="true"></div></div>
         <div class="contacto-enlaces">
-          <a href="https://www.instagram.com/basuramoderna.cl/" class="contacto-enlace"><span>Instagram</span><strong>@basuramoderna.cl</strong></a>
-          <a href="mailto:basuramoderna.cl@gmail.com" class="contacto-enlace"><span>Correo</span><strong>basuramoderna.cl@gmail.com</strong></a>
+          <a href="https://www.instagram.com/basuramoderna.cl/" class="contacto-enlace "><span>Instagram</span><strong>@basuramoderna.cl</strong></a>
+          <a href="mailto:basuramoderna.cl@gmail.com" class="contacto-enlace "><span>Correo</span><strong>basuramoderna.cl@gmail.com</strong></a>
+          <a href="https://www.youtube.com/@basuramoderna" class="contacto-enlace "><span>YouTube</span><strong>@basuramoderna</strong></a>
+        </div>
+        <p class="contacto-subtitulo">Nuestros proyectos</p>
+        <div class="contacto-enlaces secundarios">
+          <a href="https://www.instagram.com/laucha.editorial/" class="contacto-enlace "><span>Editorial Laucha · Instagram</span><strong>@laucha.editorial</strong></a>
+          <a href="https://www.instagram.com/66.6warenfm/" class="contacto-enlace "><span>Warén FM · Instagram</span><strong>@66.6warenfm</strong></a>
         </div>
       </section>
     </main>
@@ -173,7 +203,15 @@
         <a href="index.html" class="pie-marca">
           <img src="assets/marcas/bm-letras-blanco.webp" alt="Basura Moderna" width="138" height="42">
         </a>
-        <p>Autogestión desde 2023<br>Región de Valparaíso, Chile</p>
+        <p>Autogestión desde 2022<br>Región de Valparaíso, Chile</p>
+        <img class="pie-gif" src="assets/decoracion/rata-baila.gif" alt="" width="75" height="75">
+      </div>
+      <div class="ancho botones-88">
+        <a href="index.html"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
+        <a href="waren-fm.html"><img src="assets/decoracion/boton-waren-fm.png" alt="Warén FM" width="88" height="31"></a>
+        <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
+        <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
+        <img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31">
       </div>
     </footer>
   </body>

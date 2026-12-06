@@ -1,0 +1,51 @@
+{
+  "canal": "https://www.youtube.com/@basuramoderna",
+  "programas": [
+    {
+      "titulo": "Señal de prueba",
+      "tipo": "Piloto sonoro",
+      "descripcion": "Una cortina sintetizada para esta maqueta. El dial busca señal, entra el pulso y la frecuencia se despide.",
+      "audio": "assets/audio/senal-de-prueba.mp3",
+      "descarga": "",
+      "cortes": [
+        {
+          "segundo": 0,
+          "titulo": "Barrido del dial"
+        },
+        {
+          "segundo": 2.15,
+          "titulo": "Cortina"
+        },
+        {
+          "segundo": 23.75,
+          "titulo": "Salida de señal"
+        }
+      ]
+    }
+  ],
+  "rotacion": [
+    {
+      "banda": "Légamo",
+      "tema": "Diavoa",
+      "ciudad": "Valparaíso",
+      "tocata": "2026-09-05-festival-basura",
+      "plataforma": "Spotify",
+      "url": "https://open.spotify.com/track/0sCDCuelaxSlQx5m1Yhwhd"
+    },
+    {
+      "banda": "Playa Gótica",
+      "tema": "Fuego",
+      "ciudad": "Santiago",
+      "tocata": "2025-10-11-playa-gotica-en-vina",
+      "plataforma": "Bandcamp",
+      "url": "https://playagotica.bandcamp.com/track/fuego"
+    }
+  ],
+  "videos": [
+    {
+      "titulo": "Círculo de Fuego",
+      "credito": "Selección de Warén FM · Video del canal de Légamo",
+      "url": "https://www.youtube.com/watch?v=IcpUDmytAxA"
+    }
+  ]
+}

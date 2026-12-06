@@ -1,3 +1,10 @@
+Fuentes incluidas en el sitio
+
 Roboto Black y Black Italic
-Copyright 2011 Google Inc. All Rights Reserved.
-Distribuidas bajo Apache License, Version 2.0. Véase Apache-2.0.txt.
+Copyright 2011 Google Inc. Distribuidas bajo Apache License 2.0. Véase Apache-2.0.txt.
+
+DejaVu Sans Mono (regular y negrita), en versión reducida a caracteres latinos
+Licencia libre de Bitstream Vera y DejaVu. Véase DejaVu-LICENCIA.txt.
+
+Basura Pixel
+Fuente original creada para el sitio de Basura Moderna en 2026. Pertenece al colectivo.

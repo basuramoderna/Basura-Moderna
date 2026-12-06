@@ -1,23 +1,36 @@
 <!doctype html>
-<html lang="es-CL" data-seccion="2">
+<html lang="es-CL">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111111">
-    <meta name="description" content="Programas a pedido, una cortina de prueba y músicos en rotación desde la región de Valparaíso.">
+    <meta name="theme-color" content="#101010">
+    <!-- Sitio provisional en github.io: borra la línea «robots» cuando estrenen dominio propio. -->
+    <meta name="robots" content="noindex">
     <title>Warén FM — Basura Moderna</title>
+    <meta name="description" content="Warén FM, la radio digital de Basura Moderna: programas, música de la escena y videos.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:site_name" content="Basura Moderna">
+    <meta property="og:title" content="Warén FM — Basura Moderna">
+    <meta property="og:description" content="Warén FM, la radio digital de Basura Moderna: programas, música de la escena y videos.">
+    <meta property="og:image" content="https://basuramoderna.github.io/Basura-Moderna/assets/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="La rata roja de Basura Moderna junto al logo del colectivo">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marcas/icono.png">
+    <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="css/estilos.css">
-    <script src="js/cartelera.js" defer></script>
-    <script src="js/contenido.js" defer></script>
-    <script src="js/portal.js" defer></script>
+    <link rel="stylesheet" href="css/capa-y2k.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/comun.js" defer></script>
     <script src="js/radio.js" defer></script>
   </head>
   <body class="pagina-radio">
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <section class="cab-seccion banner">
-      <video class="video-fondo" muted playsinline loop preload="metadata" src="assets/videos/estatica-fina.webm" aria-hidden="true"></video>
+      <video class="video-fondo" muted playsinline loop preload="metadata" src="assets/videos/estatica-fina.webm" data-respaldo="assets/videos/estatica-fina.mp4" aria-hidden="true"></video>
       <div class="ancho interior-cab">
         <div class="nombre-banner">
           <p class="rotulo"><span class="estrella" aria-hidden="true"></span> Radio digital</p>
@@ -25,53 +38,51 @@
         </div>
         <p class="descripcion-banner">Una radio imaginada desde la región de Valparaíso. Juntamos música de la escena, locuciones y cortes entre pistas en forma de programas para escuchar a pedido.</p>
         <div class="banner-arte collage collage-waren" aria-hidden="true">
-              <div class="plancha">
-                <span class="polvo"></span>
-                <span class="explosion"></span>
-                <span class="disco"><i></i></span>
-                <span class="orbita o-uno"></span>
-                <span class="orbita o-dos"></span>
-                <span class="rata-grabado"></span>
-                <i class="destello sol-uno"></i>
-                <i class="destello sol-tres"></i>
-              </div>
-            </div>
+          <div class="plancha">
+            <span class="polvo"></span>
+            <span class="explosion"></span>
+            <span class="disco"><i></i></span>
+            <span class="orbita o-uno"></span>
+            <span class="orbita o-dos"></span>
+            <span class="rata-grabado"></span>
+            <i class="destello sol-uno"></i>
+            <i class="destello sol-tres"></i>
+          </div>
+          <img class="gif-estrella" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
+        </div>
       </div>
     </section>
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
-        <a href="index.html"><span aria-hidden="true" class="nav-icon ">⌂</span>Inicio</a>
+        <a href="index.html"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
         <i aria-hidden="true"></i>
         <a href="colectivo.html"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
         <i aria-hidden="true"></i>
         <a href="waren-fm.html" aria-current="page"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
         <i aria-hidden="true"></i>
-        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon ">▤</span>Editorial</a>
+        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
         <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
       </nav>
     </header>
+    <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <section class="ancho seccion" id="reproductor">
-        <div class="titular">
-          <h2>En la frecuencia<span>.</span></h2>
-          <div class="linea-rayas" aria-hidden="true"></div>
+        <div class="titular"><h2>En la frecuencia<span>.</span></h2><div class="linea-rayas" aria-hidden="true"></div></div>
+        <div class="ventana ventana-radio">
+          <div class="ventana-barra"><span>warenfm_666.exe</span><i aria-hidden="true"><b>_</b><b>□</b><b>×</b></i></div>
+          <div class="ventana-cuerpo">
+            <div class="equipo" id="radio-equipo"></div>
+          </div>
         </div>
-        <div class="equipo" id="radio-equipo"></div>
       </section>
       <section class="ancho seccion">
-        <div class="titular">
-          <h2>En rotación<span>.</span></h2>
-          <div class="linea-rayas" aria-hidden="true"></div>
-        </div>
+        <div class="titular"><h2>En rotación<span>.</span></h2><div class="linea-rayas" aria-hidden="true"></div></div>
         <p class="intro-archivo">Músicos que han pasado por nuestros carteles. Escúchalos en sus propios canales.</p>
         <div class="rotaciones" id="rotaciones"></div>
       </section>
       <section class="ancho seccion">
-        <div class="titular">
-          <h2>Videoteca<span>.</span></h2>
-          <div class="linea-rayas" aria-hidden="true"></div>
-        </div>
+        <div class="titular"><h2>Videoteca<span>.</span></h2><div class="linea-rayas" aria-hidden="true"></div></div>
         <div id="videoteca"></div>
       </section>
     </main>
@@ -84,7 +95,15 @@
         <a href="index.html" class="pie-marca">
           <img src="assets/marcas/bm-letras-blanco.webp" alt="Basura Moderna" width="138" height="42">
         </a>
-        <p>Autogestión desde 2023<br>Región de Valparaíso, Chile</p>
+        <p>Autogestión desde 2022<br>Región de Valparaíso, Chile</p>
+        <img class="pie-gif" src="assets/decoracion/rata-baila.gif" alt="" width="75" height="75">
+      </div>
+      <div class="ancho botones-88">
+        <a href="index.html"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
+        <a href="waren-fm.html"><img src="assets/decoracion/boton-waren-fm.png" alt="Warén FM" width="88" height="31"></a>
+        <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
+        <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
+        <img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31">
       </div>
     </footer>
   </body>

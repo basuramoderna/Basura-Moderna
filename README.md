@@ -1,82 +1,102 @@
-# Basura Moderna
+# Basura Moderna — versión 3.1
 
-Maqueta navegable del portal del colectivo. El proyecto usa HTML, CSS y JavaScript y trae las imágenes, las fuentes y una cortina de radio en la misma carpeta. El archivo descargable incluye la misma versión de las páginas que la vista previa.
+Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
-## Abrir en tu computador
+## Ver el sitio en tu computador
 
-1. Descomprime el ZIP completo.
-2. En Visual Studio Code, ve a **Archivo → Abrir carpeta** y selecciona `Basura-Moderna`.
-3. Abre `index.html` con doble clic en el explorador de archivos. Puedes usar Live Server desde VS Code si prefieres ver los cambios mientras editas.
+1. En Visual Studio Code, ve a **Archivo → Abrir carpeta** y elige `Basura-Moderna`.
+2. Instala la extensión **Live Server** si no la tienes.
+3. Haz clic derecho sobre `index.html` y elige **Open with Live Server**.
 
-Los afiches, el audio, el fanzine y la navegación funcionan también al abrir los archivos sin conexión. Los enlaces de entradas, Instagram, Spotify, Bandcamp y YouTube necesitan internet.
+Desde la 3.1 el contenido vive en archivos de datos (`data/`). Los navegadores no permiten leerlos si abres `index.html` con doble clic: en ese caso la página muestra un aviso pidiendo usar Live Server.
 
-## Cambiar la próxima tocata
+## Publicar con GitHub Pages
 
-Abre `editar-cartelera.html` en tu navegador. Elige una fecha existente o **Agregar una nueva tocata**. Escribe los datos, pega el enlace de la ticketera y pulsa **Descargar cartelera.js**. Mueve el archivo descargado a `js/` con el nombre exacto `cartelera.js` y reemplaza la copia anterior. Recarga el inicio para ver el cambio. Si trabajas con Git, revisa y guarda ese cambio junto con el afiche del evento.
+1. Sube los cambios al repositorio (rama `main`).
+2. En GitHub, entra al repositorio → **Settings → Pages**.
+3. En **Source** elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
+4. En uno o dos minutos el sitio queda en `https://basuramoderna.github.io/Basura-Moderna/`.
 
-La cartelera reúne hasta cinco fechas. Primero aparecen las próximas en orden cronológico. Los espacios restantes muestran las más recientes dentro del botón «Eventos pasados». Al día siguiente de la tocata, según la fecha de Chile continental, la fecha se vuelve gris y se retira el enlace de compra. El formulario exporta una copia del archivo. Las personas que visiten el sitio pueden navegar sin registrarse y el formulario carece de acceso de escritura al sitio.
+Cada cambio que se guarda en `main` (desde VS Code o desde el panel) se publica solo, en aproximadamente un minuto.
 
-El afiche es opcional. Guárdalo primero en `assets/afiches/` y escribe su ruta, por ejemplo `assets/afiches/mi-fecha.webp`. En su ausencia aparece un cartel tipográfico con los datos del evento.
+## Editar el contenido desde el panel (Pages CMS)
 
-## Editar cada sección
+El panel muestra formularios en español para tocatas, afichistas, Warén FM, Editorial Laucha y los ajustes del sitio. Su configuración está en `.pages.yml`.
 
-| Contenido | Dónde se edita |
-| --- | --- |
-| Presentación de inicio y accesos a las cuatro secciones | `index.html` |
-| Presentación de Tocatas y archivo | `colectivo.html` |
-| Fechas del archivo, bandas, registros y créditos | `js/contenido.js`, lista `archivo` |
-| Próximas tocatas | `editar-cartelera.html` o `js/cartelera.js` |
-| Programas, cortes, músicos y videos | `js/contenido.js`, sección `radio` |
-| Publicaciones, páginas y videos | `js/contenido.js`, lista `editorial` |
-| Foro Habla Basura | `foro.html` |
-| Colores, tipografía, texturas y diseño móvil | `css/estilos.css` |
-| Afiches y marcas en blanco y negro | `assets/afiches/` y `assets/marcas/` |
+**Activarlo (lo hace una sola vez quien administra el repositorio):**
 
-### Afiches, fotos y relatos
+1. Entra a <https://app.pagescms.org> e inicia sesión con la cuenta de GitHub del colectivo.
+2. Instala la aplicación de GitHub de Pages CMS y dale acceso solo al repositorio `Basura-Moderna`.
+3. Abre el proyecto: aparecerán las secciones del panel.
 
-Las piezas del archivo se muestran completas en su proporción original. Para sumar un afiche histórico, duplica una ficha en `archivo` y ponle un `id` único. Guarda la imagen grande como `assets/afiches/ID.webp` y una miniatura como `assets/afiches/ID-mini.webp`, usando el mismo identificador de la ficha. Las fechas siguen el formato `AAAA-MM-DD`. Una tocata agregada con el editor puede seguir usando su propia ruta y aparece también en el archivo.
+**Invitar a quienes editan (no necesitan cuenta de GitHub):**
 
-En cualquier ficha puedes añadir `credito`, `cronica` y `fotos`. La nota de archivo describe el cartel. El campo de crónica permite sumar la voz de quienes estuvieron ahí.
+1. En el proyecto, entra a **Collaborators → Invite collaborator**.
+2. Escribe el correo de la persona y envía la invitación.
+3. La persona entra con ese mismo correo. Puede editar el contenido, pero no la configuración ni invitar a otras personas.
+4. Para quitarle el acceso, elimínala de **Collaborators**. Sus cambios anteriores quedan en el historial.
 
-```js
-cronica: "Aquí va el relato que quiera publicar el colectivo.",
-fotos: [
-  {
-    src: "assets/fotos/nombre-de-la-foto.webp",
-    alt: "Descripción de lo que se ve en la fotografía",
-    autor: 'NOMBRE "ALIAS" APELLIDO'
-  }
-]
-```
+Antes de invitar al equipo, invítate con un segundo correo y prueba lo que ve una persona colaboradora.
 
-Guarda las imágenes en `assets/fotos/`. Cada ficha sin fotos propias muestra cinco copias de la imagen de muestra. El campo `autor` define el crédito de cada foto ampliada. Si la fecha proviene de la cartelera, puedes añadir esos campos a su registro en `js/cartelera.js`. El formulario conserva los campos adicionales al actualizar ese registro.
+**Agregar una tocata nueva:** Panel → **Tocatas** → agrega un elemento al final de la lista → completa nombre, fecha, ciudad y sala (obligatorios), bandas, enlace de entradas, y sube el afiche → **Save**. Si la fecha es de hoy en adelante, aparece en la cartelera; al día siguiente pasa sola a «Eventos pasados» y el botón de compra desaparece. Para sacar una tocata de la portada sin borrarla, apaga **Mostrar en la cartelera del inicio**.
 
-Una gira puede reunir varias paradas con un solo afiche. En `js/contenido.js`, el campo `otrasFechas` de «Hasta nunca Flores» muestra cómo escribir fecha, sala y ciudad para cada parada. La cartelera las ordena por separado y el archivo admite búsquedas por cualquiera de sus ciudades.
+Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si dos personas editan el mismo archivo a la vez, el panel muestra ambas versiones para elegir antes de guardar.
 
-### Video de cada banner
+## Dónde está cada cosa
 
-En `index.html`, `colectivo.html`, `waren-fm.html`, `editorial-laucha.html` y `foro.html`, busca `class="video-fondo"`. Cambia el atributo `src` para reemplazar la estática en esa sección. Para alternarla con un video propio, conserva la estática en `src` y agrega `data-videos="assets/videos/tu-clip.mp4"` al mismo elemento. Separa las rutas de varios clips con `|`. Al terminar el último vuelve la estática.
+| Contenido | Archivo | Se edita desde |
+| --- | --- | --- |
+| Tocatas (cartelera y archivo) | `data/tocatas.json` | Panel → Tocatas |
+| Afichistas y sus redes | `data/afichistas.json` | Panel → Afichistas |
+| Warén FM: programas, rotación, videos | `data/radio.json` | Panel → Warén FM |
+| Editorial Laucha (y si se publica o no) | `data/editorial.json` | Panel → Editorial Laucha |
+| Frases de la marquesina y cantidad de fechas | `data/sitio.json` | Panel → Ajustes del sitio |
+| Textos fijos de cada página | archivos `.html` | VS Code |
+| Base: estructura, orden, legibilidad | `css/estilos.css` | VS Code |
+| Capa Y2K: fuentes, ventanas, stickers, movimiento | `css/capa-y2k.css` | VS Code |
 
-### Warén FM
+## Créditos de afiches
 
-El archivo local «Señal de prueba» dura 27 segundos y contiene una cortina instrumental sintetizada para la maqueta. Para publicar un compilado, copia el audio propio o autorizado a `assets/audio/`, agrega una entrada en `radio.programas` y escribe el inicio de cada corte en segundos. Con dos o más emisiones aparece un selector. Los destacados de artistas y la videoteca abren los perfiles, las canciones y los videos externos que indiques.
+El campo **Afichista** de cada tocata debe coincidir con un nombre de `data/afichistas.json` para que aparezcan sus redes en la ficha. Si se deja vacío, la ficha no muestra crédito. Hoy quedan sin crédito: Miaw Brat, You So Fly, Basura Invisible, Húsar de los Monos y Lanzamiento Hammuravi.
 
-### Editorial Laucha
+## Warén FM
 
-«Papel de tocata» es una maqueta editorial de cuatro páginas hecha con la gráfica que entregó el colectivo. Duplica esa ficha para crear otro título o reemplaza sus páginas por fotos reales del pliego. Cada página admite imagen, descripción y pie. En `video` puedes poner la ruta relativa a un MP4 propio para mostrar un recorrido en video por el ejemplar. La disponibilidad informa sobre la mesa física.
+La página reproduce una demo corta en MP3 (sube el archivo desde el panel, en «Audio»). El programa completo se descarga desde un enlace externo, como MediaFire: pégalo en **Enlace de descarga del programa completo** y aparece un botón. Guarden siempre una copia propia de cada programa por si el enlace externo se cae.
 
-## Material y referencias
+## Reemplazar la decoración por gráfica propia
 
-Los logotipos y afiches provienen de los archivos del colectivo. Se conservaron los colores y el encuadre de los afiches en sus fichas. Los textos de presentación y de archivo son borradores editables. Añade los créditos individuales a medida que los confirme el equipo.
+Todo está en `assets/decoracion/`. Para cambiar una pieza, reemplaza el archivo **con el mismo nombre y formato**:
 
-- [Fecha destacada de Los Mollys en Journal y ticketera](https://www.portaldisc.com/evento/basuramodernaenjournal).
-- [Programa y crédito gráfico de Phuyu y la Fantasma](https://portaldisc.com/evento/antropofagiaenvalparaiso).
-- [Programa del Festival Rizoma](https://portaldisc.com/evento/festivalrizoma).
-- [Légamo en Bandcamp](https://legamo.bandcamp.com/) y [Playa Gótica en Bandcamp](https://playagotica.bandcamp.com/).
-- [Círculo de Fuego en el canal de Légamo](https://www.youtube.com/watch?v=IcpUDmytAxA).
-- Roboto Black y Black Italic, de Google. La copia de la licencia Apache 2.0 se encuentra en `assets/fuentes/`.
+- `sticker-*.webp`: stickers recortados de las marcas, con borde blanco.
+- `rata-baila.gif`, `estrella-gira.gif`, `proxima.gif`, `en-obra.gif`: gifs animados. Que ningún gif parpadee más de tres veces por segundo.
+- `cursor-flecha.png` y `cursor-mano.png`: cursores de 32×32 px o menos.
+- `boton-*.png`: botones de 88×31 px del pie.
 
+La imagen que aparece al compartir enlaces en WhatsApp o Instagram es `assets/compartir.jpg` (1200×630 px).
 
-## Segunda revisión
+## Sonidos
 
-La cartelera muestra hasta cinco fechas. En editar-cartelera.html puedes ajustar ese máximo de 1 a 5 y excluir una fecha de la portada sin borrar su ficha. Los eventos pasan a Eventos pasados al cambiar el día en Chile. Guarda los cambios descargando js/cartelera.js con el formulario. La estática de cada banner se encuentra en assets/videos/estatica-fina.webm.
+Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido» de la esquina inferior izquierda; la elección queda guardada solo en el navegador de cada persona.
+
+## Accesibilidad y movimiento
+
+Si una persona tiene activada la opción «reducir movimiento» en su sistema, el sitio se queda quieto: sin marquesina, sin estática, sin stickers en movimiento y sin gifs animados.
+
+## Cuando estrenen dominio propio
+
+1. Compren el dominio (por ejemplo en nic.cl) y en **Settings → Pages → Custom domain** escriban `basuramoderna.cl`. GitHub crea el archivo `CNAME`.
+2. Configuren el DNS del dominio según la guía de GitHub Pages y activen **Enforce HTTPS**.
+3. Borren la línea `<meta name="robots" content="noindex">` de cada `.html`. Está ahí para que Google no indexe la dirección provisional.
+4. Cambien `https://basuramoderna.github.io/Basura-Moderna/` por `https://basuramoderna.cl/` en las etiquetas `og:image` de cada `.html`.
+
+El panel sigue funcionando igual con dominio propio, porque edita el repositorio y no la dirección.
+
+## Fuentes y licencias
+
+Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu) y Basura Pixel, una fuente original creada para el colectivo.
+
+## Cambios respecto a la 2.1
+
+**Archivos eliminados:** `editar-cartelera.html`, `js/editar-cartelera.js`, `js/cartelera.js`, `js/contenido.js`, `js/portal.js`, `assets/videos/estatica.mp4` (no se usaba). Los afiches se renombraron con el formato `AAAA-MM-DD-nombre.webp`.
+
+**Archivos nuevos:** `data/` (contenido), `.pages.yml` (panel), `css/capa-y2k.css`, `js/datos.js`, `js/comun.js`, `js/inicio.js`, `assets/decoracion/`, `assets/compartir.jpg`, `assets/videos/estatica-fina.mp4`, fuentes nuevas, `404.html` y `.nojekyll`.

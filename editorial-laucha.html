@@ -1,23 +1,36 @@
 <!doctype html>
-<html lang="es-CL" data-seccion="3">
+<html lang="es-CL">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111111">
-    <meta name="description" content="Fanzines, gráfica e impresos de Editorial Laucha. Hojear las publicaciones y encontrar la mesa en las tocatas.">
+    <meta name="theme-color" content="#101010">
+    <!-- Sitio provisional en github.io: borra la línea «robots» cuando estrenen dominio propio. -->
+    <meta name="robots" content="noindex">
     <title>Editorial Laucha — Basura Moderna</title>
+    <meta name="description" content="Editorial Laucha, el brazo de papel de Basura Moderna: fanzines propios y de artistas invitados.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:site_name" content="Basura Moderna">
+    <meta property="og:title" content="Editorial Laucha — Basura Moderna">
+    <meta property="og:description" content="Editorial Laucha, el brazo de papel de Basura Moderna: fanzines propios y de artistas invitados.">
+    <meta property="og:image" content="https://basuramoderna.github.io/Basura-Moderna/assets/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="La rata roja de Basura Moderna junto al logo del colectivo">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marcas/icono.png">
+    <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="css/estilos.css">
-    <script src="js/cartelera.js" defer></script>
-    <script src="js/contenido.js" defer></script>
-    <script src="js/portal.js" defer></script>
+    <link rel="stylesheet" href="css/capa-y2k.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/comun.js" defer></script>
     <script src="js/editorial.js" defer></script>
   </head>
   <body class="pagina-editorial">
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <section class="cab-seccion banner">
-      <video class="video-fondo" muted playsinline loop preload="metadata" src="assets/videos/estatica-fina.webm" aria-hidden="true"></video>
+      <video class="video-fondo" muted playsinline loop preload="metadata" src="assets/videos/estatica-fina.webm" data-respaldo="assets/videos/estatica-fina.mp4" aria-hidden="true"></video>
       <div class="ancho interior-cab">
         <div class="nombre-banner">
           <p class="rotulo"><span class="estrella" aria-hidden="true"></span> Editorial</p>
@@ -25,46 +38,52 @@
         </div>
         <p class="descripcion-banner">El brazo de papel de Basura Moderna. Un espacio para editar fanzines propios y de artistas invitados, y llevarlos de mano en mano a la mesa de las tocatas.</p>
         <div class="banner-arte collage collage-laucha" aria-hidden="true">
-              <div class="plancha">
-                <span class="polvo"></span>
-                <span class="explosion"></span>
-                <span class="libro"><i></i></span>
-                <span class="orbita o-uno"></span>
-                <span class="orbita o-dos"></span>
-                <span class="rata-grabado"></span>
-                <i class="destello sol-uno"></i>
-                <i class="destello sol-tres"></i>
-              </div>
-            </div>
+          <div class="plancha">
+            <span class="polvo"></span>
+            <span class="explosion"></span>
+            <span class="libro"><i></i></span>
+            <span class="orbita o-uno"></span>
+            <span class="orbita o-dos"></span>
+            <span class="rata-grabado"></span>
+            <i class="destello sol-uno"></i>
+            <i class="destello sol-tres"></i>
+          </div>
+          <img class="gif-estrella" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
+        </div>
       </div>
     </section>
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
-        <a href="index.html"><span aria-hidden="true" class="nav-icon ">⌂</span>Inicio</a>
+        <a href="index.html"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
         <i aria-hidden="true"></i>
         <a href="colectivo.html"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
         <i aria-hidden="true"></i>
         <a href="waren-fm.html"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
         <i aria-hidden="true"></i>
-        <a href="editorial-laucha.html" aria-current="page"><span aria-hidden="true" class="nav-icon ">▤</span>Editorial</a>
+        <a href="editorial-laucha.html" aria-current="page"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
         <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
       </nav>
     </header>
+    <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <section class="ancho seccion" id="mesa">
-        <div class="titular">
-          <h2>Sobre la mesa<span>.</span></h2>
-          <div class="linea-rayas" aria-hidden="true"></div>
+        <div class="titular"><h2>Sobre la mesa<span>.</span></h2><div class="linea-rayas" aria-hidden="true"></div></div>
+        <div class="ventana en-obra">
+          <div class="ventana-barra"><span>editorial_laucha.txt</span><i aria-hidden="true"><b>_</b><b>□</b><b>×</b></i></div>
+          <div class="ventana-cuerpo">
+            <div class="cinta-obra" aria-hidden="true"></div>
+            <div class="obra-contenido">
+              <img class="obra-gif" src="assets/decoracion/rata-baila.gif" alt="" width="150" height="150">
+              <div>
+                <h2>Próximamente</h2>
+                <p>Estamos armando la primera tanda de fanzines. Mientras tanto, la mesa de Laucha se arma en las tocatas y ferias gráficas: revisa la <a href="index.html#cartelera">cartelera</a>.</p>
+              </div>
+            </div>
+            <div class="cinta-obra" aria-hidden="true"></div>
+          </div>
         </div>
-        <div id="publicaciones" class="publicaciones"></div>
-      </section>
-      <section class="ancho seccion labor">
-        <h2>Dónde encontrarnos<span>.</span></h2>
-        <div>
-          <p>La mesa de Laucha se arma en las tocatas y ferias gráficas. Ahí se pueden hojear y comprar en físico las ediciones que llevemos a cada fecha.</p>
-          <a class="enlace-linea" href="index.html#cartelera">Consultar la cartelera</a>
-        </div>
+        <div id="publicaciones" class="publicaciones" hidden></div>
       </section>
     </main>
     <nav class="laterales" aria-label="Recorrer secciones">
@@ -76,7 +95,15 @@
         <a href="index.html" class="pie-marca">
           <img src="assets/marcas/bm-letras-blanco.webp" alt="Basura Moderna" width="138" height="42">
         </a>
-        <p>Autogestión desde 2023<br>Región de Valparaíso, Chile</p>
+        <p>Autogestión desde 2022<br>Región de Valparaíso, Chile</p>
+        <img class="pie-gif" src="assets/decoracion/rata-baila.gif" alt="" width="75" height="75">
+      </div>
+      <div class="ancho botones-88">
+        <a href="index.html"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
+        <a href="waren-fm.html"><img src="assets/decoracion/boton-waren-fm.png" alt="Warén FM" width="88" height="31"></a>
+        <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
+        <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
+        <img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31">
       </div>
     </footer>
   </body>

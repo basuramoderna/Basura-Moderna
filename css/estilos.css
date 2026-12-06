@@ -24,7 +24,7 @@
   --hueso: #f1f0e9;
   --ceniza: #c1c0ba;
   --borde: #484843;
-  --mono: "IBM Plex Mono",Consolas,"Liberation Mono",monospace;
+  --mono: "DejaVu Mono BM",Consolas,"Liberation Mono",monospace;
   --display: Roboto,"Arial Black",Arial,sans-serif;
   --ancho: 1320px;
   --margen: clamp(20px,5vw,80px);

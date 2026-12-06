@@ -1,0 +1,42 @@
+{
+  "mostrar": false,
+  "publicaciones": [
+    {
+      "titulo": "Papel de tocata",
+      "tipo": "Maqueta de fanzine",
+      "nota": "Un pequeño muestrario de afiches del colectivo. En estas cuatro páginas las letras del debut, una rata en llamas y un jardín de esqueletos comparten el mismo pliego.",
+      "disponibilidad": "Ejemplar de muestra para hojear en pantalla.",
+      "video": "",
+      "paginas": [
+        {
+          "portada": true,
+          "titulo": "Papel de tocata",
+          "imagen": "assets/marcas/laucha-negro.webp",
+          "alt": "Emblema de Editorial Laucha",
+          "pie": "Cubierta de la maqueta editorial."
+        },
+        {
+          "portada": false,
+          "titulo": "Donde emana",
+          "imagen": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp",
+          "alt": "Afiche del debut de Basura Moderna",
+          "pie": "Casa Puerto Mayor · Valparaíso, 2023."
+        },
+        {
+          "portada": false,
+          "titulo": "Festival Basura",
+          "imagen": "assets/afiches/2026-09-05-festival-basura.webp",
+          "alt": "Afiche del Festival Basura en Quilpué",
+          "pie": "Ex-Fábrica · Quilpué, 2026."
+        },
+        {
+          "portada": false,
+          "titulo": "Rizoma",
+          "imagen": "assets/afiches/2024-11-01-festival-rizoma.webp",
+          "alt": "Afiche del Festival Rizoma",
+          "pie": "Espacio La Compañía · Valparaíso, 2024."
+        }
+      ]
+    }
+  ]
+}

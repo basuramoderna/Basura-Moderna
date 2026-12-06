@@ -1,34 +1,48 @@
 <!doctype html>
-<html lang="es-CL" data-seccion="1">
+<html lang="es-CL">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111111">
-    <meta name="description" content="Afiche completo, registro, lugar y bandas de una tocata de Basura Moderna.">
+    <meta name="theme-color" content="#101010">
+    <!-- Sitio provisional en github.io: borra la línea «robots» cuando estrenen dominio propio. -->
+    <meta name="robots" content="noindex">
     <title>Ficha de tocata — Basura Moderna</title>
+    <meta name="description" content="Afiche, cartel y datos de una tocata de Basura Moderna.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:site_name" content="Basura Moderna">
+    <meta property="og:title" content="Tocata de Basura Moderna">
+    <meta property="og:description" content="Afiche, cartel y datos de una tocata de Basura Moderna.">
+    <meta property="og:image" content="https://basuramoderna.github.io/Basura-Moderna/assets/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="La rata roja de Basura Moderna junto al logo del colectivo">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marcas/icono.png">
+    <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="css/estilos.css">
-    <script src="js/cartelera.js" defer></script>
-    <script src="js/contenido.js" defer></script>
-    <script src="js/portal.js" defer></script>
+    <link rel="stylesheet" href="css/capa-y2k.css">
+    <script src="js/datos.js" defer></script>
+    <script src="js/comun.js" defer></script>
     <script src="js/archivo.js" defer></script>
   </head>
-  <body class="pagina-colectivo">
+  <body class="pagina-colectivo pagina-ficha">
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
-        <a href="index.html"><span aria-hidden="true" class="nav-icon ">⌂</span>Inicio</a>
+        <a href="index.html"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
         <i aria-hidden="true"></i>
         <a href="colectivo.html" aria-current="page"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
         <i aria-hidden="true"></i>
         <a href="waren-fm.html"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
         <i aria-hidden="true"></i>
-        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon ">▤</span>Editorial</a>
+        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
         <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
       </nav>
     </header>
+    <div class="marquesina" aria-hidden="true"></div>
     <main id="principal" class="ancho seccion ficha">
       <a id="volver-archivo" class="boton rojo volver-archivo" href="colectivo.html#archivo">Volver al archivo</a>
       <article id="ficha-tocata">
@@ -44,7 +58,15 @@
         <a href="index.html" class="pie-marca">
           <img src="assets/marcas/bm-letras-blanco.webp" alt="Basura Moderna" width="138" height="42">
         </a>
-        <p>Autogestión desde 2023<br>Región de Valparaíso, Chile</p>
+        <p>Autogestión desde 2022<br>Región de Valparaíso, Chile</p>
+        <img class="pie-gif" src="assets/decoracion/rata-baila.gif" alt="" width="75" height="75">
+      </div>
+      <div class="ancho botones-88">
+        <a href="index.html"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
+        <a href="waren-fm.html"><img src="assets/decoracion/boton-waren-fm.png" alt="Warén FM" width="88" height="31"></a>
+        <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
+        <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
+        <img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31">
       </div>
     </footer>
   </body>

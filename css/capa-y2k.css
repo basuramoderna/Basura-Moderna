@@ -1,0 +1,332 @@
+/* ==========================================================================
+   CAPA Y2K / INTERNET 1.0 — versión 3.1
+   Se carga después de estilos.css. La base (orden, estructura, legibilidad)
+   vive en estilos.css; aquí está la capa maximalista: fuentes pixeladas,
+   ventanas, marquesina, stickers, gifs, cursores y movimiento.
+   Para apagar toda la capa, quita la línea de capa-y2k.css en cada HTML.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Basura Pixel";
+  src: url("../assets/fuentes/basura-pixel.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Mono BM";
+  src: url("../assets/fuentes/dejavu-mono.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DejaVu Mono BM";
+  src: url("../assets/fuentes/dejavu-mono-negrita.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --acido: #c6ff1a;
+  --magenta: #ff2fd0;
+  --cian: #2ff3ff;
+  --amarillo: #ffe14a;
+  --mono: "DejaVu Mono BM", Consolas, "Liberation Mono", monospace;
+  --pixel: "Basura Pixel", "DejaVu Mono BM", monospace;
+}
+
+::selection { background: var(--magenta); color: #0b0b0b; }
+
+/* Las piezas pixeladas no se suavizan al escalar */
+.marquesina, .ventana-barra, .boton-sonido, .botones-88 img, .pie-gif, .gif-estrella,
+.sello-proxima, .obra-gif, .error-404 img { image-rendering: pixelated; }
+
+/* Cursores pixelados, solo en pantallas con mouse */
+@media (pointer: fine) {
+  html { cursor: url("../assets/decoracion/cursor-flecha.png") 0 0, auto; }
+  a, button, summary, select, label, .ampliar, [role="button"] {
+    cursor: url("../assets/decoracion/cursor-mano.png") 12 1, pointer;
+  }
+  input[type="search"], input[type="text"] { cursor: text; }
+}
+
+/* Líneas de monitor CRT sobre todo el sitio, muy suaves */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .14) 0 1px, transparent 1px 3px);
+  opacity: .55;
+}
+
+/* --------------------------------------------------------------------------
+   Marquesina bajo la navegación
+   -------------------------------------------------------------------------- */
+.marquesina {
+  position: relative;
+  z-index: 11;
+  overflow: hidden;
+  background: var(--acido);
+  color: #0b0b0b;
+  border-block: 2px solid #0b0b0b;
+  font: 20px/1 var(--pixel);
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+.marquesina:empty { display: none; }
+.marquesina-pista { display: flex; width: max-content; animation: marquesina 48s linear infinite; }
+.marquesina-grupo { display: flex; align-items: center; gap: 1.1em; padding-right: 1.1em; white-space: nowrap; }
+.marquesina-grupo b { color: var(--rojo); font-weight: 400; }
+.marquesina:hover .marquesina-pista { animation-play-state: paused; }
+@keyframes marquesina { to { transform: translateX(-50%); } }
+
+/* --------------------------------------------------------------------------
+   Navegación: botones con sombra dura de los 2000
+   -------------------------------------------------------------------------- */
+.localidades a { transition: transform .08s, box-shadow .08s; }
+.localidades a:is(:hover, :focus-visible) {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 #0b0b0b;
+  color: var(--acido);
+}
+
+/* --------------------------------------------------------------------------
+   Títulos con interferencia breve (una vez cada pocos segundos, nunca parpadeo)
+   -------------------------------------------------------------------------- */
+.titular h2, .desc-evento h1 { animation: interferencia 6s steps(1) infinite; }
+.seccion:nth-of-type(2n) .titular h2 { animation-delay: -2.2s; }
+.seccion:nth-of-type(3n) .titular h2 { animation-delay: -4.1s; }
+@keyframes interferencia {
+  0%, 93%, 100% { text-shadow: none; transform: none; }
+  94% { text-shadow: -3px 0 var(--cian), 3px 0 var(--magenta); transform: translateX(2px); }
+  96% { text-shadow: 3px 0 var(--cian), -3px 0 var(--magenta); transform: skewX(-8deg); }
+  98% { text-shadow: -1px 0 var(--acido); transform: translateX(-1px); }
+}
+.linea-rayas {
+  background: repeating-linear-gradient(120deg, transparent 0 4px, #6d6b63 4px 5px, transparent 5px 9px);
+}
+
+/* --------------------------------------------------------------------------
+   Ventanas al estilo de un escritorio Y2K
+   -------------------------------------------------------------------------- */
+.ventana {
+  position: relative;
+  border: 2px solid var(--hueso);
+  background: #0d0d0d;
+  box-shadow: 7px 7px 0 var(--rojo), 7px 7px 0 2px #0b0b0b;
+}
+.ventana-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 34px;
+  padding: 4px 6px 4px 10px;
+  background: linear-gradient(90deg, #0b0b0b 0%, #5a0d0a 55%, var(--rojo) 100%);
+  color: var(--hueso);
+  font: 20px/1 var(--pixel);
+  border-bottom: 2px solid var(--hueso);
+}
+.ventana-barra span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ventana-barra i { display: flex; gap: 4px; font-style: normal; flex: none; }
+.ventana-barra b {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  background: var(--hueso);
+  color: #0b0b0b;
+  font: 400 16px/1 var(--mono);
+  border: 1px solid #0b0b0b;
+  box-shadow: inset -2px -2px 0 #8d8b84, inset 2px 2px 0 #fff;
+}
+.ventana-cuerpo { position: relative; }
+
+.ventana-manifiesto { max-width: 55rem; margin-inline: auto; }
+.ventana-manifiesto .manifiesto-texto { margin: 0; max-width: none; }
+.ventana-radio .equipo { border: 0; }
+.ventana-filtros { margin-bottom: 1.9rem; }
+.ventana-filtros .filtros { border: 0; margin: 0; }
+
+/* --------------------------------------------------------------------------
+   Stickers recortados de las marcas del colectivo
+   -------------------------------------------------------------------------- */
+.sticker {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0 transparent);
+  animation: flotar 7s ease-in-out infinite alternate;
+}
+@keyframes flotar {
+  from { transform: rotate(var(--giro, -4deg)) translateY(0); }
+  to { transform: rotate(calc(var(--giro, -4deg) * -1)) translateY(-8px); }
+}
+.stickers-portada { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.sticker-1 { left: 4%; top: 10%; width: clamp(80px, 12vw, 190px); --giro: -7deg; }
+.sticker-2 { right: 5%; top: 9%; width: clamp(70px, 9vw, 150px); --giro: 6deg; animation-duration: 5.5s; }
+.sticker-3 { right: 6%; bottom: 9%; width: clamp(130px, 15vw, 250px); --giro: -3deg; animation-duration: 8s; }
+.gif-estrella { position: absolute; width: 48px; height: 48px; pointer-events: none; }
+.stickers-portada .e-1 { left: 20%; bottom: 14%; }
+.stickers-portada .e-2 { right: 23%; top: 40%; width: 36px; height: 36px; }
+.banner-arte .gif-estrella { right: 4%; top: 2%; }
+
+.manifiesto { position: relative; }
+.sticker-manifiesto {
+  right: calc(50% - 27.5rem - 8.4rem);
+  top: 7rem;
+  width: clamp(78px, 9vw, 140px);
+  z-index: 2;
+  --giro: 9deg;
+}
+
+/* --------------------------------------------------------------------------
+   Cartelera: la próxima fecha manda
+   -------------------------------------------------------------------------- */
+.ticket { position: relative; }
+.ticket-destacado { box-shadow: 7px 7px 0 var(--rojo); outline: 2px solid #0b0b0b; }
+.sello-proxima {
+  position: absolute;
+  z-index: 2;
+  top: -15px;
+  right: 14px;
+  width: 124px;
+  height: 34px;
+  transform: rotate(3deg);
+  pointer-events: none;
+}
+.corte-cartelera { font: 20px/1.2 var(--pixel); letter-spacing: 0; }
+.eventos-proximos > .corte-cartelera { font-size: 20px; }
+details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
+.boton.rojo { box-shadow: 4px 4px 0 #0b0b0b; transition: transform .08s, box-shadow .08s; }
+.boton.rojo:is(:hover, :focus-visible) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #0b0b0b; }
+
+/* --------------------------------------------------------------------------
+   Explorar: carpetas del disco C:
+   -------------------------------------------------------------------------- */
+.portal-ruta { display: block; margin-bottom: .35rem; font: 700 .7rem/1.2 var(--mono); color: var(--acido); letter-spacing: .02em; }
+.portal-card { transition: transform .12s; }
+.portal-card:is(:hover, :focus-visible) { transform: rotate(-1.2deg) translateY(-4px); }
+.portal-card:nth-child(2n):is(:hover, :focus-visible) { transform: rotate(1.2deg) translateY(-4px); }
+.portales .portal-card:is(:hover, :focus-visible) .portal-ruta { color: #0b0b0b; }
+.portales .portal-txt { box-shadow: 5px 5px 0 #0b0b0b; }
+
+/* Archivo: los afiches se inclinan al pasar el mouse, como pegados en un muro */
+.afiche-card { transition: transform .12s, box-shadow .12s; }
+.afiche-card:is(:hover, :focus-visible) { transform: rotate(-1.4deg) scale(1.02); box-shadow: 7px 7px 0 var(--rojo); z-index: 1; position: relative; }
+.afiche-card:nth-child(2n):is(:hover, :focus-visible) { transform: rotate(1.4deg) scale(1.02); }
+.cuenta { font: 20px/1 var(--pixel); color: var(--acido); }
+
+/* --------------------------------------------------------------------------
+   Contacto y proyectos
+   -------------------------------------------------------------------------- */
+.contacto-enlaces { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.contacto-enlace { transition: transform .08s, box-shadow .08s; }
+.contacto-enlace:is(:hover, :focus-visible) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--rojo); }
+.contacto-subtitulo { margin: 1.6rem 0 .8rem; font: 20px/1 var(--pixel); color: var(--acido); text-align: center; }
+.contacto-enlaces.secundarios .contacto-enlace strong { font-size: clamp(1rem, 1.4vw, 1.25rem); }
+
+/* --------------------------------------------------------------------------
+   Radio
+   -------------------------------------------------------------------------- */
+.descarga-programa { margin-top: 1.25rem; display: grid; gap: .5rem; justify-items: start; }
+.canal-youtube { margin-top: 1.25rem; }
+
+/* --------------------------------------------------------------------------
+   Secciones en obra (Editorial Laucha y Habla Basura)
+   -------------------------------------------------------------------------- */
+.en-obra .cinta-obra {
+  height: 40px;
+  background: url("../assets/decoracion/en-obra.gif") repeat-x left center / auto 40px;
+  border-block: 2px solid #0b0b0b;
+}
+.obra-contenido {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+.obra-gif { width: clamp(96px, 14vw, 150px); height: auto; flex: none; }
+.obra-contenido h2 { font: 30px/1 var(--pixel); color: var(--amarillo); letter-spacing: 0; margin-bottom: .6rem; }
+.obra-contenido p { max-width: 52ch; }
+.obra-contenido a { color: var(--acido); }
+
+/* --------------------------------------------------------------------------
+   Pie con botones de 88×31
+   -------------------------------------------------------------------------- */
+.pie-interior { align-items: center; }
+.pie-gif { width: 75px; height: 75px; margin-left: auto; }
+.botones-88 { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 1.5rem; }
+.botones-88 img { width: 88px; height: 31px; display: block; }
+.botones-88 a { transition: transform .08s; }
+.botones-88 a:is(:hover, :focus-visible) { transform: translateY(-2px); }
+
+/* --------------------------------------------------------------------------
+   Botón de sonido
+   -------------------------------------------------------------------------- */
+.boton-sonido {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  z-index: 60;
+  padding: 7px 10px 6px;
+  border: 2px solid var(--acido);
+  background: #0b0b0b;
+  color: var(--acido);
+  font: 20px/1 var(--pixel);
+  box-shadow: 3px 3px 0 var(--rojo);
+}
+.boton-sonido[aria-pressed="false"] { color: #9d9a92; border-color: #6c6a64; box-shadow: 3px 3px 0 #333; }
+
+/* Aviso cuando los datos no cargan */
+.aviso-datos {
+  margin: 1rem var(--margen);
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--amarillo);
+  background: #1d1a0a;
+  color: var(--amarillo);
+  font: 700 .95rem/1.5 var(--mono);
+}
+
+/* Página 404 */
+.pagina-404 main { min-height: 100vh; display: grid; place-items: center; }
+.error-404 { max-width: 40rem; width: 100%; }
+.error-404 .ventana-cuerpo { display: flex; gap: 1.5rem; align-items: center; padding: 2rem; }
+.error-404 h1 { font: 60px/1 var(--pixel); color: var(--rojo); letter-spacing: 0; margin-bottom: .6rem; }
+.error-404 p + p { margin-top: 1rem; }
+.acciones-404 { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* --------------------------------------------------------------------------
+   Pantallas chicas
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .sticker-manifiesto { right: .4rem; top: auto; bottom: 9rem; width: 92px; }
+}
+
+@media (max-width: 760px) {
+  .marquesina { height: 30px; }
+  .sticker-3, .stickers-portada .e-2 { display: none; }
+  .sticker-1 { left: 2%; top: 4%; width: 70px; }
+  .sticker-2 { right: 2%; top: auto; bottom: 18%; width: 62px; }
+  .stickers-portada .e-1 { left: auto; right: 6%; top: 6%; bottom: auto; width: 34px; height: 34px; }
+  .sticker-manifiesto { display: none; }
+  .ventana { box-shadow: 5px 5px 0 var(--rojo); }
+  .obra-contenido { flex-direction: column; text-align: center; }
+  .error-404 .ventana-cuerpo { flex-direction: column; text-align: center; }
+  .acciones-404 { justify-content: center; }
+  .pie-gif { width: 56px; height: 56px; }
+  .sello-proxima { right: 6px; width: 100px; height: 27px; top: -12px; }
+  .boton-sonido { font-size: 16px; padding: 6px 8px 5px; }
+  body { padding-bottom: 44px; }
+}
+
+/* --------------------------------------------------------------------------
+   Movimiento reducido: todo queda quieto y los gifs animados se ocultan
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .marquesina-pista, .sticker, .titular h2, .desc-evento h1 { animation: none; }
+  .gif-estrella, .sello-proxima, .pie-gif, .obra-gif { display: none; }
+  .en-obra .cinta-obra { background: repeating-linear-gradient(-55deg, var(--amarillo) 0 14px, #0b0b0b 14px 28px); }
+  .localidades a, .portal-card, .afiche-card, .contacto-enlace, .boton.rojo, .botones-88 a { transition: none; transform: none !important; }
+}
