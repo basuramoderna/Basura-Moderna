@@ -98,8 +98,8 @@ const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
 
 // Estática de tele vieja hecha con código (no descarga ningún video) y zapping entre canales.
 // Sin canales: estática oscura continua. Con canales (Panel → Ajustes del sitio → Canales del banner):
-// cada video se ve unos segundos y entre uno y otro hay un segundo de nieve, como haciendo zapping.
-const ZAPPING = { video: 2500, nieve: 1000 };
+// cada video se ve completo, en orden, y entre uno y otro hay nieve de duración al azar, como haciendo zapping.
+const ZAPPING = { nieveMinima: 1600, nieveMaxima: 2500 };
 
 function texturasDeRuido(cantidad, media, desvio, lado = 256) {
   return Array.from({ length: cantidad }, () => {
@@ -135,8 +135,20 @@ function iniciarPantalla(pantalla, canales) {
     lienzo.width = Math.max(1, pantalla.clientWidth);
     lienzo.height = Math.max(1, pantalla.clientHeight);
   }
+  // Sobre el video, la estática sube y baja de intensidad y a veces la imagen «salta», como una tele vieja.
+  let intensidad = .25;
+  let salto = 0;
+  function variarEstatica() {
+    if (!pantalla.classList.contains("en-video")) { lienzo.style.opacity = ""; return; }
+    intensidad += (Math.random() - .5) * .07;
+    intensidad = Math.min(.42, Math.max(.14, intensidad));
+    if (salto > 0) salto--;
+    else if (Math.random() < .03) salto = 2 + Math.floor(Math.random() * 3);
+    lienzo.style.opacity = (salto ? Math.min(.62, intensidad + .25) : intensidad).toFixed(2);
+  }
   function dibujar(ahora) {
     const patrones = modo === "nieve" ? nieve : oscura;
+    variarEstatica();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const x = Math.random() * 256, y = Math.random() * 256;
     ctx.translate(-x, -y);
@@ -155,6 +167,13 @@ function iniciarPantalla(pantalla, canales) {
       ctx.fillRect(0, franja, lienzo.width, alto * .25);
       ctx.fillStyle = "rgba(255,255,255,.18)";
       for (let i = 0; i < 4; i++) ctx.fillRect(0, Math.random() * alto, lienzo.width, 1 + Math.random() * 2);
+    } else if (salto) {
+      // Durante un salto: líneas sueltas y una franja que se corre.
+      const alto = lienzo.height;
+      ctx.fillStyle = "rgba(255,255,255,.35)";
+      for (let i = 0; i < 3; i++) ctx.fillRect(0, Math.random() * alto, lienzo.width, 1 + Math.random() * 3);
+      ctx.fillStyle = "rgba(255,255,255,.12)";
+      ctx.fillRect(0, Math.random() * alto, lienzo.width, alto * (.04 + Math.random() * .08));
     }
   }
   function bucle(ahora) {
@@ -205,7 +224,9 @@ function iniciarPantalla(pantalla, canales) {
     if (v.readyState >= 1) v.currentTime = inicio;
     else v.addEventListener("loadedmetadata", () => { v.currentTime = inicio; }, { once: true });
   }
+  let sesion = 0;
   function hacerNieve() {
+    sesion++;
     modo = "nieve";
     pantalla.classList.remove("en-video");
     reproductores.forEach(v => v.pause());
@@ -213,7 +234,8 @@ function iniciarPantalla(pantalla, canales) {
     rotulo.textContent = "CH " + String(indice + 1).padStart(2, "0");
     const siguiente = reproductores[turno];
     preparar(siguiente, lista[indice]);
-    reloj = setTimeout(() => mostrarCanal(siguiente), ZAPPING.nieve);
+    const duracion = ZAPPING.nieveMinima + Math.random() * (ZAPPING.nieveMaxima - ZAPPING.nieveMinima);
+    reloj = setTimeout(() => mostrarCanal(siguiente), duracion);
   }
   function mostrarCanal(v, intentos = 0) {
     if (v.readyState < 3 && intentos < 4) {  // si aún no carga, un poco más de nieve
@@ -227,11 +249,17 @@ function iniciarPantalla(pantalla, canales) {
     pantalla.classList.add("en-video");
     turno = 1 - turno;
     preparar(reproductores[turno], lista[(indice + 1) % lista.length]);
-    reloj = setTimeout(hacerNieve, ZAPPING.video);
+    // El canal se ve completo: pasa a la nieve cuando el video termina (con un plazo de seguridad por si no avisa).
+    const estaSesion = sesion;
+    const terminar = () => { if (estaSesion === sesion) { clearTimeout(reloj); hacerNieve(); } };
+    v.addEventListener("ended", terminar, { once: true });
+    const largo = isFinite(v.duration) ? v.duration - (v.currentTime || 0) : 4;
+    reloj = setTimeout(terminar, (largo + 1) * 1000);
   }
   function controlarZapping() {
     if (!reproductores.length) return;
     clearTimeout(reloj);
+    sesion++;
     if (movimientoReducido.matches || !visible || document.hidden) {
       reproductores.forEach(v => v.pause());
       pantalla.classList.remove("en-video");
@@ -269,20 +297,52 @@ function conTachados(frase) {
 }
 
 // Marquesina con las frases de data/sitio.json y, en el inicio, la próxima fecha.
+// Las frases salen en orden al azar en cada visita, sin repetir la misma dos veces seguidas.
+// La próxima fecha (en el inicio) abre cada vuelta de frases.
+function barajar(lista) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+function ordenDeFrases(frases, extra) {
+  const orden = [];
+  const vueltas = frases.length > 1 ? 3 : 1;
+  for (let v = 0; v < vueltas; v++) {
+    const vuelta = barajar(frases);
+    // Que la vuelta no empiece con la misma frase con que terminó la anterior.
+    if (!extra.length && orden.length && vuelta.length > 1 && vuelta[0] === orden[orden.length - 1]) {
+      [vuelta[0], vuelta[1]] = [vuelta[1], vuelta[0]];
+    }
+    orden.push(...extra, ...vuelta);
+  }
+  // La marquesina da la vuelta completa: la última frase tampoco puede ser igual a la primera.
+  if (orden.length > 2 && orden[orden.length - 1] === orden[0]) {
+    [orden[orden.length - 1], orden[orden.length - 2]] = [orden[orden.length - 2], orden[orden.length - 1]];
+  }
+  return orden;
+}
 function iniciarMarquesina(sitio, extra = []) {
   const caja = document.querySelector(".marquesina");
   if (!caja) return;
-  const frases = [...extra, ...(sitio.marquesina || [])].filter(Boolean);
-  if (!frases.length) { caja.hidden = true; return; }
+  const frases = (sitio.marquesina || []).filter(Boolean);
+  extra = extra.filter(Boolean);
+  if (!frases.length && !extra.length) { caja.hidden = true; return; }
+  const orden = ordenDeFrases(frases, extra);
   const pista = nodo("div", "marquesina-pista");
   for (let copia = 0; copia < 2; copia++) {
     const grupo = nodo("div", "marquesina-grupo");
-    for (const frase of frases) {
+    for (const frase of orden) {
       grupo.append(conTachados(frase), nodo("b", "", "★"));
     }
     pista.append(grupo);
   }
   caja.replaceChildren(pista);
+  // Velocidad pareja aunque cambie el largo del texto: unos 60 píxeles por segundo.
+  const ancho = pista.firstElementChild.getBoundingClientRect().width;
+  if (ancho) pista.style.animationDuration = Math.round(ancho / 60) + "s";
 }
 
 // Sonidos de interfaz sintetizados en el navegador: no hay archivos de audio que descargar.
@@ -395,7 +455,9 @@ const sonido = (() => {
       if (!silenciado) blip();
     });
     pintar();
-    (document.querySelector(".lugar-sonido") || document.body).append(boton);
+    const fila = document.querySelector(".botones-88");
+    if (fila) fila.prepend(boton);  // primero en la fila de botones del pie
+    else document.body.append(boton);
     document.addEventListener("pointerdown", e => {
       if (e.target.closest("a,button,summary,select,label,.ampliar") && !e.target.closest(".boton-sonido")) clic();
       else ctx();
@@ -496,9 +558,9 @@ function sembrarEstrellasEnBanners() {
   document.querySelectorAll(".portada, .cab-seccion").forEach(banner => {
     const capa = nodo("div", "capa-estrellas");
     capa.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 4; i++) {
       const izquierda = i % 2 === 0;
-      const enBorde = i < 9;  // nueve pegadas a los bordes, tres sueltas arriba o abajo
+      const enBorde = i < 3;  // tres pegadas a los bordes, una suelta arriba o abajo
       const x = enBorde ? (izquierda ? .6 + azar() * 3 : 96.4 + azar() * 3) : 40 + azar() * 20;
       const y = enBorde ? 3 + azar() * 88 : (azar() < .5 ? 2 + azar() * 7 : 88 + azar() * 7);
       estrellaEn(capa, azar, x, y, 14 + Math.round(azar() * 46));
@@ -511,7 +573,7 @@ function sembrarEstrellasEnCostados() {
   const azar = azarFijo(location.pathname + "costados");
   const capa = nodo("div", "estrellas-costados");
   capa.setAttribute("aria-hidden", "true");
-  const cantidad = Math.max(6, Math.min(48, Math.round(document.body.scrollHeight / 380)));
+  const cantidad = Math.max(2, Math.min(14, Math.round(document.body.scrollHeight / 1200)));
   for (let i = 0; i < cantidad; i++) {
     const izquierda = i % 2 === 0;
     const x = izquierda ? .3 + azar() * 2.6 : 96.8 + azar() * 2.6;

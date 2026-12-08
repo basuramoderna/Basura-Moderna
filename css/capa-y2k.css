@@ -254,10 +254,14 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
 /* --------------------------------------------------------------------------
    Pie con botones de 88×31
    -------------------------------------------------------------------------- */
-.pie-interior { align-items: center; }
-.pie-gif { width: 75px; height: 75px; margin-left: auto; }
+/* Pie compacto */
+.pie { margin-top: 20px; }
+.pie-interior { align-items: center; padding-block: 14px 10px; gap: 20px; }
+.pie-marca img { width: 110px; height: auto; }
+.pie-gif { width: 48px; height: 48px; margin-left: auto; }
 /* Botones de 88×31 a 1,5 veces su tamaño, en una sola fila: primero los que llevan a algún lado */
-.botones-88 { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 1.2rem; }
+.botones-88 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 16px; }
+.botones-88 .boton-sonido { width: 132px; aspect-ratio: 88 / 31; padding: 0; font-size: 17px; box-shadow: none; }
 .botones-88 > * { display: block; }
 .botones-88 img { width: 132px; height: auto; aspect-ratio: 88 / 31; display: block; }
 .botones-88 a { transition: transform .08s; }
@@ -266,8 +270,7 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
 /* --------------------------------------------------------------------------
    Botón de sonido
    -------------------------------------------------------------------------- */
-/* Botón de sonido, en el pie de página */
-.lugar-sonido { padding-bottom: 1.8rem; }
+/* Botón de sonido: el primero de la fila de botones del pie, del mismo tamaño que ellos */
 .boton-sonido {
   padding: 7px 10px 6px;
   border: 2px solid var(--acido);
@@ -316,9 +319,9 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
   .obra-contenido { flex-direction: column; text-align: center; }
   .error-404 .ventana-cuerpo { flex-direction: column; text-align: center; }
   .acciones-404 { justify-content: center; }
-  .pie-gif { width: 56px; height: 56px; }
+  .pie-gif { display: none; }
+  .botones-88 .boton-sonido { width: 100%; font-size: 11px; white-space: nowrap; }
   .sello-proxima { right: 6px; width: 100px; height: 27px; top: -12px; }
-  .boton-sonido { font-size: 16px; padding: 6px 8px 5px; }
 }
 
 /* --------------------------------------------------------------------------

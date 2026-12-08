@@ -1,4 +1,4 @@
-# Basura Moderna — versión 4.1
+# Basura Moderna — versión 4.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -93,20 +93,23 @@ La imagen que aparece al compartir enlaces en WhatsApp o Instagram es `assets/co
 
 ## Banners: estática y zapping
 
-La estática de los banners se dibuja con código en el navegador: no se descarga ningún video. Si en **Panel → Ajustes del sitio → Canales del banner** se cargan videos, los banners hacen zapping como una tele vieja: cada video se ve 2,5 segundos, entre uno y otro hay un segundo de nieve con el número de canal (CH 01, CH 02…), y la lista se repite en bucle. Con la lista vacía, se ve solo la estática.
+La estática de los banners se dibuja con código en el navegador. Los videos de **Panel → Ajustes del sitio → Canales del banner** se reproducen en todos los banners, en el orden de la lista: cada uno se ve **completo**, y entre uno y otro hay entre 1,6 y 2,5 segundos de nieve (al azar) con el número de canal. Sobre el video, la estática sube y baja de intensidad y a veces la imagen «salta», como en una tele vieja. Con la lista vacía, se ve solo la estática.
 
-Recomendaciones para los videos:
+Hoy hay cinco canales: `assets/videos/canal-1.mp4` a `canal-5.mp4`.
 
-- Entre 5 y 6 clips, en MP4, **sin sonido**, de unos 3 a 5 segundos y **menos de 1,5 MB** cada uno. Cada visita los descarga, así que el peso importa en el celular.
-- Con el campo **Segundo desde el que se reproduce** se elige qué parte del video se ve.
-- Usen material propio (registros de tocatas, por ejemplo) o con permiso de quien lo grabó.
-- Los tiempos se cambian en `js/comun.js`, en la línea `const ZAPPING = { video: 2500, nieve: 1000 };` (en milisegundos).
+Para agregar o reemplazar videos:
+
+- **MP4 con H.264**, sin audio, en **1280 × 426 px** o 1920 × 640 (proporción 3:1). No usen H.265/HEVC (el formato por defecto de muchos celulares y editores): Firefox y muchos computadores con Windows no lo reproducen.
+- Que pese **menos de 500 KB** por clip. Los cinco actuales suman 1,3 MB.
+- Ya oscurecidos: van de fondo, detrás del logo y el texto.
+- Lo importante, al centro: en pantallas más angostas se recortan los costados.
+- La duración de la nieve se cambia en `js/comun.js`: `const ZAPPING = { nieveMinima: 1600, nieveMaxima: 2500 };` (en milisegundos).
 
 Para ahorrar batería y datos, el zapping se detiene cuando el banner no está a la vista, cuando la pestaña está en segundo plano, cuando el teléfono tiene activado el ahorro de datos y con «reducir movimiento».
 
 ## Marquesina
 
-Las frases se editan en Panel → Ajustes del sitio. Escribe `~~así~~` para que una palabra salga tachada en rojo.
+Las frases se editan en Panel → Ajustes del sitio. Salen en orden al azar en cada visita, sin repetir la misma dos veces seguidas; en el inicio, la próxima fecha abre cada vuelta. Escribe `~~así~~` para que una palabra salga tachada en rojo.
 
 ## Títulos de sección
 
@@ -114,7 +117,7 @@ Los títulos de sección se escriben en los `.html` y el sitio los arma solo con
 
 ## Sonidos
 
-Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Al hacer clic suena al azar un blip 8-bit, un scratch de disco o un golpe de bajo digital; al pasar el mouse, estática. Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido» del pie de página; la elección queda guardada solo en el navegador de cada persona.
+Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Al hacer clic suena al azar un blip 8-bit, un scratch de disco o un golpe de bajo digital; al pasar el mouse, estática. Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido», el primero de la fila de botones del pie; la elección queda guardada solo en el navegador de cada persona.
 
 ## Accesibilidad y movimiento
 
@@ -134,6 +137,15 @@ El panel sigue funcionando igual con dominio propio, porque edita el repositorio
 ## Fuentes y licencias
 
 Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu) y Basura Pixel, una fuente original creada para el colectivo.
+
+## Cambios respecto a la 4.1
+
+- Cinco videos en el zapping de todos los banners (comprimidos de 9 MB a 1,3 MB, pasados a H.264 y oscurecidos): video completo, nieve al azar de 1,6 a 2,5 s, en orden.
+- Estática que varía sobre el video.
+- Muchas menos estrellas.
+- Marquesina en orden al azar.
+- Pie más bajo, con el botón de sonido primero en la fila de botones.
+- Banners de sección con el nombre más grande, centrado y la descripción en negrita blanca, como la portada.
 
 ## Cambios respecto a la 3.3
 

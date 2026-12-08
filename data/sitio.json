@@ -13,5 +13,26 @@
     "No repliques la lógica de la industria",
     "Apañe entre artistas"
   ],
-  "canales": []
+  "canales": [
+    {
+      "video": "assets/videos/canal-1.mp4",
+      "desde": 0
+    },
+    {
+      "video": "assets/videos/canal-2.mp4",
+      "desde": 0
+    },
+    {
+      "video": "assets/videos/canal-3.mp4",
+      "desde": 0
+    },
+    {
+      "video": "assets/videos/canal-4.mp4",
+      "desde": 0
+    },
+    {
+      "video": "assets/videos/canal-5.mp4",
+      "desde": 0
+    }
+  ]
 }

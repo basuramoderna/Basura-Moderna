@@ -2774,8 +2774,12 @@ details.eventos-pasados > summary:is(:hover, :focus-visible), details.eventos-pa
    ========================================================================== */
 @media (min-width: 621px) {
   :root { --alto-banner: clamp(460px, 64vh, 640px); }
-  .cab-seccion .titulo-marca img { width: min(100%, 31rem); max-height: 9.5rem; }
-  .cab-seccion .descripcion-banner { font-size: clamp(1rem, 1.15vw, 1.12rem); }
+  /* Banners de sección con la misma proporción que la portada: nombre grande a la izquierda */
+  .interior-cab { grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); grid-template-rows: auto auto; align-content: center; gap: 1.1rem clamp(24px, 4vw, 70px); }
+  .banner-arte { align-self: center; width: min(100%, 560px); }
+  .cab-seccion .titulo-marca img { width: min(100%, 680px); max-height: 15rem; }
+  .cab-seccion .titulo-marca .recortes-banner { font-size: clamp(2.6rem, 5.6vw, 5rem); }
+  .cab-seccion .descripcion-banner { max-width: 44ch; color: #fff; font: 900 clamp(1.02rem, 1.35vw, 1.3rem)/1.32 var(--display); text-shadow: 2px 2px 0 #000; }
 }
 
 /* Portada: logo sin inclinación y texto del mismo ancho que el logo */
