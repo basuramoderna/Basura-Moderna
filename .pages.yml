@@ -15,6 +15,12 @@ media:
     output: assets/fotos
     extensions: [webp, jpg, jpeg, png]
     rename: safe
+  - name: videos
+    label: Videos del banner (zapping)
+    input: assets/videos
+    output: assets/videos
+    extensions: [mp4, webm]
+    rename: safe
   - name: audio
     label: Audio (demos de Warén FM)
     input: assets/audio
@@ -392,3 +398,21 @@ content:
         description: En el inicio se suma sola la próxima tocata. Escribe ~~así~~ para que una palabra salga tachada.
         type: string
         list: true
+      - name: canales
+        label: Canales del banner (zapping)
+        description: Videos cortos de fondo para los banners. Cada uno se ve 2,5 segundos y entre uno y otro hay un segundo de estática. Si la lista queda vacía, solo se ve estática. Usen material propio o con permiso.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.video}"
+        fields:
+          - name: video
+            label: Video (MP4, sin sonido, idealmente menos de 1,5 MB)
+            type: file
+            options:
+              media: videos
+          - name: desde
+            label: Segundo desde el que se reproduce
+            description: Para elegir qué parte del video se ve. Déjalo en 0 para empezar desde el inicio.
+            type: number

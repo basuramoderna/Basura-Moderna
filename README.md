@@ -1,4 +1,4 @@
-# Basura Moderna — versión 3.2
+# Basura Moderna — versión 3.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -50,7 +50,7 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 | Afichistas y sus redes | `data/afichistas.json` | Panel → Afichistas |
 | Warén FM: programas, rotación, videos | `data/radio.json` | Panel → Warén FM |
 | Editorial Laucha (y si se publica o no) | `data/editorial.json` | Panel → Editorial Laucha |
-| Frases de la marquesina y cantidad de fechas | `data/sitio.json` | Panel → Ajustes del sitio |
+| Frases de la marquesina, cantidad de fechas y canales del banner | `data/sitio.json` | Panel → Ajustes del sitio |
 | Textos fijos de cada página | archivos `.html` | VS Code |
 | Base: estructura, orden, legibilidad | `css/estilos.css` | VS Code |
 | Capa Y2K: fuentes, ventanas, stickers, movimiento | `css/capa-y2k.css` | VS Code |
@@ -84,11 +84,24 @@ Todo está en `assets/decoracion/`. Para cambiar una pieza, reemplaza el archivo
 - `sticker-*.webp`: stickers recortados de las marcas, con borde blanco.
 - `rata-baila.gif`, `estrella-gira.gif`, `proxima.gif`, `en-obra.gif`: gifs animados. Que ningún gif parpadee más de tres veces por segundo.
 - `cursor-flecha.png` y `cursor-mano.png`: cursores de 32×32 px o menos.
-- `boton-*.png`: botones de 88×31 px del pie.
+- `boton-*.png`: botones de 88×31 px del pie (se muestran al doble de tamaño, en dos filas de tres).
 - `fotocopia.webp` y `fotocopia-oscura.webp`: textura de tóner, clara y oscura.
 - `imperdible.webp`, `imperdible-2.webp`, `cinta.webp`, `cinta-amarilla.webp`: imperdibles y cinta adhesiva.
 
 La imagen que aparece al compartir enlaces en WhatsApp o Instagram es `assets/compartir.jpg` (1200×630 px).
+
+## Banners: estática y zapping
+
+La estática de los banners se dibuja con código en el navegador: no se descarga ningún video. Si en **Panel → Ajustes del sitio → Canales del banner** se cargan videos, los banners hacen zapping como una tele vieja: cada video se ve 2,5 segundos, entre uno y otro hay un segundo de nieve con el número de canal (CH 01, CH 02…), y la lista se repite en bucle. Con la lista vacía, se ve solo la estática.
+
+Recomendaciones para los videos:
+
+- Entre 5 y 6 clips, en MP4, **sin sonido**, de unos 3 a 5 segundos y **menos de 1,5 MB** cada uno. Cada visita los descarga, así que el peso importa en el celular.
+- Con el campo **Segundo desde el que se reproduce** se elige qué parte del video se ve.
+- Usen material propio (registros de tocatas, por ejemplo) o con permiso de quien lo grabó.
+- Los tiempos se cambian en `js/comun.js`, en la línea `const ZAPPING = { video: 2500, nieve: 1000 };` (en milisegundos).
+
+Para ahorrar batería y datos, el zapping se detiene cuando el banner no está a la vista, cuando la pestaña está en segundo plano, cuando el teléfono tiene activado el ahorro de datos y con «reducir movimiento».
 
 ## Marquesina
 
@@ -100,7 +113,7 @@ Los títulos de sección se escriben en los `.html` y el sitio los arma solo con
 
 ## Sonidos
 
-Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Al hacer clic suena al azar un blip 8-bit, un scratch de disco o un golpe de bajo digital; al pasar el mouse, estática. Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido» de la esquina inferior izquierda; la elección queda guardada solo en el navegador de cada persona.
+Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Al hacer clic suena al azar un blip 8-bit, un scratch de disco o un golpe de bajo digital; al pasar el mouse, estática. Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido» del pie de página; la elección queda guardada solo en el navegador de cada persona.
 
 ## Accesibilidad y movimiento
 
@@ -120,6 +133,15 @@ El panel sigue funcionando igual con dominio propio, porque edita el repositorio
 ## Fuentes y licencias
 
 Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu) y Basura Pixel, una fuente original creada para el colectivo.
+
+## Cambios respecto a la 3.2
+
+- La barra roja de navegación va arriba, bajo «Colectivo artístico Basura Moderna», en todas las páginas. Bajo cada banner queda solo la marquesina amarilla.
+- Portada nueva: logo en letras a la izquierda con un texto introductorio, la rata a la derecha y un banner más alto.
+- La estática se hace con código y los banners están listos para el zapping de videos (`canales` en `data/sitio.json`). Se eliminaron `assets/videos/estatica-fina.webm` y `estatica-fina.mp4`.
+- Archivo de tocatas con cuatro afiches por fila en pantallas anchas.
+- En la ficha, el afiche abre en una pestaña nueva en tamaño completo.
+- Botón de sonido en el pie; botones del pie más grandes, en dos filas, con uno nuevo de D.I.Y. y antifascismo (`boton-diy-antifascismo.png`).
 
 ## Cambios respecto a la 3.1
 

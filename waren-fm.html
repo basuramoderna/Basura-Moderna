@@ -30,8 +30,21 @@
   <body class="pagina-radio">
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
+    <header class="franja-localidades">
+      <nav class="localidades" aria-label="Principal">
+        <a href="index.html"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
+        <i aria-hidden="true"></i>
+        <a href="colectivo.html"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
+        <i aria-hidden="true"></i>
+        <a href="waren-fm.html" aria-current="page"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
+        <i aria-hidden="true"></i>
+        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
+        <i aria-hidden="true"></i>
+        <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
+      </nav>
+    </header>
     <section class="cab-seccion banner">
-      <video class="video-fondo" muted playsinline loop preload="metadata" src="assets/videos/estatica-fina.webm" data-respaldo="assets/videos/estatica-fina.mp4" aria-hidden="true"></video>
+      <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas><span class="canal-numero"></span></div>
       <div class="ancho interior-cab">
         <div class="nombre-banner">
           <p class="rotulo"><span class="estrella" aria-hidden="true"></span> Radio digital</p>
@@ -53,19 +66,6 @@
         </div>
       </div>
     </section>
-    <header class="franja-localidades">
-      <nav class="localidades" aria-label="Principal">
-        <a href="index.html"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
-        <i aria-hidden="true"></i>
-        <a href="colectivo.html"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
-        <i aria-hidden="true"></i>
-        <a href="waren-fm.html" aria-current="page"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
-        <i aria-hidden="true"></i>
-        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
-        <i aria-hidden="true"></i>
-        <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
-      </nav>
-    </header>
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <section class="ancho seccion" id="reproductor">
@@ -105,7 +105,9 @@
         <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
         <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
         <img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31">
+        <img src="assets/decoracion/boton-diy-antifascismo.png" alt="D.I.Y. y antifascismo" width="88" height="31">
       </div>
+      <div class="ancho lugar-sonido"></div>
     </footer>
   </body>
 </html>

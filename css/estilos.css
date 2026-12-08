@@ -2681,3 +2681,89 @@ details.eventos-pasados > summary:is(:hover, :focus-visible), details.eventos-pa
 @media (prefers-reduced-motion: reduce) {
   .galeria-inicio .grupo-fotos[aria-hidden] { display: none; }
 }
+
+/* ==========================================================================
+   Versión 3.3: navegación arriba, portada horizontal, estática hecha con
+   código, archivo en cuatro columnas y afiche que abre en pestaña nueva.
+   ========================================================================== */
+
+/* Pantalla de los banners: estática en un canvas y, si hay canales, videos con zapping */
+.pantalla-fondo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: #141414; }
+.pantalla-fondo canvas, .pantalla-fondo video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pantalla-fondo video { object-fit: cover; opacity: 0; filter: saturate(.85) contrast(1.08); }
+.pantalla-fondo video.al-aire { opacity: 1; }
+.pantalla-fondo.en-video canvas { opacity: .3; mix-blend-mode: screen; }
+.pantalla-fondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 10, .82), rgba(10, 10, 10, .48) 58%, rgba(10, 10, 10, .66));
+}
+.pantalla-fondo.con-canales::after { opacity: 1; }
+.canal-numero {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 18px;
+  font: 30px/1 "Basura Pixel", monospace;
+  color: var(--acido, #c6ff1a);
+  text-shadow: 2px 2px 0 #000;
+  opacity: 0;
+}
+.pantalla-fondo:not(.en-video) .canal-numero { opacity: 1; }
+
+/* Portada: logo en letras a la izquierda, la rata a la derecha */
+.portada.portada-zapping { display: flex; align-items: center; height: auto; min-height: clamp(460px, 64vh, 640px); }
+.portada-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 70px);
+  padding-block: clamp(36px, 5vw, 72px);
+}
+.portada-texto { position: relative; z-index: 2; }
+.logo-portada { margin: 0; }
+.logo-portada img {
+  display: block;
+  width: min(100%, 720px);
+  height: auto;
+  transform: rotate(-2deg);
+  filter: drop-shadow(4px 4px 0 var(--rojo)) drop-shadow(3px 5px 0 #090909);
+}
+.intro-portada {
+  margin-top: clamp(20px, 2.6vw, 34px);
+  max-width: 34ch;
+  color: #fff;
+  font: italic 900 clamp(1.1rem, 1.8vw, 1.62rem)/1.28 var(--display);
+  text-shadow: 2px 2px 0 #000;
+}
+.raton-portada { position: relative; justify-self: center; }
+.raton-portada > img:first-child {
+  display: block;
+  width: clamp(240px, 29vw, 430px);
+  height: auto;
+  filter: drop-shadow(4px 6px 0 #090909);
+}
+
+/* Archivo: cuatro afiches por fila en pantallas anchas */
+@media (min-width: 951px) {
+  .muro { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
+  .afiche-pie h3 { font-size: clamp(1.05rem, 1.35vw, 1.3rem); }
+}
+
+/* Ficha: el afiche abre en pestaña nueva */
+.afiche-completo { display: block; background: #222; }
+.afiche-completo img { display: block; width: 100%; height: auto; }
+.pista-afiche { margin: 0; padding: 0 14px 12px; background: #050505; color: #b9b5ac; font: 700 .78rem/1.4 var(--mono); }
+
+@media (max-width: 760px) {
+  .portada.portada-zapping { min-height: 0; }
+  .portada-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; padding-block: 30px 34px; }
+  .logo-portada img { width: min(100%, 460px); margin-inline: auto; }
+  .intro-portada { margin-inline: auto; font-size: 1.08rem; }
+  .raton-portada { width: 170px; }
+  .raton-portada > img:first-child { width: 170px; }
+  .canal-numero { font-size: 22px; top: 10px; right: 12px; }
+}

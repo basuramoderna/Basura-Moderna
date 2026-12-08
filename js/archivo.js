@@ -140,8 +140,15 @@ function iniciarFicha(tocatas, afichistas) {
   const detalle = nodo("div", "detalle-evento");
   const figura = nodo("figure", "figura-afiche");
   if (evento.afiche) {
-    figura.append(visorDeImagen(evento.afiche, evento.alt || "Afiche de " + evento.titulo, "Ampliar afiche"));
+    // El afiche abre en una pestaña nueva, en su tamaño original.
+    const completo = enlace("", ruta(evento.afiche), "afiche-completo");
+    completo.target = "_blank";
+    completo.rel = "noopener";
+    completo.setAttribute("aria-label", "Ver el afiche de " + evento.titulo + " completo, en una pestaña nueva");
+    completo.append(imagen(evento.afiche, evento.alt || "Afiche de " + evento.titulo));
+    figura.append(completo);
     if (evento.afichista) figura.append(creditoAfiche(evento, afichistas));
+    figura.append(nodo("p", "pista-afiche", "Haz clic en el afiche para verlo completo."));
   } else figura.append(aficheTipografico(evento));
   const texto = nodo("div", "desc-evento");
   texto.append(nodo("h1", "", evento.titulo));

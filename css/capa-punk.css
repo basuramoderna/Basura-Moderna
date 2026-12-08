@@ -216,7 +216,8 @@
    Glitch y ruido digital más agresivos
    -------------------------------------------------------------------------- */
 /* Logos de los banners: cortes y corrimiento de color cada pocos segundos */
-.raton-portada img, .cab-seccion .titulo-marca img { animation: corte-digital 7s steps(1) infinite; }
+.raton-portada > img:first-child, .logo-portada, .cab-seccion .titulo-marca img { animation: corte-digital 7s steps(1) infinite; }
+.logo-portada { animation-delay: -3.6s; }
 .cab-seccion .titulo-marca img { animation-delay: -3s; }
 @keyframes corte-digital {
   0%, 88%, 100% { clip-path: none; transform: none; filter: drop-shadow(4px 6px 0 #090909); }
@@ -227,7 +228,7 @@
 }
 
 /* Barrido de señal rota que cruza el banner de vez en cuando */
-.portada-interior::before, .interior-cab::before {
+.portada-grid::before, .interior-cab::before {
   content: "";
   position: absolute;
   z-index: 3;
@@ -241,7 +242,7 @@
   opacity: .9;
   animation: barrido 9s linear infinite;
 }
-.portada-interior, .interior-cab { position: relative; }
+.interior-cab { position: relative; }
 @keyframes barrido {
   0% { top: -20%; }
   14% { top: 110%; }
@@ -278,6 +279,6 @@
    Movimiento reducido: cintas quietas, sin cortes ni barridos
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .cinta-titulo, .raton-portada img, .cab-seccion .titulo-marca img { animation: none; }
-  .portada-interior::before, .interior-cab::before { display: none; }
+  .cinta-titulo, .raton-portada > img:first-child, .logo-portada, .cab-seccion .titulo-marca img { animation: none; }
+  .portada-grid::before, .interior-cab::before { display: none; }
 }

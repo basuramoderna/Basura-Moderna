@@ -30,20 +30,6 @@
   <body class="pagina-inicio">
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
-    <section class="portada">
-      <video class="video-fondo" muted playsinline loop preload="metadata" src="assets/videos/estatica-fina.webm" data-respaldo="assets/videos/estatica-fina.mp4" aria-hidden="true"></video>
-      <div class="ancho portada-interior">
-        <h1 class="raton-portada"><img src="assets/marcas/bm-inicial.webp" width="850" height="850" alt="Basura Moderna"></h1>
-        <p class="bajada"><strong>Resistencia y autogestión desde la región de Valparaíso.</strong></p>
-      </div>
-      <div class="stickers-portada" aria-hidden="true">
-        <img class="sticker sticker-1" src="assets/decoracion/sticker-rata-waren.webp" alt="">
-        <img class="sticker sticker-2" src="assets/decoracion/sticker-laucha.webp" alt="">
-        <img class="sticker sticker-3" src="assets/decoracion/sticker-bm-letras.webp" alt="">
-        <img class="gif-estrella e-1" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
-        <img class="gif-estrella e-2" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
-      </div>
-    </section>
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
         <a href="index.html" aria-current="page"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
@@ -57,6 +43,22 @@
         <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
       </nav>
     </header>
+    <section class="portada portada-zapping">
+      <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas><span class="canal-numero"></span></div>
+      <div class="ancho portada-grid">
+        <div class="portada-texto">
+          <h1 class="logo-portada"><img src="assets/marcas/bm-letras-blanco.webp" width="1450" height="440" alt="Basura Moderna"></h1>
+          <p class="intro-portada">Colectivo artístico autogestionado de la región de Valparaíso, trabajándole al arte independiente desde 2022.</p>
+        </div>
+        <div class="raton-portada" aria-hidden="true">
+          <img src="assets/marcas/bm-inicial.webp" width="850" height="850" alt="">
+          <img class="sticker sticker-1" src="assets/decoracion/sticker-rata-waren.webp" alt="">
+          <img class="sticker sticker-2" src="assets/decoracion/sticker-laucha.webp" alt="">
+          <img class="gif-estrella e-1" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
+        </div>
+        <img class="gif-estrella e-2" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64" aria-hidden="true">
+      </div>
+    </section>
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <section class="ancho seccion cartelera" id="cartelera" aria-labelledby="cartelera-titulo">
@@ -212,7 +214,9 @@
         <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
         <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
         <img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31">
+        <img src="assets/decoracion/boton-diy-antifascismo.png" alt="D.I.Y. y antifascismo" width="88" height="31">
       </div>
+      <div class="ancho lugar-sonido"></div>
     </footer>
   </body>
 </html>

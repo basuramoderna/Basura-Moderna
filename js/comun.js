@@ -96,34 +96,164 @@ function aficheTipografico(evento) {
 
 const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
 
-// Estática de los banners. Si el navegador no lee WebM (iPhone antiguos), usa el MP4 de respaldo.
-function iniciarFondo() {
-  const video = document.querySelector(".video-fondo");
-  if (!video) return;
-  const respaldo = video.dataset.respaldo;
-  if (respaldo && !video.canPlayType('video/webm; codecs="vp9"')) video.src = respaldo;
-  const clips = [video.getAttribute("src"), ...(video.dataset.videos || "").split("|").filter(Boolean)];
-  let indice = 0;
-  video.loop = clips.length === 1;
-  function reproducir() {
-    if (movimientoReducido.matches) video.pause();
-    else video.play().catch(() => {});
-  }
-  video.addEventListener("ended", () => {
-    indice = (indice + 1) % clips.length;
-    video.src = clips[indice];
-    reproducir();
+// Estática de tele vieja hecha con código (no descarga ningún video) y zapping entre canales.
+// Sin canales: estática oscura continua. Con canales (Panel → Ajustes del sitio → Canales del banner):
+// cada video se ve unos segundos y entre uno y otro hay un segundo de nieve, como haciendo zapping.
+const ZAPPING = { video: 2500, nieve: 1000 };
+
+function texturasDeRuido(cantidad, media, desvio, lado = 256) {
+  return Array.from({ length: cantidad }, () => {
+    const lienzo = document.createElement("canvas");
+    lienzo.width = lienzo.height = lado;
+    const contexto = lienzo.getContext("2d");
+    const imagenRuido = contexto.createImageData(lado, lado);
+    const p = imagenRuido.data;
+    for (let i = 0; i < p.length; i += 4) {
+      // Dos valores al azar sumados dan un grano parejo, como la señal perdida de una tele.
+      const valor = media + (Math.random() + Math.random() - 1) * desvio * 2.45;
+      p[i] = p[i + 1] = p[i + 2] = valor;
+      p[i + 3] = 255;
+    }
+    contexto.putImageData(imagenRuido, 0, 0);
+    return lienzo;
   });
-  movimientoReducido.addEventListener("change", reproducir);
-  reproducir();
 }
 
-// Flechas laterales: no se cruzan con la barra de navegación pegada arriba.
+function iniciarPantalla(pantalla, canales) {
+  const lienzo = pantalla.querySelector("canvas");
+  const ctx = lienzo.getContext("2d", { alpha: false });
+  const rotulo = pantalla.querySelector(".canal-numero");
+  const oscura = texturasDeRuido(6, 28, 10).map(t => ctx.createPattern(t, "repeat"));
+  let nieve = null;
+  let modo = "estatica";
+  let visible = true;
+  let cuadro = 0;
+  let ultimo = 0;
+  let pedido = 0;
+
+  function medir() {
+    lienzo.width = Math.max(1, pantalla.clientWidth);
+    lienzo.height = Math.max(1, pantalla.clientHeight);
+  }
+  function dibujar(ahora) {
+    const patrones = modo === "nieve" ? nieve : oscura;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const x = Math.random() * 256, y = Math.random() * 256;
+    ctx.translate(-x, -y);
+    ctx.fillStyle = patrones[cuadro++ % patrones.length];
+    ctx.fillRect(x, y, lienzo.width, lienzo.height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (modo === "nieve") {
+      // Franja que baja y líneas sueltas: la imagen intenta engancharse.
+      const alto = lienzo.height;
+      const franja = ((ahora / 4) % (alto * 1.6)) - alto * .3;
+      const brillo = ctx.createLinearGradient(0, franja, 0, franja + alto * .25);
+      brillo.addColorStop(0, "rgba(255,255,255,0)");
+      brillo.addColorStop(.5, "rgba(255,255,255,.13)");
+      brillo.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = brillo;
+      ctx.fillRect(0, franja, lienzo.width, alto * .25);
+      ctx.fillStyle = "rgba(255,255,255,.18)";
+      for (let i = 0; i < 4; i++) ctx.fillRect(0, Math.random() * alto, lienzo.width, 1 + Math.random() * 2);
+    }
+  }
+  function bucle(ahora) {
+    pedido = requestAnimationFrame(bucle);
+    if (ahora - ultimo < 50) return;  // unos 20 cuadros por segundo, como la estática de antes
+    ultimo = ahora;
+    dibujar(ahora);
+  }
+  function encender() {
+    cancelAnimationFrame(pedido);
+    if (movimientoReducido.matches) { dibujar(0); return; }
+    if (visible && !document.hidden) pedido = requestAnimationFrame(bucle);
+  }
+  medir();
+  dibujar(0);
+  addEventListener("resize", () => { medir(); dibujar(0); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; encender(); controlarZapping(); }).observe(pantalla);
+  document.addEventListener("visibilitychange", () => { encender(); controlarZapping(); });
+  movimientoReducido.addEventListener("change", () => { encender(); controlarZapping(); });
+
+  // Zapping: dos reproductores que se turnan, para que el siguiente canal cargue durante la nieve.
+  const ahorro = navigator.connection && navigator.connection.saveData;
+  const lista = (canales || []).filter(c => c && c.video);
+  let reproductores = [];
+  let turno = 0;
+  let indice = -1;
+  let reloj = 0;
+  if (lista.length && !ahorro) {
+    nieve = texturasDeRuido(6, 105, 52).map(t => ctx.createPattern(t, "repeat"));
+    pantalla.classList.add("con-canales");
+    reproductores = [0, 1].map(() => {
+      const v = document.createElement("video");
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v.setAttribute("aria-hidden", "true");
+      v.className = "canal";
+      pantalla.prepend(v);
+      return v;
+    });
+  }
+  function preparar(v, canal) {
+    if (v.dataset.src !== canal.video) {
+      v.dataset.src = canal.video;
+      v.src = ruta(canal.video);
+    }
+    const inicio = Number(canal.desde) || 0;
+    if (v.readyState >= 1) v.currentTime = inicio;
+    else v.addEventListener("loadedmetadata", () => { v.currentTime = inicio; }, { once: true });
+  }
+  function hacerNieve() {
+    modo = "nieve";
+    pantalla.classList.remove("en-video");
+    reproductores.forEach(v => v.pause());
+    indice = (indice + 1) % lista.length;
+    rotulo.textContent = "CH " + String(indice + 1).padStart(2, "0");
+    const siguiente = reproductores[turno];
+    preparar(siguiente, lista[indice]);
+    reloj = setTimeout(() => mostrarCanal(siguiente), ZAPPING.nieve);
+  }
+  function mostrarCanal(v, intentos = 0) {
+    if (v.readyState < 3 && intentos < 4) {  // si aún no carga, un poco más de nieve
+      reloj = setTimeout(() => mostrarCanal(v, intentos + 1), 600);
+      return;
+    }
+    if (v.readyState < 2) { hacerNieve(); return; }  // canal que no carga: se salta
+    v.play().catch(() => {});
+    reproductores.forEach(r => r.classList.toggle("al-aire", r === v));
+    modo = "estatica";
+    pantalla.classList.add("en-video");
+    turno = 1 - turno;
+    preparar(reproductores[turno], lista[(indice + 1) % lista.length]);
+    reloj = setTimeout(hacerNieve, ZAPPING.video);
+  }
+  function controlarZapping() {
+    if (!reproductores.length) return;
+    clearTimeout(reloj);
+    if (movimientoReducido.matches || !visible || document.hidden) {
+      reproductores.forEach(v => v.pause());
+      pantalla.classList.remove("en-video");
+      modo = "estatica";
+      return;
+    }
+    hacerNieve();
+  }
+  encender();
+}
+
+function iniciarFondo(canales) {
+  document.querySelectorAll(".pantalla-fondo").forEach(p => iniciarPantalla(p, canales));
+}
+
+// Flechas laterales: aparecen bajo la marquesina amarilla y no se cruzan con el banner.
 function iniciarLaterales() {
-  const franja = document.querySelector(".franja-localidades");
+  const franja = document.querySelector(".marquesina") || document.querySelector(".franja-localidades");
   if (!franja) return;
   const separar = () => document.documentElement.style.setProperty("--borde-nav", (franja.getBoundingClientRect().bottom + 64) + "px");
   separar();
+  if ("ResizeObserver" in window) new ResizeObserver(separar).observe(franja);  // la marquesina se llena después de cargar los datos
   addEventListener("scroll", separar, { passive: true });
   addEventListener("resize", separar);
 }
@@ -265,7 +395,7 @@ const sonido = (() => {
       if (!silenciado) blip();
     });
     pintar();
-    document.body.append(boton);
+    (document.querySelector(".lugar-sonido") || document.body).append(boton);
     document.addEventListener("pointerdown", e => {
       if (e.target.closest("a,button,summary,select,label,.ampliar") && !e.target.closest(".boton-sonido")) clic();
       else ctx();
@@ -350,9 +480,9 @@ function iniciarCarrusel(marco) {
 }
 
 document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
-iniciarFondo();
 iniciarLaterales();
 sonido.iniciar();
 window.datosListos.then(datos => {
+  iniciarFondo(datos.sitio.canales);
   if (!document.body.classList.contains("pagina-inicio")) iniciarMarquesina(datos.sitio);
-}).catch(() => {});
+}).catch(() => iniciarFondo([]));
