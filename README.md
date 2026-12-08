@@ -1,4 +1,4 @@
-# Basura Moderna — versión 3.3
+# Basura Moderna — versión 4.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -84,7 +84,8 @@ Todo está en `assets/decoracion/`. Para cambiar una pieza, reemplaza el archivo
 - `sticker-*.webp`: stickers recortados de las marcas, con borde blanco.
 - `rata-baila.gif`, `estrella-gira.gif`, `proxima.gif`, `en-obra.gif`: gifs animados. Que ningún gif parpadee más de tres veces por segundo.
 - `cursor-flecha.png` y `cursor-mano.png`: cursores de 32×32 px o menos.
-- `boton-*.png`: botones de 88×31 px del pie (se muestran al doble de tamaño, en dos filas de tres).
+- `boton-*.png`: botones de 88×31 px del pie. Se muestran a 1,5 veces su tamaño en una sola fila: primero los que llevan a otra página y después los decorativos.
+- `estrella-gira.gif`, `estrella-gira-roja.gif`, `estrella-gira-cian.gif`: estrellas giratorias. El sitio las reparte solo por los banners y los costados de cada página (`js/comun.js`, funciones `sembrarEstrellas…`).
 - `fotocopia.webp` y `fotocopia-oscura.webp`: textura de tóner, clara y oscura.
 - `imperdible.webp`, `imperdible-2.webp`, `cinta.webp`, `cinta-amarilla.webp`: imperdibles y cinta adhesiva.
 
@@ -133,6 +134,15 @@ El panel sigue funcionando igual con dominio propio, porque edita el repositorio
 ## Fuentes y licencias
 
 Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu) y Basura Pixel, una fuente original creada para el colectivo.
+
+## Cambios respecto a la 3.3
+
+- Todos los banners tienen el alto de la portada.
+- Más estrellas giratorias, en tres combinaciones de color y tamaños variados, cargadas hacia los bordes de los banners y por los costados de la página (solo en pantallas anchas).
+- Portada: logo derecho y texto en negrita, del mismo ancho que el logo.
+- Marquesina con frases nuevas y sin pausa al pasar el mouse.
+- Carrusel del inicio sin barra de desplazamiento.
+- Pie: botones en una fila (en el celular, en dos), con `boton-diy.png` y `boton-valparaiso-antifascista.png` en lugar del botón combinado.
 
 ## Cambios respecto a la 3.2
 

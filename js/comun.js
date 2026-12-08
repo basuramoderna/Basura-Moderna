@@ -479,10 +479,54 @@ function iniciarCarrusel(marco) {
   llenar();
 }
 
+// Estrellas giratorias repartidas por los banners (más hacia los bordes) y por los costados de la página.
+// La posición sale de un azar fijo por página, así que cada página se ve siempre igual.
+const GIFS_ESTRELLA = ["estrella-gira.gif", "estrella-gira-roja.gif", "estrella-gira-cian.gif"];
+function azarFijo(texto) {
+  let semilla = [...texto].reduce((suma, c) => suma + c.charCodeAt(0), 31);
+  return () => (semilla = (semilla * 9301 + 49297) % 233280) / 233280;
+}
+function estrellaEn(capa, azar, x, y, tamano) {
+  const img = imagen("assets/decoracion/" + GIFS_ESTRELLA[Math.floor(azar() * GIFS_ESTRELLA.length)], "", "gif-estrella estrella-sembrada");
+  img.style.cssText = `left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${tamano}px;height:${tamano}px`;
+  capa.append(img);
+}
+function sembrarEstrellasEnBanners() {
+  const azar = azarFijo(location.pathname + "banner");
+  document.querySelectorAll(".portada, .cab-seccion").forEach(banner => {
+    const capa = nodo("div", "capa-estrellas");
+    capa.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 12; i++) {
+      const izquierda = i % 2 === 0;
+      const enBorde = i < 9;  // nueve pegadas a los bordes, tres sueltas arriba o abajo
+      const x = enBorde ? (izquierda ? .6 + azar() * 3 : 96.4 + azar() * 3) : 40 + azar() * 20;
+      const y = enBorde ? 3 + azar() * 88 : (azar() < .5 ? 2 + azar() * 7 : 88 + azar() * 7);
+      estrellaEn(capa, azar, x, y, 14 + Math.round(azar() * 46));
+    }
+    banner.append(capa);
+  });
+}
+function sembrarEstrellasEnCostados() {
+  document.querySelector(".estrellas-costados")?.remove();
+  const azar = azarFijo(location.pathname + "costados");
+  const capa = nodo("div", "estrellas-costados");
+  capa.setAttribute("aria-hidden", "true");
+  const cantidad = Math.max(6, Math.min(48, Math.round(document.body.scrollHeight / 380)));
+  for (let i = 0; i < cantidad; i++) {
+    const izquierda = i % 2 === 0;
+    const x = izquierda ? .3 + azar() * 2.6 : 96.8 + azar() * 2.6;
+    const y = (i + azar()) / cantidad * 96 + 1;
+    estrellaEn(capa, azar, x, y, 12 + Math.round(azar() * 26));
+  }
+  document.body.append(capa);
+}
+
 document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
+sembrarEstrellasEnBanners();
 iniciarLaterales();
 sonido.iniciar();
 window.datosListos.then(datos => {
   iniciarFondo(datos.sitio.canales);
+  setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página
   if (!document.body.classList.contains("pagina-inicio")) iniciarMarquesina(datos.sitio);
 }).catch(() => iniciarFondo([]));

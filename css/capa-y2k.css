@@ -78,7 +78,6 @@ body::after {
 .marquesina-pista { display: flex; width: max-content; animation: marquesina 48s linear infinite; }
 .marquesina-grupo { display: flex; align-items: center; gap: 1.1em; padding-right: 1.1em; white-space: nowrap; }
 .marquesina-grupo b { color: var(--rojo); font-weight: 400; }
-.marquesina:hover .marquesina-pista { animation-play-state: paused; }
 @keyframes marquesina { to { transform: translateX(-50%); } }
 
 /* --------------------------------------------------------------------------
@@ -257,10 +256,10 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
    -------------------------------------------------------------------------- */
 .pie-interior { align-items: center; }
 .pie-gif { width: 75px; height: 75px; margin-left: auto; }
-/* Botones de 88×31 al doble de tamaño, en dos filas de tres */
-.botones-88 { display: grid; grid-template-columns: repeat(3, 176px); gap: 10px; padding-bottom: 1.2rem; }
+/* Botones de 88×31 a 1,5 veces su tamaño, en una sola fila: primero los que llevan a algún lado */
+.botones-88 { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 1.2rem; }
 .botones-88 > * { display: block; }
-.botones-88 img { width: 176px; height: 62px; display: block; }
+.botones-88 img { width: 132px; height: auto; aspect-ratio: 88 / 31; display: block; }
 .botones-88 a { transition: transform .08s; }
 .botones-88 a:is(:hover, :focus-visible) { transform: translateY(-2px); }
 
@@ -310,8 +309,8 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
   .raton-portada .sticker-1 { left: -42%; top: 8%; width: 66px; }
   .raton-portada .sticker-2 { right: -40%; bottom: 4%; width: 58px; }
   .raton-portada .gif-estrella.e-1 { width: 32px; height: 32px; }
-  .botones-88 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .botones-88 img { width: 100%; height: auto; }
+  .botones-88 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .botones-88 img { width: 100%; }
   .sticker-manifiesto { display: none; }
   .ventana { box-shadow: 5px 5px 0 var(--rojo); }
   .obra-contenido { flex-direction: column; text-align: center; }
