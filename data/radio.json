@@ -2,8 +2,8 @@
   "canal": "https://www.youtube.com/@basuramoderna",
   "programas": [
     {
-      "titulo": "Señal de prueba",
-      "tipo": "Piloto sonoro",
+      "titulo": "66.6 WARÉNFM_DEMO_NO_FILTRAR",
+      "tipo": "SEÑAL FILTRADA",
       "descripcion": "Una cortina sintetizada para esta maqueta. El dial busca señal, entra el pulso y la frecuencia se despide.",
       "audio": "assets/audio/senal-de-prueba.mp3",
       "descarga": "",
@@ -25,27 +25,83 @@
   ],
   "rotacion": [
     {
+      "tema": "Walve Cobra Su Parte",
       "banda": "Légamo",
-      "tema": "Diavoa",
       "ciudad": "Valparaíso",
-      "tocata": "2026-09-05-festival-basura",
-      "plataforma": "Spotify",
-      "url": "https://open.spotify.com/track/0sCDCuelaxSlQx5m1Yhwhd"
+      "url": "",
+      "plataforma": "Bandcamp",
+      "perfil": "https://legamo.bandcamp.com/",
+      "tocata": "2026-09-05-festival-basura"
     },
     {
-      "banda": "Playa Gótica",
-      "tema": "Fuego",
-      "ciudad": "Santiago",
-      "tocata": "2025-10-11-playa-gotica-en-vina",
+      "tema": "EL GAVILÁN/GAVILÁN",
+      "banda": "Phuyu y la Fantasma",
+      "ciudad": "",
+      "url": "",
+      "plataforma": "Spotify",
+      "perfil": "",
+      "tocata": "2026-08-01-phuyu-y-la-fantasma-en-valpo"
+    },
+    {
+      "tema": "Atrapa a Mendoza",
+      "banda": "Respuestas Negativas",
+      "ciudad": "",
+      "url": "",
+      "plataforma": "Spotify",
+      "perfil": "https://open.spotify.com/album/4v45bGq36fuZAKprNDXa0I",
+      "tocata": "2026-10-10-lala-fest"
+    },
+    {
+      "tema": "JAVULIGAN",
+      "banda": "Narrativa",
+      "ciudad": "",
+      "url": "",
       "plataforma": "Bandcamp",
-      "url": "https://playagotica.bandcamp.com/track/fuego"
+      "perfil": "https://narrativa.bandcamp.com/",
+      "tocata": "2026-11-13-valpo-is-yours"
     }
   ],
   "videos": [
     {
-      "titulo": "Círculo de Fuego",
-      "credito": "Selección de Warén FM · Video del canal de Légamo",
-      "url": "https://www.youtube.com/watch?v=IcpUDmytAxA"
+      "titulo": "",
+      "credito": "",
+      "url": "https://www.youtube.com/watch?v=Z_LcN6Ni9Ec"
+    },
+    {
+      "titulo": "",
+      "credito": "",
+      "url": "https://www.youtube.com/watch?v=CK9R1ceFY9o"
+    },
+    {
+      "titulo": "",
+      "credito": "",
+      "url": "https://www.youtube.com/watch?v=kkiwjl_mvzE"
+    },
+    {
+      "titulo": "",
+      "credito": "",
+      "url": "https://www.youtube.com/watch?v=j8bQMKfZdOY"
+    },
+    {
+      "titulo": "",
+      "credito": "",
+      "url": "https://www.youtube.com/watch?v=xzDfmWkBqF0"
+    },
+    {
+      "titulo": "",
+      "credito": "",
+      "url": "https://www.youtube.com/watch?v=4Os4f8DK8do"
+    }
+  ],
+  "transmisiones": [],
+  "xm": [
+    {
+      "titulo": "",
+      "url": ""
+    },
+    {
+      "titulo": "",
+      "url": ""
     }
   ]
 }

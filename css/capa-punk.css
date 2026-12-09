@@ -282,3 +282,104 @@
   .cinta-titulo, .raton-portada > img:first-child, .logo-portada, .cab-seccion .titulo-marca img { animation: none; }
   .portada-grid::before, .interior-cab::before { display: none; }
 }
+
+/* ==========================================================================
+   Versión 4.3
+   ========================================================================== */
+
+/* Manifiesto en blanco */
+.manifiesto-texto { color: #fff; text-shadow: 1px 1px 0 rgba(0, 0, 0, .55); }
+
+/* Dibujos de los banners de sección más grandes, a la escala de la rata de la portada */
+@media (min-width: 621px) {
+  .interior-cab { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+  .banner-arte { width: min(100%, 640px); }
+  .banner-arte .plancha { inset: 2% 1%; }
+}
+
+/* Textos entre [[corchetes]] */
+.corchetes { color: var(--acido); font: 400 1.1em/1 var(--pixel); letter-spacing: 0; text-shadow: none; white-space: normal; }
+
+/* Texto breve bajo un título de sección */
+.bajada-seccion { max-width: 62ch; margin: -6px auto 22px; text-align: center; color: #e8e5de; font-weight: 700; line-height: 1.5; }
+
+/* Caja roja tipo manifiesto, más chica */
+.caja-roja {
+  max-width: 40rem;
+  margin: 0 auto 26px;
+  padding: 1rem 1.4rem;
+  background: linear-gradient(rgba(255, 55, 47, .5), rgba(255, 55, 47, .5)), url("../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo);
+  border: 2px solid var(--hueso);
+  box-shadow: 6px 6px 0 #0b0b0b;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, .55);
+}
+
+/* Transmisiones oficiales */
+.ventana-transmisiones { margin-top: 28px; }
+.transmisiones { padding: 1.1rem 1.3rem; }
+.transmisiones-vacio { color: #b9b5ac; font: 700 .9rem/1.5 var(--mono); }
+.transmisiones-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.transmisiones-lista li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 10px 0; border-bottom: 1px dashed #4a4844; }
+.transmisiones-lista strong { font: 900 1.15rem/1.2 var(--display); }
+
+/* Videos de YouTube (Warén XM y Videoteca) */
+.videos-grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.videos-grilla.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.video-tarjeta { border: 2px solid var(--hueso); background: #0d0d0d; box-shadow: 5px 5px 0 var(--rojo); }
+.video-pantalla { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.video-pantalla iframe, .video-portada, .video-portada img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-portada { padding: 0; background: #000; display: block; }
+.video-portada img { object-fit: cover; filter: saturate(.85) brightness(.82); transition: filter .15s; }
+.video-portada:is(:hover, :focus-visible) img { filter: saturate(1) brightness(1); }
+.video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 44px;
+  background: var(--rojo);
+  color: #0b0b0b;
+  font-size: 22px;
+  box-shadow: 4px 4px 0 #0b0b0b;
+}
+.video-vacio { display: grid; place-items: center; background: url("../assets/decoracion/fotocopia.webp") center/260px, #111; }
+.video-vacio span { font: 20px/1 var(--pixel); color: var(--amarillo); }
+.video-pie { padding: 10px 12px; }
+.video-pie h3 { font-size: 1.05rem; }
+.video-pie p { color: #b9b5ac; font-size: .85rem; }
+.canal-youtube { margin-top: 22px; text-align: center; }
+
+/* En rotación: reproductor con la portada, y debajo el tema */
+.rotaciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.rotaciones .rotacion { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 2px solid var(--hueso); background: #121212; box-shadow: 5px 5px 0 var(--rojo); }
+.rotacion-portada { min-height: 152px; background: #0b0b0b; }
+.rotacion-portada iframe.reproductor-spotify { display: block; width: 100%; height: 152px; border: 0; }
+.rotacion-portada.portada-vacia { display: grid; place-items: center; background: url("../assets/decoracion/fotocopia.webp") center/260px, #151515; }
+.portada-vacia span { font-size: 54px; color: #3c3a36; }
+.rotacion-texto { padding: 14px 16px 16px; }
+.rotacion-texto .meta { color: var(--acido); }
+.rotacion-texto h3 { margin: 4px 0 2px; font: italic 900 clamp(1.3rem, 2vw, 1.8rem)/1.1 var(--display); text-transform: uppercase; }
+.rotacion-banda { color: #e8e5de; font-weight: 700; }
+.rotacion-texto .acciones { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Nombres largos sin espacios (como el del demo) pueden cortarse en varias líneas */
+.pantalla-fm h3 { overflow-wrap: anywhere; }
+.equipo > * { min-width: 0; }
+
+@media (max-width: 620px) {
+  /* En el celular el banner crece con su texto, para que no se corte */
+  .cab-seccion { height: auto; min-height: var(--alto-banner); }
+  .interior-cab { padding-block: 1.4rem; }
+}
+
+@media (max-width: 760px) {
+  .videos-grilla, .videos-grilla.dos, .rotaciones { grid-template-columns: 1fr; }
+  .transmisiones-lista li { flex-direction: column; align-items: flex-start; }
+}

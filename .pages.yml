@@ -282,35 +282,9 @@ content:
               - name: titulo
                 label: Título del corte
                 type: string
-      - name: rotacion
-        label: En rotación
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.banda}"
-        fields:
-          - name: banda
-            label: Banda
-            type: string
-          - name: tema
-            label: Tema
-            type: string
-          - name: ciudad
-            label: Ciudad
-            type: string
-          - name: tocata
-            label: Tocata relacionada
-            description: Copia lo que va después de «id=» en el enlace de la ficha de la tocata.
-            type: string
-          - name: plataforma
-            label: Plataforma (Spotify, Bandcamp…)
-            type: string
-          - name: url
-            label: Enlace al tema
-            type: string
-      - name: videos
-        label: Videoteca
+      - name: transmisiones
+        label: Transmisiones oficiales
+        description: Programas completos para descargar gratis desde un sitio externo (MediaFire u otro). Si la lista está vacía, la caja avisa que se publicarán ahí.
         type: object
         list:
           collapsible:
@@ -320,8 +294,76 @@ content:
           - name: titulo
             label: Título
             type: string
+          - name: descripcion
+            label: Descripción (opcional)
+            type: text
+          - name: url
+            label: Enlace de descarga
+            type: string
+            pattern:
+              regex: '^$|^https?://.+'
+              message: El enlace debe empezar con https://
+      - name: xm
+        label: Warén XM (videos especiales)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.url}"
+        fields:
+          - name: titulo
+            label: Título (opcional)
+            type: string
           - name: credito
-            label: Crédito
+            label: Crédito (opcional)
+            type: string
+          - name: url
+            label: Enlace de YouTube
+            type: string
+      - name: rotacion
+        label: En rotación
+        description: Pega en «Enlace al tema» el link de la canción en Spotify (se ve el reproductor con su portada) o de YouTube (se ve el video).
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.tema} · {fields.banda}"
+        fields:
+          - name: tema
+            label: Canción
+            type: string
+          - name: banda
+            label: Banda o artista
+            type: string
+          - name: ciudad
+            label: Ciudad (sale como «Desde …»)
+            type: string
+          - name: url
+            label: Enlace al tema (Spotify o YouTube)
+            type: string
+          - name: plataforma
+            label: Nombre de la plataforma del botón «Escuchar en…»
+            type: string
+          - name: perfil
+            label: Enlace al perfil del artista (si no hay enlace al tema)
+            type: string
+          - name: tocata
+            label: Tocata relacionada
+            description: Copia lo que va después de «id=» en el enlace de la ficha de la tocata.
+            type: string
+      - name: videos
+        label: Videoteca
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.url}"
+        fields:
+          - name: titulo
+            label: Título (opcional)
+            type: string
+          - name: credito
+            label: Crédito (opcional)
             type: string
           - name: url
             label: Enlace de YouTube

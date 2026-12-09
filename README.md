@@ -1,4 +1,4 @@
-# Basura Moderna — versión 4.2
+# Basura Moderna — versión 4.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -137,6 +137,21 @@ El panel sigue funcionando igual con dominio propio, porque edita el repositorio
 ## Fuentes y licencias
 
 Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu) y Basura Pixel, una fuente original creada para el colectivo.
+
+## Warén FM
+
+- **Frecuencia modulada:** el reproductor con la demo (hoy «Señal de prueba» con otro nombre, a la espera del audio original).
+- **Transmisiones oficiales:** Panel → Warén FM → Transmisiones oficiales. Título, descripción y enlace de descarga externo.
+- **Warén XM** y **Videoteca:** enlaces de YouTube. La página muestra la miniatura y carga el reproductor de YouTube solo cuando alguien pulsa ▶ (así no se cargan cookies de YouTube a quien no lo pide).
+- **En rotación:** pega el enlace de la canción en Spotify (aparece el reproductor con la portada) o en YouTube. Si no hay enlace, se ve un recuadro vacío con una nota musical.
+
+## Cambios respecto a la 4.2
+
+- Nuevo orden de páginas: Inicio, Tocatas, Editorial, Radio, Foro.
+- Banners nuevos «Basura en vivo» (Tocatas) y «66.6 Warén FM» (Radio), textos nuevos en Tocatas, Editorial y Radio, y dibujos de los banners más grandes.
+- Sin las flechas laterales «Ir a…», sin el número de canal en el zapping y sin stickers en la portada.
+- Manifiesto en texto blanco. En Explorar: «Basura en vivo» y «66.6 Warén FM».
+- Página de Warén FM reorganizada: Frecuencia modulada, Transmisiones oficiales, Warén XM, En rotación y Videoteca con videos insertados.
 
 ## Cambios respecto a la 4.1
 

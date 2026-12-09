@@ -122,7 +122,6 @@ function texturasDeRuido(cantidad, media, desvio, lado = 256) {
 function iniciarPantalla(pantalla, canales) {
   const lienzo = pantalla.querySelector("canvas");
   const ctx = lienzo.getContext("2d", { alpha: false });
-  const rotulo = pantalla.querySelector(".canal-numero");
   const oscura = texturasDeRuido(6, 28, 10).map(t => ctx.createPattern(t, "repeat"));
   let nieve = null;
   let modo = "estatica";
@@ -231,7 +230,6 @@ function iniciarPantalla(pantalla, canales) {
     pantalla.classList.remove("en-video");
     reproductores.forEach(v => v.pause());
     indice = (indice + 1) % lista.length;
-    rotulo.textContent = "CH " + String(indice + 1).padStart(2, "0");
     const siguiente = reproductores[turno];
     preparar(siguiente, lista[indice]);
     const duracion = ZAPPING.nieveMinima + Math.random() * (ZAPPING.nieveMaxima - ZAPPING.nieveMinima);
@@ -275,16 +273,6 @@ function iniciarFondo(canales) {
   document.querySelectorAll(".pantalla-fondo").forEach(p => iniciarPantalla(p, canales));
 }
 
-// Flechas laterales: aparecen bajo la marquesina amarilla y no se cruzan con el banner.
-function iniciarLaterales() {
-  const franja = document.querySelector(".marquesina") || document.querySelector(".franja-localidades");
-  if (!franja) return;
-  const separar = () => document.documentElement.style.setProperty("--borde-nav", (franja.getBoundingClientRect().bottom + 64) + "px");
-  separar();
-  if ("ResizeObserver" in window) new ResizeObserver(separar).observe(franja);  // la marquesina se llena después de cargar los datos
-  addEventListener("scroll", separar, { passive: true });
-  addEventListener("resize", separar);
-}
 
 // Escribe ~~así~~ en una frase para que salga tachada.
 function conTachados(frase) {
@@ -585,7 +573,6 @@ function sembrarEstrellasEnCostados() {
 
 document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();
-iniciarLaterales();
 sonido.iniciar();
 window.datosListos.then(datos => {
   iniciarFondo(datos.sitio.canales);
