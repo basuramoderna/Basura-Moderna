@@ -160,7 +160,7 @@ function iniciarFicha(tocatas, afichistas) {
     datos.append(nodo("dt", "", clave), dd);
   }
   texto.append(datos);
-  if (evento.descripcion) texto.append(nodo("h2", "", "Descripción"), nodo("p", "descripcion-tocata", evento.descripcion));
+  if (evento.descripcion) texto.append(nodo("h2", "", "Descripción"), parrafoConCorchetes(evento.descripcion, "descripcion-tocata"));
   const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);
   if (paradas.length) {
     const gira = nodo("ul", "fechas-gira");
@@ -175,7 +175,7 @@ function iniciarFicha(tocatas, afichistas) {
     texto.append(nodo("h2", "", "En el cartel"), bandas);
   }
   const nota = nodo("div", "nota-archivo");
-  if (evento.nota) nota.append(nodo("p", "", evento.nota));
+  if (evento.nota) nota.append(parrafoConCorchetes(evento.nota));
   else nota.append(nodo("p", "nota-vacia", "Aún no hay notas sobre esta fecha."));
   texto.append(nodo("h2", "", "Nota de archivo"), nota);
   const columna = nodo("div", "columna-afiche");

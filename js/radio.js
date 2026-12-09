@@ -171,45 +171,84 @@ function iniciarVideos(caja, lista) {
   for (const video of lista) caja.append(videoYoutube(video || {}));
 }
 
-// En rotación: el reproductor oficial de Spotify (con la portada) o un video de YouTube, según el enlace.
-function reproductorDeTema(url) {
-  const limpia = urlExterna(url);
-  if (!limpia) return null;
-  const spotify = limpia.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?(track|album)\/([A-Za-z0-9]+)/);
-  if (spotify) {
-    const marco = document.createElement("iframe");
-    marco.src = "https://open.spotify.com/embed/" + spotify[1] + "/" + spotify[2] + "?utm_source=generator&theme=0";
-    marco.title = "Reproductor de Spotify";
-    marco.loading = "lazy";
-    marco.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    marco.className = "reproductor-spotify";
-    return marco;
+// En rotación: la portada del tema es la imagen principal. Si hay video de YouTube,
+// la portada es un botón que carga el reproductor ahí mismo (YouTube no se carga si nadie lo pide).
+// Abajo van los enlaces a todas las plataformas donde está el tema.
+function enlacesDeTema(tema) {
+  const lista = (Array.isArray(tema.enlaces) ? tema.enlaces : [])
+    .filter(e => e && urlExterna(e.url))
+    .map(e => ({ plataforma: e.plataforma || "Escuchar", url: e.url }));
+  // Formato antiguo del panel: un solo enlace (url) o el perfil del artista.
+  if (!lista.length && urlExterna(tema.url)) lista.push({ plataforma: tema.plataforma || "Escuchar", url: tema.url });
+  if (!lista.length && urlExterna(tema.perfil)) lista.push({ plataforma: tema.plataforma || "Perfil", url: tema.perfil });
+  const yt = urlExterna(tema.youtube);
+  if (yt && !lista.some(e => idDeYoutube(e.url))) lista.push({ plataforma: "YouTube", url: yt });
+  return lista;
+}
+function portadaDeTema(tema) {
+  const caja = nodo("div", "rotacion-portada");
+  const id = idDeYoutube(urlExterna(tema.youtube) || "");
+  const titulo = (tema.tema || "tema") + (tema.banda ? " de " + tema.banda : "");
+  // Sin portada propia, se usa la imagen del video de YouTube (así basta con pegar el link).
+  const valido = /^[\w-]{6,}$/.test(id);
+  const origen = tema.portada || (valido ? "https://i.ytimg.com/vi/" + id + "/hq720.jpg" : "");
+  const arte = origen ? imagen(origen, "Portada de " + titulo) : nodo("span", "portada-nota", "♪");
+  if (arte.tagName === "IMG") {
+    arte.loading = "lazy";
+    let intentos = 0;
+    arte.addEventListener("error", () => {
+      // La imagen grande de YouTube no siempre existe: se prueba la mediana antes de rendirse.
+      if (!tema.portada && valido && intentos++ === 0) { arte.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; return; }
+      // Si nada carga, queda la textura de fotocopia en vez de la imagen rota.
+      arte.remove(); caja.classList.add("portada-vacia");
+    });
+  } else caja.classList.add("portada-vacia");
+  if (!valido) {
+    caja.append(arte);
+    return caja;
   }
-  if (idDeYoutube(limpia)) return videoYoutube({ url: limpia }).firstElementChild;
-  return null;
+  const boton = nodo("button", "tema-play");
+  boton.type = "button";
+  boton.setAttribute("aria-label", "Reproducir " + titulo + " (carga YouTube)");
+  boton.append(arte, nodo("span", "video-play", "▶"));
+  boton.addEventListener("click", () => {
+    const marco = document.createElement("iframe");
+    marco.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    marco.title = titulo + " en YouTube";
+    marco.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    marco.allowFullscreen = true;
+    caja.classList.add("sonando");
+    caja.replaceChildren(marco);
+  }, { once: true });
+  caja.append(boton);
+  return caja;
 }
 function iniciarRotacion(lista, tocatas) {
   const caja = document.getElementById("rotaciones");
   for (const tema of lista) {
     if (!tema || !tema.tema) continue;
     const ficha = nodo("article", "rotacion");
-    const reproductor = reproductorDeTema(tema.url);
-    const portada = nodo("div", "rotacion-portada");
-    if (reproductor) portada.append(reproductor);
-    else {
-      portada.classList.add("portada-vacia");
-      portada.append(nodo("span", "", "♪"));
-    }
     const detalle = nodo("div", "rotacion-texto");
     if (tema.ciudad) detalle.append(nodo("p", "meta", "Desde " + tema.ciudad));
     detalle.append(nodo("h3", "", tema.tema), nodo("p", "rotacion-banda", "de " + (tema.banda || "")));
-    const acciones = nodo("div", "acciones");
-    const escuchar = urlExterna(tema.url) || urlExterna(tema.perfil);
-    if (escuchar) acciones.append(externo("Escuchar en " + (tema.plataforma || "su canal"), escuchar, "enlace-linea"));
+    const enlaces = enlacesDeTema(tema);
+    if (enlaces.length) {
+      const plataformas = nodo("ul", "plataformas");
+      plataformas.setAttribute("aria-label", "Escuchar " + tema.tema + " en");
+      for (const e of enlaces) {
+        const li = nodo("li");
+        li.append(externo(e.plataforma, e.url, "plataforma"));
+        plataformas.append(li);
+      }
+      detalle.append(plataformas);
+    }
     const tocata = tocatas.find(t => t.id === tema.tocata);
-    if (tocata) acciones.append(enlace("Ver tocata", fichaURL(tocata.id), "enlace-linea"));
-    detalle.append(acciones);
-    ficha.append(portada, detalle);
+    if (tocata) {
+      const acciones = nodo("div", "acciones");
+      acciones.append(enlace("Ver tocata", fichaURL(tocata.id), "enlace-linea"));
+      detalle.append(acciones);
+    }
+    ficha.append(portadaDeTema(tema), detalle);
     caja.append(ficha);
   }
 }

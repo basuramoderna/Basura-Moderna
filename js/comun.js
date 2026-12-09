@@ -6,6 +6,16 @@ function nodo(etiqueta, clase, texto) {
   return elemento;
 }
 
+// Párrafo donde «[[texto]]» sale en la letra pixelada verde, igual que en los banners.
+function parrafoConCorchetes(texto, clase) {
+  const p = nodo("p", clase);
+  for (const parte of String(texto || "").split(/(\[\[[^\]]+\]\])/)) {
+    if (/^\[\[[^\]]+\]\]$/.test(parte)) p.append(nodo("span", "corchetes", parte));
+    else if (parte) p.append(document.createTextNode(parte));
+  }
+  return p;
+}
+
 function enlace(texto, destino, clase) {
   const a = nodo("a", clase, texto);
   a.href = destino;

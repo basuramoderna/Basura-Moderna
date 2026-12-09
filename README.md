@@ -1,4 +1,4 @@
-# Basura Moderna — versión 4.6
+# Basura Moderna — versión 5.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -165,6 +165,16 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 4.6
+
+- "En rotación" (Warén FM) rediseñado: cada tema muestra su portada como imagen principal; si tiene enlace de YouTube, al tocar la portada se reproduce ahí mismo (YouTube no se carga hasta que alguien aprieta). Debajo van botones a todas las plataformas donde está el tema (Spotify, Bandcamp, SoundCloud, etc.). En computador se ven 4 por fila; en celular, 2.
+- Los cuatro temas ya tienen su enlace de Spotify, y "Walve Cobra Su Parte" también el de Bandcamp. Las portadas se cargan por ahora desde Spotify; se pueden reemplazar por archivos propios en `assets/rotacion/`.
+- Archivo de tocatas actualizado desde la planilla: 36 fichas con descripciones nuevas, organizadores y colaboradores separados (cada nombre por separado; Basura Moderna enlaza a su Instagram) y dos lugares corregidos (Ex-Fábrica El Sol, Balmaceda Arte Joven Concepción).
+- Las descripciones y notas de archivo aceptan `[[texto]]`, que sale en la letra pixelada verde igual que en los banners.
+- En rotación se puede cambiar semana a semana con lo mínimo: canción, banda y link de YouTube. Sin portada propia, se usa la imagen del video.
+- Limpieza: se borraron 133 archivos que quedaron de versiones anteriores y el sitio ya no usaba (afiches con el nombre antiguo, la página vieja `editar-cartelera.html` con sus scripts, videos de estática y `boton-diy-antifascismo.png`). El sitio pesa unos 46 MB menos.
+- Formato nuevo en `data/radio.json` → `rotacion`: `portada`, `youtube` y `enlaces` (lista de `plataforma` + `url`). El panel ya tiene esos campos.
 
 ## Cambios respecto a la 4.5
 

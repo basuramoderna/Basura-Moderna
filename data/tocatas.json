@@ -117,6 +117,14 @@
         {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Wareba Records",
+          "url": ""
+        },
+        {
+          "nombre": "Wakala Music",
+          "url": ""
         }
       ],
       "colabora": [],
@@ -148,11 +156,16 @@
       "ciudad": "Valparaíso",
       "organiza": [
         {
+          "nombre": "Wareba Records",
+          "url": ""
+        }
+      ],
+      "colabora": [
+        {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
       "descripcion": "",
       "bandas": [
         "Respuestas Negativas",
@@ -175,7 +188,7 @@
       "titulo": "Festival Basura",
       "fecha": "2026-09-05",
       "hora": "14:00",
-      "sala": "Ex-Fábrica",
+      "sala": "Ex-Fábrica El Sol",
       "direccion": "",
       "ciudad": "Quilpué",
       "organiza": [
@@ -184,8 +197,25 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
-      "descripcion": "Diez proyectos compartieron el cartel de la Ex-Fábrica. La invitación impresa anunciaba entrada liberada y un aporte sugerido de $3.000.",
+      "colabora": [
+        {
+          "nombre": "A Pulso Records",
+          "url": ""
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": ""
+        },
+        {
+          "nombre": "Sello Escalera al Suelo",
+          "url": ""
+        },
+        {
+          "nombre": "Genérico Producciones",
+          "url": ""
+        }
+      ],
+      "descripcion": "Diez proyectos compartieron el cartel en la Ex-Fábrica El Sol. La invitación impresa anunciaba entrada liberada y un aporte voluntario sugerido de $3.000.",
       "bandas": [
         "Légamo",
         "Refugio Ambulante",
@@ -218,11 +248,36 @@
       "ciudad": "Valparaíso",
       "organiza": [
         {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
+          "nombre": "Wareba Records",
+          "url": ""
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "JoyBoy Records",
+          "url": ""
+        },
+        {
+          "nombre": "130DB",
+          "url": ""
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": ""
+        },
+        {
+          "nombre": "Nueva Escena",
+          "url": ""
+        },
+        {
+          "nombre": "Tengounaespina",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Matar a Grax",
@@ -285,6 +340,10 @@
       "ciudad": "Valparaíso",
       "organiza": [
         {
+          "nombre": "Sello Chiquero",
+          "url": ""
+        },
+        {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
@@ -320,6 +379,10 @@
         {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Wareba Records",
+          "url": ""
         }
       ],
       "colabora": [],
@@ -398,7 +461,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "La fecha reunió cuatro proyectos en Journal. Las letras de colores, las nubes y la cinta rosa del afiche están dibujadas como en una hoja de cuaderno.",
+      "descripcion": "La fecha reunió cuatro proyectos en el Café Journal. Las letras de colores, las nubes y la cinta rosa del afiche están dibujadas como en una hoja de cuaderno.",
       "bandas": [
         "Fonosida",
         "Seba & El Monstruo",
@@ -557,7 +620,16 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": ""
+        },
+        {
+          "nombre": "Tengounaespina",
+          "url": ""
+        }
+      ],
       "descripcion": "La jornada también incluyó una feria gráfica y el lanzamiento de un fanzine.",
       "bandas": [
         "Las Flores del Mal",
@@ -587,11 +659,20 @@
       "ciudad": "Viña del Mar",
       "organiza": [
         {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
+          "nombre": "Sello Invisible",
+          "url": ""
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Manantial",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Casas Viejas",
@@ -624,7 +705,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "Playa Gótica figura en el cartel junto a Itamaldita y Alondra Nocturna. El afiche envuelve el nombre de la banda en púas negras y humo celeste.",
+      "descripcion": "Playa Gótica comparte cartel con Itamaldita y Alondra Noctvrna. El afiche envuelve el nombre de la banda en púas negras y humo celeste.",
       "bandas": [
         "Playa Gótica",
         "Itamaldita",
@@ -714,11 +795,16 @@
       "ciudad": "Viña del Mar",
       "organiza": [
         {
+          "nombre": "130DB",
+          "url": ""
+        }
+      ],
+      "colabora": [
+        {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
       "descripcion": "",
       "bandas": [
         "Distancia Crítica",
@@ -745,11 +831,32 @@
       "ciudad": "Valparaíso",
       "organiza": [
         {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
+          "nombre": "Wareba Records",
+          "url": ""
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "JoyBoy Records",
+          "url": ""
+        },
+        {
+          "nombre": "Genérico Producciones",
+          "url": ""
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": ""
+        },
+        {
+          "nombre": "Wakala Music",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Los Refrescos",
@@ -810,11 +917,16 @@
       "ciudad": "Viña del Mar",
       "organiza": [
         {
+          "nombre": "Hammuravi",
+          "url": ""
+        }
+      ],
+      "colabora": [
+        {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
       "descripcion": "",
       "bandas": [
         "Hammuravi",
@@ -904,6 +1016,10 @@
         {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Sello Invisible",
+          "url": ""
         }
       ],
       "colabora": [],
@@ -939,7 +1055,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "Phuyu y la Fantasma vino desde Chillán para la fecha de La Compañía. El afiche sitúa una antena azul entre colinas y casas.",
+      "descripcion": "Phuyu y la Fantasma vino desde Chillán para esta fecha en Espacio La Compañía. El afiche sitúa una antena azul entre colinas y casas.",
       "bandas": [
         "Phuyu y la Fantasma",
         "Légamo",
@@ -970,7 +1086,16 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Sello Kafkiano",
+          "url": ""
+        },
+        {
+          "nombre": "Genérico Producciones",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Flores",
@@ -1005,7 +1130,12 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Flow Mila",
@@ -1036,6 +1166,10 @@
         {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Atómiko",
+          "url": ""
         }
       ],
       "colabora": [],
@@ -1069,11 +1203,24 @@
       "ciudad": "Valparaíso",
       "organiza": [
         {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
+          "nombre": "Broken Records",
+          "url": ""
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Wareba Records",
+          "url": ""
+        },
+        {
+          "nombre": "130DB",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Supertriste",
@@ -1109,7 +1256,20 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Cervecería Húsar",
+          "url": ""
+        },
+        {
+          "nombre": "Kokponek",
+          "url": ""
+        },
+        {
+          "nombre": "La Caliya Records",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "La Divina Visitante",
@@ -1146,7 +1306,12 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Dadalú",
@@ -1178,7 +1343,12 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Heartgaze",
@@ -1242,9 +1412,26 @@
         {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": ""
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Quinta Pared",
+          "url": ""
+        },
+        {
+          "nombre": "Expectador",
+          "url": ""
+        },
+        {
+          "nombre": "La Rata",
+          "url": ""
+        }
+      ],
       "descripcion": "Basura Moderna y Unísono Records presentaron el primer Festival Rizoma. Dos esqueletos y una trama de flores enmarcan los seis nombres del cartel.",
       "bandas": [
         "Légamo",
@@ -1276,6 +1463,18 @@
         {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": ""
+        },
+        {
+          "nombre": "Sello Cototo",
+          "url": ""
+        },
+        {
+          "nombre": "Nací Perdiendo",
+          "url": ""
         }
       ],
       "colabora": [],
@@ -1344,7 +1543,12 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Éfira",
@@ -1374,6 +1578,10 @@
         {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Maldito Sello",
+          "url": ""
         }
       ],
       "colabora": [],
@@ -1473,7 +1681,12 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Sonidos Disconformes",
+          "url": ""
+        }
+      ],
       "descripcion": "El afiche anunciaba la primera visita de Candelabro a Valparaíso. La tocata compartió programa con una feria de artes visuales.",
       "bandas": [
         "Candelabro",
@@ -1505,7 +1718,16 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Sello Invisible",
+          "url": ""
+        },
+        {
+          "nombre": "Acid Labs",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Cristóbal Briceño",
@@ -1574,7 +1796,12 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Sello Invisible",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Columpios al Suelo",
@@ -1640,7 +1867,12 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Sello Invisible",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Diego Rañileo",
@@ -1742,7 +1974,12 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
+      "colabora": [
+        {
+          "nombre": "Vincularte",
+          "url": ""
+        }
+      ],
       "descripcion": "",
       "bandas": [
         "Quazarax",
@@ -1813,7 +2050,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Tocata que marca la primera colaboración entre el cantautor [[Cristóbal Briceño]] y el colectivo, y su debut en Quillota, junto a proyectos locales.",
       "bandas": [
         "Cristóbal Briceño",
         "Flores",
@@ -1834,7 +2071,7 @@
       "titulo": "Festival No Somos Indies 2",
       "fecha": "2023-04-14",
       "hora": "12:00",
-      "sala": "Balmaceda Arte Joven",
+      "sala": "Balmaceda Arte Joven Concepción",
       "direccion": "Colo Colo 1855",
       "ciudad": "Concepción",
       "organiza": [
@@ -1844,7 +2081,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Segunda versión del festival [[No Somos Indies]], esta vez en Concepción, con proyectos legendarios de la zona y acogido por [[Balmaceda Arte Joven]].",
       "bandas": [
         "Javiera Electra",
         "Tinta China",
@@ -1877,10 +2114,19 @@
         {
           "nombre": "Basura Moderna",
           "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Sello Leviatán",
+          "url": ""
         }
       ],
-      "colabora": [],
-      "descripcion": "",
+      "colabora": [
+        {
+          "nombre": "Volcano Audio",
+          "url": ""
+        }
+      ],
+      "descripcion": "Festival regional realizado durante la Pascua de Resurrección y organizado en conjunto por [[Basura Moderna]] y [[Sello Leviatán]], con bandas de Valparaíso, Santiago y Concepción.",
       "bandas": [
         "Abducción",
         "El Significado de las Flores",
@@ -1915,8 +2161,13 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "colabora": [],
-      "descripcion": "",
+      "colabora": [
+        {
+          "nombre": "Vincularte",
+          "url": ""
+        }
+      ],
+      "descripcion": "Tocata de alto impacto con bandas legendarias del rock progresivo independiente de la región, organizada junto al ya desaparecido colectivo calerano [[Vincularte]].",
       "bandas": [
         "Rosa Moribunda",
         "Travis Moreno",
@@ -1948,7 +2199,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Primera tocata del colectivo en Quillota y también la primera con entrada liberada, con bandas de Valparaíso y de Quillota en partes iguales.",
       "bandas": [
         "A Veces Milla",
         "Fabe",
@@ -1982,7 +2233,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "El afiche presentaba esta tocata como el debut del colectivo. También anotaba la procedencia de las bandas junto al nombre de cada una.",
+      "descripcion": "Tocata que celebra el debut formal del [[Colectivo Basura Moderna]], ya nombrado y constituido como tal. La organizaron sus fundadores con ayuda de amigos de la escena local.",
       "bandas": [
         "Flores",
         "Ratarro y los Roedores",
@@ -2011,12 +2262,16 @@
       "ciudad": "La Florida",
       "organiza": [
         {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
+          "nombre": "Fórmula Rosa",
+          "url": ""
+        },
+        {
+          "nombre": "Flores",
+          "url": ""
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Tocata organizada en conjunto por las bandas [[Flores]] y [[Fórmula Rosa]] y anunciada por las redes del colectivo, de forma inédita, antes de su debut oficial.",
       "bandas": [
         "Flores",
         "Fórmula Rosa",
@@ -2044,12 +2299,12 @@
       "ciudad": "La Calera",
       "organiza": [
         {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
+          "nombre": "Flores",
+          "url": ""
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Festival de bandas independientes realizado en La Calera, con proyectos de la zona junto a bandas de Santiago, Valparaíso y otras ciudades. Fue la primera tocata organizada por los fundadores del colectivo, antes de que este existiera como tal.",
       "bandas": [
         "Floresalegría",
         "Fórmula Rosa",
