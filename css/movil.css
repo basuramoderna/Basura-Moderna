@@ -1,0 +1,176 @@
+/* ==========================================================================
+   VERSIÓN CELULAR — 4.6
+   Este archivo se carga con media="(max-width: 760px), (hover: none)", así que
+   el computador nunca lo usa. Ordena la navegación y la lectura para el pulgar.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Pantallas táctiles: sin efectos de «pasar el mouse», que en el celular
+   se quedan pegados después de tocar.
+   -------------------------------------------------------------------------- */
+@media (hover: none) {
+  .afiche-card:is(:hover, :focus-visible),
+  .afiche-card:nth-child(2n):is(:hover, :focus-visible),
+  .portal-card:is(:hover, :focus-visible),
+  .portal-card:nth-child(2n):is(:hover, :focus-visible),
+  .contacto-enlace:is(:hover, :focus-visible),
+  .localidades a:is(:hover, :focus-visible),
+  .logro.hecho .logro-medalla:is(:hover, :focus-visible) { transform: none; }
+  .afiche-card:is(:hover, :focus-visible) > img,
+  .mini-cartelera:is(:hover, :focus-visible) img,
+  .video-portada:is(:hover, :focus-visible) img { filter: none; }
+}
+
+@media (max-width: 760px) {
+  /* ------------------------------------------------------------------------
+     Navegación: barra fija abajo, al alcance del pulgar, con botones grandes
+     ------------------------------------------------------------------------ */
+  html { scroll-padding-top: 12px; scroll-padding-bottom: 76px; }
+  body { padding-bottom: calc(60px + env(safe-area-inset-bottom)); background-attachment: scroll; }
+  .franja-localidades {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 80;
+    border-top: 2px solid #0b0b0b;
+    border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 0 rgba(0, 0, 0, .45);
+  }
+  .localidades {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0;
+    min-height: 60px;
+    padding: 0;
+  }
+  .localidades i { display: none; }
+  .localidades a {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 60px;
+    padding: 8px 2px 7px;
+    border: 0;
+    border-right: 1px solid rgba(0, 0, 0, .3);
+    font-size: 11.5px;
+    letter-spacing: .02em;
+    box-shadow: none;
+  }
+  .localidades a:last-child { border-right: 0; }
+  .localidades .nav-icon { font-size: 1.45em; }
+  .localidades a[aria-current] { background: #0b0b0b; color: var(--rojo); }
+
+  /* Avisos de logros y textos de ayuda: arriba de la barra */
+  .avisos-logro { left: 10px; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .aviso-logro { width: auto; padding: 8px 10px; gap: 10px; }
+  .aviso-medalla { width: 42px; height: 42px; }
+  .aviso-texto strong { font-size: .95rem; }
+
+  /* Botón para volver arriba en páginas largas */
+  .volver-arriba {
+    position: fixed;
+    right: 12px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 79;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--acido);
+    background: #0b0b0b;
+    color: var(--acido);
+    font: 18px/1 var(--pixel);
+    box-shadow: 3px 3px 0 var(--rojo);
+  }
+  .volver-arriba[hidden] { display: none; }
+
+  /* ------------------------------------------------------------------------
+     Banners: más compactos, para que el contenido aparezca antes
+     ------------------------------------------------------------------------ */
+  .portada-grid { padding-top: 46px; padding-bottom: 24px; gap: 12px; }
+  .raton-portada, .raton-portada > img:first-child { width: 124px; }
+  .intro-portada { font-size: 1.05rem; }
+  .interior-cab { padding-top: 46px; padding-bottom: 22px; }
+  .cab-seccion .descripcion-banner { font-size: .98rem; line-height: 1.5; }
+  /* La barra de estado se simplifica y la cinta se va a la esquina, sin tapar el logo */
+  .hud-estado > span:nth-child(2), .hud-senal { display: none; }
+  .cinta-diagonal { top: 2px; right: -118px; width: 300px; font-size: 9px; padding: 3px 0 2px; }
+
+  /* ------------------------------------------------------------------------
+     Ritmo de lectura
+     ------------------------------------------------------------------------ */
+  .seccion { padding-block: 26px; }
+  .seccion + .seccion { padding-top: 4px; }
+  main > .seccion + .seccion::before { height: 22px; margin-bottom: 22px; }
+  .titular.titular-obra { margin-bottom: 20px; }
+  .manifiesto-texto { text-align: left; padding: 1.1rem 1.05rem; line-height: 1.55; }
+  .caja-roja { text-align: left; }
+  .portal-txt h3.con-eco::before, .portal-txt h3.con-eco::after { display: none; }
+  .con-eco::before { transform: translate(3px, 3px); }
+  .con-eco::after { transform: translate(6px, 6px); }
+
+  /* Explorar: tarjetas horizontales (dibujo a la izquierda, texto a la derecha) */
+  .portales-grid { grid-template-columns: 1fr; gap: 14px; }
+  .portales .portal-card { display: grid; grid-template-columns: 42% minmax(0, 1fr); align-items: stretch; }
+  .portales .portal-arte { aspect-ratio: auto; height: 100%; min-height: 104px; margin: 0; }
+  .portales .portal-txt { padding: 12px 10px 12px 12px; gap: 6px; }
+  .portales .portal-txt::before { display: none; }
+  .portal-txt h3 { font-size: 1.12rem; line-height: 1.05; }
+  .portal-txt p { font-size: .74rem; }
+  .portal-ruta { font-size: .6rem; }
+  .plus { width: 26px; height: 26px; font-size: 20px; }
+
+  /* ------------------------------------------------------------------------
+     Archivo: filtros en una columna, a 16 px para que el iPhone no haga zoom
+     ------------------------------------------------------------------------ */
+  .filtros { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .filtros label { display: grid; gap: 6px; }
+  .filtros input, .filtros select { width: 100%; min-height: 46px; font-size: 16px; }
+  .filtros .enlace-linea { justify-self: start; min-height: 40px; display: inline-flex; align-items: center; }
+
+  /* ------------------------------------------------------------------------
+     Ficha: primero el nombre y los datos, después el afiche
+     ------------------------------------------------------------------------ */
+  .detalle-evento { display: flex; flex-direction: column; gap: 0; }
+  .columna-afiche, .desc-evento { display: contents; }
+  .volver-archivo { order: 1; margin-bottom: 16px; min-height: 46px; }
+  .desc-evento > h1 { order: 2; margin-bottom: 12px; font-size: clamp(2rem, 10vw, 2.6rem); }
+  .desc-evento > .datos { order: 3; margin-bottom: 22px; }
+  .figura-afiche { order: 4; margin-bottom: 26px; }
+  .desc-evento > :not(h1):not(.datos) { order: 5; }
+  .credito-afiche a { display: inline-block; padding: 6px 0; }
+
+  /* ------------------------------------------------------------------------
+     Warén FM: menos alto en lo que aún está vacío
+     ------------------------------------------------------------------------ */
+  .rotacion-portada { min-height: 0; }
+  .rotacion-portada.portada-vacia { height: 56px; }
+  .portada-vacia span { font-size: 30px; }
+  .rotacion-portada iframe.reproductor-spotify { height: 80px; }
+  .cortes button { min-height: 44px; }
+  .rotacion-texto .acciones a, .video-fila a { display: inline-flex; align-items: center; min-height: 40px; }
+
+  /* ------------------------------------------------------------------------
+     Logros: cabecera compacta; la pista aparece fija abajo al tocar una medalla
+     ------------------------------------------------------------------------ */
+  .logros-cabeza { gap: 12px; margin-bottom: 18px; }
+  .logros-cabeza canvas { width: 64px; height: 64px; }
+  .contador-numero { font-size: 34px; }
+  .borrar-logros { min-height: 40px; }
+  .logro-info {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(70px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    transform: none;
+    z-index: 85;
+  }
+
+  /* Pie: los botones-enlace con más área para tocar */
+  .botones-88 a, .botones-88 .boton-sonido { min-height: 36px; }
+  .pie-interior { padding-block: 16px 12px; }
+}

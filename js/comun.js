@@ -575,6 +575,25 @@ function sembrarEstrellasEnCostados() {
   document.body.append(capa);
 }
 
+// Celular: botón para volver arriba, que aparece después de bajar dos pantallas.
+function iniciarVolverArriba() {
+  const celular = matchMedia("(max-width: 760px)");
+  const boton = nodo("button", "volver-arriba", "▲");
+  boton.type = "button";
+  boton.hidden = true;
+  boton.setAttribute("aria-label", "Volver arriba");
+  boton.addEventListener("click", () => scrollTo({ top: 0, behavior: movimientoReducido.matches ? "auto" : "smooth" }));
+  document.body.append(boton);
+  let pendiente = false;
+  const revisar = () => {
+    pendiente = false;
+    boton.hidden = !(celular.matches && scrollY > innerHeight * 2);
+  };
+  addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }, { passive: true });
+  celular.addEventListener("change", revisar);
+}
+iniciarVolverArriba();
+
 document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();
 sonido.iniciar();

@@ -1,4 +1,4 @@
-# Basura Moderna — versión 4.5
+# Basura Moderna — versión 4.6
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -165,6 +165,20 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 4.5
+
+Versión solo para celular: en computador (más de 760 px de ancho) el sitio queda idéntico. Todo vive en `css/movil.css`, que el navegador solo carga en pantallas chicas o táctiles.
+
+- Menú fijo abajo, tipo app: cinco pestañas grandes (Inicio, Tocatas, Editorial, Radio, Foro) al alcance del pulgar, con la página actual marcada.
+- Banners más bajos para que el contenido (la próxima tocata) aparezca en la primera pantalla. El HUD y la cinta diagonal se achican.
+- "Explora" en tarjetas horizontales (imagen + texto) en vez de bloques altos.
+- Filtros del archivo en una columna, con letra de 16 px (evita que el iPhone haga zoom al tocarlos) y botones más altos.
+- Ficha de tocata: primero el título y los datos, después el afiche.
+- Botón ▲ para volver arriba, aparece después de bajar dos pantallas.
+- Pista de logros fija abajo al tocar una medalla, sin tapar el menú.
+- En pantallas táctiles se desactivan los efectos de "pasar el mouse" que quedaban pegados al tocar.
+- Márgenes, ecos de los títulos y espaciados ajustados para 360–430 px; soporte para la muesca del iPhone (`viewport-fit=cover`).
 
 ## Cambios respecto a la 4.4
 
