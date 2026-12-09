@@ -1,0 +1,603 @@
+// ==========================================================================
+// CAPA PS2 — versión 4.4
+// Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
+// anotaciones, 3D low poly dibujado a mano, filtros de relieve y LOGROS.
+// Todo se guarda solo en el navegador de cada persona: no hay rastreo.
+// Para apagar la capa, quita capa-ps2.css y ps2.js de cada HTML.
+// ==========================================================================
+(() => {
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const crear = (etiqueta, clase, texto) => {
+    const e = document.createElement(etiqueta);
+    if (clase) e.className = clase;
+    if (texto !== undefined) e.textContent = texto;
+    return e;
+  };
+  const decorativo = e => { e.setAttribute("aria-hidden", "true"); return e; };
+  const pagina = (() => {
+    const c = document.body.classList;
+    if (c.contains("pagina-inicio")) return "inicio";
+    if (c.contains("pagina-ficha")) return "ficha";
+    if (c.contains("pagina-colectivo")) return "tocatas";
+    if (c.contains("pagina-editorial")) return "editorial";
+    if (c.contains("pagina-radio")) return "radio";
+    if (c.contains("pagina-foro")) return "foro";
+    return "otra";
+  })();
+
+  // ------------------------------------------------------------------
+  // Motor 3D low poly: dibuja en un canvas chiquito que el CSS agranda
+  // sin suavizar, así los bordes quedan dentados como en la PS2.
+  // ------------------------------------------------------------------
+  function rotar([x, y, z], ay, ax) {
+    const cy = Math.cos(ay), sy = Math.sin(ay);
+    [x, z] = [x * cy + z * sy, -x * sy + z * cy];
+    const cx = Math.cos(ax), sx = Math.sin(ax);
+    [y, z] = [y * cx - z * sx, y * sx + z * cx];
+    return [x, y, z];
+  }
+  function proyectar(v, ancho, alto, escala, distancia = 3.2) {
+    const z = v[2] + distancia;
+    // Redondear al píxel imita el temblor de vértices de las consolas de esa época.
+    return [Math.round(ancho / 2 + v[0] / z * escala), Math.round(alto / 2 + v[1] / z * escala), z];
+  }
+  function animar(lienzo, dibujar, cuadrosPorSegundo = 14) {
+    const ctx = lienzo.getContext("2d");
+    ctx.imageSmoothingEnabled = false;
+    let visible = true, ultimo = 0, pedido = 0;
+    const paso = 1000 / cuadrosPorSegundo;
+    function bucle(t) {
+      pedido = requestAnimationFrame(bucle);
+      if (t - ultimo < paso) return;
+      ultimo = t;
+      dibujar(ctx, t / 1000);
+    }
+    function encender() {
+      cancelAnimationFrame(pedido);
+      if (quieto.matches || !visible || document.hidden) { dibujar(ctx, 1.2); return; }
+      pedido = requestAnimationFrame(bucle);
+    }
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; encender(); }).observe(lienzo);
+    document.addEventListener("visibilitychange", encender);
+    quieto.addEventListener("change", encender);
+    encender();
+  }
+  // Pinta caras planas ordenadas de atrás hacia adelante, con luz cuantizada en pocos tonos.
+  function pintarMalla(ctx, vertices, caras, colorDe, opciones) {
+    const { ancho, alto, escala, ay, ax, borde = "#050505" } = opciones;
+    const rotados = vertices.map(v => rotar(v, ay, ax));
+    const puntos = rotados.map(v => proyectar(v, ancho, alto, escala));
+    const visibles = [];
+    caras.forEach((cara, i) => {
+      const [a, b, c] = cara.map(k => rotados[k]);
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      const w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+      const largo = Math.hypot(...n) || 1;
+      const centro = cara.reduce((s, k) => [s[0] + rotados[k][0], s[1] + rotados[k][1], s[2] + rotados[k][2] + 3.2], [0, 0, 0]).map(x => x / cara.length);
+      if (n[0] * centro[0] + n[1] * centro[1] + n[2] * centro[2] >= 0) return;  // cara de espaldas
+      const luz = Math.max(0, (n[0] * -.45 + n[1] * -.6 + n[2] * -.66) / largo);
+      visibles.push({ cara, i, z: centro[2], luz: Math.round(luz * 4) / 4 });
+    });
+    visibles.sort((p, q) => q.z - p.z);
+    for (const { cara, i, luz } of visibles) {
+      ctx.beginPath();
+      cara.forEach((k, j) => j ? ctx.lineTo(puntos[k][0], puntos[k][1]) : ctx.moveTo(puntos[k][0], puntos[k][1]));
+      ctx.closePath();
+      ctx.fillStyle = colorDe(i, luz);
+      ctx.fill();
+      ctx.strokeStyle = borde;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  // Globo de alambre para el radar «V-SCAN»
+  // Latitud y longitud (grados) a un punto de la esfera; el norte queda arriba.
+  function enEsfera(latitud, longitud) {
+    const fi = latitud * Math.PI / 180, la = longitud * Math.PI / 180;
+    return [Math.cos(fi) * Math.sin(la), -Math.sin(fi), -Math.cos(fi) * Math.cos(la)];
+  }
+  // Contorno simplificado de Sudamérica (latitud, longitud)
+  const SUDAMERICA = [[12.4, -71.7], [10.6, -64], [8.6, -60], [5.5, -54], [1.8, -50], [-2.5, -44], [-5.2, -35.5], [-8.5, -34.9],
+    [-13, -38.5], [-18, -39.6], [-22.9, -42], [-24, -46.4], [-28.5, -48.8], [-33.7, -53.4], [-34.9, -56.2], [-36.4, -56.8],
+    [-38.9, -62.2], [-41.1, -63], [-42.8, -64.4], [-46.4, -67.5], [-50.1, -68.4], [-52.4, -68.6], [-54.9, -67.2], [-53.8, -70.9],
+    [-50.5, -75.3], [-46, -74.6], [-41.5, -73.8], [-37.2, -73.6], [-33, -71.7], [-27, -70.9], [-18.4, -70.3], [-14.8, -75.9],
+    [-6.6, -80.9], [-2.6, -80.4], [1.1, -78.9], [6.9, -77.6], [8.8, -79.5], [9.6, -76], [12.4, -71.7]];
+  const LA_CALERA = [-32.79, -71.21];
+  function radarGlobo(lienzo) {
+    const lat = [], lon = [];
+    for (let i = 1; i < 7; i++) {
+      const fi = -Math.PI / 2 + i * Math.PI / 7, anillo = [];
+      for (let j = 0; j <= 12; j++) { const te = j * Math.PI * 2 / 12; anillo.push([Math.cos(fi) * Math.cos(te), Math.sin(fi), Math.cos(fi) * Math.sin(te)]); }
+      lat.push(anillo);
+    }
+    for (let j = 0; j < 12; j++) {  // meridianos alrededor de todo el globo
+      const te = j * Math.PI * 2 / 12, meridiano = [];
+      for (let i = 0; i <= 14; i++) { const fi = -Math.PI / 2 + i * Math.PI / 14; meridiano.push([Math.cos(fi) * Math.cos(te), Math.sin(fi), Math.cos(fi) * Math.sin(te)]); }
+      lon.push(meridiano);
+    }
+    animar(lienzo, (ctx, t) => {
+      const W = lienzo.width, H = lienzo.height;
+      ctx.fillStyle = "#020a03"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(198,255,26,.16)";
+      for (let x = 0; x < W; x += 10) { ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 10) { ctx.beginPath(); ctx.moveTo(0, y + .5); ctx.lineTo(W, y + .5); ctx.stroke(); }
+      for (const linea of [...lat, ...lon]) {
+        let anterior = null;
+        for (const v of linea) {
+          const r = rotar(v, t * .7, -.42), p = proyectar(r, W, H, H * 1.25);
+          if (anterior) {
+            ctx.strokeStyle = r[2] > 0 ? "rgba(198,255,26,.25)" : "#c6ff1a";
+            ctx.beginPath(); ctx.moveTo(anterior[0] + .5, anterior[1] + .5); ctx.lineTo(p[0] + .5, p[1] + .5); ctx.stroke();
+          }
+          anterior = p;
+        }
+      }
+      // Sudamérica: solo se dibuja la parte que mira hacia adelante
+      let previo = null;
+      ctx.strokeStyle = "#ffffff";
+      for (const [la, lo] of SUDAMERICA) {
+        const r = rotar(enEsfera(la, lo), t * .7, -.42), p = proyectar(r, W, H, H * 1.25);
+        if (previo && r[2] < 0 && previo.z < 0) {
+          ctx.beginPath(); ctx.moveTo(previo.p[0] + .5, previo.p[1] + .5); ctx.lineTo(p[0] + .5, p[1] + .5); ctx.stroke();
+        }
+        previo = { p, z: r[2] };
+      }
+      const barrido = (t * 22) % H;
+      ctx.fillStyle = "rgba(198,255,26,.28)"; ctx.fillRect(0, Math.round(barrido), W, 1);
+      // Punto rojo que parpadea sobre La Calera
+      const calera = rotar(enEsfera(...LA_CALERA), t * .7, -.42);
+      const punto = proyectar(calera, W, H, H * 1.25);
+      if (Math.floor(t * 2) % 2 && calera[2] < 0) { ctx.fillStyle = "#ff372f"; ctx.fillRect(punto[0] - 1, punto[1] - 1, 3, 3); }
+    }, 12);
+  }
+
+  // CD roto en low poly, iridiscente
+  function cdRoto(lienzo) {
+    const N = 18, vertices = [], caras = [], tonos = [];
+    for (let i = 0; i < N; i++) {
+      if (i === 4 || i === 5) continue;  // pedazo que falta
+      const a0 = i * Math.PI * 2 / N, a1 = (i + 1) * Math.PI * 2 / N;
+      const suelto = i === 6 ? .28 : 0;  // pedazo despegado
+      const dx = Math.cos((a0 + a1) / 2) * suelto, dy = Math.sin((a0 + a1) / 2) * suelto;
+      const base = vertices.length;
+      for (const [r, a] of [[.3, a0], [1, a0], [1, a1], [.3, a1]]) vertices.push([Math.cos(a) * r + dx, Math.sin(a) * r + dy, 0]);
+      caras.push([base, base + 1, base + 2, base + 3], [base + 3, base + 2, base + 1, base]);
+      tonos.push(i, i);
+    }
+    animar(lienzo, (ctx, t) => {
+      const W = lienzo.width, H = lienzo.height;
+      ctx.clearRect(0, 0, W, H);
+      pintarMalla(ctx, vertices, caras, (i, luz) => {
+        const tono = (tonos[i] * 24 + t * 90 + luz * 160) % 360;
+        return `hsl(${Math.round(tono)} 85% ${Math.round(32 + luz * 48)}%)`;
+      }, { ancho: W, alto: H, escala: W * 1.2, ay: t * 1.4, ax: .5 + Math.sin(t * .8) * .25 });
+    }, 14);
+  }
+
+  // Estrella tallada en low poly, dorada, para el panel de logros
+  function estrellaDorada(lienzo) {
+    const vertices = [[0, 0, .38], [0, 0, -.38]], caras = [];
+    for (let k = 0; k < 10; k++) {
+      const r = k % 2 ? .44 : 1, a = -Math.PI / 2 + k * Math.PI / 5;
+      vertices.push([Math.cos(a) * r, Math.sin(a) * r, 0]);
+    }
+    for (let k = 0; k < 10; k++) {
+      const a = 2 + k, b = 2 + (k + 1) % 10;
+      caras.push([0, a, b], [1, b, a]);
+    }
+    animar(lienzo, (ctx, t) => {
+      const W = lienzo.width, H = lienzo.height;
+      ctx.clearRect(0, 0, W, H);
+      pintarMalla(ctx, vertices, caras, (i, luz) => `hsl(${44 + luz * 8} ${90 - luz * 20}% ${Math.round(22 + luz * 58)}%)`,
+        { ancho: W, alto: H, escala: W * 1.35, ay: t * 1.6, ax: .25 });
+    }, 14);
+  }
+
+  // ------------------------------------------------------------------
+  // HUD de los banners
+  // ------------------------------------------------------------------
+  const ALERTAS = {
+    inicio: ["AUTORIZANDO SEÑAL ENTRANTE", "REVISA NUESTRA CARTELERA", "TE ESTAMOS MIRANDO (MENTIRA)", "LARGA VIDA A LA AUTOGESTIÓN", "RESISTENCIA CULTURAL ACTIVA", "APOYA EL ARTE LOCAL"],
+    tocatas: ["RUIDO EXCESIVO (VECINOS ALERTADOS)", "DESMONTAJE EN CURSO", "CAJA ACTIVA AL 600%", "LOS LOCALES NO SON TUS AMIGOS", "APUESTA POR TUS COLEGAS", "FERIA GRÁFICA OBLIGATORIA"],
+    editorial: ["PUBLICACIONES ORIGINALES", "LA INDUSTRIA DE LAS IMPRESORAS ES UNA ESTAFA", "COMO DESATASCAR PAPEL GOOGLE BUSCAR", "TRABAJO EDITORIAL GRÁFICO", "RGB VS CMYK DUELO A MUERTE", "GRACIAS POR TANTO TELKEN"],
+    radio: ["TRANSMISIÓN NO AUTORIZADA", "FRECUENCIA INTERVENIDA", "NO CAMBIES DE DIAL", "HIDEO KOJIMA LO HIZO OTRA VES", "ESTAMOS EN TUS PAREDES", "PIRATEA TODO, NO COMPRES NADA"],
+    foro: ["MENSAJE ENTRANTE", "CANAL SIN MODERAR", "ESCRIBIENDO...", "WORK IN PROGRESS", "TRABAJO EN PROCESO", "REEMPLAZAR EVENTUALMENTE"]
+  };
+  const CINTAS = {
+    inicio: "VALPARAÍSO ANTIFASCISTA",
+    tocatas: "LA REGIÓN TAMBIÉN SUENA",
+    editorial: "HAZLO TÚ MISMO",
+    radio: "SINTONIZA ANTES DE QUE NOS CLAUSUREN",
+    foro: "HABLA BASURA"
+  };
+  // Cada anotación tiene su propio lugar: dónde va la caja (en % del dibujo) y desde dónde hasta dónde va la línea.
+  const ANOTACIONES = {
+    inicio: { textos: ["DESDE 2022", "TRABAJO AUTOGESTIONADO PARA LAS ARTES INDEPENDIENTES"], caja: "right:86%;top:74%", linea: [14, 80, 48, 60] },
+    tocatas: { textos: ["REVISA NUESTRA TRAYECTORIA", "COLABORACIÓN, GESTIÓN Y ORGANIZACIÓN DE TOCATAS"], caja: "left:4%;bottom:97%", linea: [10, 3, 40, 50] },
+    editorial: { textos: ["EDITORIAL INDEPENDIENTE", "DISTRIBUCIÓN PRESENCIAL"], caja: "right:76%;bottom:94%", linea: [24, 6, 56, 40] },
+    radio: { textos: ["ESTACIÓN [[AUTORIZADA]] 66.6", "ORIGEN: [[DESCONOCIDO]]"], caja: "left:58%;bottom:96%", linea: [64, 4, 46, 42] },
+    foro: { textos: ["SEÑAL ENTRANTE", "CONTENIDO: SIN FILTRO"], caja: "right:91%;top:60%", linea: [9, 66, 44, 46] }
+  };
+  // Pasa «[[texto]]» a la letra pixelada verde, igual que en los textos de los banners.
+  function conCorchetes(texto, clase) {
+    const contenedor = crear("span", clase);
+    for (const parte of String(texto).split(/(\[\[[^\]]+\]\])/)) {
+      if (/^\[\[.+\]\]$/.test(parte)) contenedor.append(crear("span", "corchetes", parte));
+      else if (parte) contenedor.append(document.createTextNode(parte));
+    }
+    return contenedor;
+  }
+  function horaChile() {
+    return new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date());
+  }
+  function montarHUD(banner) {
+    const hud = decorativo(crear("div", "hud-ps2"));
+    // Barra de estado
+    const estado = crear("div", "hud-estado");
+    const reloj = crear("span", "hud-reloj", horaChile());
+    estado.append(crear("span", "hud-envivo", "● EN VIVO"), crear("span", "", "CH 66.6"),
+      Object.assign(crear("span", "hud-senal"), { innerHTML: "<i></i><i></i><i></i><i></i>" }),
+      Object.assign(crear("span", "hud-bateria"), { innerHTML: "<i></i>" }), reloj);
+    setInterval(() => { if (!document.hidden) reloj.textContent = horaChile(); }, 1000);
+    // Alerta
+    const alertas = ALERTAS[pagina] || ALERTAS.inicio;
+    const alerta = crear("div", "hud-alerta");
+    const textoAlerta = crear("span", "", alertas[0]);
+    alerta.append(crear("b", "hud-alerta-icono", "!"), textoAlerta);
+    let n = 0;
+    setInterval(() => {
+      if (document.hidden || quieto.matches) return;
+      n = (n + 1) % alertas.length;
+      alerta.classList.remove("parpadeo"); void alerta.offsetWidth; alerta.classList.add("parpadeo");
+      textoAlerta.textContent = alertas[n];
+    }, 4200);
+    // Radar
+    const radar = crear("div", "hud-radar");
+    const lienzo = crear("canvas"); lienzo.width = 112; lienzo.height = 80;
+    radar.append(crear("span", "hud-radar-titulo", "BM-SCAN"), lienzo, crear("span", "hud-radar-pie", "32°47'S 71°12'O"));
+    // Cinta diagonal
+    const cinta = crear("div", "cinta-diagonal");
+    const frase = CINTAS[pagina] || CINTAS.inicio;
+    cinta.textContent = Array(4).fill(frase).join("  ★  ");
+    // Dos estrellas de cromo en los bordes
+    [["estrella-cromo.png", "3.5%", "34%", 46], ["estrella-cromo-anillo.png", "93%", "58%", 64]].forEach(([archivo, x, y, tam]) => {
+      const e = crear("img", "estrella-cromo");
+      e.src = "assets/decoracion/" + archivo; e.alt = "";
+      e.style.cssText = `left:${x};top:${y};width:${tam}px`;
+      hud.append(e);
+    });
+    hud.append(estado, alerta, radar, cinta);
+    banner.append(hud);
+    radarGlobo(lienzo);
+    // Anotación con línea que apunta al dibujo
+    const dibujo = banner.querySelector(".raton-portada, .banner-arte");
+    const anotacion = ANOTACIONES[pagina];
+    if (dibujo && anotacion) {
+      const nota = decorativo(crear("div", "anotacion"));
+      const [x1, y1, x2, y2] = anotacion.linea;
+      nota.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" vector-effect="non-scaling-stroke"/></svg><i class="anotacion-punto" style="left:${x2}%;top:${y2}%"></i>`;
+      const caja = crear("div", "anotacion-caja");
+      caja.style.cssText = anotacion.caja;
+      caja.append(conCorchetes(anotacion.textos[0], "anotacion-titulo"), conCorchetes(anotacion.textos[1]));
+      nota.append(caja);
+      dibujo.append(nota);
+    }
+  }
+  document.querySelectorAll(".portada, .cab-seccion").forEach(montarHUD);
+
+  // ------------------------------------------------------------------
+  // Filtros SVG: relieve (como el filtro de Photoshop) y posterizado
+  // ------------------------------------------------------------------
+  const filtros = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  filtros.setAttribute("aria-hidden", "true");
+  filtros.setAttribute("class", "filtros-ps2");
+  filtros.innerHTML = `
+    <filter id="relieve-ps2" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="-2 -1 0 -1 1 1 0 1 2" preserveAlpha="true"/>
+      <feComponentTransfer><feFuncR type="discrete" tableValues="0 .25 .5 .75 1"/><feFuncG type="discrete" tableValues="0 .25 .5 .75 1"/><feFuncB type="discrete" tableValues="0 .25 .5 .75 1"/></feComponentTransfer>
+      <feColorMatrix type="saturate" values="1.7"/>
+    </filter>
+    <filter id="posterizar-ps2" color-interpolation-filters="sRGB">
+      <feComponentTransfer><feFuncR type="discrete" tableValues="0 .33 .66 1"/><feFuncG type="discrete" tableValues="0 .33 .66 1"/><feFuncB type="discrete" tableValues="0 .33 .66 1"/></feComponentTransfer>
+      <feColorMatrix type="saturate" values="1.9"/>
+    </filter>`;
+  document.body.append(filtros);
+
+  // Polvo y rayas de escáner sobre todo el sitio
+  // (el polvo ahora es el fondo de la página, entre el banner y el pie: ver capa-ps2.css)
+
+  // Estrellas de cromo sueltas por los márgenes, entre el banner y el pie, sin abusar:
+  // más o menos una cada pantalla y media de alto, alternando lados.
+  function cromoEnCostados() {
+    document.querySelector(".cromo-costados")?.remove();
+    const banner = document.querySelector(".portada, .cab-seccion, .marquesina");
+    const pie = document.querySelector("footer");
+    if (!pie) return;
+    const desde = banner ? banner.getBoundingClientRect().bottom + scrollY + 80 : 300;
+    const hasta = pie.getBoundingClientRect().top + scrollY - 80;
+    const cantidad = Math.max(1, Math.min(8, Math.round((hasta - desde) / 1300)));
+    const capa = decorativo(crear("div", "cromo-costados"));
+    let semilla = [...location.pathname].reduce((s, c) => s + c.charCodeAt(0), 7);
+    const azar = () => (semilla = (semilla * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < cantidad; i++) {
+      const e = crear("img", "estrella-cromo");
+      e.src = "assets/decoracion/" + (azar() < .5 ? "estrella-cromo.png" : "estrella-cromo-anillo.png");
+      e.alt = "";
+      const izquierda = i % 2 === 0;
+      const x = izquierda ? .8 + azar() * 1.8 : 95.6 + azar() * 1.8;
+      const y = desde + (i + .2 + azar() * .6) * (hasta - desde) / cantidad;
+      const tam = 26 + Math.round(azar() * 22);
+      e.style.cssText = `left:${x.toFixed(1)}%;top:${Math.round(y)}px;width:${tam}px;animation-duration:${14 + Math.round(azar() * 12)}s`;
+      capa.append(e);
+    }
+    document.body.append(capa);
+  }
+  setTimeout(cromoEnCostados, 900);
+  let esperaCromo;
+  addEventListener("resize", () => { clearTimeout(esperaCromo); esperaCromo = setTimeout(cromoEnCostados, 300); });
+
+  // Títulos repetidos con contorno (eco)
+  function eco(elemento) {
+    if (!elemento || elemento.dataset.eco) return;
+    elemento.dataset.eco = elemento.textContent.trim();
+    elemento.classList.add("con-eco");
+  }
+  document.querySelectorAll(".portal-txt h3, .obra-contenido h2, .error-404 h1").forEach(eco);
+
+  // ------------------------------------------------------------------
+  // LOGROS: medallas que se desbloquean usando el sitio.
+  // Se guardan en este navegador (localStorage). No salen de aquí.
+  // ------------------------------------------------------------------
+  // nombre · como: cómo se consigue · texto: frase que se ve siempre, incluso bloqueado
+  const LOGROS = [
+    { id: "bienvenida", nombre: "DONDE EMANA LA BASURA", como: "Entra por primera vez al sitio.", texto: "¡Bienvenidx!!!!!!", forma: "hex", color: "rojo", icono: "BM" },
+    { id: "turista", nombre: "TURISTA DE LA V", como: "Visita todas las páginas del sitio.", texto: "Desde La Calera hasta Playa Ancha.", forma: "escudo", color: "acido", icono: "V" },
+    { id: "archivista", nombre: "SE HACEN TOCATAS", como: "Abre la ficha de una tocata.", texto: "Esta tocata efectivamente pasó.", forma: "circulo", color: "cromo", icono: "01" },
+    { id: "coleccionista", nombre: "CATADOR DEL UNDER", como: "Abre la ficha de 10 tocatas distintas.", texto: "Larga trayectoria.", forma: "hex", color: "cian", icono: "10" },
+    { id: "fichas20", nombre: "CÓMO SALGO DE AQUÍ", como: "Abre la ficha de 20 tocatas distintas.", texto: "Hay más cosas en el sitio...", forma: "escudo", color: "magenta", icono: "20" },
+    { id: "fichas30", nombre: "YO SOY ARCHIVO", como: "Abre la ficha de 30 tocatas distintas.", texto: "MAMÁ, SOY ARCHIVO.", forma: "rombo", color: "oro", icono: "30" },
+    { id: "fichas40", nombre: "BASURA Y LOS MODERNOS", como: "Abre la ficha de 40 tocatas distintas.", texto: "¿Te gusta?", forma: "circulo", color: "rojo", icono: "40" },
+    { id: "fichas50", nombre: "ACTIVIDAD OPCIONAL", como: "Abre la ficha de 50 tocatas distintas.", texto: "Bastante tiempo en esto.", forma: "hex", color: "acido", icono: "50" },
+    { id: "fichastodas", nombre: "UN RATÓN PARA ACABAR CON TODOS LOS RATONES", como: "Abre todas las fichas del archivo.", texto: "Me he convertido en Basura, el hacedor de tocatas.", forma: "estrella", color: "oro", icono: "★" },
+    { id: "ojo", nombre: "LA IA NUNCA PODRÁ", como: "Abre un afiche en tamaño completo.", texto: "Mira esta calidad, papá.", forma: "rombo", color: "magenta", icono: "IA" },
+    { id: "detective", nombre: "FAN REAL", como: "Busca una banda en el archivo.", texto: "Y de antes de que fueran famosos.", forma: "hex", color: "cian", icono: "?!" },
+    { id: "primera", nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente decidimos ponernos nombre.", forma: "escudo", color: "cromo", icono: "22" },
+    { id: "entrada", nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", forma: "circulo", color: "rojo", icono: "$" },
+    { id: "sintonizadx", nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales cuestan $6.000.000.", forma: "circulo", color: "acido", icono: "FM" },
+    { id: "pirata", nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", forma: "rombo", color: "rojo", icono: "XM" },
+    { id: "escenero", nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de los buenos.", forma: "hex", color: "magenta", icono: "x3" },
+    { id: "sigilo", nombre: "CÁLLATE UN RATO", como: "Silencia el sitio.", texto: "Perdón.", forma: "hex", color: "cromo", icono: "♪" },
+    { id: "rastreame", nombre: "RASTRÉAME", como: "Presiona el botón «Sin rastreo».", texto: "Si insistes...", forma: "estrella", color: "acido", icono: "!" },
+    { id: "contacto", nombre: "NADA COMO VERNOS LAS CARAS", como: "Abre una de nuestras redes sociales.", texto: "¡Nos vemos!", forma: "escudo", color: "cian", icono: "@" },
+    { id: "noctambulx", nombre: "NÓCTULO", como: "Visita el sitio en un horario indecente (entre las 00:00 y las 05:00).", texto: "A esta hora salen mobs.", forma: "circulo", color: "cian", icono: "Zz" },
+    { id: "habitue", nombre: "LE BASURE HABITUÉL", como: "Visita el sitio en tres días distintos.", texto: "Mi casa, su casa.", forma: "hex", color: "oro", icono: "♥" },
+    { id: "logro", nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", forma: "rombo", color: "acido", icono: "OK" },
+    { id: "platino", nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", forma: "estrella", color: "platino", icono: "P" }
+  ];
+  const COLORES = {
+    rojo: ["#ff8a80", "#ff372f", "#7a0f0b"], acido: ["#f3ffb0", "#c6ff1a", "#4a6600"], cromo: ["#ffffff", "#9aa6b4", "#2b3038"],
+    oro: ["#fff2a8", "#f5b821", "#6b4300"], magenta: ["#ffc2f1", "#ff2fd0", "#6b0058"], cian: ["#c9fbff", "#2ff3ff", "#005a63"],
+    platino: ["#ffffff", "#d9e6ff", "#6f7c99"]
+  };
+  const FORMAS = {
+    hex: "50,4 90,27 90,73 50,96 10,73 10,27",
+    rombo: "50,3 95,50 50,97 5,50",
+    escudo: "12,8 88,8 88,52 50,96 12,52",
+    estrella: Array.from({ length: 16 }, (_, k) => { const r = k % 2 ? 26 : 48, a = -Math.PI / 2 + k * Math.PI / 8; return (50 + r * Math.cos(a)).toFixed(1) + "," + (50 + r * Math.sin(a)).toFixed(1); }).join(" ")
+  };
+  const CLAVE = "bm-logros";
+  let estado = { logros: {}, paginas: [], fichas: [], dias: [] };
+  try { estado = { ...estado, ...JSON.parse(localStorage.getItem(CLAVE) || "{}") }; } catch {}
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {} };
+
+  function medalla(logro, desbloqueado) {
+    const [claro, medio, oscuro] = COLORES[logro.color];
+    const g = "g" + logro.id;
+    const figura = logro.forma === "circulo"
+      ? '<circle cx="50" cy="50" r="44"/>'
+      : `<polygon points="${FORMAS[logro.forma]}"/>`;
+    if (!desbloqueado) {
+      return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="medalla-bloqueada">${figura}</g><text x="50" y="58" text-anchor="middle">?</text></svg>`;
+    }
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${claro}"/><stop offset=".45" stop-color="${medio}"/><stop offset=".52" stop-color="${oscuro}"/><stop offset=".6" stop-color="${claro}"/><stop offset="1" stop-color="${medio}"/>
+      </linearGradient></defs>
+      <g fill="url(#${g})" stroke="#050505" stroke-width="5" stroke-linejoin="round">${figura}</g>
+      <text x="50" y="59" text-anchor="middle">${logro.icono}</text></svg>`;
+  }
+
+  // Sonido de logro (respeta el botón de silencio del sitio)
+  let audio = null;
+  function fanfarria() {
+    try { if (localStorage.getItem("bm-sonido") === "no") return; } catch {}
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    audio = audio || new C();
+    if (audio.state !== "running") return;
+    const t = audio.currentTime;
+    [523, 659, 784, 1047].forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "square"; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t + i * .08);
+      g.gain.exponentialRampToValueAtTime(.05, t + i * .08 + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t + i * .08 + (i === 3 ? .4 : .12));
+      o.connect(g).connect(audio.destination);
+      o.start(t + i * .08); o.stop(t + i * .08 + .45);
+    });
+  }
+
+  // Avisos «LOGRO DESBLOQUEADO», uno tras otro
+  const avisos = crear("div", "avisos-logro");
+  avisos.setAttribute("role", "status");
+  avisos.setAttribute("aria-live", "polite");
+  document.body.append(avisos);
+  const cola = [];
+  let mostrando = false;
+  function siguienteAviso() {
+    if (mostrando || !cola.length) return;
+    mostrando = true;
+    const logro = cola.shift();
+    const aviso = crear("div", "aviso-logro");
+    const icono = crear("div", "aviso-medalla");
+    icono.innerHTML = medalla(logro, true);
+    const texto = crear("div", "aviso-texto");
+    texto.append(crear("span", "aviso-etiqueta", "LOGRO DESBLOQUEADO"), crear("strong", "", logro.nombre), crear("small", "", logro.texto));
+    aviso.append(icono, texto);
+    avisos.append(aviso);
+    fanfarria();
+    setTimeout(() => aviso.classList.add("saliendo"), 3600);
+    setTimeout(() => { aviso.remove(); mostrando = false; siguienteAviso(); }, 4100);
+  }
+  function desbloquear(id) {
+    if (estado.logros[id]) return;
+    const logro = LOGROS.find(l => l.id === id);
+    if (!logro) return;
+    estado.logros[id] = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());  // fecha de Chile
+    guardar();
+    cola.push(logro);
+    siguienteAviso();
+    pintarPanel();
+    const resto = LOGROS.filter(l => l.id !== "platino");
+    if (resto.every(l => estado.logros[l.id])) desbloquear("platino");
+  }
+
+  // Panel de logros (inicio)
+  function pintarPanel() {
+    const lista = document.getElementById("lista-logros");
+    if (!lista) return;
+    const total = LOGROS.length, hechos = LOGROS.filter(l => estado.logros[l.id]).length;
+    const contador = document.getElementById("contador-logros");
+    if (contador) {
+      contador.querySelector(".contador-numero").textContent = String(hechos).padStart(2, "0") + " / " + total;
+      contador.querySelector(".contador-barra i").style.width = Math.round(hechos / total * 100) + "%";
+    }
+    lista.replaceChildren();
+    LOGROS.forEach(logro => {
+      const hecho = estado.logros[logro.id];
+      const item = crear("li", "logro" + (hecho ? " hecho" : ""));
+      const boton = crear("button", "logro-medalla");
+      boton.type = "button";
+      const idInfo = "info-" + logro.id;
+      boton.setAttribute("aria-describedby", idInfo);
+      boton.setAttribute("aria-label", hecho ? "Logro desbloqueado: " + logro.nombre : "Logro bloqueado");
+      boton.innerHTML = medalla(logro, !!hecho);
+      if (logro.id === "logro") boton.addEventListener("click", () => desbloquear("logro"));
+      const info = crear("div", "logro-info");
+      info.id = idInfo;
+      info.setAttribute("role", "tooltip");
+      if (hecho) {
+        info.append(crear("strong", "", logro.nombre), crear("em", "logro-frase", logro.texto), crear("span", "logro-como", logro.como),
+          crear("small", "", "Desbloqueado el " + hecho.split("-").reverse().join("/")));
+      } else {
+        info.append(crear("strong", "", "???"), crear("em", "logro-frase", logro.texto), crear("small", "", "Bloqueado"));
+      }
+      item.append(boton, info);
+      lista.append(item);
+    });
+  }
+  function montarPanel() {
+    const panel = document.getElementById("panel-logros");
+    if (!panel) return;
+    const lienzo = panel.querySelector("canvas");
+    if (lienzo) estrellaDorada(lienzo);
+    const borrar = panel.querySelector(".borrar-logros");
+    let armado = false, espera;
+    borrar?.addEventListener("click", () => {
+      if (!armado) {
+        armado = true; borrar.textContent = "¿Seguro? Pulsa otra vez";
+        espera = setTimeout(() => { armado = false; borrar.textContent = "Borrar mi progreso"; }, 3500);
+        return;
+      }
+      clearTimeout(espera);
+      estado = { logros: {}, paginas: [], fichas: [], dias: [] };
+      guardar(); pintarPanel();
+      armado = false; borrar.textContent = "Progreso borrado";
+    });
+    pintarPanel();
+  }
+  montarPanel();
+
+  // Qué se desbloquea y cuándo
+  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
+  const hora = +new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hourCycle: "h23" }).format(new Date());
+  const primeraVez = !Object.keys(estado.logros).length && !estado.paginas.length;
+  const seccion = pagina === "ficha" ? "tocatas" : pagina;
+  if (["inicio", "tocatas", "editorial", "radio", "foro"].includes(seccion) && !estado.paginas.includes(seccion)) estado.paginas.push(seccion);
+  if (!estado.dias.includes(hoy)) estado.dias.push(hoy);
+  guardar();
+  setTimeout(() => {
+    if (!estado.logros.bienvenida) desbloquear("bienvenida");
+    if (estado.paginas.length >= 5) desbloquear("turista");
+    if (hora < 5) desbloquear("noctambulx");
+    if (estado.dias.length >= 3) desbloquear("habitue");
+  }, 900);
+
+  document.addEventListener("click", e => {
+    const t = e.target;
+    if (t.closest(".afiche-completo")) desbloquear("ojo");
+    const video = t.closest(".video-portada");
+    if (video && video.closest("#xm")) desbloquear("pirata");
+    if (video && video.closest("#videoteca")) {
+      const id = video.dataset.video;
+      estado.videos = estado.videos || [];
+      if (id && !estado.videos.includes(id)) { estado.videos.push(id); guardar(); }
+      if (estado.videos.length >= 3) desbloquear("escenero");
+    }
+    if (t.closest(".ticket-acciones a")) desbloquear("entrada");
+    const red = t.closest(".contacto-enlace");
+    if (red && !red.href.startsWith("mailto:")) desbloquear("contacto");
+    if (t.closest('.botones-88 img[src*="sin-rastreo"]')) desbloquear("rastreame");
+    const sonido = t.closest(".boton-sonido");
+    if (sonido && sonido.getAttribute("aria-pressed") === "false") desbloquear("sigilo");
+  });
+  document.addEventListener("play", e => { if (e.target.closest && e.target.closest("#radio-equipo")) desbloquear("sintonizadx"); }, true);
+  document.addEventListener("input", e => { if (e.target.name === "consulta" && e.target.value.trim().length >= 3) desbloquear("detective"); });
+
+  window.datosListos?.then(datos => {
+    if (pagina === "ficha") {
+      const id = new URLSearchParams(location.search).get("id");
+      if (datos.tocatas.some(t => t.id === id)) {
+        desbloquear("archivista");
+        if (!estado.fichas.includes(id)) { estado.fichas.push(id); guardar(); }
+        const vistas = estado.fichas.filter(f => datos.tocatas.some(t => t.id === f)).length;
+        [[10, "coleccionista"], [20, "fichas20"], [30, "fichas30"], [40, "fichas40"], [50, "fichas50"]].forEach(([n, logro]) => { if (vistas >= n) desbloquear(logro); });
+        if (vistas >= datos.tocatas.length) desbloquear("fichastodas");
+        const primera = [...datos.tocatas].sort((x, y) => x.fecha.localeCompare(y.fecha))[0];
+        if (primera && primera.id === id) desbloquear("primera");
+      }
+      eco(document.querySelector(".desc-evento h1"));
+    }
+    if (pagina === "radio") montarRadio();
+  }).catch(() => {});
+
+  // ------------------------------------------------------------------
+  // Warén FM: CD roto girando en la pantalla y «vida de la señal»
+  // ------------------------------------------------------------------
+  function montarRadio() {
+    const pantalla = document.querySelector(".pantalla-fm");
+    const audioRadio = document.querySelector("#radio-equipo audio");
+    if (pantalla) {
+      const lienzo = decorativo(crear("canvas", "cd-ps2"));
+      lienzo.width = lienzo.height = 64;
+      pantalla.append(lienzo);
+      cdRoto(lienzo);
+    }
+    if (audioRadio) {
+      const barra = decorativo(crear("div", "vida-senal"));
+      barra.innerHTML = '<span>VIDA DE LA SEÑAL</span><b><i></i></b>';
+      audioRadio.before(barra);
+      const relleno = barra.querySelector("i");
+      const actualizar = () => {
+        const resto = audioRadio.duration ? 1 - audioRadio.currentTime / audioRadio.duration : 1;
+        relleno.style.width = Math.max(0, resto * 100).toFixed(1) + "%";
+        barra.classList.toggle("critica", resto < .25);
+      };
+      audioRadio.addEventListener("timeupdate", actualizar);
+      audioRadio.addEventListener("ended", actualizar);
+      actualizar();
+    }
+  }
+})();

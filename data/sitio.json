@@ -1,0 +1,38 @@
+{
+  "limiteCartelera": 5,
+  "marquesina": [
+    "Autogestión desde 2022",
+    "No al centralismo en el arte",
+    "La región también suena",
+    "Resistencia artística desde la región de Valparaíso",
+    "La Calera / Quillota / Quilpué / Villa Alemana / Valparaíso / Viña del Mar",
+    "Afiches hechos a mano",
+    "Feria gráfica en cada fecha",
+    "En contra de todo fascismo",
+    "Hazlo tú mismo",
+    "No repliques la lógica de la industria",
+    "Apañe entre artistas"
+  ],
+  "canales": [
+    {
+      "video": "assets/videos/canal-1.mp4",
+      "desde": 0
+    },
+    {
+      "video": "assets/videos/canal-2.mp4",
+      "desde": 0
+    },
+    {
+      "video": "assets/videos/canal-3.mp4",
+      "desde": 0
+    },
+    {
+      "video": "assets/videos/canal-4.mp4",
+      "desde": 0
+    },
+    {
+      "video": "assets/videos/canal-5.mp4",
+      "desde": 0
+    }
+  ]
+}

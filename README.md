@@ -1,0 +1,252 @@
+# Basura Moderna — versión 5.1
+
+Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
+
+## Ver el sitio en tu computador
+
+1. En Visual Studio Code, ve a **Archivo → Abrir carpeta** y elige `Basura-Moderna`.
+2. Instala la extensión **Live Server** si no la tienes.
+3. Haz clic derecho sobre `index.html` y elige **Open with Live Server**.
+
+Desde la 3.1 el contenido vive en archivos de datos (`data/`). Los navegadores no permiten leerlos si abres `index.html` con doble clic: en ese caso la página muestra un aviso pidiendo usar Live Server.
+
+## Publicar con GitHub Pages
+
+1. Sube los cambios al repositorio (rama `main`).
+2. En GitHub, entra al repositorio → **Settings → Pages**.
+3. En **Source** elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
+4. En uno o dos minutos el sitio queda en `https://basuramoderna.github.io/Basura-Moderna/`.
+
+Cada cambio que se guarda en `main` (desde VS Code o desde el panel) se publica solo, en aproximadamente un minuto.
+
+## Editar el contenido desde el panel (Pages CMS)
+
+El panel muestra formularios en español para tocatas, afichistas, Warén FM, Editorial Laucha y los ajustes del sitio. Su configuración está en `.pages.yml`.
+
+**Activarlo (lo hace una sola vez quien administra el repositorio):**
+
+1. Entra a <https://app.pagescms.org> e inicia sesión con la cuenta de GitHub del colectivo.
+2. Instala la aplicación de GitHub de Pages CMS y dale acceso solo al repositorio `Basura-Moderna`.
+3. Abre el proyecto: aparecerán las secciones del panel.
+
+**Invitar a quienes editan (no necesitan cuenta de GitHub):**
+
+1. En el proyecto, entra a **Collaborators → Invite collaborator**.
+2. Escribe el correo de la persona y envía la invitación.
+3. La persona entra con ese mismo correo. Puede editar el contenido, pero no la configuración ni invitar a otras personas.
+4. Para quitarle el acceso, elimínala de **Collaborators**. Sus cambios anteriores quedan en el historial.
+
+Antes de invitar al equipo, invítate con un segundo correo y prueba lo que ve una persona colaboradora.
+
+**Agregar una tocata nueva:** Panel → **Tocatas** → agrega un elemento al final de la lista → completa nombre, fecha, ciudad y sala (obligatorios), bandas, enlace de entradas, y sube el afiche → **Save**. Si la fecha es de hoy en adelante, aparece en la cartelera; al día siguiente pasa sola a «Eventos pasados» y el botón de compra desaparece. Para sacar una tocata de la portada sin borrarla, apaga **Mostrar en la cartelera del inicio**.
+
+Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si dos personas editan el mismo archivo a la vez, el panel muestra ambas versiones para elegir antes de guardar.
+
+## Dónde está cada cosa
+
+| Contenido | Archivo | Se edita desde |
+| --- | --- | --- |
+| Tocatas (cartelera y archivo) | `data/tocatas.json` | Panel → Tocatas |
+| Afichistas y sus redes | `data/afichistas.json` | Panel → Afichistas |
+| Warén FM: programas, rotación, videos | `data/radio.json` | Panel → Warén FM |
+| Editorial Laucha (y si se publica o no) | `data/editorial.json` | Panel → Editorial Laucha |
+| Frases de la marquesina, cantidad de fechas y canales del banner | `data/sitio.json` | Panel → Ajustes del sitio |
+| Textos fijos de cada página | archivos `.html` | VS Code |
+| Base: estructura, orden, legibilidad | `css/estilos.css` | VS Code |
+| Capa Y2K: fuentes, ventanas, stickers, movimiento | `css/capa-y2k.css` | VS Code |
+| Capa punk: títulos recortados, fotocopia, cintas, imperdibles, glitch | `css/capa-punk.css` | VS Code |
+| Capa PS2: HUD, logros, 3D low poly, cromo, tribal, polvo, relieve | `css/capa-ps2.css` y `js/ps2.js` | VS Code |
+
+## Fichas de tocata
+
+Cada ficha muestra Fecha, Hora, Lugar, Organiza y Colabora (esta última solo si tiene datos). Después vienen:
+
+- **Descripción:** explicación objetiva de la tocata. Si está vacía, no aparece.
+- **En el cartel:** las bandas.
+- **Nota de archivo:** comentarios personales o adicionales del colectivo. Si está vacía, se lee «Aún no hay notas sobre esta fecha».
+- **Registro fotográfico.**
+
+En **Organiza** y **Colabora** cada nombre puede llevar un enlace opcional. Si una tocata no tiene nada en Organiza, la ficha muestra «Basura Moderna».
+
+El precio, la ticketera y el aviso de edades ya no existen: el único dato de venta es el **enlace de entradas**, que alimenta el botón de la cartelera mientras la fecha está vigente.
+
+## Créditos de afiches
+
+El campo **Afichista** de cada tocata debe coincidir con un nombre de `data/afichistas.json` para que aparezcan sus redes en la ficha. Si se deja vacío, la ficha no muestra crédito. Hoy quedan sin crédito: Miaw Brat, You So Fly, Basura Invisible, Húsar de los Monos y Lanzamiento Hammuravi.
+
+## Warén FM
+
+La página reproduce una demo corta en MP3 (sube el archivo desde el panel, en «Audio»). El programa completo se descarga desde un enlace externo, como MediaFire: pégalo en **Enlace de descarga del programa completo** y aparece un botón. Guarden siempre una copia propia de cada programa por si el enlace externo se cae.
+
+## Reemplazar la decoración por gráfica propia
+
+Todo está en `assets/decoracion/`. Para cambiar una pieza, reemplaza el archivo **con el mismo nombre y formato**:
+
+- `sticker-*.webp`: stickers recortados de las marcas, con borde blanco.
+- `rata-baila.gif`, `estrella-gira.gif`, `proxima.gif`, `en-obra.gif`: gifs animados. Que ningún gif parpadee más de tres veces por segundo.
+- `cursor-flecha.png` y `cursor-mano.png`: cursores de 32×32 px o menos.
+- `boton-*.png`: botones de 88×31 px del pie. Se muestran a 1,5 veces su tamaño en una sola fila: primero los que llevan a otra página y después los decorativos.
+- `estrella-gira.gif`, `estrella-gira-roja.gif`, `estrella-gira-cian.gif`: estrellas giratorias. El sitio las reparte solo por los banners y los costados de cada página (`js/comun.js`, funciones `sembrarEstrellas…`).
+- `fotocopia.webp` y `fotocopia-oscura.webp`: textura de tóner, clara y oscura.
+- `imperdible.webp`, `imperdible-2.webp`, `cinta.webp`, `cinta-amarilla.webp`: imperdibles y cinta adhesiva.
+
+La imagen que aparece al compartir enlaces en WhatsApp o Instagram es `assets/compartir.jpg` (1200×630 px).
+
+## Banners: estática y zapping
+
+La estática de los banners se dibuja con código en el navegador. Los videos de **Panel → Ajustes del sitio → Canales del banner** se reproducen en todos los banners, en el orden de la lista: cada uno se ve **completo**, y entre uno y otro hay entre 1,6 y 2,5 segundos de nieve (al azar) con el número de canal. Sobre el video, la estática sube y baja de intensidad y a veces la imagen «salta», como en una tele vieja. Con la lista vacía, se ve solo la estática.
+
+Hoy hay cinco canales: `assets/videos/canal-1.mp4` a `canal-5.mp4`.
+
+Para agregar o reemplazar videos:
+
+- **MP4 con H.264**, sin audio, en **1280 × 426 px** o 1920 × 640 (proporción 3:1). No usen H.265/HEVC (el formato por defecto de muchos celulares y editores): Firefox y muchos computadores con Windows no lo reproducen.
+- Que pese **menos de 500 KB** por clip. Los cinco actuales suman 1,3 MB.
+- Ya oscurecidos: van de fondo, detrás del logo y el texto.
+- Lo importante, al centro: en pantallas más angostas se recortan los costados.
+- La duración de la nieve se cambia en `js/comun.js`: `const ZAPPING = { nieveMinima: 1600, nieveMaxima: 2500 };` (en milisegundos).
+
+Para ahorrar batería y datos, el zapping se detiene cuando el banner no está a la vista, cuando la pestaña está en segundo plano, cuando el teléfono tiene activado el ahorro de datos y con «reducir movimiento».
+
+## Marquesina
+
+Las frases se editan en Panel → Ajustes del sitio. Salen en orden al azar en cada visita, sin repetir la misma dos veces seguidas; en el inicio, la próxima fecha abre cada vuelta. Escribe `~~así~~` para que una palabra salga tachada en rojo.
+
+## Títulos de sección
+
+Los títulos de sección se escriben en los `.html` y el sitio los arma solo con letras recortadas y cinta de obra. Quien usa lector de pantalla escucha la palabra completa.
+
+## Sonidos
+
+Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Al hacer clic suena al azar un blip 8-bit, un scratch de disco o un golpe de bajo digital; al pasar el mouse, estática. Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido», el primero de la fila de botones del pie; la elección queda guardada solo en el navegador de cada persona.
+
+## Accesibilidad y movimiento
+
+Si una persona tiene activada la opción «reducir movimiento» en su sistema, el sitio se queda quieto: sin marquesina, sin estática, sin stickers ni cintas en movimiento, sin cortes de glitch y sin gifs animados.
+
+Los carruseles de fotos se detienen al pasar el mouse por encima; en el celular, se pausan y reanudan al tocarlos.
+
+## Cuando estrenen dominio propio
+
+1. Compren el dominio (por ejemplo en nic.cl) y en **Settings → Pages → Custom domain** escriban `basuramoderna.cl`. GitHub crea el archivo `CNAME`.
+2. Configuren el DNS del dominio según la guía de GitHub Pages y activen **Enforce HTTPS**.
+3. Borren la línea `<meta name="robots" content="noindex">` de cada `.html`. Está ahí para que Google no indexe la dirección provisional.
+4. Cambien `https://basuramoderna.github.io/Basura-Moderna/` por `https://basuramoderna.cl/` en las etiquetas `og:image` de cada `.html`.
+
+El panel sigue funcionando igual con dominio propio, porque edita el repositorio y no la dirección.
+
+## Fuentes y licencias
+
+Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu) y Basura Pixel, una fuente original creada para el colectivo.
+
+## Warén FM
+
+- **Frecuencia modulada:** el reproductor con la demo (hoy «Señal de prueba» con otro nombre, a la espera del audio original).
+- **Transmisiones oficiales:** Panel → Warén FM → Transmisiones oficiales. Título, descripción y enlace de descarga externo.
+- **Warén XM** y **Videoteca:** enlaces de YouTube. La página muestra la miniatura y carga el reproductor de YouTube solo cuando alguien pulsa ▶ (así no se cargan cookies de YouTube a quien no lo pide).
+- **En rotación:** pega el enlace de la canción en Spotify (aparece el reproductor con la portada) o en YouTube. Si no hay enlace, se ve un recuadro vacío con una nota musical.
+
+## Capa PS2 y logros
+
+La cuarta capa imita la interfaz de un juego de los 2000. Vive en `css/capa-ps2.css` y `js/ps2.js`; para apagarla, quita esas dos líneas de cada `.html`.
+
+- **HUD en los banners:** barra de estado con la hora real de Chile, una alerta que cambia cada pocos segundos, el radar «BM-SCAN» con un globo 3D de alambre donde un punto rojo marca La Calera, una cinta diagonal con una frase y una anotación que señala el dibujo. Los textos están al principio de `js/ps2.js` (`ALERTAS`, `CINTAS`, `ANOTACIONES`) y se editan ahí. Cada anotación tiene además su lugar propio: `caja` dice dónde va el recuadro (en % del dibujo) y `linea` las coordenadas de inicio y fin de la línea. Escribe `[[así]]` para que una palabra salga en letra pixelada.
+- **3D low poly:** se dibuja con código en canvas chiquitos que se agrandan sin suavizar, como en la PS2. No usa librerías. Hay un globo (radar), un CD roto (Warén FM) y una estrella dorada (logros).
+- **Suciedad y cromo:** polvo y rayas de escáner como fondo de la página (solo se ve entre el banner y el pie), estrellas de cromo repartidas por los márgenes, colores corridos en algunos títulos, ecos con contorno, números de cromo y el ornamento tribal entre secciones (`assets/decoracion/tribal.svg`).
+- **Relieve:** los afiches del archivo pasan por un filtro de «relieve» al pasar el mouse.
+- **Warén FM:** la «vida de la señal» se va vaciando mientras suena el audio.
+
+### Logros
+
+Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la radio, buscar una banda, volver tres días distintos, etc.). Al conseguir una aparece un aviso «LOGRO DESBLOQUEADO» con una fanfarria (que respeta el botón de sonido). En el inicio, la sección **Logros** muestra todas las medallas. Al pasar el mouse o tocar una bloqueada, se ve «???» y su frase; ya desbloqueada, se ven el nombre, la frase, cómo se consiguió y la fecha.
+
+«Lo vi antes de que lo borraran» se consigue mirando un video de **Warén XM**: mientras esa sección no tenga videos cargados, ese logro (y por lo tanto «Dead God») no se puede conseguir.
+
+El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
+
+Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 4.6
+
+- "En rotación" (Warén FM) rediseñado: cada tema muestra su portada como imagen principal; si tiene enlace de YouTube, al tocar la portada se reproduce ahí mismo (YouTube no se carga hasta que alguien aprieta). Debajo van botones a todas las plataformas donde está el tema (Spotify, Bandcamp, SoundCloud, etc.). En computador se ven 4 por fila; en celular, 2.
+- Los cuatro temas ya tienen su enlace de Spotify, y "Walve Cobra Su Parte" también el de Bandcamp. Las portadas se cargan por ahora desde Spotify; se pueden reemplazar por archivos propios en `assets/rotacion/`.
+- Formato nuevo en `data/radio.json` → `rotacion`: `portada`, `youtube` y `enlaces` (lista de `plataforma` + `url`). El panel ya tiene esos campos.
+
+## Cambios respecto a la 4.5
+
+Versión solo para celular: en computador (más de 760 px de ancho) el sitio queda idéntico. Todo vive en `css/movil.css`, que el navegador solo carga en pantallas chicas o táctiles.
+
+- Menú fijo abajo, tipo app: cinco pestañas grandes (Inicio, Tocatas, Editorial, Radio, Foro) al alcance del pulgar, con la página actual marcada.
+- Banners más bajos para que el contenido (la próxima tocata) aparezca en la primera pantalla. El HUD y la cinta diagonal se achican.
+- "Explora" en tarjetas horizontales (imagen + texto) en vez de bloques altos.
+- Filtros del archivo en una columna, con letra de 16 px (evita que el iPhone haga zoom al tocarlos) y botones más altos.
+- Ficha de tocata: primero el título y los datos, después el afiche.
+- Botón ▲ para volver arriba, aparece después de bajar dos pantallas.
+- Pista de logros fija abajo al tocar una medalla, sin tapar el menú.
+- En pantallas táctiles se desactivan los efectos de "pasar el mouse" que quedaban pegados al tocar.
+- Márgenes, ecos de los títulos y espaciados ajustados para 360–430 px; soporte para la muesca del iPhone (`viewport-fit=cover`).
+
+## Cambios respecto a la 4.4
+
+- Polvo más oscuro, como fondo y solo entre el banner y el pie.
+- «BM-SCAN» con globo completo, Sudamérica y La Calera (32°47'S 71°12'O).
+- Textos nuevos en alertas, cintas y anotaciones; cada anotación con su propia posición.
+- Inicio: «Colectivo artístico de la región de Valparaíso».
+- 23 logros nuevos con frase; los bloqueados muestran «???».
+- Franja del pie de borde a borde, con «COLECTIVO BASURA MODERNA».
+- Estrellas de cromo repartidas por los márgenes de la página.
+
+## Cambios respecto a la 4.3
+
+- Nueva capa PS2 con HUD, 3D low poly, cromo, ecos, tribal, polvo, relieve, franja de boletos en el pie y logros.
+- Sección **Logros** en el inicio, después de Contáctanos.
+- El barrido de señal de los banners cruza ahora todo el ancho.
+
+## Cambios respecto a la 4.2
+
+- Nuevo orden de páginas: Inicio, Tocatas, Editorial, Radio, Foro.
+- Banners nuevos «Basura en vivo» (Tocatas) y «66.6 Warén FM» (Radio), textos nuevos en Tocatas, Editorial y Radio, y dibujos de los banners más grandes.
+- Sin las flechas laterales «Ir a…», sin el número de canal en el zapping y sin stickers en la portada.
+- Manifiesto en texto blanco. En Explorar: «Basura en vivo» y «66.6 Warén FM».
+- Página de Warén FM reorganizada: Frecuencia modulada, Transmisiones oficiales, Warén XM, En rotación y Videoteca con videos insertados.
+
+## Cambios respecto a la 4.1
+
+- Cinco videos en el zapping de todos los banners (comprimidos de 9 MB a 1,3 MB, pasados a H.264 y oscurecidos): video completo, nieve al azar de 1,6 a 2,5 s, en orden.
+- Estática que varía sobre el video.
+- Muchas menos estrellas.
+- Marquesina en orden al azar.
+- Pie más bajo, con el botón de sonido primero en la fila de botones.
+- Banners de sección con el nombre más grande, centrado y la descripción en negrita blanca, como la portada.
+
+## Cambios respecto a la 3.3
+
+- Todos los banners tienen el alto de la portada.
+- Más estrellas giratorias, en tres combinaciones de color y tamaños variados, cargadas hacia los bordes de los banners y por los costados de la página (solo en pantallas anchas).
+- Portada: logo derecho y texto en negrita, del mismo ancho que el logo.
+- Marquesina con frases nuevas y sin pausa al pasar el mouse.
+- Carrusel del inicio sin barra de desplazamiento.
+- Pie: botones en una fila (en el celular, en dos), con `boton-diy.png` y `boton-valparaiso-antifascista.png` en lugar del botón combinado.
+
+## Cambios respecto a la 3.2
+
+- La barra roja de navegación va arriba, bajo «Colectivo artístico Basura Moderna», en todas las páginas. Bajo cada banner queda solo la marquesina amarilla.
+- Portada nueva: logo en letras a la izquierda con un texto introductorio, la rata a la derecha y un banner más alto.
+- La estática se hace con código y los banners están listos para el zapping de videos (`canales` en `data/sitio.json`). Se eliminaron `assets/videos/estatica-fina.webm` y `estatica-fina.mp4`.
+- Archivo de tocatas con cuatro afiches por fila en pantallas anchas.
+- En la ficha, el afiche abre en una pestaña nueva en tamaño completo.
+- Botón de sonido en el pie; botones del pie más grandes, en dos filas, con uno nuevo de D.I.Y. y antifascismo (`boton-diy-antifascismo.png`).
+
+## Cambios respecto a la 3.1
+
+**Nuevo:** `css/capa-punk.css`, piezas en `assets/decoracion/` (fotocopia, imperdibles, cintas). En `data/tocatas.json`, los campos `descripcion`, `organiza` y `colabora`. Las notas anteriores pasaron a `descripcion`; `nota` queda para comentarios del colectivo.
+
+**Eliminado de los datos y del panel:** `precio`, `ticketera`, `aviso` y `cronica` (unida a la nota de archivo).
+
+**Cambios visibles:** títulos de sección en mayúscula con letras recortadas y cinta de obra; bajada y manifiesto en negrita; ventanas sin botones falsos; buscador `BUSCAR_TOCATA`; banners de año en el archivo; carruseles en loop infinito sin barra ni botón; nueva ficha de tocata; sonidos de scratch y bajo.
+
+## Cambios respecto a la 2.1
+
+**Archivos eliminados:** `editar-cartelera.html`, `js/editar-cartelera.js`, `js/cartelera.js`, `js/contenido.js`, `js/portal.js`, `assets/videos/estatica.mp4` (no se usaba). Los afiches se renombraron con el formato `AAAA-MM-DD-nombre.webp`.
+
+**Archivos nuevos:** `data/` (contenido), `.pages.yml` (panel), `css/capa-y2k.css`, `js/datos.js`, `js/comun.js`, `js/inicio.js`, `assets/decoracion/`, `assets/compartir.jpg`, `assets/videos/estatica-fina.mp4`, fuentes nuevas, `404.html` y `.nojekyll`.

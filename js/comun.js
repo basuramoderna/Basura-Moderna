@@ -1,0 +1,604 @@
+// Utilidades compartidas. Los textos editables se insertan como texto, nunca como HTML.
+function nodo(etiqueta, clase, texto) {
+  const elemento = document.createElement(etiqueta);
+  if (clase) elemento.className = clase;
+  if (texto !== undefined) elemento.textContent = texto;
+  return elemento;
+}
+
+function enlace(texto, destino, clase) {
+  const a = nodo("a", clase, texto);
+  a.href = destino;
+  return a;
+}
+
+function urlExterna(valor) {
+  if (!valor) return "";
+  try {
+    const url = new URL(valor);
+    return ["https:", "http:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function externo(texto, destino, clase) {
+  const a = enlace(texto, urlExterna(destino), clase);
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  return a;
+}
+
+// El panel puede guardar rutas con "/" inicial; el sitio las usa siempre relativas.
+function ruta(valor) {
+  if (!valor) return "";
+  if (/^https?:\/\//.test(valor)) return valor;
+  return String(valor).replace(/^\/+/, "");
+}
+
+function imagen(origen, alternativo, clase) {
+  const img = nodo("img", clase);
+  img.src = ruta(origen);
+  img.alt = alternativo || "";
+  img.decoding = "async";
+  return img;
+}
+
+function partesChile() {
+  const partes = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date());
+  const valor = tipo => partes.find(p => p.type === tipo).value;
+  return { fecha: [valor("year"), valor("month"), valor("day")].join("-"), segundos: (+valor("hour")) * 3600 + (+valor("minute")) * 60 + (+valor("second")) };
+}
+
+function hoyEnChile() {
+  return partesChile().fecha;
+}
+
+// Llama a la función cuando cambia el día en Chile continental, sin revisar cada segundo.
+function alCambiarElDia(accion) {
+  let dia = hoyEnChile();
+  let reloj;
+  function revisar() {
+    const hoy = hoyEnChile();
+    if (hoy !== dia) { dia = hoy; accion(); }
+    programar();
+  }
+  function programar() {
+    clearTimeout(reloj);
+    const faltan = 86400 - partesChile().segundos + 2;
+    reloj = setTimeout(revisar, Math.min(faltan, 3600) * 1000);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) revisar(); });
+  addEventListener("pageshow", revisar);
+  programar();
+}
+
+function fechaCL(fecha, opciones = { day: "numeric", month: "long", year: "numeric" }) {
+  return new Intl.DateTimeFormat("es-CL", { ...opciones, timeZone: "UTC" }).format(new Date(fecha + "T12:00:00Z"));
+}
+
+function fichaURL(id) {
+  return "tocata.html?id=" + encodeURIComponent(id);
+}
+
+function normalizar(texto) {
+  return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function aficheTipografico(evento) {
+  const lamina = nodo("div", "afiche-tipo");
+  lamina.append(nodo("span", "meta", "Basura Moderna presenta"), nodo("strong", "", evento.titulo), nodo("small", "", evento.ciudad + " / " + fechaCL(evento.fecha)));
+  return lamina;
+}
+
+const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
+
+// Estática de tele vieja hecha con código (no descarga ningún video) y zapping entre canales.
+// Sin canales: estática oscura continua. Con canales (Panel → Ajustes del sitio → Canales del banner):
+// cada video se ve completo, en orden, y entre uno y otro hay nieve de duración al azar, como haciendo zapping.
+const ZAPPING = { nieveMinima: 1600, nieveMaxima: 2500 };
+
+function texturasDeRuido(cantidad, media, desvio, lado = 256) {
+  return Array.from({ length: cantidad }, () => {
+    const lienzo = document.createElement("canvas");
+    lienzo.width = lienzo.height = lado;
+    const contexto = lienzo.getContext("2d");
+    const imagenRuido = contexto.createImageData(lado, lado);
+    const p = imagenRuido.data;
+    for (let i = 0; i < p.length; i += 4) {
+      // Dos valores al azar sumados dan un grano parejo, como la señal perdida de una tele.
+      const valor = media + (Math.random() + Math.random() - 1) * desvio * 2.45;
+      p[i] = p[i + 1] = p[i + 2] = valor;
+      p[i + 3] = 255;
+    }
+    contexto.putImageData(imagenRuido, 0, 0);
+    return lienzo;
+  });
+}
+
+function iniciarPantalla(pantalla, canales) {
+  const lienzo = pantalla.querySelector("canvas");
+  const ctx = lienzo.getContext("2d", { alpha: false });
+  const oscura = texturasDeRuido(6, 28, 10).map(t => ctx.createPattern(t, "repeat"));
+  let nieve = null;
+  let modo = "estatica";
+  let visible = true;
+  let cuadro = 0;
+  let ultimo = 0;
+  let pedido = 0;
+
+  function medir() {
+    lienzo.width = Math.max(1, pantalla.clientWidth);
+    lienzo.height = Math.max(1, pantalla.clientHeight);
+  }
+  // Sobre el video, la estática sube y baja de intensidad y a veces la imagen «salta», como una tele vieja.
+  let intensidad = .25;
+  let salto = 0;
+  function variarEstatica() {
+    if (!pantalla.classList.contains("en-video")) { lienzo.style.opacity = ""; return; }
+    intensidad += (Math.random() - .5) * .07;
+    intensidad = Math.min(.42, Math.max(.14, intensidad));
+    if (salto > 0) salto--;
+    else if (Math.random() < .03) salto = 2 + Math.floor(Math.random() * 3);
+    lienzo.style.opacity = (salto ? Math.min(.62, intensidad + .25) : intensidad).toFixed(2);
+  }
+  function dibujar(ahora) {
+    const patrones = modo === "nieve" ? nieve : oscura;
+    variarEstatica();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const x = Math.random() * 256, y = Math.random() * 256;
+    ctx.translate(-x, -y);
+    ctx.fillStyle = patrones[cuadro++ % patrones.length];
+    ctx.fillRect(x, y, lienzo.width, lienzo.height);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (modo === "nieve") {
+      // Franja que baja y líneas sueltas: la imagen intenta engancharse.
+      const alto = lienzo.height;
+      const franja = ((ahora / 4) % (alto * 1.6)) - alto * .3;
+      const brillo = ctx.createLinearGradient(0, franja, 0, franja + alto * .25);
+      brillo.addColorStop(0, "rgba(255,255,255,0)");
+      brillo.addColorStop(.5, "rgba(255,255,255,.13)");
+      brillo.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = brillo;
+      ctx.fillRect(0, franja, lienzo.width, alto * .25);
+      ctx.fillStyle = "rgba(255,255,255,.18)";
+      for (let i = 0; i < 4; i++) ctx.fillRect(0, Math.random() * alto, lienzo.width, 1 + Math.random() * 2);
+    } else if (salto) {
+      // Durante un salto: líneas sueltas y una franja que se corre.
+      const alto = lienzo.height;
+      ctx.fillStyle = "rgba(255,255,255,.35)";
+      for (let i = 0; i < 3; i++) ctx.fillRect(0, Math.random() * alto, lienzo.width, 1 + Math.random() * 3);
+      ctx.fillStyle = "rgba(255,255,255,.12)";
+      ctx.fillRect(0, Math.random() * alto, lienzo.width, alto * (.04 + Math.random() * .08));
+    }
+  }
+  function bucle(ahora) {
+    pedido = requestAnimationFrame(bucle);
+    if (ahora - ultimo < 50) return;  // unos 20 cuadros por segundo, como la estática de antes
+    ultimo = ahora;
+    dibujar(ahora);
+  }
+  function encender() {
+    cancelAnimationFrame(pedido);
+    if (movimientoReducido.matches) { dibujar(0); return; }
+    if (visible && !document.hidden) pedido = requestAnimationFrame(bucle);
+  }
+  medir();
+  dibujar(0);
+  addEventListener("resize", () => { medir(); dibujar(0); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; encender(); controlarZapping(); }).observe(pantalla);
+  document.addEventListener("visibilitychange", () => { encender(); controlarZapping(); });
+  movimientoReducido.addEventListener("change", () => { encender(); controlarZapping(); });
+
+  // Zapping: dos reproductores que se turnan, para que el siguiente canal cargue durante la nieve.
+  const ahorro = navigator.connection && navigator.connection.saveData;
+  const lista = (canales || []).filter(c => c && c.video);
+  let reproductores = [];
+  let turno = 0;
+  let indice = -1;
+  let reloj = 0;
+  if (lista.length && !ahorro) {
+    nieve = texturasDeRuido(6, 105, 52).map(t => ctx.createPattern(t, "repeat"));
+    pantalla.classList.add("con-canales");
+    reproductores = [0, 1].map(() => {
+      const v = document.createElement("video");
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v.setAttribute("aria-hidden", "true");
+      v.className = "canal";
+      pantalla.prepend(v);
+      return v;
+    });
+  }
+  function preparar(v, canal) {
+    if (v.dataset.src !== canal.video) {
+      v.dataset.src = canal.video;
+      v.src = ruta(canal.video);
+    }
+    const inicio = Number(canal.desde) || 0;
+    if (v.readyState >= 1) v.currentTime = inicio;
+    else v.addEventListener("loadedmetadata", () => { v.currentTime = inicio; }, { once: true });
+  }
+  let sesion = 0;
+  function hacerNieve() {
+    sesion++;
+    modo = "nieve";
+    pantalla.classList.remove("en-video");
+    reproductores.forEach(v => v.pause());
+    indice = (indice + 1) % lista.length;
+    const siguiente = reproductores[turno];
+    preparar(siguiente, lista[indice]);
+    const duracion = ZAPPING.nieveMinima + Math.random() * (ZAPPING.nieveMaxima - ZAPPING.nieveMinima);
+    reloj = setTimeout(() => mostrarCanal(siguiente), duracion);
+  }
+  function mostrarCanal(v, intentos = 0) {
+    if (v.readyState < 3 && intentos < 4) {  // si aún no carga, un poco más de nieve
+      reloj = setTimeout(() => mostrarCanal(v, intentos + 1), 600);
+      return;
+    }
+    if (v.readyState < 2) { hacerNieve(); return; }  // canal que no carga: se salta
+    v.play().catch(() => {});
+    reproductores.forEach(r => r.classList.toggle("al-aire", r === v));
+    modo = "estatica";
+    pantalla.classList.add("en-video");
+    turno = 1 - turno;
+    preparar(reproductores[turno], lista[(indice + 1) % lista.length]);
+    // El canal se ve completo: pasa a la nieve cuando el video termina (con un plazo de seguridad por si no avisa).
+    const estaSesion = sesion;
+    const terminar = () => { if (estaSesion === sesion) { clearTimeout(reloj); hacerNieve(); } };
+    v.addEventListener("ended", terminar, { once: true });
+    const largo = isFinite(v.duration) ? v.duration - (v.currentTime || 0) : 4;
+    reloj = setTimeout(terminar, (largo + 1) * 1000);
+  }
+  function controlarZapping() {
+    if (!reproductores.length) return;
+    clearTimeout(reloj);
+    sesion++;
+    if (movimientoReducido.matches || !visible || document.hidden) {
+      reproductores.forEach(v => v.pause());
+      pantalla.classList.remove("en-video");
+      modo = "estatica";
+      return;
+    }
+    hacerNieve();
+  }
+  encender();
+}
+
+function iniciarFondo(canales) {
+  document.querySelectorAll(".pantalla-fondo").forEach(p => iniciarPantalla(p, canales));
+}
+
+
+// Escribe ~~así~~ en una frase para que salga tachada.
+function conTachados(frase) {
+  const span = nodo("span");
+  for (const parte of String(frase).split(/(~~[^~]+~~)/)) {
+    if (/^~~[^~]+~~$/.test(parte)) span.append(nodo("s", "", parte.slice(2, -2)));
+    else if (parte) span.append(document.createTextNode(parte));
+  }
+  return span;
+}
+
+// Marquesina con las frases de data/sitio.json y, en el inicio, la próxima fecha.
+// Las frases salen en orden al azar en cada visita, sin repetir la misma dos veces seguidas.
+// La próxima fecha (en el inicio) abre cada vuelta de frases.
+function barajar(lista) {
+  const copia = [...lista];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+function ordenDeFrases(frases, extra) {
+  const orden = [];
+  const vueltas = frases.length > 1 ? 3 : 1;
+  for (let v = 0; v < vueltas; v++) {
+    const vuelta = barajar(frases);
+    // Que la vuelta no empiece con la misma frase con que terminó la anterior.
+    if (!extra.length && orden.length && vuelta.length > 1 && vuelta[0] === orden[orden.length - 1]) {
+      [vuelta[0], vuelta[1]] = [vuelta[1], vuelta[0]];
+    }
+    orden.push(...extra, ...vuelta);
+  }
+  // La marquesina da la vuelta completa: la última frase tampoco puede ser igual a la primera.
+  if (orden.length > 2 && orden[orden.length - 1] === orden[0]) {
+    [orden[orden.length - 1], orden[orden.length - 2]] = [orden[orden.length - 2], orden[orden.length - 1]];
+  }
+  return orden;
+}
+function iniciarMarquesina(sitio, extra = []) {
+  const caja = document.querySelector(".marquesina");
+  if (!caja) return;
+  const frases = (sitio.marquesina || []).filter(Boolean);
+  extra = extra.filter(Boolean);
+  if (!frases.length && !extra.length) { caja.hidden = true; return; }
+  const orden = ordenDeFrases(frases, extra);
+  const pista = nodo("div", "marquesina-pista");
+  for (let copia = 0; copia < 2; copia++) {
+    const grupo = nodo("div", "marquesina-grupo");
+    for (const frase of orden) {
+      grupo.append(conTachados(frase), nodo("b", "", "★"));
+    }
+    pista.append(grupo);
+  }
+  caja.replaceChildren(pista);
+  // Velocidad pareja aunque cambie el largo del texto: unos 60 píxeles por segundo.
+  const ancho = pista.firstElementChild.getBoundingClientRect().width;
+  if (ancho) pista.style.animationDuration = Math.round(ancho / 60) + "s";
+}
+
+// Sonidos de interfaz sintetizados en el navegador: no hay archivos de audio que descargar.
+// Suenan desde el primer clic o toque (antes, el navegador no lo permite) y se pueden silenciar.
+const sonido = (() => {
+  const clave = "bm-sonido";
+  let silenciado = false;
+  try { silenciado = localStorage.getItem(clave) === "no"; } catch {}
+  let contexto = null;
+  let ultimoRoce = 0;
+  function ctx() {
+    if (silenciado) return null;
+    if (!contexto) {
+      const Contexto = window.AudioContext || window.webkitAudioContext;
+      if (!Contexto) return null;
+      contexto = new Contexto();
+    }
+    if (contexto.state === "suspended") contexto.resume();
+    return contexto;
+  }
+  function estatica(duracion = .05, volumen = .035) {
+    const c = ctx(); if (!c || c.state !== "running") return;
+    const largo = Math.floor(c.sampleRate * duracion);
+    const buffer = c.createBuffer(1, largo, c.sampleRate);
+    const datos = buffer.getChannelData(0);
+    for (let i = 0; i < largo; i++) datos[i] = (Math.random() * 2 - 1) * (1 - i / largo);
+    const fuente = c.createBufferSource();
+    fuente.buffer = buffer;
+    const filtro = c.createBiquadFilter();
+    filtro.type = "bandpass"; filtro.frequency.value = 2400 + Math.random() * 2400; filtro.Q.value = .8;
+    const ganancia = c.createGain(); ganancia.gain.value = volumen;
+    fuente.connect(filtro).connect(ganancia).connect(c.destination);
+    fuente.start();
+  }
+  function blip() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime;
+    const osc = c.createOscillator();
+    const ganancia = c.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(880, t);
+    osc.frequency.setValueAtTime(1320, t + .045);
+    ganancia.gain.setValueAtTime(.045, t);
+    ganancia.gain.exponentialRampToValueAtTime(.0001, t + .11);
+    osc.connect(ganancia).connect(c.destination);
+    osc.start(t); osc.stop(t + .12);
+  }
+  // Scratch de disco: ruido filtrado con un barrido rápido de ida y vuelta.
+  function scratch() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime, dur = .22;
+    const largo = Math.floor(c.sampleRate * dur);
+    const buffer = c.createBuffer(1, largo, c.sampleRate);
+    const datos = buffer.getChannelData(0);
+    for (let i = 0; i < largo; i++) datos[i] = Math.random() * 2 - 1;
+    const fuente = c.createBufferSource(); fuente.buffer = buffer;
+    const filtro = c.createBiquadFilter(); filtro.type = "bandpass"; filtro.Q.value = 6;
+    filtro.frequency.setValueAtTime(500, t);
+    filtro.frequency.exponentialRampToValueAtTime(3200, t + .07);
+    filtro.frequency.exponentialRampToValueAtTime(380, t + .2);
+    const ganancia = c.createGain();
+    ganancia.gain.setValueAtTime(.0001, t);
+    ganancia.gain.exponentialRampToValueAtTime(.16, t + .02);
+    ganancia.gain.exponentialRampToValueAtTime(.05, t + .09);
+    ganancia.gain.exponentialRampToValueAtTime(.12, t + .12);
+    ganancia.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    fuente.connect(filtro).connect(ganancia).connect(c.destination);
+    fuente.start(t); fuente.stop(t + dur);
+  }
+  // Bajo digital: golpe grave que cae de tono, saturado.
+  function bajo() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime;
+    const osc = c.createOscillator(); osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(110, t);
+    osc.frequency.exponentialRampToValueAtTime(38, t + .25);
+    const filtro = c.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 420;
+    const saturacion = c.createWaveShaper();
+    const curva = new Float32Array(256);
+    for (let i = 0; i < 256; i++) { const x = i / 128 - 1; curva[i] = Math.tanh(x * 3.5); }
+    saturacion.curve = curva;
+    const ganancia = c.createGain();
+    ganancia.gain.setValueAtTime(.22, t);
+    ganancia.gain.exponentialRampToValueAtTime(.0001, t + .3);
+    osc.connect(saturacion).connect(filtro).connect(ganancia).connect(c.destination);
+    osc.start(t); osc.stop(t + .32);
+  }
+  // Cada clic elige un sonido: 8-bit, scratch o bajo.
+  const repertorio = [blip, blip, scratch, bajo];
+  let anterior = -1;
+  function clic() {
+    let i;
+    do { i = Math.floor(Math.random() * repertorio.length); } while (i === anterior && repertorio.length > 1);
+    anterior = i;
+    repertorio[i]();
+  }
+
+  function iniciar() {
+    const boton = nodo("button", "boton-sonido");
+    boton.type = "button";
+    const pintar = () => {
+      boton.textContent = silenciado ? "♪ Sonido: no" : "♪ Sonido: sí";
+      boton.setAttribute("aria-pressed", String(!silenciado));
+      boton.setAttribute("aria-label", silenciado ? "Activar sonidos de la página" : "Silenciar sonidos de la página");
+    };
+    boton.addEventListener("click", () => {
+      silenciado = !silenciado;
+      try { localStorage.setItem(clave, silenciado ? "no" : "si"); } catch {}
+      pintar();
+      if (!silenciado) blip();
+    });
+    pintar();
+    const fila = document.querySelector(".botones-88");
+    if (fila) fila.prepend(boton);  // primero en la fila de botones del pie
+    else document.body.append(boton);
+    document.addEventListener("pointerdown", e => {
+      if (e.target.closest("a,button,summary,select,label,.ampliar") && !e.target.closest(".boton-sonido")) clic();
+      else ctx();
+    }, { passive: true });
+    document.addEventListener("pointerover", e => {
+      if (e.pointerType !== "mouse") return;
+      const blanco = e.target.closest("a,button,summary");
+      if (!blanco || blanco.contains(e.relatedTarget)) return;
+      const ahora = performance.now();
+      if (ahora - ultimoRoce < 70) return;
+      ultimoRoce = ahora;
+      estatica();
+    });
+  }
+  return { iniciar };
+})();
+
+// Letras recortadas tipo carta de rescate. Quien usa lector de pantalla oye la palabra completa.
+function recortar(elemento) {
+  const texto = elemento.textContent.trim();
+  if (!texto || elemento.dataset.recortado) return;
+  elemento.dataset.recortado = "si";
+  const lector = nodo("span", "solo-lector", texto);
+  const letras = nodo("span", "recortes");
+  letras.setAttribute("aria-hidden", "true");
+  let semilla = [...texto].reduce((suma, c) => suma + c.charCodeAt(0), 7);
+  let anteriorEstilo = 0;
+  for (const palabra of texto.split(/\s+/)) {
+    const grupo = nodo("span", "palabra-recorte");
+    for (const letra of palabra) {
+      semilla = (semilla * 9301 + 49297) % 233280;
+      const azar = semilla / 233280;
+      let estilo = Math.floor(azar * 7) + 1;
+      if (estilo === anteriorEstilo) estilo = estilo % 7 + 1;
+      anteriorEstilo = estilo;
+      const pieza = nodo("span", "recorte r" + estilo, letra);
+      pieza.style.setProperty("--giro", (azar * 14 - 7).toFixed(1) + "deg");
+      pieza.style.setProperty("--alto", (azar * 6 - 3).toFixed(1) + "px");
+      grupo.append(pieza);
+    }
+    letras.append(grupo);
+  }
+  elemento.replaceChildren(lector, letras);
+}
+
+// Carrusel en loop infinito: repite las fotos las veces necesarias para cubrir todo el ancho.
+// Se detiene con el mouse encima; en el celular, se pausa y reanuda al tocarlo.
+function iniciarCarrusel(marco) {
+  const pista = marco.querySelector(".pista-fotos");
+  const original = pista?.querySelector(".grupo-fotos");
+  if (!original) return;
+  function llenar() {
+    pista.querySelectorAll(".grupo-fotos.copia").forEach(copia => copia.remove());
+    marco.classList.remove("en-loop");
+    if (movimientoReducido.matches) return;
+    const ancho = original.getBoundingClientRect().width;
+    if (!ancho) return;
+    const copias = Math.ceil(marco.clientWidth / ancho) + 1;
+    for (let i = 0; i < copias; i++) {
+      const copia = original.cloneNode(true);
+      copia.classList.add("copia");
+      copia.setAttribute("aria-hidden", "true");
+      copia.querySelectorAll("button,a,[tabindex]").forEach(e => { e.tabIndex = -1; });
+      pista.append(copia);
+    }
+    pista.style.setProperty("--desplazar", (-ancho) + "px");
+    pista.style.setProperty("--duracion", Math.max(14, ancho / 40).toFixed(1) + "s");
+    marco.classList.add("en-loop");
+  }
+  marco.addEventListener("click", e => {
+    const copia = e.target.closest(".copia .ampliar");
+    if (copia) original.children[[...copia.parentNode.children].indexOf(copia)]?.click();
+  });
+  marco.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" && !e.target.closest(".ampliar")) marco.classList.toggle("en-pausa");
+  });
+  let espera;
+  addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(llenar, 200); });
+  movimientoReducido.addEventListener("change", llenar);
+  addEventListener("load", llenar);
+  llenar();
+}
+
+// Estrellas giratorias repartidas por los banners (más hacia los bordes) y por los costados de la página.
+// La posición sale de un azar fijo por página, así que cada página se ve siempre igual.
+const GIFS_ESTRELLA = ["estrella-gira.gif", "estrella-gira-roja.gif", "estrella-gira-cian.gif"];
+function azarFijo(texto) {
+  let semilla = [...texto].reduce((suma, c) => suma + c.charCodeAt(0), 31);
+  return () => (semilla = (semilla * 9301 + 49297) % 233280) / 233280;
+}
+function estrellaEn(capa, azar, x, y, tamano) {
+  const img = imagen("assets/decoracion/" + GIFS_ESTRELLA[Math.floor(azar() * GIFS_ESTRELLA.length)], "", "gif-estrella estrella-sembrada");
+  img.style.cssText = `left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${tamano}px;height:${tamano}px`;
+  capa.append(img);
+}
+function sembrarEstrellasEnBanners() {
+  const azar = azarFijo(location.pathname + "banner");
+  document.querySelectorAll(".portada, .cab-seccion").forEach(banner => {
+    const capa = nodo("div", "capa-estrellas");
+    capa.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 4; i++) {
+      const izquierda = i % 2 === 0;
+      const enBorde = i < 3;  // tres pegadas a los bordes, una suelta arriba o abajo
+      const x = enBorde ? (izquierda ? .6 + azar() * 3 : 96.4 + azar() * 3) : 40 + azar() * 20;
+      const y = enBorde ? 3 + azar() * 88 : (azar() < .5 ? 2 + azar() * 7 : 88 + azar() * 7);
+      estrellaEn(capa, azar, x, y, 14 + Math.round(azar() * 46));
+    }
+    banner.append(capa);
+    // Barrido de señal rota: va en el banner mismo para cruzarlo de borde a borde.
+    const barrido = nodo("div", "barrido-senal");
+    barrido.setAttribute("aria-hidden", "true");
+    banner.append(barrido);
+  });
+}
+function sembrarEstrellasEnCostados() {
+  document.querySelector(".estrellas-costados")?.remove();
+  const azar = azarFijo(location.pathname + "costados");
+  const capa = nodo("div", "estrellas-costados");
+  capa.setAttribute("aria-hidden", "true");
+  const cantidad = Math.max(2, Math.min(14, Math.round(document.body.scrollHeight / 1200)));
+  for (let i = 0; i < cantidad; i++) {
+    const izquierda = i % 2 === 0;
+    const x = izquierda ? .3 + azar() * 2.6 : 96.8 + azar() * 2.6;
+    const y = (i + azar()) / cantidad * 96 + 1;
+    estrellaEn(capa, azar, x, y, 12 + Math.round(azar() * 26));
+  }
+  document.body.append(capa);
+}
+
+// Celular: botón para volver arriba, que aparece después de bajar dos pantallas.
+function iniciarVolverArriba() {
+  const celular = matchMedia("(max-width: 760px)");
+  const boton = nodo("button", "volver-arriba", "▲");
+  boton.type = "button";
+  boton.hidden = true;
+  boton.setAttribute("aria-label", "Volver arriba");
+  boton.addEventListener("click", () => scrollTo({ top: 0, behavior: movimientoReducido.matches ? "auto" : "smooth" }));
+  document.body.append(boton);
+  let pendiente = false;
+  const revisar = () => {
+    pendiente = false;
+    boton.hidden = !(celular.matches && scrollY > innerHeight * 2);
+  };
+  addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(revisar); } }, { passive: true });
+  celular.addEventListener("change", revisar);
+}
+iniciarVolverArriba();
+
+document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
+sembrarEstrellasEnBanners();
+sonido.iniciar();
+window.datosListos.then(datos => {
+  iniciarFondo(datos.sitio.canales);
+  setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página
+  if (!document.body.classList.contains("pagina-inicio")) iniciarMarquesina(datos.sitio);
+}).catch(() => iniciarFondo([]));

@@ -1,0 +1,250 @@
+// Warén FM: una demo en la página; los programas completos se descargan desde enlaces externos.
+function minutos(segundos) {
+  const s = Math.floor(segundos);
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
+function iniciarRadio(radio, tocatas) {
+  const equipo = document.getElementById("radio-equipo");
+  const frente = nodo("div", "radio-frente");
+  const pantalla = nodo("div", "pantalla-fm");
+  const tipoPrograma = nodo("p", "meta");
+  const tituloPrograma = nodo("h3");
+  const medidor = nodo("div", "medidor");
+  medidor.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 52; i++) {
+    const barra = nodo("i");
+    barra.style.height = (16 + 76 * Math.abs(Math.sin(i * .66) * Math.cos(i * .21))) + "%";
+    barra.style.setProperty("--fase", (-i * .053) + "s");
+    medidor.append(barra);
+  }
+  pantalla.append(tipoPrograma, tituloPrograma, medidor);
+  const audio = nodo("audio");
+  audio.controls = true;
+  audio.preload = "metadata";
+  const informacion = nodo("div", "radio-lista");
+  const descripcion = nodo("p");
+  const tituloCortes = nodo("h3", "", "Cortes del programa");
+  const partes = nodo("ul", "cortes");
+  const descarga = nodo("div", "descarga-programa");
+  const estadoAudio = nodo("p", "subdato");
+  estadoAudio.setAttribute("role", "status");
+  informacion.append(descripcion, tituloCortes, partes, descarga);
+  frente.append(pantalla, audio, estadoAudio);
+  equipo.append(frente, informacion);
+
+  function cargarPrograma(programa) {
+    audio.pause();
+    audio.src = ruta(programa.audio);
+    audio.setAttribute("aria-label", "Escuchar " + programa.titulo);
+    estadoAudio.textContent = "";
+    tituloPrograma.textContent = programa.titulo;
+    tipoPrograma.textContent = programa.tipo || "";
+    descripcion.textContent = programa.descripcion || "";
+    partes.replaceChildren();
+    tituloCortes.hidden = !programa.cortes?.length;
+    for (const corte of programa.cortes || []) {
+      const item = nodo("li");
+      const boton = nodo("button");
+      boton.type = "button";
+      boton.append(nodo("span", "", minutos(corte.segundo || 0)), document.createTextNode(corte.titulo || ""));
+      boton.addEventListener("click", () => {
+        function iniciarCorte() {
+          audio.currentTime = Number(corte.segundo) || 0;
+          audio.play().catch(() => { estadoAudio.textContent = "Pulsa reproducir en los controles de audio."; });
+        }
+        if (audio.readyState >= 1) iniciarCorte();
+        else {
+          audio.addEventListener("loadedmetadata", iniciarCorte, { once: true });
+          audio.load();
+        }
+      });
+      item.append(boton);
+      partes.append(item);
+    }
+    descarga.replaceChildren();
+    if (urlExterna(programa.descarga)) {
+      descarga.append(externo("Descargar el programa completo", programa.descarga, "boton rojo"),
+        nodo("p", "subdato", "Descarga gratuita desde un sitio externo."));
+    }
+  }
+  audio.addEventListener("playing", () => { equipo.classList.add("suena"); estadoAudio.textContent = ""; });
+  for (const evento of ["pause", "ended", "emptied", "error"]) {
+    audio.addEventListener(evento, () => equipo.classList.remove("suena"));
+  }
+  audio.addEventListener("error", () => { estadoAudio.textContent = "No se pudo cargar este audio."; });
+  const programas = radio.programas || [];
+  if (programas.length) {
+    if (programas.length > 1) {
+      const selector = nodo("select");
+      selector.setAttribute("aria-label", "Elegir programa");
+      programas.forEach((p, i) => selector.add(new Option(p.titulo, String(i))));
+      selector.addEventListener("change", () => cargarPrograma(programas[Number(selector.value)]));
+      informacion.prepend(selector);
+    }
+    cargarPrograma(programas[0]);
+  } else equipo.replaceChildren(nodo("p", "ticket-vacio", "La próxima emisión se anunciará aquí."));
+
+  iniciarTransmisiones(radio.transmisiones || []);
+  iniciarVideos(document.getElementById("xm"), radio.xm || []);
+  iniciarRotacion(radio.rotacion || [], tocatas);
+  const videoteca = document.getElementById("videoteca");
+  iniciarVideos(videoteca, radio.videos || []);
+  if (urlExterna(radio.canal)) {
+    const canal = nodo("p", "canal-youtube");
+    canal.append(externo("Ir al canal de YouTube", radio.canal, "boton"));
+    videoteca.after(canal);
+  }
+}
+
+// Transmisiones oficiales: los programas completos, para descargar desde un sitio externo.
+function iniciarTransmisiones(lista) {
+  const caja = document.getElementById("transmisiones");
+  if (!caja) return;
+  const validas = lista.filter(t => t && t.titulo);
+  if (!validas.length) {
+    caja.append(nodo("p", "transmisiones-vacio", "Las transmisiones oficiales se publicarán aquí, para descargar gratis."));
+    return;
+  }
+  const ul = nodo("ul", "transmisiones-lista");
+  for (const t of validas) {
+    const li = nodo("li");
+    const texto = nodo("div");
+    texto.append(nodo("strong", "", t.titulo));
+    if (t.descripcion) texto.append(nodo("p", "", t.descripcion));
+    li.append(texto);
+    if (urlExterna(t.url)) li.append(externo("Descargar", t.url, "boton rojo"));
+    ul.append(li);
+  }
+  caja.append(ul);
+}
+
+// Videos de YouTube: se ve la miniatura y el reproductor se carga solo al pulsar,
+// así la página no carga YouTube (ni sus cookies) si nadie lo pide.
+function idDeYoutube(url) {
+  try {
+    const u = new URL(url);
+    if (u.hostname.endsWith("youtu.be")) return u.pathname.slice(1).split("/")[0];
+    if (u.searchParams.get("v")) return u.searchParams.get("v");
+    const partes = u.pathname.split("/");
+    const i = partes.findIndex(p => p === "shorts" || p === "embed" || p === "live");
+    return i >= 0 ? partes[i + 1] : "";
+  } catch { return ""; }
+}
+function videoYoutube(video) {
+  const tarjeta = nodo("article", "video-tarjeta");
+  const id = idDeYoutube(video.url || "");
+  const pantalla = nodo("div", "video-pantalla");
+  if (!/^[\w-]{6,}$/.test(id)) {
+    pantalla.classList.add("video-vacio");
+    pantalla.append(nodo("span", "", "VIDEO POR CARGAR"));
+    tarjeta.append(pantalla);
+    return tarjeta;
+  }
+  const boton = nodo("button", "video-portada");
+  boton.type = "button";
+  boton.dataset.video = id;
+  boton.setAttribute("aria-label", "Reproducir " + (video.titulo || "video") + " (carga YouTube)");
+  const miniatura = imagen("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", "");
+  miniatura.loading = "lazy";
+  boton.append(miniatura, nodo("span", "video-play", "▶"));
+  boton.addEventListener("click", () => {
+    const marco = document.createElement("iframe");
+    marco.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    marco.title = video.titulo || "Video de YouTube";
+    marco.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    marco.allowFullscreen = true;
+    pantalla.replaceChildren(marco);
+  }, { once: true });
+  pantalla.append(boton);
+  tarjeta.append(pantalla);
+  if (video.titulo || video.credito) {
+    const pie = nodo("div", "video-pie");
+    if (video.titulo) pie.append(nodo("h3", "", video.titulo));
+    if (video.credito) pie.append(nodo("p", "", video.credito));
+    tarjeta.append(pie);
+  }
+  return tarjeta;
+}
+function iniciarVideos(caja, lista) {
+  if (!caja) return;
+  for (const video of lista) caja.append(videoYoutube(video || {}));
+}
+
+// En rotación: la portada del tema es la imagen principal. Si hay video de YouTube,
+// la portada es un botón que carga el reproductor ahí mismo (YouTube no se carga si nadie lo pide).
+// Abajo van los enlaces a todas las plataformas donde está el tema.
+function enlacesDeTema(tema) {
+  const lista = (Array.isArray(tema.enlaces) ? tema.enlaces : [])
+    .filter(e => e && urlExterna(e.url))
+    .map(e => ({ plataforma: e.plataforma || "Escuchar", url: e.url }));
+  // Formato antiguo del panel: un solo enlace (url) o el perfil del artista.
+  if (!lista.length && urlExterna(tema.url)) lista.push({ plataforma: tema.plataforma || "Escuchar", url: tema.url });
+  if (!lista.length && urlExterna(tema.perfil)) lista.push({ plataforma: tema.plataforma || "Perfil", url: tema.perfil });
+  const yt = urlExterna(tema.youtube);
+  if (yt && !lista.some(e => idDeYoutube(e.url))) lista.push({ plataforma: "YouTube", url: yt });
+  return lista;
+}
+function portadaDeTema(tema) {
+  const caja = nodo("div", "rotacion-portada");
+  const id = idDeYoutube(urlExterna(tema.youtube) || "");
+  const titulo = (tema.tema || "tema") + (tema.banda ? " de " + tema.banda : "");
+  const arte = tema.portada
+    ? imagen(tema.portada, "Portada de " + titulo)
+    : nodo("span", "portada-nota", "♪");
+  if (arte.tagName === "IMG") {
+    arte.loading = "lazy";
+    // Si la portada no carga, queda la textura de fotocopia en vez de la imagen rota.
+    arte.addEventListener("error", () => { arte.remove(); caja.classList.add("portada-vacia"); }, { once: true });
+  } else caja.classList.add("portada-vacia");
+  if (!/^[\w-]{6,}$/.test(id)) {
+    caja.append(arte);
+    return caja;
+  }
+  const boton = nodo("button", "tema-play");
+  boton.type = "button";
+  boton.setAttribute("aria-label", "Reproducir " + titulo + " (carga YouTube)");
+  boton.append(arte, nodo("span", "video-play", "▶"));
+  boton.addEventListener("click", () => {
+    const marco = document.createElement("iframe");
+    marco.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    marco.title = titulo + " en YouTube";
+    marco.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    marco.allowFullscreen = true;
+    caja.classList.add("sonando");
+    caja.replaceChildren(marco);
+  }, { once: true });
+  caja.append(boton);
+  return caja;
+}
+function iniciarRotacion(lista, tocatas) {
+  const caja = document.getElementById("rotaciones");
+  for (const tema of lista) {
+    if (!tema || !tema.tema) continue;
+    const ficha = nodo("article", "rotacion");
+    const detalle = nodo("div", "rotacion-texto");
+    if (tema.ciudad) detalle.append(nodo("p", "meta", "Desde " + tema.ciudad));
+    detalle.append(nodo("h3", "", tema.tema), nodo("p", "rotacion-banda", "de " + (tema.banda || "")));
+    const enlaces = enlacesDeTema(tema);
+    if (enlaces.length) {
+      const plataformas = nodo("ul", "plataformas");
+      plataformas.setAttribute("aria-label", "Escuchar " + tema.tema + " en");
+      for (const e of enlaces) {
+        const li = nodo("li");
+        li.append(externo(e.plataforma, e.url, "plataforma"));
+        plataformas.append(li);
+      }
+      detalle.append(plataformas);
+    }
+    const tocata = tocatas.find(t => t.id === tema.tocata);
+    if (tocata) {
+      const acciones = nodo("div", "acciones");
+      acciones.append(enlace("Ver tocata", fichaURL(tocata.id), "enlace-linea"));
+      detalle.append(acciones);
+    }
+    ficha.append(portadaDeTema(tema), detalle);
+    caja.append(ficha);
+  }
+}
+
+window.datosListos.then(datos => iniciarRadio(datos.radio, datos.tocatas));
