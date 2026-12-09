@@ -28,36 +28,64 @@
       "tema": "Walve Cobra Su Parte",
       "banda": "Légamo",
       "ciudad": "Valparaíso",
-      "url": "",
-      "plataforma": "Bandcamp",
-      "perfil": "https://legamo.bandcamp.com/",
+      "portada": "https://i.scdn.co/image/ab67616d0000b273e12a934d60a9d5019e2db80c",
+      "youtube": "",
+      "enlaces": [
+        {
+          "plataforma": "Spotify",
+          "url": "https://open.spotify.com/track/6pkpfitm4qQjUmlNV2kWqc"
+        },
+        {
+          "plataforma": "Bandcamp",
+          "url": "https://legamo.bandcamp.com/track/walve-cobra-su-parte"
+        }
+      ],
       "tocata": "2026-09-05-festival-basura"
     },
     {
       "tema": "EL GAVILÁN/GAVILÁN",
       "banda": "Phuyu y la Fantasma",
       "ciudad": "",
-      "url": "",
-      "plataforma": "Spotify",
-      "perfil": "",
+      "portada": "https://i.scdn.co/image/ab67616d0000b273ce16b37d560887635a9c3050",
+      "youtube": "",
+      "enlaces": [
+        {
+          "plataforma": "Spotify",
+          "url": "https://open.spotify.com/track/5IMKRnYR9QnSQgZDesvMkh"
+        }
+      ],
       "tocata": "2026-08-01-phuyu-y-la-fantasma-en-valpo"
     },
     {
       "tema": "Atrapa a Mendoza",
       "banda": "Respuestas Negativas",
       "ciudad": "",
-      "url": "",
-      "plataforma": "Spotify",
-      "perfil": "https://open.spotify.com/album/4v45bGq36fuZAKprNDXa0I",
+      "portada": "https://i.scdn.co/image/ab67616d0000b27394cd3f9dace5c329cfeef73d",
+      "youtube": "",
+      "enlaces": [
+        {
+          "plataforma": "Spotify",
+          "url": "https://open.spotify.com/track/5RwWxuSuxirwFvU9RQAhqW"
+        }
+      ],
       "tocata": "2026-10-10-lala-fest"
     },
     {
       "tema": "JAVULIGAN",
       "banda": "Narrativa",
       "ciudad": "",
-      "url": "",
-      "plataforma": "Bandcamp",
-      "perfil": "https://narrativa.bandcamp.com/",
+      "portada": "https://i.scdn.co/image/ab67616d0000b273b7bd23efd1cf4e5e5f867937",
+      "youtube": "",
+      "enlaces": [
+        {
+          "plataforma": "Spotify",
+          "url": "https://open.spotify.com/track/4aPom8g8h7TClfttG0GPrH"
+        },
+        {
+          "plataforma": "Bandcamp",
+          "url": "https://narrativa.bandcamp.com/"
+        }
+      ],
       "tocata": "2026-11-13-valpo-is-yours"
     }
   ],

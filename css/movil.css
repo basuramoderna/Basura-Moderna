@@ -145,10 +145,11 @@
   /* ------------------------------------------------------------------------
      Warén FM: menos alto en lo que aún está vacío
      ------------------------------------------------------------------------ */
-  .rotacion-portada { min-height: 0; }
-  .rotacion-portada.portada-vacia { height: 56px; }
-  .portada-vacia span { font-size: 30px; }
-  .rotacion-portada iframe.reproductor-spotify { height: 80px; }
+  .rotacion-texto { padding: 10px 10px 12px; }
+  .rotacion-texto h3 { font-size: 1.05rem; }
+  .rotacion-banda { font-size: .85rem; }
+  .plataformas a.plataforma { min-height: 36px; padding: 4px 8px; font-size: .68rem; }
+  .portada-vacia .portada-nota { font-size: 36px; }
   .cortes button { min-height: 44px; }
   .rotacion-texto .acciones a, .video-fila a { display: inline-flex; align-items: center; min-height: 40px; }
 

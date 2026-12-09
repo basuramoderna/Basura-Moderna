@@ -15,6 +15,12 @@ media:
     output: assets/fotos
     extensions: [webp, jpg, jpeg, png]
     rename: safe
+  - name: rotacion
+    label: Portadas de «En rotación»
+    input: assets/rotacion
+    output: assets/rotacion
+    extensions: [webp, jpg, jpeg, png]
+    rename: safe
   - name: videos
     label: Videos del banner (zapping)
     input: assets/videos
@@ -322,7 +328,7 @@ content:
             type: string
       - name: rotacion
         label: En rotación
-        description: Pega en «Enlace al tema» el link de la canción en Spotify (se ve el reproductor con su portada) o de YouTube (se ve el video).
+        description: Para cambiar la música de la semana basta con editar estos temas. Lo mínimo es canción, banda y link de YouTube (de ahí sale la imagen y el reproductor). La portada propia y los botones de otras plataformas son opcionales.
         type: object
         list:
           collapsible:
@@ -338,15 +344,27 @@ content:
           - name: ciudad
             label: Ciudad (sale como «Desde …»)
             type: string
-          - name: url
-            label: Enlace al tema (Spotify o YouTube)
+          - name: portada
+            label: Portada del tema
+            description: Opcional. Imagen cuadrada (idealmente 600 × 600 px). Si la dejas vacía, se usa la imagen del video de YouTube.
+            type: image
+            options:
+              media: rotacion
+          - name: youtube
+            label: Enlace de YouTube (se reproduce en la página)
             type: string
-          - name: plataforma
-            label: Nombre de la plataforma del botón «Escuchar en…»
-            type: string
-          - name: perfil
-            label: Enlace al perfil del artista (si no hay enlace al tema)
-            type: string
+          - name: enlaces
+            label: Dónde escucharlo
+            description: Un botón por plataforma (Spotify, Bandcamp, SoundCloud, Apple Music, etc.).
+            type: object
+            list: true
+            fields:
+              - name: plataforma
+                label: Plataforma (texto del botón)
+                type: string
+              - name: url
+                label: Enlace
+                type: string
           - name: tocata
             label: Tocata relacionada
             description: Copia lo que va después de «id=» en el enlace de la ficha de la tocata.
