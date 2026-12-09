@@ -1,4 +1,4 @@
-# Basura Moderna — versión 5.1
+# Basura Moderna — versión 5.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -165,6 +165,14 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 5.1
+
+- Archivo de tocatas actualizado desde la planilla de Google del colectivo: 20 descripciones nuevas o reescritas y las primeras notas de archivo (Indie Resurrección y Festival Rizoma), con la ortografía revisada.
+- Warén FM: los 2 videos de Warén XM (provisorios, del canal del colectivo) y 6 videos más en la videoteca (12 en total). Se corrigió que los logros LO VI ANTES DE QUE LO BORRARAN y ESCENERO no se desbloqueaban al reproducir.
+- La ficha de tocata muestra una versión mediana del afiche (`AAAA-MM-DD-slug-medio.webp`, 1040 px de ancho). Pesa en promedio 270 KB en vez de 700 KB; el original se sigue abriendo al hacer clic.
+- Logros: de 23 a 36, en tres filas de 12 (seis por fila en pantallas angostas); el contador dice «MEMORY CARD (BM1) / RANURA 6». Nuevos: FOMO, ROGUELIKE, ÉSTER EX y VERDADERO HUEVÓN (doce huevos de cromo: uno en cada página del menú y siete en fichas especiales: Festival No Somos Indies 1 y 2, Festival Rizoma, Festival Basura y las tres fechas de Phuyu y la Fantasma), OBEDIENCIA (la alerta «HAZ CLIC AQUÍ» del HUD), TAS ANY% (las cinco páginas del menú en menos de 5 segundos), CONTROL DE PLAGAS (seis ratitas que cruzan la pantalla), ORIGINAL WEB USER (los enlaces a Newgrounds de Noctan, Vroppet y Tijerassssss en los créditos de los afiches), QUÉ QUIERES DE MÍ (4 recargas), EL DIABLO EN LOS DETALLES (la estrella que gira al revés en el banner de Editorial Laucha), LA MARISEÑAL (volver a la pestaña cuando el título dice «¡¡AHORA!!»), LA RATA ES UN REPTIL (cambiar de color la rata del inicio 20 veces) y PILLÍN PILLUELO (copiar un texto del sitio). DEAD GOD sigue siendo el último. Las medallas ahora tienen formas que aluden a cada logro (boleto, afiche, rata, huevo, luna, corazón, rayo, televisor, parlante, lupa, corona, etc.). El progreso anterior se conserva.
+- Revisión de ortografía y puntuación de los textos del sitio (manifiesto, Warén FM, panel de logros, alertas y fanzine de muestra) y del título "Antropofagia en Valparaíso".
 
 ## Cambios respecto a la 4.6
 

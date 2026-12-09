@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 4.4
+// CAPA PS2 — versión 5.2
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano, filtros de relieve y LOGROS.
 // Todo se guarda solo en el navegador de cada persona: no hay rastreo.
@@ -199,11 +199,11 @@
   // HUD de los banners
   // ------------------------------------------------------------------
   const ALERTAS = {
-    inicio: ["AUTORIZANDO SEÑAL ENTRANTE", "REVISA NUESTRA CARTELERA", "TE ESTAMOS MIRANDO (MENTIRA)", "LARGA VIDA A LA AUTOGESTIÓN", "RESISTENCIA CULTURAL ACTIVA", "APOYA EL ARTE LOCAL"],
-    tocatas: ["RUIDO EXCESIVO (VECINOS ALERTADOS)", "DESMONTAJE EN CURSO", "CAJA ACTIVA AL 600%", "LOS LOCALES NO SON TUS AMIGOS", "APUESTA POR TUS COLEGAS", "FERIA GRÁFICA OBLIGATORIA"],
-    editorial: ["PUBLICACIONES ORIGINALES", "LA INDUSTRIA DE LAS IMPRESORAS ES UNA ESTAFA", "COMO DESATASCAR PAPEL GOOGLE BUSCAR", "TRABAJO EDITORIAL GRÁFICO", "RGB VS CMYK DUELO A MUERTE", "GRACIAS POR TANTO TELKEN"],
-    radio: ["TRANSMISIÓN NO AUTORIZADA", "FRECUENCIA INTERVENIDA", "NO CAMBIES DE DIAL", "HIDEO KOJIMA LO HIZO OTRA VES", "ESTAMOS EN TUS PAREDES", "PIRATEA TODO, NO COMPRES NADA"],
-    foro: ["MENSAJE ENTRANTE", "CANAL SIN MODERAR", "ESCRIBIENDO...", "WORK IN PROGRESS", "TRABAJO EN PROCESO", "REEMPLAZAR EVENTUALMENTE"]
+    inicio: ["AUTORIZANDO SEÑAL ENTRANTE", "REVISA NUESTRA CARTELERA", "HAZ CLIC AQUÍ", "TE ESTAMOS MIRANDO (MENTIRA)", "LARGA VIDA A LA AUTOGESTIÓN", "RESISTENCIA CULTURAL ACTIVA", "APOYA EL ARTE LOCAL"],
+    tocatas: ["RUIDO EXCESIVO (VECINOS ALERTADOS)", "DESMONTAJE EN CURSO", "HAZ CLIC AQUÍ", "CAJA ACTIVA AL 600%", "LOS LOCALES NO SON TUS AMIGOS", "APUESTA POR TUS COLEGAS", "FERIA GRÁFICA OBLIGATORIA"],
+    editorial: ["PUBLICACIONES ORIGINALES", "LA INDUSTRIA DE LAS IMPRESORAS ES UNA ESTAFA", "HAZ CLIC AQUÍ", "COMO DESATASCAR PAPEL GOOGLE BUSCAR", "TRABAJO EDITORIAL GRÁFICO", "RGB VS CMYK DUELO A MUERTE", "GRACIAS POR TANTO TELKEN"],
+    radio: ["TRANSMISIÓN NO AUTORIZADA", "FRECUENCIA INTERVENIDA", "HAZ CLIC AQUÍ", "NO CAMBIES DE DIAL", "HIDEO KOJIMA LO HIZO OTRA VEZ", "ESTAMOS EN TUS PAREDES", "PIRATEA TODO, NO COMPRES NADA"],
+    foro: ["MENSAJE ENTRANTE", "CANAL SIN MODERAR", "HAZ CLIC AQUÍ", "ESCRIBIENDO...", "WORK IN PROGRESS", "TRABAJO EN PROCESO", "REEMPLAZAR EVENTUALMENTE"]
   };
   const CINTAS = {
     inicio: "VALPARAÍSO ANTIFASCISTA",
@@ -247,11 +247,20 @@
     const textoAlerta = crear("span", "", alertas[0]);
     alerta.append(crear("b", "hud-alerta-icono", "!"), textoAlerta);
     let n = 0;
+    // Logro OBEDIENCIA: la alerta «HAZ CLIC AQUÍ» se puede apretar mientras se ve.
+    const PIDE = "HAZ CLIC AQUÍ";
+    const mostrarAlerta = texto => {
+      textoAlerta.textContent = texto;
+      alerta.classList.toggle("pidiendo", texto === PIDE);
+    };
+    alerta.addEventListener("click", () => { if (textoAlerta.textContent === PIDE) desbloquear("obediencia"); });
     setInterval(() => {
-      if (document.hidden || quieto.matches) return;
+      if (document.hidden) return;
+      // Con movimiento reducido no hay parpadeo, pero el texto igual cambia (más lento) para que la alerta aparezca.
+      if (quieto.matches && Date.now() % 3 !== 0) return;
       n = (n + 1) % alertas.length;
-      alerta.classList.remove("parpadeo"); void alerta.offsetWidth; alerta.classList.add("parpadeo");
-      textoAlerta.textContent = alertas[n];
+      if (!quieto.matches) { alerta.classList.remove("parpadeo"); void alerta.offsetWidth; alerta.classList.add("parpadeo"); }
+      mostrarAlerta(alertas[n]);
     }, 4200);
     // Radar
     const radar = crear("div", "hud-radar");
@@ -354,27 +363,40 @@
   const LOGROS = [
     { id: "bienvenida", nombre: "DONDE EMANA LA BASURA", como: "Entra por primera vez al sitio.", texto: "¡Bienvenidx!!!!!!", forma: "hex", color: "rojo", icono: "BM" },
     { id: "turista", nombre: "TURISTA DE LA V", como: "Visita todas las páginas del sitio.", texto: "Desde La Calera hasta Playa Ancha.", forma: "escudo", color: "acido", icono: "V" },
-    { id: "archivista", nombre: "SE HACEN TOCATAS", como: "Abre la ficha de una tocata.", texto: "Esta tocata efectivamente pasó.", forma: "circulo", color: "cromo", icono: "01" },
-    { id: "coleccionista", nombre: "CATADOR DEL UNDER", como: "Abre la ficha de 10 tocatas distintas.", texto: "Larga trayectoria.", forma: "hex", color: "cian", icono: "10" },
-    { id: "fichas20", nombre: "CÓMO SALGO DE AQUÍ", como: "Abre la ficha de 20 tocatas distintas.", texto: "Hay más cosas en el sitio...", forma: "escudo", color: "magenta", icono: "20" },
-    { id: "fichas30", nombre: "YO SOY ARCHIVO", como: "Abre la ficha de 30 tocatas distintas.", texto: "MAMÁ, SOY ARCHIVO.", forma: "rombo", color: "oro", icono: "30" },
-    { id: "fichas40", nombre: "BASURA Y LOS MODERNOS", como: "Abre la ficha de 40 tocatas distintas.", texto: "¿Te gusta?", forma: "circulo", color: "rojo", icono: "40" },
-    { id: "fichas50", nombre: "ACTIVIDAD OPCIONAL", como: "Abre la ficha de 50 tocatas distintas.", texto: "Bastante tiempo en esto.", forma: "hex", color: "acido", icono: "50" },
-    { id: "fichastodas", nombre: "UN RATÓN PARA ACABAR CON TODOS LOS RATONES", como: "Abre todas las fichas del archivo.", texto: "Me he convertido en Basura, el hacedor de tocatas.", forma: "estrella", color: "oro", icono: "★" },
-    { id: "ojo", nombre: "LA IA NUNCA PODRÁ", como: "Abre un afiche en tamaño completo.", texto: "Mira esta calidad, papá.", forma: "rombo", color: "magenta", icono: "IA" },
-    { id: "detective", nombre: "FAN REAL", como: "Busca una banda en el archivo.", texto: "Y de antes de que fueran famosos.", forma: "hex", color: "cian", icono: "?!" },
-    { id: "primera", nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente decidimos ponernos nombre.", forma: "escudo", color: "cromo", icono: "22" },
-    { id: "entrada", nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", forma: "circulo", color: "rojo", icono: "$" },
-    { id: "sintonizadx", nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales cuestan $6.000.000.", forma: "circulo", color: "acido", icono: "FM" },
-    { id: "pirata", nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", forma: "rombo", color: "rojo", icono: "XM" },
-    { id: "escenero", nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de los buenos.", forma: "hex", color: "magenta", icono: "x3" },
-    { id: "sigilo", nombre: "CÁLLATE UN RATO", como: "Silencia el sitio.", texto: "Perdón.", forma: "hex", color: "cromo", icono: "♪" },
-    { id: "rastreame", nombre: "RASTRÉAME", como: "Presiona el botón «Sin rastreo».", texto: "Si insistes...", forma: "estrella", color: "acido", icono: "!" },
-    { id: "contacto", nombre: "NADA COMO VERNOS LAS CARAS", como: "Abre una de nuestras redes sociales.", texto: "¡Nos vemos!", forma: "escudo", color: "cian", icono: "@" },
-    { id: "noctambulx", nombre: "NÓCTULO", como: "Visita el sitio en un horario indecente (entre las 00:00 y las 05:00).", texto: "A esta hora salen mobs.", forma: "circulo", color: "cian", icono: "Zz" },
-    { id: "habitue", nombre: "LE BASURE HABITUÉL", como: "Visita el sitio en tres días distintos.", texto: "Mi casa, su casa.", forma: "hex", color: "oro", icono: "♥" },
+    { id: "archivista", nombre: "SE HACEN TOCATAS", como: "Abre la ficha de una tocata.", texto: "Esta tocata efectivamente pasó.", forma: "ticket", color: "cromo", icono: "01" },
+    { id: "coleccionista", nombre: "CATADOR DEL UNDER", como: "Abre la ficha de 10 tocatas distintas.", texto: "Larga trayectoria.", forma: "afiche", color: "cian", icono: "10" },
+    { id: "fichas20", nombre: "CÓMO SALGO DE AQUÍ", como: "Abre la ficha de 20 tocatas distintas.", texto: "Hay más cosas en el sitio...", forma: "afiche", color: "magenta", icono: "20" },
+    { id: "fichas30", nombre: "YO SOY ARCHIVO", como: "Abre la ficha de 30 tocatas distintas.", texto: "MAMÁ, SOY ARCHIVO.", forma: "afiche", color: "oro", icono: "30" },
+    { id: "fichas40", nombre: "BASURA Y LOS MODERNOS", como: "Abre la ficha de 40 tocatas distintas.", texto: "¿Te gusta esto?", forma: "afiche", color: "rojo", icono: "40" },
+    { id: "fichas50", nombre: "ACTIVIDAD OPCIONAL", como: "Abre la ficha de 50 tocatas distintas.", texto: "Bastante tiempo invertido aquí.", forma: "afiche", color: "acido", icono: "50" },
+    { id: "fichastodas", nombre: "UN RATÓN PARA ACABAR CON TODOS LOS RATONES", como: "Abre todas las fichas del archivo.", texto: "Me he convertido en Basura, el hacedor de tocatas.", forma: "rata", color: "oro", icono: "★" },
+    { id: "ojo", nombre: "LA IA NUNCA PODRÁ", como: "Abre un afiche en tamaño completo.", texto: "Pirateen todo lo de Adobe.", forma: "ojo", color: "magenta", icono: "IA" },
+    { id: "detective", nombre: "FAN REAL", como: "Busca una banda en el archivo.", texto: "Y de antes de que fueran famosos.", forma: "lupa", color: "cian", icono: "?!" },
+    { id: "primera", nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente nos pusimos nombre.", forma: "estrella5", color: "cromo", icono: "22" },
+    { id: "fomo", nombre: "FOMO", como: "Revisa las tocatas pasadas.", texto: "La pasamos bien en esa.", forma: "circulo", color: "magenta", icono: "<<" },
+    { id: "entrada", nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", forma: "ticket", color: "rojo", icono: "$" },
+    { id: "sintonizadx", nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales salen caro.", forma: "casete", color: "acido", icono: "FM" },
+    { id: "pirata", nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", forma: "pantalla", color: "rojo", icono: "XM" },
+    { id: "escenero", nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de buen gusto.", forma: "pantalla", color: "magenta", icono: "x3" },
+    { id: "sigilo", nombre: "CÁLLATE", como: "Silencia el sitio.", texto: "Perdón.", forma: "parlante", color: "cromo", icono: "♪" },
+    { id: "roguelike", nombre: "ROGUELIKE", como: "Llega a la página de inicio de tres formas distintas.", texto: "Redundante pero funcional.", forma: "puerta", color: "oro", icono: "x3" },
+    { id: "huevo", nombre: "ÉSTER EX", como: "Encuentra un huevo de cromo.", texto: "Para echarle al pan.", forma: "huevo", color: "cromo", icono: "0" },
+    { id: "huevos", nombre: "VERDADERO HUEVÓN", como: "Encuentra todos los huevos de cromo.", texto: "¡Feliz Pascua!", forma: "huevo", color: "cromo", icono: "00" },
+    { id: "rastreame", nombre: "RASTRÉAME", como: "Presiona el botón «Sin rastreo».", texto: "Si insistes...", forma: "escudo", color: "acido", icono: "!" },
+    { id: "contacto", nombre: "NADA COMO VERNOS LAS CARAS", como: "Abre una de nuestras redes sociales.", texto: "Mándame un zumbido.", forma: "globo", color: "cian", icono: "@" },
+    { id: "noctambulx", nombre: "NÓCTULO", como: "Visita el sitio en un horario indecente (entre las 00:00 y las 05:00).", texto: "A esta hora salen mobs.", forma: "luna", color: "cian", icono: "Zz" },
+    { id: "habitue", nombre: "LE BASURE HABITUÉL", como: "Visita el sitio en tres días distintos.", texto: "Mi casa, su casa.", forma: "corazon", color: "oro", icono: "♥" },
+    { id: "obediencia", nombre: "OBEDIENCIA", como: "Haz clic cuando te lo pidan.", texto: "Preguntas sobre el libre albedrío.", forma: "triangulo", color: "cian", icono: "OK?" },
+    { id: "tas", nombre: "TAS ANY%", como: "Visita todas las páginas del sitio en menos de 5 segundos.", texto: "El rayo macuín.", forma: "rayo", color: "oro", icono: "5s" },
+    { id: "plagas", nombre: "CONTROL DE PLAGAS", como: "Aplasta todas las ratitas.", texto: "Llamen al exorcista.", forma: "rata", color: "rojo", icono: "x6" },
+    { id: "newgrounds", nombre: "ORIGINAL WEB USER", como: "Haz clic en un enlace que lleve a Newgrounds.", texto: "De aquí salieron leyendas.", forma: "hex", color: "oro", icono: "NG" },
     { id: "logro", nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", forma: "rombo", color: "acido", icono: "OK" },
-    { id: "platino", nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", forma: "estrella", color: "platino", icono: "P" }
+    { id: "recarga", nombre: "QUÉ QUIERES DE MÍ", como: "Recarga la página 4 veces seguidas.", texto: "Se siente como que te hundan la cabeza en el agua.", forma: "circulo", color: "cian", icono: "F5" },
+    { id: "diablo", nombre: "EL DIABLO EN LOS DETALLES", como: "Haz clic en la estrella que gira al revés.", texto: "No se le escapa ni una.", forma: "diablo", color: "rojo", icono: "666" },
+    { id: "marisenal", nombre: "LA MARISEÑAL", como: "Vuelve a la página en el momento justo.", texto: "Problemas de abandono aquí.", forma: "estrella", color: "magenta", icono: "!!" },
+    { id: "bipolaridad", nombre: "LA RATA ES UN REPTIL", como: "Cambia al ratón de color 20 veces.", texto: "¿Quién te lo dijo?", forma: "rata", color: "magenta", icono: "20" },
+    { id: "copion", nombre: "PILLÍN PILLUELO", como: "Copia un texto del sitio.", texto: "Recuerda citar la fuente.", forma: "copia", color: "cromo", icono: "C+V" },
+    { id: "platino", nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", forma: "corona", color: "platino", icono: "P" }
   ];
   const COLORES = {
     rojo: ["#ff8a80", "#ff372f", "#7a0f0b"], acido: ["#f3ffb0", "#c6ff1a", "#4a6600"], cromo: ["#ffffff", "#9aa6b4", "#2b3038"],
@@ -385,7 +407,27 @@
     hex: "50,4 90,27 90,73 50,96 10,73 10,27",
     rombo: "50,3 95,50 50,97 5,50",
     escudo: "12,8 88,8 88,52 50,96 12,52",
-    estrella: Array.from({ length: 16 }, (_, k) => { const r = k % 2 ? 26 : 48, a = -Math.PI / 2 + k * Math.PI / 8; return (50 + r * Math.cos(a)).toFixed(1) + "," + (50 + r * Math.sin(a)).toFixed(1); }).join(" ")
+    estrella: Array.from({ length: 16 }, (_, k) => { const r = k % 2 ? 26 : 48, a = -Math.PI / 2 + k * Math.PI / 8; return (50 + r * Math.cos(a)).toFixed(1) + "," + (50 + r * Math.sin(a)).toFixed(1); }).join(" "),
+    estrella5: "50,4 62,38 98,38 69,60 80,95 50,74 20,95 31,60 2,38 38,38",
+    triangulo: "50,5 97,91 3,91",
+    rayo: "60,2 14,58 44,58 34,98 88,38 56,38 70,2",
+    corona: "5,84 10,22 32,50 50,10 68,50 90,22 95,84",
+    // Formas con curvas (trazos SVG)
+    huevo: "M50 4C28 4 13 38 13 60a37 37 0 0 0 74 0C87 38 72 4 50 4Z",
+    ticket: "M6 22h88v18a10 10 0 0 0 0 20v18H6V60a10 10 0 0 0 0-20Z",
+    afiche: "M18 4h48l16 16v76H18Z",
+    pantalla: "M33 24 19 8l5-4 16 20h20l16-20 5 4-14 16h24v62H6V24Z",
+    casete: "M4 22h92v60H4Z",
+    corazon: "M50 92 12 54C-2 38 8 10 30 10c10 0 16 6 20 14 4-8 10-14 20-14 22 0 32 28 18 44Z",
+    luna: "M60 4A46 46 0 1 0 96 66 37 37 0 1 1 60 4Z",
+    rata: "M10 74c2-24 20-40 42-40 10 0 18 3 24 8l8-4c6-1 11 5 13 11 1 5-2 9-7 9l-8 2c-5 10-16 18-34 18H12ZM60 34a11 11 0 1 1 20 8ZM12 74C4 74 2 82 8 90l3-2c-4-5-2-10 3-10Z",
+    ojo: "M2 50C20 16 80 16 98 50 80 84 20 84 2 50Z",
+    lupa: "M42 4a36 36 0 1 1 0 72 36 36 0 1 1 0-72ZM68 62l30 30-8 8-30-30Z",
+    parlante: "M8 34h22L58 8v84L30 66H8Z",
+    puerta: "M12 96V42a38 38 0 0 1 76 0v54Z",
+    globo: "M8 10h84v58H48L24 92V68H8Z",
+    diablo: "M18 4l18 24h28L82 4l4 32c7 9 9 19 6 30-6 18-23 30-42 30S14 84 8 66c-3-11-1-21 6-30Z",
+    copia: "M6 30h54v64H6ZM40 6h54v64H66V30H40Z"
   };
   const CLAVE = "bm-logros";
   let estado = { logros: {}, paginas: [], fichas: [], dias: [] };
@@ -395,9 +437,9 @@
   function medalla(logro, desbloqueado) {
     const [claro, medio, oscuro] = COLORES[logro.color];
     const g = "g" + logro.id;
-    const figura = logro.forma === "circulo"
-      ? '<circle cx="50" cy="50" r="44"/>'
-      : `<polygon points="${FORMAS[logro.forma]}"/>`;
+    const forma = FORMAS[logro.forma] || "";
+    const figura = logro.forma === "circulo" ? '<circle cx="50" cy="50" r="44"/>'
+      : forma.startsWith("M") ? `<path d="${forma}"/>` : `<polygon points="${forma}"/>`;
     if (!desbloqueado) {
       return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="medalla-bloqueada">${figura}</g><text x="50" y="58" text-anchor="middle">?</text></svg>`;
     }
@@ -513,6 +555,7 @@
       }
       clearTimeout(espera);
       estado = { logros: {}, paginas: [], fichas: [], dias: [] };
+      try { ["recargas", "speedrun", "camino"].forEach(c => sessionStorage.removeItem("bm-" + c)); } catch {}
       guardar(); pintarPanel();
       armado = false; borrar.textContent = "Progreso borrado";
     });
@@ -538,15 +581,8 @@
   document.addEventListener("click", e => {
     const t = e.target;
     if (t.closest(".afiche-completo")) desbloquear("ojo");
-    const video = t.closest(".video-portada");
-    if (video && video.closest("#xm")) desbloquear("pirata");
-    if (video && video.closest("#videoteca")) {
-      const id = video.dataset.video;
-      estado.videos = estado.videos || [];
-      if (id && !estado.videos.includes(id)) { estado.videos.push(id); guardar(); }
-      if (estado.videos.length >= 3) desbloquear("escenero");
-    }
     if (t.closest(".ticket-acciones a")) desbloquear("entrada");
+    if (t.closest('a[href*="newgrounds.com"]')) desbloquear("newgrounds");
     const red = t.closest(".contacto-enlace");
     if (red && !red.href.startsWith("mailto:")) desbloquear("contacto");
     if (t.closest('.botones-88 img[src*="sin-rastreo"]')) desbloquear("rastreame");
@@ -554,7 +590,208 @@
     if (sonido && sonido.getAttribute("aria-pressed") === "false") desbloquear("sigilo");
   });
   document.addEventListener("play", e => { if (e.target.closest && e.target.closest("#radio-equipo")) desbloquear("sintonizadx"); }, true);
+  // Videos: se escucha en la fase de captura, porque el botón del video se reemplaza por el reproductor al hacer clic.
+  document.addEventListener("click", e => {
+    const video = e.target.closest?.(".video-portada");
+    if (!video) return;
+    if (video.closest("#xm")) desbloquear("pirata");
+    if (video.closest("#videoteca")) {
+      const id = video.dataset.video;
+      estado.videos = estado.videos || [];
+      if (id && !estado.videos.includes(id)) { estado.videos.push(id); guardar(); }
+      if (estado.videos.length >= 3) desbloquear("escenero");
+    }
+  }, true);
+  document.addEventListener("copy", () => { if (String(getSelection()).trim().length >= 3) desbloquear("copion"); });
+  document.addEventListener("toggle", e => { if (e.target.matches?.(".eventos-pasados") && e.target.open) desbloquear("fomo"); }, true);
   document.addEventListener("input", e => { if (e.target.name === "consulta" && e.target.value.trim().length >= 3) desbloquear("detective"); });
+
+  // ------------------------------------------------------------------
+  // Logros secretos (5.2): huevos de cromo, ratitas, estrella al revés (Laucha),
+  // ratón de colores, recargas, pestaña abandonada y speedrun.
+  // ------------------------------------------------------------------
+  const sesion = {
+    leer(clave, base) { try { return JSON.parse(sessionStorage.getItem("bm-" + clave)) ?? base; } catch { return base; } },
+    escribir(clave, valor) { try { sessionStorage.setItem("bm-" + clave, JSON.stringify(valor)); } catch {} }
+  };
+  const agregarA = (lista, valor) => {
+    estado[lista] = estado[lista] || [];
+    if (!estado[lista].includes(valor)) { estado[lista].push(valor); guardar(); }
+    return estado[lista].length;
+  };
+  const LUGARES_SECRETOS = ["inicio", "tocatas", "ficha", "editorial", "radio", "foro"];
+  const lugar = LUGARES_SECRETOS.includes(pagina) ? pagina : null;
+  const sonar = (frecuencias, tipo = "square", largo = .09) => {
+    try { if (localStorage.getItem("bm-sonido") === "no") return; } catch {}
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return;
+    audio = audio || new C();
+    if (audio.state === "suspended") audio.resume();
+    const t = audio.currentTime;
+    frecuencias.forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = tipo; o.frequency.setValueAtTime(f, t + i * largo);
+      g.gain.setValueAtTime(.05, t + i * largo);
+      g.gain.exponentialRampToValueAtTime(.0001, t + (i + 1) * largo);
+      o.connect(g).connect(audio.destination);
+      o.start(t + i * largo); o.stop(t + (i + 1) * largo + .02);
+    });
+  };
+
+  // QUÉ QUIERES DE MÍ: cuatro recargas seguidas de la misma página.
+  const navegacion = performance.getEntriesByType?.("navigation")[0];
+  const recargas = navegacion?.type === "reload" ? sesion.leer("recargas", 0) + 1 : 0;
+  sesion.escribir("recargas", recargas);
+  if (recargas >= 4) setTimeout(() => desbloquear("recarga"), 1000);
+
+  // TAS ANY%: las cinco páginas del menú en menos de 5 segundos.
+  if (["inicio", "tocatas", "editorial", "radio", "foro"].includes(pagina)) {
+    const ahora = Date.now();
+    const visitas = { ...sesion.leer("speedrun", {}), [pagina]: ahora };
+    sesion.escribir("speedrun", visitas);
+    const tiempos = Object.values(visitas);
+    if (tiempos.length === 5 && ahora - Math.min(...tiempos) <= 5000) setTimeout(() => desbloquear("tas"), 600);
+  }
+
+  // ROGUELIKE: llegar al inicio por tres caminos distintos (menú, logo del pie, botón 88×31, página 404...).
+  document.addEventListener("click", e => {
+    const enlace = e.target.closest('a[href="index.html"], a[href="./"], a[href="/"]');
+    if (!enlace) return;
+    const camino = enlace.closest("nav") ? "menu"
+      : enlace.closest(".botones-88") ? "boton"
+      : enlace.closest("footer") ? "pie"
+      : enlace.closest(".error-404") ? "error"
+      : enlace.closest("header") ? "cabecera" : "otro";
+    sesion.escribir("camino", camino);
+  });
+  if (pagina === "inicio") {
+    const camino = sesion.leer("camino", null);
+    sesion.escribir("camino", null);
+    if (camino && agregarA("caminos", camino) >= 3) setTimeout(() => desbloquear("roguelike"), 900);
+  }
+
+  // LA MARISEÑAL: la pestaña llama de vuelta; hay que volver justo cuando dice «¡AHORA!».
+  const tituloOriginal = document.title;
+  let salida = 0, relojTitulo = 0;
+  const LLAMADOS = [[0, "¿Te vas?"], [4, "Vuelve..."], [8, "VUELVE EN 3"], [9, "VUELVE EN 2"], [10, "VUELVE EN 1"], [11, "¡¡AHORA!!"], [13.5, "Ya no importa."]];
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      salida = Date.now();
+      relojTitulo = setInterval(() => {
+        const s = (Date.now() - salida) / 1000;
+        document.title = LLAMADOS.filter(([desde]) => s >= desde).pop()[1];
+      }, 250);
+    } else {
+      clearInterval(relojTitulo);
+      document.title = tituloOriginal;
+      const s = (Date.now() - salida) / 1000;
+      if (salida && s >= 11 && s < 13.5) desbloquear("marisenal");
+      salida = 0;
+    }
+  });
+
+  // EL DIABLO EN LOS DETALLES: una estrella del banner de Editorial Laucha gira al revés (es la misma, en espejo).
+  if (pagina === "editorial") setTimeout(() => {
+    const estrellas = [...document.querySelectorAll(".capa-estrellas .estrella-sembrada")];
+    const elegida = estrellas[estrellas.length - 1];
+    if (!elegida) return;
+    elegida.classList.add("estrella-contraria");
+    elegida.addEventListener("click", () => { sonar([1400, 700]); desbloquear("diablo"); });
+  }, 1200);
+
+  // LA RATA ES UN REPTIL: la rata del inicio cambia de color con cada clic.
+  const rata = document.querySelector(".raton-portada > img:first-child");
+  if (rata) {
+    let giro = 0;
+    rata.classList.add("rata-tocable");
+    rata.addEventListener("click", () => {
+      giro = (giro + 40 + Math.floor(Math.random() * 100)) % 360;
+      rata.parentElement.style.filter = `hue-rotate(${giro}deg) saturate(1.4)`;  // en el contenedor: la imagen ya tiene su propia animación de filtro
+      sonar([300 + giro, 500 + giro], "triangle", .05);
+      estado.colores = (estado.colores || 0) + 1;
+      guardar();
+      if (estado.colores >= 20) desbloquear("bipolaridad");
+    });
+  }
+
+  // ÉSTER EX / VERDADERO HUEVÓN: doce huevos de cromo medio escondidos, cada uno en un lugar distinto.
+  // Uno en cada página del menú y siete en fichas especiales (festivales y las fechas de Phuyu y la Fantasma).
+  const NIDOS = {
+    "inicio": ["section.portales", "left:4px;bottom:4px;--giro:-24deg"],
+    "tocatas": ["#archivo", "right:6px;top:4px;--giro:14deg"],
+    "editorial": ["#mesa", "left:-6px;top:58%;--giro:-80deg"],
+    "radio": ["#rotacion", "left:47%;bottom:2px;--giro:180deg"],
+    "foro": ["main > section:last-of-type", "right:18%;top:-2px;--giro:8deg"],
+    "ficha:2022-11-19-festival-no-somos-indies": [".figura-afiche", "right:-10px;bottom:22%;--giro:30deg"],
+    "ficha:2023-04-14-festival-no-somos-indies-2": [".nota-archivo", "right:2px;bottom:2px;--giro:-12deg"],
+    "ficha:2024-11-01-festival-rizoma": [".desc-evento", "right:0;top:0;--giro:20deg"],
+    "ficha:2026-09-05-festival-basura": [".columna-afiche", "left:-8px;top:10px;--giro:-35deg"],
+    "ficha:2023-09-16-antifonda-basura-moderna": [".nota-archivo", "left:2px;bottom:2px;--giro:200deg"],
+    "ficha:2025-04-12-antropofagia-en-valparaiso": [".figura-afiche", "left:-8px;top:-8px;--giro:-150deg"],
+    "ficha:2026-08-01-phuyu-y-la-fantasma-en-valpo": [".desc-evento dl", "right:2px;bottom:-2px;--giro:95deg"]
+  };
+  const TOTAL_HUEVOS = Object.keys(NIDOS).length;
+  function esconderHuevo() {
+    const clave = pagina === "ficha" ? "ficha:" + new URLSearchParams(location.search).get("id") : pagina;
+    if (!NIDOS[clave] || (estado.huevos || []).includes(clave)) return;
+    const [selector, lugarHuevo] = NIDOS[clave];
+    const nido = document.querySelector(selector);
+    if (!nido) return;
+    if (getComputedStyle(nido).position === "static") nido.style.position = "relative";
+    const huevo = crear("button", "huevo-cromo");
+    huevo.type = "button";
+    huevo.style.cssText = lugarHuevo;
+    huevo.setAttribute("aria-label", "Un huevo de cromo");
+    huevo.innerHTML = '<svg viewBox="0 0 40 52" aria-hidden="true"><defs><linearGradient id="cromo-huevo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9aa6b4"/><stop offset=".5" stop-color="#2b3038"/><stop offset=".58" stop-color="#e8edf3"/><stop offset="1" stop-color="#6f7c99"/></linearGradient></defs><path d="M20 2C9 2 2 20 2 32a18 18 0 0 0 36 0C38 20 31 2 20 2Z" fill="url(#cromo-huevo)" stroke="#050505" stroke-width="2.5"/><ellipse cx="13" cy="18" rx="4" ry="7" fill="#fff" opacity=".8"/></svg>';
+    huevo.addEventListener("click", () => {
+      sonar([880, 1320, 1760]);
+      huevo.classList.add("encontrado");
+      setTimeout(() => huevo.remove(), 600);
+      desbloquear("huevo");
+      agregarA("huevos", clave);
+      const encontrados = estado.huevos.filter(k => NIDOS[k]).length;
+      if (encontrados >= TOTAL_HUEVOS) desbloquear("huevos");
+      else avisoHuevos(encontrados);
+    }, { once: true });
+    nido.append(huevo);
+  }
+  // Contador discreto: «HUEVO 3/12» en un aviso corto.
+  function avisoHuevos(cuantos) {
+    const aviso = crear("div", "aviso-huevos", "HUEVO " + Math.min(cuantos, TOTAL_HUEVOS) + "/" + TOTAL_HUEVOS);
+    aviso.setAttribute("role", "status");
+    document.body.append(aviso);
+    setTimeout(() => aviso.remove(), 2200);
+  }
+
+  // CONTROL DE PLAGAS: una ratita cruza cada página de vez en cuando; hay que aplastar las seis.
+  function soltarRatita() {
+    if (!lugar || (estado.ratitas || []).includes(lugar)) return;
+    const ratita = crear("button", "ratita");
+    ratita.type = "button";
+    ratita.setAttribute("aria-label", "Aplastar a la ratita");
+    ratita.innerHTML = '<svg viewBox="0 0 64 32" aria-hidden="true"><path d="M6 22c-4 0-6-2-5-3s3 1 6 1c2 0 3-1 5-2" fill="none" stroke="#ff372f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22c0-8 9-14 21-14 6 0 10 2 14 4l7-2c3 0 5 3 7 6 1 2 0 4-3 4l-6 1c-3 4-9 6-19 6H16c-3 0-4-1-4-3Z" fill="#ff372f" stroke="#050505" stroke-width="2"/><circle cx="50" cy="12" r="4.5" fill="#ff8a80" stroke="#050505" stroke-width="1.5"/><circle cx="56" cy="16" r="1.6" fill="#050505"/><path d="M22 28v3M30 28v3M40 28v3M46 27v3" stroke="#050505" stroke-width="2.5" stroke-linecap="round"/></svg>';
+    let vuelta = 0;
+    const cruzar = () => {
+      if (document.hidden || !ratita.isConnected) { vuelta = setTimeout(cruzar, 5000); return; }
+      ratita.classList.remove("corriendo"); void ratita.offsetWidth; ratita.classList.add("corriendo");
+      vuelta = setTimeout(cruzar, 25000 + Math.random() * 25000);
+    };
+    ratita.addEventListener("click", () => {
+      clearTimeout(vuelta);
+      sonar([180, 90], "sawtooth", .08);
+      const x = ratita.getBoundingClientRect().left;
+      ratita.classList.remove("corriendo");
+      ratita.classList.add("aplastada");
+      ratita.style.left = x + "px";
+      ratita.disabled = true;
+      setTimeout(() => ratita.remove(), 2500);
+      if (agregarA("ratitas", lugar) >= LUGARES_SECRETOS.length) desbloquear("plagas");
+    }, { once: true });
+    document.body.append(ratita);
+    if (quieto.matches) ratita.classList.add("asomada");  // sin movimiento: se queda asomada en una esquina
+    else vuelta = setTimeout(cruzar, 6000 + Math.random() * 9000);
+  }
+  setTimeout(() => { esconderHuevo(); soltarRatita(); }, 1500);
 
   window.datosListos?.then(datos => {
     if (pagina === "ficha") {
