@@ -228,8 +228,7 @@
 }
 
 /* Barrido de señal rota que cruza el banner de vez en cuando */
-.portada-grid::before, .interior-cab::before {
-  content: "";
+.barrido-senal {
   position: absolute;
   z-index: 3;
   left: 0;
@@ -280,7 +279,7 @@
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .cinta-titulo, .raton-portada > img:first-child, .logo-portada, .cab-seccion .titulo-marca img { animation: none; }
-  .portada-grid::before, .interior-cab::before { display: none; }
+  .barrido-senal { display: none; }
 }
 
 /* ==========================================================================

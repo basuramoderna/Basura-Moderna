@@ -1,4 +1,4 @@
-# Basura Moderna — versión 4.3
+# Basura Moderna — versión 4.4
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -55,6 +55,7 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 | Base: estructura, orden, legibilidad | `css/estilos.css` | VS Code |
 | Capa Y2K: fuentes, ventanas, stickers, movimiento | `css/capa-y2k.css` | VS Code |
 | Capa punk: títulos recortados, fotocopia, cintas, imperdibles, glitch | `css/capa-punk.css` | VS Code |
+| Capa PS2: HUD, logros, 3D low poly, cromo, tribal, polvo, relieve | `css/capa-ps2.css` y `js/ps2.js` | VS Code |
 
 ## Fichas de tocata
 
@@ -144,6 +145,30 @@ Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono
 - **Transmisiones oficiales:** Panel → Warén FM → Transmisiones oficiales. Título, descripción y enlace de descarga externo.
 - **Warén XM** y **Videoteca:** enlaces de YouTube. La página muestra la miniatura y carga el reproductor de YouTube solo cuando alguien pulsa ▶ (así no se cargan cookies de YouTube a quien no lo pide).
 - **En rotación:** pega el enlace de la canción en Spotify (aparece el reproductor con la portada) o en YouTube. Si no hay enlace, se ve un recuadro vacío con una nota musical.
+
+## Capa PS2 y logros
+
+La cuarta capa imita la interfaz de un juego de los 2000. Vive en `css/capa-ps2.css` y `js/ps2.js`; para apagarla, quita esas dos líneas de cada `.html`.
+
+- **HUD en los banners:** barra de estado con la hora real de Chile, una alerta que cambia cada pocos segundos, el radar «V-SCAN» con un globo 3D de alambre, una cinta diagonal con una frase y una anotación que señala el dibujo. Los textos de alertas, cintas y anotaciones están al principio de `js/ps2.js` (`ALERTAS`, `CINTAS`, `ANOTACIONES`) y se editan ahí.
+- **3D low poly:** se dibuja con código en canvas chiquitos que se agrandan sin suavizar, como en la PS2. No usa librerías. Hay un globo (radar), un CD roto (Warén FM) y una estrella dorada (logros).
+- **Suciedad y cromo:** polvo y rayas de escáner sobre todo el sitio, colores corridos en algunos títulos, ecos con contorno, números de cromo y el ornamento tribal entre secciones (`assets/decoracion/tribal.svg`).
+- **Relieve:** los afiches del archivo pasan por un filtro de «relieve» al pasar el mouse.
+- **Warén FM:** la «vida de la señal» se va vaciando mientras suena el audio.
+
+### Logros
+
+Hay 16 medallas que se desbloquean usando el sitio (abrir una ficha, escuchar la radio, buscar una banda, volver tres días distintos, etc.). Al conseguir una aparece un aviso «LOGRO DESBLOQUEADO» con una fanfarria (que respeta el botón de sonido). En el inicio, la sección **Logros** muestra todas las medallas; al pasar el mouse o tocar una, se ve cómo se consigue.
+
+El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
+
+Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js` (nombre, descripción, forma, color e ícono). Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 4.3
+
+- Nueva capa PS2 con HUD, 3D low poly, cromo, ecos, tribal, polvo, relieve, franja de boletos en el pie y logros.
+- Sección **Logros** en el inicio, después de Contáctanos.
+- El barrido de señal de los banners cruza ahora todo el ancho.
 
 ## Cambios respecto a la 4.2
 

@@ -1,0 +1,328 @@
+/* ==========================================================================
+   CAPA PS2 — versión 4.4
+   Interfaz de juego dosmilero: HUD, cintas diagonales, anotaciones, cromo,
+   ecos con contorno, ornamento tribal, polvo de escáner, relieve y logros.
+   Se suma a las capas anteriores sin modificarlas. Para apagarla, quita la
+   línea de capa-ps2.css y el script ps2.js de cada HTML.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   HUD de los banners
+   -------------------------------------------------------------------------- */
+.hud-ps2 { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+
+.hud-estado {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 9px 4px;
+  background: rgba(0, 0, 0, .62);
+  border: 1px solid rgba(198, 255, 26, .7);
+  color: var(--acido);
+  font: 15px/1 var(--pixel);
+  letter-spacing: .02em;
+}
+.hud-envivo { color: var(--rojo); animation: hud-latido 2s steps(1) infinite; }
+@keyframes hud-latido { 50% { opacity: .25; } }
+.hud-senal { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.hud-senal i { width: 3px; background: var(--acido); }
+.hud-senal i:nth-child(1) { height: 25%; }
+.hud-senal i:nth-child(2) { height: 50%; }
+.hud-senal i:nth-child(3) { height: 75%; }
+.hud-senal i:nth-child(4) { height: 100%; opacity: .3; }
+.hud-bateria { position: relative; width: 22px; height: 11px; border: 1px solid var(--acido); padding: 1px; }
+.hud-bateria::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; background: var(--acido); }
+.hud-bateria i { display: block; width: 30%; height: 100%; background: var(--rojo); }
+.hud-reloj { color: #fff; min-width: 7ch; }
+
+.hud-alerta {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: min(46%, 460px);
+  padding: 6px 10px 5px 6px;
+  background: rgba(10, 10, 10, .82);
+  border: 3px solid transparent;
+  border-image: repeating-linear-gradient(45deg, var(--amarillo) 0 7px, #0b0b0b 7px 14px) 3;
+  color: var(--amarillo);
+  font: 15px/1.1 var(--pixel);
+}
+.hud-alerta-icono {
+  flex: none;
+  display: grid;
+  place-items: end center;
+  width: 22px;
+  height: 19px;
+  padding-bottom: 1px;
+  background: var(--amarillo);
+  color: #0b0b0b;
+  font: 900 12px/1 Arial, sans-serif;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.hud-alerta.parpadeo { animation: hud-cambio .35s steps(2) 1; }
+@keyframes hud-cambio { 0% { transform: translateX(-4px); filter: hue-rotate(160deg); } 100% { transform: none; filter: none; } }
+
+.hud-radar {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 168px;
+  border: 2px solid var(--acido);
+  background: #020a03;
+  box-shadow: 4px 4px 0 #000;
+}
+.hud-radar canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.hud-radar-titulo, .hud-radar-pie { display: block; padding: 3px 6px 2px; font: 13px/1 var(--pixel); }
+.hud-radar-titulo { background: var(--acido); color: #0b0b0b; }
+.hud-radar-pie { color: var(--acido); border-top: 1px solid rgba(198, 255, 26, .4); }
+
+/* Cinta diagonal que cruza la esquina, como una cinta de peligro */
+.cinta-diagonal {
+  position: absolute;
+  top: 46px;
+  right: -150px;
+  width: 560px;
+  padding: 6px 0 5px;
+  transform: rotate(30deg);
+  background: #ff9cc4;
+  border-block: 2px solid #0b0b0b;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .55);
+  color: #0b0b0b;
+  font: italic 900 13px/1 var(--display);
+  letter-spacing: .04em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Anotación con línea que señala el dibujo del banner */
+.anotacion { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.anotacion svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.anotacion line { stroke: var(--acido); stroke-width: 1.5; }
+.anotacion circle { fill: var(--acido); }
+.anotacion-caja {
+  position: absolute;
+  right: 92%;
+  bottom: 86%;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: 190px;
+  padding: 5px 8px 4px;
+  background: rgba(0, 0, 0, .78);
+  border: 1px solid var(--acido);
+  color: #fff;
+  font: 13px/1.15 var(--pixel);
+}
+.anotacion-caja b { color: var(--acido); font-weight: 400; }
+
+/* Estrellas de cromo sueltas por el banner */
+.estrella-cromo { position: absolute; pointer-events: none; animation: girar-cromo 16s linear infinite; filter: drop-shadow(2px 3px 0 #000); }
+@keyframes girar-cromo { to { transform: rotate(360deg); } }
+
+/* --------------------------------------------------------------------------
+   Barrido de señal: de borde a borde del banner
+   -------------------------------------------------------------------------- */
+.barrido-senal { left: 0; right: 0; width: 100%; }
+
+/* --------------------------------------------------------------------------
+   Suciedad: polvo de escáner y colores corridos de impresión
+   -------------------------------------------------------------------------- */
+.polvo-ps2 {
+  position: fixed;
+  inset: 0;
+  z-index: 91;
+  pointer-events: none;
+  background: url("../assets/decoracion/polvo.png") repeat;
+  mix-blend-mode: screen;
+  opacity: .5;
+  animation: polvo-salta 1.6s steps(1) infinite;
+}
+@keyframes polvo-salta {
+  0% { background-position: 0 0; }
+  33% { background-position: -170px 90px; }
+  66% { background-position: 120px -230px; }
+}
+.desc-evento h1, .rotacion-texto h3, .portal-txt h3, .video-pie h3 {
+  text-shadow: -1.5px 0 rgba(47, 243, 255, .65), 1.5px 0 rgba(255, 47, 208, .65);
+}
+
+/* Títulos repetidos con contorno, como «MACHINEGIRL ×3» */
+.con-eco { position: relative; isolation: isolate; }
+.con-eco::before, .con-eco::after {
+  content: attr(data-eco);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  pointer-events: none;
+  text-shadow: none;
+}
+.con-eco::before { transform: translate(5px, 5px); -webkit-text-stroke: 1px var(--magenta); }
+.con-eco::after { transform: translate(10px, 10px); -webkit-text-stroke: 1px var(--cian); }
+
+/* Cromo líquido */
+.cuenta, .contador-numero {
+  background: linear-gradient(180deg, #ffffff 0%, #c9d4df 36%, #4f5866 50%, #f1f5f9 58%, #8b95a1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 2px 0 #000);
+}
+
+/* --------------------------------------------------------------------------
+   Ornamento tribal entre secciones
+   -------------------------------------------------------------------------- */
+main > .seccion + .seccion::before {
+  content: "";
+  display: block;
+  width: min(620px, 86%);
+  height: 38px;
+  margin: 0 auto 38px;
+  background: url("../assets/decoracion/tribal.svg") center / contain no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   Relieve y posterizado al pasar el mouse
+   -------------------------------------------------------------------------- */
+.filtros-ps2 { position: absolute; width: 0; height: 0; overflow: hidden; }
+.afiche-card:is(:hover, :focus-visible) > img { filter: url(#relieve-ps2) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta)); }
+.mini-cartelera:is(:hover, :focus-visible) img,
+.video-portada:is(:hover, :focus-visible) img { filter: url(#posterizar-ps2); }
+
+/* --------------------------------------------------------------------------
+   Franja de boletos sobre el pie
+   -------------------------------------------------------------------------- */
+.franja-boletos {
+  display: flex;
+  gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #0b0b0b;
+  border-bottom: 1px solid #2a2a2a;
+  padding: 4px 0;
+}
+.franja-boletos span {
+  flex: none;
+  padding: 4px 14px 3px;
+  font: 900 12px/1 var(--display);
+  letter-spacing: .03em;
+}
+.franja-boletos span:nth-child(odd) { background: #fff; color: var(--rojo); }
+.franja-boletos span:nth-child(even) { background: var(--rojo); color: #fff; }
+
+/* --------------------------------------------------------------------------
+   Warén FM: CD roto y vida de la señal
+   -------------------------------------------------------------------------- */
+.cd-ps2 { position: absolute; top: 12px; right: 12px; width: 76px; height: 76px; image-rendering: pixelated; }
+.pantalla-fm h3 { padding-right: 84px; }
+.vida-senal { display: flex; align-items: center; gap: 10px; margin: 12px 0 10px; }
+.vida-senal span { flex: none; color: var(--acido); font: 14px/1 var(--pixel); }
+.vida-senal b { flex: 1; height: 13px; padding: 2px; border: 1px solid #e8e5de; background: #111; }
+.vida-senal i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--rojo), var(--amarillo) 50%, var(--acido)); transition: width .25s linear; }
+.vida-senal.critica i { animation: hud-latido 1s steps(1) infinite; }
+
+/* --------------------------------------------------------------------------
+   Logros
+   -------------------------------------------------------------------------- */
+.panel-logros {
+  border: 2px solid var(--hueso);
+  background: linear-gradient(rgba(14, 14, 14, .9), rgba(14, 14, 14, .9)), url("../assets/decoracion/fotocopia.webp") center/300px;
+  box-shadow: 7px 7px 0 var(--rojo);
+  padding: clamp(14px, 2.4vw, 26px);
+}
+.logros-cabeza { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 22px; }
+.logros-cabeza canvas { width: 96px; height: 96px; image-rendering: pixelated; flex: none; }
+.contador-logros { display: grid; gap: 6px; }
+.contador-etiqueta { color: var(--acido); font: 13px/1 var(--pixel); }
+.contador-numero { font: 44px/1 var(--pixel); }
+.contador-barra { display: block; width: min(280px, 60vw); height: 12px; padding: 2px; border: 1px solid #e8e5de; background: #111; }
+.contador-barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--rojo), var(--amarillo), var(--acido)); transition: width .4s; }
+.borrar-logros { margin-left: auto; align-self: flex-end; padding: 6px 10px; border: 1px solid #5b5954; background: #0b0b0b; color: #9d9a92; font: 700 .75rem/1 var(--mono); }
+.borrar-logros:hover, .borrar-logros:focus-visible { color: #fff; border-color: var(--rojo); }
+
+.lista-logros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 16px 12px; }
+.logro { position: relative; }
+.logro-medalla { display: block; width: 100%; aspect-ratio: 1; padding: 6px; border: 0; background: none; transition: transform .1s; }
+.logro-medalla svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(3px 4px 0 #000); }
+.logro-medalla text { font: 26px "Basura Pixel", monospace; fill: #050505; }
+.medalla-bloqueada { fill: #1f1f1f; stroke: #5b5954; stroke-width: 3; stroke-dasharray: 6 5; }
+.logro:not(.hecho) .logro-medalla text { fill: #5b5954; }
+.logro.hecho .logro-medalla:is(:hover, :focus-visible) { transform: rotate(-8deg) scale(1.08); }
+.logro-info {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  display: none;
+  width: 220px;
+  max-width: 72vw;
+  transform: translateX(-50%);
+  padding: 9px 11px;
+  background: #0b0b0b;
+  border: 2px solid var(--acido);
+  box-shadow: 4px 4px 0 var(--rojo);
+  text-align: left;
+}
+.logro:is(:hover, :focus-within) .logro-info { display: grid; gap: 3px; }
+.logro-info strong { font: 900 1rem/1.15 var(--display); }
+.logro-info span { color: #e8e5de; font-size: .85rem; line-height: 1.35; }
+.logro-info small { color: var(--acido); font: 12px/1.2 var(--pixel); }
+.logro:not(.hecho) .logro-info strong { color: #9d9a92; }
+
+/* Aviso «LOGRO DESBLOQUEADO» */
+.avisos-logro { position: fixed; right: 16px; bottom: 16px; z-index: 95; display: grid; gap: 10px; pointer-events: none; }
+.aviso-logro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 10px 14px 10px 10px;
+  background: linear-gradient(180deg, #2a2f38, #0b0d11);
+  border: 2px solid #cfd8e3;
+  box-shadow: 0 0 0 2px #000, 5px 5px 0 2px var(--rojo);
+  color: #fff;
+  animation: aviso-entra .3s steps(4) both;
+}
+.aviso-logro.saliendo { animation: aviso-sale .45s steps(4) both; }
+@keyframes aviso-entra { from { transform: translateX(110%); } }
+@keyframes aviso-sale { to { transform: translateX(110%); opacity: 0; } }
+.aviso-medalla { flex: none; width: 54px; height: 54px; }
+.aviso-medalla svg { width: 100%; height: 100%; }
+.aviso-medalla text { font: 26px "Basura Pixel", monospace; fill: #050505; }
+.aviso-texto { display: grid; gap: 2px; min-width: 0; }
+.aviso-etiqueta { color: var(--acido); font: 13px/1 var(--pixel); }
+.aviso-texto strong { font: 900 1.05rem/1.1 var(--display); }
+.aviso-texto small { color: #c9c5bd; font-size: .78rem; line-height: 1.3; }
+
+/* --------------------------------------------------------------------------
+   Pantallas chicas
+   -------------------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .hud-alerta, .hud-radar, .anotacion, .estrella-cromo { display: none; }
+  /* espacio para la barra de estado sobre el contenido del banner */
+  .portada-grid { padding-top: 48px; }
+  .interior-cab { padding-top: 48px; }
+  .hud-estado { top: 8px; left: 8px; gap: 8px; font-size: 12px; padding: 4px 6px 3px; }
+  .cinta-diagonal { top: 22px; right: -150px; width: 420px; font-size: 10px; padding: 4px 0 3px; }
+  .cd-ps2 { width: 56px; height: 56px; }
+  .pantalla-fm h3 { padding-right: 60px; }
+  .lista-logros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; }
+  .borrar-logros { margin-left: 0; }
+  main > .seccion + .seccion::before { height: 26px; margin-bottom: 26px; }
+}
+
+/* --------------------------------------------------------------------------
+   Movimiento reducido
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hud-envivo, .estrella-cromo, .polvo-ps2, .vida-senal.critica i, .hud-alerta.parpadeo { animation: none; }
+  .aviso-logro, .aviso-logro.saliendo { animation: none; }
+  .logro-medalla { transition: none; }
+}

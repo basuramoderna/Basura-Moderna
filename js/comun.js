@@ -554,6 +554,10 @@ function sembrarEstrellasEnBanners() {
       estrellaEn(capa, azar, x, y, 14 + Math.round(azar() * 46));
     }
     banner.append(capa);
+    // Barrido de señal rota: va en el banner mismo para cruzarlo de borde a borde.
+    const barrido = nodo("div", "barrido-senal");
+    barrido.setAttribute("aria-hidden", "true");
+    banner.append(barrido);
   });
 }
 function sembrarEstrellasEnCostados() {
