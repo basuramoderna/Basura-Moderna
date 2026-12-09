@@ -93,6 +93,18 @@
   }
 
   // Globo de alambre para el radar «V-SCAN»
+  // Latitud y longitud (grados) a un punto de la esfera; el norte queda arriba.
+  function enEsfera(latitud, longitud) {
+    const fi = latitud * Math.PI / 180, la = longitud * Math.PI / 180;
+    return [Math.cos(fi) * Math.sin(la), -Math.sin(fi), -Math.cos(fi) * Math.cos(la)];
+  }
+  // Contorno simplificado de Sudamérica (latitud, longitud)
+  const SUDAMERICA = [[12.4, -71.7], [10.6, -64], [8.6, -60], [5.5, -54], [1.8, -50], [-2.5, -44], [-5.2, -35.5], [-8.5, -34.9],
+    [-13, -38.5], [-18, -39.6], [-22.9, -42], [-24, -46.4], [-28.5, -48.8], [-33.7, -53.4], [-34.9, -56.2], [-36.4, -56.8],
+    [-38.9, -62.2], [-41.1, -63], [-42.8, -64.4], [-46.4, -67.5], [-50.1, -68.4], [-52.4, -68.6], [-54.9, -67.2], [-53.8, -70.9],
+    [-50.5, -75.3], [-46, -74.6], [-41.5, -73.8], [-37.2, -73.6], [-33, -71.7], [-27, -70.9], [-18.4, -70.3], [-14.8, -75.9],
+    [-6.6, -80.9], [-2.6, -80.4], [1.1, -78.9], [6.9, -77.6], [8.8, -79.5], [9.6, -76], [12.4, -71.7]];
+  const LA_CALERA = [-32.79, -71.21];
   function radarGlobo(lienzo) {
     const lat = [], lon = [];
     for (let i = 1; i < 7; i++) {
@@ -100,8 +112,8 @@
       for (let j = 0; j <= 12; j++) { const te = j * Math.PI * 2 / 12; anillo.push([Math.cos(fi) * Math.cos(te), Math.sin(fi), Math.cos(fi) * Math.sin(te)]); }
       lat.push(anillo);
     }
-    for (let j = 0; j < 8; j++) {
-      const te = j * Math.PI / 8, meridiano = [];
+    for (let j = 0; j < 12; j++) {  // meridianos alrededor de todo el globo
+      const te = j * Math.PI * 2 / 12, meridiano = [];
       for (let i = 0; i <= 14; i++) { const fi = -Math.PI / 2 + i * Math.PI / 14; meridiano.push([Math.cos(fi) * Math.cos(te), Math.sin(fi), Math.cos(fi) * Math.sin(te)]); }
       lon.push(meridiano);
     }
@@ -114,7 +126,7 @@
       for (const linea of [...lat, ...lon]) {
         let anterior = null;
         for (const v of linea) {
-          const r = rotar(v, t * .7, .42), p = proyectar(r, W, H, H * 1.25);
+          const r = rotar(v, t * .7, -.42), p = proyectar(r, W, H, H * 1.25);
           if (anterior) {
             ctx.strokeStyle = r[2] > 0 ? "rgba(198,255,26,.25)" : "#c6ff1a";
             ctx.beginPath(); ctx.moveTo(anterior[0] + .5, anterior[1] + .5); ctx.lineTo(p[0] + .5, p[1] + .5); ctx.stroke();
@@ -122,11 +134,22 @@
           anterior = p;
         }
       }
+      // Sudamérica: solo se dibuja la parte que mira hacia adelante
+      let previo = null;
+      ctx.strokeStyle = "#ffffff";
+      for (const [la, lo] of SUDAMERICA) {
+        const r = rotar(enEsfera(la, lo), t * .7, -.42), p = proyectar(r, W, H, H * 1.25);
+        if (previo && r[2] < 0 && previo.z < 0) {
+          ctx.beginPath(); ctx.moveTo(previo.p[0] + .5, previo.p[1] + .5); ctx.lineTo(p[0] + .5, p[1] + .5); ctx.stroke();
+        }
+        previo = { p, z: r[2] };
+      }
       const barrido = (t * 22) % H;
       ctx.fillStyle = "rgba(198,255,26,.28)"; ctx.fillRect(0, Math.round(barrido), W, 1);
-      // un punto rojo que parpadea en la superficie: «te encontramos»
-      const punto = proyectar(rotar([.45, -.55, .7], t * .7, .42), W, H, H * 1.25);
-      if (Math.floor(t * 2) % 2 && punto[2] < 3.2) { ctx.fillStyle = "#ff372f"; ctx.fillRect(punto[0] - 1, punto[1] - 1, 3, 3); }
+      // Punto rojo que parpadea sobre La Calera
+      const calera = rotar(enEsfera(...LA_CALERA), t * .7, -.42);
+      const punto = proyectar(calera, W, H, H * 1.25);
+      if (Math.floor(t * 2) % 2 && calera[2] < 0) { ctx.fillStyle = "#ff372f"; ctx.fillRect(punto[0] - 1, punto[1] - 1, 3, 3); }
     }, 12);
   }
 
@@ -176,26 +199,36 @@
   // HUD de los banners
   // ------------------------------------------------------------------
   const ALERTAS = {
-    inicio: ["SEÑAL NO AUTORIZADA DETECTADA", "VIRUS DE AUTOGESTIÓN DETECTADO", "TE ESTAMOS MIRANDO (MENTIRA: AQUÍ NO HAY RASTREO)", "CARPETA: NO ABRIR"],
-    tocatas: ["RUIDO EXCESIVO DETECTADO", "DESMONTAJE EN CURSO", "PARLANTE AL 666%"],
-    editorial: ["TINTA INSUFICIENTE", "FOTOCOPIADORA SOBRECALENTADA", "PAPEL ATASCADO EN BANDEJA 2"],
-    radio: ["TRANSMISIÓN NO AUTORIZADA", "FRECUENCIA INTERVENIDA", "NO CAMBIES DE DIAL"],
-    foro: ["MENSAJE ENTRANTE", "CANAL SIN MODERAR", "ESCRIBIENDO..."]
+    inicio: ["AUTORIZANDO SEÑAL ENTRANTE", "REVISA NUESTRA CARTELERA", "TE ESTAMOS MIRANDO (MENTIRA)", "LARGA VIDA A LA AUTOGESTIÓN", "RESISTENCIA CULTURAL ACTIVA", "APOYA EL ARTE LOCAL"],
+    tocatas: ["RUIDO EXCESIVO (VECINOS ALERTADOS)", "DESMONTAJE EN CURSO", "CAJA ACTIVA AL 600%", "LOS LOCALES NO SON TUS AMIGOS", "APUESTA POR TUS COLEGAS", "FERIA GRÁFICA OBLIGATORIA"],
+    editorial: ["PUBLICACIONES ORIGINALES", "LA INDUSTRIA DE LAS IMPRESORAS ES UNA ESTAFA", "COMO DESATASCAR PAPEL GOOGLE BUSCAR", "TRABAJO EDITORIAL GRÁFICO", "RGB VS CMYK DUELO A MUERTE", "GRACIAS POR TANTO TELKEN"],
+    radio: ["TRANSMISIÓN NO AUTORIZADA", "FRECUENCIA INTERVENIDA", "NO CAMBIES DE DIAL", "HIDEO KOJIMA LO HIZO OTRA VES", "ESTAMOS EN TUS PAREDES", "PIRATEA TODO, NO COMPRES NADA"],
+    foro: ["MENSAJE ENTRANTE", "CANAL SIN MODERAR", "ESCRIBIENDO...", "WORK IN PROGRESS", "TRABAJO EN PROCESO", "REEMPLAZAR EVENTUALMENTE"]
   };
   const CINTAS = {
-    inicio: "NO REPLIQUES LA LÓGICA DE LA INDUSTRIA",
+    inicio: "VALPARAÍSO ANTIFASCISTA",
     tocatas: "LA REGIÓN TAMBIÉN SUENA",
     editorial: "HAZLO TÚ MISMO",
     radio: "SINTONIZA ANTES DE QUE NOS CLAUSUREN",
     foro: "HABLA BASURA"
   };
+  // Cada anotación tiene su propio lugar: dónde va la caja (en % del dibujo) y desde dónde hasta dónde va la línea.
   const ANOTACIONES = {
-    inicio: ["ESPÉCIMEN 001", "RATA MODERNA · HÁBITAT: V REGIÓN"],
-    tocatas: ["EQUIPO DE AMPLIFICACIÓN", "VOLUMEN: ILEGAL"],
-    editorial: ["PAPEL RECUPERADO", "TINTA: 100% FOTOCOPIA"],
-    radio: ["TRANSMISOR 66.6", "ORIGEN: DESCONOCIDO"],
-    foro: ["SEÑAL ENTRANTE", "CONTENIDO: SIN FILTRO"]
+    inicio: { textos: ["DESDE 2022", "TRABAJO AUTOGESTIONADO PARA LAS ARTES INDEPENDIENTES"], caja: "right:86%;top:74%", linea: [14, 80, 48, 60] },
+    tocatas: { textos: ["REVISA NUESTRA TRAYECTORIA", "COLABORACIÓN, GESTIÓN Y ORGANIZACIÓN DE TOCATAS"], caja: "left:4%;bottom:97%", linea: [10, 3, 40, 50] },
+    editorial: { textos: ["EDITORIAL INDEPENDIENTE", "DISTRIBUCIÓN PRESENCIAL"], caja: "right:76%;bottom:94%", linea: [24, 6, 56, 40] },
+    radio: { textos: ["ESTACIÓN [[AUTORIZADA]] 66.6", "ORIGEN: [[DESCONOCIDO]]"], caja: "left:58%;bottom:96%", linea: [64, 4, 46, 42] },
+    foro: { textos: ["SEÑAL ENTRANTE", "CONTENIDO: SIN FILTRO"], caja: "right:91%;top:60%", linea: [9, 66, 44, 46] }
   };
+  // Pasa «[[texto]]» a la letra pixelada verde, igual que en los textos de los banners.
+  function conCorchetes(texto, clase) {
+    const contenedor = crear("span", clase);
+    for (const parte of String(texto).split(/(\[\[[^\]]+\]\])/)) {
+      if (/^\[\[.+\]\]$/.test(parte)) contenedor.append(crear("span", "corchetes", parte));
+      else if (parte) contenedor.append(document.createTextNode(parte));
+    }
+    return contenedor;
+  }
   function horaChile() {
     return new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date());
   }
@@ -223,7 +256,7 @@
     // Radar
     const radar = crear("div", "hud-radar");
     const lienzo = crear("canvas"); lienzo.width = 112; lienzo.height = 80;
-    radar.append(crear("span", "hud-radar-titulo", "V-SCAN"), lienzo, crear("span", "hud-radar-pie", "33°02'S 71°37'O"));
+    radar.append(crear("span", "hud-radar-titulo", "BM-SCAN"), lienzo, crear("span", "hud-radar-pie", "32°47'S 71°12'O"));
     // Cinta diagonal
     const cinta = crear("div", "cinta-diagonal");
     const frase = CINTAS[pagina] || CINTAS.inicio;
@@ -240,12 +273,14 @@
     radarGlobo(lienzo);
     // Anotación con línea que apunta al dibujo
     const dibujo = banner.querySelector(".raton-portada, .banner-arte");
-    const textos = ANOTACIONES[pagina];
-    if (dibujo && textos) {
+    const anotacion = ANOTACIONES[pagina];
+    if (dibujo && anotacion) {
       const nota = decorativo(crear("div", "anotacion"));
-      nota.innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="8" y1="14" x2="52" y2="46" vector-effect="non-scaling-stroke"/><circle cx="52" cy="46" r="1.6"/></svg>';
+      const [x1, y1, x2, y2] = anotacion.linea;
+      nota.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" vector-effect="non-scaling-stroke"/></svg><i class="anotacion-punto" style="left:${x2}%;top:${y2}%"></i>`;
       const caja = crear("div", "anotacion-caja");
-      caja.append(crear("b", "", textos[0]), crear("span", "", textos[1]));
+      caja.style.cssText = anotacion.caja;
+      caja.append(conCorchetes(anotacion.textos[0], "anotacion-titulo"), conCorchetes(anotacion.textos[1]));
       nota.append(caja);
       dibujo.append(nota);
     }
@@ -271,7 +306,37 @@
   document.body.append(filtros);
 
   // Polvo y rayas de escáner sobre todo el sitio
-  document.body.append(decorativo(crear("div", "polvo-ps2")));
+  // (el polvo ahora es el fondo de la página, entre el banner y el pie: ver capa-ps2.css)
+
+  // Estrellas de cromo sueltas por los márgenes, entre el banner y el pie, sin abusar:
+  // más o menos una cada pantalla y media de alto, alternando lados.
+  function cromoEnCostados() {
+    document.querySelector(".cromo-costados")?.remove();
+    const banner = document.querySelector(".portada, .cab-seccion, .marquesina");
+    const pie = document.querySelector("footer");
+    if (!pie) return;
+    const desde = banner ? banner.getBoundingClientRect().bottom + scrollY + 80 : 300;
+    const hasta = pie.getBoundingClientRect().top + scrollY - 80;
+    const cantidad = Math.max(1, Math.min(8, Math.round((hasta - desde) / 1300)));
+    const capa = decorativo(crear("div", "cromo-costados"));
+    let semilla = [...location.pathname].reduce((s, c) => s + c.charCodeAt(0), 7);
+    const azar = () => (semilla = (semilla * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < cantidad; i++) {
+      const e = crear("img", "estrella-cromo");
+      e.src = "assets/decoracion/" + (azar() < .5 ? "estrella-cromo.png" : "estrella-cromo-anillo.png");
+      e.alt = "";
+      const izquierda = i % 2 === 0;
+      const x = izquierda ? .8 + azar() * 1.8 : 95.6 + azar() * 1.8;
+      const y = desde + (i + .2 + azar() * .6) * (hasta - desde) / cantidad;
+      const tam = 26 + Math.round(azar() * 22);
+      e.style.cssText = `left:${x.toFixed(1)}%;top:${Math.round(y)}px;width:${tam}px;animation-duration:${14 + Math.round(azar() * 12)}s`;
+      capa.append(e);
+    }
+    document.body.append(capa);
+  }
+  setTimeout(cromoEnCostados, 900);
+  let esperaCromo;
+  addEventListener("resize", () => { clearTimeout(esperaCromo); esperaCromo = setTimeout(cromoEnCostados, 300); });
 
   // Títulos repetidos con contorno (eco)
   function eco(elemento) {
@@ -285,23 +350,31 @@
   // LOGROS: medallas que se desbloquean usando el sitio.
   // Se guardan en este navegador (localStorage). No salen de aquí.
   // ------------------------------------------------------------------
+  // nombre · como: cómo se consigue · texto: frase que se ve siempre, incluso bloqueado
   const LOGROS = [
-    { id: "bienvenida", nombre: "Bienvenidx a la basura", desc: "Entra al sitio por primera vez.", forma: "hex", color: "rojo", icono: "BM" },
-    { id: "turista", nombre: "Turista de la V", desc: "Visita las cinco secciones del sitio.", forma: "escudo", color: "acido", icono: "V" },
-    { id: "archivista", nombre: "Archivista", desc: "Abre la ficha de una tocata.", forma: "circulo", color: "cromo", icono: "01" },
-    { id: "coleccionista", nombre: "Coleccionista", desc: "Abre diez fichas de tocatas distintas.", forma: "estrella", color: "oro", icono: "10" },
-    { id: "ojo", nombre: "Ojo de afiche", desc: "Mira un afiche en tamaño completo.", forma: "rombo", color: "magenta", icono: "◉" },
-    { id: "detective", nombre: "Detective", desc: "Busca una banda en el archivo de tocatas.", forma: "hex", color: "cian", icono: "?!" },
-    { id: "fondo", nombre: "Hasta el fondo", desc: "Llega al final del archivo de tocatas.", forma: "escudo", color: "cromo", icono: "22" },
-    { id: "entrada", nombre: "Con entrada", desc: "Ve a comprar la entrada de una tocata.", forma: "circulo", color: "rojo", icono: "$" },
-    { id: "sintonizadx", nombre: "Sintonizadx", desc: "Escucha la señal de Warén FM.", forma: "circulo", color: "acido", icono: "FM" },
-    { id: "pirata", nombre: "Canal pirata", desc: "Reproduce un video en la página de Warén FM.", forma: "rombo", color: "rojo", icono: "▶" },
-    { id: "sigilo", nombre: "Modo sigilo", desc: "Silencia los sonidos del sitio.", forma: "hex", color: "cromo", icono: "♪" },
-    { id: "inutil", nombre: "Clic inútil", desc: "Haz clic en un botón que no lleva a ninguna parte.", forma: "estrella", color: "magenta", icono: "×" },
-    { id: "contacto", nombre: "En contacto", desc: "Abre nuestro Instagram, correo o YouTube.", forma: "escudo", color: "cian", icono: "@" },
-    { id: "noctambulx", nombre: "Noctámbulx", desc: "Visita el sitio entre las 00:00 y las 05:00 (hora de Chile).", forma: "circulo", color: "cian", icono: "☾" },
-    { id: "habitue", nombre: "Habitué", desc: "Vuelve al sitio en tres días distintos.", forma: "hex", color: "oro", icono: "x3" },
-    { id: "platino", nombre: "Basura de platino", desc: "Desbloquea todos los demás logros.", forma: "estrella", color: "platino", icono: "P" }
+    { id: "bienvenida", nombre: "DONDE EMANA LA BASURA", como: "Entra por primera vez al sitio.", texto: "¡Bienvenidx!!!!!!", forma: "hex", color: "rojo", icono: "BM" },
+    { id: "turista", nombre: "TURISTA DE LA V", como: "Visita todas las páginas del sitio.", texto: "Desde La Calera hasta Playa Ancha.", forma: "escudo", color: "acido", icono: "V" },
+    { id: "archivista", nombre: "SE HACEN TOCATAS", como: "Abre la ficha de una tocata.", texto: "Esta tocata efectivamente pasó.", forma: "circulo", color: "cromo", icono: "01" },
+    { id: "coleccionista", nombre: "CATADOR DEL UNDER", como: "Abre la ficha de 10 tocatas distintas.", texto: "Larga trayectoria.", forma: "hex", color: "cian", icono: "10" },
+    { id: "fichas20", nombre: "CÓMO SALGO DE AQUÍ", como: "Abre la ficha de 20 tocatas distintas.", texto: "Hay más cosas en el sitio...", forma: "escudo", color: "magenta", icono: "20" },
+    { id: "fichas30", nombre: "YO SOY ARCHIVO", como: "Abre la ficha de 30 tocatas distintas.", texto: "MAMÁ, SOY ARCHIVO.", forma: "rombo", color: "oro", icono: "30" },
+    { id: "fichas40", nombre: "BASURA Y LOS MODERNOS", como: "Abre la ficha de 40 tocatas distintas.", texto: "¿Te gusta?", forma: "circulo", color: "rojo", icono: "40" },
+    { id: "fichas50", nombre: "ACTIVIDAD OPCIONAL", como: "Abre la ficha de 50 tocatas distintas.", texto: "Bastante tiempo en esto.", forma: "hex", color: "acido", icono: "50" },
+    { id: "fichastodas", nombre: "UN RATÓN PARA ACABAR CON TODOS LOS RATONES", como: "Abre todas las fichas del archivo.", texto: "Me he convertido en Basura, el hacedor de tocatas.", forma: "estrella", color: "oro", icono: "★" },
+    { id: "ojo", nombre: "LA IA NUNCA PODRÁ", como: "Abre un afiche en tamaño completo.", texto: "Mira esta calidad, papá.", forma: "rombo", color: "magenta", icono: "IA" },
+    { id: "detective", nombre: "FAN REAL", como: "Busca una banda en el archivo.", texto: "Y de antes de que fueran famosos.", forma: "hex", color: "cian", icono: "?!" },
+    { id: "primera", nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente decidimos ponernos nombre.", forma: "escudo", color: "cromo", icono: "22" },
+    { id: "entrada", nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", forma: "circulo", color: "rojo", icono: "$" },
+    { id: "sintonizadx", nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales cuestan $6.000.000.", forma: "circulo", color: "acido", icono: "FM" },
+    { id: "pirata", nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", forma: "rombo", color: "rojo", icono: "XM" },
+    { id: "escenero", nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de los buenos.", forma: "hex", color: "magenta", icono: "x3" },
+    { id: "sigilo", nombre: "CÁLLATE UN RATO", como: "Silencia el sitio.", texto: "Perdón.", forma: "hex", color: "cromo", icono: "♪" },
+    { id: "rastreame", nombre: "RASTRÉAME", como: "Presiona el botón «Sin rastreo».", texto: "Si insistes...", forma: "estrella", color: "acido", icono: "!" },
+    { id: "contacto", nombre: "NADA COMO VERNOS LAS CARAS", como: "Abre una de nuestras redes sociales.", texto: "¡Nos vemos!", forma: "escudo", color: "cian", icono: "@" },
+    { id: "noctambulx", nombre: "NÓCTULO", como: "Visita el sitio en un horario indecente (entre las 00:00 y las 05:00).", texto: "A esta hora salen mobs.", forma: "circulo", color: "cian", icono: "Zz" },
+    { id: "habitue", nombre: "LE BASURE HABITUÉL", como: "Visita el sitio en tres días distintos.", texto: "Mi casa, su casa.", forma: "hex", color: "oro", icono: "♥" },
+    { id: "logro", nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", forma: "rombo", color: "acido", icono: "OK" },
+    { id: "platino", nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", forma: "estrella", color: "platino", icono: "P" }
   ];
   const COLORES = {
     rojo: ["#ff8a80", "#ff372f", "#7a0f0b"], acido: ["#f3ffb0", "#c6ff1a", "#4a6600"], cromo: ["#ffffff", "#9aa6b4", "#2b3038"],
@@ -371,7 +444,7 @@
     const icono = crear("div", "aviso-medalla");
     icono.innerHTML = medalla(logro, true);
     const texto = crear("div", "aviso-texto");
-    texto.append(crear("span", "aviso-etiqueta", "LOGRO DESBLOQUEADO"), crear("strong", "", logro.nombre), crear("small", "", logro.desc));
+    texto.append(crear("span", "aviso-etiqueta", "LOGRO DESBLOQUEADO"), crear("strong", "", logro.nombre), crear("small", "", logro.texto));
     aviso.append(icono, texto);
     avisos.append(aviso);
     fanfarria();
@@ -409,13 +482,18 @@
       boton.type = "button";
       const idInfo = "info-" + logro.id;
       boton.setAttribute("aria-describedby", idInfo);
-      boton.setAttribute("aria-label", (hecho ? "Logro desbloqueado: " : "Logro bloqueado: ") + logro.nombre);
+      boton.setAttribute("aria-label", hecho ? "Logro desbloqueado: " + logro.nombre : "Logro bloqueado");
       boton.innerHTML = medalla(logro, !!hecho);
+      if (logro.id === "logro") boton.addEventListener("click", () => desbloquear("logro"));
       const info = crear("div", "logro-info");
       info.id = idInfo;
       info.setAttribute("role", "tooltip");
-      info.append(crear("strong", "", logro.nombre), crear("span", "", logro.desc),
-        crear("small", "", hecho ? "Desbloqueado el " + hecho.split("-").reverse().join("/") : "Bloqueado"));
+      if (hecho) {
+        info.append(crear("strong", "", logro.nombre), crear("em", "logro-frase", logro.texto), crear("span", "logro-como", logro.como),
+          crear("small", "", "Desbloqueado el " + hecho.split("-").reverse().join("/")));
+      } else {
+        info.append(crear("strong", "", "???"), crear("em", "logro-frase", logro.texto), crear("small", "", "Bloqueado"));
+      }
       item.append(boton, info);
       lista.append(item);
     });
@@ -451,7 +529,7 @@
   if (!estado.dias.includes(hoy)) estado.dias.push(hoy);
   guardar();
   setTimeout(() => {
-    if (primeraVez || !estado.logros.bienvenida) desbloquear("bienvenida");
+    if (!estado.logros.bienvenida) desbloquear("bienvenida");
     if (estado.paginas.length >= 5) desbloquear("turista");
     if (hora < 5) desbloquear("noctambulx");
     if (estado.dias.length >= 3) desbloquear("habitue");
@@ -460,10 +538,18 @@
   document.addEventListener("click", e => {
     const t = e.target;
     if (t.closest(".afiche-completo")) desbloquear("ojo");
-    if (t.closest(".video-portada")) desbloquear("pirata");
+    const video = t.closest(".video-portada");
+    if (video && video.closest("#xm")) desbloquear("pirata");
+    if (video && video.closest("#videoteca")) {
+      const id = video.dataset.video;
+      estado.videos = estado.videos || [];
+      if (id && !estado.videos.includes(id)) { estado.videos.push(id); guardar(); }
+      if (estado.videos.length >= 3) desbloquear("escenero");
+    }
     if (t.closest(".ticket-acciones a")) desbloquear("entrada");
-    if (t.closest(".contacto-enlace")) desbloquear("contacto");
-    if (t.closest(".botones-88 > img")) desbloquear("inutil");
+    const red = t.closest(".contacto-enlace");
+    if (red && !red.href.startsWith("mailto:")) desbloquear("contacto");
+    if (t.closest('.botones-88 img[src*="sin-rastreo"]')) desbloquear("rastreame");
     const sonido = t.closest(".boton-sonido");
     if (sonido && sonido.getAttribute("aria-pressed") === "false") desbloquear("sigilo");
   });
@@ -476,16 +562,13 @@
       if (datos.tocatas.some(t => t.id === id)) {
         desbloquear("archivista");
         if (!estado.fichas.includes(id)) { estado.fichas.push(id); guardar(); }
-        if (estado.fichas.length >= 10) desbloquear("coleccionista");
+        const vistas = estado.fichas.filter(f => datos.tocatas.some(t => t.id === f)).length;
+        [[10, "coleccionista"], [20, "fichas20"], [30, "fichas30"], [40, "fichas40"], [50, "fichas50"]].forEach(([n, logro]) => { if (vistas >= n) desbloquear(logro); });
+        if (vistas >= datos.tocatas.length) desbloquear("fichastodas");
+        const primera = [...datos.tocatas].sort((x, y) => x.fecha.localeCompare(y.fecha))[0];
+        if (primera && primera.id === id) desbloquear("primera");
       }
       eco(document.querySelector(".desc-evento h1"));
-    }
-    if (pagina === "tocatas") {
-      const pie = document.querySelector("footer");
-      const muro = document.getElementById("muro-archivo");
-      if (pie && muro) new IntersectionObserver(([e]) => {
-        if (e.isIntersecting && muro.querySelectorAll(".afiche-card").length >= datos.tocatas.length) desbloquear("fondo");
-      }).observe(pie);
     }
     if (pagina === "radio") montarRadio();
   }).catch(() => {});

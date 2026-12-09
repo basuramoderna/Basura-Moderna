@@ -143,6 +143,7 @@ function videoYoutube(video) {
   }
   const boton = nodo("button", "video-portada");
   boton.type = "button";
+  boton.dataset.video = id;
   boton.setAttribute("aria-label", "Reproducir " + (video.titulo || "video") + " (carga YouTube)");
   const miniatura = imagen("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", "");
   miniatura.loading = "lazy";

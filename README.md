@@ -1,4 +1,4 @@
-# Basura Moderna — versión 4.4
+# Basura Moderna — versión 4.5
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -150,19 +150,31 @@ Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono
 
 La cuarta capa imita la interfaz de un juego de los 2000. Vive en `css/capa-ps2.css` y `js/ps2.js`; para apagarla, quita esas dos líneas de cada `.html`.
 
-- **HUD en los banners:** barra de estado con la hora real de Chile, una alerta que cambia cada pocos segundos, el radar «V-SCAN» con un globo 3D de alambre, una cinta diagonal con una frase y una anotación que señala el dibujo. Los textos de alertas, cintas y anotaciones están al principio de `js/ps2.js` (`ALERTAS`, `CINTAS`, `ANOTACIONES`) y se editan ahí.
+- **HUD en los banners:** barra de estado con la hora real de Chile, una alerta que cambia cada pocos segundos, el radar «BM-SCAN» con un globo 3D de alambre donde un punto rojo marca La Calera, una cinta diagonal con una frase y una anotación que señala el dibujo. Los textos están al principio de `js/ps2.js` (`ALERTAS`, `CINTAS`, `ANOTACIONES`) y se editan ahí. Cada anotación tiene además su lugar propio: `caja` dice dónde va el recuadro (en % del dibujo) y `linea` las coordenadas de inicio y fin de la línea. Escribe `[[así]]` para que una palabra salga en letra pixelada.
 - **3D low poly:** se dibuja con código en canvas chiquitos que se agrandan sin suavizar, como en la PS2. No usa librerías. Hay un globo (radar), un CD roto (Warén FM) y una estrella dorada (logros).
-- **Suciedad y cromo:** polvo y rayas de escáner sobre todo el sitio, colores corridos en algunos títulos, ecos con contorno, números de cromo y el ornamento tribal entre secciones (`assets/decoracion/tribal.svg`).
+- **Suciedad y cromo:** polvo y rayas de escáner como fondo de la página (solo se ve entre el banner y el pie), estrellas de cromo repartidas por los márgenes, colores corridos en algunos títulos, ecos con contorno, números de cromo y el ornamento tribal entre secciones (`assets/decoracion/tribal.svg`).
 - **Relieve:** los afiches del archivo pasan por un filtro de «relieve» al pasar el mouse.
 - **Warén FM:** la «vida de la señal» se va vaciando mientras suena el audio.
 
 ### Logros
 
-Hay 16 medallas que se desbloquean usando el sitio (abrir una ficha, escuchar la radio, buscar una banda, volver tres días distintos, etc.). Al conseguir una aparece un aviso «LOGRO DESBLOQUEADO» con una fanfarria (que respeta el botón de sonido). En el inicio, la sección **Logros** muestra todas las medallas; al pasar el mouse o tocar una, se ve cómo se consigue.
+Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la radio, buscar una banda, volver tres días distintos, etc.). Al conseguir una aparece un aviso «LOGRO DESBLOQUEADO» con una fanfarria (que respeta el botón de sonido). En el inicio, la sección **Logros** muestra todas las medallas. Al pasar el mouse o tocar una bloqueada, se ve «???» y su frase; ya desbloqueada, se ven el nombre, la frase, cómo se consiguió y la fecha.
+
+«Lo vi antes de que lo borraran» se consigue mirando un video de **Warén XM**: mientras esa sección no tenga videos cargados, ese logro (y por lo tanto «Dead God») no se puede conseguir.
 
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
-Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js` (nombre, descripción, forma, color e ícono). Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 4.4
+
+- Polvo más oscuro, como fondo y solo entre el banner y el pie.
+- «BM-SCAN» con globo completo, Sudamérica y La Calera (32°47'S 71°12'O).
+- Textos nuevos en alertas, cintas y anotaciones; cada anotación con su propia posición.
+- Inicio: «Colectivo artístico de la región de Valparaíso».
+- 23 logros nuevos con frase; los bloqueados muestran «???».
+- Franja del pie de borde a borde, con «COLECTIVO BASURA MODERNA».
+- Estrellas de cromo repartidas por los márgenes de la página.
 
 ## Cambios respecto a la 4.3
 

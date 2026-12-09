@@ -105,22 +105,21 @@
 .anotacion { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .anotacion svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .anotacion line { stroke: var(--acido); stroke-width: 1.5; }
-.anotacion circle { fill: var(--acido); }
+.anotacion-punto { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: var(--acido); box-shadow: 0 0 0 2px #000; }
 .anotacion-caja {
   position: absolute;
-  right: 92%;
-  bottom: 86%;
   display: grid;
   gap: 2px;
   width: max-content;
-  max-width: 190px;
+  max-width: 236px;
   padding: 5px 8px 4px;
   background: rgba(0, 0, 0, .78);
   border: 1px solid var(--acido);
   color: #fff;
   font: 13px/1.15 var(--pixel);
 }
-.anotacion-caja b { color: var(--acido); font-weight: 400; }
+.anotacion-titulo { color: var(--acido); }
+.anotacion-caja .corchetes { font-size: 1em; color: var(--amarillo); }
 
 /* Estrellas de cromo sueltas por el banner */
 .estrella-cromo { position: absolute; pointer-events: none; animation: girar-cromo 16s linear infinite; filter: drop-shadow(2px 3px 0 #000); }
@@ -134,21 +133,9 @@
 /* --------------------------------------------------------------------------
    Suciedad: polvo de escáner y colores corridos de impresión
    -------------------------------------------------------------------------- */
-.polvo-ps2 {
-  position: fixed;
-  inset: 0;
-  z-index: 91;
-  pointer-events: none;
-  background: url("../assets/decoracion/polvo.png") repeat;
-  mix-blend-mode: screen;
-  opacity: .5;
-  animation: polvo-salta 1.6s steps(1) infinite;
-}
-@keyframes polvo-salta {
-  0% { background-position: 0 0; }
-  33% { background-position: -170px 90px; }
-  66% { background-position: 120px -230px; }
-}
+/* El polvo es el fondo de la página: queda detrás del contenido y solo se ve
+   entre el banner y el pie, porque el banner, las barras y el pie son opacos. */
+body { background: url("../assets/decoracion/polvo-oscuro.png") repeat fixed, var(--negro); }
 .desc-evento h1, .rotacion-texto h3, .portal-txt h3, .video-pie h3 {
   text-shadow: -1.5px 0 rgba(47, 243, 255, .65), 1.5px 0 rgba(255, 47, 208, .65);
 }
@@ -209,7 +196,8 @@ main > .seccion + .seccion::before {
   padding: 4px 0;
 }
 .franja-boletos span {
-  flex: none;
+  flex: 1 0 auto;
+  text-align: center;
   padding: 4px 14px 3px;
   font: 900 12px/1 var(--display);
   letter-spacing: .03em;
@@ -272,7 +260,8 @@ main > .seccion + .seccion::before {
 }
 .logro:is(:hover, :focus-within) .logro-info { display: grid; gap: 3px; }
 .logro-info strong { font: 900 1rem/1.15 var(--display); }
-.logro-info span { color: #e8e5de; font-size: .85rem; line-height: 1.35; }
+.logro-info .logro-frase { color: var(--amarillo); font: italic 700 .88rem/1.35 var(--display); }
+.logro-info .logro-como { color: #e8e5de; font-size: .85rem; line-height: 1.35; }
 .logro-info small { color: var(--acido); font: 12px/1.2 var(--pixel); }
 .logro:not(.hecho) .logro-info strong { color: #9d9a92; }
 
@@ -322,7 +311,12 @@ main > .seccion + .seccion::before {
    Movimiento reducido
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .hud-envivo, .estrella-cromo, .polvo-ps2, .vida-senal.critica i, .hud-alerta.parpadeo { animation: none; }
+  .hud-envivo, .estrella-cromo, .vida-senal.critica i, .hud-alerta.parpadeo { animation: none; }
   .aviso-logro, .aviso-logro.saliendo { animation: none; }
   .logro-medalla { transition: none; }
 }
+
+/* Estrellas de cromo repartidas por la página, en los márgenes */
+.cromo-costados { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.cromo-costados .estrella-cromo { opacity: .9; }
+@media (max-width: 1099px) { .cromo-costados { display: none; } }
