@@ -1,7 +1,15 @@
 // Cartelera de la portada: primero las próximas fechas, luego las más recientes en «Eventos pasados».
+// Fecha escrita a mano a partir de AAAA-MM-DD, para que también funcione con fechas
+// imposibles como la de la tocata simulada (31 de febrero).
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function fechaBoleto(fecha, conAnio = true) {
+  const [anio, mes, dia] = fecha.split("-");
+  return Number(dia) + " de " + MESES[Number(mes) - 1] + (conAnio ? " de " + anio : "");
+}
+
 function agendaDe(tocatas) {
   return tocatas.filter(e => e.visibleCartelera !== false).flatMap(evento => [
-    evento, ...(evento.otrasFechas || []).filter(p => p && p.fecha).map(parada => ({
+    evento, ...(evento.otrasFechas || []).filter(p => p && p.fecha && p.visibleCartelera !== false).map(parada => ({
       ...evento, hora: "", direccion: "", entrada: "", ...parada
     }))
   ]);
@@ -12,7 +20,7 @@ function mostrarCartelera(datos) {
   if (!lista) return;
   const hoy = hoyEnChile();
   const limite = Math.min(5, Math.max(1, parseInt(datos.sitio.limiteCartelera, 10) || 5));
-  const agenda = agendaDe(datos.tocatas);
+  const agenda = agendaDe(datos.cartelera || datos.tocatas);
   const futuras = agenda.filter(e => e.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const anteriores = agenda.filter(e => e.fecha < hoy).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const eventos = [...futuras, ...anteriores].slice(0, limite);
@@ -42,13 +50,13 @@ function mostrarCartelera(datos) {
     }
     const dia = nodo("time", "fecha-boleto");
     dia.dateTime = evento.fecha;
-    dia.setAttribute("aria-label", (vigente ? "Próxima tocata, " : "Tocata pasada, ") + fechaCL(evento.fecha));
-    dia.append(nodo("span", "", fechaCL(evento.fecha, { month: "short" }).replace(".", "")),
+    dia.setAttribute("aria-label", (vigente ? "Próxima tocata, " : "Tocata pasada, ") + fechaBoleto(evento.fecha));
+    dia.append(nodo("span", "", MESES[Number(evento.fecha.slice(5, 7)) - 1].slice(0, 3)),
       nodo("b", "", evento.fecha.slice(8)), nodo("span", "", evento.fecha.slice(0, 4)));
-    const miniatura = enlace("", fichaURL(evento.id), "mini-cartelera");
-    miniatura.setAttribute("aria-label", "Abrir afiche de " + evento.titulo);
+    // La cartelera no lleva al archivo: la miniatura es solo imagen.
+    const miniatura = nodo("div", "mini-cartelera");
     if (evento.afiche) {
-      const img = imagen(evento.mini || evento.afiche, "");
+      const img = imagen(evento.mini || evento.afiche, evento.alt || "");
       img.loading = "lazy";
       miniatura.append(img);
     } else {
@@ -59,9 +67,20 @@ function mostrarCartelera(datos) {
     if (evento.bandas?.length) info.append(nodo("p", "", evento.bandas.join(" · ")));
     info.append(nodo("p", "subdato", [evento.hora && evento.hora + " h", evento.direccion].filter(Boolean).join(" · ")));
     fila.append(dia, miniatura, info);
-    if (vigente && urlExterna(evento.entrada)) {
+    // Cada próxima fecha lleva su botón a la ticketera, y toda la fila funciona como ese enlace.
+    if (vigente) {
       const acciones = nodo("div", "ticket-acciones");
-      acciones.append(externo("Ir a la ticketera", evento.entrada, "boton rojo"));
+      if (urlExterna(evento.entrada)) {
+        const boton = externo("Ir a la ticketera", evento.entrada, "boton rojo enlace-ticket");
+        acciones.append(boton);
+        fila.classList.add("ticket-clic");
+        fila.addEventListener("click", e => { if (!e.target.closest("a")) boton.click(); });
+      } else {
+        const espera = nodo("span", "boton rojo deshabilitado", "Ir a la ticketera");
+        espera.setAttribute("aria-disabled", "true");
+        espera.title = "Entradas por anunciar";
+        acciones.append(espera);
+      }
       fila.append(acciones);
     }
     (vigente ? proximos : pasados).append(fila);
@@ -69,7 +88,6 @@ function mostrarCartelera(datos) {
   if (!proximos.querySelector("article")) proximos.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar"));
   lista.append(proximos);
   if (anteriores.length) {
-    pasados.append(enlace("Ver archivo de tocatas", "colectivo.html#archivo", "enlace-linea"));
     lista.append(pasados);
   }
   return futuras[0];
@@ -79,7 +97,7 @@ document.querySelectorAll(".galeria-inicio .carrusel-fotos").forEach(iniciarCarr
 window.datosListos.then(datos => {
   const pintar = () => {
     const proxima = mostrarCartelera(datos);
-    const aviso = proxima ? ["Próxima: " + proxima.titulo + " / " + fechaCL(proxima.fecha, { day: "numeric", month: "long" }) + " / " + proxima.ciudad] : [];
+    const aviso = proxima ? ["Próxima: " + proxima.titulo + " / " + fechaBoleto(proxima.fecha, false) + " / " + proxima.ciudad] : [];
     iniciarMarquesina(datos.sitio, aviso);
   };
   pintar();

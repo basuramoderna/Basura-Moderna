@@ -180,6 +180,10 @@ content:
               - name: ciudad
                 label: Ciudad
                 type: string
+              - name: visibleCartelera
+                label: Mostrar esta fecha en la cartelera del inicio
+                type: boolean
+                default: true
           - name: fotos
             label: Registro fotográfico
             type: object
@@ -203,6 +207,11 @@ content:
             label: Mostrar en la cartelera del inicio
             type: boolean
             default: true
+          - name: simulada
+            label: Tocata simulada (solo cartelera)
+            description: Para probar la cartelera mientras no hay una fecha real. No aparece en el archivo ni tiene ficha.
+            type: boolean
+            default: false
           - name: id
             label: Identificador interno
             description: Se completa solo. No lo cambies, porque es parte del enlace de la ficha.
