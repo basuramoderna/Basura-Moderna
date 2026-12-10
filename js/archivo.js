@@ -61,11 +61,13 @@ function iniciarArchivo(tocatas) {
   pintar();
 }
 
-function visorDeImagen(origen, alt, rotulo, pie = "") {
+function visorDeImagen(origen, alt, rotulo, pie = "", miniatura = "") {
   const boton = nodo("button", "ampliar");
   boton.type = "button";
   boton.setAttribute("aria-label", rotulo);
-  boton.append(imagen(origen, alt));
+  const vista = imagen(miniatura || origen, alt);
+  vista.loading = "lazy";
+  boton.append(vista);
   if (!pie) boton.append(nodo("span", "", rotulo));
   boton.addEventListener("click", () => {
     const visor = nodo("dialog", "visor");
@@ -93,9 +95,15 @@ function visorDeImagen(origen, alt, rotulo, pie = "") {
 function creditoAfiche(evento, afichistas) {
   const pie = nodo("figcaption", "credito-afiche");
   pie.append(nodo("strong", "", "Afiche por " + evento.afichista));
-  const ficha = afichistas.find(a => normalizar(a.nombre) === normalizar(evento.afichista));
-  for (const red of ficha?.redes || []) {
-    if (urlExterna(red.url)) pie.append(externo(red.red || "Perfil", red.url));
+  // Varios afichistas se escriben separados por " y " o comas.
+  const nombres = evento.afichista.split(/\s*,\s*|\s+y\s+/).filter(Boolean);
+  for (const nombre of nombres) {
+    const ficha = afichistas.find(a => normalizar(a.nombre) === normalizar(nombre));
+    const alias = (nombre.match(/"([^"]+)"/) || [, nombre.split(" ")[0]])[1];
+    for (const red of ficha?.redes || []) {
+      const rotulo = (red.red || "Perfil") + (nombres.length > 1 ? " (" + alias + ")" : "");
+      if (urlExterna(red.url)) pie.append(externo(rotulo, red.url));
+    }
   }
   return pie;
 }
@@ -112,7 +120,7 @@ function registroFotografico(evento) {
   const grupo = nodo("div", "grupo-fotos");
   fotos.forEach((foto, i) => {
     const pie = foto.autor ? "Fotografía por " + foto.autor : "Fotografía del archivo";
-    grupo.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar fotografía " + (i + 1), pie));
+    grupo.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar fotografía " + (i + 1), pie, foto.mini));
   });
   pista.append(grupo);
   marco.append(pista);
@@ -140,16 +148,50 @@ function iniciarFicha(tocatas, afichistas) {
   const detalle = nodo("div", "detalle-evento");
   const figura = nodo("figure", "figura-afiche");
   if (evento.afiche) {
-    // El afiche abre en una pestaña nueva, en su tamaño original.
-    const completo = enlace("", ruta(evento.afiche), "afiche-completo");
-    completo.target = "_blank";
-    completo.rel = "noopener";
-    completo.setAttribute("aria-label", "Ver el afiche de " + evento.titulo + " completo, en una pestaña nueva");
-    // En la ficha se muestra la versión mediana (más liviana); el original se abre al hacer clic.
-    completo.append(imagen(evento.medio || evento.afiche, evento.alt || "Afiche de " + evento.titulo));
-    figura.append(completo);
+    // Afiche principal + imágenes adicionales (afiche de la gira, alternativos):
+    // se apilan como un mazo de cartas y el botón trae la siguiente al frente.
+    const cartas = [
+      { src: evento.afiche, medio: evento.medio, alt: evento.alt || "Afiche de " + evento.titulo, titulo: "Afiche" },
+      ...(evento.adicionales || []).filter(a => a && a.src)
+    ];
+    const mazo = nodo("div", "mazo-afiches");
+    const nodos = cartas.map((carta, i) => {
+      // Cada carta abre en una pestaña nueva, en su tamaño original.
+      const completo = enlace("", ruta(carta.src), "afiche-completo");
+      completo.target = "_blank";
+      completo.rel = "noopener";
+      completo.setAttribute("aria-label", "Ver " + (i ? (carta.titulo || "imagen adicional").toLowerCase() : "el afiche de " + evento.titulo) + " completo, en una pestaña nueva");
+      // En la ficha se muestra la versión mediana (más liviana); el original se abre al hacer clic.
+      const img = imagen(carta.medio || carta.src, carta.alt || "Imagen adicional de " + evento.titulo);
+      if (i) img.loading = "lazy";
+      completo.append(img);
+      mazo.append(completo);
+      return completo;
+    });
+    let frente = 0;
+    const ordenar = () => nodos.forEach((n, i) => {
+      const pos = (i - frente + nodos.length) % nodos.length;
+      n.dataset.pos = Math.min(pos, 3);
+      n.style.zIndex = String(nodos.length - pos);
+      n.tabIndex = pos ? -1 : 0;
+      n.setAttribute("aria-hidden", pos ? "true" : "false");
+    });
+    ordenar();
+    figura.append(mazo);
     if (evento.afichista) figura.append(creditoAfiche(evento, afichistas));
     figura.append(nodo("p", "pista-afiche", "Haz clic en el afiche para verlo completo."));
+    if (nodos.length > 1) {
+      mazo.classList.add("con-cartas");
+      const siguiente = nodo("button", "boton barajar");
+      siguiente.type = "button";
+      const rotular = () => {
+        siguiente.textContent = "⟳ Siguiente imagen (" + (frente + 1) + "/" + nodos.length + ")";
+        siguiente.setAttribute("aria-label", "Mostrar la siguiente imagen. Ahora: " + (cartas[frente].titulo || "imagen " + (frente + 1)) + ", " + (frente + 1) + " de " + nodos.length);
+      };
+      rotular();
+      siguiente.addEventListener("click", () => { frente = (frente + 1) % nodos.length; ordenar(); rotular(); });
+      figura.append(siguiente);
+    }
   } else figura.append(aficheTipografico(evento));
   const texto = nodo("div", "desc-evento");
   texto.append(nodo("h1", "", evento.titulo));

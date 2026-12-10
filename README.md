@@ -1,4 +1,4 @@
-# Basura Moderna — versión 5.2
+# Basura Moderna — versión 5.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -165,6 +165,15 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 5.2
+
+- Primera ficha con registro fotográfico propio: «¡Hasta nunca Flores!» en La Calera (5 de diciembre de 2026) trae 18 fotos de Paula "Malito" Peña, seleccionadas de 65. Cada foto tiene dos versiones en `assets/fotos/AAAA-MM-DD-slug/`: la completa (máx. 1600 px, ~85 KB) y una miniatura (`-mini`, ~12 KB) que es la que carga el carrusel; la completa solo se descarga al abrirla.
+- Fichas con más de una imagen: el campo `adicionales` de `tocatas.json` agrega imágenes extra que se muestran como un mazo de cartas detrás del afiche, con un botón «Siguiente imagen» para barajar. La gira de despedida de Flores queda separada por fecha: cada una lleva su propio afiche y, como imagen adicional, el afiche de la gira completa.
+- «¡Hasta nunca Flores!» (La Calera): afiche propio, hora, descripción, organiza Flores y colaboran Basura Moderna, Centro Cultural La Calera y Municipalidad de La Calera.
+- Seis fichas nuevas recuperadas del Instagram del colectivo: «De madres, hijas y otras desobediencias» (27-06, proyección documental en Verde Absenta), «Gonzalo Yáñez en Viña del Mar» (15-08), «Ignacio Redard en Viña del Mar» (21-08), «Tito Castro en Journal» (09-09), «Fin del mundo QL en Cureptano» (27-11) y «Hola, soy Dadalú» (05-12), cada una con su afiche en tres tamaños. El archivo queda en 68 tocatas.
+- Cuatro afichistas nuevos con su Instagram: Martín "Alicate" Ossandón, Luca Fabiano, Francisca "Reinadelcachureo" Lombardo y Qaylla Citlali. Un afiche hecho a cuatro manos se anota como «Nombre y Nombre» y el crédito enlaza las redes de cada persona.
+- «itamaldita» se escribe así en todo el archivo, y Festival No Somos Indies suma su nota de archivo.
 
 ## Cambios respecto a la 5.1
 
