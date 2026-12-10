@@ -1,4 +1,4 @@
-# Basura Moderna — versión 5.3
+# Basura Moderna — versión 5.4
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -165,6 +165,13 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 5.3
+
+- Las 33 tocatas que no tenían descripción en el sitio ahora muestran la de la planilla, así que todas las fichas tienen texto.
+- Cartelera: cada próxima fecha muestra siempre el botón «Ir a la ticketera» a la derecha (atenuado si aún no hay enlace) y toda la fila lleva a la ticketera. La cartelera ya no enlaza al archivo: el afiche no abre la ficha, los eventos pasados no tienen enlaces y se quitó «Ver archivo de tocatas».
+- Tocata simulada: mientras no haya una fecha real, la cartelera muestra «Tocata Simulada» (31 de febrero de 2027, 29:00, Bar Pablo Rebolledo). Se marca con `"simulada": true` en `tocatas.json`, así que no aparece en el archivo ni tiene ficha. Para quitarla, se borra esa entrada o se desmarca «Mostrar en la cartelera».
+- Las fechas de la gira de Flores en Santiago (19-12) y Viña (20-12) ya no aparecen en la cartelera (`visibleCartelera: false` en cada parada), aunque siguen listadas en la ficha de La Calera.
 
 ## Cambios respecto a la 5.2
 

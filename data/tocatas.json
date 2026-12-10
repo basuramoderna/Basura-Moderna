@@ -1,6 +1,35 @@
 {
   "tocatas": [
     {
+      "id": "2027-02-31-tocata-simulada",
+      "titulo": "Tocata Simulada",
+      "fecha": "2027-02-31",
+      "hora": "29:00",
+      "sala": "Bar Pablo Rebolledo",
+      "direccion": "",
+      "ciudad": "Valparaíso",
+      "organiza": [],
+      "colabora": [],
+      "descripcion": "",
+      "bandas": [
+        "Flores",
+        "Sapos sin Lengua",
+        "Niños del Cerro",
+        "Geordie Greep"
+      ],
+      "otrasFechas": [],
+      "entrada": "https://www.portaldisc.com/evento/festivalrizoma",
+      "afiche": "assets/afiches/2027-02-31-tocata-simulada.webp",
+      "mini": "assets/afiches/2027-02-31-tocata-simulada-mini.webp",
+      "medio": "assets/afiches/2027-02-31-tocata-simulada-medio.webp",
+      "alt": "Afiche simulado: un gato blanco sacando la lengua frente a la cámara.",
+      "afichista": "",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true,
+      "simulada": true
+    },
+    {
       "id": "2026-12-05-hasta-nunca-flores",
       "titulo": "Hasta nunca Flores",
       "fecha": "2026-12-05",
@@ -36,12 +65,14 @@
         {
           "fecha": "2026-12-19",
           "sala": "Cajacústica",
-          "ciudad": "Santiago"
+          "ciudad": "Santiago",
+          "visibleCartelera": false
         },
         {
           "fecha": "2026-12-20",
           "sala": "Semillero del Rock Festival",
-          "ciudad": "Viña del Mar"
+          "ciudad": "Viña del Mar",
+          "visibleCartelera": false
         }
       ],
       "entrada": "",
@@ -305,7 +336,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "El rap avanzado se toma nuestras calles para absorbernos junto a otras propuestas que tuercen a su gusto y voluntad cada preconcepción que tengas de lo que es el género.",
       "bandas": [
         "Narrativa",
         "Cabro Yona",
@@ -347,7 +378,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "[[Los Casi Algo]]",
       "bandas": [
         "Los Casi Algo",
         "Mañana Hay Ruido",
@@ -689,7 +720,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "[[Martina Montaldo]] llega a Valparaíso en una fecha organizada junto a [[Sello Chiquero]], con un cartel de amigas y amigos de la escena porteña para recibirla.",
       "bandas": [
         "Martina Montaldo",
         "Fórmula Rosa",
@@ -939,7 +970,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Una noche de mirada al pasado en Bar Vienés.",
       "bandas": [
         "La Bebé",
         "Floresalegría",
@@ -972,7 +1003,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Una noche para honrar a la ciudad jardín, en la que cuatro bandas hicieron florecer la escena viñamarina.",
       "bandas": [
         "Seba Encina y los Perros de la Calle",
         "Circodelik",
@@ -1058,7 +1089,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Fecha organizada por [[Sello Invisible]] en la que cuatro proyectos armaron, cada uno con su propio color, un vitral sonoro completo. El colectivo se sumó como colaborador junto a [[Manantial]].",
       "bandas": [
         "Casas Viejas",
         "Calcopiritas",
@@ -1123,7 +1154,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Una noche íntima de tres bandas, de esas que después se cuentan como «tenías que haber estado».",
       "bandas": [
         "Respuestas Negativas",
         "Columpios al Suelo",
@@ -1155,7 +1186,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Un cartel que parecía hecho a propósito: flores por todos lados, la primavera a la vuelta de la esquina y canciones para regar el corazón.",
       "bandas": [
         "Floresalegría",
         "Juana Ácido",
@@ -1194,7 +1225,7 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "descripcion": "",
+      "descripcion": "Una fecha armada por los amigos de [[130DB]], a la que el colectivo se sumó como colaborador para una noche de ruido viñamarino.",
       "bandas": [
         "Distancia Crítica",
         "Amoracrema",
@@ -1319,7 +1350,7 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "descripcion": "",
+      "descripcion": "Noche de lanzamiento de [[Hammuravi]], que presentó su nuevo material en vivo con [[Flores]] como banda invitada y el colectivo poniendo el apañe.",
       "bandas": [
         "Hammuravi",
         "Flores"
@@ -1350,7 +1381,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Tres proyectos de la región hacen tronar el suelo de Von Bar hasta cambiarle el color al cielo.",
       "bandas": [
         "Seba & El Monstruo",
         "La Divina Visitante",
@@ -1382,7 +1413,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Volvimos a la Cervecería Húsar a monear como corresponde: una noche calerana de cerveza, ruido y amigos de la casa.",
       "bandas": [
         "Tito Castro",
         "Seba Encina y los Perros de la Calle",
@@ -1418,7 +1449,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "[[Basura Moderna]] y [[Sello Invisible]] cruzan a San Miguel para una tarde en el Espacio Cultural Allende 1001, recibiendo a [[Gabriela Arcos]] desde santiago.",
       "bandas": [
         "Gabriela Arcos",
         "Costamora",
@@ -1493,7 +1524,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Una noche alrededor de [[Flores]] en el Teatro Journal, con el objetivo de recaudar fondos para su videoclip junto a seis proyectos en vivo y [[Lobotomia Dreams]] cerrando con un DJ set electrónico inolvidable.",
       "bandas": [
         "Flores",
         "Alondra Noctvrna",
@@ -1534,7 +1565,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Despedimos el verano en el Teatro Journal con una jornada para el urbano, entre versos dentro de todo el espectro rítmico.",
       "bandas": [
         "Flow Mila",
         "Violenta Esperanza",
@@ -1572,7 +1603,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "[[Basura Moderna]] y [[Colectivo Atómiko]] se juntan en Valparaíso para una tarde larga con siete proyectos en vivo dandole el microfono a las nuevas generaciones.",
       "bandas": [
         "Enero",
         "El Mejor de los Camilos",
@@ -1752,7 +1783,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Primera fecha del 2025, en donde junto a [[Genérico Producciones]] recibimos a [[Heartgaze]] desde santiago y a [[Fco. Chandía]] desde Estados Unidos.",
       "bandas": [
         "Heartgaze",
         "Fco. Chandía",
@@ -1786,7 +1817,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "La última fecha del 2024: una noche para despedir el año arriba del escenario y abajo, en el mosh.",
       "bandas": [
         "Flores",
         "Calcopiritas",
@@ -1884,7 +1915,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Una fecha que reunió a 4 sellos y colectivos del under nacional para un encuentro de música, cada entidad llevo a una banda representativa suya para musicalizar una jornada acompañada por un showcase acústico en un escenario exterior.",
       "bandas": [
         "Yambo",
         "Rosa Moribunda",
@@ -1917,7 +1948,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Desenchufamos todo por una tarde: seis proyectos en su versión más íntima, a guitarra y voz, para escuchar las canciones desde adentro.",
       "bandas": [
         "itamaldita",
         "Chico Eléctrico",
@@ -1957,7 +1988,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Cuatro proyectos se toman la Cervecería Húsar de La Calera, en una noche de cerveza artesanal y rock hasta horas indecentes.",
       "bandas": [
         "Éfira",
         "Seba & El Monstruo",
@@ -1994,7 +2025,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "[[Flores]] acompaña a la legendaria banda [[Fother Muckers]] en el escenario en una fecha organizada junto a [[Maldito Sello]].",
       "bandas": [
         "Fother Muckers",
         "Flores"
@@ -2025,7 +2056,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Un verano brat en pleno invierno: bandas en vivo y un cierre con DJ set para bailar hasta que la terraza dijera basta.",
       "bandas": [
         "Rocky Rambo",
         "Rosita Pelua",
@@ -2059,7 +2090,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Seis bandas para recibir el otoño en [[La Morada]], en un viaje por sonidos bien distintos entre sí.",
       "bandas": [
         "Frucola Frappé",
         "Fórmula Rosa",
@@ -2141,7 +2172,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Tocata solidaria en Bar La Morada que reunió a [[Cristóbal Briceño]] con proyectos de la región, donde se recaudaron más de 300 mil pesos que fueron donados a distintas causas benéficas en función del incendio ocurrido hace poco en nuestra región.",
       "bandas": [
         "Cristóbal Briceño",
         "El Mejor de los Camilos",
@@ -2177,7 +2208,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Despedimos el 2023 en [[El Vagón Multiespacio]], el lugar que vio nacer al colectivo, con seis bandas de la casa.",
       "bandas": [
         "Agonía",
         "Bastián Faisán",
@@ -2217,7 +2248,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Noche de Halloween junto a [[Sello Invisible]], con seis bandas para asustar al puerto y un concurso de disfrazes con cassettes, comics y merch de premio al más terrorifico de los asistentes.",
       "bandas": [
         "Columpios al Suelo",
         "El Significado de las Flores",
@@ -2252,7 +2283,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Una noche dedicada al rock progresivo en El Vagón, con la participación de [[Cholo Visceral]] desde Perú.",
       "bandas": [
         "La Divina Visitante",
         "Travis Moreno",
@@ -2290,7 +2321,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Como la luz que cambia según desde dónde se mire, una tarde que fue mudando de color con cada banda que subía al escenario, armada junto al apañe de [[Sello Invisible]].",
       "bandas": [
         "Diego Rañileo",
         "Las Fuerzas Básicas",
@@ -2325,7 +2356,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Mientras el resto del país se iba a las fondas, armamos nuestra propia celebración dieciochera: sin cueca obligatoria, sin chicha de dudosa procedencia y con el volumen al máximo.",
       "bandas": [
         "itamaldita",
         "Transparente",
@@ -2360,7 +2391,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Una tarde inolvidable en Valparaíso, con seis bandas para entrar en calor frente al frío de la costa en pleno invierno porteño, se bailó a más no poder junto a la vaguada costera.",
       "bandas": [
         "Transparente",
         "Sabales",
@@ -2400,7 +2431,7 @@
           "url": ""
         }
       ],
-      "descripcion": "",
+      "descripcion": "Vuelta a La Calera con ocho proyectos que de día nos iluminaron con soft rock y blues, y de noche nos sumaron en las tinieblas del metal, prog y cumbia, en lo que fue una jornada larga gestada junto a nuestros amigos de [[Vincularte]].",
       "bandas": [
         "Quazarax",
         "La Divina Visitante",
@@ -2437,7 +2468,7 @@
         }
       ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "El colectivo cruza a la capital por primera vez de forma oficial para lanzarse con un Manducazo lleno de proyectos de punta de lanza.",
       "bandas": [
         "Flores",
         "Centella",

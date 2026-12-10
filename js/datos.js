@@ -12,7 +12,9 @@ window.datosListos = (async () => {
   const lista = (tocatas.tocatas || []).filter(t => t && t.titulo && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || ""));
   for (const t of lista) t.id = t.id || idDesde(t.fecha, t.titulo);
   return {
-    tocatas: lista,
+    // Las tocatas «simuladas» solo existen para probar la cartelera: no entran al archivo.
+    tocatas: lista.filter(t => !t.simulada),
+    cartelera: lista,
     afichistas: afichistas.afichistas || [],
     radio,
     editorial,

@@ -406,3 +406,11 @@
 .figura-afiche .barajar { display: block; width: 100%; margin-top: 0; padding: 10px 14px; border: 0; border-top: 1px dashed #3a3a3a; background: #050505; color: var(--acido); font: 700 .8rem/1.2 var(--mono); text-align: left; cursor: pointer; }
 .figura-afiche .barajar:hover, .figura-afiche .barajar:focus-visible { background: var(--acido); color: #000; }
 @media (prefers-reduced-motion: reduce) { .mazo-afiches > .afiche-completo { transition: none; } }
+
+/* Cartelera (5.3): la fila completa de una próxima fecha lleva a la ticketera. */
+.ticket-clic { cursor: pointer; }
+.ticket-clic:hover .mini-cartelera img { filter: drop-shadow(-3px 0 var(--cian)) drop-shadow(3px 0 var(--magenta)); }
+.ticket-clic:hover { outline: 2px solid var(--rojo); outline-offset: 2px; }
+.ticket-clic:has(.enlace-ticket:focus-visible) { outline: 3px solid var(--acido); outline-offset: 2px; }
+.ticket .sello-proxima { z-index: 2; pointer-events: none; }
+.boton.deshabilitado { opacity: .55; cursor: not-allowed; filter: grayscale(.6); }
