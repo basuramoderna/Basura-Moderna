@@ -95,9 +95,15 @@ function visorDeImagen(origen, alt, rotulo, pie = "", miniatura = "") {
 function creditoAfiche(evento, afichistas) {
   const pie = nodo("figcaption", "credito-afiche");
   pie.append(nodo("strong", "", "Afiche por " + evento.afichista));
-  const ficha = afichistas.find(a => normalizar(a.nombre) === normalizar(evento.afichista));
-  for (const red of ficha?.redes || []) {
-    if (urlExterna(red.url)) pie.append(externo(red.red || "Perfil", red.url));
+  // Varios afichistas se escriben separados por " y " o comas.
+  const nombres = evento.afichista.split(/\s*,\s*|\s+y\s+/).filter(Boolean);
+  for (const nombre of nombres) {
+    const ficha = afichistas.find(a => normalizar(a.nombre) === normalizar(nombre));
+    const alias = (nombre.match(/"([^"]+)"/) || [, nombre.split(" ")[0]])[1];
+    for (const red of ficha?.redes || []) {
+      const rotulo = (red.red || "Perfil") + (nombres.length > 1 ? " (" + alias + ")" : "");
+      if (urlExterna(red.url)) pie.append(externo(rotulo, red.url));
+    }
   }
   return pie;
 }

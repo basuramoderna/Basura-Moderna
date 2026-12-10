@@ -83,6 +83,42 @@
           "url": "https://www.instagram.com/ceeridwen/"
         }
       ]
+    },
+    {
+      "nombre": "Martín \"Alicate\" Ossandón",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/alicatekun/"
+        }
+      ]
+    },
+    {
+      "nombre": "Luca Fabiano",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/afichescool/"
+        }
+      ]
+    },
+    {
+      "nombre": "Francisca \"Reinadelcachureo\" Lombardo",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/reinadelcachureo/"
+        }
+      ]
+    },
+    {
+      "nombre": "Qaylla Citlali",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/qaylla_citlali/"
+        }
+      ]
     }
   ]
 }
