@@ -395,3 +395,14 @@
   .rotaciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .transmisiones-lista li { flex-direction: column; align-items: flex-start; }
 }
+
+/* Mazo de afiches (5.3): afiche principal + imágenes adicionales apiladas como cartas. */
+.mazo-afiches { display: grid; }
+.mazo-afiches > .afiche-completo { grid-area: 1 / 1; transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s; transform-origin: 50% 100%; }
+.mazo-afiches.con-cartas { padding: 0 14px 12px 0; }
+.mazo-afiches > [data-pos="1"] { transform: translate(10px, 8px) rotate(3deg); filter: brightness(.55); pointer-events: none; }
+.mazo-afiches > [data-pos="2"] { transform: translate(16px, 14px) rotate(-2deg); filter: brightness(.4); pointer-events: none; }
+.mazo-afiches > [data-pos="3"] { transform: translate(20px, 18px) rotate(5deg); filter: brightness(.3); pointer-events: none; }
+.figura-afiche .barajar { display: block; width: 100%; margin-top: 0; padding: 10px 14px; border: 0; border-top: 1px dashed #3a3a3a; background: #050505; color: var(--acido); font: 700 .8rem/1.2 var(--mono); text-align: left; cursor: pointer; }
+.figura-afiche .barajar:hover, .figura-afiche .barajar:focus-visible { background: var(--acido); color: #000; }
+@media (prefers-reduced-motion: reduce) { .mazo-afiches > .afiche-completo { transition: none; } }

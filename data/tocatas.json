@@ -4,25 +4,38 @@
       "id": "2026-12-05-hasta-nunca-flores",
       "titulo": "Hasta nunca Flores",
       "fecha": "2026-12-05",
-      "hora": "",
+      "hora": "19:00",
       "sala": "Centro Cultural La Calera",
       "direccion": "",
       "ciudad": "La Calera",
       "organiza": [
         {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
+          "nombre": "Flores",
+          "url": ""
         }
       ],
-      "colabora": [],
-      "descripcion": "Gira de despedida de Flores. En La Calera presentan en vivo el disco «Sabiduría Pop».",
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Centro Cultural La Calera",
+          "url": ""
+        },
+        {
+          "nombre": "Municipalidad de La Calera",
+          "url": ""
+        }
+      ],
+      "descripcion": "Primera fecha de la gira de despedida de [[Flores]], que presentó en vivo su nuevo y último disco, [[Sabiduría Pop]], con entrada liberada en la perfect city.",
       "bandas": [
         "Flores"
       ],
       "otrasFechas": [
         {
           "fecha": "2026-12-19",
-          "sala": "Caja Acústica",
+          "sala": "Cajacústica",
           "ciudad": "Santiago"
         },
         {
@@ -32,13 +45,131 @@
         }
       ],
       "entrada": "",
-      "afiche": "assets/afiches/2026-12-05-hasta-nunca-flores.webp",
-      "mini": "assets/afiches/2026-12-05-hasta-nunca-flores-mini.webp",
-      "medio": "assets/afiches/2026-12-05-hasta-nunca-flores-medio.webp",
-      "alt": "",
+      "afiche": "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera.webp",
+      "mini": "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera-mini.webp",
+      "medio": "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera-medio.webp",
+      "adicionales": [
+        {
+          "src": "assets/afiches/2026-12-05-hasta-nunca-flores.webp",
+          "medio": "assets/afiches/2026-12-05-hasta-nunca-flores-medio.webp",
+          "mini": "assets/afiches/2026-12-05-hasta-nunca-flores-mini.webp",
+          "alt": "Afiche de la gira de despedida de Flores.",
+          "titulo": "Afiche de la gira"
+        }
+      ],
+      "alt": "Afiche ilustrado de «¡Hasta nunca Flores!»: un cajero automático y lápidas cubiertos de flores en un cementerio, con el lanzamiento del disco «Sabiduría Pop».",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "fotos": [],
+      "fotos": [
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/01-dsc1430.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/01-dsc1430-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Flores en el escenario del Centro Cultural La Calera, con billetes gigantes de dos mil pesos como escenografía."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/02-dsc1194.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/02-dsc1194-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Toda la banda tocando bajo luz azul y humo."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/03-dsc1187.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/03-dsc1187-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Voz de Flores cantando sola bajo un foco."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/04-dsc1442.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/04-dsc1442-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Cantante de pelo rojo con guitarra, iluminada por un foco."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/05-dsc1531.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/05-dsc1531-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Cantante de pelo rojo cantando con guitarra bajo luz azul."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/06-dsc1264.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/06-dsc1264-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Guitarrista de pelo rojo frente al micrófono, entre humo."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/07-dsc1223.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/07-dsc1223-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Guitarrista inclinada sobre su guitarra, con el pelo cubriéndole la cara."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/08-dsc1300.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/08-dsc1300-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Guitarra y batería bajo luz morada."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/09-dsc1278.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/09-dsc1278-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Bajista con sombrero y lentes de color tocando un bajo blanco."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/10-dsc1344.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/10-dsc1344-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Bajista entre humo azul."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/11-dsc1382.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/11-dsc1382-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Flautista tocando frente al micrófono."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/12-dsc1256.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/12-dsc1256-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Baterista de perfil con polera de Flores."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/13-dsc1410.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/13-dsc1410-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Baterista golpeando los platillos bajo luz rosada."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/14-dsc1486.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/14-dsc1486-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Guitarrista de pelo fucsia con guitarra naranja."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/15-dsc1524.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/15-dsc1524-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Guitarrista de pelo fucsia junto a los amplificadores."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/16-dsc1479.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/16-dsc1479-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Guitarrista tocando bajo luz morada."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/17-dsc1503.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/17-dsc1503-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Tecladista con lentes frente al sintetizador, entre humo."
+        },
+        {
+          "src": "assets/fotos/2026-12-05-hasta-nunca-flores/18-dsc1547.webp",
+          "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/18-dsc1547-mini.webp",
+          "autor": "Paula \"Malito\" Peña",
+          "alt": "Tecladista revisando sus partituras bajo luz violeta."
+        }
+      ],
       "visibleCartelera": true
     },
     {
