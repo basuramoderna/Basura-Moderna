@@ -160,7 +160,7 @@
   .logros-cabeza canvas { width: 64px; height: 64px; }
   .contador-numero { font-size: 34px; }
   .borrar-logros { min-height: 40px; }
-  .logro-info {
+  .logro-info, .lista-logros .logro .logro-info {
     position: fixed;
     left: 10px;
     right: 10px;

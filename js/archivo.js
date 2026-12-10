@@ -145,7 +145,8 @@ function iniciarFicha(tocatas, afichistas) {
     completo.target = "_blank";
     completo.rel = "noopener";
     completo.setAttribute("aria-label", "Ver el afiche de " + evento.titulo + " completo, en una pestaña nueva");
-    completo.append(imagen(evento.afiche, evento.alt || "Afiche de " + evento.titulo));
+    // En la ficha se muestra la versión mediana (más liviana); el original se abre al hacer clic.
+    completo.append(imagen(evento.medio || evento.afiche, evento.alt || "Afiche de " + evento.titulo));
     figura.append(completo);
     if (evento.afichista) figura.append(creditoAfiche(evento, afichistas));
     figura.append(nodo("p", "pista-afiche", "Haz clic en el afiche para verlo completo."));

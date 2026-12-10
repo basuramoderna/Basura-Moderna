@@ -235,7 +235,15 @@ main > .seccion + .seccion::before {
 .borrar-logros { margin-left: auto; align-self: flex-end; padding: 6px 10px; border: 1px solid #5b5954; background: #0b0b0b; color: #9d9a92; font: 700 .75rem/1 var(--mono); }
 .borrar-logros:hover, .borrar-logros:focus-visible { color: #fff; border-color: var(--rojo); }
 
-.lista-logros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 16px 12px; }
+.lista-logros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px 8px; }
+/* Filas de 12 (6 en pantallas angostas): la pista de las medallas de los bordes se alinea hacia adentro. */
+.logro:nth-child(12n + 1) .logro-info, .logro:nth-child(12n + 2) .logro-info { left: 0; transform: none; }
+.logro:nth-child(12n) .logro-info, .logro:nth-child(12n + 11) .logro-info { left: auto; right: 0; transform: none; }
+@media (max-width: 1000px) {
+  .lista-logros { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .logro:nth-child(6n + 1) .logro-info { left: 0; right: auto; transform: none; }
+  .logro:nth-child(6n) .logro-info { left: auto; right: 0; transform: none; }
+}
 .logro { position: relative; }
 .logro-medalla { display: block; width: 100%; aspect-ratio: 1; padding: 6px; border: 0; background: none; transition: transform .1s; }
 .logro-medalla svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(3px 4px 0 #000); }
@@ -302,7 +310,7 @@ main > .seccion + .seccion::before {
   .cinta-diagonal { top: 22px; right: -150px; width: 420px; font-size: 10px; padding: 4px 0 3px; }
   .cd-ps2 { width: 56px; height: 56px; }
   .pantalla-fm h3 { padding-right: 60px; }
-  .lista-logros { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 6px; }
+  .lista-logros { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 4px; }
   .borrar-logros { margin-left: 0; }
   main > .seccion + .seccion::before { height: 26px; margin-bottom: 26px; }
 }
@@ -320,3 +328,37 @@ main > .seccion + .seccion::before {
 .cromo-costados { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .cromo-costados .estrella-cromo { opacity: .9; }
 @media (max-width: 1099px) { .cromo-costados { display: none; } }
+
+/* ==========================================================================
+   Logros secretos (5.2)
+   ========================================================================== */
+/* OBEDIENCIA: la alerta que pide un clic */
+.hud-alerta.pidiendo { pointer-events: auto; cursor: pointer; }
+.hud-alerta.pidiendo:hover { background: var(--acido); color: #000; }
+/* EL DIABLO EN LOS DETALLES: la estrella en espejo gira al revés */
+.capa-estrellas .estrella-contraria { transform: translate(-50%, -50%) scaleX(-1); pointer-events: auto; cursor: pointer; }
+/* BIPOLARIDAD: la rata del inicio cambia de color */
+.rata-tocable { cursor: pointer; }
+.raton-portada { transition: filter .25s; }
+/* ÉSTER EX: huevos de cromo escondidos */
+.huevo-cromo { position: absolute; z-index: 5; width: 20px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; opacity: .78; transform: rotate(var(--giro, 0deg)); transition: transform .15s, opacity .15s; }
+.huevo-cromo svg { display: block; width: 100%; height: 100%; }
+.huevo-cromo:hover, .huevo-cromo:focus-visible { opacity: 1; transform: rotate(var(--giro, 0deg)) scale(1.2); }
+.huevo-cromo.encontrado { transform: translateY(-30px) scale(1.6); opacity: 0; transition: transform .5s, opacity .5s; }
+.aviso-huevos { position: fixed; left: 50%; top: 18px; z-index: 96; transform: translateX(-50%); padding: 6px 12px; background: #0b0b0b; border: 2px solid #9aa6b4; box-shadow: 3px 3px 0 var(--rojo); color: #e8edf3; font: 16px/1 var(--pixel); pointer-events: none; }
+/* CONTROL DE PLAGAS: la ratita que cruza la pantalla */
+.ratita { position: fixed; left: -80px; bottom: 10px; z-index: 60; width: 58px; height: 29px; padding: 0; border: 0; background: none; cursor: crosshair; }
+.ratita svg { display: block; width: 100%; height: 100%; }
+.ratita.corriendo { animation: ratita-cruza 5.5s linear forwards; }
+.ratita.corriendo svg { animation: ratita-trote .18s steps(2) infinite; }
+@keyframes ratita-cruza { from { left: -80px; } to { left: calc(100vw + 20px); } }
+@keyframes ratita-trote { 50% { transform: translateY(-2px) rotate(-3deg); } }
+.ratita.aplastada { animation: none; cursor: default; }
+.ratita.aplastada svg { transform: scaleY(.25) scaleX(1.25); transform-origin: bottom; filter: saturate(.4); transition: transform .08s; }
+.ratita.asomada { left: -26px; }
+@media (max-width: 760px) {
+  .ratita { bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .huevo-cromo, .huevo-cromo.encontrado { transition: none; }
+}
