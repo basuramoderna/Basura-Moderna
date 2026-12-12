@@ -1,4 +1,4 @@
-# Basura Moderna — versión 6.6
+# Basura Moderna — versión 6.7
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -185,6 +185,14 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 6.6
+
+- Arreglo: una llave sin cerrar en `css/capa-punk.css` (desde la 6.5) dejaba sin estilo todo lo que venía después en pantallas de más de 960 px, entre eso el cartel de artistas.
+- Artistas rediseñado: buscador en ventana como el de Tocatas (con «Limpiar»), cabecera de cartel («Colectivo Basura Moderna presenta · El circuito»), cintas e imperdible, rótulo por región con su número de artistas, créditos de afiches y fotos como timbre, y talón de entrada al pie.
+- 12 logros nuevos, una fila completa (48 en total; DEAD GOD sigue siendo el último): ¿Y dónde queda eso?, Gira anticentralista, Conocedor de baños, Alcanzó a pasar, Groupie, Manager sin sueldo, Cabeza de cartel, No al centralismo, Boca a boca, Los sigo desde el principio, Hazlo tú mismx y Habla, Basura.
+- El mapa avisa a los logros con los eventos `bm:local` y `bm:zona`.
+- Número de versión de CSS y JS: `?v=6.7`.
 
 ## Cambios respecto a la 6.5
 

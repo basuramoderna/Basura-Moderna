@@ -167,6 +167,7 @@ async function iniciarMapaCircuito(tocatas) {
         marcas.forEach(m => m.marca.getElement()?.classList.remove("elegido"));
         marca.getElement()?.classList.add("elegido");
         pintarPanel(panel, local);
+        document.dispatchEvent(new CustomEvent("bm:local", { detail: { sigla: local.sigla || local.nombre, total: locales.length } }));
         if (enCelular.matches) panel.scrollIntoView({ behavior: movimientoReducido.matches ? "auto" : "smooth", block: "start" });
       });
       marca.on("keypress", e => { if (e.originalEvent.key === "Enter") marca.fire("click"); });
@@ -193,7 +194,10 @@ async function iniciarMapaCircuito(tocatas) {
     boton.type = "button";
     boton.dataset.zona = zona;
     boton.append(nodo("span", "codigo-ciudad", codigoZona(zona) + " "), zona, nodo("small", "", " " + cuenta(zona)));
-    boton.addEventListener("click", () => elegir(zona));
+    boton.addEventListener("click", () => {
+      elegir(zona);
+      document.dispatchEvent(new CustomEvent("bm:zona", { detail: { zona, total: zonas.length } }));
+    });
     selector.append(boton);
   }
   if (zonas.length) elegir(zonas[0]);
