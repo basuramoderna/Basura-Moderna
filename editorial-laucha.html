@@ -34,18 +34,18 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/estilos.css?v=7.3">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=7.3">
-    <link rel="stylesheet" href="css/capa-punk.css?v=7.3">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=7.3">
+    <link rel="stylesheet" href="css/estilos.css?v=7.4">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=7.4">
+    <link rel="stylesheet" href="css/capa-punk.css?v=7.4">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=7.4">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=7.3" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=7.3" defer></script>
-    <script src="js/comun.js?v=7.3" defer></script>
-    <script src="js/editorial.js?v=7.3" defer></script>
-    <script src="js/fanzine.js?v=7.3" defer></script>
-    <script src="js/y2k.js?v=7.3" defer></script>
-    <script src="js/ps2.js?v=7.3" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=7.4" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=7.4" defer></script>
+    <script src="js/comun.js?v=7.4" defer></script>
+    <script src="js/editorial.js?v=7.4" defer></script>
+    <script src="js/fanzine.js?v=7.4" defer></script>
+    <script src="js/y2k.js?v=7.4" defer></script>
+    <script src="js/ps2.js?v=7.4" defer></script>
   </head>
   <body class="pagina-editorial">
     <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -68,7 +68,6 @@
           <p class="rotulo"><span class="estrella" aria-hidden="true"></span> Editorial</p>
           <h1 class="titulo-marca"><img src="assets/marcas/laucha-letras-blanco.webp" alt="Laucha"></h1>
         </div>
-        <p class="descripcion-banner">El brazo de papel de Basura Moderna. Un espacio para publicar material original en formas gráficas tangibles, editadas y construidas por nosotrxs, traídas a ti mediante las mesas de cada tocata a la que podemos llegar.</p>
         <div class="banner-arte collage collage-laucha" aria-hidden="true">
           <div class="plancha">
             <span class="polvo"></span>
@@ -87,27 +86,28 @@
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <section class="ancho seccion" id="mesa" aria-labelledby="titulo-sobre">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-sobre">SOBRE LAUCHA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="sobre-laucha">
-          <figure id="sobre-imagenes" class="sobre-imagenes"></figure>
-          <div id="sobre-texto" class="sobre-texto"></div>
+      <div class="ancho seccion intro-pagina">
+        <div class="ventana ventana-manifiesto ventana-intro">
+          <div class="ventana-barra"><span>EDITORIAL_LAUCHA.TXT</span></div>
+          <div class="ventana-cuerpo">
+            <div class="manifiesto-texto"><p>El brazo de papel de Basura Moderna. Un espacio para publicar material original en formas gráficas tangibles, editadas y construidas por nosotrxs, traídas a ti mediante las mesas de cada tocata a la que podemos llegar.</p></div>
+          </div>
         </div>
-      </section>
-      <section class="ancho seccion" id="catalogo" aria-labelledby="titulo-catalogo" hidden>
-        <div class="titular titular-obra titular-secundario"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-catalogo">SOBRE LA MESA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div id="publicaciones" class="publicaciones"></div>
-      </section>
+      </div>
       <section class="ancho seccion" id="ejemplo" aria-labelledby="titulo-ejemplo">
-        <div class="titular titular-obra titular-secundario"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-ejemplo">FANZINE DE EJEMPLO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-ejemplo">LO MÁS NUEVO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div id="fanzine-ejemplo" class="publicaciones"></div>
       </section>
       <section class="ancho seccion" id="habla-basura" aria-labelledby="titulo-habla">
-        <div class="titular titular-obra titular-secundario"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-habla">HABLA BASURA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-habla">HABLA BASURA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div class="ventana">
           <div class="ventana-barra"><span>habla_basura.txt</span></div>
           <div class="ventana-cuerpo" id="habla-contenido"></div>
         </div>
+      </section>
+      <section class="ancho seccion" id="muestrario" aria-labelledby="titulo-muestrario">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-muestrario">MUESTRARIO VIRTUAL</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div id="publicaciones" class="publicaciones"></div>
       </section>
       <section class="ancho seccion" id="haz-tu-fanzine" aria-labelledby="titulo-taller">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-taller">HAZ TU FANZINE</h2><span class="cinta-titulo" aria-hidden="true"></span></div>

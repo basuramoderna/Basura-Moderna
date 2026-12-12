@@ -635,21 +635,6 @@ html, body { overflow-x: clip; }
 .titular-secundario .caja-titulo { max-width: 100%; padding: 0; background: none; border: 0; box-shadow: none; font-size: clamp(1rem, 1.7vw, 1.55rem); }
 .titular-secundario .caja-titulo::before { content: "✶"; margin-right: .5em; color: var(--rojo); font: 1.1em/1 var(--display); vertical-align: middle; }
 
-/* Tocatas: anclas a las tres partes de la página, pegadas bajo el menú */
-.anclas-pagina { position: sticky; top: 52px; z-index: 11; display: flex; justify-content: center; gap: 0; width: max-content; max-width: calc(100% - 32px); margin: 18px auto 0; border: 2px solid #0b0b0b; background: #0b0b0b; box-shadow: 4px 4px 0 var(--rojo); }
-.anclas-pagina a { display: flex; align-items: center; gap: 8px; padding: 8px 18px 7px; background: linear-gradient(#fff, #e6e5df); color: #0b0b0b; font: 400 20px/1 var(--pixel); text-transform: uppercase; text-decoration: none; letter-spacing: .02em; }
-.anclas-pagina a + a { border-left: 2px solid #0b0b0b; }
-.anclas-pagina a span { font: 400 .8rem/1 var(--pixel); color: var(--rojo); }
-.anclas-pagina a:is(:hover, :focus-visible) { background: var(--acido); }
-.anclas-pagina a.aqui { background: #0b0b0b; color: var(--acido); }
-.anclas-pagina a.aqui span { color: var(--acido); }
-.pagina-colectivo main > .seccion { scroll-margin-top: 110px; }
-@media (max-width: 760px) {
-  .anclas-pagina { top: 0; margin-top: 12px; }
-  .anclas-pagina a { padding: 9px 12px; font-size: .86rem; }
-  .pagina-colectivo main > .seccion { scroll-margin-top: 58px; }
-}
-
 /* Archivo: año, cantidad y cinta; el botón «Contraer» / «Expandir», chico, al lado derecho */
 .plegar-anio { order: 3; flex: none; padding: 4px 8px 3px; border: 1px solid #0b0b0b; background: linear-gradient(#fff, #dcdcd6); color: #0b0b0b; font: 400 15px/1 var(--pixel); cursor: pointer; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 2px 2px 0 var(--rojo); }
 .plegar-anio b { font-weight: 400; }
@@ -668,3 +653,23 @@ audio:focus-visible { outline: 3px solid var(--acido); outline-offset: 3px; }
 .logro-info small, .logro-como, .afiche-pie .meta, .ticket-acciones .boton-calendario,
 .ticket .meta, .portal-txt p, .contacto-enlace span, .borrar-logros, .filtros label, .rotulo-creditos, .pie-interior p,
 .pista-afiche, .datos dt, .rotulo-artista, .fila-tocata-artista span, .sello-info, .plataforma, .enlace-linea, .equipo .meta { font-size: .8125rem !important; }
+
+/* ==========================================================================
+   Versión 7.4: banners más altos con el logo grande, textos del banner en su
+   ventana .TXT, mapa debajo de las barras y barra de anclas que baja
+   ========================================================================== */
+@media (min-width: 621px) {
+  :root { --alto-banner: clamp(520px, 72vh, 720px); }
+  .interior-cab { grid-template-rows: 1fr; grid-template-areas: "nombre dibujo"; align-content: stretch; }
+  .nombre-banner { align-self: center; }
+  .cab-seccion .titulo-marca img { width: min(100%, 860px); max-height: 22rem; }
+  .banner-arte { align-self: center; width: min(100%, 720px); }
+}
+/* El texto que antes iba bajo el título del banner ahora es una ventana, antes del primer subtítulo */
+.intro-pagina { padding-bottom: 0; }
+.ventana-intro { max-width: 55rem; margin-inline: auto; }
+/* Leaflet trae sus capas con z-index altos: se quedan dentro del marco y no tapan las barras */
+.marco-mapa { isolation: isolate; z-index: 0; }
+/* Con la barra de anclas visible, los saltos dejan espacio para las dos barras */
+main .seccion { scroll-margin-top: 104px; }
+@media (max-width: 760px) { main .seccion { scroll-margin-top: 58px; } }

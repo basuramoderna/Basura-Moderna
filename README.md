@@ -1,4 +1,4 @@
-# Basura Moderna — versión 7.3
+# Basura Moderna — versión 7.4
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -171,7 +171,7 @@ El panel sigue funcionando igual con dominio propio, porque edita el repositorio
 
 ## Fuentes y licencias
 
-Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu), Jersey 15 (SIL Open Font License, `jersey15-OFL.txt`; es la letra pixel de la interfaz desde la 7.3) y Basura Pixel, una fuente original creada para el colectivo (queda en los íconos de las medallas).
+Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu), DotGothic16 (SIL Open Font License, `dotgothic16-OFL.txt`; desde la 7.4 es la letra de la interfaz, en una versión engrosada hecha para el sitio: `dotgothic16-gruesa.woff`) y Basura Pixel, una fuente original creada para el colectivo (va en la marquesina y en los íconos de las medallas).
 
 ## Warén FM
 
@@ -199,6 +199,19 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 7.3
+
+- **Tipografía:** la interfaz pasa a **DotGothic16** engrosada (cada glifo se duplica un poquito a la derecha, el efecto «+1 px»). La marquesina vuelve a **Basura Pixel**, más chica. Jersey 15 sale del sitio.
+- **Barra de arriba:** dice **BM//OS** y muestra la fecha antes de la hora (por ejemplo «sáb 12.12 04:14»).
+- El **buscador** mide exactamente lo mismo que los botones del menú (36 px).
+- **Arranque:** vuelve la letra anterior y dice **BASURA MODERNA**; la barra de título dice BM//OS.
+- **Mapa:** ya no se monta sobre las barras de arriba al bajar.
+- **Barra de anclas** en todas las páginas con subtítulos: cuando el menú queda pegado arriba (el banner salió de la pantalla), baja una barra clara con un botón por subtítulo, alineados a la derecha; el de la parte que se está viendo va en rojo. En el celular aparece arriba. Reemplaza a las anclas fijas de Tocatas.
+- **Banners** más altos, con el logo de cada sección y su dibujo más grandes. El texto que iba bajo el título ahora es una ventana antes del primer subtítulo: **BASURA_EN_VIVO.TXT**, **EDITORIAL_LAUCHA.TXT** y **66.6WAREN_FM.TXT**, con minimizar. En el inicio se quitó «Colectivo artístico de la región de Valparaíso».
+- **Editorial Laucha:** EDITORIAL_LAUCHA.TXT reemplaza a «Sobre Laucha». El orden queda: **Lo más nuevo** (el fanzine de ejemplo), **Habla Basura**, **Muestrario virtual** (por ahora el mismo fanzine de ejemplo; cuando `data/editorial.json` tenga `"mostrar": true` y publicaciones, se ven esas) y **Haz tu fanzine**.
+- Todos los títulos de sección vuelven a tener **cinta de obra** (Contáctanos, Logros, Habla Basura, Warén XM, En rotación y Lo más nuevo la habían perdido).
+- Número de versión de CSS y JS: `?v=7.4`.
 
 ## Cambios respecto a la 7.2
 

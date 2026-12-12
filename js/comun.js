@@ -135,20 +135,6 @@ const movimientoReducido = (() => {
   };
 })();
 
-// Anclas de página (Tocatas: Mapa · Archivo · Artistas): marca la parte que se está viendo.
-function iniciarAnclas() {
-  const anclas = [...document.querySelectorAll(".anclas-pagina a")];
-  if (!anclas.length || !("IntersectionObserver" in window)) return;
-  const visibles = new Map();
-  const observador = new IntersectionObserver(entradas => {
-    entradas.forEach(e => visibles.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
-    let mejor = null;
-    for (const a of anclas) { const id = a.hash.slice(1); if ((visibles.get(id) || 0) > 0 && !mejor) mejor = a; }
-    anclas.forEach(a => { a.classList.toggle("aqui", a === mejor); if (a === mejor) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
-  }, { rootMargin: "-120px 0px -55% 0px", threshold: [0, .01] });
-  anclas.forEach(a => { const destino = document.getElementById(a.hash.slice(1)); if (destino) observador.observe(destino); });
-}
-
 // Botón «Movimiento: sí / no» junto al de sonido, en la fila de botones del pie.
 function iniciarBotonMovimiento() {
   const boton = nodo("button", "boton-sonido boton-movimiento");
@@ -734,7 +720,6 @@ document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();
 sonido.iniciar();
 iniciarBotonMovimiento();
-iniciarAnclas();
 window.datosListos.then(datos => {
   iniciarFondo(datos.sitio.canales);
   setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página

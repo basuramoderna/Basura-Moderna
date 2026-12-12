@@ -122,10 +122,11 @@ window.datosListos.then(({ editorial }) => {
   const muestra = document.getElementById("fanzine-ejemplo");
   if (muestra && editorial.ejemplo) muestra.append(montarPublicacion(editorial.ejemplo));
   montarHablaBasura(editorial.hablaBasura);
-  const catalogo = document.getElementById("catalogo");
-  if (catalogo && editorial.mostrar && editorial.publicaciones?.length) {
-    catalogo.hidden = false;
-    const estante = document.getElementById("publicaciones");
-    editorial.publicaciones.forEach(obra => estante.append(montarPublicacion(obra)));
+  // Muestrario virtual (7.4): fanzines y libros. Mientras no haya publicaciones reales
+  // (data/editorial.json → "mostrar": true y "publicaciones"), se ve el fanzine de ejemplo.
+  const estante = document.getElementById("publicaciones");
+  if (estante) {
+    const obras = editorial.mostrar && editorial.publicaciones?.length ? editorial.publicaciones : (editorial.ejemplo ? [editorial.ejemplo] : []);
+    obras.forEach(obra => estante.append(montarPublicacion(obra)));
   }
 });
