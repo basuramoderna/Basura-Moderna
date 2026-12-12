@@ -44,7 +44,10 @@ function iniciarCartel(artistas) {
   for (const region of regiones) {
     const { musicales: musicos, visuales: graficos } = porRegion.get(region);
     const bloque = nodo("div", "bloque-region" + (region === SIN_REGION ? " sin-region" : ""));
-    bloque.append(nodo("h3", "titulo-region", region));
+    const titulo = nodo("h3", "titulo-region");
+    titulo.append(nodo("span", "", region), nodo("small", "cuantos-region", String(musicos.length + graficos.length)));
+    titulo.lastChild.title = plural(musicos.length + graficos.length, "artista", "artistas");
+    bloque.append(titulo);
     if (musicos.length) {
       const renglon = nodo("p", "renglon-cartel");
       musicos.forEach((a, i) => {
@@ -82,6 +85,7 @@ function iniciarCartel(artistas) {
       : plural(musicales.length, "artista musical", "artistas musicales") + " · " + plural(visuales.length, "artista visual", "artistas visuales");
   };
   buscador.addEventListener("input", filtrar);
+  buscador.addEventListener("reset", () => setTimeout(filtrar));
   buscador.addEventListener("submit", e => {
     e.preventDefault();
     const primero = todos.find(n => !n.classList.contains("apagado"));

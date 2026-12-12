@@ -525,38 +525,54 @@ a.panel-afiche:is(:hover, :focus-visible) { outline: 3px solid #c6ff1a; outline-
 .panel-tocatas a { color: var(--hueso); }
 .panel-coordenadas { margin: 0; font: 700 .86rem var(--mono); }
 @media (prefers-reduced-motion: reduce) { .hud-mapa-rec { animation: none; } }
-@media (max-width: 960px) { .circuito-cuerpo { grid-template-columns: 1fr; } @media (max-width: 760px) { .hud-mapa-rec, .hud-mapa-coord { display: none; } }
-/* ===== Artistas como cartel de festival (6.4) ===== */
-.buscar-cartel { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: end; margin: 1rem 0 1.4rem; }
-.buscar-cartel label { display: flex; flex-direction: column; gap: 6px; font: .74rem var(--mono); text-transform: uppercase; color: var(--ceniza); }
-.buscar-cartel input { width: min(320px, 80vw); padding: 9px 10px; background: var(--tinta); color: var(--hueso); border: 1px solid var(--borde); font: .95rem var(--mono); }
-.buscar-cartel .cuenta { margin: 0 0 8px; }
-.cartel-festival { padding: clamp(20px, 4vw, 48px) clamp(14px, 3vw, 40px); background: #e9e6dc url("../assets/decoracion/fotocopia.webp") center / 600px; color: #111; border: 3px solid #050505; box-shadow: 8px 8px 0 var(--rojo); text-align: center; }
+@media (max-width: 960px) { .circuito-cuerpo { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .hud-mapa-rec, .hud-mapa-coord { display: none; } }
+/* ===== Artistas: cartel de festival fotocopiado (6.4, rediseño 6.7) ===== */
+.filtros-cartel { grid-template-columns: minmax(0, 1fr) auto; }
+.cuenta-cartel { margin: 0 0 1.6rem; }
+.cartel-festival { position: relative; margin-top: 2.2rem; padding: clamp(26px, 4vw, 52px) clamp(14px, 3.4vw, 46px) 0; background: #e9e6dc url("../assets/decoracion/fotocopia.webp") center / 600px; color: #111; border: 3px solid #050505; box-shadow: -4px 0 0 var(--cian), 4px 0 0 var(--magenta), 10px 10px 0 var(--rojo); text-align: center; }
+/* Cintas que lo sostienen y un imperdible */
+.cartel-festival::before, .cartel-festival::after { content: ""; position: absolute; z-index: 2; top: -14px; width: 120px; height: 32px; background: url("../assets/decoracion/cinta.webp") center / 100% 100% no-repeat; pointer-events: none; }
+.cartel-festival::before { left: -26px; transform: rotate(-24deg); }
+.cartel-festival::after { right: -26px; transform: rotate(22deg); background-image: url("../assets/decoracion/cinta-amarilla.webp"); }
+.cabecera-cartel { position: relative; padding-bottom: 1.4rem; margin-bottom: 1.8rem; border-bottom: 6px double #050505; }
+.cabecera-cartel::after { content: ""; position: absolute; right: 4%; top: -8px; width: 82px; height: 48px; background: url("../assets/decoracion/imperdible.webp") center / contain no-repeat; transform: rotate(18deg); pointer-events: none; }
+.presenta-cartel { margin: 0; font: 400 clamp(.72rem, 1.2vw, .86rem) "Basura Pixel", var(--mono); text-transform: uppercase; letter-spacing: .2em; color: #8a1a14; }
+.titulo-cartel { margin: .1em 0 .12em; font: italic 900 clamp(2.8rem, 9vw, 7rem)/.88 var(--display); text-transform: uppercase; letter-spacing: -.06em; color: #050505; text-shadow: -4px 0 var(--cian), 4px 0 var(--magenta), 6px 6px 0 var(--rojo); }
+.bajada-cartel { display: inline-block; margin: 0; padding: 5px 14px; background: #050505; color: var(--hueso); font: 700 clamp(.72rem, 1.3vw, .9rem) var(--mono); text-transform: uppercase; letter-spacing: .08em; transform: rotate(-1deg); }
+.bajada-cartel span { color: var(--rojo); }
+/* Cada región: rótulo de cinta negra entre dos líneas, con el número de artistas */
+.bloque-region + .bloque-region { margin-top: 2em; }
+.titulo-region { display: flex; align-items: center; gap: 14px; margin: 0 0 .9em; font: 400 clamp(.82rem, 1.3vw, 1rem) "Basura Pixel", var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+.titulo-region::before, .titulo-region::after { content: ""; flex: 1; height: 0; border-top: 3px solid #050505; box-shadow: 0 4px 0 -1px rgba(0,0,0,.35); }
+.titulo-region > span { padding: 6px 12px; background: #050505; color: #c6ff1a; transform: rotate(-1.5deg); box-shadow: 3px 3px 0 var(--rojo); }
+.bloque-region:nth-child(even) .titulo-region > span { transform: rotate(1.2deg); box-shadow: -3px 3px 0 var(--rojo); }
+.cuantos-region { flex: none; display: grid; place-items: center; min-width: 34px; height: 30px; padding: 0 7px; border: 2px solid #050505; border-radius: 999px; background: var(--rojo); color: #050505; font: 700 .78rem var(--mono); transform: rotate(8deg); }
+.sin-region .titulo-region > span { background: #2b2a26; color: var(--hueso); }
+/* Nombres: grandes según cuántas veces han tocado, nunca cortados entre líneas */
 .renglon-cartel { margin: 0; line-height: 1.15; text-wrap: balance; }
-/* Tamaños parecidos: quienes más han tocado van apenas más grandes. */
-.renglon-cartel .nombre-cartel { font: 800 clamp(1rem, 1.7vw, 1.3rem)/1.35 var(--display); letter-spacing: -.01em; }
-.renglon-cartel .nombre-cartel:is(.nivel-1, .nivel-2) { font: italic 900 clamp(1.15rem, 2vw, 1.55rem)/1.3 var(--display); letter-spacing: -.03em; }
-.renglon-cartel .nombre-cartel.nivel-5 { font-weight: 700; }
-.bloque-region + .bloque-region { margin-top: 1.4em; padding-top: 1.2em; border-top: 2px dashed rgba(0,0,0,.3); }
-.titulo-region { display: inline-block; margin: 0 0 .7em; padding: 4px 10px; background: #050505; color: #c6ff1a; font: 400 .9rem "Basura Pixel", var(--mono); text-transform: uppercase; letter-spacing: .08em; transform: rotate(-1deg); box-shadow: 3px 3px 0 var(--rojo); }
-.sin-region .titulo-region { background: #2b2a26; color: var(--hueso); }
-.nombre-cartel { color: inherit; text-decoration: none; text-transform: uppercase; transition: color .1s; white-space: nowrap; }
+.nombre-cartel { display: inline-block; padding: 0 .08em; color: inherit; text-decoration: none; text-transform: uppercase; white-space: nowrap; transition: color .1s, background-color .1s, transform .1s; }
 .renglon-cartel, .creditos-region { overflow-wrap: normal; }
-.nombre-cartel:is(:hover, :focus-visible) { color: var(--rojo); text-decoration: underline; text-decoration-thickness: 3px; }
+.nombre-cartel:is(:hover, :focus-visible) { background: #050505; color: #c6ff1a; transform: rotate(-1.5deg); outline: none; box-shadow: 3px 3px 0 var(--rojo); }
 .separador-cartel { color: var(--rojo); }
-.nivel-1 .nombre-cartel { font: italic 900 clamp(2.4rem, 6vw, 5rem)/.95 var(--display); letter-spacing: -.05em; }
-.nivel-2 .nombre-cartel { font: italic 900 clamp(1.7rem, 3.8vw, 3rem)/1 var(--display); letter-spacing: -.04em; }
-.nivel-3 .nombre-cartel { font: 800 clamp(1.2rem, 2.4vw, 1.9rem)/1.1 var(--display); letter-spacing: -.02em; }
-.nivel-4 .nombre-cartel { font: 700 clamp(.98rem, 1.6vw, 1.25rem)/1.25 var(--display); }
-.nivel-5 .nombre-cartel { font: 400 clamp(.82rem, 1.2vw, .98rem)/1.5 var(--mono); }
-.nivel-5 .nombre-cartel, .nivel-5 .separador-cartel { color: #2b2a26; }
+.renglon-cartel .nombre-cartel { font: 800 clamp(1rem, 1.7vw, 1.3rem)/1.4 var(--display); letter-spacing: -.01em; }
+.renglon-cartel .nombre-cartel:is(.nivel-1, .nivel-2) { font: italic 900 clamp(1.25rem, 2.3vw, 1.8rem)/1.3 var(--display); letter-spacing: -.03em; }
+.renglon-cartel .nombre-cartel.nivel-1 { color: #050505; text-shadow: 2px 2px 0 var(--rojo); }
+.renglon-cartel .nombre-cartel.nivel-1:is(:hover, :focus-visible) { text-shadow: none; }
+.renglon-cartel .nombre-cartel.nivel-5 { font-weight: 700; color: #2b2a26; }
 .nombre-cartel.apagado { opacity: .14; }
-.creditos-visuales { margin-top: 1.6rem; display: grid; gap: 1.1rem; text-align: center; }
-.bloque-creditos h3 { margin: 0 0 .35rem; font: 400 .9rem "Basura Pixel", var(--mono); color: #c6ff1a; text-transform: uppercase; letter-spacing: .08em; }
-.nombres-creditos { margin: 0; font: 700 clamp(1rem, 1.8vw, 1.3rem)/1.4 var(--display); text-wrap: balance; }
-.nombres-creditos .nombre-cartel { text-transform: none; color: var(--hueso); }
-
-/* Afichistas y fotógrafxs al pie de cada región (6.6) */
-.creditos-region { margin: .9em 0 0; font: 700 clamp(.92rem, 1.4vw, 1.08rem)/1.5 var(--display); text-wrap: balance; }
+/* Afiches y fotos: créditos al pie de la región, como un timbre */
+.creditos-region { margin: 1.1em auto 0; max-width: 62rem; padding: 10px 14px; border: 2px dashed rgba(0,0,0,.45); background: rgba(255,255,255,.35); font: 700 clamp(.9rem, 1.4vw, 1.05rem)/1.6 var(--display); text-wrap: balance; }
 .creditos-region .nombre-cartel { text-transform: none; }
-.rotulo-creditos { font: 400 .78rem "Basura Pixel", var(--mono); text-transform: uppercase; color: #8a1a14; letter-spacing: .06em; }
+.rotulo-creditos { display: inline-block; margin-right: .5em; padding: 2px 8px; border: 2px solid #b3241c; color: #b3241c; font: 400 .74rem "Basura Pixel", var(--mono); text-transform: uppercase; letter-spacing: .08em; transform: rotate(-3deg); }
+/* Talón de entrada al pie del cartel, con perforado */
+.talon-cartel { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 2.4rem calc(-1 * clamp(14px, 3.4vw, 46px)) 0; padding: 16px 12px 14px; background: #050505; color: #c6ff1a; font: 400 clamp(.7rem, 1.2vw, .84rem) "Basura Pixel", var(--mono); text-transform: uppercase; letter-spacing: .12em; }
+.talon-cartel::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 12px; background: radial-gradient(circle, #050505 0 4px, transparent 4.5px) 0 0 / 16px 12px repeat-x; }
+.talon-cartel span + span::before { content: "✶"; margin-right: 22px; color: var(--rojo); }
+@media (max-width: 620px) {
+  .cartel-festival::before, .cartel-festival::after { width: 84px; height: 24px; top: -10px; }
+  .cabecera-cartel::after { display: none; }
+  .titulo-region { gap: 8px; }
+  .filtros-cartel { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .nombre-cartel { transition: none; } }

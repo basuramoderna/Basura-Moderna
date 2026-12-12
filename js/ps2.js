@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 6.6
+// CAPA PS2 — versión 6.7
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano, filtros de relieve y LOGROS.
 // Todo se guarda solo en el navegador de cada persona: no hay rastreo.
@@ -397,6 +397,19 @@
     { id: "marisenal", nombre: "LA MARISEÑAL", como: "Vuelve a la página en el momento justo.", texto: "Problemas de abandono aquí.", forma: "estrella", color: "magenta", icono: "!!" },
     { id: "bipolaridad", nombre: "LA RATA ES UN REPTIL", como: "Cambia al ratón de color 20 veces.", texto: "¿Quién te lo dijo?", forma: "rata", color: "magenta", icono: "20" },
     { id: "copion", nombre: "PILLÍN PILLUELO", como: "Copia un texto del sitio.", texto: "Recuerda citar la fuente.", forma: "copia", color: "cromo", icono: "C+V" },
+    // 6.7: una fila nueva para lo que llegó en la 6.x (mapa, artistas, compartir, Laucha)
+    { id: "pin", nombre: "¿Y DÓNDE QUEDA ESO?", como: "Abre un local en el mapa del circuito.", texto: "Pregúntale al de la esquina.", forma: "globo", color: "rojo", icono: "M1" },
+    { id: "gira", nombre: "GIRA ANTICENTRALISTA", como: "Recorre todas las zonas del mapa, de M1 a M7.", texto: "Sin auspicio de nadie.", forma: "estrella", color: "acido", icono: "M7" },
+    { id: "locales", nombre: "CONOCEDOR DE BAÑOS", como: "Abre todos los locales del mapa.", texto: "Ya sabes cuál tiene papel.", forma: "puerta", color: "cromo", icono: "WC" },
+    { id: "carrusel", nombre: "ALCANZÓ A PASAR", como: "Atrapa un afiche del carrusel de un local.", texto: "Esto no se detiene.", forma: "afiche", color: "magenta", icono: ">>" },
+    { id: "groupie", nombre: "GROUPIE", como: "Abre la ficha de un artista.", texto: "Fírmame la polera.", forma: "corazon", color: "cian", icono: "FAN" },
+    { id: "manager", nombre: "MANAGER SIN SUELDO", como: "Abre la ficha de 10 artistas distintos.", texto: "Te pagamos en visibilidad.", forma: "afiche", color: "oro", icono: "10" },
+    { id: "cabeza", nombre: "CABEZA DE CARTEL", como: "Haz clic en uno de los nombres más grandes del cartel.", texto: "Toca último y se demora en probar sonido.", forma: "estrella5", color: "rojo", icono: "#1" },
+    { id: "region", nombre: "NO AL CENTRALISMO", como: "Busca una región en el cartel de artistas.", texto: "Chile no termina en la Alameda.", forma: "escudo", color: "cian", icono: "XV" },
+    { id: "compartir", nombre: "BOCA A BOCA", como: "Comparte una tocata.", texto: "Así se llenan las tocatas.", forma: "globo", color: "acido", icono: "↗" },
+    { id: "seguidor", nombre: "LOS SIGO DESDE EL PRINCIPIO", como: "Desde la ficha de un artista, abre una de sus tocatas.", texto: "Antes eran mejores.", forma: "ticket", color: "oro", icono: "♫" },
+    { id: "fanzine", nombre: "HAZLO TÚ MISMX", como: "Genera tu propio fanzine en Haz tu fanzine.", texto: "Fotocopia y reparte.", forma: "copia", color: "magenta", icono: "DIY" },
+    { id: "habla", nombre: "HABLA, BASURA", como: "Pasa un rato en Habla Basura.", texto: "Todxs tenemos algo que decir.", forma: "globo", color: "cromo", icono: "..." },
     { id: "platino", nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", forma: "corona", color: "platino", icono: "P" }
   ];
   const COLORES = {
@@ -609,6 +622,37 @@
   document.addEventListener("copy", () => { if (String(getSelection()).trim().length >= 3) desbloquear("copion"); });
   document.addEventListener("toggle", e => { if (e.target.matches?.(".eventos-pasados") && e.target.open) desbloquear("fomo"); }, true);
   document.addEventListener("input", e => { if (e.target.name === "consulta" && e.target.value.trim().length >= 3) desbloquear("detective"); });
+  // 6.7: logros de la fila nueva
+  const plano = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  document.addEventListener("bm:local", e => {
+    desbloquear("pin");
+    if (agregarA("locales", e.detail.sigla) >= e.detail.total) desbloquear("locales");
+  });
+  document.addEventListener("bm:fanzine", () => desbloquear("fanzine"));
+  document.addEventListener("bm:zona", e => { if (agregarA("zonas", e.detail.zona) >= e.detail.total) desbloquear("gira"); });
+  document.addEventListener("click", e => {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.closest("a.panel-afiche")) desbloquear("carrusel");
+    if (t.closest(".nombre-cartel.nivel-1")) desbloquear("cabeza");
+    if (t.closest(".boton-compartir")) desbloquear("compartir");
+    if (t.closest(".fila-tocata-artista a")) desbloquear("seguidor");
+  }, true);
+  document.addEventListener("input", e => {
+    if (!e.target.closest?.("#buscar-cartel")) return;
+    const texto = plano(e.target.value);
+    if (texto.length < 4) return;
+    const regiones = [...document.querySelectorAll(".titulo-region > span")].map(r => plano(r.textContent));
+    if (regiones.some(r => r.includes(texto) && texto !== "region")) desbloquear("region");
+  });
+  const habla = document.getElementById("habla-basura");
+  if (habla && "IntersectionObserver" in window) {
+    let espera;
+    new IntersectionObserver(([v]) => {
+      clearTimeout(espera);
+      if (v.isIntersecting) espera = setTimeout(() => desbloquear("habla"), 3000);
+    }, { rootMargin: "0px 0px -40% 0px" }).observe(habla);
+  }
 
   // ------------------------------------------------------------------
   // Logros secretos (5.2): huevos de cromo, ratitas, estrella al revés (Laucha),
@@ -811,6 +855,14 @@
         if (primera && primera.id === id) desbloquear("primera");
       }
       eco(document.querySelector(".desc-evento h1"));
+    }
+    if (pagina === "artista") {
+      const id = new URLSearchParams(location.search).get("id");
+      if ((datos.artistas || []).some(a => a.id === id)) {
+        desbloquear("groupie");
+        const vistos = agregarA("artistas", id);
+        if (vistos >= 10) desbloquear("manager");
+      }
     }
     if (pagina === "radio") montarRadio();
   }).catch(() => {});
