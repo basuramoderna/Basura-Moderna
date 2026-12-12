@@ -35,20 +35,20 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/estilos.css?v=7.3">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=7.3">
-    <link rel="stylesheet" href="css/capa-punk.css?v=7.3">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=7.3">
+    <link rel="stylesheet" href="css/estilos.css?v=7.4">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=7.4">
+    <link rel="stylesheet" href="css/capa-punk.css?v=7.4">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=7.4">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=7.3" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=7.3" defer></script>
-    <script src="js/comun.js?v=7.3" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=7.4" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=7.4" defer></script>
+    <script src="js/comun.js?v=7.4" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-    <script src="js/archivo.js?v=7.3" defer></script>
-    <script src="js/mapa.js?v=7.3" defer></script>
-    <script src="js/artistas.js?v=7.3" defer></script>
-    <script src="js/y2k.js?v=7.3" defer></script>
-    <script src="js/ps2.js?v=7.3" defer></script>
+    <script src="js/archivo.js?v=7.4" defer></script>
+    <script src="js/mapa.js?v=7.4" defer></script>
+    <script src="js/artistas.js?v=7.4" defer></script>
+    <script src="js/y2k.js?v=7.4" defer></script>
+    <script src="js/ps2.js?v=7.4" defer></script>
   </head>
   <body class="pagina-colectivo">
     <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -71,7 +71,6 @@
           <p class="rotulo"><span class="estrella" aria-hidden="true"></span> Tocatas</p>
           <h1 class="titulo-marca"><img src="assets/marcas/basura-en-vivo-blanco.webp" alt="Basura en vivo"></h1>
         </div>
-        <p class="descripcion-banner">Una forma de hacer comunidad desde la pasión y la cercanía, donde nos vemos las caras desde la organización hasta el desmontaje, pasando por los saltos y gritos que tanto nos unen.</p>
         <div class="banner-arte collage collage-colectivo" aria-hidden="true">
           <div class="plancha">
             <span class="polvo"></span>
@@ -90,11 +89,14 @@
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <nav class="anclas-pagina" aria-label="Secciones de Tocatas">
-        <a href="#circuito"><span aria-hidden="true">01</span> Mapa</a>
-        <a href="#archivo"><span aria-hidden="true">02</span> Archivo</a>
-        <a href="#artistas"><span aria-hidden="true">03</span> Artistas</a>
-      </nav>
+      <div class="ancho seccion intro-pagina">
+        <div class="ventana ventana-manifiesto ventana-intro">
+          <div class="ventana-barra"><span>BASURA_EN_VIVO.TXT</span></div>
+          <div class="ventana-cuerpo">
+            <div class="manifiesto-texto"><p>Una forma de hacer comunidad desde la pasión y la cercanía, donde nos vemos las caras desde la organización hasta el desmontaje, pasando por los saltos y gritos que tanto nos unen.</p></div>
+          </div>
+        </div>
+      </div>
       <section id="circuito" class="ancho seccion circuito" aria-labelledby="titulo-circuito">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-circuito">MAPA DEL CIRCUITO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div id="ciudades-circuito" class="ciudades-circuito" role="group" aria-label="Elegir ciudad"></div>

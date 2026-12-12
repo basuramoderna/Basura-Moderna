@@ -1,7 +1,7 @@
 // ==========================================================================
-// CAPA Y2K — versión 7.3
+// CAPA Y2K — versión 7.4
 // Lo dosmilero de verdad, no como guiño: barra de sistema arriba, buscador del
-// sitio, pantalla de arranque «Basura OS» y ventanas con sus botoncitos de título.
+// sitio, pantalla de arranque «BM//OS» y ventanas con sus botoncitos de título.
 // Nada sale del navegador y no se guarda nada. Las ventanas no se arrastran
 // ni se minimizan (decisión 7.1; queda como posibilidad para más adelante).
 // ==========================================================================
@@ -24,7 +24,8 @@
     const hora = new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(ahora);
     const dia = new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", weekday: "short" }).format(ahora);
     const indice = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(dia);
-    return (DIAS[indice] || "") + " " + hora;
+    const fecha = new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", day: "2-digit", month: "2-digit" }).format(ahora).replace(/\D+/g, ".");
+    return (DIAS[indice] || "") + " " + fecha + " " + hora;  // «sáb 12.12 04:14»
   }
   function montarBarraSistema() {
     const franja = document.querySelector(".cabecera-identidad");
@@ -36,7 +37,7 @@
     icono.src = "assets/marcas/icono.png"; icono.alt = ""; icono.width = 18; icono.height = 18;
     const nombre = crear("span", "barra-sistema-nombre");
     nombre.append(crear("span", "barra-sistema-colectivo", "Colectivo artístico "), crear("strong", "", "Basura Moderna"));
-    izquierda.append(icono, crear("span", "barra-sistema-os", "Basura OS"), nombre);
+    izquierda.append(icono, crear("span", "barra-sistema-os", "BM//OS"), nombre);
     const derecha = crear("div", "barra-sistema-estado");
     derecha.setAttribute("aria-hidden", "true");
     const reloj = crear("span", "barra-sistema-reloj", horaChile());
@@ -58,15 +59,14 @@
   const SUBTITULOS = [
     ["Cartelera", "Inicio", "index.html#cartelera"],
     ["Qué es Basura Moderna", "Inicio", "index.html#que-es-bm"],
-    ["Explorar", "Inicio", "index.html#portales-titulo"],
     ["Contáctanos", "Inicio", "index.html#contacto-titulo"],
     ["Logros", "Inicio", "index.html#logros"],
     ["Mapa del circuito", "Tocatas", "colectivo.html#circuito"],
     ["Archivo de tocatas", "Tocatas", "colectivo.html#archivo"],
     ["Artistas", "Tocatas", "colectivo.html#artistas"],
-    ["Sobre Laucha", "Editorial", "editorial-laucha.html#mesa"],
-    ["Fanzine de ejemplo", "Editorial", "editorial-laucha.html#ejemplo"],
+    ["Lo más nuevo", "Editorial", "editorial-laucha.html#ejemplo"],
     ["Habla Basura", "Editorial", "editorial-laucha.html#habla-basura"],
+    ["Muestrario virtual", "Editorial", "editorial-laucha.html#muestrario"],
     ["Haz tu fanzine", "Editorial", "editorial-laucha.html#haz-tu-fanzine"],
     ["Frecuencia modulada", "Radio", "waren-fm.html#reproductor"],
     ["Warén XM", "Radio", "waren-fm.html#waren-xm"],
@@ -206,6 +206,59 @@
   montarBuscador();
 
   // ------------------------------------------------------------------
+  // Barra de anclas (7.4): cuando el menú queda pegado arriba (el banner ya salió
+  // de la pantalla), baja bajo él una barra clara con un botón por cada subtítulo
+  // de la página, alineados a la derecha como el menú. Marca la parte que se está viendo.
+  // ------------------------------------------------------------------
+  function montarAnclas() {
+    const cabecera = document.querySelector(".franja-localidades.con-buscador");
+    const banner = document.querySelector(".portada, .cab-seccion");
+    if (!cabecera || !banner || !("IntersectionObserver" in window)) return;
+    const destinos = [...document.querySelectorAll("main .seccion .caja-titulo")].map(h2 => {
+      const seccion = h2.closest(".seccion");
+      if (!seccion || seccion.hidden) return null;
+      const id = seccion.id || h2.id;
+      if (!id) return null;
+      const nombre = (h2.querySelector(".solo-lector")?.textContent || h2.textContent).trim();
+      return { id, nombre, seccion };
+    }).filter(Boolean);
+    if (destinos.length < 2) return;
+    const barra = crear("nav", "barra-anclas");
+    barra.setAttribute("aria-label", "Partes de esta página");
+    const interior = crear("div", "ancho barra-anclas-interior");
+    interior.append(crear("span", "barra-anclas-rotulo", "Ir a:"));
+    const lista = crear("div", "barra-anclas-botones");
+    const enlaces = destinos.map(d => {
+      const a = crear("a", "", d.nombre);
+      a.href = "#" + d.id;
+      lista.append(a);
+      return a;
+    });
+    interior.append(lista);
+    barra.append(interior);
+    cabecera.append(barra);
+    barra.inert = true;
+    new IntersectionObserver(([e]) => {
+      const mostrar = !e.isIntersecting;
+      cabecera.classList.toggle("con-anclas", mostrar);
+      document.documentElement.classList.toggle("anclas-visibles", mostrar);
+      barra.inert = !mostrar;
+    }, { rootMargin: "-60px 0px 0px 0px" }).observe(banner);
+    const visibles = new Map();
+    const marcar = new IntersectionObserver(entradas => {
+      entradas.forEach(e => visibles.set(e.target, e.isIntersecting));
+      const actual = destinos.find(d => visibles.get(d.seccion));
+      enlaces.forEach((a, i) => {
+        const es = actual && destinos[i] === actual;
+        a.classList.toggle("aqui", !!es);
+        if (es) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-140px 0px -55% 0px" });
+    destinos.forEach(d => marcar.observe(d.seccion));
+  }
+  montarAnclas();
+
+  // ------------------------------------------------------------------
   // Ventanas (7.3): solo el botón de minimizar, porque es lo único que hacen.
   // Minimizada, la ventana queda en su barra de título; el mismo botón la restaura.
   // ------------------------------------------------------------------
@@ -233,7 +286,7 @@
   });
 
   // ------------------------------------------------------------------
-  // Pantalla de arranque «Basura OS»: cada vez que se recarga la página o se entra
+  // Pantalla de arranque «BM//OS»: cada vez que se recarga la página o se entra
   // al sitio desde fuera (no al pasar de una página a otra del sitio), y nunca con
   // «reducir movimiento» ni con el movimiento del sitio apagado.
   // Se salta con un clic, un toque o cualquier tecla. El HTML marca la clase
@@ -245,7 +298,7 @@
     capa.setAttribute("aria-hidden", "true");
     const ventana = crear("div", "arranque-ventana");
     const titulo = crear("div", "arranque-titulo");
-    titulo.append(crear("span", "", "Basura OS"));
+    titulo.append(crear("span", "", "BM//OS"));
     const cuerpo = crear("div", "arranque-cuerpo");
     const rata = crear("img", "arranque-rata");
     rata.src = "assets/marcas/bm-inicial.webp"; rata.alt = "";
@@ -255,7 +308,7 @@
     const barra = crear("div", "arranque-barra");
     const BLOQUES = 22;
     for (let i = 0; i < BLOQUES; i++) barra.append(crear("i"));
-    textos.append(crear("p", "arranque-nombre", "Basura OS"), crear("p", "arranque-version", "Versión 7.3 · Región de Valparaíso"), estado, barra);
+    textos.append(crear("p", "arranque-nombre", "Basura Moderna"), crear("p", "arranque-version", "BM//OS versión 7.4 · Región de Valparaíso"), estado, barra);
     cuerpo.append(rata, textos);
     ventana.append(titulo, cuerpo);
     capa.append(ventana, crear("p", "arranque-saltar", "Clic o cualquier tecla para saltar"));

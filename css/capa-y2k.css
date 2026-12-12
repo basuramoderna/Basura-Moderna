@@ -6,11 +6,12 @@
    Para apagar toda la capa, quita la línea de capa-y2k.css en cada HTML.
    ========================================================================== */
 
-/* Tipografía protagónica de la interfaz (7.3): Jersey 15, pixelada y gruesa, con aire de sistema
-   de 2000 pero legible. Licencia SIL OFL (assets/fuentes/jersey15-OFL.txt). */
+/* Tipografía protagónica de la interfaz (7.4): DotGothic16 engrosada (cada glifo duplicado
+   un poquito a la derecha, el efecto «+1px»), con aire de Windows japonés de 2000.
+   Licencia SIL OFL (assets/fuentes/dotgothic16-OFL.txt). */
 @font-face {
   font-family: "BM Sistema";
-  src: url("../assets/fuentes/jersey15.woff") format("woff");
+  src: url("../assets/fuentes/dotgothic16-gruesa.woff") format("woff");
   font-display: swap;
 }
 @font-face {
@@ -76,8 +77,8 @@ body::after {
   background: var(--acido);
   color: #0b0b0b;
   border-block: 2px solid #0b0b0b;
-  font: 20px/1 var(--pixel);
-  height: 34px;
+  font: 16px/1 "Basura Pixel", var(--mono);  /* 7.4: la cinta vuelve a Basura Pixel, más chica */
+  height: 30px;
   display: flex;
   align-items: center;
 }
@@ -343,7 +344,7 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
 
 /* ==========================================================================
    Versión 7.1: Y2K de verdad (no un guiño). Barra de sistema, arranque
-   «Basura OS», botoncitos de ventana, televisor con canales y modo quieto.
+   «BM//OS», botoncitos de ventana, televisor con canales y modo quieto.
    ========================================================================== */
 :root { --sistema: "Charcoal", "Chicago", "Geneva", Tahoma, Verdana, sans-serif; }
 
@@ -364,7 +365,7 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
 .barra-sistema-bateria { position: relative; width: 22px; height: 11px; border: 1px solid var(--hueso); }
 .barra-sistema-bateria::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 3px; background: var(--hueso); }
 .barra-sistema-bateria i { position: absolute; inset: 1px auto 1px 1px; width: 35%; background: var(--rojo); }
-.barra-sistema-reloj { min-width: 5.5em; text-align: right; color: var(--acido); }
+.barra-sistema-reloj { white-space: nowrap; text-align: right; color: var(--acido); }
 @media (max-width: 760px) {
   .barra-sistema-interior { min-height: 30px; gap: 8px; }
   .barra-sistema-colectivo, .barra-sistema-canal, .barra-sistema-senal, .barra-sistema-bateria, .barra-sistema-os { display: none; }
@@ -406,7 +407,7 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
 /* Ventanas: los tres botoncitos de la barra de título, en relieve */
 
 
-/* Pantalla de arranque «Basura OS» */
+/* Pantalla de arranque «BM//OS» */
 html.arrancando::before { content: ""; position: fixed; inset: 0; z-index: 9998; background: #161616; pointer-events: none; animation: arranque-respaldo 0s 3.5s forwards; }
 @keyframes arranque-respaldo { to { visibility: hidden; } }
 .arranque { position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; padding: 16px; background: linear-gradient(rgba(22, 22, 22, .9), rgba(22, 22, 22, .9)), url("../assets/decoracion/fotocopia-oscura.webp") center / 420px, #161616; cursor: wait; }
@@ -522,7 +523,7 @@ html.quieto .galeria-inicio .grupo-fotos[aria-hidden] { display: none; }
   .buscador-sitio { flex-basis: 300px; }
 }
 /* Buscador: caja de texto de Windows XP (blanca, borde celeste grisáceo) */
-.buscador-sitio .buscador-campo { height: 36px; padding: 2px 10px 0 34px; border: 1px solid #7f9db9; border-radius: 2px; background: #fff; color: #0b0b0b; font: 400 20px/1 var(--pixel); box-shadow: inset 1px 1px 0 #c3d2df, 2px 2px 0 rgba(0, 0, 0, .35); }
+.buscador-sitio .buscador-campo { box-sizing: border-box; height: 36px; min-height: 0; padding: 0 10px 0 34px; line-height: 34px; border: 1px solid #7f9db9; border-radius: 2px; background: #fff; color: #0b0b0b; font: 400 20px/1 var(--pixel); box-shadow: inset 1px 1px 0 #c3d2df, 2px 2px 0 rgba(0, 0, 0, .35); }
 .buscador-sitio .buscador-campo::placeholder { color: #6d6d6d; }
 .buscador-sitio .buscador-campo:focus { border-color: #0b0b0b; box-shadow: inset 1px 1px 0 #c3d2df, 0 0 0 2px var(--acido), 2px 2px 0 rgba(0, 0, 0, .35); outline: none; }
 .buscador-lupa { border-color: #0b0b0b; }
@@ -535,7 +536,7 @@ html.quieto .galeria-inicio .grupo-fotos[aria-hidden] { display: none; }
 .ventana-barra { position: relative; min-height: 34px; margin: 0 -4px; padding: 4px 6px 3px 12px; border: 0; border-radius: 9px 9px 0 0; background: linear-gradient(180deg, #ffb3aa 0%, #ff6a5c 6%, #e8392d 28%, #d8231b 50%, #c81e17 86%, #a3150f 100%); color: #fff; font: 400 22px/1 var(--pixel); letter-spacing: .02em; text-shadow: 1px 1px 0 #5a0d0a; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 1px 0 0 rgba(255, 255, 255, .25), inset -1px 0 0 rgba(0, 0, 0, .25); }
 /* El brillo de vidrio en la mitad de arriba (Frutiger Aero) */
 .ventana-barra::after { content: ""; position: absolute; inset: 1px 6px 52% 6px; border-radius: 8px 8px 30px 30px / 8px 8px 10px 10px; background: linear-gradient(rgba(255, 255, 255, .42), rgba(255, 255, 255, .06)); pointer-events: none; }
-.ventana-barra span { position: relative; z-index: 1; }
+.ventana-barra span { position: relative; z-index: 1; line-height: 1.3; padding-bottom: 2px; }
 .ventana-cuerpo { background: #0d0d0d; border: 1px solid #5a0d0a; }
 .ventana-cuerpo[hidden] { display: none !important; }
 .ventana.minimizada { padding-bottom: 0; box-shadow: inset 0 0 0 1px #5a0d0a, 4px 4px 0 rgba(0, 0, 0, .5); }
@@ -557,9 +558,29 @@ html.quieto .galeria-inicio .grupo-fotos[aria-hidden] { display: none; }
 .arranque-ventana { width: min(480px, 100%); padding: 3px; background: #d4d0c8; border: 1px solid; border-color: #fff #404040 #404040 #fff; box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 8px 8px 0 var(--rojo), 8px 8px 0 1px #000; }
 .arranque-titulo { display: flex; justify-content: flex-start; align-items: center; height: 24px; margin: 0; padding: 0 6px; background: linear-gradient(90deg, #5a0d0a 0%, #a3150f 45%, #e8392d 100%); border: 0; }
 .arranque-titulo::before { content: none; }
-.arranque-titulo span { padding: 0; background: none; color: #fff; font: 400 18px/1 var(--pixel); letter-spacing: .03em; }
+.arranque-titulo span { padding: 0; background: none; color: #fff; font: 700 13px/1 Tahoma, Verdana, var(--sistema); letter-spacing: .02em; }
 .arranque-cuerpo { padding: 20px 18px 18px; }
-.arranque-nombre { font: 400 3rem/.85 var(--pixel); letter-spacing: 0; color: #0b0b0b; }
-.arranque-nombre::after { content: "™"; font-size: .4em; vertical-align: super; color: #a3150f; }
+.arranque-nombre { font: italic 900 2.3rem/.9 var(--display); letter-spacing: -.05em; color: #0b0b0b; text-transform: uppercase; }
 .arranque-version, .arranque-estado { font-family: Tahoma, Verdana, var(--sistema); }
-.arranque-saltar { font: 16px var(--pixel); }
+.arranque-saltar { font: 12px Tahoma, Verdana, var(--sistema); }
+
+/* Barra de anclas (7.4): baja bajo el menú cuando el banner sale de la pantalla */
+.barra-anclas { max-height: 0; overflow: hidden; visibility: hidden; background: linear-gradient(#ffffff 0%, #f1f1ef 50%, #e2e1dc 100%); box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #9a9890; transition: max-height .24s steps(4), visibility 0s .24s; }
+.con-anclas .barra-anclas { max-height: 60px; visibility: visible; border-top: 1px solid #0b0b0b; border-bottom: 1px solid #0b0b0b; transition: max-height .24s steps(4), visibility 0s; }
+.barra-anclas-interior { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; }
+.barra-anclas-interior::before { content: ""; position: absolute; left: -12px; top: 50%; width: 4px; height: 60%; transform: translateY(-50%); background: radial-gradient(circle, rgba(0, 0, 0, .45) 0 1px, transparent 1.2px) 0 0 / 4px 4px; }
+.barra-anclas-rotulo { flex: none; font: 400 15px/1 var(--pixel); color: #555; }
+.barra-anclas-botones { display: flex; justify-content: flex-end; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.barra-anclas-botones a { flex: none; display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid #000; background: linear-gradient(#3a3a3a, #0b0b0b 55%, #000); color: #fff; font: 400 15px/1 var(--pixel); text-decoration: none; text-transform: uppercase; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 2px 2px 0 rgba(0, 0, 0, .3); white-space: nowrap; }
+.barra-anclas-botones a:is(:hover, :focus-visible) { background: linear-gradient(#ff8a80, #e02a22 55%, #c81e17); }
+.barra-anclas-botones a.aqui { background: linear-gradient(#ff6a5c, #d8231b 55%, #a3150f); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 2px 2px 0 rgba(0, 0, 0, .3); }
+html.anclas-visibles { scroll-padding-top: 100px; }
+@media (max-width: 760px) {
+  .barra-anclas { position: fixed; top: 0; left: 0; right: 0; z-index: 85; }
+  .con-anclas .barra-anclas { border-top: 0; }
+  .barra-anclas-interior { min-height: 42px; padding-inline: 10px; }
+  .barra-anclas-rotulo { display: none; }
+  .barra-anclas-botones { justify-content: flex-start; width: 100%; }
+  .barra-anclas-botones a { height: 30px; font-size: 13px; }
+  html.anclas-visibles { scroll-padding-top: 56px; }
+}
