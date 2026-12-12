@@ -196,6 +196,8 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `text
 - Café Journal y Teatro Journal son un solo local («Journal», sigla JRN) cuyo panel muestra las tocatas de ambas salas. Las tres tocatas que decían solo «Journal» (Flores Muckers, Gonzalo Yáñez e Ignacio Redard) pasan a Café Journal, también en las planillas.
 - `data/salas.json` suma sigla, local, descripción (borradores por revisar) y fotos de cada sala; se editan desde el panel.
 - **Cartel de artistas por región:** «Artistas del circuito» ahora se separa por región de procedencia (primero la de Valparaíso, luego la Metropolitana, el resto de norte a sur y al final «Fuera de Chile»); quienes aún no tienen región van en «Procedencia por confirmar». Dentro de cada bloque el nombre sigue creciendo con las tocatas. La región es un campo nuevo de `data/artistas.json` (y columna «Región» de la pestaña «Artistas» de la planilla); 29 artistas quedaron con región, deducida de lo que dicen las descripciones del archivo.
+- Regiones de los 210 artistas cargadas desde la pestaña «Artistas» de la planilla (ya no hay «Procedencia por confirmar»). En el cartel los nombres tienen tamaños parecidos: quienes más han tocado van apenas más grandes y en cursiva.
+- Nombres corregidos: Kurtia → Kutra y La BB Banda → La Bebé (eran el mismo artista) y Rutx → Ruth y Quazarax → Quasarax, en el sitio y en las planillas.
 - Número de versión de CSS y JS: `?v=6.5`.
 
 ## Cambios respecto a la 6.3
