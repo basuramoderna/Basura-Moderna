@@ -1,4 +1,4 @@
-// Sección Artistas: lista (artistas.html) y ficha de cada artista (artista.html).
+// Artistas: cartel dentro de Tocatas (colectivo.html#artistas) y ficha de cada artista (artista.html).
 // Todo nombre que aparece en el archivo tiene ficha; data/artistas.json suma ciudad, redes, discografía y descripción.
 
 const fichaArtistaURL = id => "artista.html?id=" + encodeURIComponent(id);
@@ -6,54 +6,78 @@ const esMusical = a => a.tipo === "musical" || (a.tocatas.length > 0 && a.tipo !
 const esVisual = a => a.tipo === "visual" || a.afiches.length > 0 || a.fotos.length > 0;
 const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
 
-function resumenArtista(artista, comoVisual) {
-  if (comoVisual) {
-    return [artista.afiches.length && plural(artista.afiches.length, "afiche", "afiches"),
-      artista.fotos.length && plural(artista.fotos.length, "registro fotográfico", "registros fotográficos")].filter(Boolean).join(" · ");
+// Cartel de festival (sección «Artistas del circuito» en colectivo.html): los nombres seguidos,
+// más grandes mientras más tocatas tienen. Los visuales van aparte, como créditos.
+function nivelEnCartel(n) {
+  return n >= 10 ? 1 : n >= 5 ? 2 : n >= 3 ? 3 : n === 2 ? 4 : 5;
+}
+
+function iniciarCartel(artistas) {
+  const cartel = document.getElementById("cartel-musicales");
+  if (!cartel) return;
+  const creditos = document.getElementById("creditos-visuales");
+  const buscador = document.getElementById("buscar-cartel");
+  const consulta = buscador.elements.consulta;
+  const nombre = (a, extra) => {
+    const enlaceArtista = enlace(a.nombre, fichaArtistaURL(a.id), "nombre-cartel");
+    enlaceArtista.dataset.busqueda = normalizar([a.nombre, ...a.alias, a.ciudad].join(" "));
+    if (extra) enlaceArtista.title = extra;
+    return enlaceArtista;
+  };
+
+  const musicales = artistas.filter(a => esMusical(a) && a.tocatas.length).sort((a, b) => b.tocatas.length - a.tocatas.length || a.nombre.localeCompare(b.nombre, "es"));
+  let nivelActual = 0;
+  let renglon = null;
+  for (const a of musicales) {
+    const nivel = nivelEnCartel(a.tocatas.length);
+    if (nivel !== nivelActual) {
+      nivelActual = nivel;
+      renglon = nodo("p", "renglon-cartel nivel-" + nivel);
+      cartel.append(renglon);
+    } else {
+      renglon.append(nodo("span", "separador-cartel", " ✶ "));
+    }
+    renglon.append(nombre(a, plural(a.tocatas.length, "tocata", "tocatas")));
   }
-  return artista.tocatas.length ? plural(artista.tocatas.length, "tocata", "tocatas") : "";
-}
 
-function tarjetaArtista(artista, comoVisual) {
-  const item = nodo("li", "tarjeta-artista");
-  const a = enlace("", fichaArtistaURL(artista.id));
-  a.append(nodo("strong", "", artista.nombre));
-  const datos = [artista.ciudad, resumenArtista(artista, comoVisual)].filter(Boolean).join(" · ");
-  if (datos) a.append(nodo("span", "datos-artista", datos));
-  item.append(a);
-  return item;
-}
+  const grupos = [
+    ["Afiches por", artistas.filter(a => a.afiches.length).sort((a, b) => b.afiches.length - a.afiches.length), a => plural(a.afiches.length, "afiche", "afiches")],
+    ["Fotografía por", artistas.filter(a => a.fotos.length), a => plural(a.fotos.length, "tocata", "tocatas")],
+    ["Otras artes en el cartel", artistas.filter(a => a.tipo === "visual" && !a.afiches.length && !a.fotos.length && a.tocatas.length), a => plural(a.tocatas.length, "tocata", "tocatas")]
+  ];
+  for (const [titulo, lista, detalle] of grupos) {
+    if (!lista.length) continue;
+    const bloque = nodo("div", "bloque-creditos");
+    bloque.append(nodo("h3", "", titulo));
+    const nombres = nodo("p", "nombres-creditos");
+    lista.forEach((a, i) => {
+      if (i) nombres.append(nodo("span", "separador-cartel", " · "));
+      nombres.append(nombre(a, detalle(a)));
+    });
+    bloque.append(nombres);
+    creditos.append(bloque);
+  }
 
-function iniciarListaArtistas(artistas) {
-  const listaMusicales = document.getElementById("lista-musicales");
-  if (!listaMusicales) return;
-  const listaVisuales = document.getElementById("lista-visuales");
-  const filtros = document.getElementById("filtros-artistas");
-  const { consulta, orden } = filtros.elements;
-  const params = new URLSearchParams(location.search);
-  consulta.value = params.get("q") || "";
-  if (params.get("orden") === "tocatas") orden.value = "tocatas";
-
-  function pintar() {
+  const todos = [...document.querySelectorAll("#artistas .nombre-cartel")];
+  const cuenta = document.getElementById("cuenta-cartel");
+  const filtrar = () => {
     const texto = normalizar(consulta.value);
-    const coincide = a => normalizar([a.nombre, ...a.alias, a.ciudad].join(" ")).includes(texto);
-    const ordenar = (lista, cuenta) => lista.sort((a, b) =>
-      orden.value === "tocatas" ? cuenta(b) - cuenta(a) || a.nombre.localeCompare(b.nombre, "es") : a.nombre.localeCompare(b.nombre, "es"));
-    const musicales = ordenar(artistas.filter(a => esMusical(a) && coincide(a)), a => a.tocatas.length);
-    const visuales = ordenar(artistas.filter(a => esVisual(a) && coincide(a)), a => a.afiches.length + a.fotos.length);
-    listaMusicales.replaceChildren(...musicales.map(a => tarjetaArtista(a, false)));
-    listaVisuales.replaceChildren(...visuales.map(a => tarjetaArtista(a, true)));
-    document.getElementById("cuenta-musicales").textContent = plural(musicales.length, "artista musical", "artistas musicales");
-    document.getElementById("cuenta-visuales").textContent = plural(visuales.length, "artista visual", "artistas visuales");
-    const cambios = new URLSearchParams();
-    if (consulta.value) cambios.set("q", consulta.value);
-    if (orden.value !== "alfa") cambios.set("orden", orden.value);
-    if (/^https?:$/.test(location.protocol)) history.replaceState(null, "", location.pathname + (cambios.size ? "?" + cambios : ""));
-  }
-  filtros.addEventListener("input", pintar);
-  filtros.addEventListener("submit", e => { e.preventDefault(); pintar(); });
-  filtros.addEventListener("reset", () => setTimeout(pintar));
-  pintar();
+    let visibles = 0;
+    for (const n of todos) {
+      const coincide = !texto || n.dataset.busqueda.includes(texto);
+      n.classList.toggle("apagado", !coincide);
+      if (coincide) visibles++;
+    }
+    cuenta.textContent = texto ? plural(visibles, "coincidencia", "coincidencias")
+      : plural(musicales.length, "artista musical", "artistas musicales") + " · " + plural(artistas.filter(esVisual).length, "artista visual", "artistas visuales");
+  };
+  buscador.addEventListener("input", filtrar);
+  buscador.addEventListener("submit", e => {
+    e.preventDefault();
+    const primero = todos.find(n => !n.classList.contains("apagado"));
+    if (consulta.value && primero) location.href = primero.href;
+  });
+  filtrar();
 }
 
 // Fila de tocata con su afiche en miniatura, enlazada a la ficha.
@@ -149,6 +173,6 @@ function iniciarFichaArtista(artistas) {
 }
 
 window.datosListos.then(datos => {
-  iniciarListaArtistas(datos.artistas);
+  iniciarCartel(datos.artistas);
   iniciarFichaArtista(datos.artistas);
 });

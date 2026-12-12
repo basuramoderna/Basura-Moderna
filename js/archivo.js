@@ -1,5 +1,6 @@
 // Archivo de tocatas (colectivo.html) y ficha de cada tocata (tocata.html).
 const ciudadesDe = evento => [evento.ciudad, ...(evento.otrasFechas || []).map(f => f && f.ciudad)].filter(Boolean);
+const zonasDe = evento => [...new Set(ciudadesDe(evento).map(zonaDeCiudad))];
 
 function iniciarArchivo(tocatas) {
   const muro = document.getElementById("muro-archivo");
@@ -7,7 +8,7 @@ function iniciarArchivo(tocatas) {
   const eventos = [...tocatas].sort((a, b) => b.fecha.localeCompare(a.fecha));
   const filtros = document.getElementById("filtros");
   const { consulta, ciudad, anio } = filtros.elements;
-  const ciudades = Array.from(new Set(eventos.flatMap(ciudadesDe))).sort((a, b) => a.localeCompare(b, "es"));
+  const ciudades = Array.from(new Set(eventos.flatMap(zonasDe))).sort((a, b) => a.localeCompare(b, "es"));
   const anios = Array.from(new Set(eventos.map(e => e.fecha.slice(0, 4)))).sort().reverse();
   ciudades.forEach(c => ciudad.add(new Option(c, c)));
   anios.forEach(a => anio.add(new Option(a, a)));
@@ -18,9 +19,9 @@ function iniciarArchivo(tocatas) {
   function pintar() {
     const texto = normalizar(consulta.value);
     const seleccion = eventos.filter(e =>
-      (!ciudad.value || ciudadesDe(e).includes(ciudad.value)) &&
+      (!ciudad.value || zonasDe(e).includes(ciudad.value)) &&
       (!anio.value || e.fecha.startsWith(anio.value)) &&
-      normalizar([e.titulo, e.sala, ...ciudadesDe(e), ...(e.otrasFechas || []).map(f => f && f.sala), ...(e.bandas || [])].join(" ")).includes(texto)
+      normalizar([e.titulo, e.sala, ...ciudadesDe(e), ...zonasDe(e), ...(e.otrasFechas || []).map(f => f && f.sala), ...(e.bandas || [])].join(" ")).includes(texto)
     );
     const cambios = new URLSearchParams();
     if (consulta.value) cambios.set("q", consulta.value);

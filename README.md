@@ -1,4 +1,4 @@
-# Basura Moderna — versión 6.3
+# Basura Moderna — versión 6.4
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -74,7 +74,7 @@ El precio, la ticketera y el aviso de edades ya no existen: el único dato de ve
 
 ## Artistas
 
-Cada nombre que aparece en un cartel, como afichista o como fotógrafx tiene su ficha en la sección **Artistas** (`artistas.html` y `artista.html?id=…`), separada en **Musicales** y **Visuales**. La ficha arma sola la lista de tocatas, afiches y registros fotográficos a partir del archivo. Lo demás (ciudad, redes, discografía y descripción) se completa en `data/artistas.json`, desde el panel o en la pestaña «Artistas» de la planilla.
+Cada nombre que aparece en un cartel, como afichista o como fotógrafx tiene su ficha (`artista.html?id=…`). Todos aparecen en **Tocatas → Artistas del circuito**, como un cartel de festival (musicales) y créditos (visuales). La ficha arma sola la lista de tocatas, afiches y registros fotográficos a partir del archivo. Lo demás (ciudad, redes, discografía y descripción) se completa en `data/artistas.json`, desde el panel o en la pestaña «Artistas» de la planilla.
 
 - Los nombres deben escribirse igual en todas las tocatas para que la ficha los junte. Si alguien aparece con dos nombres válidos (como Seba Encina y «Seba Encina y los Perros de la Calle»), el segundo va en **Otros nombres**.
 - El crédito «Afiche por…» de cada ficha de tocata enlaza la ficha del afichista y sus redes. Un afiche de varias personas se escribe «Nombre y Nombre».
@@ -185,6 +185,18 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 6.3
+
+- **Artistas vuelve a Tocatas:** sale del menú (queda Inicio · Tocatas · Editorial · Radio) y pasa a ser la sección «Artistas del circuito», debajo del archivo, en formato de cartel de festival: todos los nombres seguidos y más grandes mientras más tocatas tienen, con un buscador que apaga los que no coinciden. Los visuales van aparte como créditos («Afiches por», «Fotografía por»). Cada nombre sigue llevando a su ficha (`artista.html`). `artistas.html` redirige a la sección y la tarjeta de Explorar del inicio también apunta ahí.
+- Logros: «Turista de la V» y «TAS ANY%» ahora piden las cuatro páginas del menú; la ratita y el huevo de cromo que estaban en Artistas pasan a las fichas de artista.
+- **Mapa con estética de fotocopia y HUD de PS2:** calles en blanco y negro quemado con textura de tóner, esquinas de visor, rótulo de zona, coordenadas en vivo bajo el mouse, «REC» parpadeando, puntos como stickers rojos con aberración cromática y globos tipo ventana.
+- Se quitaron de los artistas las tres bandas de la tocata simulada (Flores queda; Geordie Greep, Niños del Cerro y Sapos sin Lengua no), también en la pestaña «Artistas» de la planilla.
+- Coordenadas reales de las 27 salas, tomadas de Google Maps (marcadas como revisadas).
+- «You So Fly» (2024) fue en el Von Concert de Valparaíso, no de Viña del Mar: corregido en el sitio y en las planillas.
+- Se quitó «Ver como lista» del mapa.
+- El filtro de ciudad del archivo junta Santiago, La Florida, Quinta Normal y San Miguel bajo «Santiago» (las fichas siguen diciendo la comuna).
+- Número de versión de CSS y JS: `?v=6.4`.
 
 ## Cambios respecto a la 6.2
 

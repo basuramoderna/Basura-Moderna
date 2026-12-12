@@ -821,16 +821,6 @@
       "discografia": []
     },
     {
-      "id": "geordie-greep",
-      "nombre": "Geordie Greep",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": []
-    },
-    {
       "id": "girasole",
       "nombre": "Girasole",
       "tipo": "musical",
@@ -1481,16 +1471,6 @@
       "discografia": []
     },
     {
-      "id": "ninos-del-cerro",
-      "nombre": "Niños del Cerro",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": []
-    },
-    {
       "id": "nos-kieren-muertxs",
       "nombre": "Nos Kieren Muertxs",
       "tipo": "musical",
@@ -1753,16 +1733,6 @@
     {
       "id": "sangre-del-aconcagua",
       "nombre": "Sangre del Aconcagua",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": []
-    },
-    {
-      "id": "sapos-sin-lengua",
-      "nombre": "Sapos sin Lengua",
       "tipo": "musical",
       "alias": [],
       "ciudad": "",

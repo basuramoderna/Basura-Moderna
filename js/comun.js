@@ -94,6 +94,12 @@ function fichaURL(id) {
   return "tocata.html?id=" + encodeURIComponent(id);
 }
 
+// Las comunas de Santiago se agrupan como «Santiago» en el buscador del archivo y en el mapa.
+const COMUNAS_DE_SANTIAGO = ["La Florida", "Quinta Normal", "San Miguel"];
+function zonaDeCiudad(ciudad) {
+  return COMUNAS_DE_SANTIAGO.includes(ciudad) ? "Santiago" : ciudad;
+}
+
 function normalizar(texto) {
   return String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
