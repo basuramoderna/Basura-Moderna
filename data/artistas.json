@@ -8,7 +8,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "aerodromo",
@@ -18,7 +19,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "agonia",
@@ -28,7 +30,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "alondra-noctvrna",
@@ -38,7 +41,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "amoracrema",
@@ -48,7 +52,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "aqui-brillamos",
@@ -58,7 +63,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "aureola-incoherente",
@@ -68,7 +74,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "a-veces-milla",
@@ -78,7 +85,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "av-matta",
@@ -88,7 +96,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "bailar-en-lagrimas",
@@ -98,7 +107,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "bastian-faisan",
@@ -108,7 +118,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "begona-ugalde",
@@ -118,7 +129,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "besar-la-herida",
@@ -128,7 +140,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "blum",
@@ -138,7 +151,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "bonsai-en-llamas",
@@ -148,7 +162,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Tarapacá"
     },
     {
       "id": "brillo-et",
@@ -158,7 +173,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "brujasytortas",
@@ -168,7 +184,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "buena-memoria",
@@ -178,7 +195,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "cabro-yona",
@@ -188,7 +206,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "calcopiritas",
@@ -198,7 +217,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "caleuches",
@@ -208,7 +228,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "candelabro",
@@ -218,7 +239,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "caos-en-el-plan",
@@ -228,7 +250,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "casa-defuncion",
@@ -238,7 +261,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "casas-viejas",
@@ -248,7 +272,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "cauce",
@@ -258,7 +283,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "centella",
@@ -268,7 +294,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "chico-electrico",
@@ -278,7 +305,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "cholo-visceral",
@@ -288,7 +316,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Fuera de Chile"
     },
     {
       "id": "circodelik",
@@ -298,7 +327,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "cocoso",
@@ -308,7 +338,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "columpios-al-suelo",
@@ -318,7 +349,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "conejo-esquizoide",
@@ -328,7 +360,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "confio-en-tus-amigos",
@@ -338,7 +371,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "costamora",
@@ -348,7 +382,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "crisalida",
@@ -358,7 +393,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "cristobal-briceno",
@@ -368,7 +404,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "cuando-el-problema-no-existe",
@@ -378,7 +415,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "cuchitamon",
@@ -388,7 +426,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "dadalu",
@@ -398,7 +437,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "de-alguna-manera",
@@ -408,7 +448,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "debemos-salir",
@@ -418,7 +459,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "deidades",
@@ -428,7 +470,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "dejenme-dormir",
@@ -438,7 +481,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "delirio-fugaz",
@@ -448,7 +492,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "de-perder-sus-petalos",
@@ -458,7 +503,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "diego-ranileo",
@@ -468,7 +514,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "distancia-critica",
@@ -478,7 +525,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "distorsionados",
@@ -488,7 +536,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "donde-rompe-la-ola",
@@ -498,7 +547,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "duerme-y-cae",
@@ -508,7 +558,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "efira",
@@ -518,7 +569,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "el-mejor-de-los-camilos",
@@ -528,7 +580,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "el-significado-de-las-flores",
@@ -538,7 +591,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "el-ultimo-animal",
@@ -548,7 +602,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "el-ultimo-juan",
@@ -558,7 +613,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "el-villano-de-la-era",
@@ -568,7 +624,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "emita-maria-y-satamaria",
@@ -578,7 +635,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "enero",
@@ -588,7 +646,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "estrella-de-miel",
@@ -598,7 +657,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "fabe",
@@ -608,7 +668,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "f-a-m-e-h",
@@ -618,7 +679,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "fatiga-de-material",
@@ -628,7 +690,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "fco-chandia",
@@ -638,7 +701,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Fuera de Chile"
     },
     {
       "id": "felipe-zepeda",
@@ -648,7 +712,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "florayfauna",
@@ -658,7 +723,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "flores",
@@ -668,7 +734,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "floresalegria",
@@ -678,7 +745,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "flow-mila",
@@ -688,7 +756,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "fonosida",
@@ -698,7 +767,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región Metropolitana"
     },
     {
       "id": "formula-rosa",
@@ -708,7 +778,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "fother-muckers",
@@ -718,7 +789,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "francis-love",
@@ -728,7 +800,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "frisbee",
@@ -738,7 +811,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región del Biobío"
     },
     {
       "id": "frucola-frappe",
@@ -748,7 +822,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "fuera-de-toque",
@@ -758,7 +833,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gabriela-arcos",
@@ -768,7 +844,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región Metropolitana"
     },
     {
       "id": "gaiane",
@@ -778,7 +855,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gama4",
@@ -788,7 +866,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gaston-cereceda-y-los-almacigos",
@@ -798,7 +877,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "gatajazz",
@@ -808,7 +888,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gemeleste",
@@ -818,7 +899,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "girasole",
@@ -828,7 +910,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gomitas-acidas",
@@ -838,7 +921,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gonzalo-trasenalo",
@@ -848,7 +932,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gonzalo-yanez",
@@ -858,7 +943,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gothel",
@@ -868,7 +954,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "gran-nada",
@@ -878,7 +965,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "haenke",
@@ -888,7 +976,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Tarapacá"
     },
     {
       "id": "hammuravi",
@@ -898,7 +987,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "heartgaze",
@@ -908,7 +998,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región Metropolitana"
     },
     {
       "id": "hermano-deporte",
@@ -918,7 +1009,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "hesse-kassel",
@@ -928,7 +1020,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "hijo-fracaso",
@@ -938,7 +1031,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "histrionicos",
@@ -948,7 +1042,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "hojas-de-lirio",
@@ -958,7 +1053,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "huellas-de-papel",
@@ -968,7 +1064,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "hunmungosaurios",
@@ -978,7 +1075,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "hvnvbi",
@@ -988,7 +1086,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "ignacio-redard",
@@ -998,7 +1097,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "incendio-intencional",
@@ -1008,7 +1108,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "inquietos-de-la-chingada",
@@ -1018,7 +1119,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "ishi",
@@ -1028,7 +1130,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Tarapacá"
     },
     {
       "id": "itamaldita",
@@ -1038,7 +1141,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "javiera-electra",
@@ -1048,7 +1152,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "juana-acido",
@@ -1058,7 +1163,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "kietapina-y-los-ansioliticos",
@@ -1068,7 +1174,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "koe",
@@ -1078,7 +1185,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "kortakarton",
@@ -1088,7 +1196,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "kupula",
@@ -1098,7 +1207,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "kurtia",
@@ -1108,7 +1218,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "kutra",
@@ -1118,7 +1229,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "la-bb-banda",
@@ -1128,7 +1240,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "la-bebe",
@@ -1138,7 +1251,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "la-casa-caida",
@@ -1148,7 +1262,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "la-divina-visitante",
@@ -1158,7 +1273,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "la-era-del-color",
@@ -1168,7 +1284,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "la-ikari",
@@ -1178,7 +1295,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "lara-sarii",
@@ -1188,7 +1306,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "las-flores-del-mal",
@@ -1198,7 +1317,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "las-fuerzas-basicas",
@@ -1208,7 +1328,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "la-vaiven",
@@ -1218,7 +1339,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "legamo",
@@ -1228,7 +1350,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "lobotomia-dreams",
@@ -1238,7 +1361,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "los-casi-algo",
@@ -1248,7 +1372,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "los-espectros",
@@ -1258,7 +1383,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "los-mattas",
@@ -1268,7 +1394,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "los-mollys",
@@ -1278,7 +1405,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región Metropolitana"
     },
     {
       "id": "los-perros-de-pavlov",
@@ -1288,7 +1416,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "los-refrescos",
@@ -1298,7 +1427,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "los-sagrados",
@@ -1308,7 +1438,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "mai-maj7",
@@ -1318,7 +1449,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "manana-hay-ruido",
@@ -1328,7 +1460,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "maria-dinamita",
@@ -1338,7 +1471,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "martina-montaldo",
@@ -1348,7 +1482,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "matar-a-grax",
@@ -1358,7 +1493,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "matias-avila",
@@ -1368,7 +1504,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "minimo",
@@ -1378,7 +1515,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "monito-guitarra",
@@ -1388,7 +1526,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "monoazul",
@@ -1398,7 +1537,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "mora-lucay",
@@ -1408,7 +1548,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "nanai",
@@ -1418,7 +1559,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "narcoticos",
@@ -1428,7 +1570,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región del Biobío"
     },
     {
       "id": "narrativa",
@@ -1438,7 +1581,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "naty-lane",
@@ -1448,7 +1592,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "ninguna-forma",
@@ -1458,7 +1603,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "ningun-paisaje",
@@ -1468,7 +1614,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "nos-kieren-muertxs",
@@ -1478,7 +1625,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "oficio",
@@ -1488,7 +1636,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "oso-el-roto",
@@ -1498,7 +1647,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "paila-submarina",
@@ -1508,7 +1658,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "palomillando-teatro",
@@ -1518,7 +1669,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "paracaidistas",
@@ -1528,7 +1680,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región Metropolitana"
     },
     {
       "id": "pareidolia",
@@ -1538,7 +1691,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "pato-patin",
@@ -1548,7 +1702,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "phuyu-y-la-fantasma",
@@ -1558,7 +1713,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "playa-gotica",
@@ -1568,7 +1724,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región Metropolitana"
     },
     {
       "id": "playme",
@@ -1578,7 +1735,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "posidonia-girl",
@@ -1588,7 +1746,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "producto-chileno",
@@ -1598,7 +1757,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "protozoo",
@@ -1608,7 +1768,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "quazarax",
@@ -1618,7 +1779,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "ratarro-y-los-roedores",
@@ -1628,7 +1790,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "refugio-ambulante",
@@ -1638,7 +1801,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "refugio-monstrue",
@@ -1648,7 +1812,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "respuestas-negativas",
@@ -1658,7 +1823,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "rocky-rambo",
@@ -1668,7 +1834,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "rojo-coral",
@@ -1678,7 +1845,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "rosa-moribunda",
@@ -1688,7 +1856,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "rosita-pelua",
@@ -1698,7 +1867,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "ruido-de-rabia-sudaka",
@@ -1708,7 +1878,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "rutx",
@@ -1718,7 +1889,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "sabales",
@@ -1728,7 +1900,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "sangre-del-aconcagua",
@@ -1738,7 +1911,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "seba-encina",
@@ -1750,7 +1924,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "sebastian-mino",
@@ -1760,7 +1935,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "seba-y-el-monstruo",
@@ -1770,7 +1946,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "secuela",
@@ -1780,7 +1957,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "shampv",
@@ -1790,7 +1968,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "sigma",
@@ -1800,7 +1979,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "siniestra-pandora",
@@ -1810,7 +1990,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "spectral",
@@ -1820,7 +2001,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "supertriste",
@@ -1830,7 +2012,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "taller-de-suenos",
@@ -1840,7 +2023,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "tanque-rudy",
@@ -1850,7 +2034,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "templada",
@@ -1860,7 +2045,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "tinta-china",
@@ -1870,7 +2056,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "tito-castro",
@@ -1880,7 +2067,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "todo-al-mismo-tiempo",
@@ -1890,7 +2078,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "trajin",
@@ -1900,7 +2089,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "transparente",
@@ -1910,7 +2100,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "travis-moreno",
@@ -1920,7 +2111,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región de Valparaíso"
     },
     {
       "id": "trazo-elina",
@@ -1930,7 +2122,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "tvlkmetra",
@@ -1940,7 +2133,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "vacaciones-en-kabul",
@@ -1950,7 +2144,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "violenta-esperanza",
@@ -1960,7 +2155,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "yambo",
@@ -1970,7 +2166,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "yerko-urra",
@@ -1980,7 +2177,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": "Región Metropolitana"
     },
     {
       "id": "bastian-suazo",
@@ -1995,7 +2193,8 @@
           "url": "https://www.instagram.com/b.szo/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "dalit-idratherbethinthanfamous-weiss",
@@ -2010,7 +2209,8 @@
           "url": "https://www.instagram.com/idratherbethinthanfamous/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "daniela-ceeridwen-velasquez",
@@ -2025,7 +2225,8 @@
           "url": "https://www.instagram.com/ceeridwen/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "francisca-reinadelcachureo-lombardo",
@@ -2040,7 +2241,8 @@
           "url": "https://www.instagram.com/reinadelcachureo/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "ignacio-noctan-herrera",
@@ -2059,7 +2261,8 @@
           "url": "https://noctan.newgrounds.com/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "jemma-tatts",
@@ -2069,7 +2272,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "luca-fabiano",
@@ -2084,7 +2288,8 @@
           "url": "https://www.instagram.com/afichescool/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "martin-alicate-ossandon",
@@ -2099,7 +2304,8 @@
           "url": "https://www.instagram.com/alicatekun/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "nacha-tat",
@@ -2109,7 +2315,8 @@
       "ciudad": "",
       "descripcion": "",
       "redes": [],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "paula-malito-pena",
@@ -2124,7 +2331,8 @@
           "url": "https://www.instagram.com/adj.malo/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "qaylla-citlali",
@@ -2139,7 +2347,8 @@
           "url": "https://www.instagram.com/qaylla_citlali/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "raul-wtv-castro",
@@ -2154,7 +2363,8 @@
           "url": "https://www.instagram.com/wtvposters/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "vicente-vroppet-bravo",
@@ -2173,7 +2383,8 @@
           "url": "https://vroppet.newgrounds.com/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     },
     {
       "id": "victoria-tijerassssss-orrego",
@@ -2192,7 +2403,8 @@
           "url": "https://tijerassssss.newgrounds.com/"
         }
       ],
-      "discografia": []
+      "discografia": [],
+      "region": ""
     }
   ]
 }
