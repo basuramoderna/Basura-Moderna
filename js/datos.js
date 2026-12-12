@@ -3,10 +3,17 @@
 // usa Live Server en VS Code o la versión publicada.
 window.datosListos = (async () => {
   const archivos = ["tocatas", "artistas", "radio", "editorial", "sitio"];
+  // Si un archivo secundario falla, el sitio sigue funcionando con lo demás; solo las tocatas son imprescindibles.
   const leidos = await Promise.all(archivos.map(async nombre => {
-    const respuesta = await fetch("data/" + nombre + ".json", { cache: "no-cache" });
-    if (!respuesta.ok) throw new Error("No se pudo leer data/" + nombre + ".json");
-    return respuesta.json();
+    try {
+      const respuesta = await fetch("data/" + nombre + ".json", { cache: "no-cache" });
+      if (!respuesta.ok) throw new Error("No se pudo leer data/" + nombre + ".json");
+      return await respuesta.json();
+    } catch (error) {
+      if (nombre === "tocatas") throw error;
+      console.warn(error);
+      return {};
+    }
   }));
   const [tocatas, artistasJson, radio, editorial, sitio] = leidos;
   const lista = (tocatas.tocatas || []).filter(t => t && t.titulo && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || ""));
