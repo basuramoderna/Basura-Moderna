@@ -64,19 +64,20 @@ function pintarPanel(panel, local) {
   cabeza.append(nodo("p", "panel-sigla", local.sigla), nodo("h3", "", local.nombre));
   if (local.salas.length > 1) cabeza.append(nodo("p", "panel-salas", local.salas.join(" · ")));
   cabeza.append(nodo("p", "panel-direccion", [local.direccion, local.ciudad].filter(Boolean).join(", ")));
-  // Carrusel: fotos propias del local; si no hay, los afiches de las tocatas que se hicieron ahí.
-  const carrusel = nodo("div", "panel-carrusel");
+  // Carrusel que avanza solo y nunca se detiene: fotos propias del local o, si no hay,
+  // los afiches de las tocatas que se hicieron ahí (si hay uno solo, se repite).
   const imagenes = local.fotos.length ? local.fotos.map(f => ({ src: f.src, alt: f.alt || "Foto de " + local.nombre }))
     : local.tocatas.filter(t => t.afiche).map(t => ({ src: t.mini || t.afiche, alt: "Afiche de " + t.titulo, href: fichaURL(t.id) }));
+  const carrusel = nodo("div", "panel-carrusel");
+  const pista = nodo("div", "panel-pista");
+  const grupo = nodo("div", "panel-grupo");
   for (const img of imagenes) {
-    const foto = imagen(img.src, img.alt);
-    foto.loading = "lazy";
-    if (img.href) {
-      const a = enlace("", img.href);
-      a.append(foto);
-      carrusel.append(a);
-    } else carrusel.append(foto);
+    const marco = img.href ? enlace("", img.href, "panel-afiche") : nodo("span", "panel-afiche");
+    marco.append(imagen(img.src, img.alt));
+    grupo.append(marco);
   }
+  pista.append(grupo);
+  carrusel.append(pista);
   const lista = nodo("ul", "panel-tocatas");
   for (const t of local.tocatas) {
     const item = nodo("li");
@@ -84,11 +85,35 @@ function pintarPanel(panel, local) {
     lista.append(item);
   }
   const caja = nodo("div", "panel-lista");
-  caja.append(nodo("h4", "", "Tocatas realizadas aquí (" + local.tocatas.length + ")"), lista);
+  const n = local.tocatas.length;
+  caja.append(nodo("h4", "", n + (n === 1 ? " tocata realizada:" : " tocatas realizadas:")), lista);
   const coordenadas = nodo("p", "panel-coordenadas", local.lat.toFixed(6) + ", " + local.lng.toFixed(6));
   panel.replaceChildren(cabeza, carrusel);
   if (local.descripcion) panel.append(parrafoConCorchetes(local.descripcion, "panel-descripcion"));
   panel.append(caja, coordenadas);
+  if (imagenes.length) llenarCarrusel(carrusel);
+}
+
+// Repite el grupo de afiches hasta cubrir el ancho y lo desplaza en loop, sin pausa.
+function llenarCarrusel(carrusel) {
+  const pista = carrusel.querySelector(".panel-pista");
+  const original = pista.querySelector(".panel-grupo");
+  pista.querySelectorAll(".copia").forEach(c => c.remove());
+  carrusel.classList.remove("en-loop");
+  if (movimientoReducido.matches) return;
+  const ancho = original.getBoundingClientRect().width;
+  if (!ancho) return;
+  const copias = Math.ceil(carrusel.clientWidth / ancho) + 1;
+  for (let i = 0; i < copias; i++) {
+    const copia = original.cloneNode(true);
+    copia.classList.add("copia");
+    copia.setAttribute("aria-hidden", "true");
+    copia.querySelectorAll("a").forEach(a => { a.tabIndex = -1; });
+    pista.append(copia);
+  }
+  pista.style.setProperty("--desplazar", (-ancho) + "px");
+  pista.style.setProperty("--duracion", Math.max(6, ancho / 35).toFixed(1) + "s");
+  carrusel.classList.add("en-loop");
 }
 
 async function iniciarMapaCircuito(tocatas) {
@@ -103,6 +128,11 @@ async function iniciarMapaCircuito(tocatas) {
   const panel = document.getElementById("panel-local");
   const enCelular = matchMedia("(max-width: 760px)");
   pintarPanel(panel, null);
+  let espera;
+  addEventListener("resize", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => { const c = panel.querySelector(".panel-carrusel"); if (c) llenarCarrusel(c); }, 200);
+  });
 
   let mapa = null;
   let zonaHud = null;

@@ -1,4 +1,4 @@
-# Basura Moderna — versión 6.5
+# Basura Moderna — versión 6.6
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -185,6 +185,16 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 6.5
+
+- Panel del mapa: los afiches del local pasan como carrusel automático sin pausa (igual que el del inicio). Si hay un solo afiche, el carrusel repite ese afiche. Los afiches se ven completos, todos del mismo tamaño.
+- El panel tiene altura fija; solo la caja de tocatas tiene scroll vertical propio.
+- El encabezado ahora dice "X tocatas realizadas:" (o "1 tocata realizada:").
+- Cartel de artistas: los nombres ya no se cortan entre líneas.
+- Afichistas y fotógrafxs aparecen dentro de su región ("Afiches y fotos: …").
+- Festival La Colorina: solo quedan registradas las músicas (Javiera Electra, Dadalú, Mora Lucay, Juana Ácido, Ningún Paisaje, Taller de Sueños, Gemeleste); el resto se quitó del archivo y de la planilla.
+- Número de versión de CSS y JS: `?v=6.6`.
 
 ## Cambios respecto a la 6.4
 

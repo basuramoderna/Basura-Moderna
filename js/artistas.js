@@ -15,7 +15,6 @@ function nivelEnCartel(n) {
 function iniciarCartel(artistas) {
   const cartel = document.getElementById("cartel-musicales");
   if (!cartel) return;
-  const creditos = document.getElementById("creditos-visuales");
   const buscador = document.getElementById("buscar-cartel");
   const consulta = buscador.elements.consulta;
   const nombre = (a, extra) => {
@@ -30,44 +29,43 @@ function iniciarCartel(artistas) {
   const ORDEN_REGIONES = ["Región de Valparaíso", "Región Metropolitana", "Región de Arica y Parinacota", "Región de Tarapacá", "Región de Antofagasta", "Región de Atacama", "Región de Coquimbo", "Región de O'Higgins", "Región del Maule", "Región de Ñuble", "Región del Biobío", "Región de La Araucanía", "Región de Los Ríos", "Región de Los Lagos", "Región de Aysén", "Región de Magallanes", "Fuera de Chile"];
   const SIN_REGION = "Procedencia por confirmar";
   const musicales = artistas.filter(a => esMusical(a) && a.tocatas.length).sort((a, b) => b.tocatas.length - a.tocatas.length || a.nombre.localeCompare(b.nombre, "es"));
+  const visuales = artistas.filter(a => a.afiches.length || a.fotos.length)
+    .sort((a, b) => (b.afiches.length + b.fotos.length) - (a.afiches.length + a.fotos.length) || a.nombre.localeCompare(b.nombre, "es"));
   const porRegion = new Map();
-  for (const a of musicales) {
-    const region = a.region || SIN_REGION;
-    if (!porRegion.has(region)) porRegion.set(region, []);
-    porRegion.get(region).push(a);
-  }
+  const bloqueDe = region => {
+    if (!porRegion.has(region)) porRegion.set(region, { musicales: [], visuales: [] });
+    return porRegion.get(region);
+  };
+  musicales.forEach(a => bloqueDe(a.region || SIN_REGION).musicales.push(a));
+  visuales.forEach(a => bloqueDe(a.region || SIN_REGION).visuales.push(a));
+  const detalleVisual = a => [a.afiches.length && plural(a.afiches.length, "afiche", "afiches"), a.fotos.length && "fotos en " + plural(a.fotos.length, "tocata", "tocatas")].filter(Boolean).join(" · ");
   const posicion = r => r === SIN_REGION ? 999 : (ORDEN_REGIONES.indexOf(r) + 1 || 900);
   const regiones = [...porRegion.keys()].sort((a, b) => posicion(a) - posicion(b) || a.localeCompare(b, "es"));
   for (const region of regiones) {
+    const { musicales: musicos, visuales: graficos } = porRegion.get(region);
     const bloque = nodo("div", "bloque-region" + (region === SIN_REGION ? " sin-region" : ""));
     bloque.append(nodo("h3", "titulo-region", region));
-    const renglon = nodo("p", "renglon-cartel");
-    porRegion.get(region).forEach((a, i) => {
-      if (i) renglon.append(nodo("span", "separador-cartel", " ✶ "));
-      const n = nombre(a, plural(a.tocatas.length, "tocata", "tocatas"));
-      n.classList.add("nivel-" + nivelEnCartel(a.tocatas.length));
-      renglon.append(n);
-    });
-    bloque.append(renglon);
+    if (musicos.length) {
+      const renglon = nodo("p", "renglon-cartel");
+      musicos.forEach((a, i) => {
+        if (i) renglon.append(nodo("span", "separador-cartel", " ✶ "));
+        const n = nombre(a, plural(a.tocatas.length, "tocata", "tocatas"));
+        n.classList.add("nivel-" + nivelEnCartel(a.tocatas.length));
+        renglon.append(n);
+      });
+      bloque.append(renglon);
+    }
+    // Afichistas y fotógrafxs de la misma región, como créditos al pie del bloque.
+    if (graficos.length) {
+      const creditosRegion = nodo("p", "creditos-region");
+      creditosRegion.append(nodo("span", "rotulo-creditos", "Afiches y fotos: "));
+      graficos.forEach((a, i) => {
+        if (i) creditosRegion.append(nodo("span", "separador-cartel", " · "));
+        creditosRegion.append(nombre(a, detalleVisual(a)));
+      });
+      bloque.append(creditosRegion);
+    }
     cartel.append(bloque);
-  }
-
-  const grupos = [
-    ["Afiches por", artistas.filter(a => a.afiches.length).sort((a, b) => b.afiches.length - a.afiches.length), a => plural(a.afiches.length, "afiche", "afiches")],
-    ["Fotografía por", artistas.filter(a => a.fotos.length), a => plural(a.fotos.length, "tocata", "tocatas")],
-    ["Otras artes en el cartel", artistas.filter(a => a.tipo === "visual" && !a.afiches.length && !a.fotos.length && a.tocatas.length), a => plural(a.tocatas.length, "tocata", "tocatas")]
-  ];
-  for (const [titulo, lista, detalle] of grupos) {
-    if (!lista.length) continue;
-    const bloque = nodo("div", "bloque-creditos");
-    bloque.append(nodo("h3", "", titulo));
-    const nombres = nodo("p", "nombres-creditos");
-    lista.forEach((a, i) => {
-      if (i) nombres.append(nodo("span", "separador-cartel", " · "));
-      nombres.append(nombre(a, detalle(a)));
-    });
-    bloque.append(nombres);
-    creditos.append(bloque);
   }
 
   const todos = [...document.querySelectorAll("#artistas .nombre-cartel")];
@@ -81,7 +79,7 @@ function iniciarCartel(artistas) {
       if (coincide) visibles++;
     }
     cuenta.textContent = texto ? plural(visibles, "coincidencia", "coincidencias")
-      : plural(musicales.length, "artista musical", "artistas musicales") + " · " + plural(artistas.filter(esVisual).length, "artista visual", "artistas visuales");
+      : plural(musicales.length, "artista musical", "artistas musicales") + " · " + plural(visuales.length, "artista visual", "artistas visuales");
   };
   buscador.addEventListener("input", filtrar);
   buscador.addEventListener("submit", e => {
