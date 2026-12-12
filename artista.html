@@ -20,16 +20,27 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marcas/icono.png">
     <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
-    <link rel="stylesheet" href="css/estilos.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-punk.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=6.7">
+    <script>
+      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque la primera vez (js/y2k.js).
+      (function () {
+        try {
+          var raiz = document.documentElement, quieto = localStorage.getItem("bm-movimiento") === "no";
+          if (quieto) raiz.classList.add("quieto");
+          if (!quieto && !localStorage.getItem("bm-arranque") && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/estilos.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-punk.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=7.1">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=6.7" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=6.7" defer></script>
-    <script src="js/comun.js?v=6.7" defer></script>
-    <script src="js/artistas.js?v=6.7" defer></script>
-    <script src="js/ps2.js?v=6.7" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=7.1" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=7.1" defer></script>
+    <script src="js/comun.js?v=7.1" defer></script>
+    <script src="js/artistas.js?v=7.1" defer></script>
+    <script src="js/y2k.js?v=7.1" defer></script>
+    <script src="js/ps2.js?v=7.1" defer></script>
   </head>
   <body class="pagina-artistas pagina-ficha-artista">
     <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -48,7 +59,7 @@
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal" class="ancho seccion ficha ficha-artista">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <a class="boton rojo volver-archivo" href="colectivo.html#artistas">Volver a artistas</a>
+      <a class="boton volver-archivo" href="colectivo.html#artistas">Volver a artistas</a>
       <article id="ficha-artista">
         <h1>Ficha de artista</h1>
       </article>

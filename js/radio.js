@@ -86,7 +86,7 @@ function iniciarRadio(radio, tocatas) {
   } else equipo.replaceChildren(nodo("p", "ticket-vacio", "La próxima emisión se anunciará aquí."));
 
   iniciarTransmisiones(radio.transmisiones || []);
-  iniciarVideos(document.getElementById("xm"), radio.xm || []);
+  iniciarVideos(document.getElementById("xm"), radio.xm || [], "WARÉN XM");
   iniciarRotacion(radio.rotacion || [], tocatas);
   const videoteca = document.getElementById("videoteca");
   iniciarVideos(videoteca, radio.videos || []);
@@ -166,9 +166,74 @@ function videoYoutube(video) {
   }
   return tarjeta;
 }
-function iniciarVideos(caja, lista) {
+// Televisor con canales (7.1): una pantalla y la lista de canales al lado. Cada canal es un video;
+// al cambiar de canal hay un golpe de estática y el número de canal aparece en pantalla, como en una tele de verdad.
+// YouTube sigue sin cargarse hasta que alguien aprieta play.
+function iniciarVideos(caja, lista, marca = "BASURA-VISIÓN") {
   if (!caja) return;
-  for (const video of lista) caja.append(videoYoutube(video || {}));
+  const videos = lista.filter(v => v && v.url);
+  if (!videos.length) { caja.append(nodo("p", "transmisiones-vacio", "Sin señal por ahora.")); return; }
+  const numero = i => String(i + 1).padStart(2, "0");
+  const nombreDe = v => v.titulo || "Señal sin identificar";
+  const tele = nodo("div", "tele");
+  const mueble = nodo("div", "tele-mueble");
+  const pantalla = nodo("div", "tele-pantalla");
+  const osd = nodo("span", "tele-osd");
+  osd.setAttribute("aria-hidden", "true");
+  const nieve = nodo("span", "tele-nieve");
+  nieve.setAttribute("aria-hidden", "true");
+  const panelTele = nodo("div", "tele-panel");
+  const anterior = nodo("button", "tele-boton", "CH ▼");
+  const siguiente = nodo("button", "tele-boton", "CH ▲");
+  anterior.type = siguiente.type = "button";
+  anterior.setAttribute("aria-label", "Canal anterior");
+  siguiente.setAttribute("aria-label", "Canal siguiente");
+  const led = nodo("i", "tele-led");
+  led.setAttribute("aria-hidden", "true");
+  panelTele.append(nodo("span", "tele-marca", marca), led, anterior, siguiente);
+  mueble.append(pantalla, panelTele);
+  const guia = nodo("div", "tele-guia");
+  const ahora = nodo("div", "tele-ahora");
+  ahora.setAttribute("aria-live", "polite");
+  const canales = nodo("ol", "tele-canales");
+  canales.setAttribute("aria-label", "Canales");
+  const botones = videos.map((video, i) => {
+    const boton = nodo("button", "tele-canal");
+    boton.type = "button";
+    boton.append(nodo("span", "tele-canal-numero", "CH " + numero(i)), nodo("span", "tele-canal-nombre", nombreDe(video)));
+    if (video.credito) boton.append(nodo("small", "", video.credito));
+    boton.addEventListener("click", () => sintonizar(i));
+    const item = nodo("li");
+    item.append(boton);
+    canales.append(item);
+    return boton;
+  });
+  guia.append(nodo("p", "tele-guia-titulo", "Guía de canales"), canales);
+  tele.append(mueble, guia);
+  caja.append(tele);
+  let actual = -1, esperaNieve = 0, esperaOsd = 0;
+  function sintonizar(i, primera = false) {
+    actual = (i + videos.length) % videos.length;
+    const video = videos[actual];
+    const tarjeta = videoYoutube({ ...video, titulo: video.titulo || "Canal " + numero(actual) });
+    const nuevaPantalla = tarjeta.querySelector(".video-pantalla");
+    pantalla.replaceChildren(nuevaPantalla, osd, nieve);
+    botones.forEach((b, n) => b.setAttribute("aria-pressed", String(n === actual)));
+    ahora.replaceChildren(nodo("span", "tele-ahora-numero", "AHORA EN CH " + numero(actual)), nodo("strong", "", nombreDe(video)));
+    if (video.credito) ahora.append(nodo("span", "", video.credito));
+    osd.textContent = "CH " + numero(actual);
+    clearTimeout(esperaOsd); clearTimeout(esperaNieve);
+    tele.classList.add("con-osd");
+    esperaOsd = setTimeout(() => tele.classList.remove("con-osd"), 2600);
+    if (!primera && !movimientoReducido.matches) {
+      tele.classList.add("cambiando");
+      esperaNieve = setTimeout(() => tele.classList.remove("cambiando"), 380);
+    }
+  }
+  anterior.addEventListener("click", () => sintonizar(actual - 1));
+  siguiente.addEventListener("click", () => sintonizar(actual + 1));
+  sintonizar(0, true);
+  guia.prepend(ahora);
 }
 
 // En rotación: la portada del tema es la imagen principal. Si hay video de YouTube,

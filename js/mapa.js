@@ -18,6 +18,7 @@ function localesDelCircuito(tocatas, salas) {
     if (!locales.has(clave)) {
       locales.set(clave, { nombre: sala.lugar || sala.nombre, sigla: sala.sigla || sala.nombre.slice(0, 3).toUpperCase(),
         lat: sala.lat, lng: sala.lng, ciudad: sala.ciudad, zona: zonaDeCiudad(sala.ciudad), direccion: sala.direccion || "",
+        globo: ["ne", "no", "se", "so"].includes(sala.globo) ? sala.globo : "",
         descripcion: "", fotos: [], salas: [], tocatas: [] });
     }
     const local = locales.get(clave);
@@ -34,6 +35,7 @@ function localesDelCircuito(tocatas, salas) {
 
 // Hacia dónde sale el globo: lejos del local más cercano de la misma ciudad, para que no se tapen.
 function direccionDelGlobo(local, locales) {
+  if (local.globo) return local.globo;  // elegido a mano en data/salas.json (campo «globo»)
   let cercano = null, mejor = Infinity;
   for (const otro of locales) {
     if (otro === local || otro.zona !== local.zona) continue;
@@ -92,6 +94,9 @@ function pintarPanel(panel, local) {
   if (local.descripcion) panel.append(parrafoConCorchetes(local.descripcion, "panel-descripcion"));
   panel.append(caja, coordenadas);
   if (imagenes.length) llenarCarrusel(carrusel);
+  // El panel no se lee entero al cambiar: los lectores de pantalla solo anuncian el local elegido.
+  const anuncio = document.getElementById("anuncio-local");
+  if (anuncio) anuncio.textContent = local.nombre + ", " + n + (n === 1 ? " tocata realizada." : " tocatas realizadas.");
 }
 
 // Repite el grupo de afiches hasta cubrir el ancho y lo desplaza en loop, sin pausa.
@@ -133,6 +138,7 @@ async function iniciarMapaCircuito(tocatas) {
     clearTimeout(espera);
     espera = setTimeout(() => { const c = panel.querySelector(".panel-carrusel"); if (c) llenarCarrusel(c); }, 200);
   });
+  movimientoReducido.addEventListener("change", () => { const c = panel.querySelector(".panel-carrusel"); if (c) llenarCarrusel(c); });
 
   let mapa = null;
   let zonaHud = null;

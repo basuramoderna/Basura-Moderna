@@ -1,12 +1,13 @@
 // ==========================================================================
-// CAPA PS2 — versión 6.7
+// CAPA PS2 — versión 7.1
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano, filtros de relieve y LOGROS.
 // Todo se guarda solo en el navegador de cada persona: no hay rastreo.
 // Para apagar la capa, quita capa-ps2.css y ps2.js de cada HTML.
 // ==========================================================================
 (() => {
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  // Sin movimiento si el sistema lo pide o si la persona apagó el movimiento del sitio (js/comun.js).
+  const quieto = typeof movimientoReducido !== "undefined" ? movimientoReducido : matchMedia("(prefers-reduced-motion: reduce)");
   const crear = (etiqueta, clase, texto) => {
     const e = document.createElement(etiqueta);
     if (clase) e.className = clase;
@@ -278,7 +279,9 @@
       e.style.cssText = `left:${x};top:${y};width:${tam}px`;
       hud.append(e);
     });
-    hud.append(estado, alerta, radar, cinta);
+    // Desde la 7.1 el «EN VIVO / reloj» vive en la barra de sistema de arriba (js/y2k.js).
+    if (document.querySelector(".barra-sistema")) hud.append(alerta, radar, cinta);
+    else hud.append(estado, alerta, radar, cinta);
     banner.append(hud);
     radarGlobo(lienzo);
     // Anotación con línea que apunta al dibujo
@@ -354,7 +357,7 @@
     elemento.dataset.eco = elemento.textContent.trim();
     elemento.classList.add("con-eco");
   }
-  document.querySelectorAll(".portal-txt h3, .obra-contenido h2, .error-404 h1").forEach(eco);
+  document.querySelectorAll(".obra-contenido h2, .error-404 h1").forEach(eco);  // solo títulos grandes (7.1)
 
   // ------------------------------------------------------------------
   // LOGROS: medallas que se desbloquean usando el sitio.
@@ -394,22 +397,22 @@
     { id: "logro", nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", forma: "rombo", color: "acido", icono: "OK" },
     { id: "recarga", nombre: "QUÉ QUIERES DE MÍ", como: "Recarga la página 4 veces seguidas.", texto: "Se siente como que te hundan la cabeza en el agua.", forma: "circulo", color: "cian", icono: "F5" },
     { id: "diablo", nombre: "EL DIABLO EN LOS DETALLES", como: "Haz clic en la estrella que gira al revés.", texto: "No se le escapa ni una.", forma: "diablo", color: "rojo", icono: "666" },
-    { id: "marisenal", nombre: "LA MARISEÑAL", como: "Vuelve a la página en el momento justo.", texto: "Problemas de abandono aquí.", forma: "estrella", color: "magenta", icono: "!!" },
+    { id: "marisenal", nombre: "LA RATASEÑAL", como: "Vuelve a la página en el momento justo.", texto: "Problemas de abandono aquí.", forma: "estrella", color: "magenta", icono: "!!" },
     { id: "bipolaridad", nombre: "LA RATA ES UN REPTIL", como: "Cambia al ratón de color 20 veces.", texto: "¿Quién te lo dijo?", forma: "rata", color: "magenta", icono: "20" },
     { id: "copion", nombre: "PILLÍN PILLUELO", como: "Copia un texto del sitio.", texto: "Recuerda citar la fuente.", forma: "copia", color: "cromo", icono: "C+V" },
-    // 6.7: una fila nueva para lo que llegó en la 6.x (mapa, artistas, compartir, Laucha)
-    { id: "pin", nombre: "¿Y DÓNDE QUEDA ESO?", como: "Abre un local en el mapa del circuito.", texto: "Pregúntale al de la esquina.", forma: "globo", color: "rojo", icono: "M1" },
-    { id: "gira", nombre: "GIRA ANTICENTRALISTA", como: "Recorre todas las zonas del mapa, de M1 a M7.", texto: "Sin auspicio de nadie.", forma: "estrella", color: "acido", icono: "M7" },
-    { id: "locales", nombre: "CONOCEDOR DE BAÑOS", como: "Abre todos los locales del mapa.", texto: "Ya sabes cuál tiene papel.", forma: "puerta", color: "cromo", icono: "WC" },
-    { id: "carrusel", nombre: "ALCANZÓ A PASAR", como: "Atrapa un afiche del carrusel de un local.", texto: "Esto no se detiene.", forma: "afiche", color: "magenta", icono: ">>" },
-    { id: "groupie", nombre: "GROUPIE", como: "Abre la ficha de un artista.", texto: "Fírmame la polera.", forma: "corazon", color: "cian", icono: "FAN" },
-    { id: "manager", nombre: "MANAGER SIN SUELDO", como: "Abre la ficha de 10 artistas distintos.", texto: "Te pagamos en visibilidad.", forma: "afiche", color: "oro", icono: "10" },
-    { id: "cabeza", nombre: "CABEZA DE CARTEL", como: "Haz clic en uno de los nombres más grandes del cartel.", texto: "Toca último y se demora en probar sonido.", forma: "estrella5", color: "rojo", icono: "#1" },
-    { id: "region", nombre: "NO AL CENTRALISMO", como: "Busca una región en el cartel de artistas.", texto: "Chile no termina en la Alameda.", forma: "escudo", color: "cian", icono: "XV" },
-    { id: "compartir", nombre: "BOCA A BOCA", como: "Comparte una tocata.", texto: "Así se llenan las tocatas.", forma: "globo", color: "acido", icono: "↗" },
-    { id: "seguidor", nombre: "LOS SIGO DESDE EL PRINCIPIO", como: "Desde la ficha de un artista, abre una de sus tocatas.", texto: "Antes eran mejores.", forma: "ticket", color: "oro", icono: "♫" },
-    { id: "fanzine", nombre: "HAZLO TÚ MISMX", como: "Genera tu propio fanzine en Haz tu fanzine.", texto: "Fotocopia y reparte.", forma: "copia", color: "magenta", icono: "DIY" },
-    { id: "habla", nombre: "HABLA, BASURA", como: "Pasa un rato en Habla Basura.", texto: "Todxs tenemos algo que decir.", forma: "globo", color: "cromo", icono: "..." },
+    // 7.1: fila de logros para lo nuevo de la 6.x (mapa, artistas, compartir, Laucha, movimiento). Nombres y frases de Noctan.
+    { id: "pin", nombre: "ZONA DE BATALLA", como: "Abre un local en el mapa del circuito.", texto: "De aquí salen duendes.", forma: "globo", color: "rojo", icono: "M1" },
+    { id: "gira", nombre: "BASURA WORLD TOUR", como: "Recorre todos los mapas, de M1 a M7.", texto: "Hasta a tu living llegamos si queremos.", forma: "estrella", color: "acido", icono: "M7" },
+    { id: "locales", nombre: "FISCALIZADOR", como: "Abre todos los locales del mapa.", texto: "Un poco de todo en el abanico de calidad.", forma: "puerta", color: "cromo", icono: "✓" },
+    { id: "groupie", nombre: "CAZADOR DE TALENTOS", como: "Abre la ficha de un artista.", texto: "Oye, yo a ti te he visto en internet...", forma: "estrella5", color: "cian", icono: "FAN" },
+    { id: "porteno", nombre: "ESTE PUERTO ESCURRE CULTURA", como: "Abre la ficha de 15 artistas de la región de Valparaíso.", texto: "SANTIAGO, NUNCA TE HEMOS NECESITADO.", forma: "escudo", color: "acido", icono: "V" },
+    { id: "manager", nombre: "MANAGER", como: "Abre la ficha de 30 artistas distintos.", texto: "Te pagamos con visibilidad.", forma: "afiche", color: "oro", icono: "30" },
+    { id: "compartir", nombre: "BOCA A BOCA", como: "Comparte una tocata.", texto: "Como un buen beso.", forma: "globo", color: "acido", icono: "↗" },
+    { id: "fanzine", nombre: "HAZLO TÚ MISMX", como: "Genera tu propio fanzine en Haz tu fanzine.", texto: "Imprime, reparte y repite.", forma: "copia", color: "magenta", icono: "DIY" },
+    { id: "habla", nombre: "DÍMELO, BASURA", como: "Haz clic en el formulario de Habla Basura.", texto: "Todxs tienen algo que decir.", forma: "globo", color: "cromo", icono: "..." },
+    { id: "sacrilegio", nombre: "SACRILEGIO", como: "Hojea un fanzine de principio a fin.", texto: "Definitivamente se siente mejor en físico.", forma: "afiche", color: "cian", icono: "1/8" },
+    { id: "campeones", nombre: "CIUDAD DE CAMPEONES", como: "Haz clic en el vagón.", texto: "Calera querida, siempre en mi corazón.", forma: "corazon", color: "rojo", icono: "LC" },
+    { id: "quietos", nombre: "UY, QUIETOS", como: "Desactiva el movimiento del sitio.", texto: "Si no te mueves, no te ve.", forma: "ojo", color: "cromo", icono: "||" },
     { id: "platino", nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", forma: "corona", color: "platino", icono: "P" }
   ];
   const COLORES = {
@@ -443,14 +446,16 @@
     diablo: "M18 4l18 24h28L82 4l4 32c7 9 9 19 6 30-6 18-23 30-42 30S14 84 8 66c-3-11-1-21 6-30Z",
     copia: "M6 30h54v64H6ZM40 6h54v64H66V30H40Z"
   };
+  window.BM_LOGROS = { total: LOGROS.length };  // lo lee la pantalla de arranque (js/y2k.js)
   const CLAVE = "bm-logros";
   let estado = { logros: {}, paginas: [], fichas: [], dias: [] };
   try { estado = { ...estado, ...JSON.parse(localStorage.getItem(CLAVE) || "{}") }; } catch {}
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {} };
 
+  let numeroMedalla = 0;
   function medalla(logro, desbloqueado) {
     const [claro, medio, oscuro] = COLORES[logro.color];
-    const g = "g" + logro.id;
+    const g = "g" + logro.id + "-" + (++numeroMedalla);  // id único: la misma medalla puede estar en el aviso y en el panel
     const forma = FORMAS[logro.forma] || "";
     const figura = logro.forma === "circulo" ? '<circle cx="50" cy="50" r="44"/>'
       : forma.startsWith("M") ? `<path d="${forma}"/>` : `<polygon points="${forma}"/>`;
@@ -574,6 +579,21 @@
       armado = false; borrar.textContent = "Progreso borrado";
     });
     pintarPanel();
+    // Memory card plegable (7.1): se ve el contador y la barra; las medallas se abren con el botón.
+    const lista = document.getElementById("lista-logros");
+    const abrir = panel.querySelector(".abrir-memoria");
+    if (lista && abrir) {
+      const poner = abierta => {
+        lista.hidden = !abierta;
+        abrir.setAttribute("aria-expanded", String(abierta));
+        abrir.lastChild.textContent = abierta ? "Cerrar memory card ▴" : "Abrir memory card ▾";
+        try { localStorage.setItem("bm-memoria", abierta ? "abierta" : "cerrada"); } catch {}
+      };
+      let abierta = false;
+      try { abierta = localStorage.getItem("bm-memoria") === "abierta"; } catch {}
+      poner(abierta);
+      abrir.addEventListener("click", () => poner(lista.hidden));
+    }
   }
   montarPanel();
 
@@ -622,37 +642,28 @@
   document.addEventListener("copy", () => { if (String(getSelection()).trim().length >= 3) desbloquear("copion"); });
   document.addEventListener("toggle", e => { if (e.target.matches?.(".eventos-pasados") && e.target.open) desbloquear("fomo"); }, true);
   document.addEventListener("input", e => { if (e.target.name === "consulta" && e.target.value.trim().length >= 3) desbloquear("detective"); });
-  // 6.7: logros de la fila nueva
-  const plano = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  // 7.1: logros de la fila nueva
   document.addEventListener("bm:local", e => {
     desbloquear("pin");
     if (agregarA("locales", e.detail.sigla) >= e.detail.total) desbloquear("locales");
   });
-  document.addEventListener("bm:fanzine", () => desbloquear("fanzine"));
   document.addEventListener("bm:zona", e => { if (agregarA("zonas", e.detail.zona) >= e.detail.total) desbloquear("gira"); });
+  document.addEventListener("bm:fanzine", () => desbloquear("fanzine"));
+  document.addEventListener("bm:hojeado", () => desbloquear("sacrilegio"));
+  document.addEventListener("bm:quieto", e => { if (e.detail.quieto) desbloquear("quietos"); });
   document.addEventListener("click", e => {
     const t = e.target;
     if (!(t instanceof Element)) return;
-    if (t.closest("a.panel-afiche")) desbloquear("carrusel");
-    if (t.closest(".nombre-cartel.nivel-1")) desbloquear("cabeza");
     if (t.closest(".boton-compartir")) desbloquear("compartir");
-    if (t.closest(".fila-tocata-artista a")) desbloquear("seguidor");
+    if (t.closest("#habla-contenido a[href*='docs.google'], #habla-contenido .habla-intro a")) desbloquear("habla");
+    const vagon = t.closest(".vagon-calera");
+    if (vagon) {
+      desbloquear("campeones");
+      vagon.classList.add("pitando");
+      sonar([660, 523, 660, 523], "square", .12);  // ¡chu-chu!
+      setTimeout(() => vagon.classList.remove("pitando"), 700);
+    }
   }, true);
-  document.addEventListener("input", e => {
-    if (!e.target.closest?.("#buscar-cartel")) return;
-    const texto = plano(e.target.value);
-    if (texto.length < 4) return;
-    const regiones = [...document.querySelectorAll(".titulo-region > span")].map(r => plano(r.textContent));
-    if (regiones.some(r => r.includes(texto) && texto !== "region")) desbloquear("region");
-  });
-  const habla = document.getElementById("habla-basura");
-  if (habla && "IntersectionObserver" in window) {
-    let espera;
-    new IntersectionObserver(([v]) => {
-      clearTimeout(espera);
-      if (v.isIntersecting) espera = setTimeout(() => desbloquear("habla"), 3000);
-    }, { rootMargin: "0px 0px -40% 0px" }).observe(habla);
-  }
 
   // ------------------------------------------------------------------
   // Logros secretos (5.2): huevos de cromo, ratitas, estrella al revés (Laucha),
@@ -719,22 +730,26 @@
     if (camino && agregarA("caminos", camino) >= 3) setTimeout(() => desbloquear("roguelike"), 900);
   }
 
-  // LA MARISEÑAL: la pestaña llama de vuelta; hay que volver justo cuando dice «¡AHORA!».
+  // LA RATASEÑAL: la pestaña llama de vuelta; hay que volver justo cuando dice «AHORA!».
+  // Después del «AHORA!» se resigna y, al final, el título vuelve a ser el de siempre.
   const tituloOriginal = document.title;
   let salida = 0, relojTitulo = 0;
-  const LLAMADOS = [[0, "¿Te vas?"], [4, "Vuelve..."], [8, "VUELVE EN 3"], [9, "VUELVE EN 2"], [10, "VUELVE EN 1"], [11, "¡¡AHORA!!"], [13.5, "Ya no importa."]];
+  const LLAMADOS = [[0, "Te fuiste?"], [3, "Está bien..."], [6, "oye pero..."], [9, "hay un secreto"], [12, "si vuelves en..."],
+    [15, "3..."], [16, "2..."], [17, "1..."], [18, "AHORA!"], [20.5, "fua.."], [23, "bueno ya fue"], [26, "en que estabamos?"], [29, tituloOriginal]];
+  const AHORA = [18, 20.5];  // ventana para volver
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       salida = Date.now();
       relojTitulo = setInterval(() => {
         const s = (Date.now() - salida) / 1000;
         document.title = LLAMADOS.filter(([desde]) => s >= desde).pop()[1];
+        if (s >= LLAMADOS[LLAMADOS.length - 1][0]) clearInterval(relojTitulo);
       }, 250);
     } else {
       clearInterval(relojTitulo);
       document.title = tituloOriginal;
       const s = (Date.now() - salida) / 1000;
-      if (salida && s >= 11 && s < 13.5) desbloquear("marisenal");
+      if (salida && s >= AHORA[0] && s < AHORA[1]) desbloquear("marisenal");
       salida = 0;
     }
   });
@@ -860,8 +875,10 @@
       const id = new URLSearchParams(location.search).get("id");
       if ((datos.artistas || []).some(a => a.id === id)) {
         desbloquear("groupie");
-        const vistos = agregarA("artistas", id);
-        if (vistos >= 10) desbloquear("manager");
+        if (agregarA("artistas", id) >= 30) desbloquear("manager");
+        // ESTE PUERTO ESCURRE CULTURA: 15 fichas distintas de artistas de la región de Valparaíso
+        const porRegion = new Map((datos.artistas || []).map(a => [a.id, a.region]));
+        if (estado.artistas.filter(a => porRegion.get(a) === "Región de Valparaíso").length >= 15) desbloquear("porteno");
       }
     }
     if (pagina === "radio") montarRadio();
