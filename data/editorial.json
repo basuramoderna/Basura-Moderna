@@ -1,42 +1,112 @@
 {
+  "sobre": {
+    "titulo": "¿Qué es Laucha?",
+    "parrafos": [
+      "Laucha es el brazo de papel de Basura Moderna: una editorial independiente para publicar material original en formatos gráficos que se puedan tocar, doblar, prestar y perder en una mochila.",
+      "Hacemos fanzines, gráfica impresa y publicaciones pequeñas, editadas y armadas por nosotrxs. No hay tienda ni envíos: la mesa de Laucha aparece en las tocatas y ferias gráficas, y lo que no alcanza a imprimirse se publica aquí mismo.",
+      "Y porque el fanzine es de quien lo hace, más abajo te dejamos una herramienta para armar el tuyo."
+    ],
+    "imagenes": [
+      {
+        "src": "assets/editorial/laucha-placeholder-1.webp",
+        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
+      },
+      {
+        "src": "assets/editorial/laucha-placeholder-2.webp",
+        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
+      },
+      {
+        "src": "assets/editorial/laucha-placeholder-3.webp",
+        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
+      },
+      {
+        "src": "assets/editorial/laucha-placeholder-4.webp",
+        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
+      },
+      {
+        "src": "assets/editorial/laucha-placeholder-5.webp",
+        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
+      },
+      {
+        "src": "assets/editorial/laucha-placeholder-6.webp",
+        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
+      }
+    ]
+  },
+  "ejemplo": {
+    "titulo": "Fanzine de ejemplo",
+    "tipo": "Muestrario",
+    "nota": "Un fanzine falso para que veas cómo se hojea una publicación de Laucha: portada, seis páginas y contraportada armadas con afiches del archivo. Es el mismo formato de ocho caras que puedes armar tú más abajo.",
+    "disponibilidad": "Ejemplar de muestra para hojear en pantalla. No está a la venta.",
+    "video": "",
+    "paginas": [
+      {
+        "portada": true,
+        "titulo": "Papel de tocata",
+        "imagen": "assets/marcas/laucha-negro.webp",
+        "alt": "Emblema de Editorial Laucha",
+        "pie": "Portada."
+      },
+      {
+        "portada": false,
+        "titulo": "Donde emana",
+        "imagen": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp",
+        "alt": "Afiche del debut de Basura Moderna",
+        "pie": "Página 1 · Casa Puerto Mayor, Valparaíso, 2023."
+      },
+      {
+        "portada": false,
+        "titulo": "Rizoma",
+        "imagen": "assets/afiches/2024-11-01-festival-rizoma.webp",
+        "alt": "Afiche del Festival Rizoma",
+        "pie": "Página 2 · Espacio La Compañía, Valparaíso, 2024."
+      },
+      {
+        "portada": false,
+        "titulo": "Antropofagia",
+        "imagen": "assets/afiches/2025-04-12-antropofagia-en-valparaiso.webp",
+        "alt": "Afiche de Antropofagia en Valparaíso",
+        "pie": "Página 3 · Espacio La Compañía, Valparaíso, 2025."
+      },
+      {
+        "portada": false,
+        "titulo": "Festival Basura",
+        "imagen": "assets/afiches/2026-09-05-festival-basura.webp",
+        "alt": "Afiche del Festival Basura en Quilpué",
+        "pie": "Página 4 · Ex-Fábrica El Sol, Quilpué, 2026."
+      },
+      {
+        "portada": false,
+        "titulo": "La cuenta",
+        "imagen": "assets/afiches/2026-09-09-tito-castro-en-journal.webp",
+        "alt": "Afiche con forma de boleta de café de Tito Castro en Journal",
+        "pie": "Página 5 · Café Journal, Viña del Mar, 2026."
+      },
+      {
+        "portada": false,
+        "titulo": "Hasta nunca",
+        "imagen": "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera.webp",
+        "alt": "Afiche de «¡Hasta nunca Flores!» en La Calera",
+        "pie": "Página 6 · Centro Cultural La Calera, 2026."
+      },
+      {
+        "portada": true,
+        "contraportada": true,
+        "titulo": "Basura Moderna",
+        "imagen": "assets/marcas/bm-letras-negro.webp",
+        "alt": "Logo de Basura Moderna",
+        "pie": "Contraportada."
+      }
+    ]
+  },
   "mostrar": false,
-  "publicaciones": [
-    {
-      "titulo": "Papel de tocata",
-      "tipo": "Maqueta de fanzine",
-      "nota": "Un pequeño muestrario de afiches del colectivo. En estas cuatro páginas, las letras del debut, una rata en llamas y un jardín de esqueletos comparten el mismo pliego.",
-      "disponibilidad": "Ejemplar de muestra para hojear en pantalla.",
-      "video": "",
-      "paginas": [
-        {
-          "portada": true,
-          "titulo": "Papel de tocata",
-          "imagen": "assets/marcas/laucha-negro.webp",
-          "alt": "Emblema de Editorial Laucha",
-          "pie": "Cubierta de la maqueta editorial."
-        },
-        {
-          "portada": false,
-          "titulo": "Donde emana",
-          "imagen": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp",
-          "alt": "Afiche del debut de Basura Moderna",
-          "pie": "Casa Puerto Mayor · Valparaíso, 2023."
-        },
-        {
-          "portada": false,
-          "titulo": "Festival Basura",
-          "imagen": "assets/afiches/2026-09-05-festival-basura.webp",
-          "alt": "Afiche del Festival Basura en Quilpué",
-          "pie": "Ex-Fábrica · Quilpué, 2026."
-        },
-        {
-          "portada": false,
-          "titulo": "Rizoma",
-          "imagen": "assets/afiches/2024-11-01-festival-rizoma.webp",
-          "alt": "Afiche del Festival Rizoma",
-          "pie": "Espacio La Compañía · Valparaíso, 2024."
-        }
-      ]
-    }
-  ]
+  "publicaciones": [],
+  "hablaBasura": {
+    "intro": [
+      "Habla Basura es un conjunto de escritos publicados de forma virtual e independiente en esta página. Le pedimos a amigxs del circuito que escribieran sobre lo que quisieran, ojalá sobre algo que les apasione, y sin más filtro que las ganas.",
+      "Está abierto a cualquiera: si tienes algo que decir, escríbelo y mándanoslo. Lo leemos todo."
+    ],
+    "formulario": "https://docs.google.com/forms/d/1kuEHU9Nxbt_QkAfqAV1SCAIefEEwePQf78ZxzxFltds/viewform",
+    "textos": []
+  }
 }

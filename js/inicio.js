@@ -74,13 +74,14 @@ function mostrarCartelera(datos) {
         const boton = externo("Ir a la ticketera", evento.entrada, "boton rojo enlace-ticket");
         acciones.append(boton);
         fila.classList.add("ticket-clic");
-        fila.addEventListener("click", e => { if (!e.target.closest("a")) boton.click(); });
+        fila.addEventListener("click", e => { if (!e.target.closest("a, button")) boton.click(); });
       } else {
         const espera = nodo("span", "boton rojo deshabilitado", "Ir a la ticketera");
         espera.setAttribute("aria-disabled", "true");
         espera.title = "Entradas por anunciar";
         acciones.append(espera);
       }
+      acciones.append(botonCalendario(evento, "accion-peq boton-calendario"));
       fila.append(acciones);
     }
     (vigente ? proximos : pasados).append(fila);

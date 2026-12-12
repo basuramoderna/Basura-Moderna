@@ -218,15 +218,16 @@ content:
             type: string
             hidden: true
 
-  - name: afichistas
-    label: Afichistas
+  - name: artistas
+    label: Artistas
     type: file
-    path: data/afichistas.json
+    path: data/artistas.json
     operations:
       delete: false
     fields:
-      - name: afichistas
-        label: Afichistas
+      - name: artistas
+        label: Artistas
+        description: Todo nombre que aparece en un cartel, como afichista o como fotógrafx ya tiene ficha automática. Aquí se suma lo que no sale del archivo.
         type: object
         list:
           collapsible:
@@ -234,16 +235,35 @@ content:
             summary: "{fields.nombre}"
         fields:
           - name: nombre
-            label: Nombre como aparece en los créditos
+            label: Nombre como aparece en carteles y créditos
             type: string
             required: true
+          - name: id
+            label: Identificador del enlace (no tocar)
+            type: string
+          - name: tipo
+            label: Tipo
+            type: select
+            options:
+              values: [musical, visual]
+          - name: alias
+            label: Otros nombres con que aparece
+            type: string
+            list: true
+          - name: ciudad
+            label: Ciudad de procedencia
+            type: string
+          - name: descripcion
+            label: Descripción breve
+            description: Usa [[texto]] para la letra pixelada verde.
+            type: text
           - name: redes
             label: Redes
             type: object
             list: true
             fields:
               - name: red
-                label: Nombre de la red (Instagram, Newgrounds…)
+                label: Nombre de la red (Instagram, Bandcamp, Spotify…)
                 type: string
               - name: url
                 label: Enlace completo
@@ -251,6 +271,58 @@ content:
                 pattern:
                   regex: '^https?://.+'
                   message: El enlace debe empezar con https://
+          - name: discografia
+            label: Discografía
+            type: object
+            list: true
+            fields:
+              - name: titulo
+                label: Título del disco
+                type: string
+              - name: anio
+                label: Año
+                type: string
+              - name: url
+                label: Enlace para escucharlo
+                type: string
+
+  - name: salas
+    label: Salas (mapa del circuito)
+    type: file
+    path: data/salas.json
+    operations:
+      delete: false
+    fields:
+      - name: salas
+        label: Salas
+        description: El nombre y la ciudad deben ser iguales a los de las tocatas. Para sacar las coordenadas, haz clic derecho sobre el lugar en Google Maps y copia los dos números.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.nombre} · {fields.ciudad}"
+        fields:
+          - name: nombre
+            label: Nombre de la sala
+            type: string
+            required: true
+          - name: ciudad
+            label: Ciudad
+            type: string
+            required: true
+          - name: direccion
+            label: Dirección
+            type: string
+          - name: lat
+            label: Latitud (ej. -33.0447)
+            type: number
+          - name: lng
+            label: Longitud (ej. -71.6246)
+            type: number
+          - name: verificada
+            label: Ubicación revisada en el mapa
+            type: boolean
+            default: false
 
   - name: radio
     label: Warén FM
@@ -409,11 +481,107 @@ content:
     operations:
       delete: false
     fields:
+      - name: sobre
+        label: Sobre Laucha
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: parrafos
+            label: Párrafos
+            type: text
+            list: true
+          - name: imagenes
+            label: Imágenes que se van alternando (5 o 6)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Imagen
+                type: image
+                options:
+                  media: afiches
+              - name: alt
+                label: Qué se ve en la imagen
+                type: string
+      - name: ejemplo
+        label: Fanzine de ejemplo
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: tipo
+            label: Tipo
+            type: string
+          - name: nota
+            label: Descripción
+            type: text
+          - name: disponibilidad
+            label: Disponibilidad
+            type: string
+          - name: paginas
+            label: Páginas (portada, seis páginas y contraportada)
+            type: object
+            list: true
+            fields:
+              - name: portada
+                label: Es portada o contraportada
+                type: boolean
+              - name: contraportada
+                label: Es la contraportada
+                type: boolean
+              - name: titulo
+                label: Título de la página
+                type: string
+              - name: imagen
+                label: Imagen
+                type: image
+                options:
+                  media: afiches
+              - name: alt
+                label: Qué se ve en la imagen
+                type: string
+              - name: pie
+                label: Pie de página
+                type: string
+      - name: hablaBasura
+        label: Habla Basura
+        type: object
+        fields:
+          - name: intro
+            label: Texto de presentación (párrafos)
+            type: text
+            list: true
+          - name: formulario
+            label: Enlace del formulario para mandar textos
+            type: string
+          - name: textos
+            label: Textos publicados
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.titulo}"
+            fields:
+              - name: titulo
+                label: Título
+                type: string
+              - name: autor
+                label: Autor/a
+                type: string
+              - name: fecha
+                label: Fecha de publicación
+                type: date
+              - name: cuerpo
+                label: Texto completo (separa los párrafos con una línea en blanco)
+                type: text
       - name: mostrar
-        label: Publicar la sección (si está apagado, se ve «Próximamente»)
+        label: Mostrar el catálogo de publicaciones reales («Sobre la mesa»)
         type: boolean
       - name: publicaciones
-        label: Publicaciones
+        label: Publicaciones reales
         type: object
         list:
           collapsible:
@@ -441,7 +609,10 @@ content:
             list: true
             fields:
               - name: portada
-                label: Es la portada
+                label: Es portada o contraportada
+                type: boolean
+              - name: contraportada
+                label: Es la contraportada
                 type: boolean
               - name: titulo
                 label: Título de la página

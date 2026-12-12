@@ -144,6 +144,7 @@ body { background: url("../assets/decoracion/polvo-oscuro.png") repeat fixed, va
 .con-eco { position: relative; isolation: isolate; }
 .con-eco::before, .con-eco::after {
   content: attr(data-eco);
+  content: attr(data-eco) / "";  /* el eco es decorativo: los lectores de pantalla no lo leen */
   position: absolute;
   inset: 0;
   z-index: -1;

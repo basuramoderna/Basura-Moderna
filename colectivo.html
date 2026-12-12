@@ -20,6 +20,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marcas/icono.png">
     <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/capa-y2k.css">
     <link rel="stylesheet" href="css/capa-punk.css">
@@ -28,7 +29,9 @@
     <link rel="stylesheet" href="css/movil.css" media="(max-width: 760px), (hover: none)">
     <script src="js/datos.js" defer></script>
     <script src="js/comun.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
     <script src="js/archivo.js" defer></script>
+    <script src="js/mapa.js" defer></script>
     <script src="js/ps2.js" defer></script>
   </head>
   <body class="pagina-colectivo">
@@ -40,11 +43,11 @@
         <i aria-hidden="true"></i>
         <a href="colectivo.html" aria-current="page"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
         <i aria-hidden="true"></i>
+        <a href="artistas.html"><span aria-hidden="true" class="nav-icon">✦</span>Artistas</a>
+        <i aria-hidden="true"></i>
         <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
         <a href="waren-fm.html"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
-        <i aria-hidden="true"></i>
-        <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
       </nav>
     </header>
     <section class="cab-seccion banner">
@@ -72,6 +75,18 @@
     </section>
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
+      <section id="circuito" class="ancho seccion circuito" aria-labelledby="titulo-circuito">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-circuito">MAPA DEL CIRCUITO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <p class="intro-archivo">Las salas donde hemos hecho tocatas. Elige una ciudad y pasa el mouse (o toca) cada punto para ver qué tocatas hubo ahí y cuándo.</p>
+        <div id="ciudades-circuito" class="ciudades-circuito" role="group" aria-label="Elegir ciudad"></div>
+        <div class="marco-mapa">
+          <div id="mapa-circuito" class="mapa-circuito" role="region" aria-label="Mapa de las salas"></div>
+        </div>
+        <details class="detalle-circuito">
+          <summary>Ver como lista</summary>
+          <div id="lista-circuito"></div>
+        </details>
+      </section>
       <section id="archivo" class="ancho seccion archivo">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">ARCHIVO DE TOCATAS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <p class="intro-archivo">Afiches de las tocatas de Basura Moderna desde 2022. Busca por banda, ciudad o año y abre cada afiche para ver el cartel completo.</p>
