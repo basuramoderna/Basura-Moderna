@@ -204,7 +204,9 @@ function iniciarPantalla(pantalla, canales) {
   movimientoReducido.addEventListener("change", () => { encender(); controlarZapping(); });
 
   // Zapping: dos reproductores que se turnan, para que el siguiente canal cargue durante la nieve.
-  const ahorro = navigator.connection && navigator.connection.saveData;
+  // Sin videos con «ahorro de datos» activado o con conexión lenta (2G/3G): queda solo la estática dibujada.
+  const conexion = navigator.connection;
+  const ahorro = Boolean(conexion && (conexion.saveData || /(^|-)2g|3g/.test(conexion.effectiveType || "")));
   const lista = (canales || []).filter(c => c && c.video);
   let reproductores = [];
   let turno = 0;

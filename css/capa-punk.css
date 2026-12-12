@@ -532,3 +532,7 @@
 .ticket-acciones .boton-calendario { position: relative; z-index: 2; font: .74rem var(--mono); min-height: 0; padding: 6px 10px; background: #fffd; color: #111; border-color: #111; }
 .ticket-acciones .boton-calendario:is(:hover, :focus-visible) { background: #c6ff1a; }
 @media (max-width: 760px) { .lista-artistas { gap: 6px; } .tarjeta-artista a { padding: 8px 10px; } .tarjeta-artista strong { font-size: .92rem; } }
+
+/* Ningún adorno (estrellas, cintas, marquesina) debe crear scroll horizontal en pantallas angostas. */
+html, body { overflow-x: clip; }
+.aviso-sin-js { margin: 1rem auto; max-width: 720px; padding: 14px 16px; border: 2px solid var(--rojo); background: #1b1a19; font: .9rem/1.5 var(--mono); }
