@@ -122,17 +122,6 @@
       "region": "Región de Valparaíso"
     },
     {
-      "id": "begona-ugalde",
-      "nombre": "Begoña Ugalde",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": [],
-      "region": "Región de Valparaíso"
-    },
-    {
       "id": "besar-la-herida",
       "nombre": "Besar la Herida",
       "tipo": "musical",
@@ -175,17 +164,6 @@
       "redes": [],
       "discografia": [],
       "region": "Región Metropolitana"
-    },
-    {
-      "id": "brujasytortas",
-      "nombre": "Brujasytortas",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": [],
-      "region": "Región de Valparaíso"
     },
     {
       "id": "buena-memoria",
@@ -1277,17 +1255,6 @@
       "region": "Región de Valparaíso"
     },
     {
-      "id": "lara-sarii",
-      "nombre": "Lara Sarii",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": [],
-      "region": "Región de Valparaíso"
-    },
-    {
       "id": "las-flores-del-mal",
       "nombre": "Las Flores del Mal",
       "tipo": "musical",
@@ -1563,17 +1530,6 @@
       "region": "Región Metropolitana"
     },
     {
-      "id": "naty-lane",
-      "nombre": "Naty Lane",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": [],
-      "region": "Región de Valparaíso"
-    },
-    {
       "id": "ninguna-forma",
       "nombre": "Ninguna Forma",
       "tipo": "musical",
@@ -1631,17 +1587,6 @@
     {
       "id": "paila-submarina",
       "nombre": "Paila Submarina",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": [],
-      "region": "Región de Valparaíso"
-    },
-    {
-      "id": "palomillando-teatro",
-      "nombre": "Palomillando Teatro",
       "tipo": "musical",
       "alias": [],
       "ciudad": "",
@@ -1774,17 +1719,6 @@
     {
       "id": "refugio-ambulante",
       "nombre": "Refugio Ambulante",
-      "tipo": "musical",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": [],
-      "region": "Región de Valparaíso"
-    },
-    {
-      "id": "refugio-monstrue",
-      "nombre": "Refugio Monstrue",
       "tipo": "musical",
       "alias": [],
       "ciudad": "",
@@ -2243,17 +2177,6 @@
       "region": "Región de Valparaíso"
     },
     {
-      "id": "jemma-tatts",
-      "nombre": "Jemma.tatts",
-      "tipo": "visual",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
-      "discografia": [],
-      "region": "Región de Valparaíso"
-    },
-    {
       "id": "luca-fabiano",
       "nombre": "Luca Fabiano",
       "tipo": "visual",
@@ -2282,17 +2205,6 @@
           "url": "https://www.instagram.com/alicatekun/"
         }
       ],
-      "discografia": [],
-      "region": "Región de Valparaíso"
-    },
-    {
-      "id": "nacha-tat",
-      "nombre": "Nacha.tat",
-      "tipo": "visual",
-      "alias": [],
-      "ciudad": "",
-      "descripcion": "",
-      "redes": [],
       "discografia": [],
       "region": "Región de Valparaíso"
     },
