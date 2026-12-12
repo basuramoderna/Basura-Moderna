@@ -1,4 +1,4 @@
-# Basura Moderna — versión 6.2
+# Basura Moderna — versión 6.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -185,6 +185,14 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 6.2
+
+- Conexiones lentas: con «ahorro de datos» activado o en 2G/3G, los banners no descargan los videos de los canales (unos 660 KB por página) y muestran solo la estática dibujada.
+- El logo del pie usa una versión chica (`bm-letras-blanco-pie.webp`, 15 KB en vez de 152 KB) que se carga recién al llegar al pie.
+- Ningún adorno (estrellas, cintas, marquesina) genera scroll horizontal, ni siquiera en pantallas de 320 px.
+- Si el navegador tiene JavaScript desactivado, cada página avisa que lo necesita en vez de quedar vacía.
+- Número de versión de CSS y JS: `?v=6.3`.
 
 ## Cambios respecto a la 6.1
 
