@@ -333,3 +333,117 @@ details.eventos-pasados > summary { font: 20px/1 var(--pixel); }
   .en-obra .cinta-obra { background: repeating-linear-gradient(-55deg, var(--amarillo) 0 14px, #0b0b0b 14px 28px); }
   .localidades a, .portal-card, .afiche-card, .contacto-enlace, .boton.rojo, .botones-88 a { transition: none; transform: none !important; }
 }
+
+/* ==========================================================================
+   Versión 7.1: Y2K de verdad (no un guiño). Barra de sistema, arranque
+   «Basura OS», botoncitos de ventana, televisor con canales y modo quieto.
+   ========================================================================== */
+:root { --sistema: "Charcoal", "Chicago", "Geneva", Tahoma, Verdana, sans-serif; }
+
+/* Barra de sistema: gris platino con brillo arriba y línea negra abajo, como las de 1999 */
+.barra-sistema { position: relative; z-index: 13; background: linear-gradient(#fbfbfb 0%, #e4e4e4 50%, #d2d2d2 100%); border-bottom: 1px solid #000; box-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(255, 255, 255, .12); color: #000; }
+.barra-sistema-interior { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 28px; font: 700 13px/1 var(--sistema); }
+.barra-sistema-marca { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.barra-sistema-icono { flex: none; width: 18px; height: 18px; image-rendering: pixelated; }
+.barra-sistema-os { flex: none; padding: 3px 8px; border: 1px solid #000; background: #0b0b0b; color: var(--acido); font: 13px/1 var(--pixel); box-shadow: 2px 2px 0 var(--rojo); }
+.barra-sistema-nombre { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; }
+.barra-sistema-nombre strong { color: #b3241c; }
+.barra-sistema-estado { flex: none; display: flex; align-items: center; gap: 12px; padding-left: 12px; border-left: 1px solid #9a9a9a; box-shadow: inset 1px 0 0 #fff; font: 13px/1 var(--pixel); color: #111; }
+.barra-sistema-envivo { color: #c81e17; animation: hud-latido 2s steps(1) infinite; }
+.barra-sistema-senal { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.barra-sistema-senal i { width: 3px; background: #111; }
+.barra-sistema-senal i:nth-child(1) { height: 4px; } .barra-sistema-senal i:nth-child(2) { height: 6px; }
+.barra-sistema-senal i:nth-child(3) { height: 9px; } .barra-sistema-senal i:nth-child(4) { height: 12px; background: #8a8a8a; }
+.barra-sistema-bateria { position: relative; width: 22px; height: 11px; border: 1px solid #111; }
+.barra-sistema-bateria::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 3px; background: #111; }
+.barra-sistema-bateria i { position: absolute; inset: 1px auto 1px 1px; width: 35%; background: #c81e17; }
+.barra-sistema-reloj { min-width: 5.5em; text-align: right; }
+@media (max-width: 760px) {
+  .barra-sistema-interior { min-height: 30px; gap: 8px; }
+  .barra-sistema-colectivo, .barra-sistema-canal, .barra-sistema-senal, .barra-sistema-bateria, .barra-sistema-os { display: none; }
+  .barra-sistema-estado { gap: 8px; padding-left: 8px; }
+}
+
+/* Ventanas: los tres botoncitos de la barra de título, en relieve */
+.ventana-barra i b { width: 20px; height: 18px; font-size: 14px; line-height: 1; }
+@media (max-width: 760px) { .ventana-barra i b { width: 17px; height: 16px; font-size: 12px; } }
+
+/* Pantalla de arranque «Basura OS» */
+html.arrancando::before { content: ""; position: fixed; inset: 0; z-index: 9998; background: #161616; pointer-events: none; animation: arranque-respaldo 0s 3.5s forwards; }
+@keyframes arranque-respaldo { to { visibility: hidden; } }
+.arranque { position: fixed; inset: 0; z-index: 9998; display: grid; place-items: center; padding: 16px; background: linear-gradient(rgba(22, 22, 22, .9), rgba(22, 22, 22, .9)), url("../assets/decoracion/fotocopia-oscura.webp") center / 420px, #161616; cursor: wait; transition: opacity .3s steps(3); }
+.arranque.saliendo { opacity: 0; }
+.arranque-ventana { width: min(460px, 100%); background: #dddddd; border: 1px solid #000; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #8a8a8a, 8px 8px 0 var(--rojo), 8px 8px 0 1px #000; color: #000; }
+.arranque-titulo { position: relative; display: flex; justify-content: center; height: 20px; margin: 3px 3px 0; background: repeating-linear-gradient(#f6f6f6 0 1px, #b5b5b5 1px 2px); border: 1px solid #8a8a8a; }
+.arranque-titulo::before { content: ""; position: absolute; left: 6px; top: 3px; width: 11px; height: 11px; background: #ddd; border: 1px solid #000; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #8a8a8a; }
+.arranque-titulo span { padding: 0 8px; background: #dddddd; font: 700 12px/18px var(--sistema); }
+.arranque-cuerpo { display: flex; align-items: center; gap: 18px; padding: 22px 22px 24px; }
+.arranque-rata { flex: none; width: 96px; height: 96px; object-fit: contain; filter: drop-shadow(2px 2px 0 #000); }
+.arranque-textos { flex: 1; min-width: 0; }
+.arranque-textos p { margin: 0; }
+.arranque-nombre { font: italic 900 2.5rem/.9 var(--display); letter-spacing: -.05em; color: #0b0b0b; }
+.arranque-version { margin-top: 6px !important; font: 12px var(--sistema); color: #333; }
+.arranque-estado { margin-top: 14px !important; min-height: 1.2em; font: 700 12px var(--sistema); }
+.arranque-barra { height: 12px; margin-top: 6px; border: 1px solid #000; background: #f2f2f2; box-shadow: inset 1px 1px 0 #8a8a8a; }
+.arranque-barra i { display: block; width: 0; height: 100%; background: linear-gradient(#ff8a80, #c81e17 55%, #7a0f0b); transition: width .35s steps(5); }
+.arranque-extensiones { position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 10px; max-width: calc(100% - 32px); }
+.arranque-extensiones img { width: 32px; height: 32px; object-fit: contain; opacity: 0; image-rendering: pixelated; filter: drop-shadow(1px 1px 0 #000); }
+.arranque-extensiones img.lista { opacity: 1; }
+.arranque-saltar { position: absolute; right: 16px; bottom: 16px; margin: 0; font: 12px var(--pixel); color: #9d9a92; }
+@media (max-width: 520px) {
+  .arranque-cuerpo { gap: 12px; padding: 16px; }
+  .arranque-rata { width: 64px; height: 64px; }
+  .arranque-nombre { font-size: 2rem; }
+  .arranque-saltar { left: 16px; right: auto; bottom: 60px; }
+}
+
+/* Televisor con canales (Warén XM y Videoteca) */
+.tele { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(250px, 1fr); gap: 24px; align-items: start; }
+.tele-mueble { padding: 18px 18px 0; background: linear-gradient(#444 0%, #262626 40%, #161616 100%); border: 2px solid #0b0b0b; border-radius: 20px 20px 12px 12px; box-shadow: inset 0 2px 0 #6a6a6a, inset 0 -4px 0 #0b0b0b, 8px 8px 0 var(--rojo); }
+.tele-pantalla { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 3px solid #0b0b0b; border-radius: 26px / 20px; background: #000; box-shadow: 0 0 0 2px #5a5a5a; }
+.tele-pantalla .video-pantalla { position: absolute; inset: 0; aspect-ratio: auto; }
+.tele-pantalla::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; background: radial-gradient(120% 95% at 50% 50%, transparent 62%, rgba(0, 0, 0, .55) 100%), linear-gradient(160deg, rgba(255, 255, 255, .13) 0 18%, transparent 30%), repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px); }
+.tele-osd { position: absolute; z-index: 4; top: 12px; right: 18px; opacity: 0; pointer-events: none; font: 28px/1 var(--pixel); color: #4dff6a; text-shadow: 2px 2px 0 #000, -1px -1px 0 #000; }
+.tele.con-osd .tele-osd { opacity: 1; }
+.tele-nieve { position: absolute; inset: 0; z-index: 5; opacity: 0; pointer-events: none; background: url("../assets/decoracion/fotocopia-oscura.webp") center / 260px, repeating-linear-gradient(0deg, #ddd 0 1px, #222 1px 2px); mix-blend-mode: normal; }
+.tele.cambiando .tele-nieve { opacity: 1; animation: tele-nieve .12s steps(2) infinite; }
+@keyframes tele-nieve { 50% { background-position: 37px 11px, 0 1px; } }
+.tele-panel { display: flex; align-items: center; gap: 10px; padding: 12px 4px 14px; }
+.tele-marca { margin-right: auto; font: italic 900 .95rem/1 var(--display); letter-spacing: .08em; background: linear-gradient(180deg, #fff 0%, #c9d4df 40%, #7d8896 52%, #f1f5f9 62%, #8b95a1 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tele-led { width: 9px; height: 9px; border-radius: 50%; background: #ff372f; box-shadow: 0 0 6px #ff372f; }
+.tele-boton { min-width: 64px; padding: 7px 10px 6px; border: 1px solid #000; background: linear-gradient(#f2f2f2, #b4b4b4); color: #0b0b0b; font: 15px/1 var(--pixel); box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #6b6b6b; }
+.tele-boton:active { background: linear-gradient(#b4b4b4, #e6e6e6); box-shadow: inset 1px 1px 0 #6b6b6b, inset -1px -1px 0 #fff; }
+.tele-boton:focus-visible, .tele-canal:focus-visible { outline: 3px solid var(--acido); outline-offset: 2px; }
+.tele-guia { border: 2px solid var(--hueso); background: #0d0d0d; box-shadow: 6px 6px 0 #0b0b0b; }
+.tele-ahora { display: grid; gap: 4px; padding: 12px 14px; background: linear-gradient(rgba(200, 30, 23, .88), rgba(200, 30, 23, .88)), url("../assets/decoracion/fotocopia-oscura.webp") center / 300px, #c81e17; color: #fff; border-bottom: 2px solid var(--hueso); }
+.tele-ahora-numero { font: 14px/1 var(--pixel); color: #fff; }
+.tele-ahora strong { font: italic 900 1.2rem/1.1 var(--display); text-transform: uppercase; }
+.tele-ahora span:not(.tele-ahora-numero) { font: .86rem var(--mono); }
+.tele-guia-titulo { margin: 0; padding: 10px 14px 6px; font: 16px/1 var(--pixel); color: var(--acido); }
+.tele-canales { list-style: none; margin: 0; padding: 0 8px 10px; max-height: 340px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--rojo) #0d0d0d; }
+.tele-canal { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; width: 100%; padding: 8px 8px; border: 0; border-bottom: 1px dashed #333; background: none; color: var(--hueso); text-align: left; cursor: pointer; }
+.tele-canal-numero { grid-row: span 2; align-self: center; font: 14px/1 var(--pixel); color: var(--acido); }
+.tele-canal-nombre { font: 700 .95rem/1.25 var(--display); }
+.tele-canal small { grid-column: 2; font: .8125rem var(--mono); color: var(--ceniza); }
+.tele-canal:hover { background: #1b1b1b; }
+.tele-canal[aria-pressed="true"] { background: var(--acido); color: #0b0b0b; }
+.tele-canal[aria-pressed="true"] :is(.tele-canal-numero, small) { color: #0b0b0b; }
+@media (max-width: 900px) {
+  .tele { grid-template-columns: 1fr; }
+  .tele-canales { max-height: 260px; }
+}
+@media (max-width: 760px) {
+  .tele-mueble { padding: 10px 10px 0; border-radius: 14px 14px 10px 10px; box-shadow: inset 0 2px 0 #6a6a6a, 5px 5px 0 var(--rojo); }
+  .tele-osd { font-size: 20px; top: 8px; right: 12px; }
+  .tele-marca { font-size: .78rem; }
+  .tele-boton { min-width: 54px; }
+}
+
+/* Movimiento apagado desde el pie (o «reducir movimiento» del sistema): nada se mueve */
+html.quieto *, html.quieto *::before, html.quieto *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .obra-gif, .barrido-senal) { display: none !important; }
+html.quieto .galeria-inicio .grupo-fotos[aria-hidden] { display: none; }
+.boton-movimiento { white-space: nowrap; }
+.botones-88 .boton-movimiento { width: auto; min-width: 132px; height: 46.5px; aspect-ratio: auto; padding: 0 10px; }
+@media (max-width: 760px) { .botones-88 .boton-sonido, .botones-88 .boton-movimiento { grid-column: span 2; width: 100%; height: 38px; aspect-ratio: auto; font-size: 13px; } }
+.boton-movimiento[aria-pressed="false"] { color: #9d9a92; border-color: #6c6a64; box-shadow: 3px 3px 0 #333; }

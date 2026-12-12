@@ -21,19 +21,30 @@
     <link rel="icon" href="assets/marcas/icono.png">
     <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-    <link rel="stylesheet" href="css/estilos.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-punk.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=6.7">
+    <script>
+      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque la primera vez (js/y2k.js).
+      (function () {
+        try {
+          var raiz = document.documentElement, quieto = localStorage.getItem("bm-movimiento") === "no";
+          if (quieto) raiz.classList.add("quieto");
+          if (!quieto && !localStorage.getItem("bm-arranque") && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/estilos.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-punk.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=7.1">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=6.7" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=6.7" defer></script>
-    <script src="js/comun.js?v=6.7" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=7.1" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=7.1" defer></script>
+    <script src="js/comun.js?v=7.1" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-    <script src="js/archivo.js?v=6.7" defer></script>
-    <script src="js/mapa.js?v=6.7" defer></script>
-    <script src="js/artistas.js?v=6.7" defer></script>
-    <script src="js/ps2.js?v=6.7" defer></script>
+    <script src="js/archivo.js?v=7.1" defer></script>
+    <script src="js/mapa.js?v=7.1" defer></script>
+    <script src="js/artistas.js?v=7.1" defer></script>
+    <script src="js/y2k.js?v=7.1" defer></script>
+    <script src="js/ps2.js?v=7.1" defer></script>
   </head>
   <body class="pagina-colectivo">
     <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -75,20 +86,24 @@
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
+      <nav class="anclas-pagina" aria-label="Secciones de Tocatas">
+        <a href="#circuito"><span aria-hidden="true">01</span> Mapa</a>
+        <a href="#archivo"><span aria-hidden="true">02</span> Archivo</a>
+        <a href="#artistas"><span aria-hidden="true">03</span> Artistas</a>
+      </nav>
       <section id="circuito" class="ancho seccion circuito" aria-labelledby="titulo-circuito">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-circuito">MAPA DEL CIRCUITO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <p class="intro-archivo">Las salas donde hemos hecho tocatas. Elige una ciudad y haz clic (o toca) un local para ver su ficha y las tocatas que hubo ahí.</p>
         <div id="ciudades-circuito" class="ciudades-circuito" role="group" aria-label="Elegir ciudad"></div>
         <div class="circuito-cuerpo">
           <div class="marco-mapa">
             <div id="mapa-circuito" class="mapa-circuito" role="region" aria-label="Mapa de las salas"></div>
           </div>
-          <aside id="panel-local" class="panel-local" aria-live="polite" aria-label="Ficha del local"></aside>
+          <aside id="panel-local" class="panel-local" aria-label="Ficha del local"></aside>
+          <p id="anuncio-local" class="solo-lector" aria-live="polite"></p>
         </div>
       </section>
-      <section id="archivo" class="ancho seccion archivo">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">ARCHIVO DE TOCATAS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <p class="intro-archivo">Afiches de las tocatas de Basura Moderna desde 2022. Busca por banda, ciudad o año y abre cada afiche para ver el cartel completo.</p>
+      <section id="archivo" class="ancho seccion archivo" aria-labelledby="titulo-archivo">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-archivo">ARCHIVO DE TOCATAS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div class="ventana ventana-filtros">
           <div class="ventana-barra"><span>BUSCAR_TOCATA</span></div>
           <div class="ventana-cuerpo">
@@ -108,8 +123,7 @@
         <div id="muro-archivo" class="muro"></div>
       </section>
       <section id="artistas" class="ancho seccion artistas" aria-labelledby="titulo-artistas">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-artistas">ARTISTAS DEL CIRCUITO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <p class="intro-archivo">Todas las bandas, solistas, afichistas y fotógrafxs que han pasado por nuestras tocatas, como en un cartel de festival, agrupadxs por región de procedencia: mientras más veces han tocado, más grande va su nombre. Cada nombre lleva a su ficha.</p>
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-artistas">NUESTROS AMIGOS ARTISTAS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div class="ventana ventana-filtros">
           <div class="ventana-barra"><span>BUSCAR_ARTISTA</span></div>
           <div class="ventana-cuerpo">
@@ -121,13 +135,7 @@
         </div>
         <p id="cuenta-cartel" class="cuenta cuenta-cartel" role="status"></p>
         <div class="cartel-festival">
-          <div class="cabecera-cartel">
-            <p class="presenta-cartel">Colectivo Basura Moderna presenta</p>
-            <p class="titulo-cartel">El circuito</p>
-            <p class="bajada-cartel">Archivo vivo de tocatas <span aria-hidden="true">✶</span> V Región <span aria-hidden="true">✶</span> desde 2022</p>
-          </div>
           <div class="cuerpo-cartel" id="cartel-musicales" aria-label="Artistas por región"></div>
-          <div class="talon-cartel" aria-hidden="true"><span>Entrada liberada</span><span>Autogestión</span><span>No al centralismo</span><span>Hecho en la V</span></div>
         </div>
       </section>
     </main>

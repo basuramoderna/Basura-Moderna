@@ -20,16 +20,27 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marcas/icono.png">
     <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
-    <link rel="stylesheet" href="css/estilos.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-punk.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=6.7">
+    <script>
+      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque la primera vez (js/y2k.js).
+      (function () {
+        try {
+          var raiz = document.documentElement, quieto = localStorage.getItem("bm-movimiento") === "no";
+          if (quieto) raiz.classList.add("quieto");
+          if (!quieto && !localStorage.getItem("bm-arranque") && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/estilos.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-punk.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=7.1">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=6.7" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=6.7" defer></script>
-    <script src="js/comun.js?v=6.7" defer></script>
-    <script src="js/radio.js?v=6.7" defer></script>
-    <script src="js/ps2.js?v=6.7" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=7.1" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=7.1" defer></script>
+    <script src="js/comun.js?v=7.1" defer></script>
+    <script src="js/radio.js?v=7.1" defer></script>
+    <script src="js/y2k.js?v=7.1" defer></script>
+    <script src="js/ps2.js?v=7.1" defer></script>
   </head>
   <body class="pagina-radio">
     <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -49,7 +60,7 @@
       <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas></div>
       <div class="ancho interior-cab">
         <div class="nombre-banner">
-          <p class="rotulo"><span class="estrella" aria-hidden="true"></span> Radio digital</p>
+          <p class="rotulo"><span class="estrella" aria-hidden="true"></span> Radio</p>
           <h1 class="titulo-marca"><img src="assets/marcas/waren-666-blanco.webp" alt="66.6 Warén FM"></h1>
         </div>
         <p class="descripcion-banner">Sintoniza la 66.6 <span class="corchetes">[[FRECUENCIA MODULADA]]</span> ahora mismo para escuchar un poco de lo que suena entre las cañerías menos limpias de esta ciudad, música de la mejor calidad traída por los peores cuadrúpedos que encontramos. <span class="corchetes">[[66.6 WARÉN FM]]</span> Sintoniza ya, antes de que nos encuentren y nos clausuren.</p>
@@ -87,19 +98,19 @@
         </div>
       </section>
       <section class="ancho seccion" id="waren-xm">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">WARÉN XM</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="titular titular-obra titular-secundario"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">WARÉN XM</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <p class="bajada-seccion"><span class="corchetes">[[ESPECIAL]]</span> Programación visual de corta vida útil <span class="corchetes">[[CONSÚMELA ANTES DE QUE SEA ELIMINADA PARA SIEMPRE]]</span></p>
-        <div class="videos-grilla dos" id="xm"></div>
+        <div class="tele-contenedor" id="xm"></div>
       </section>
       <section class="ancho seccion" id="rotacion">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">EN ROTACIÓN</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="titular titular-obra titular-secundario"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">EN ROTACIÓN</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div class="caja-roja"><p>Selección semanal hecha por nosotrxs de la música de quienes alguna vez han participado en las tocatas de Basura Moderna. Te invitamos a escucharles en sus propios canales.</p></div>
         <div class="rotaciones" id="rotaciones"></div>
       </section>
       <section class="ancho seccion" id="videoteca-seccion">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">VIDEOTECA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <p class="bajada-seccion">Observa los videos de nuestros amigos, dales like, compártelos y luego vuelve a mirarlos.</p>
-        <div class="videos-grilla" id="videoteca"></div>
+        <div class="tele-contenedor" id="videoteca"></div>
       </section>
     </main>
     <footer class="pie">

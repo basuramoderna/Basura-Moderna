@@ -16,6 +16,7 @@ function iniciarArchivo(tocatas) {
   consulta.value = params.get("q") || "";
   if (ciudades.includes(params.get("ciudad"))) ciudad.value = params.get("ciudad");
   if (anios.includes(params.get("anio"))) anio.value = params.get("anio");
+  const abiertos = new Set(anios.slice(0, 1));
   function pintar() {
     const texto = normalizar(consulta.value);
     const seleccion = eventos.filter(e =>
@@ -33,15 +34,36 @@ function iniciarArchivo(tocatas) {
     document.getElementById("cuenta-archivo").textContent = seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas");
     muro.replaceChildren();
     if (!seleccion.length) muro.append(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra banda, ciudad o año."));
+    // Años plegados (7.1): sin búsqueda ni filtros, solo el año más reciente se ve abierto;
+    // los anteriores se despliegan con su botón. Con cualquier filtro, todo queda abierto.
+    const filtrando = Boolean(texto || ciudad.value || anio.value);
+    const porAnio = {};
+    seleccion.forEach(e => { const a = e.fecha.slice(0, 4); porAnio[a] = (porAnio[a] || 0) + 1; });
     let anioActual = "";
     for (const evento of seleccion) {
       const anioEvento = evento.fecha.slice(0, 4);
       if (anioEvento !== anioActual) {
         anioActual = anioEvento;
         const separador = nodo("h3", "banner-anio");
-        separador.append(nodo("span", "", anioEvento));
+        if (filtrando) separador.append(nodo("span", "", anioEvento));
+        else {
+          const abierto = abiertos.has(anioEvento);
+          const boton = nodo("button", "plegar-anio");
+          boton.type = "button";
+          boton.setAttribute("aria-expanded", String(abierto));
+          boton.append(nodo("span", "", anioEvento), nodo("small", "", porAnio[anioEvento] + (porAnio[anioEvento] === 1 ? " tocata" : " tocatas")), nodo("b", "", abierto ? "▾" : "▸"));
+          boton.addEventListener("click", () => {
+            if (abiertos.has(anioEvento)) abiertos.delete(anioEvento); else abiertos.add(anioEvento);
+            const y = boton.getBoundingClientRect().top;
+            pintar();
+            const nuevo = [...muro.querySelectorAll(".plegar-anio")].find(b => b.firstChild.textContent === anioEvento);
+            if (nuevo) { scrollBy(0, nuevo.getBoundingClientRect().top - y); nuevo.focus({ preventScroll: true }); }
+          });
+          separador.append(boton);
+        }
         muro.append(separador);
       }
+      if (!filtrando && !abiertos.has(anioEvento)) continue;
       const destino = fichaURL(evento.id) + (cambios.size ? "&" + cambios.toString() : "");
       const tarjeta = enlace("", destino, "afiche-card");
       if (evento.afiche) {

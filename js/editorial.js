@@ -16,8 +16,11 @@ function montarPublicacion(obra) {
   contador.setAttribute("role", "status");
   const paginas = obra.paginas || [];
   let numero = 0;
+  const vistas = new Set();  // logro SACRILEGIO (js/ps2.js): hojear todas las páginas
   function pagina(indice) {
     numero = Math.max(0, Math.min(paginas.length - 1, indice));
+    vistas.add(numero);
+    if (paginas.length > 1 && vistas.size === paginas.length) document.dispatchEvent(new CustomEvent("bm:hojeado"));
     const contenido = paginas[numero];
     folio.className = "folio " + (contenido.contraportada ? "cubierta contraportada" : contenido.portada ? "cubierta" : "lamina");
     folio.replaceChildren();
@@ -76,10 +79,10 @@ function montarSobre(sobre) {
     if (i) el.loading = "lazy";
     marco.append(el);
   });
-  if (imagenes.length < 2 || movimientoReducido.matches) return;
+  if (imagenes.length < 2) return;
   let actual = 0;
   setInterval(() => {
-    if (document.hidden) return;
+    if (document.hidden || movimientoReducido.matches) return;
     const todas = marco.querySelectorAll("img");
     todas[actual].classList.remove("activa");
     actual = (actual + 1) % todas.length;

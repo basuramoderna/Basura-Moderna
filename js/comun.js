@@ -110,7 +110,61 @@ function aficheTipografico(evento) {
   return lamina;
 }
 
-const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
+// Movimiento: se detiene si el sistema pide «reducir movimiento» o si la persona aprieta «Movimiento: no»
+// en el pie (7.1). Esa elección se guarda solo en este navegador. Se usa igual que un matchMedia:
+// movimientoReducido.matches y movimientoReducido.addEventListener("change", ...).
+const movimientoReducido = (() => {
+  const sistema = matchMedia("(prefers-reduced-motion: reduce)");
+  const oyentes = new Set();
+  let quieto = false;
+  try { quieto = localStorage.getItem("bm-movimiento") === "no"; } catch {}
+  document.documentElement.classList.toggle("quieto", quieto);
+  const avisar = () => oyentes.forEach(f => f());
+  sistema.addEventListener("change", avisar);
+  return {
+    get matches() { return sistema.matches || quieto; },
+    get quieto() { return quieto; },
+    poner(valor) {
+      quieto = !!valor;
+      try { localStorage.setItem("bm-movimiento", quieto ? "no" : "si"); } catch {}
+      document.documentElement.classList.toggle("quieto", quieto);
+      avisar();
+      document.dispatchEvent(new CustomEvent("bm:quieto", { detail: { quieto } }));
+    },
+    addEventListener(tipo, f) { if (tipo === "change") oyentes.add(f); }
+  };
+})();
+
+// Anclas de página (Tocatas: Mapa · Archivo · Artistas): marca la parte que se está viendo.
+function iniciarAnclas() {
+  const anclas = [...document.querySelectorAll(".anclas-pagina a")];
+  if (!anclas.length || !("IntersectionObserver" in window)) return;
+  const visibles = new Map();
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(e => visibles.set(e.target.id, e.isIntersecting ? e.intersectionRatio : 0));
+    let mejor = null;
+    for (const a of anclas) { const id = a.hash.slice(1); if ((visibles.get(id) || 0) > 0 && !mejor) mejor = a; }
+    anclas.forEach(a => { a.classList.toggle("aqui", a === mejor); if (a === mejor) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+  }, { rootMargin: "-120px 0px -55% 0px", threshold: [0, .01] });
+  anclas.forEach(a => { const destino = document.getElementById(a.hash.slice(1)); if (destino) observador.observe(destino); });
+}
+
+// Botón «Movimiento: sí / no» junto al de sonido, en la fila de botones del pie.
+function iniciarBotonMovimiento() {
+  const boton = nodo("button", "boton-sonido boton-movimiento");
+  boton.type = "button";
+  const pintar = () => {
+    const quieto = movimientoReducido.quieto;
+    boton.textContent = quieto ? "◼ Movimiento: no" : "▶ Movimiento: sí";
+    boton.setAttribute("aria-pressed", String(!quieto));
+    boton.setAttribute("aria-label", quieto ? "Volver a activar el movimiento de la página" : "Detener carruseles y animaciones de la página");
+  };
+  boton.addEventListener("click", () => { movimientoReducido.poner(!movimientoReducido.quieto); pintar(); });
+  pintar();
+  const sonido = document.querySelector(".botones-88 .boton-sonido");
+  if (sonido) sonido.after(boton);
+  else document.querySelector(".botones-88")?.prepend(boton);
+}
 
 // Estática de tele vieja hecha con código (no descarga ningún video) y zapping entre canales.
 // Sin canales: estática oscura continua. Con canales (Panel → Ajustes del sitio → Canales del banner):
@@ -679,6 +733,8 @@ iniciarVolverArriba();
 document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();
 sonido.iniciar();
+iniciarBotonMovimiento();
+iniciarAnclas();
 window.datosListos.then(datos => {
   iniciarFondo(datos.sitio.canales);
   setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página

@@ -318,6 +318,11 @@ content:
           - name: sigla
             label: Sigla de tres letras que se ve en el mapa
             type: string
+          - name: globo
+            label: Hacia dónde sale el cuadrito en el mapa (solo si tapa a otro local; si no, se calcula solo)
+            type: select
+            options:
+              values: ["ne", "no", "se", "so"]
           - name: lugar
             label: Local (solo si varias salas comparten local, como Café y Teatro Journal)
             type: string

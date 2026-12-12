@@ -20,17 +20,28 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="assets/marcas/icono.png">
     <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
-    <link rel="stylesheet" href="css/estilos.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-punk.css?v=6.7">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=6.7">
+    <script>
+      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque la primera vez (js/y2k.js).
+      (function () {
+        try {
+          var raiz = document.documentElement, quieto = localStorage.getItem("bm-movimiento") === "no";
+          if (quieto) raiz.classList.add("quieto");
+          if (!quieto && !localStorage.getItem("bm-arranque") && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/estilos.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-punk.css?v=7.1">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=7.1">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=6.7" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=6.7" defer></script>
-    <script src="js/comun.js?v=6.7" defer></script>
-    <script src="js/editorial.js?v=6.7" defer></script>
-    <script src="js/fanzine.js?v=6.7" defer></script>
-    <script src="js/ps2.js?v=6.7" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=7.1" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=7.1" defer></script>
+    <script src="js/comun.js?v=7.1" defer></script>
+    <script src="js/editorial.js?v=7.1" defer></script>
+    <script src="js/fanzine.js?v=7.1" defer></script>
+    <script src="js/y2k.js?v=7.1" defer></script>
+    <script src="js/ps2.js?v=7.1" defer></script>
   </head>
   <body class="pagina-editorial">
     <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -80,15 +91,15 @@
         </div>
       </section>
       <section class="ancho seccion" id="catalogo" aria-labelledby="titulo-catalogo" hidden>
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-catalogo">SOBRE LA MESA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="titular titular-obra titular-secundario"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-catalogo">SOBRE LA MESA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div id="publicaciones" class="publicaciones"></div>
       </section>
       <section class="ancho seccion" id="ejemplo" aria-labelledby="titulo-ejemplo">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-ejemplo">FANZINE DE EJEMPLO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="titular titular-obra titular-secundario"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-ejemplo">FANZINE DE EJEMPLO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div id="fanzine-ejemplo" class="publicaciones"></div>
       </section>
       <section class="ancho seccion" id="habla-basura" aria-labelledby="titulo-habla">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-habla">HABLA BASURA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="titular titular-obra titular-secundario"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-habla">HABLA BASURA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div class="ventana">
           <div class="ventana-barra"><span>habla_basura.txt</span></div>
           <div class="ventana-cuerpo" id="habla-contenido"></div>

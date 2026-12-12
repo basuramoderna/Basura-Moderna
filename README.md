@@ -1,4 +1,4 @@
-# Basura Moderna — versión 6.7
+# Basura Moderna — versión 7.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -55,7 +55,7 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 | Frases de la marquesina, cantidad de fechas y canales del banner | `data/sitio.json` | Panel → Ajustes del sitio |
 | Textos fijos de cada página | archivos `.html` | VS Code |
 | Base: estructura, orden, legibilidad | `css/estilos.css` | VS Code |
-| Capa Y2K: fuentes, ventanas, stickers, movimiento | `css/capa-y2k.css` | VS Code |
+| Capa Y2K: fuentes, ventanas, stickers, movimiento, barra de sistema, arranque «Basura OS», televisor | `css/capa-y2k.css` y `js/y2k.js` | VS Code |
 | Capa punk: títulos recortados, fotocopia, cintas, imperdibles, glitch | `css/capa-punk.css` | VS Code |
 | Capa PS2: HUD, logros, 3D low poly, cromo, tribal, polvo, relieve | `css/capa-ps2.css` y `js/ps2.js` | VS Code |
 
@@ -83,6 +83,8 @@ Cada nombre que aparece en un cartel, como afichista o como fotógrafx tiene su 
 ## Mapa del circuito
 
 En **Tocatas**, antes del archivo, un mapa muestra las salas de cada ciudad con un punto por sala y la lista de tocatas que hubo ahí. Usa Leaflet y el mapa estándar de OpenStreetMap (sin clave de acceso), oscurecido con CSS para que combine con el sitio; no usa cookies. Las coordenadas están en `data/salas.json` y **son aproximadas**: revísenlas y corríjanlas desde el panel (clic derecho sobre el lugar en Google Maps → copiar las coordenadas) y marquen «Ubicación revisada». Una sala nueva necesita su fila en ese archivo, con el nombre y la ciudad escritos igual que en la tocata.
+
+Cada local es un cuadrito con su sigla que sale hacia un lado del punto exacto. El lado se calcula solo, lejos del local más cercano; si igual tapa a otro (pasaba con Bar Vienés y Von Bar), elige el lado a mano en **Panel → Salas → Hacia dónde sale el cuadrito** (`ne`, `no`, `se`, `so`).
 
 ## Compartir una tocata y agregarla al calendario
 
@@ -136,13 +138,25 @@ Las frases se editan en Panel → Ajustes del sitio. Salen en orden al azar en c
 
 Los títulos de sección se escriben en los `.html` y el sitio los arma solo con letras recortadas y cinta de obra. Quien usa lector de pantalla escucha la palabra completa.
 
+Desde la 7.1 la caja amarilla con cinta de obra queda para los títulos principales de cada página. Los secundarios llevan la clase `titular-secundario`: mantienen las letras recortadas, sin caja ni cinta.
+
+## Reglas de las capas (7.1)
+
+Para que la mezcla se lea como intención y no como desorden, cada capa tiene su terreno:
+
+- **Punk fotocopia** (`capa-punk.css`): el contenido. Afiches, cartel de artistas, fanzines, títulos recortados.
+- **Y2K** (`capa-y2k.css`, `js/y2k.js`): las herramientas. Ventanas, buscadores, reproductor, televisor, barra de sistema y el arranque «Basura OS». Tiene que verse dosmilero de verdad, no como un guiño.
+- **PS2** (`capa-ps2.css`, `js/ps2.js`): el sistema de juego. HUD del banner, mapa, logros y memory card.
+
+Botones: **principal** rojo relleno (`boton rojo`, uno por pantalla) y **secundario** con contorno (`boton`).
+
 ## Sonidos
 
 Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio). Al hacer clic suena al azar un blip 8-bit, un scratch de disco o un golpe de bajo digital; al pasar el mouse, estática. Empiezan con el primer clic o toque de la visita y se pueden silenciar con el botón «♪ Sonido», el primero de la fila de botones del pie; la elección queda guardada solo en el navegador de cada persona.
 
 ## Accesibilidad y movimiento
 
-Si una persona tiene activada la opción «reducir movimiento» en su sistema, el sitio se queda quieto: sin marquesina, sin estática, sin stickers ni cintas en movimiento, sin cortes de glitch y sin gifs animados.
+El pie tiene un botón **«▶ Movimiento: sí / no»** junto al de sonido: apagado, el sitio se queda quieto en todas las páginas y la elección se guarda solo en ese navegador. Si una persona tiene activada la opción «reducir movimiento» en su sistema, el sitio también se queda quieto: sin marquesina, sin estática, sin stickers ni cintas en movimiento, sin cortes de glitch y sin gifs animados.
 
 Los carruseles de fotos se detienen al pasar el mouse por encima; en el celular, se pausan y reanudan al tocarlos.
 
@@ -185,6 +199,17 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 6.7
+
+- **Arreglo:** se recuperaron unas 80 reglas de `css/capa-punk.css` que se habían borrado por error en la 6.5. Vuelven a verse bien Editorial Laucha (gatos que se alternan, Habla Basura y Haz tu fanzine), el botón «Agregar al calendario» del inicio y el aviso sin JavaScript; se acabó el scroll horizontal en Laucha en el celular.
+- **Logros:** la fila nueva queda con los nombres y frases de Noctan: Zona de batalla, Basura World Tour, Fiscalizador, Cazador de talentos, Este puerto escurre cultura, Manager, Boca a boca, Hazlo tú mismx, Dímelo, Basura, Sacrilegio, Ciudad de campeones y Uy, quietos. La Mariseñal pasa a llamarse **La Rataseñal**, con su nueva secuencia en la pestaña («Te fuiste?» … «AHORA!» … «en que estabamos?»). Siguen siendo 48, con DEAD GOD al final.
+- **Inicio:** un vagón de La Calera junto al manifiesto (logro Ciudad de campeones); la memory card de logros se abre y se cierra con un botón; títulos secundarios sin caja ni cinta.
+- **Tocatas:** anclas Mapa · Archivo · Artistas pegadas arriba; los años anteriores del archivo quedan plegados (con búsqueda o filtros se ve todo); sin textos introductorios; la sección se llama «Nuestros amigos artistas» y el cartel ya no tiene cabecera ni talón. El cuadrito de Bar Vienés ya no tapa al de Von Bar.
+- **Warén FM:** Warén XM y la Videoteca son un televisor con guía de canales, botones CH ▲/▼ y número de canal en pantalla. Los títulos salen de `data/radio.json` (Panel → Warén FM); los videos sin título aparecen como «Señal sin identificar».
+- **Capa Y2K:** barra de sistema arriba (junta la franja del colectivo con el «EN VIVO / reloj»), pantalla de arranque «Basura OS» la primera vez (se salta con un clic o una tecla) y botoncitos de título en las ventanas. Las ventanas no se arrastran ni se minimizan: queda como posibilidad para más adelante.
+- **Accesibilidad:** botón «Movimiento: no» en el pie; rojo más profundo bajo el texto blanco (manifiesto y Radio); foco visible en los reproductores; texto de lectura de al menos 13 px; ids de medallas únicos; el lector de pantalla anuncia solo el nombre del local del mapa.
+- Número de versión de CSS y JS: `?v=7.1`.
 
 ## Cambios respecto a la 6.6
 
