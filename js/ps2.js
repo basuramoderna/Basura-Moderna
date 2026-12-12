@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 6.4
+// CAPA PS2 — versión 6.5
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano, filtros de relieve y LOGROS.
 // Todo se guarda solo en el navegador de cada persona: no hay rastreo.

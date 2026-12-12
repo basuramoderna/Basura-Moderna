@@ -6,8 +6,8 @@ const esMusical = a => a.tipo === "musical" || (a.tocatas.length > 0 && a.tipo !
 const esVisual = a => a.tipo === "visual" || a.afiches.length > 0 || a.fotos.length > 0;
 const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
 
-// Cartel de festival (sección «Artistas del circuito» en colectivo.html): los nombres seguidos,
-// más grandes mientras más tocatas tienen. Los visuales van aparte, como créditos.
+// Cartel de festival (sección «Artistas del circuito» en colectivo.html): un bloque por región de procedencia,
+// con los nombres más grandes mientras más tocatas tienen. Los visuales van aparte, como créditos.
 function nivelEnCartel(n) {
   return n >= 10 ? 1 : n >= 5 ? 2 : n >= 3 ? 3 : n === 2 ? 4 : 5;
 }
@@ -20,24 +20,36 @@ function iniciarCartel(artistas) {
   const consulta = buscador.elements.consulta;
   const nombre = (a, extra) => {
     const enlaceArtista = enlace(a.nombre, fichaArtistaURL(a.id), "nombre-cartel");
-    enlaceArtista.dataset.busqueda = normalizar([a.nombre, ...a.alias, a.ciudad].join(" "));
+    enlaceArtista.dataset.busqueda = normalizar([a.nombre, ...a.alias, a.ciudad, a.region].join(" "));
     if (extra) enlaceArtista.title = extra;
     return enlaceArtista;
   };
 
+  // Bloques por región de procedencia; dentro de cada bloque, el nombre crece con las tocatas.
+  // La región de Valparaíso primero; después el resto de norte a sur y, al final, fuera de Chile.
+  const ORDEN_REGIONES = ["Región de Valparaíso", "Región Metropolitana", "Región de Arica y Parinacota", "Región de Tarapacá", "Región de Antofagasta", "Región de Atacama", "Región de Coquimbo", "Región de O'Higgins", "Región del Maule", "Región de Ñuble", "Región del Biobío", "Región de La Araucanía", "Región de Los Ríos", "Región de Los Lagos", "Región de Aysén", "Región de Magallanes", "Fuera de Chile"];
+  const SIN_REGION = "Procedencia por confirmar";
   const musicales = artistas.filter(a => esMusical(a) && a.tocatas.length).sort((a, b) => b.tocatas.length - a.tocatas.length || a.nombre.localeCompare(b.nombre, "es"));
-  let nivelActual = 0;
-  let renglon = null;
+  const porRegion = new Map();
   for (const a of musicales) {
-    const nivel = nivelEnCartel(a.tocatas.length);
-    if (nivel !== nivelActual) {
-      nivelActual = nivel;
-      renglon = nodo("p", "renglon-cartel nivel-" + nivel);
-      cartel.append(renglon);
-    } else {
-      renglon.append(nodo("span", "separador-cartel", " ✶ "));
-    }
-    renglon.append(nombre(a, plural(a.tocatas.length, "tocata", "tocatas")));
+    const region = a.region || SIN_REGION;
+    if (!porRegion.has(region)) porRegion.set(region, []);
+    porRegion.get(region).push(a);
+  }
+  const posicion = r => r === SIN_REGION ? 999 : (ORDEN_REGIONES.indexOf(r) + 1 || 900);
+  const regiones = [...porRegion.keys()].sort((a, b) => posicion(a) - posicion(b) || a.localeCompare(b, "es"));
+  for (const region of regiones) {
+    const bloque = nodo("div", "bloque-region" + (region === SIN_REGION ? " sin-region" : ""));
+    bloque.append(nodo("h3", "titulo-region", region));
+    const renglon = nodo("p", "renglon-cartel");
+    porRegion.get(region).forEach((a, i) => {
+      if (i) renglon.append(nodo("span", "separador-cartel", " ✶ "));
+      const n = nombre(a, plural(a.tocatas.length, "tocata", "tocatas"));
+      n.classList.add("nivel-" + nivelEnCartel(a.tocatas.length));
+      renglon.append(n);
+    });
+    bloque.append(renglon);
+    cartel.append(bloque);
   }
 
   const grupos = [
@@ -135,7 +147,7 @@ function iniciarFichaArtista(artistas) {
     dd.append(valor);
     datos.append(nodo("dt", "", rotulo), dd);
   };
-  fila("Procedencia", artista.ciudad);
+  fila("Procedencia", [artista.ciudad, artista.region].filter(Boolean).join(", "));
   const todas = [...new Set([...artista.tocatas, ...artista.afiches, ...artista.fotos])].sort((a, b) => a.fecha.localeCompare(b.fecha));
   if (todas.length) fila("En el archivo", "Desde " + fechaCL(todas[0].fecha, { month: "long", year: "numeric" }));
   if (musical) fila("Tocatas", String(artista.tocatas.length));

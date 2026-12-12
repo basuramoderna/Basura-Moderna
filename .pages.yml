@@ -253,6 +253,11 @@ content:
           - name: ciudad
             label: Ciudad de procedencia
             type: string
+          - name: region
+            label: Región de procedencia (agrupa el cartel de artistas)
+            type: select
+            options:
+              values: ["Región de Arica y Parinacota", "Región de Tarapacá", "Región de Antofagasta", "Región de Atacama", "Región de Coquimbo", "Región de Valparaíso", "Región Metropolitana", "Región de O'Higgins", "Región del Maule", "Región de Ñuble", "Región del Biobío", "Región de La Araucanía", "Región de Los Ríos", "Región de Los Lagos", "Región de Aysén", "Región de Magallanes", "Fuera de Chile"]
           - name: descripcion
             label: Descripción breve
             description: Usa [[texto]] para la letra pixelada verde.
@@ -310,9 +315,31 @@ content:
             label: Ciudad
             type: string
             required: true
+          - name: sigla
+            label: Sigla de tres letras que se ve en el mapa
+            type: string
+          - name: lugar
+            label: Local (solo si varias salas comparten local, como Café y Teatro Journal)
+            type: string
           - name: direccion
             label: Dirección
             type: string
+          - name: descripcion
+            label: Descripción del local
+            type: text
+          - name: fotos
+            label: Fotos del local (si no hay, el panel muestra los afiches de sus tocatas)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: alt
+                label: Qué se ve en la foto
+                type: string
           - name: lat
             label: Latitud (ej. -33.0447)
             type: number

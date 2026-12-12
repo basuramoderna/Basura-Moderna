@@ -50,7 +50,7 @@ function indiceDeArtistas(tocatas, fichas) {
   const porClave = new Map();
   const lista = [];
   const alta = (base, tipo) => {
-    const artista = { alias: [], ciudad: "", descripcion: "", redes: [], discografia: [], ...base,
+    const artista = { alias: [], ciudad: "", region: "", descripcion: "", redes: [], discografia: [], ...base,
       tipo: base.tipo || tipo, tocatas: [], afiches: [], fotos: [] };
     artista.id = artista.id || slugArtista(artista.nombre);
     for (const n of [artista.nombre, ...artista.alias]) porClave.set(claveArtista(n), artista);

@@ -1,43 +1,94 @@
-// Mapa del circuito (colectivo.html): las salas donde hubo tocatas, ciudad por ciudad.
-// Usa Leaflet con el mapa estándar de OpenStreetMap, oscurecido con CSS. Las coordenadas están en data/salas.json.
-// Si el mapa no carga (sin internet, bloqueado), se avisa en su lugar.
+// Mapa del circuito (colectivo.html): los locales donde hubo tocatas, ciudad por ciudad.
+// Leaflet + mapa estándar de OpenStreetMap, pasado a gris tóner con CSS. Los datos de cada local
+// (sigla, coordenadas, descripción, fotos) están en data/salas.json.
+// Cada local es un cuadrito con su sigla, unido a su ubicación exacta por una punta, como un globo de cómic.
+// Al hacer clic, su ficha aparece en el panel de la derecha (debajo, en el celular).
 
-const zonaDe = zonaDeCiudad;
+// Orden y código de cada ciudad en el visor (TOCATAS_BM: M1…).
+const ORDEN_ZONAS = ["Valparaíso", "Viña del Mar", "Quilpué", "Quillota", "La Calera", "Santiago", "Concepción"];
+const codigoZona = zona => "M" + (ORDEN_ZONAS.indexOf(zona) + 1 || ORDEN_ZONAS.length + 1);
 const fechaCorta = fecha => fechaCL(fecha, { day: "numeric", month: "short", year: "numeric" });
 
-function puntosDelCircuito(tocatas, salas) {
-  const porSala = new Map();
-  for (const tocata of tocatas) {
-    const sala = salas.find(s => s.nombre === tocata.sala && s.ciudad === tocata.ciudad);
-    if (!sala || typeof sala.lat !== "number" || typeof sala.lng !== "number") continue;
-    if (!porSala.has(sala)) porSala.set(sala, []);
-    porSala.get(sala).push(tocata);
+// Agrupa las tocatas por local. Las salas con el mismo «lugar» (Café y Teatro Journal) son un solo local.
+function localesDelCircuito(tocatas, salas) {
+  const locales = new Map();
+  for (const sala of salas) {
+    if (typeof sala.lat !== "number" || typeof sala.lng !== "number") continue;
+    const clave = sala.lugar || sala.nombre + "|" + sala.ciudad;
+    if (!locales.has(clave)) {
+      locales.set(clave, { nombre: sala.lugar || sala.nombre, sigla: sala.sigla || sala.nombre.slice(0, 3).toUpperCase(),
+        lat: sala.lat, lng: sala.lng, ciudad: sala.ciudad, zona: zonaDeCiudad(sala.ciudad), direccion: sala.direccion || "",
+        descripcion: "", fotos: [], salas: [], tocatas: [] });
+    }
+    const local = locales.get(clave);
+    local.salas.push(sala.nombre);
+    if (!local.descripcion && sala.descripcion) local.descripcion = sala.descripcion;
+    if (!local.direccion && sala.direccion) local.direccion = sala.direccion;
+    local.fotos.push(...(sala.fotos || []).filter(f => f && f.src));
+    local.tocatas.push(...tocatas.filter(t => t.sala === sala.nombre && t.ciudad === sala.ciudad));
   }
-  // Salas que comparten dirección (las del Journal) van en un solo punto.
-  const puntos = new Map();
-  for (const [sala, lista] of porSala) {
-    const clave = sala.lat.toFixed(5) + "," + sala.lng.toFixed(5);
-    if (!puntos.has(clave)) puntos.set(clave, { lat: sala.lat, lng: sala.lng, zona: zonaDe(sala.ciudad), salas: [] });
-    lista.sort((a, b) => b.fecha.localeCompare(a.fecha));
-    puntos.get(clave).salas.push({ ...sala, tocatas: lista });
-  }
-  return [...puntos.values()];
+  const lista = [...locales.values()].filter(l => l.tocatas.length);
+  lista.forEach(l => l.tocatas.sort((a, b) => b.fecha.localeCompare(a.fecha)));
+  return lista;
 }
 
-function contenidoDelPunto(punto) {
-  const caja = nodo("div", "globo-circuito");
-  for (const sala of punto.salas) {
-    caja.append(nodo("h3", "barra-globo", sala.nombre));
-    if (sala.direccion) caja.append(nodo("p", "direccion-sala", [sala.direccion, sala.ciudad].join(", ")));
-    const lista = nodo("ul");
-    for (const t of sala.tocatas) {
-      const item = nodo("li");
-      item.append(nodo("time", "", fechaCorta(t.fecha)), " ", enlace(t.titulo, fichaURL(t.id)));
-      lista.append(item);
-    }
-    caja.append(lista);
+// Hacia dónde sale el globo: lejos del local más cercano de la misma ciudad, para que no se tapen.
+function direccionDelGlobo(local, locales) {
+  let cercano = null, mejor = Infinity;
+  for (const otro of locales) {
+    if (otro === local || otro.zona !== local.zona) continue;
+    const d = (otro.lat - local.lat) ** 2 + (otro.lng - local.lng) ** 2;
+    if (d < mejor) { mejor = d; cercano = otro; }
   }
-  return caja;
+  if (!cercano) return "ne";
+  const norte = local.lat >= cercano.lat ? "n" : "s";
+  const este = local.lng >= cercano.lng ? "e" : "o";
+  return norte + este;
+}
+
+function iconoDelLocal(local, direccion) {
+  return L.divIcon({
+    className: "pin-circuito globo-" + direccion,
+    html: '<i class="punto-exacto"></i><b>' + local.sigla + "</b>",
+    iconSize: [0, 0],
+    iconAnchor: [0, 0]
+  });
+}
+
+function pintarPanel(panel, local) {
+  if (!local) {
+    panel.replaceChildren(nodo("p", "panel-vacio", "Elige un local en el mapa."));
+    return;
+  }
+  const cabeza = nodo("header", "panel-cabeza");
+  cabeza.append(nodo("p", "panel-sigla", local.sigla), nodo("h3", "", local.nombre));
+  if (local.salas.length > 1) cabeza.append(nodo("p", "panel-salas", local.salas.join(" · ")));
+  cabeza.append(nodo("p", "panel-direccion", [local.direccion, local.ciudad].filter(Boolean).join(", ")));
+  // Carrusel: fotos propias del local; si no hay, los afiches de las tocatas que se hicieron ahí.
+  const carrusel = nodo("div", "panel-carrusel");
+  const imagenes = local.fotos.length ? local.fotos.map(f => ({ src: f.src, alt: f.alt || "Foto de " + local.nombre }))
+    : local.tocatas.filter(t => t.afiche).map(t => ({ src: t.mini || t.afiche, alt: "Afiche de " + t.titulo, href: fichaURL(t.id) }));
+  for (const img of imagenes) {
+    const foto = imagen(img.src, img.alt);
+    foto.loading = "lazy";
+    if (img.href) {
+      const a = enlace("", img.href);
+      a.append(foto);
+      carrusel.append(a);
+    } else carrusel.append(foto);
+  }
+  const lista = nodo("ul", "panel-tocatas");
+  for (const t of local.tocatas) {
+    const item = nodo("li");
+    item.append(nodo("time", "", fechaCorta(t.fecha)), " ", enlace(t.titulo, fichaURL(t.id)));
+    lista.append(item);
+  }
+  const caja = nodo("div", "panel-lista");
+  caja.append(nodo("h4", "", "Tocatas realizadas aquí (" + local.tocatas.length + ")"), lista);
+  const coordenadas = nodo("p", "panel-coordenadas", local.lat.toFixed(6) + ", " + local.lng.toFixed(6));
+  panel.replaceChildren(cabeza, carrusel);
+  if (local.descripcion) panel.append(parrafoConCorchetes(local.descripcion, "panel-descripcion"));
+  panel.append(caja, coordenadas);
 }
 
 async function iniciarMapaCircuito(tocatas) {
@@ -45,45 +96,52 @@ async function iniciarMapaCircuito(tocatas) {
   if (!contenedor) return;
   const respuesta = await fetch("data/salas.json", { cache: "no-cache" });
   const salas = respuesta.ok ? (await respuesta.json()).salas || [] : [];
-  const puntos = puntosDelCircuito(tocatas, salas);
-  const cuenta = zona => puntos.filter(p => p.zona === zona).reduce((n, p) => n + p.salas.reduce((m, s) => m + s.tocatas.length, 0), 0);
-  const zonas = [...new Set(puntos.map(p => p.zona))].sort((a, b) => cuenta(b) - cuenta(a));
+  const locales = localesDelCircuito(tocatas, salas);
+  const cuenta = zona => locales.filter(l => l.zona === zona).reduce((n, l) => n + l.tocatas.length, 0);
+  const zonas = [...new Set(locales.map(l => l.zona))].sort((a, b) => codigoZona(a).localeCompare(codigoZona(b), "es", { numeric: true }));
   const selector = document.getElementById("ciudades-circuito");
+  const panel = document.getElementById("panel-local");
+  const enCelular = matchMedia("(max-width: 760px)");
+  pintarPanel(panel, null);
 
   let mapa = null;
-  const capas = [];
+  let zonaHud = null;
+  const marcas = [];
   if (window.L) {
     mapa = L.map(contenedor, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-    // Mapa estándar de OpenStreetMap (no pide clave). El tono oscuro se lo da el CSS (.mapa-circuito .leaflet-tile-pane).
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(mapa);
-    // Textura de fotocopia sobre todo el mapa (no atrapa clics) y un HUD de juego alrededor.
+    // Textura de fotocopia sobre el mapa (no atrapa clics) y un HUD de juego alrededor.
     const toner = nodo("div", "capa-toner");
     toner.setAttribute("aria-hidden", "true");
     contenedor.append(toner);
-    const marco = contenedor.parentElement;
     const hud = nodo("div", "hud-mapa");
     hud.setAttribute("aria-hidden", "true");
-    const zonaHud = nodo("span", "hud-mapa-zona", "CIRCUITO.MAP");
     const coordenadas = nodo("span", "hud-mapa-coord", "LAT --.---- LNG --.----");
+    zonaHud = nodo("span", "hud-mapa-escala", "TOCATAS_BM: M1");
     hud.append(nodo("i", "esquina e1"), nodo("i", "esquina e2"), nodo("i", "esquina e3"), nodo("i", "esquina e4"),
-      zonaHud, nodo("span", "hud-mapa-rec", "● REC  SEÑAL ▮▮▮▯"), coordenadas, nodo("span", "hud-mapa-escala", "ESC 1:FOTOCOPIA"));
-    marco.append(hud);
+      nodo("span", "hud-mapa-zona", "CIRCUITO.MAP"), nodo("span", "hud-mapa-rec", "● REC  SEÑAL ▮▮▮▯"), coordenadas, zonaHud);
+    contenedor.parentElement.append(hud);
     mapa.on("mousemove", e => { coordenadas.textContent = "LAT " + e.latlng.lat.toFixed(4) + "  LNG " + e.latlng.lng.toFixed(4); });
-    contenedor.hudZona = zonaHud;
     mapa.on("click", () => mapa.scrollWheelZoom.enable());
     contenedor.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());
-    for (const punto of puntos) {
-      const total = punto.salas.reduce((n, s) => n + s.tocatas.length, 0);
-      const icono = L.divIcon({ className: "pin-circuito", html: "<b>" + total + "</b>", iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -18] });
-      const nombre = punto.salas.map(s => s.nombre).join(" / ");
-      const marca = L.marker([punto.lat, punto.lng], { icon: icono, title: nombre, alt: nombre + ": " + total + " tocatas", keyboard: true })
-        .bindPopup(() => contenidoDelPunto(punto), { maxWidth: 300, className: "popup-circuito" });
-      marca.on("mouseover", () => marca.openPopup());
+
+    for (const local of locales) {
+      const marca = L.marker([local.lat, local.lng], {
+        icon: iconoDelLocal(local, direccionDelGlobo(local, locales)),
+        title: local.nombre, alt: local.nombre + ", " + local.tocatas.length + " tocatas", keyboard: true, riseOnHover: true
+      });
+      marca.on("click", () => {
+        marcas.forEach(m => m.marca.getElement()?.classList.remove("elegido"));
+        marca.getElement()?.classList.add("elegido");
+        pintarPanel(panel, local);
+        if (enCelular.matches) panel.scrollIntoView({ behavior: movimientoReducido.matches ? "auto" : "smooth", block: "start" });
+      });
+      marca.on("keypress", e => { if (e.originalEvent.key === "Enter") marca.fire("click"); });
       marca.addTo(mapa);
-      capas.push({ punto, marca });
+      marcas.push({ local, marca });
     }
   } else {
     contenedor.classList.add("sin-mapa");
@@ -92,18 +150,19 @@ async function iniciarMapaCircuito(tocatas) {
 
   function elegir(zona) {
     for (const boton of selector.querySelectorAll("button")) boton.setAttribute("aria-pressed", String(boton.dataset.zona === zona));
+    pintarPanel(panel, null);
     if (!mapa) return;
-    if (contenedor.hudZona) contenedor.hudZona.textContent = "CIRCUITO.MAP // ZONA: " + zona.toUpperCase();
-    mapa.closePopup();
-    const marcas = capas.filter(c => c.punto.zona === zona).map(c => c.marca);
-    if (marcas.length === 1) mapa.setView(marcas[0].getLatLng(), 16);
-    else mapa.fitBounds(L.featureGroup(marcas).getBounds(), { padding: [48, 48], maxZoom: 16 });
+    zonaHud.textContent = "TOCATAS_BM: " + codigoZona(zona);
+    marcas.forEach(m => m.marca.getElement()?.classList.remove("elegido"));
+    const propias = marcas.filter(m => m.local.zona === zona).map(m => m.marca);
+    if (propias.length === 1) mapa.setView(propias[0].getLatLng(), 16);
+    else mapa.fitBounds(L.featureGroup(propias).getBounds(), { padding: [70, 70], maxZoom: 16 });
   }
   for (const zona of zonas) {
-    const boton = nodo("button", "boton-ciudad", zona);
+    const boton = nodo("button", "boton-ciudad");
     boton.type = "button";
     boton.dataset.zona = zona;
-    boton.append(nodo("small", "", " " + cuenta(zona)));
+    boton.append(nodo("span", "codigo-ciudad", codigoZona(zona) + " "), zona, nodo("small", "", " " + cuenta(zona)));
     boton.addEventListener("click", () => elegir(zona));
     selector.append(boton);
   }
