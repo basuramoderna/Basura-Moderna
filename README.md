@@ -1,4 +1,4 @@
-# Basura Moderna — versión 7.2
+# Basura Moderna — versión 7.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -171,7 +171,7 @@ El panel sigue funcionando igual con dominio propio, porque edita el repositorio
 
 ## Fuentes y licencias
 
-Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu) y Basura Pixel, una fuente original creada para el colectivo.
+Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono (licencia libre de Bitstream Vera y DejaVu), Jersey 15 (SIL Open Font License, `jersey15-OFL.txt`; es la letra pixel de la interfaz desde la 7.3) y Basura Pixel, una fuente original creada para el colectivo (queda en los íconos de las medallas).
 
 ## Warén FM
 
@@ -199,6 +199,19 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 7.2
+
+- **Tipografía de la interfaz:** Jersey 15, pixelada y gruesa, con aire de sistema de 2000 pero legible. Reemplaza a Basura Pixel en menú, buscador, barras, ventanas, botones, rótulos y marquesina (Basura Pixel sigue en los íconos de las medallas). Va alojada en el sitio (`assets/fuentes/jersey15.woff`), sin pedir nada a Google.
+- **Barras de arriba** con el brillo de las toolbars de antes (luz arriba, sombra abajo y agarradera punteada). El menú son botones blancos en relieve, del mismo alto que el buscador; el buscador es una caja de texto tipo Windows XP.
+- **Ventanas** tipo Windows XP / Frutiger Aero en el rojo de la casa, con brillo de vidrio en la barra de título. Solo tienen el botón de **minimizar**, y funciona: deja la ventana en su barra de título y el mismo botón la restaura.
+- **Logros** dentro de su propia ventana (MEMORY_CARD_BM1.SAV).
+- **Basura OS:** cuadro de diálogo de Windows 98/2000, barra de carga en bloques que se encienden a saltos, sin los íconos de abajo, y corte seco a la página (sin fundido).
+- **Archivo:** el botón «Contraer» / «Expandir» es más chico y va a la derecha de la barra de cada año.
+- La sección **«Nuestros amigos artistas» pasa a llamarse «Artistas»**; en el cartel ningún nombre lleva el detalle rojo detrás.
+- Se quitó **Explorar** del inicio.
+- Las **cintas de obra** vuelven a moverse, lento y a saltos.
+- Número de versión de CSS y JS: `?v=7.3`.
 
 ## Cambios respecto a la 7.1
 
