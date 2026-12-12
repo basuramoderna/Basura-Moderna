@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA Y2K — versión 7.2
+// CAPA Y2K — versión 7.3
 // Lo dosmilero de verdad, no como guiño: barra de sistema arriba, buscador del
 // sitio, pantalla de arranque «Basura OS» y ventanas con sus botoncitos de título.
 // Nada sale del navegador y no se guarda nada. Las ventanas no se arrastran
@@ -52,7 +52,7 @@
   // ------------------------------------------------------------------
   // Buscador del sitio (7.2): a la izquierda del menú. Mientras se escribe propone
   // resultados por sección, con el subtítulo destacado: «Flores en Archivo de tocatas»,
-  // «Flores en Nuestros amigos artistas», «El Vagón Multiespacio en Mapa del circuito»...
+  // «Flores en Artistas», «El Vagón Multiespacio en Mapa del circuito»...
   // Busca en los datos que ya están en el navegador: no consulta ningún servicio.
   // ------------------------------------------------------------------
   const SUBTITULOS = [
@@ -63,7 +63,7 @@
     ["Logros", "Inicio", "index.html#logros"],
     ["Mapa del circuito", "Tocatas", "colectivo.html#circuito"],
     ["Archivo de tocatas", "Tocatas", "colectivo.html#archivo"],
-    ["Nuestros amigos artistas", "Tocatas", "colectivo.html#artistas"],
+    ["Artistas", "Tocatas", "colectivo.html#artistas"],
     ["Sobre Laucha", "Editorial", "editorial-laucha.html#mesa"],
     ["Fanzine de ejemplo", "Editorial", "editorial-laucha.html#ejemplo"],
     ["Habla Basura", "Editorial", "editorial-laucha.html#habla-basura"],
@@ -92,8 +92,8 @@
     if (tocatas.length) lista.push({ que: texto.trim(), seccion: "Archivo de tocatas", pagina: "Tocatas", detalle: tocatas.length + (tocatas.length === 1 ? " tocata" : " tocatas"), href: "colectivo.html?q=" + encodeURIComponent(texto.trim()) + "#archivo" });
     const artistas = (datos.artistas || []).filter(a => (a.tocatas.length || a.afiches.length || a.fotos.length) && plano([a.nombre, ...(a.alias || [])].join(" ")).includes(q));
     const exacto = artistas.find(a => plano(a.nombre) === q) || (artistas.length === 1 ? artistas[0] : null);
-    if (exacto) lista.push({ que: exacto.nombre, seccion: "Nuestros amigos artistas", pagina: "Ficha de artista", href: "artista.html?id=" + encodeURIComponent(exacto.id) });
-    if (artistas.length > 1) lista.push({ que: texto.trim(), seccion: "Nuestros amigos artistas", pagina: "Tocatas", detalle: artistas.length + " artistas", href: "colectivo.html?artista=" + encodeURIComponent(texto.trim()) + "#artistas" });
+    if (exacto) lista.push({ que: exacto.nombre, seccion: "Artistas", pagina: "Ficha de artista", href: "artista.html?id=" + encodeURIComponent(exacto.id) });
+    if (artistas.length > 1) lista.push({ que: texto.trim(), seccion: "Artistas", pagina: "Tocatas", detalle: artistas.length + " artistas", href: "colectivo.html?artista=" + encodeURIComponent(texto.trim()) + "#artistas" });
     const vistos = new Set();
     salas.filter(s => s.sigla && plano([s.nombre, s.lugar, s.ciudad, s.sigla].join(" ")).includes(q)).forEach(s => {
       const nombre = s.lugar || s.nombre;
@@ -206,14 +206,30 @@
   montarBuscador();
 
   // ------------------------------------------------------------------
-  // Ventanas: botoncitos de título (_ □ ×) dibujados, solo de adorno.
+  // Ventanas (7.3): solo el botón de minimizar, porque es lo único que hacen.
+  // Minimizada, la ventana queda en su barra de título; el mismo botón la restaura.
   // ------------------------------------------------------------------
-  document.querySelectorAll(".ventana-barra").forEach(barra => {
-    if (barra.querySelector("i")) return;
-    const botones = crear("i");
-    botones.setAttribute("aria-hidden", "true");
-    botones.append(crear("b", "", "_"), crear("b", "", "□"), crear("b", "", "×"));
-    barra.append(botones);
+  let numeroVentana = 0;
+  document.querySelectorAll(".ventana").forEach(ventana => {
+    const barra = ventana.querySelector(":scope > .ventana-barra");
+    const cuerpo = ventana.querySelector(":scope > .ventana-cuerpo");
+    if (!barra || !cuerpo || barra.querySelector(".ventana-minimizar")) return;
+    barra.querySelectorAll("i").forEach(i => i.remove());
+    cuerpo.id = cuerpo.id || "ventana-cuerpo-" + (++numeroVentana);
+    const nombre = barra.textContent.trim();
+    const boton = crear("button", "ventana-minimizar");
+    boton.type = "button";
+    boton.setAttribute("aria-controls", cuerpo.id);
+    const poner = minimizada => {
+      ventana.classList.toggle("minimizada", minimizada);
+      cuerpo.hidden = minimizada;
+      boton.setAttribute("aria-expanded", String(!minimizada));
+      boton.setAttribute("aria-label", (minimizada ? "Restaurar " : "Minimizar ") + nombre);
+      boton.title = minimizada ? "Restaurar" : "Minimizar";
+    };
+    boton.addEventListener("click", () => poner(!ventana.classList.contains("minimizada")));
+    poner(false);
+    barra.append(boton);
   });
 
   // ------------------------------------------------------------------
@@ -235,21 +251,14 @@
     rata.src = "assets/marcas/bm-inicial.webp"; rata.alt = "";
     const textos = crear("div", "arranque-textos");
     const estado = crear("p", "arranque-estado", "Iniciando…");
+    // Barra de progreso en bloques, como en los sistemas de los 90
     const barra = crear("div", "arranque-barra");
-    const relleno = crear("i");
-    barra.append(relleno);
-    textos.append(crear("p", "arranque-nombre", "Basura OS"), crear("p", "arranque-version", "Versión 7.2 · Región de Valparaíso"), estado, barra);
+    const BLOQUES = 22;
+    for (let i = 0; i < BLOQUES; i++) barra.append(crear("i"));
+    textos.append(crear("p", "arranque-nombre", "Basura OS"), crear("p", "arranque-version", "Versión 7.3 · Región de Valparaíso"), estado, barra);
     cuerpo.append(rata, textos);
     ventana.append(titulo, cuerpo);
-    // Extensiones que van apareciendo abajo, como en los arranques de antes
-    const extensiones = crear("div", "arranque-extensiones");
-    ["assets/marcas/icono.png", "assets/decoracion/sticker-rata-roja.webp", "assets/decoracion/sticker-laucha.webp",
-      "assets/decoracion/sticker-rata-waren.webp", "assets/decoracion/estrella-cromo.png", "assets/decoracion/imperdible.webp",
-      "assets/decoracion/estrella-cromo-anillo.png", "assets/decoracion/boton-diy.png"].forEach(src => {
-      const img = crear("img"); img.src = src; img.alt = "";
-      extensiones.append(img);
-    });
-    capa.append(ventana, extensiones, crear("p", "arranque-saltar", "Clic o cualquier tecla para saltar"));
+    capa.append(ventana, crear("p", "arranque-saltar", "Clic o cualquier tecla para saltar"));
     document.body.append(capa);
     raiz.classList.remove("arrancando");
 
@@ -263,18 +272,23 @@
       [1950, "Listo.", 100]
     ];
     const esperas = [];
-    pasos.forEach(([ms, texto, avance]) => esperas.push(setTimeout(() => { estado.textContent = typeof texto === "function" ? texto() : texto; relleno.style.width = avance + "%"; }, ms)));
-    [...extensiones.children].forEach((img, i) => esperas.push(setTimeout(() => img.classList.add("lista"), 250 + i * 230)));
+    pasos.forEach(([ms, texto]) => esperas.push(setTimeout(() => { estado.textContent = typeof texto === "function" ? texto() : texto; }, ms)));
+    // Los bloques se encienden de a uno, a saltos, con alguna pausa como si el disco pensara
+    const bloques = [...barra.children];
+    let t = 60;
+    bloques.forEach((bloque, i) => {
+      t += 70 + (i === 5 || i === 13 ? 260 : 0) + (i % 4 === 0 ? 40 : 0);
+      esperas.push(setTimeout(() => bloque.classList.add("lleno"), t));
+    });
     let cerrado = false;
     const cerrar = () => {
       if (cerrado) return;
       cerrado = true;
       esperas.forEach(clearTimeout);
       removeEventListener("keydown", cerrar);
-      capa.classList.add("saliendo");
-      setTimeout(() => capa.remove(), 320);
+      capa.remove();  // corte seco, sin fundido
     };
-    esperas.push(setTimeout(cerrar, 2600));
+    esperas.push(setTimeout(cerrar, Math.max(2500, t + 350)));
     capa.addEventListener("pointerdown", cerrar);
     addEventListener("keydown", cerrar);
   }
