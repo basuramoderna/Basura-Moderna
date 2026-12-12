@@ -6,7 +6,10 @@
       "direccion": "Cochrane 579",
       "lat": -33.038102,
       "lng": -71.629016,
-      "verificada": true
+      "verificada": true,
+      "sigla": "CPM",
+      "descripcion": "Casona del barrio Puerto donde el colectivo hizo su debut oficial en febrero de 2023. Volvimos para Rosa Morena y para un Halloween con concurso de disfraces.",
+      "fotos": []
     },
     {
       "nombre": "Casa de la Cultura (ex Piedra Feliz)",
@@ -14,7 +17,10 @@
       "direccion": "Av. Errázuriz 1054",
       "lat": -33.041471,
       "lng": -71.624176,
-      "verificada": true
+      "verificada": true,
+      "sigla": "CUL",
+      "descripcion": "La ex Piedra Feliz, en avenida Errázuriz. Acá pasaron Indie Resurrección, El frío sísmico de nuestra costa, la Antifonda y Tornasol: el 2023 porteño del colectivo.",
+      "fotos": []
     },
     {
       "nombre": "Cassot Bar",
@@ -22,7 +28,10 @@
       "direccion": "Av. Ecuador 110",
       "lat": -33.046279,
       "lng": -71.625048,
-      "verificada": true
+      "verificada": true,
+      "sigla": "CST",
+      "descripcion": "Bar en avenida Ecuador que se volvió casa del colectivo en la segunda mitad de 2026, entre giras, festivales y rap avanzado.",
+      "fotos": []
     },
     {
       "nombre": "Bar Cureptano",
@@ -30,7 +39,10 @@
       "direccion": "Subida Ecuador 88",
       "lat": -33.046087,
       "lng": -71.624927,
-      "verificada": true
+      "verificada": true,
+      "sigla": "CRP",
+      "descripcion": "Bar de la subida Ecuador donde despedimos el mundo con ruido en noviembre de 2026.",
+      "fotos": []
     },
     {
       "nombre": "Bar La Morada",
@@ -38,7 +50,10 @@
       "direccion": "Cumming 65",
       "lat": -33.043606,
       "lng": -71.625772,
-      "verificada": true
+      "verificada": true,
+      "sigla": "MOR",
+      "descripcion": "Bar en calle Cumming donde se hizo la tocata a beneficio por el incendio de 2024 y la Odisea Otoñal.",
+      "fotos": []
     },
     {
       "nombre": "Centro Cultural Casa Polanco",
@@ -46,7 +61,10 @@
       "direccion": "Cicarelli 41, cerro Polanco",
       "lat": -33.049964,
       "lng": -71.598939,
-      "verificada": true
+      "verificada": true,
+      "sigla": "POL",
+      "descripcion": "Casona en el cerro Polanco que recibió el Festival La Colorina, de mujeres y disidencias, en junio de 2026.",
+      "fotos": []
     },
     {
       "nombre": "Espacio La Compañía",
@@ -54,7 +72,10 @@
       "direccion": "Eusebio Lillo 409",
       "lat": -33.047104,
       "lng": -71.602886,
-      "verificada": true
+      "verificada": true,
+      "sigla": "ELC",
+      "descripcion": "La sala porteña donde más tocatas ha hecho el colectivo: festivales, debuts y fechas de bandas que vienen de lejos, desde 2024.",
+      "fotos": []
     },
     {
       "nombre": "Sala Barcelona",
@@ -62,7 +83,10 @@
       "direccion": "General Cruz 357",
       "lat": -33.046798,
       "lng": -71.613215,
-      "verificada": true
+      "verificada": true,
+      "sigla": "BCN",
+      "descripcion": "Sala de General Cruz donde se celebraron los aniversarios de Wareba Records y el Valparaíso Broken Tour.",
+      "fotos": []
     },
     {
       "nombre": "Verde Absenta",
@@ -70,15 +94,10 @@
       "direccion": "Av. Brasil 1830",
       "lat": -33.045136,
       "lng": -71.617569,
-      "verificada": true
-    },
-    {
-      "nombre": "Journal",
-      "ciudad": "Viña del Mar",
-      "direccion": "Agua Santa 4",
-      "lat": -33.024933,
-      "lng": -71.562878,
-      "verificada": true
+      "verificada": true,
+      "sigla": "VRA",
+      "descripcion": "Bar de coctelería en avenida Brasil donde se proyectó el documental «De madres, hijas y otras desobediencias».",
+      "fotos": []
     },
     {
       "nombre": "Café Journal",
@@ -86,7 +105,11 @@
       "direccion": "Agua Santa 4",
       "lat": -33.024933,
       "lng": -71.562878,
-      "verificada": true
+      "verificada": true,
+      "sigla": "JRN",
+      "lugar": "Journal",
+      "descripcion": "Café, bar y teatro en Agua Santa 4, el punto más visitado del circuito viñamarino: el café para las noches de bar y el teatro para las fechas más grandes.",
+      "fotos": []
     },
     {
       "nombre": "Teatro Journal",
@@ -94,7 +117,11 @@
       "direccion": "Agua Santa 4",
       "lat": -33.024933,
       "lng": -71.562878,
-      "verificada": true
+      "verificada": true,
+      "sigla": "JRN",
+      "lugar": "Journal",
+      "descripcion": "",
+      "fotos": []
     },
     {
       "nombre": "Bar Vienés",
@@ -102,7 +129,10 @@
       "direccion": "Viana 5",
       "lat": -33.02453,
       "lng": -71.562212,
-      "verificada": true
+      "verificada": true,
+      "sigla": "VIE",
+      "descripcion": "Bar de calle Viana donde se hicieron Retrovisión y la pichanga UdeC vs. Wanderers.",
+      "fotos": []
     },
     {
       "nombre": "Bar San Pedro",
@@ -110,7 +140,10 @@
       "direccion": "",
       "lat": -33.023502,
       "lng": -71.561651,
-      "verificada": true
+      "verificada": true,
+      "sigla": "PDR",
+      "descripcion": "Bar viñamarino, vecino del Von Bar, donde se hicieron Dragón occidental y Llévame contigo San Pedro.",
+      "fotos": []
     },
     {
       "nombre": "Von Bar",
@@ -118,7 +151,10 @@
       "direccion": "",
       "lat": -33.023524,
       "lng": -71.561505,
-      "verificada": true
+      "verificada": true,
+      "sigla": "VNB",
+      "descripcion": "Bar viñamarino, vecino del San Pedro, que recibió tres tocatas en 2025.",
+      "fotos": []
     },
     {
       "nombre": "Von Concert",
@@ -126,7 +162,10 @@
       "direccion": "",
       "lat": -33.046541,
       "lng": -71.613129,
-      "verificada": true
+      "verificada": true,
+      "sigla": "VNC",
+      "descripcion": "Sala de conciertos donde se hizo You So Fly, la última fecha de 2024.",
+      "fotos": []
     },
     {
       "nombre": "El Vagón Multiespacio",
@@ -134,7 +173,10 @@
       "direccion": "Iriarte 71, ex estación de trenes",
       "lat": -32.789649,
       "lng": -71.190872,
-      "verificada": true
+      "verificada": true,
+      "sigla": "VGN",
+      "descripcion": "Multiespacio en la ex estación de trenes de La Calera: el lugar que vio nacer al colectivo, desde el primer No Somos Indies hasta el aniversario de 2025.",
+      "fotos": []
     },
     {
       "nombre": "Cervecería Húsar",
@@ -142,7 +184,10 @@
       "direccion": "Vivanco 1530",
       "lat": -32.784118,
       "lng": -71.211823,
-      "verificada": true
+      "verificada": true,
+      "sigla": "HUS",
+      "descripcion": "Cervecería artesanal calerana donde se hicieron Caza en el Húsar y Húsar de los Monos.",
+      "fotos": []
     },
     {
       "nombre": "Centro Cultural La Calera",
@@ -150,7 +195,10 @@
       "direccion": "",
       "lat": -32.789525,
       "lng": -71.184802,
-      "verificada": true
+      "verificada": true,
+      "sigla": "CAL",
+      "descripcion": "Centro cultural de la ciudad, donde partió la gira de despedida de Flores con entrada liberada.",
+      "fotos": []
     },
     {
       "nombre": "Bar Del Puente a La Alameda",
@@ -158,7 +206,10 @@
       "direccion": "Av. 21 de Mayo 83",
       "lat": -32.8749,
       "lng": -71.242706,
-      "verificada": true
+      "verificada": true,
+      "sigla": "DPA",
+      "descripcion": "Bar de Quillota donde el colectivo hizo su primera tocata con entrada liberada y recibió a Cristóbal Briceño.",
+      "fotos": []
     },
     {
       "nombre": "Ex-Fábrica El Sol",
@@ -166,7 +217,10 @@
       "direccion": "",
       "lat": -33.036594,
       "lng": -71.425384,
-      "verificada": true
+      "verificada": true,
+      "sigla": "EXF",
+      "descripcion": "Antigua fábrica en Quilpué que recibió la primera edición del Festival Basura, con feria abierta al público.",
+      "fotos": []
     },
     {
       "nombre": "Balmaceda Arte Joven Concepción",
@@ -174,7 +228,10 @@
       "direccion": "Colo Colo 1855",
       "lat": -36.810111,
       "lng": -73.058768,
-      "verificada": true
+      "verificada": true,
+      "sigla": "BAJ",
+      "descripcion": "Sede penquista de Balmaceda Arte Joven, donde se hizo la segunda versión de No Somos Indies.",
+      "fotos": []
     },
     {
       "nombre": "Manduca",
@@ -182,7 +239,10 @@
       "direccion": "Roberto Espinoza 1906",
       "lat": -33.471494,
       "lng": -70.651301,
-      "verificada": true
+      "verificada": true,
+      "sigla": "MAN",
+      "descripcion": "Espacio santiaguino donde el colectivo cruzó por primera vez a la capital de forma oficial, en 2023.",
+      "fotos": []
     },
     {
       "nombre": "Multikatz Studio",
@@ -190,7 +250,10 @@
       "direccion": "",
       "lat": -33.476773,
       "lng": -70.642351,
-      "verificada": true
+      "verificada": true,
+      "sigla": "MKZ",
+      "descripcion": "Estudio en Santiago donde Dadalú juntó los powers en diciembre de 2026.",
+      "fotos": []
     },
     {
       "nombre": "Estudio Mirador",
@@ -198,7 +261,10 @@
       "direccion": "Millaray 200",
       "lat": -33.515877,
       "lng": -70.608641,
-      "verificada": true
+      "verificada": true,
+      "sigla": "EMI",
+      "descripcion": "Estudio en La Florida donde se hizo Otro día soleado, antes del debut oficial del colectivo.",
+      "fotos": []
     },
     {
       "nombre": "Centro de Extensión Quinta Normal (CENTEX)",
@@ -206,7 +272,10 @@
       "direccion": "",
       "lat": -33.439511,
       "lng": -70.681131,
-      "verificada": true
+      "verificada": true,
+      "sigla": "CTX",
+      "descripcion": "Centro de extensión en Quinta Normal donde cuatro sellos y colectivos se juntaron en Cuatro actos en movimiento.",
+      "fotos": []
     },
     {
       "nombre": "Espacio Cultural Allende 1001",
@@ -214,7 +283,10 @@
       "direccion": "",
       "lat": -33.492362,
       "lng": -70.649973,
-      "verificada": true
+      "verificada": true,
+      "sigla": "A1K",
+      "descripcion": "Espacio cultural de San Miguel donde se hizo Basura Invisible junto a Sello Invisible.",
+      "fotos": []
     }
   ]
 }

@@ -1,4 +1,4 @@
-# Basura Moderna — versión 6.4
+# Basura Moderna — versión 6.5
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -185,6 +185,17 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 6.4
+
+- **Mapa del circuito rediseñado** según la maqueta de Noctan:
+  - Tono gris tóner (gris medio con los nombres de calles en negro) en vez del blanco quemado.
+  - Cada local es un cuadrito rojo con su **sigla de tres letras** (CPM, CUL, ELC, JRN…), unido a su ubicación exacta por una punta, como un globo de cómic. Cada globo sale hacia el lado contrario a su vecino más cercano, para que no se tapen.
+  - Al hacer clic en un local, su ficha aparece en el **panel rojo de la derecha** (debajo en el celular, y la página baja sola): nombre, dirección, carrusel con los afiches de sus tocatas (o fotos propias del local, si se suben), descripción, tocatas realizadas ahí y coordenadas. Antes del primer clic dice «Elige un local en el mapa».
+  - Ciudades en orden y con código: M1 Valparaíso, M2 Viña del Mar, M3 Quilpué, M4 Quillota, M5 La Calera, M6 Santiago, M7 Concepción. El visor dice «TOCATAS_BM: M1» según la ciudad elegida.
+- Café Journal y Teatro Journal son un solo local («Journal», sigla JRN) cuyo panel muestra las tocatas de ambas salas. Las tres tocatas que decían solo «Journal» (Flores Muckers, Gonzalo Yáñez e Ignacio Redard) pasan a Café Journal, también en las planillas.
+- `data/salas.json` suma sigla, local, descripción (borradores por revisar) y fotos de cada sala; se editan desde el panel.
+- Número de versión de CSS y JS: `?v=6.5`.
 
 ## Cambios respecto a la 6.3
 

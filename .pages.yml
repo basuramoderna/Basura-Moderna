@@ -310,9 +310,31 @@ content:
             label: Ciudad
             type: string
             required: true
+          - name: sigla
+            label: Sigla de tres letras que se ve en el mapa
+            type: string
+          - name: lugar
+            label: Local (solo si varias salas comparten local, como Café y Teatro Journal)
+            type: string
           - name: direccion
             label: Dirección
             type: string
+          - name: descripcion
+            label: Descripción del local
+            type: text
+          - name: fotos
+            label: Fotos del local (si no hay, el panel muestra los afiches de sus tocatas)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Foto
+                type: image
+                options:
+                  media: fotos
+              - name: alt
+                label: Qué se ve en la foto
+                type: string
           - name: lat
             label: Latitud (ej. -33.0447)
             type: number

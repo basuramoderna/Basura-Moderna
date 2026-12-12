@@ -21,19 +21,19 @@
     <link rel="icon" href="assets/marcas/icono.png">
     <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-    <link rel="stylesheet" href="css/estilos.css?v=6.4">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=6.4">
-    <link rel="stylesheet" href="css/capa-punk.css?v=6.4">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=6.4">
+    <link rel="stylesheet" href="css/estilos.css?v=6.5">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=6.5">
+    <link rel="stylesheet" href="css/capa-punk.css?v=6.5">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=6.5">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=6.4" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=6.4" defer></script>
-    <script src="js/comun.js?v=6.4" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=6.5" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=6.5" defer></script>
+    <script src="js/comun.js?v=6.5" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-    <script src="js/archivo.js?v=6.4" defer></script>
-    <script src="js/mapa.js?v=6.4" defer></script>
-    <script src="js/artistas.js?v=6.4" defer></script>
-    <script src="js/ps2.js?v=6.4" defer></script>
+    <script src="js/archivo.js?v=6.5" defer></script>
+    <script src="js/mapa.js?v=6.5" defer></script>
+    <script src="js/artistas.js?v=6.5" defer></script>
+    <script src="js/ps2.js?v=6.5" defer></script>
   </head>
   <body class="pagina-colectivo">
     <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -77,10 +77,13 @@
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
       <section id="circuito" class="ancho seccion circuito" aria-labelledby="titulo-circuito">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-circuito">MAPA DEL CIRCUITO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <p class="intro-archivo">Las salas donde hemos hecho tocatas. Elige una ciudad y pasa el mouse (o toca) cada punto para ver qué tocatas hubo ahí y cuándo.</p>
+        <p class="intro-archivo">Las salas donde hemos hecho tocatas. Elige una ciudad y haz clic (o toca) un local para ver su ficha y las tocatas que hubo ahí.</p>
         <div id="ciudades-circuito" class="ciudades-circuito" role="group" aria-label="Elegir ciudad"></div>
-        <div class="marco-mapa">
-          <div id="mapa-circuito" class="mapa-circuito" role="region" aria-label="Mapa de las salas"></div>
+        <div class="circuito-cuerpo">
+          <div class="marco-mapa">
+            <div id="mapa-circuito" class="mapa-circuito" role="region" aria-label="Mapa de las salas"></div>
+          </div>
+          <aside id="panel-local" class="panel-local" aria-live="polite" aria-label="Ficha del local"></aside>
         </div>
       </section>
       <section id="archivo" class="ancho seccion archivo">
