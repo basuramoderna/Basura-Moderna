@@ -192,7 +192,10 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `text
 - Logros: «Turista de la V» y «TAS ANY%» ahora piden las cuatro páginas del menú; la ratita y el huevo de cromo que estaban en Artistas pasan a las fichas de artista.
 - **Mapa con estética de fotocopia y HUD de PS2:** calles en blanco y negro quemado con textura de tóner, esquinas de visor, rótulo de zona, coordenadas en vivo bajo el mouse, «REC» parpadeando, puntos como stickers rojos con aberración cromática y globos tipo ventana.
 - Se quitaron de los artistas las tres bandas de la tocata simulada (Flores queda; Geordie Greep, Niños del Cerro y Sapos sin Lengua no), también en la pestaña «Artistas» de la planilla.
-- Coordenadas reales de 25 salas, tomadas de Google Maps (marcadas como revisadas). Quedan aproximadas Ex-Fábrica El Sol (Quilpué) y Balmaceda Arte Joven (Concepción).
+- Coordenadas reales de las 27 salas, tomadas de Google Maps (marcadas como revisadas).
+- «You So Fly» (2024) fue en el Von Concert de Valparaíso, no de Viña del Mar: corregido en el sitio y en las planillas.
+- Se quitó «Ver como lista» del mapa.
+- El filtro de ciudad del archivo junta Santiago, La Florida, Quinta Normal y San Miguel bajo «Santiago» (las fichas siguen diciendo la comuna).
 - Número de versión de CSS y JS: `?v=6.4`.
 
 ## Cambios respecto a la 6.2

@@ -122,7 +122,7 @@
     },
     {
       "nombre": "Von Concert",
-      "ciudad": "Viña del Mar",
+      "ciudad": "Valparaíso",
       "direccion": "",
       "lat": -33.046541,
       "lng": -71.613129,
@@ -164,17 +164,17 @@
       "nombre": "Ex-Fábrica El Sol",
       "ciudad": "Quilpué",
       "direccion": "",
-      "lat": -33.0479,
-      "lng": -71.4418,
-      "verificada": false
+      "lat": -33.036594,
+      "lng": -71.425384,
+      "verificada": true
     },
     {
       "nombre": "Balmaceda Arte Joven Concepción",
       "ciudad": "Concepción",
       "direccion": "Colo Colo 1855",
-      "lat": -36.8196,
-      "lng": -73.0432,
-      "verificada": false
+      "lat": -36.810111,
+      "lng": -73.058768,
+      "verificada": true
     },
     {
       "nombre": "Manduca",

@@ -1,9 +1,8 @@
 // Mapa del circuito (colectivo.html): las salas donde hubo tocatas, ciudad por ciudad.
 // Usa Leaflet con el mapa estándar de OpenStreetMap, oscurecido con CSS. Las coordenadas están en data/salas.json.
-// Si el mapa no carga (sin internet, bloqueado), queda la lista de salas que va debajo.
+// Si el mapa no carga (sin internet, bloqueado), se avisa en su lugar.
 
-const ZONAS = { "La Florida": "Santiago", "Quinta Normal": "Santiago", "San Miguel": "Santiago" };
-const zonaDe = ciudad => ZONAS[ciudad] || ciudad;
+const zonaDe = zonaDeCiudad;
 const fechaCorta = fecha => fechaCL(fecha, { day: "numeric", month: "short", year: "numeric" });
 
 function puntosDelCircuito(tocatas, salas) {
@@ -41,19 +40,6 @@ function contenidoDelPunto(punto) {
   return caja;
 }
 
-function listaDelCircuito(puntos, zona) {
-  const lista = nodo("ul", "lista-circuito");
-  for (const punto of puntos.filter(p => p.zona === zona)) {
-    for (const sala of punto.salas) {
-      const item = nodo("li");
-      item.append(nodo("strong", "", sala.nombre + " · " + sala.tocatas.length + (sala.tocatas.length === 1 ? " tocata" : " tocatas")));
-      item.append(nodo("span", "", sala.tocatas.map(t => fechaCorta(t.fecha) + " " + t.titulo).join(" / ")));
-      lista.append(item);
-    }
-  }
-  return lista;
-}
-
 async function iniciarMapaCircuito(tocatas) {
   const contenedor = document.getElementById("mapa-circuito");
   if (!contenedor) return;
@@ -63,7 +49,6 @@ async function iniciarMapaCircuito(tocatas) {
   const cuenta = zona => puntos.filter(p => p.zona === zona).reduce((n, p) => n + p.salas.reduce((m, s) => m + s.tocatas.length, 0), 0);
   const zonas = [...new Set(puntos.map(p => p.zona))].sort((a, b) => cuenta(b) - cuenta(a));
   const selector = document.getElementById("ciudades-circuito");
-  const respaldo = document.getElementById("lista-circuito");
 
   let mapa = null;
   const capas = [];
@@ -102,12 +87,11 @@ async function iniciarMapaCircuito(tocatas) {
     }
   } else {
     contenedor.classList.add("sin-mapa");
-    contenedor.textContent = "El mapa no pudo cargar. Abajo está la lista de salas.";
+    contenedor.textContent = "El mapa no pudo cargar. Recarga la página en un rato.";
   }
 
   function elegir(zona) {
     for (const boton of selector.querySelectorAll("button")) boton.setAttribute("aria-pressed", String(boton.dataset.zona === zona));
-    respaldo.replaceChildren(listaDelCircuito(puntos, zona));
     if (!mapa) return;
     if (contenedor.hudZona) contenedor.hudZona.textContent = "CIRCUITO.MAP // ZONA: " + zona.toUpperCase();
     mapa.closePopup();
