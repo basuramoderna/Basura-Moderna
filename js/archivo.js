@@ -91,14 +91,19 @@ function visorDeImagen(origen, alt, rotulo, pie = "", miniatura = "") {
   return boton;
 }
 
-// El crédito busca las redes del afichista en data/afichistas.json por su nombre.
-function creditoAfiche(evento, afichistas) {
+// El crédito enlaza la ficha de cada afichista (sección Artistas) y sus redes.
+function creditoAfiche(evento, buscarArtista) {
   const pie = nodo("figcaption", "credito-afiche");
-  pie.append(nodo("strong", "", "Afiche por " + evento.afichista));
-  // Varios afichistas se escriben separados por " y " o comas.
-  const nombres = evento.afichista.split(/\s*,\s*|\s+y\s+/).filter(Boolean);
+  const nombres = nombresDeAfichistas(evento.afichista);
+  const firma = nodo("strong", "", "Afiche por ");
+  nombres.forEach((nombre, i) => {
+    if (i) firma.append(i === nombres.length - 1 ? " y " : ", ");
+    const ficha = buscarArtista(nombre);
+    firma.append(ficha ? enlace(nombre, "artista.html?id=" + encodeURIComponent(ficha.id), "enlace-artista") : nombre);
+  });
+  pie.append(firma);
   for (const nombre of nombres) {
-    const ficha = afichistas.find(a => normalizar(a.nombre) === normalizar(nombre));
+    const ficha = buscarArtista(nombre);
     const alias = (nombre.match(/"([^"]+)"/) || [, nombre.split(" ")[0]])[1];
     for (const red of ficha?.redes || []) {
       const rotulo = (red.red || "Perfil") + (nombres.length > 1 ? " (" + alias + ")" : "");
@@ -127,7 +132,7 @@ function registroFotografico(evento) {
   return marco;
 }
 
-function iniciarFicha(tocatas, afichistas) {
+function iniciarFicha(tocatas, buscarArtista) {
   const ficha = document.getElementById("ficha-tocata");
   if (!ficha) return;
   const params = new URLSearchParams(location.search);
@@ -178,7 +183,7 @@ function iniciarFicha(tocatas, afichistas) {
     });
     ordenar();
     figura.append(mazo);
-    if (evento.afichista) figura.append(creditoAfiche(evento, afichistas));
+    if (evento.afichista) figura.append(creditoAfiche(evento, buscarArtista));
     figura.append(nodo("p", "pista-afiche", "Haz clic en el afiche para verlo completo."));
     if (nodos.length > 1) {
       mazo.classList.add("con-cartas");
@@ -203,6 +208,10 @@ function iniciarFicha(tocatas, afichistas) {
     datos.append(nodo("dt", "", clave), dd);
   }
   texto.append(datos);
+  const acciones = nodo("div", "acciones-ficha");
+  acciones.append(botonCompartir(evento));
+  if (evento.fecha >= hoyEnChile()) acciones.append(botonCalendario(evento));
+  texto.append(acciones);
   if (evento.descripcion) texto.append(nodo("h2", "", "Descripción"), parrafoConCorchetes(evento.descripcion, "descripcion-tocata"));
   const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);
   if (paradas.length) {
@@ -214,7 +223,12 @@ function iniciarFicha(tocatas, afichistas) {
   }
   if (evento.bandas?.length) {
     const bandas = nodo("ul", "bandas");
-    evento.bandas.forEach(b => bandas.append(nodo("li", "", b)));
+    for (const banda of evento.bandas) {
+      const item = nodo("li");
+      const ficha = buscarArtista(banda);
+      item.append(ficha ? enlace(banda, "artista.html?id=" + encodeURIComponent(ficha.id)) : banda);
+      bandas.append(item);
+    }
     texto.append(nodo("h2", "", "En el cartel"), bandas);
   }
   const nota = nodo("div", "nota-archivo");
@@ -246,5 +260,5 @@ function listaConEnlaces(lista) {
 
 window.datosListos.then(datos => {
   iniciarArchivo(datos.tocatas);
-  iniciarFicha(datos.tocatas, datos.afichistas);
+  iniciarFicha(datos.tocatas, datos.artistaPorNombre);
 });

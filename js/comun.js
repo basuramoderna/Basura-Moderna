@@ -473,6 +473,70 @@ const sonido = (() => {
   return { iniciar };
 })();
 
+// Compartir una ficha: el enlace apunta a t/<id>.html, que trae la vista previa con el afiche
+// (WhatsApp e Instagram la leen de ahí) y manda a la ficha real.
+function enlaceParaCompartir(evento) {
+  return new URL("t/" + encodeURIComponent(evento.id) + ".html", location.href.replace(/[^/]*$/, "")).href;
+}
+function botonCompartir(evento) {
+  const boton = nodo("button", "boton boton-compartir", "Compartir");
+  boton.type = "button";
+  boton.addEventListener("click", async () => {
+    const url = enlaceParaCompartir(evento);
+    const texto = evento.titulo + " · " + fechaCL(evento.fecha);
+    if (navigator.share) {
+      try { await navigator.share({ title: evento.titulo, text: texto, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    window.open("https://wa.me/?text=" + encodeURIComponent(texto + " " + url), "_blank", "noopener");
+  });
+  return boton;
+}
+
+// Agregar al calendario: descarga un .ics que abren Google Calendar, Apple, Outlook y los celulares.
+// No pasa por ningún servicio externo. La hora es la de Chile continental.
+function fechaHoraICS(fecha, hora, horasExtra = 0) {
+  const [a, m, d] = fecha.split("-").map(Number);
+  const [h, min] = (hora || "20:00").split(":").map(Number);
+  // Date.UTC corre los desbordes (31 de febrero, 29:00) al día que corresponde.
+  const f = new Date(Date.UTC(a, m - 1, d, h + horasExtra, min || 0));
+  const dos = n => String(n).padStart(2, "0");
+  return f.getUTCFullYear() + dos(f.getUTCMonth() + 1) + dos(f.getUTCDate()) + "T" + dos(f.getUTCHours()) + dos(f.getUTCMinutes()) + "00";
+}
+function textoICS(texto) {
+  return String(texto || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
+}
+function descargarCalendario(evento) {
+  const lugar = [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(", ");
+  const detalle = [evento.bandas?.length && "Cartel: " + evento.bandas.join(", "), urlExterna(evento.entrada) && "Entradas: " + evento.entrada].filter(Boolean).join("\n");
+  const lineas = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Basura Moderna//Cartelera//ES", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:" + evento.id + "@basuramoderna",
+    "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""),
+    "DTSTART;TZID=America/Santiago:" + fechaHoraICS(evento.fecha, evento.hora),
+    "DTEND;TZID=America/Santiago:" + fechaHoraICS(evento.fecha, evento.hora, 4),
+    "SUMMARY:" + textoICS(evento.titulo),
+    lugar && "LOCATION:" + textoICS(lugar),
+    detalle && "DESCRIPTION:" + textoICS(detalle),
+    urlExterna(evento.entrada) && "URL:" + evento.entrada,
+    "END:VEVENT", "END:VCALENDAR"
+  ].filter(Boolean);
+  const archivo = new Blob([lineas.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(archivo);
+  a.download = evento.id + ".ics";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function botonCalendario(evento, clase = "boton boton-calendario") {
+  const boton = nodo("button", clase, "Agregar al calendario");
+  boton.type = "button";
+  boton.addEventListener("click", e => { e.stopPropagation(); descargarCalendario(evento); });
+  return boton;
+}
+
 // Letras recortadas tipo carta de rescate. Quien usa lector de pantalla oye la palabra completa.
 function recortar(elemento) {
   const texto = elemento.textContent.trim();

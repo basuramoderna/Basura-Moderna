@@ -1,4 +1,4 @@
-# Basura Moderna — versión 5.4
+# Basura Moderna — versión 6.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -21,7 +21,7 @@ Cada cambio que se guarda en `main` (desde VS Code o desde el panel) se publica 
 
 ## Editar el contenido desde el panel (Pages CMS)
 
-El panel muestra formularios en español para tocatas, afichistas, Warén FM, Editorial Laucha y los ajustes del sitio. Su configuración está en `.pages.yml`.
+El panel muestra formularios en español para tocatas, artistas, salas del mapa, Warén FM, Editorial Laucha y los ajustes del sitio. Su configuración está en `.pages.yml`.
 
 **Activarlo (lo hace una sola vez quien administra el repositorio):**
 
@@ -47,9 +47,11 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 | Contenido | Archivo | Se edita desde |
 | --- | --- | --- |
 | Tocatas (cartelera y archivo) | `data/tocatas.json` | Panel → Tocatas |
-| Afichistas y sus redes | `data/afichistas.json` | Panel → Afichistas |
+| Artistas: ciudad, redes, discografía, descripción | `data/artistas.json` (y la pestaña «Artistas» de la planilla) | Panel → Artistas |
+| Salas del mapa del circuito (coordenadas) | `data/salas.json` | Panel → Salas |
 | Warén FM: programas, rotación, videos | `data/radio.json` | Panel → Warén FM |
-| Editorial Laucha (y si se publica o no) | `data/editorial.json` | Panel → Editorial Laucha |
+| Editorial Laucha: sobre Laucha, fanzine de ejemplo, Habla Basura | `data/editorial.json` | Panel → Editorial Laucha |
+| Páginas para compartir cada tocata | `t/` y `assets/compartir/` | Se generan solas (ver abajo) |
 | Frases de la marquesina, cantidad de fechas y canales del banner | `data/sitio.json` | Panel → Ajustes del sitio |
 | Textos fijos de cada página | archivos `.html` | VS Code |
 | Base: estructura, orden, legibilidad | `css/estilos.css` | VS Code |
@@ -70,9 +72,27 @@ En **Organiza** y **Colabora** cada nombre puede llevar un enlace opcional. Si u
 
 El precio, la ticketera y el aviso de edades ya no existen: el único dato de venta es el **enlace de entradas**, que alimenta el botón de la cartelera mientras la fecha está vigente.
 
-## Créditos de afiches
+## Artistas
 
-El campo **Afichista** de cada tocata debe coincidir con un nombre de `data/afichistas.json` para que aparezcan sus redes en la ficha. Si se deja vacío, la ficha no muestra crédito. Hoy quedan sin crédito: Miaw Brat, You So Fly, Basura Invisible, Húsar de los Monos y Lanzamiento Hammuravi.
+Cada nombre que aparece en un cartel, como afichista o como fotógrafx tiene su ficha en la sección **Artistas** (`artistas.html` y `artista.html?id=…`), separada en **Musicales** y **Visuales**. La ficha arma sola la lista de tocatas, afiches y registros fotográficos a partir del archivo. Lo demás (ciudad, redes, discografía y descripción) se completa en `data/artistas.json`, desde el panel o en la pestaña «Artistas» de la planilla.
+
+- Los nombres deben escribirse igual en todas las tocatas para que la ficha los junte. Si alguien aparece con dos nombres válidos (como Seba Encina y «Seba Encina y los Perros de la Calle»), el segundo va en **Otros nombres**.
+- El crédito «Afiche por…» de cada ficha de tocata enlaza la ficha del afichista y sus redes. Un afiche de varias personas se escribe «Nombre y Nombre».
+- Hoy quedan sin crédito de afiche: Miaw Brat, You So Fly, Basura Invisible, Húsar de los Monos, Lanzamiento Hammuravi, Ignacio Redard, Fin del mundo QL y Hola, soy Dadalú.
+
+## Mapa del circuito
+
+En **Tocatas**, antes del archivo, un mapa muestra las salas de cada ciudad con un punto por sala y la lista de tocatas que hubo ahí. Usa Leaflet y el mapa de OpenStreetMap (estilo oscuro de CARTO); no usa cookies. Las coordenadas están en `data/salas.json` y **son aproximadas**: revísenlas y corríjanlas desde el panel (clic derecho sobre el lugar en Google Maps → copiar las coordenadas) y marquen «Ubicación revisada». Una sala nueva necesita su fila en ese archivo, con el nombre y la ciudad escritos igual que en la tocata.
+
+## Compartir una tocata y agregarla al calendario
+
+- Cada ficha tiene un botón **Compartir**. El enlace apunta a `t/<id>.html`, una página con el afiche como vista previa (WhatsApp e Instagram la leen de ahí) que manda de inmediato a la ficha real.
+- Esas páginas y sus imágenes (`assets/compartir/<id>.jpg`) se generan con `python3 herramientas/generar_compartir.py`. En GitHub se regeneran solas cada vez que cambian las tocatas, incluso si el cambio se hizo desde el panel (`.github/workflows/compartir.yml`).
+- Las próximas fechas (cartelera y fichas) tienen **Agregar al calendario**: descarga un archivo `.ics` que abren Google Calendar, Apple y Outlook, sin pasar por ningún servicio externo.
+
+## Editorial Laucha
+
+La página tiene cuatro partes, en este orden: **Sobre Laucha** (texto e imágenes que se van alternando), **Fanzine de ejemplo**, **Habla Basura** y **Haz tu fanzine**. Habla Basura reúne escritos de amigxs del circuito: cada texto lleva título, autor, fecha y cuerpo (párrafos separados por una línea en blanco), y el botón «Manda tu texto» abre el formulario de Google. Haz tu fanzine arma, en el navegador y sin subir nada, un PDF carta horizontal con las ocho caras impuestas, los dobleces punteados y el corte marcado en rojo.
 
 ## Warén FM
 
@@ -165,6 +185,17 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 5.4
+
+- Nueva sección **Artistas** (en el menú, entre Tocatas y Editorial) con fichas de todos los artistas del archivo: 201 musicales y 14 visuales. Cada ficha muestra sus tocatas, afiches o registros fotográficos, y se completa con ciudad, redes, discografía y descripción. Los nombres del cartel y el crédito de afiche de cada tocata enlazan a estas fichas. `data/afichistas.json` pasa a `data/artistas.json`.
+- Se quita **Foro** del menú: Habla Basura se muda a Editorial Laucha. `foro.html` redirige allá y su lugar en los logros (páginas visitadas, ratitas, TAS y huevo de cromo) lo toma Artistas.
+- **Editorial Laucha** rehecha: Sobre Laucha con imágenes que se alternan (por ahora el gato de muestra en seis colores), Fanzine de ejemplo de portada, seis páginas y contraportada, Habla Basura con su formulario y Haz tu fanzine.
+- **Mapa del circuito** en Tocatas, con selector de ciudades y la lista de tocatas de cada sala.
+- **Compartir** en cada ficha (vista previa con el afiche en WhatsApp e Instagram) y **Agregar al calendario** en las próximas fechas.
+- La ficha de «Hasta nunca Flores» muestra solo su fecha; el afiche de la gira sigue como segunda imagen y la gira se menciona en la descripción.
+- Nombres unificados: A Veces Millä, Seba & el Monstruo (también donde decía solo «Seba»), F.A.M.E.H, Aureola Incoherente, Bar La Morada y Casa de la Cultura (ex Piedra Feliz). Tito Castro en Journal queda en Café Journal.
+- Los títulos con efecto de eco ya no se leen tres veces en lectores de pantalla.
 
 ## Cambios respecto a la 5.3
 

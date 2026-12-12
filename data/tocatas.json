@@ -61,20 +61,7 @@
       "bandas": [
         "Flores"
       ],
-      "otrasFechas": [
-        {
-          "fecha": "2026-12-19",
-          "sala": "Cajacústica",
-          "ciudad": "Santiago",
-          "visibleCartelera": false
-        },
-        {
-          "fecha": "2026-12-20",
-          "sala": "Semillero del Rock Festival",
-          "ciudad": "Viña del Mar",
-          "visibleCartelera": false
-        }
-      ],
+      "otrasFechas": [],
       "entrada": "",
       "afiche": "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera.webp",
       "mini": "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera-mini.webp",
@@ -440,7 +427,7 @@
       "titulo": "Tito Castro en Journal",
       "fecha": "2026-09-09",
       "hora": "18:00",
-      "sala": "Journal",
+      "sala": "Café Journal",
       "direccion": "Agua Santa 4",
       "ciudad": "Viña del Mar",
       "organiza": [
@@ -580,7 +567,7 @@
         "El Mejor de los Camilos",
         "Blum",
         "Distancia Crítica",
-        "Fameh"
+        "F.A.M.E.H"
       ],
       "otrasFechas": [],
       "entrada": "",
@@ -651,10 +638,10 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         }
       ],
-      "descripcion": "[[Gonzalo Yáñez]] llegó con banda completa a celebrar más de 25 años de canciones, entre clásicos de su carrera solista y de su paso por la banda de Jorge González. El aporte del colectivo fue sumar a [[A Veces Milla]] al cartel.",
+      "descripcion": "[[Gonzalo Yáñez]] llegó con banda completa a celebrar más de 25 años de canciones, entre clásicos de su carrera solista y de su paso por la banda de Jorge González. El aporte del colectivo fue sumar a [[A Veces Millä]] al cartel.",
       "bandas": [
         "Gonzalo Yáñez",
-        "A Veces Milla",
+        "A Veces Millä",
         "La Era del Color"
       ],
       "otrasFechas": [],
@@ -686,7 +673,7 @@
       "descripcion": "Desde el cono sur del país nos visita la legendaria banda [[Phuyu y la Fantasma]] con su recién estrenado EP [[Cantata del Desierto Verde]], para presentarlo en vivo junto a sus grandes éxitos y la compañía de tres proyectos locales.",
       "bandas": [
         "Phuyu y la Fantasma",
-        "A Veces Milla",
+        "A Veces Millä",
         "Respuestas Negativas",
         "Monito Guitarra"
       ],
@@ -874,7 +861,7 @@
       "descripcion": "Esta fecha reunió a [[Fonosida]] y [[Paracaidistas]] desde Santiago junto a proyectos locales en una noche dedicada a los corazones nostálgicos.",
       "bandas": [
         "Fonosida",
-        "Seba & El Monstruo",
+        "Seba & el Monstruo",
         "Paracaidistas",
         "El Mejor de los Camilos"
       ],
@@ -1008,7 +995,7 @@
         "Seba Encina y los Perros de la Calle",
         "Circodelik",
         "Los Casi Algo",
-        "Auréola Incoherente"
+        "Aureola Incoherente"
       ],
       "otrasFechas": [],
       "entrada": "",
@@ -1191,7 +1178,7 @@
         "Floresalegría",
         "Juana Ácido",
         "Florayfauna",
-        "A Veces Milla",
+        "A Veces Millä",
         "Flores"
       ],
       "otrasFechas": [],
@@ -1229,7 +1216,7 @@
       "bandas": [
         "Distancia Crítica",
         "Amoracrema",
-        "Fameh"
+        "F.A.M.E.H"
       ],
       "otrasFechas": [],
       "entrada": "",
@@ -1383,7 +1370,7 @@
       "colabora": [],
       "descripcion": "Tres proyectos de la región hacen tronar el suelo de Von Bar hasta cambiarle el color al cielo.",
       "bandas": [
-        "Seba & El Monstruo",
+        "Seba & el Monstruo",
         "La Divina Visitante",
         "Refugio Ambulante"
       ],
@@ -1652,7 +1639,7 @@
           "url": ""
         }
       ],
-      "descripcion": "Recibimos en Valparaíso la fuerza de [[Bonsái en Llamas]], [[Ishi]] y [[Haenke]], desde Tarapacá en su gira por Chile, y lo potenciamos con la crudeza de [[Pato Patín]] y [[F.A.M.E.H.]] jugando de local para representar a la región.",
+      "descripcion": "Recibimos en Valparaíso la fuerza de [[Bonsái en Llamas]], [[Ishi]] y [[Haenke]], desde Tarapacá en su gira por Chile, y lo potenciamos con la crudeza de [[Pato Patín]] y [[F.A.M.E.H]] jugando de local para representar a la región.",
       "bandas": [
         "Supertriste",
         "Ishi",
@@ -1661,7 +1648,7 @@
         "Pato Patín",
         "Hvnvbi",
         "Gama4",
-        "F.A.M.E.H."
+        "F.A.M.E.H"
       ],
       "otrasFechas": [],
       "entrada": "",
@@ -1991,7 +1978,7 @@
       "descripcion": "Cuatro proyectos se toman la Cervecería Húsar de La Calera, en una noche de cerveza artesanal y rock hasta horas indecentes.",
       "bandas": [
         "Éfira",
-        "Seba & El Monstruo",
+        "Seba & el Monstruo",
         "Bastián Faisán",
         "Sigma"
       ],
@@ -2080,7 +2067,7 @@
       "titulo": "Odisea Otoñal",
       "fecha": "2024-05-11",
       "hora": "16:00",
-      "sala": "La Morada",
+      "sala": "Bar La Morada",
       "direccion": "Cumming 65",
       "ciudad": "Valparaíso",
       "organiza": [
@@ -2176,7 +2163,7 @@
       "bandas": [
         "Cristóbal Briceño",
         "El Mejor de los Camilos",
-        "Seba y el Monstruo",
+        "Seba & el Monstruo",
         "El Último Juan",
         "Rosita Pelua",
         "Matías Ávila",
@@ -2306,7 +2293,7 @@
       "titulo": "Tornasol",
       "fecha": "2023-10-14",
       "hora": "16:00",
-      "sala": "Casa de la Cultura de Valparaíso",
+      "sala": "Casa de la Cultura (ex Piedra Feliz)",
       "direccion": "Errázuriz 1054",
       "ciudad": "Valparaíso",
       "organiza": [
@@ -2325,7 +2312,7 @@
       "bandas": [
         "Diego Rañileo",
         "Las Fuerzas Básicas",
-        "Seba y el Monstruo",
+        "Seba & el Monstruo",
         "Flores",
         "Gatajazz",
         "De Perder Sus Pétalos"
@@ -2346,7 +2333,7 @@
       "titulo": "Antifonda Basura Moderna",
       "fecha": "2023-09-16",
       "hora": "16:00",
-      "sala": "Casa de la Cultura",
+      "sala": "Casa de la Cultura (ex Piedra Feliz)",
       "direccion": "Blanco 1063",
       "ciudad": "Valparaíso",
       "organiza": [
@@ -2381,7 +2368,7 @@
       "titulo": "El frío sísmico de nuestra costa",
       "fecha": "2023-07-15",
       "hora": "16:00",
-      "sala": "Casa de la Cultura de Valparaíso",
+      "sala": "Casa de la Cultura (ex Piedra Feliz)",
       "direccion": "Av. Errázuriz 1054",
       "ciudad": "Valparaíso",
       "organiza": [
@@ -2587,7 +2574,7 @@
         "El Significado de las Flores",
         "Siniestra Pandora",
         "Gomitas Ácidas",
-        "Seba",
+        "Seba & el Monstruo",
         "Gonzalo Traseñalo",
         "Fórmula Rosa",
         "La Casa Caída"
@@ -2658,7 +2645,7 @@
       "colabora": [],
       "descripcion": "Primera tocata del colectivo en Quillota y también la primera con entrada liberada, con bandas de Valparaíso y de Quillota en partes iguales.",
       "bandas": [
-        "A Veces Milla",
+        "A Veces Millä",
         "Fabe",
         "Bastián Faisán",
         "Rosita Pelua",

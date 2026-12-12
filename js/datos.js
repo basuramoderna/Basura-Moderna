@@ -2,25 +2,69 @@
 // Los navegadores no permiten leerlos abriendo index.html con doble clic:
 // usa Live Server en VS Code o la versión publicada.
 window.datosListos = (async () => {
-  const archivos = ["tocatas", "afichistas", "radio", "editorial", "sitio"];
+  const archivos = ["tocatas", "artistas", "radio", "editorial", "sitio"];
   const leidos = await Promise.all(archivos.map(async nombre => {
     const respuesta = await fetch("data/" + nombre + ".json", { cache: "no-cache" });
     if (!respuesta.ok) throw new Error("No se pudo leer data/" + nombre + ".json");
     return respuesta.json();
   }));
-  const [tocatas, afichistas, radio, editorial, sitio] = leidos;
+  const [tocatas, artistasJson, radio, editorial, sitio] = leidos;
   const lista = (tocatas.tocatas || []).filter(t => t && t.titulo && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || ""));
   for (const t of lista) t.id = t.id || idDesde(t.fecha, t.titulo);
+  const archivo = lista.filter(t => !t.simulada);
+  const artistas = indiceDeArtistas(archivo, artistasJson.artistas || []);
   return {
     // Las tocatas «simuladas» solo existen para probar la cartelera: no entran al archivo.
-    tocatas: lista.filter(t => !t.simulada),
+    tocatas: archivo,
     cartelera: lista,
-    afichistas: afichistas.afichistas || [],
+    artistas: artistas.lista,
+    artistaPorNombre: artistas.buscar,
     radio,
     editorial,
     sitio
   };
 })();
+
+// Artistas: cada nombre que aparece en un cartel, como afichista o como fotógrafx tiene ficha.
+// data/artistas.json agrega lo que no sale del archivo: ciudad, redes, discografía, descripción.
+const NO_SON_ARTISTAS = ["artistaslocales"];
+function claveArtista(nombre) {
+  return String(nombre).trim().replace(/\s*\(dj set\)\s*$/i, "").normalize("NFKD").toLowerCase()
+    .replace(/[\u0300-\u036f]/g, "").replace(/&/g, " y ").replace(/[^a-z0-9]/g, "");
+}
+function slugArtista(nombre) {
+  return String(nombre).trim().replace(/\s*\(dj set\)\s*$/i, "").normalize("NFKD").toLowerCase()
+    .replace(/[\u0300-\u036f]/g, "").replace(/&/g, "y").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+function nombresDeAfichistas(texto) {
+  return String(texto || "").split(/\s*,\s*|\s+y\s+/).map(n => n.trim()).filter(Boolean);
+}
+function indiceDeArtistas(tocatas, fichas) {
+  const porClave = new Map();
+  const lista = [];
+  const alta = (base, tipo) => {
+    const artista = { alias: [], ciudad: "", descripcion: "", redes: [], discografia: [], ...base,
+      tipo: base.tipo || tipo, tocatas: [], afiches: [], fotos: [] };
+    artista.id = artista.id || slugArtista(artista.nombre);
+    for (const n of [artista.nombre, ...artista.alias]) porClave.set(claveArtista(n), artista);
+    lista.push(artista);
+    return artista;
+  };
+  for (const ficha of fichas) if (ficha && ficha.nombre) alta(ficha, "musical");
+  const asegurar = (nombre, tipo) => porClave.get(claveArtista(nombre))
+    || alta({ nombre: String(nombre).replace(/\s*\(DJ set\)\s*$/i, "").trim(), automatico: true }, tipo);
+  const sumar = (lista, tocata) => { if (!lista.includes(tocata)) lista.push(tocata); };
+  for (const tocata of tocatas) {
+    for (const banda of tocata.bandas || []) {
+      if (!NO_SON_ARTISTAS.includes(claveArtista(banda))) sumar(asegurar(banda, "musical").tocatas, tocata);
+    }
+    for (const nombre of nombresDeAfichistas(tocata.afichista)) sumar(asegurar(nombre, "visual").afiches, tocata);
+    for (const foto of tocata.fotos || []) if (foto && foto.autor) sumar(asegurar(foto.autor, "visual").fotos, tocata);
+  }
+  const reciente = (a, b) => b.fecha.localeCompare(a.fecha);
+  for (const a of lista) [a.tocatas, a.afiches, a.fotos].forEach(l => l.sort(reciente));
+  return { lista, buscar: nombre => porClave.get(claveArtista(nombre)) };
+}
 
 function idDesde(fecha, titulo) {
   return fecha + "-" + titulo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

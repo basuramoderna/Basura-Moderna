@@ -1,0 +1,2228 @@
+{
+  "artistas": [
+    {
+      "id": "abduccion",
+      "nombre": "Abducción",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "aerodromo",
+      "nombre": "Aeródromo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "agonia",
+      "nombre": "Agonía",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "alondra-noctvrna",
+      "nombre": "Alondra Noctvrna",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "amoracrema",
+      "nombre": "Amoracrema",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "aqui-brillamos",
+      "nombre": "Aquí Brillamos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "aureola-incoherente",
+      "nombre": "Aureola Incoherente",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "a-veces-milla",
+      "nombre": "A Veces Millä",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "av-matta",
+      "nombre": "Av. Matta",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "bailar-en-lagrimas",
+      "nombre": "Bailar en Lágrimas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "bastian-faisan",
+      "nombre": "Bastián Faisán",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "begona-ugalde",
+      "nombre": "Begoña Ugalde",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "besar-la-herida",
+      "nombre": "Besar la Herida",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "blum",
+      "nombre": "Blum",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "bonsai-en-llamas",
+      "nombre": "Bonsái en Llamas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "brillo-et",
+      "nombre": "Brillo ET",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "brujasytortas",
+      "nombre": "Brujasytortas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "buena-memoria",
+      "nombre": "Buena Memoria",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "cabro-yona",
+      "nombre": "Cabro Yona",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "calcopiritas",
+      "nombre": "Calcopiritas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "caleuches",
+      "nombre": "Caleuches",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "candelabro",
+      "nombre": "Candelabro",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "caos-en-el-plan",
+      "nombre": "Caos en el Plan",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "casa-defuncion",
+      "nombre": "Casa Defunción",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "casas-viejas",
+      "nombre": "Casas Viejas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "cauce",
+      "nombre": "Cauce",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "centella",
+      "nombre": "Centella",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "chico-electrico",
+      "nombre": "Chico Eléctrico",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "cholo-visceral",
+      "nombre": "Cholo Visceral",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "circodelik",
+      "nombre": "Circodelik",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "cocoso",
+      "nombre": "Cocoso",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "columpios-al-suelo",
+      "nombre": "Columpios al Suelo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "conejo-esquizoide",
+      "nombre": "Conejo Esquizoide",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "confio-en-tus-amigos",
+      "nombre": "Confío en tus Amigos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "costamora",
+      "nombre": "Costamora",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "crisalida",
+      "nombre": "Crisálida",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "cristobal-briceno",
+      "nombre": "Cristóbal Briceño",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "cuando-el-problema-no-existe",
+      "nombre": "Cuando el Problema No Existe",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "cuchitamon",
+      "nombre": "Cuchitamon",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "dadalu",
+      "nombre": "Dadalú",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "de-alguna-manera",
+      "nombre": "De Alguna Manera",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "debemos-salir",
+      "nombre": "Debemos Salir",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "deidades",
+      "nombre": "Deidades",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "dejenme-dormir",
+      "nombre": "Déjenme Dormir",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "delirio-fugaz",
+      "nombre": "Delirio Fugaz",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "de-perder-sus-petalos",
+      "nombre": "De Perder Sus Pétalos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "diego-ranileo",
+      "nombre": "Diego Rañileo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "distancia-critica",
+      "nombre": "Distancia Crítica",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "distorsionados",
+      "nombre": "Distorsionados",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "donde-rompe-la-ola",
+      "nombre": "Donde Rompe la Ola",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "duerme-y-cae",
+      "nombre": "Duerme & Cae",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "efira",
+      "nombre": "Éfira",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "el-mejor-de-los-camilos",
+      "nombre": "El Mejor de los Camilos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "el-significado-de-las-flores",
+      "nombre": "El Significado de las Flores",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "el-ultimo-animal",
+      "nombre": "El Último Animal",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "el-ultimo-juan",
+      "nombre": "El Último Juan",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "el-villano-de-la-era",
+      "nombre": "El Villano de la Era",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "emita-maria-y-satamaria",
+      "nombre": "Emita, María y Satamaría",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "enero",
+      "nombre": "Enero",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "estrella-de-miel",
+      "nombre": "Estrella de Miel",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "fabe",
+      "nombre": "Fabe",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "f-a-m-e-h",
+      "nombre": "F.A.M.E.H",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "fatiga-de-material",
+      "nombre": "Fatiga de Material",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "fco-chandia",
+      "nombre": "Fco. Chandía",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "felipe-zepeda",
+      "nombre": "Felipe Zepeda",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "florayfauna",
+      "nombre": "Florayfauna",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "flores",
+      "nombre": "Flores",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "floresalegria",
+      "nombre": "Floresalegría",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "flow-mila",
+      "nombre": "Flow Mila",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "fonosida",
+      "nombre": "Fonosida",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "formula-rosa",
+      "nombre": "Fórmula Rosa",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "fother-muckers",
+      "nombre": "Fother Muckers",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "francis-love",
+      "nombre": "Francis Love",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "frisbee",
+      "nombre": "Frisbee",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "frucola-frappe",
+      "nombre": "Frucola Frappé",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "fuera-de-toque",
+      "nombre": "Fuera de Toque",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gabriela-arcos",
+      "nombre": "Gabriela Arcos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gaiane",
+      "nombre": "Gaiane",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gama4",
+      "nombre": "Gama4",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gaston-cereceda-y-los-almacigos",
+      "nombre": "Gastón Cereceda y los Almácigos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gatajazz",
+      "nombre": "Gatajazz",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gemeleste",
+      "nombre": "Gemeleste",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "geordie-greep",
+      "nombre": "Geordie Greep",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "girasole",
+      "nombre": "Girasole",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gomitas-acidas",
+      "nombre": "Gomitas Ácidas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gonzalo-trasenalo",
+      "nombre": "Gonzalo Traseñalo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gonzalo-yanez",
+      "nombre": "Gonzalo Yáñez",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gothel",
+      "nombre": "Gothel",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "gran-nada",
+      "nombre": "Gran(nada)",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "haenke",
+      "nombre": "Haenke",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "hammuravi",
+      "nombre": "Hammuravi",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "heartgaze",
+      "nombre": "Heartgaze",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "hermano-deporte",
+      "nombre": "Hermano Deporte",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "hesse-kassel",
+      "nombre": "Hesse Kassel",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "hijo-fracaso",
+      "nombre": "Hijo Fracaso",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "histrionicos",
+      "nombre": "Histriónicos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "hojas-de-lirio",
+      "nombre": "Hojas de Lirio",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "huellas-de-papel",
+      "nombre": "Huellas de Papel",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "hunmungosaurios",
+      "nombre": "Hunmungosaurios",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "hvnvbi",
+      "nombre": "Hvnvbi",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "ignacio-redard",
+      "nombre": "Ignacio Redard",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "incendio-intencional",
+      "nombre": "Incendio Intencional",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "inquietos-de-la-chingada",
+      "nombre": "Inquietos de la Chingada",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "ishi",
+      "nombre": "Ishi",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "itamaldita",
+      "nombre": "itamaldita",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "javiera-electra",
+      "nombre": "Javiera Electra",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "juana-acido",
+      "nombre": "Juana Ácido",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "kietapina-y-los-ansioliticos",
+      "nombre": "Kietapina y los Ansiolíticos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "koe",
+      "nombre": "Koe",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "kortakarton",
+      "nombre": "Kortakartón",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "kupula",
+      "nombre": "Kúpula",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "kurtia",
+      "nombre": "Kurtia",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "kutra",
+      "nombre": "Kutra",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "la-bb-banda",
+      "nombre": "La BB Banda",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "la-bebe",
+      "nombre": "La Bebé",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "la-casa-caida",
+      "nombre": "La Casa Caída",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "la-divina-visitante",
+      "nombre": "La Divina Visitante",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "la-era-del-color",
+      "nombre": "La Era del Color",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "la-ikari",
+      "nombre": "La Ikari",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "lara-sarii",
+      "nombre": "Lara Sarii",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "las-flores-del-mal",
+      "nombre": "Las Flores del Mal",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "las-fuerzas-basicas",
+      "nombre": "Las Fuerzas Básicas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "la-vaiven",
+      "nombre": "La Vaivén",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "legamo",
+      "nombre": "Légamo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "lobotomia-dreams",
+      "nombre": "Lobotomia Dreams",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "los-casi-algo",
+      "nombre": "Los Casi Algo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "los-espectros",
+      "nombre": "Los Espectros",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "los-mattas",
+      "nombre": "Los Mattas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "los-mollys",
+      "nombre": "Los Mollys",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "los-perros-de-pavlov",
+      "nombre": "Los Perros de Pavlov",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "los-refrescos",
+      "nombre": "Los Refrescos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "los-sagrados",
+      "nombre": "Los Sagrados",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "mai-maj7",
+      "nombre": "Mai Maj7",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "manana-hay-ruido",
+      "nombre": "Mañana Hay Ruido",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "maria-dinamita",
+      "nombre": "María Dinamita",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "martina-montaldo",
+      "nombre": "Martina Montaldo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "matar-a-grax",
+      "nombre": "Matar a Grax",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "matias-avila",
+      "nombre": "Matías Ávila",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "minimo",
+      "nombre": "Minimo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "monito-guitarra",
+      "nombre": "Monito Guitarra",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "monoazul",
+      "nombre": "Monoazul",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "mora-lucay",
+      "nombre": "Mora Lucay",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "nanai",
+      "nombre": "Nanai",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "narcoticos",
+      "nombre": "Narcóticos",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "narrativa",
+      "nombre": "Narrativa",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "naty-lane",
+      "nombre": "Naty Lane",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "ninguna-forma",
+      "nombre": "Ninguna Forma",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "ningun-paisaje",
+      "nombre": "Ningún Paisaje",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "ninos-del-cerro",
+      "nombre": "Niños del Cerro",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "nos-kieren-muertxs",
+      "nombre": "Nos Kieren Muertxs",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "oficio",
+      "nombre": "Oficio",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "oso-el-roto",
+      "nombre": "Oso el Roto",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "paila-submarina",
+      "nombre": "Paila Submarina",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "palomillando-teatro",
+      "nombre": "Palomillando Teatro",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "paracaidistas",
+      "nombre": "Paracaidistas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "pareidolia",
+      "nombre": "Pareidolia",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "pato-patin",
+      "nombre": "Pato Patín",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "phuyu-y-la-fantasma",
+      "nombre": "Phuyu y la Fantasma",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "playa-gotica",
+      "nombre": "Playa Gótica",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "playme",
+      "nombre": "Playme",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "posidonia-girl",
+      "nombre": "Posidonia Girl",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "producto-chileno",
+      "nombre": "Producto Chileno",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "protozoo",
+      "nombre": "Protozoo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "quazarax",
+      "nombre": "Quazarax",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "ratarro-y-los-roedores",
+      "nombre": "Ratarro y los Roedores",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "refugio-ambulante",
+      "nombre": "Refugio Ambulante",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "refugio-monstrue",
+      "nombre": "Refugio Monstrue",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "respuestas-negativas",
+      "nombre": "Respuestas Negativas",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "rocky-rambo",
+      "nombre": "Rocky Rambo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "rojo-coral",
+      "nombre": "Rojo Coral",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "rosa-moribunda",
+      "nombre": "Rosa Moribunda",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "rosita-pelua",
+      "nombre": "Rosita Pelua",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "ruido-de-rabia-sudaka",
+      "nombre": "Ruido de Rabia Sudaka",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "rutx",
+      "nombre": "Rutx",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "sabales",
+      "nombre": "Sabales",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "sangre-del-aconcagua",
+      "nombre": "Sangre del Aconcagua",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "sapos-sin-lengua",
+      "nombre": "Sapos sin Lengua",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "seba-encina",
+      "nombre": "Seba Encina",
+      "tipo": "musical",
+      "alias": [
+        "Seba Encina y los Perros de la Calle"
+      ],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "sebastian-mino",
+      "nombre": "Sebastián Miño",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "seba-y-el-monstruo",
+      "nombre": "Seba & el Monstruo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "secuela",
+      "nombre": "Secuela",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "shampv",
+      "nombre": "Shampv",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "sigma",
+      "nombre": "Sigma",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "siniestra-pandora",
+      "nombre": "Siniestra Pandora",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "spectral",
+      "nombre": "Spectral",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "supertriste",
+      "nombre": "Supertriste",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "taller-de-suenos",
+      "nombre": "Taller de Sueños",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "tanque-rudy",
+      "nombre": "Tanque Rudy",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "templada",
+      "nombre": "Templada",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "tinta-china",
+      "nombre": "Tinta China",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "tito-castro",
+      "nombre": "Tito Castro",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "todo-al-mismo-tiempo",
+      "nombre": "Todo al Mismo Tiempo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "trajin",
+      "nombre": "Trajín",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "transparente",
+      "nombre": "Transparente",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "travis-moreno",
+      "nombre": "Travis Moreno",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "trazo-elina",
+      "nombre": "Trazo Elina",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "tvlkmetra",
+      "nombre": "Tvlkmetra",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "vacaciones-en-kabul",
+      "nombre": "Vacaciones en Kabul",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "violenta-esperanza",
+      "nombre": "Violenta Esperanza",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "yambo",
+      "nombre": "Yambo",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "yerko-urra",
+      "nombre": "Yerko Urra",
+      "tipo": "musical",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "bastian-suazo",
+      "nombre": "Bastián Suazo",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/b.szo/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "dalit-idratherbethinthanfamous-weiss",
+      "nombre": "Dalit \"Idratherbethinthanfamous\" Weiss",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/idratherbethinthanfamous/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "daniela-ceeridwen-velasquez",
+      "nombre": "Daniela \"Ceeridwen\" Velasquez",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/ceeridwen/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "francisca-reinadelcachureo-lombardo",
+      "nombre": "Francisca \"Reinadelcachureo\" Lombardo",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/reinadelcachureo/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "ignacio-noctan-herrera",
+      "nombre": "Ignacio \"Noctan\" Herrera",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/noctan1000000/"
+        },
+        {
+          "red": "Newgrounds",
+          "url": "https://noctan.newgrounds.com/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "jemma-tatts",
+      "nombre": "Jemma.tatts",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "luca-fabiano",
+      "nombre": "Luca Fabiano",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/afichescool/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "martin-alicate-ossandon",
+      "nombre": "Martín \"Alicate\" Ossandón",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/alicatekun/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "nacha-tat",
+      "nombre": "Nacha.tat",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [],
+      "discografia": []
+    },
+    {
+      "id": "paula-malito-pena",
+      "nombre": "Paula \"Malito\" Peña",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/adj.malo/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "qaylla-citlali",
+      "nombre": "Qaylla Citlali",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/qaylla_citlali/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "raul-wtv-castro",
+      "nombre": "Raúl \"Wtv\" Castro",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/wtvposters/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "vicente-vroppet-bravo",
+      "nombre": "Vicente \"Vroppet\" Bravo",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/vroppet/"
+        },
+        {
+          "red": "Newgrounds",
+          "url": "https://vroppet.newgrounds.com/"
+        }
+      ],
+      "discografia": []
+    },
+    {
+      "id": "victoria-tijerassssss-orrego",
+      "nombre": "Victoria \"Tijerassssss\" Orrego",
+      "tipo": "visual",
+      "alias": [],
+      "ciudad": "",
+      "descripcion": "",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/tijerassssss/"
+        },
+        {
+          "red": "Newgrounds",
+          "url": "https://tijerassssss.newgrounds.com/"
+        }
+      ],
+      "discografia": []
+    }
+  ]
+}

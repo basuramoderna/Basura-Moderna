@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 5.4
+// CAPA PS2 — versión 6.1
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano, filtros de relieve y LOGROS.
 // Todo se guarda solo en el navegador de cada persona: no hay rastreo.
@@ -21,7 +21,8 @@
     if (c.contains("pagina-colectivo")) return "tocatas";
     if (c.contains("pagina-editorial")) return "editorial";
     if (c.contains("pagina-radio")) return "radio";
-    if (c.contains("pagina-foro")) return "foro";
+    if (c.contains("pagina-ficha-artista")) return "artista";
+    if (c.contains("pagina-artistas")) return "artistas";
     return "otra";
   })();
 
@@ -203,14 +204,14 @@
     tocatas: ["RUIDO EXCESIVO (VECINOS ALERTADOS)", "DESMONTAJE EN CURSO", "HAZ CLIC AQUÍ", "CAJA ACTIVA AL 600%", "LOS LOCALES NO SON TUS AMIGOS", "APUESTA POR TUS COLEGAS", "FERIA GRÁFICA OBLIGATORIA"],
     editorial: ["PUBLICACIONES ORIGINALES", "LA INDUSTRIA DE LAS IMPRESORAS ES UNA ESTAFA", "HAZ CLIC AQUÍ", "COMO DESATASCAR PAPEL GOOGLE BUSCAR", "TRABAJO EDITORIAL GRÁFICO", "RGB VS CMYK DUELO A MUERTE", "GRACIAS POR TANTO TELKEN"],
     radio: ["TRANSMISIÓN NO AUTORIZADA", "FRECUENCIA INTERVENIDA", "HAZ CLIC AQUÍ", "NO CAMBIES DE DIAL", "HIDEO KOJIMA LO HIZO OTRA VEZ", "ESTAMOS EN TUS PAREDES", "PIRATEA TODO, NO COMPRES NADA"],
-    foro: ["MENSAJE ENTRANTE", "CANAL SIN MODERAR", "HAZ CLIC AQUÍ", "ESCRIBIENDO...", "WORK IN PROGRESS", "TRABAJO EN PROCESO", "REEMPLAZAR EVENTUALMENTE"]
+    artistas: ["AMIGXS DEL CIRCUITO", "SIGUE A TUS BANDAS", "HAZ CLIC AQUÍ", "FICHA EN CONSTRUCCIÓN", "ESCUCHA LO LOCAL", "TODO ARTISTA ES TRABAJADORX", "PÁGALES A TUS MÚSICOS"]
   };
   const CINTAS = {
     inicio: "VALPARAÍSO ANTIFASCISTA",
     tocatas: "LA REGIÓN TAMBIÉN SUENA",
     editorial: "HAZLO TÚ MISMO",
     radio: "SINTONIZA ANTES DE QUE NOS CLAUSUREN",
-    foro: "HABLA BASURA"
+    artistas: "LA ESCENA SOMOS TODXS"
   };
   // Cada anotación tiene su propio lugar: dónde va la caja (en % del dibujo) y desde dónde hasta dónde va la línea.
   const ANOTACIONES = {
@@ -218,7 +219,7 @@
     tocatas: { textos: ["REVISA NUESTRA TRAYECTORIA", "COLABORACIÓN, GESTIÓN Y ORGANIZACIÓN DE TOCATAS"], caja: "left:4%;bottom:97%", linea: [10, 3, 40, 50] },
     editorial: { textos: ["EDITORIAL INDEPENDIENTE", "DISTRIBUCIÓN PRESENCIAL"], caja: "right:76%;bottom:94%", linea: [24, 6, 56, 40] },
     radio: { textos: ["ESTACIÓN [[AUTORIZADA]] 66.6", "ORIGEN: [[DESCONOCIDO]]"], caja: "left:58%;bottom:96%", linea: [64, 4, 46, 42] },
-    foro: { textos: ["SEÑAL ENTRANTE", "CONTENIDO: SIN FILTRO"], caja: "right:91%;top:60%", linea: [9, 66, 44, 46] }
+    artistas: { textos: ["DIRECTORIO DEL CIRCUITO", "MÚSICA Y GRÁFICA DE LA REGIÓN"], caja: "right:91%;top:60%", linea: [9, 66, 44, 46] }
   };
   // Pasa «[[texto]]» a la letra pixelada verde, igual que en los textos de los banners.
   function conCorchetes(texto, clase) {
@@ -567,8 +568,11 @@
   const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
   const hora = +new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hourCycle: "h23" }).format(new Date());
   const primeraVez = !Object.keys(estado.logros).length && !estado.paginas.length;
-  const seccion = pagina === "ficha" ? "tocatas" : pagina;
-  if (["inicio", "tocatas", "editorial", "radio", "foro"].includes(seccion) && !estado.paginas.includes(seccion)) estado.paginas.push(seccion);
+  const seccion = pagina === "ficha" ? "tocatas" : pagina === "artista" ? "artistas" : pagina;
+  // Foro dejó de existir en la 6.1: su lugar en la cuenta lo toma Artistas.
+  estado.paginas = estado.paginas.filter(p => p !== "foro");
+  if (estado.ratitas) estado.ratitas = estado.ratitas.filter(p => p !== "foro");
+  if (["inicio", "tocatas", "artistas", "editorial", "radio"].includes(seccion) && !estado.paginas.includes(seccion)) estado.paginas.push(seccion);
   if (!estado.dias.includes(hoy)) estado.dias.push(hoy);
   guardar();
   setTimeout(() => {
@@ -619,7 +623,7 @@
     if (!estado[lista].includes(valor)) { estado[lista].push(valor); guardar(); }
     return estado[lista].length;
   };
-  const LUGARES_SECRETOS = ["inicio", "tocatas", "ficha", "editorial", "radio", "foro"];
+  const LUGARES_SECRETOS = ["inicio", "tocatas", "ficha", "artistas", "editorial", "radio"];
   const lugar = LUGARES_SECRETOS.includes(pagina) ? pagina : null;
   const sonar = (frecuencias, tipo = "square", largo = .09) => {
     try { if (localStorage.getItem("bm-sonido") === "no") return; } catch {}
@@ -645,7 +649,7 @@
   if (recargas >= 4) setTimeout(() => desbloquear("recarga"), 1000);
 
   // TAS ANY%: las cinco páginas del menú en menos de 5 segundos.
-  if (["inicio", "tocatas", "editorial", "radio", "foro"].includes(pagina)) {
+  if (["inicio", "tocatas", "artistas", "editorial", "radio"].includes(pagina)) {
     const ahora = Date.now();
     const visitas = { ...sesion.leer("speedrun", {}), [pagina]: ahora };
     sesion.escribir("speedrun", visitas);
@@ -721,7 +725,7 @@
     "tocatas": ["#archivo", "right:6px;top:4px;--giro:14deg"],
     "editorial": ["#mesa", "left:-6px;top:58%;--giro:-80deg"],
     "radio": ["#rotacion", "left:47%;bottom:2px;--giro:180deg"],
-    "foro": ["main > section:last-of-type", "right:18%;top:-2px;--giro:8deg"],
+    "artistas": ["#lista-visuales", "right:6px;bottom:-14px;--giro:8deg"],
     "ficha:2022-11-19-festival-no-somos-indies": [".figura-afiche", "right:-10px;bottom:22%;--giro:30deg"],
     "ficha:2023-04-14-festival-no-somos-indies-2": [".nota-archivo", "right:2px;bottom:2px;--giro:-12deg"],
     "ficha:2024-11-01-festival-rizoma": [".desc-evento", "right:0;top:0;--giro:20deg"],

@@ -1,0 +1,220 @@
+{
+  "salas": [
+    {
+      "nombre": "Casa Puerto Mayor",
+      "ciudad": "Valparaíso",
+      "direccion": "Cochrane 579",
+      "lat": -33.0379,
+      "lng": -71.6297,
+      "verificada": false
+    },
+    {
+      "nombre": "Casa de la Cultura (ex Piedra Feliz)",
+      "ciudad": "Valparaíso",
+      "direccion": "Av. Errázuriz 1054",
+      "lat": -33.0399,
+      "lng": -71.6262,
+      "verificada": false
+    },
+    {
+      "nombre": "Cassot Bar",
+      "ciudad": "Valparaíso",
+      "direccion": "Av. Ecuador 110",
+      "lat": -33.0468,
+      "lng": -71.6197,
+      "verificada": false
+    },
+    {
+      "nombre": "Bar Cureptano",
+      "ciudad": "Valparaíso",
+      "direccion": "Subida Ecuador 88",
+      "lat": -33.0462,
+      "lng": -71.6206,
+      "verificada": false
+    },
+    {
+      "nombre": "Bar La Morada",
+      "ciudad": "Valparaíso",
+      "direccion": "Cumming 65",
+      "lat": -33.0433,
+      "lng": -71.6224,
+      "verificada": false
+    },
+    {
+      "nombre": "Centro Cultural Casa Polanco",
+      "ciudad": "Valparaíso",
+      "direccion": "Cicarelli 41, cerro Polanco",
+      "lat": -33.0527,
+      "lng": -71.6071,
+      "verificada": false
+    },
+    {
+      "nombre": "Espacio La Compañía",
+      "ciudad": "Valparaíso",
+      "direccion": "Eusebio Lillo 409",
+      "lat": -33.0447,
+      "lng": -71.6246,
+      "verificada": false
+    },
+    {
+      "nombre": "Sala Barcelona",
+      "ciudad": "Valparaíso",
+      "direccion": "General Cruz 357",
+      "lat": -33.0472,
+      "lng": -71.6137,
+      "verificada": false
+    },
+    {
+      "nombre": "Verde Absenta",
+      "ciudad": "Valparaíso",
+      "direccion": "Av. Brasil 1830",
+      "lat": -33.0468,
+      "lng": -71.6098,
+      "verificada": false
+    },
+    {
+      "nombre": "Journal",
+      "ciudad": "Viña del Mar",
+      "direccion": "Agua Santa 4",
+      "lat": -33.0257,
+      "lng": -71.5517,
+      "verificada": false
+    },
+    {
+      "nombre": "Café Journal",
+      "ciudad": "Viña del Mar",
+      "direccion": "Agua Santa 4",
+      "lat": -33.0257,
+      "lng": -71.5517,
+      "verificada": false
+    },
+    {
+      "nombre": "Teatro Journal",
+      "ciudad": "Viña del Mar",
+      "direccion": "Agua Santa 4",
+      "lat": -33.0257,
+      "lng": -71.5517,
+      "verificada": false
+    },
+    {
+      "nombre": "Bar Vienés",
+      "ciudad": "Viña del Mar",
+      "direccion": "Viana 5",
+      "lat": -33.0262,
+      "lng": -71.5507,
+      "verificada": false
+    },
+    {
+      "nombre": "Bar San Pedro",
+      "ciudad": "Viña del Mar",
+      "direccion": "",
+      "lat": -33.0236,
+      "lng": -71.5534,
+      "verificada": false
+    },
+    {
+      "nombre": "Von Bar",
+      "ciudad": "Viña del Mar",
+      "direccion": "",
+      "lat": -33.0228,
+      "lng": -71.5568,
+      "verificada": false
+    },
+    {
+      "nombre": "Von Concert",
+      "ciudad": "Viña del Mar",
+      "direccion": "",
+      "lat": -33.0222,
+      "lng": -71.558,
+      "verificada": false
+    },
+    {
+      "nombre": "El Vagón Multiespacio",
+      "ciudad": "La Calera",
+      "direccion": "Iriarte 71, ex estación de trenes",
+      "lat": -32.7869,
+      "lng": -71.1957,
+      "verificada": false
+    },
+    {
+      "nombre": "Cervecería Húsar",
+      "ciudad": "La Calera",
+      "direccion": "Vivanco 1530",
+      "lat": -32.7905,
+      "lng": -71.1915,
+      "verificada": false
+    },
+    {
+      "nombre": "Centro Cultural La Calera",
+      "ciudad": "La Calera",
+      "direccion": "",
+      "lat": -32.7862,
+      "lng": -71.1993,
+      "verificada": false
+    },
+    {
+      "nombre": "Bar Del Puente a La Alameda",
+      "ciudad": "Quillota",
+      "direccion": "Av. 21 de Mayo 83",
+      "lat": -32.8813,
+      "lng": -71.2479,
+      "verificada": false
+    },
+    {
+      "nombre": "Ex-Fábrica El Sol",
+      "ciudad": "Quilpué",
+      "direccion": "",
+      "lat": -33.0479,
+      "lng": -71.4418,
+      "verificada": false
+    },
+    {
+      "nombre": "Balmaceda Arte Joven Concepción",
+      "ciudad": "Concepción",
+      "direccion": "Colo Colo 1855",
+      "lat": -36.8196,
+      "lng": -73.0432,
+      "verificada": false
+    },
+    {
+      "nombre": "Manduca",
+      "ciudad": "Santiago",
+      "direccion": "Roberto Espinoza 1906",
+      "lat": -33.4712,
+      "lng": -70.6472,
+      "verificada": false
+    },
+    {
+      "nombre": "Multikatz Studio",
+      "ciudad": "Santiago",
+      "direccion": "",
+      "lat": -33.4845,
+      "lng": -70.6395,
+      "verificada": false
+    },
+    {
+      "nombre": "Estudio Mirador",
+      "ciudad": "La Florida",
+      "direccion": "Millaray 200",
+      "lat": -33.524,
+      "lng": -70.5905,
+      "verificada": false
+    },
+    {
+      "nombre": "Centro de Extensión Quinta Normal (CENTEX)",
+      "ciudad": "Quinta Normal",
+      "direccion": "",
+      "lat": -33.4405,
+      "lng": -70.6818,
+      "verificada": false
+    },
+    {
+      "nombre": "Espacio Cultural Allende 1001",
+      "ciudad": "San Miguel",
+      "direccion": "",
+      "lat": -33.4965,
+      "lng": -70.6512,
+      "verificada": false
+    }
+  ]
+}

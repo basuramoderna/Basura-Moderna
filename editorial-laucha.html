@@ -29,6 +29,7 @@
     <script src="js/datos.js" defer></script>
     <script src="js/comun.js" defer></script>
     <script src="js/editorial.js" defer></script>
+    <script src="js/fanzine.js" defer></script>
     <script src="js/ps2.js" defer></script>
   </head>
   <body class="pagina-editorial">
@@ -40,11 +41,11 @@
         <i aria-hidden="true"></i>
         <a href="colectivo.html"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
         <i aria-hidden="true"></i>
+        <a href="artistas.html"><span aria-hidden="true" class="nav-icon">✦</span>Artistas</a>
+        <i aria-hidden="true"></i>
         <a href="editorial-laucha.html" aria-current="page"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
         <a href="waren-fm.html"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
-        <i aria-hidden="true"></i>
-        <a href="foro.html"><span aria-hidden="true" class="nav-icon icono-foro"></span>Foro</a>
       </nav>
     </header>
     <section class="cab-seccion banner">
@@ -72,23 +73,31 @@
     </section>
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
-      <section class="ancho seccion" id="mesa">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">SOBRE LA MESA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana en-obra">
-          <div class="ventana-barra"><span>editorial_laucha.txt</span></div>
-          <div class="ventana-cuerpo">
-            <div class="cinta-obra" aria-hidden="true"></div>
-            <div class="obra-contenido">
-              <img class="obra-gif" src="assets/decoracion/rata-baila.gif" alt="" width="150" height="150">
-              <div>
-                <h2>Próximamente</h2>
-                <p>Estamos armando la primera tanda de fanzines. Mientras tanto, la mesa de Laucha se arma en las tocatas y ferias gráficas: revisa la <a href="index.html#cartelera">cartelera</a>.</p>
-              </div>
-            </div>
-            <div class="cinta-obra" aria-hidden="true"></div>
-          </div>
+      <section class="ancho seccion" id="mesa" aria-labelledby="titulo-sobre">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-sobre">SOBRE LAUCHA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="sobre-laucha">
+          <figure id="sobre-imagenes" class="sobre-imagenes"></figure>
+          <div id="sobre-texto" class="sobre-texto"></div>
         </div>
-        <div id="publicaciones" class="publicaciones" hidden></div>
+      </section>
+      <section class="ancho seccion" id="catalogo" aria-labelledby="titulo-catalogo" hidden>
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-catalogo">SOBRE LA MESA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div id="publicaciones" class="publicaciones"></div>
+      </section>
+      <section class="ancho seccion" id="ejemplo" aria-labelledby="titulo-ejemplo">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-ejemplo">FANZINE DE EJEMPLO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div id="fanzine-ejemplo" class="publicaciones"></div>
+      </section>
+      <section class="ancho seccion" id="habla-basura" aria-labelledby="titulo-habla">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-habla">HABLA BASURA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="ventana">
+          <div class="ventana-barra"><span>habla_basura.txt</span></div>
+          <div class="ventana-cuerpo" id="habla-contenido"></div>
+        </div>
+      </section>
+      <section class="ancho seccion" id="haz-tu-fanzine" aria-labelledby="titulo-taller">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-taller">HAZ TU FANZINE</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div id="taller-fanzine" class="taller-fanzine"></div>
       </section>
     </main>
     <footer class="pie">
