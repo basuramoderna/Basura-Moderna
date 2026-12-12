@@ -22,29 +22,33 @@
     <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <script>
-      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque la primera vez (js/y2k.js).
+      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque (js/y2k.js)
+      // cada vez que se recarga la página o se entra al sitio desde fuera.
       (function () {
         try {
           var raiz = document.documentElement, quieto = localStorage.getItem("bm-movimiento") === "no";
           if (quieto) raiz.classList.add("quieto");
-          if (!quieto && !localStorage.getItem("bm-arranque") && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
+          var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+          var recarga = nav && nav.type === "reload";
+          var deFuera = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
+          if (!quieto && (recarga || deFuera) && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/estilos.css?v=7.1">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=7.1">
-    <link rel="stylesheet" href="css/capa-punk.css?v=7.1">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=7.1">
+    <link rel="stylesheet" href="css/estilos.css?v=7.2">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=7.2">
+    <link rel="stylesheet" href="css/capa-punk.css?v=7.2">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=7.2">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=7.1" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=7.1" defer></script>
-    <script src="js/comun.js?v=7.1" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=7.2" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=7.2" defer></script>
+    <script src="js/comun.js?v=7.2" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-    <script src="js/archivo.js?v=7.1" defer></script>
-    <script src="js/mapa.js?v=7.1" defer></script>
-    <script src="js/artistas.js?v=7.1" defer></script>
-    <script src="js/y2k.js?v=7.1" defer></script>
-    <script src="js/ps2.js?v=7.1" defer></script>
+    <script src="js/archivo.js?v=7.2" defer></script>
+    <script src="js/mapa.js?v=7.2" defer></script>
+    <script src="js/artistas.js?v=7.2" defer></script>
+    <script src="js/y2k.js?v=7.2" defer></script>
+    <script src="js/ps2.js?v=7.2" defer></script>
   </head>
   <body class="pagina-colectivo">
     <a class="saltar" href="#principal">Saltar al contenido</a>

@@ -1,9 +1,9 @@
 // ==========================================================================
-// CAPA Y2K — versión 7.1
-// Lo dosmilero de verdad, no como guiño: barra de sistema arriba, pantalla de
-// arranque «Basura OS» la primera vez y ventanas con sus botoncitos de título.
-// Nada sale del navegador: lo único que se guarda (localStorage) es que ya
-// viste el arranque. Las ventanas no se arrastran ni se minimizan (decisión 7.1).
+// CAPA Y2K — versión 7.2
+// Lo dosmilero de verdad, no como guiño: barra de sistema arriba, buscador del
+// sitio, pantalla de arranque «Basura OS» y ventanas con sus botoncitos de título.
+// Nada sale del navegador y no se guarda nada. Las ventanas no se arrastran
+// ni se minimizan (decisión 7.1; queda como posibilidad para más adelante).
 // ==========================================================================
 (() => {
   const crear = (etiqueta, clase, texto) => {
@@ -50,6 +50,162 @@
   montarBarraSistema();
 
   // ------------------------------------------------------------------
+  // Buscador del sitio (7.2): a la izquierda del menú. Mientras se escribe propone
+  // resultados por sección, con el subtítulo destacado: «Flores en Archivo de tocatas»,
+  // «Flores en Nuestros amigos artistas», «El Vagón Multiespacio en Mapa del circuito»...
+  // Busca en los datos que ya están en el navegador: no consulta ningún servicio.
+  // ------------------------------------------------------------------
+  const SUBTITULOS = [
+    ["Cartelera", "Inicio", "index.html#cartelera"],
+    ["Qué es Basura Moderna", "Inicio", "index.html#que-es-bm"],
+    ["Explorar", "Inicio", "index.html#portales-titulo"],
+    ["Contáctanos", "Inicio", "index.html#contacto-titulo"],
+    ["Logros", "Inicio", "index.html#logros"],
+    ["Mapa del circuito", "Tocatas", "colectivo.html#circuito"],
+    ["Archivo de tocatas", "Tocatas", "colectivo.html#archivo"],
+    ["Nuestros amigos artistas", "Tocatas", "colectivo.html#artistas"],
+    ["Sobre Laucha", "Editorial", "editorial-laucha.html#mesa"],
+    ["Fanzine de ejemplo", "Editorial", "editorial-laucha.html#ejemplo"],
+    ["Habla Basura", "Editorial", "editorial-laucha.html#habla-basura"],
+    ["Haz tu fanzine", "Editorial", "editorial-laucha.html#haz-tu-fanzine"],
+    ["Frecuencia modulada", "Radio", "waren-fm.html#reproductor"],
+    ["Warén XM", "Radio", "waren-fm.html#waren-xm"],
+    ["En rotación", "Radio", "waren-fm.html#rotacion"],
+    ["Videoteca", "Radio", "waren-fm.html#videoteca-seccion"]
+  ];
+  const plano = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  let indice = null;
+  async function cargarIndice() {
+    if (indice) return indice;
+    const datos = window.datosListos ? await window.datosListos.catch(() => null) : null;
+    let salas = [];
+    try { salas = (await (await fetch("data/salas.json", { cache: "no-cache" })).json()).salas || []; } catch {}
+    indice = { datos: datos || {}, salas };
+    return indice;
+  }
+  function resultados(texto) {
+    const q = plano(texto);
+    if (q.length < 2 || !indice) return [];
+    const lista = [];
+    const { datos, salas } = indice;
+    const tocatas = (datos.tocatas || []).filter(t => plano([t.titulo, t.sala, t.ciudad, ...(t.bandas || [])].join(" ")).includes(q));
+    if (tocatas.length) lista.push({ que: texto.trim(), seccion: "Archivo de tocatas", pagina: "Tocatas", detalle: tocatas.length + (tocatas.length === 1 ? " tocata" : " tocatas"), href: "colectivo.html?q=" + encodeURIComponent(texto.trim()) + "#archivo" });
+    const artistas = (datos.artistas || []).filter(a => (a.tocatas.length || a.afiches.length || a.fotos.length) && plano([a.nombre, ...(a.alias || [])].join(" ")).includes(q));
+    const exacto = artistas.find(a => plano(a.nombre) === q) || (artistas.length === 1 ? artistas[0] : null);
+    if (exacto) lista.push({ que: exacto.nombre, seccion: "Nuestros amigos artistas", pagina: "Ficha de artista", href: "artista.html?id=" + encodeURIComponent(exacto.id) });
+    if (artistas.length > 1) lista.push({ que: texto.trim(), seccion: "Nuestros amigos artistas", pagina: "Tocatas", detalle: artistas.length + " artistas", href: "colectivo.html?artista=" + encodeURIComponent(texto.trim()) + "#artistas" });
+    const vistos = new Set();
+    salas.filter(s => s.sigla && plano([s.nombre, s.lugar, s.ciudad, s.sigla].join(" ")).includes(q)).forEach(s => {
+      const nombre = s.lugar || s.nombre;
+      if (vistos.has(nombre) || vistos.size >= 3) return;
+      vistos.add(nombre);
+      lista.push({ que: nombre, seccion: "Mapa del circuito", pagina: s.ciudad, href: "colectivo.html?local=" + encodeURIComponent(s.sigla) + "#circuito" });
+    });
+    const radio = datos.radio || {};
+    const rotacion = (radio.rotacion || []).filter(r => plano([r.tema, r.banda].join(" ")).includes(q));
+    if (rotacion.length) lista.push({ que: rotacion.length === 1 ? rotacion[0].tema + " de " + rotacion[0].banda : texto.trim(), seccion: "En rotación", pagina: "Radio", href: "waren-fm.html#rotacion" });
+    const videos = (radio.videos || []).filter(v => plano([v.titulo, v.credito].join(" ")).includes(q));
+    if (videos.length) lista.push({ que: texto.trim(), seccion: "Videoteca", pagina: "Radio", href: "waren-fm.html#videoteca-seccion" });
+    const escritos = ((datos.editorial || {}).hablaBasura?.textos || []).filter(e => plano([e.titulo, e.autor].join(" ")).includes(q));
+    if (escritos.length) lista.push({ que: escritos.length === 1 ? escritos[0].titulo : texto.trim(), seccion: "Habla Basura", pagina: "Editorial", href: "editorial-laucha.html#habla-basura" });
+    SUBTITULOS.filter(([titulo]) => plano(titulo).includes(q)).forEach(([titulo, pagina, href]) => lista.push({ ir: true, seccion: titulo, pagina, href }));
+    return lista.slice(0, 8);
+  }
+  function montarBuscador() {
+    const cabecera = document.querySelector(".franja-localidades");
+    const menu = cabecera?.querySelector(".localidades");
+    if (!menu) return;
+    const formulario = crear("form", "buscador-sitio");
+    formulario.setAttribute("role", "search");
+    formulario.setAttribute("aria-label", "Buscar en el sitio");
+    const etiqueta = crear("label", "solo-lector", "Buscar en el sitio");
+    etiqueta.htmlFor = "buscador-sitio-campo";
+    const campo = crear("input", "buscador-campo");
+    Object.assign(campo, { type: "search", id: "buscador-sitio-campo", placeholder: "Buscar banda, tocata, local…", autocomplete: "off" });
+    campo.setAttribute("role", "combobox");
+    campo.setAttribute("aria-autocomplete", "list");
+    campo.setAttribute("aria-expanded", "false");
+    campo.setAttribute("aria-controls", "buscador-sitio-lista");
+    const lupa = crear("span", "buscador-lupa");
+    lupa.setAttribute("aria-hidden", "true");
+    const lista = crear("ul", "buscador-lista");
+    lista.id = "buscador-sitio-lista";
+    lista.setAttribute("role", "listbox");
+    lista.setAttribute("aria-label", "Resultados");
+    lista.hidden = true;
+    formulario.append(etiqueta, lupa, campo, lista);
+    const interior = crear("div", "ancho franja-interior");
+    menu.replaceWith(interior);
+    interior.append(formulario, menu);
+    cabecera.classList.add("con-buscador");
+    // En el celular el menú vive abajo: el buscador sube a la barra de sistema.
+    const celular = matchMedia("(max-width: 760px)");
+    const ubicar = () => {
+      const barra = document.querySelector(".barra-sistema");
+      if (celular.matches && barra) barra.append(formulario);
+      else interior.prepend(formulario);
+    };
+    ubicar();
+    celular.addEventListener("change", ubicar);
+
+    let opciones = [], activa = -1;
+    const pintar = () => {
+      lista.replaceChildren();
+      opciones = resultados(campo.value);
+      activa = -1;
+      campo.removeAttribute("aria-activedescendant");
+      if (!campo.value.trim() || plano(campo.value).length < 2) { lista.hidden = true; campo.setAttribute("aria-expanded", "false"); return; }
+      if (!opciones.length) {
+        const vacio = crear("li", "buscador-vacio", "Nada por aquí. Prueba con una banda, un local o una ciudad.");
+        vacio.setAttribute("role", "presentation");
+        lista.append(vacio);
+      }
+      opciones.forEach((o, i) => {
+        const item = crear("li", "buscador-opcion");
+        item.id = "buscador-opcion-" + i;
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", "false");
+        const enlace = crear("a");
+        enlace.href = o.href;
+        enlace.tabIndex = -1;
+        if (o.ir) enlace.append(crear("span", "buscador-que", "Ir a "), crear("strong", "buscador-seccion", o.seccion));
+        else enlace.append(crear("span", "buscador-que", o.que), " en ", crear("strong", "buscador-seccion", o.seccion));
+        enlace.append(crear("small", "buscador-pagina", [o.pagina, o.detalle].filter(Boolean).join(" · ")));
+        item.append(enlace);
+        item.addEventListener("pointerdown", e => e.preventDefault());  // que el campo no pierda el foco antes del clic
+        lista.append(item);
+      });
+      lista.hidden = false;
+      campo.setAttribute("aria-expanded", "true");
+    };
+    const marcar = i => {
+      const items = [...lista.querySelectorAll(".buscador-opcion")];
+      if (!items.length) return;
+      activa = (i + items.length) % items.length;
+      items.forEach((it, n) => it.setAttribute("aria-selected", String(n === activa)));
+      campo.setAttribute("aria-activedescendant", items[activa].id);
+      items[activa].scrollIntoView({ block: "nearest" });
+    };
+    const cerrar = () => { lista.hidden = true; campo.setAttribute("aria-expanded", "false"); campo.removeAttribute("aria-activedescendant"); };
+    campo.addEventListener("focus", () => { cargarIndice().then(() => { if (campo.value) pintar(); }); }, { once: false });
+    campo.addEventListener("input", () => { cargarIndice().then(pintar); });
+    campo.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (lista.hidden) pintar(); marcar(activa + 1); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); marcar(activa - 1); }
+      else if (e.key === "Escape") { if (!lista.hidden) { e.preventDefault(); cerrar(); } }
+    });
+    campo.addEventListener("blur", () => setTimeout(cerrar, 120));
+    formulario.addEventListener("submit", async e => {
+      e.preventDefault();
+      await cargarIndice();
+      if (!opciones.length) opciones = resultados(campo.value);
+      const elegida = opciones[activa >= 0 ? activa : 0];
+      if (elegida) location.href = elegida.href;
+    });
+  }
+  montarBuscador();
+
+  // ------------------------------------------------------------------
   // Ventanas: botoncitos de título (_ □ ×) dibujados, solo de adorno.
   // ------------------------------------------------------------------
   document.querySelectorAll(".ventana-barra").forEach(barra => {
@@ -61,14 +217,14 @@
   });
 
   // ------------------------------------------------------------------
-  // Pantalla de arranque «Basura OS»: solo la primera vez en este navegador,
-  // nunca con «reducir movimiento» ni con el movimiento del sitio apagado.
+  // Pantalla de arranque «Basura OS»: cada vez que se recarga la página o se entra
+  // al sitio desde fuera (no al pasar de una página a otra del sitio), y nunca con
+  // «reducir movimiento» ni con el movimiento del sitio apagado.
   // Se salta con un clic, un toque o cualquier tecla. El HTML marca la clase
   // «arrancando» antes de pintar la página para que no se vea un parpadeo.
   // ------------------------------------------------------------------
   function arrancar() {
     if (!raiz.classList.contains("arrancando")) return;
-    try { localStorage.setItem("bm-arranque", "visto"); } catch {}
     const capa = crear("div", "arranque");
     capa.setAttribute("aria-hidden", "true");
     const ventana = crear("div", "arranque-ventana");
@@ -82,7 +238,7 @@
     const barra = crear("div", "arranque-barra");
     const relleno = crear("i");
     barra.append(relleno);
-    textos.append(crear("p", "arranque-nombre", "Basura OS"), crear("p", "arranque-version", "Versión 7.1 · Región de Valparaíso"), estado, barra);
+    textos.append(crear("p", "arranque-nombre", "Basura OS"), crear("p", "arranque-version", "Versión 7.2 · Región de Valparaíso"), estado, barra);
     cuerpo.append(rata, textos);
     ventana.append(titulo, cuerpo);
     // Extensiones que van apareciendo abajo, como en los arranques de antes

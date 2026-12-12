@@ -84,6 +84,9 @@ function iniciarCartel(artistas) {
     cuenta.textContent = texto ? plural(visibles, "coincidencia", "coincidencias")
       : plural(musicales.length, "artista musical", "artistas musicales") + " · " + plural(visuales.length, "artista visual", "artistas visuales");
   };
+  // Desde el buscador del sitio: colectivo.html?artista=flores#artistas llega con el cartel filtrado.
+  const pedido = new URLSearchParams(location.search).get("artista");
+  if (pedido) consulta.value = pedido;
   buscador.addEventListener("input", filtrar);
   buscador.addEventListener("reset", () => setTimeout(filtrar));
   buscador.addEventListener("submit", e => {

@@ -16,7 +16,7 @@ function iniciarArchivo(tocatas) {
   consulta.value = params.get("q") || "";
   if (ciudades.includes(params.get("ciudad"))) ciudad.value = params.get("ciudad");
   if (anios.includes(params.get("anio"))) anio.value = params.get("anio");
-  const abiertos = new Set(anios.slice(0, 1));
+  const abiertos = new Set(anios);  // todos los años parten abiertos
   function pintar() {
     const texto = normalizar(consulta.value);
     const seleccion = eventos.filter(e =>
@@ -29,13 +29,18 @@ function iniciarArchivo(tocatas) {
     if (ciudad.value) cambios.set("ciudad", ciudad.value);
     if (anio.value) cambios.set("anio", anio.value);
     if (/^https?:$/.test(location.protocol)) {
-      history.replaceState(null, "", location.pathname + (cambios.size ? "?" + cambios : "") + location.hash);
+      // Solo se tocan los filtros del archivo; otros parámetros (?local=, ?artista=) se conservan.
+      const enLaDireccion = new URLSearchParams(location.search);
+      for (const clave of ["q", "ciudad", "anio"]) {
+        if (cambios.has(clave)) enLaDireccion.set(clave, cambios.get(clave)); else enLaDireccion.delete(clave);
+      }
+      history.replaceState(null, "", location.pathname + (enLaDireccion.size ? "?" + enLaDireccion : "") + location.hash);
     }
     document.getElementById("cuenta-archivo").textContent = seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas");
     muro.replaceChildren();
     if (!seleccion.length) muro.append(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra banda, ciudad o año."));
-    // Años plegados (7.1): sin búsqueda ni filtros, solo el año más reciente se ve abierto;
-    // los anteriores se despliegan con su botón. Con cualquier filtro, todo queda abierto.
+    // Años plegables (7.2): todos parten abiertos; cada año tiene a la izquierda su botón
+    // «Contraer» / «Expandir». Con cualquier búsqueda o filtro, todo queda abierto.
     const filtrando = Boolean(texto || ciudad.value || anio.value);
     const porAnio = {};
     seleccion.forEach(e => { const a = e.fecha.slice(0, 4); porAnio[a] = (porAnio[a] || 0) + 1; });
@@ -51,15 +56,17 @@ function iniciarArchivo(tocatas) {
           const boton = nodo("button", "plegar-anio");
           boton.type = "button";
           boton.setAttribute("aria-expanded", String(abierto));
-          boton.append(nodo("span", "", anioEvento), nodo("small", "", porAnio[anioEvento] + (porAnio[anioEvento] === 1 ? " tocata" : " tocatas")), nodo("b", "", abierto ? "▾" : "▸"));
+          boton.dataset.anio = anioEvento;
+          boton.setAttribute("aria-label", (abierto ? "Contraer " : "Expandir ") + anioEvento);
+          boton.append(nodo("b", "", abierto ? "Contraer" : "Expandir"));
+          separador.append(boton, nodo("span", "", anioEvento), nodo("small", "cuenta-anio", porAnio[anioEvento] + (porAnio[anioEvento] === 1 ? " tocata" : " tocatas")));
           boton.addEventListener("click", () => {
             if (abiertos.has(anioEvento)) abiertos.delete(anioEvento); else abiertos.add(anioEvento);
             const y = boton.getBoundingClientRect().top;
             pintar();
-            const nuevo = [...muro.querySelectorAll(".plegar-anio")].find(b => b.firstChild.textContent === anioEvento);
+            const nuevo = muro.querySelector('.plegar-anio[data-anio="' + anioEvento + '"]');
             if (nuevo) { scrollBy(0, nuevo.getBoundingClientRect().top - y); nuevo.focus({ preventScroll: true }); }
           });
-          separador.append(boton);
         }
         muro.append(separador);
       }

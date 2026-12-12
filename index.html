@@ -21,26 +21,30 @@
     <link rel="icon" href="assets/marcas/icono.png">
     <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
     <script>
-      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque la primera vez (js/y2k.js).
+      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque (js/y2k.js)
+      // cada vez que se recarga la página o se entra al sitio desde fuera.
       (function () {
         try {
           var raiz = document.documentElement, quieto = localStorage.getItem("bm-movimiento") === "no";
           if (quieto) raiz.classList.add("quieto");
-          if (!quieto && !localStorage.getItem("bm-arranque") && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
+          var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+          var recarga = nav && nav.type === "reload";
+          var deFuera = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
+          if (!quieto && (recarga || deFuera) && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/estilos.css?v=7.1">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=7.1">
-    <link rel="stylesheet" href="css/capa-punk.css?v=7.1">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=7.1">
+    <link rel="stylesheet" href="css/estilos.css?v=7.2">
+    <link rel="stylesheet" href="css/capa-y2k.css?v=7.2">
+    <link rel="stylesheet" href="css/capa-punk.css?v=7.2">
+    <link rel="stylesheet" href="css/capa-ps2.css?v=7.2">
     <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=7.1" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=7.1" defer></script>
-    <script src="js/comun.js?v=7.1" defer></script>
-    <script src="js/inicio.js?v=7.1" defer></script>
-    <script src="js/y2k.js?v=7.1" defer></script>
-    <script src="js/ps2.js?v=7.1" defer></script>
+    <link rel="stylesheet" href="css/movil.css?v=7.2" media="(max-width: 760px), (hover: none)">
+    <script src="js/datos.js?v=7.2" defer></script>
+    <script src="js/comun.js?v=7.2" defer></script>
+    <script src="js/inicio.js?v=7.2" defer></script>
+    <script src="js/y2k.js?v=7.2" defer></script>
+    <script src="js/ps2.js?v=7.2" defer></script>
   </head>
   <body class="pagina-inicio">
     <a class="saltar" href="#principal">Saltar al contenido</a>
@@ -89,24 +93,6 @@
           </div>
         </div>
         <img class="sticker sticker-manifiesto" src="assets/decoracion/sticker-rata-roja.webp" alt="" aria-hidden="true">
-        <button class="vagon-calera" type="button" aria-label="Un vagón de tren de La Calera">
-          <svg viewBox="0 0 132 60" aria-hidden="true" focusable="false">
-            <rect x="2" y="54" width="128" height="3" fill="#6e6a62"/>
-            <g class="vagon-caja">
-              <rect x="10" y="10" width="112" height="32" rx="2" fill="#7a1d18" stroke="#0b0b0b" stroke-width="2"/>
-              <rect x="7" y="6" width="118" height="6" rx="1" fill="#3a3a3a" stroke="#0b0b0b" stroke-width="2"/>
-              <path d="M30 12v28M52 12v28M80 12v28M102 12v28" stroke="#5a1210" stroke-width="2"/>
-              <rect x="56" y="15" width="20" height="25" fill="#5a1210" stroke="#0b0b0b" stroke-width="1.5"/>
-              <text x="66" y="29" text-anchor="middle" font-family="monospace" font-size="7" font-weight="700" fill="#f1f0e9">LA</text>
-              <text x="66" y="37" text-anchor="middle" font-family="monospace" font-size="5.5" font-weight="700" fill="#f1f0e9">CALERA</text>
-              <text x="20" y="21" font-family="monospace" font-size="5" fill="#f1f0e9" opacity=".85">BM-22</text>
-              <rect x="4" y="40" width="124" height="5" fill="#222" stroke="#0b0b0b" stroke-width="1.5"/>
-            </g>
-            <g class="vagon-ruedas" fill="#151515" stroke="#9a978f" stroke-width="2">
-              <circle cx="24" cy="49" r="5"/><circle cx="38" cy="49" r="5"/><circle cx="94" cy="49" r="5"/><circle cx="108" cy="49" r="5"/>
-            </g>
-          </svg>
-        </button>
         <div class="galeria-inicio" aria-label="Carrusel de fotos del colectivo" role="region">
           <div class="carrusel-fotos" id="fotos-inicio" tabindex="0" aria-label="Fotos de muestra">
             <div class="pista-fotos"><div class="grupo-fotos">
@@ -240,8 +226,7 @@
             </div>
             <button class="borrar-logros" type="button">Borrar mi progreso</button>
           </div>
-          <button class="abrir-memoria" type="button" aria-expanded="false" aria-controls="lista-logros"><span class="led-memoria" aria-hidden="true"></span><span>Abrir memory card ▾</span></button>
-          <ul class="lista-logros" id="lista-logros" hidden></ul>
+          <ul class="lista-logros" id="lista-logros"></ul>
         </div>
       </section>
     </main>
