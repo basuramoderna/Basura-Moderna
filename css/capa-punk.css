@@ -447,33 +447,58 @@
   .lista-artistas { grid-template-columns: 1fr 1fr; }
 }
 
-/* ===== Mapa del circuito (6.1) ===== */
+/* ===== Mapa del circuito: fotocopia punk + HUD de PS2 (6.4) ===== */
 .ciudades-circuito { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.2rem 0 1rem; }
 .boton-ciudad { padding: 8px 12px; border: 1px solid var(--borde); background: var(--tinta); color: var(--hueso); font: 700 .82rem var(--mono); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; }
 .boton-ciudad small { color: #c6ff1a; font-size: .74rem; }
 .boton-ciudad:is(:hover, :focus-visible) { border-color: var(--rojo); }
 .boton-ciudad[aria-pressed="true"] { background: var(--rojo); border-color: var(--rojo); color: #050505; }
 .boton-ciudad[aria-pressed="true"] small { color: #050505; }
-.marco-mapa { border: 2px solid var(--hueso); box-shadow: 6px 6px 0 var(--rojo); }
-.mapa-circuito { height: clamp(340px, 52vh, 560px); background: #0c0c0c; }
-.mapa-circuito .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.92) saturate(.5); }
-.mapa-circuito.sin-mapa { display: grid; place-items: center; color: var(--ceniza); font: .9rem var(--mono); }
+.marco-mapa { position: relative; border: 3px solid #050505; outline: 2px solid var(--hueso); box-shadow: 8px 8px 0 var(--rojo); transform: rotate(-.4deg); }
+.mapa-circuito { height: clamp(340px, 56vh, 600px); background: #e9e6dc; cursor: crosshair; }
+.mapa-circuito.sin-mapa { display: grid; place-items: center; background: #0c0c0c; color: var(--ceniza); font: .9rem var(--mono); }
+/* Calles en blanco y negro quemado, como fotocopia de fotocopia */
+.mapa-circuito .leaflet-tile-pane { filter: grayscale(1) contrast(2.1) brightness(1.12); }
+.capa-toner { position: absolute; inset: 0; z-index: 450; pointer-events: none;
+  background: url("../assets/decoracion/fotocopia.webp") center / 520px repeat, repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply; opacity: .85; }
+/* HUD alrededor del mapa */
+.hud-mapa { position: absolute; inset: 0; z-index: 800; pointer-events: none; font: 400 .78rem/1 "Basura Pixel", var(--mono); color: #c6ff1a; text-shadow: 1px 1px 0 #050505, -1px -1px 0 #050505, 1px -1px 0 #050505, -1px 1px 0 #050505; }
+.hud-mapa .esquina { position: absolute; width: 22px; height: 22px; border: 3px solid #c6ff1a; filter: drop-shadow(2px 2px 0 #050505); }
+.hud-mapa .e1 { left: 8px; top: 8px; border-right: 0; border-bottom: 0; }
+.hud-mapa .e2 { right: 8px; top: 8px; border-left: 0; border-bottom: 0; }
+.hud-mapa .e3 { left: 8px; bottom: 8px; border-right: 0; border-top: 0; }
+.hud-mapa .e4 { right: 8px; bottom: 8px; border-left: 0; border-top: 0; }
+.hud-mapa span { position: absolute; padding: 3px 6px; background: rgba(5,5,5,.78); border: 1px solid #c6ff1a; }
+.hud-mapa-zona { left: 40px; top: 12px; }
+.hud-mapa-rec { right: 40px; top: 12px; color: var(--rojo); border-color: var(--rojo) !important; animation: rec-mapa 1.2s steps(1) infinite; }
+.hud-mapa-coord { left: 40px; bottom: 30px; color: #2ff3ff; border-color: #2ff3ff !important; }
+.hud-mapa-escala { right: 40px; bottom: 30px; }
+@keyframes rec-mapa { 50% { opacity: .35; } }
+.leaflet-control-zoom { margin-top: 46px !important; }
+.leaflet-control-zoom a { border-radius: 0 !important; background: #050505 !important; color: #c6ff1a !important; border: 1px solid #c6ff1a !important; font-family: var(--mono) !important; }
+/* Puntos: stickers rojos con aberración cromática */
 .pin-circuito { display: grid; place-items: center; }
-.pin-circuito b { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid #050505; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--rojo); box-shadow: 3px 3px 0 #050505; }
-.pin-circuito span { transform: rotate(45deg); font: 800 .82rem/1 var(--display); color: #050505; }
-.pin-circuito:hover b, .pin-circuito:focus-visible b { background: #c6ff1a; }
-.popup-circuito .leaflet-popup-content-wrapper { border-radius: 0; background: var(--hueso); color: #111; border: 2px solid #050505; box-shadow: 5px 5px 0 var(--rojo); }
-.popup-circuito .leaflet-popup-tip { background: var(--hueso); }
-.popup-circuito .leaflet-popup-content { margin: 12px 14px; font: .82rem/1.4 var(--mono); }
-.globo-circuito h3 { margin: 0; font: 800 1.02rem/1.15 var(--display); }
-.globo-circuito h3 + .direccion-sala, .globo-circuito .direccion-sala { margin: 2px 0 6px; color: #555; font-size: .74rem; }
-.globo-circuito ul { list-style: none; margin: 0 0 10px; padding: 0; max-height: 180px; overflow: auto; }
-.globo-circuito li { padding: 3px 0; border-top: 1px dashed #bbb; }
+.pin-circuito b { display: grid; place-items: center; width: 30px; height: 30px; border: 3px solid #050505; background: var(--rojo); color: #050505; font: 400 1rem/1 "Basura Pixel", var(--mono); transform: rotate(-8deg); box-shadow: -3px 0 0 #2ff3ff, 3px 0 0 #ff2fd0, 4px 5px 0 #050505; transition: transform .12s, background .12s; }
+.pin-circuito:is(:hover, :focus-visible) b { background: #c6ff1a; transform: rotate(6deg) scale(1.15); }
+/* Globo: ventana con barra de título */
+.popup-circuito .leaflet-popup-content-wrapper { border-radius: 0; padding: 0; background: var(--hueso); color: #111; border: 3px solid #050505; box-shadow: 6px 6px 0 var(--rojo), -3px 0 0 #2ff3ff; }
+.popup-circuito .leaflet-popup-tip { background: #050505; }
+.popup-circuito .leaflet-popup-content { margin: 0; font: .82rem/1.4 var(--mono); }
+.popup-circuito a.leaflet-popup-close-button { color: #050505 !important; top: 4px !important; right: 4px !important; }
+.globo-circuito { padding-bottom: 6px; }
+.globo-circuito .barra-globo { margin: 0; padding: 7px 28px 6px 10px; font: 400 .86rem/1.1 "Basura Pixel", var(--mono); text-transform: uppercase; color: var(--hueso); background: linear-gradient(90deg, #7a0f0b, var(--rojo)); }
+.globo-circuito .barra-globo ~ .barra-globo { margin-top: 6px; }
+.globo-circuito .direccion-sala { margin: 6px 10px 4px; color: #555; font-size: .74rem; }
+.globo-circuito ul { list-style: none; margin: 0 10px 4px; padding: 0; max-height: 180px; overflow: auto; }
+.globo-circuito li { padding: 3px 0; border-top: 1px dashed #aaa; }
 .globo-circuito time { color: #8a1a14; font-weight: 700; }
 .globo-circuito a { color: #111; }
 .leaflet-container { font-family: var(--mono); }
-.leaflet-control-attribution { background: rgba(16,16,16,.8) !important; color: var(--ceniza) !important; }
+.leaflet-control-attribution { background: rgba(5,5,5,.8) !important; color: var(--ceniza) !important; font-size: .62rem !important; }
 .leaflet-control-attribution a { color: var(--hueso) !important; }
+@media (prefers-reduced-motion: reduce) { .hud-mapa-rec { animation: none; } }
+@media (max-width: 760px) { .hud-mapa-escala, .hud-mapa-rec { display: none; } .marco-mapa { transform: none; } }
 .detalle-circuito { margin-top: 1rem; }
 .detalle-circuito summary { cursor: pointer; font: .82rem var(--mono); color: var(--ceniza); }
 .lista-circuito { list-style: none; padding: 0; display: grid; gap: 6px; }
@@ -537,3 +562,26 @@
 /* Ningún adorno (estrellas, cintas, marquesina) debe crear scroll horizontal en pantallas angostas. */
 html, body { overflow-x: clip; }
 .aviso-sin-js { margin: 1rem auto; max-width: 720px; padding: 14px 16px; border: 2px solid var(--rojo); background: #1b1a19; font: .9rem/1.5 var(--mono); }
+
+/* ===== Artistas como cartel de festival (6.4) ===== */
+.buscar-cartel { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: end; margin: 1rem 0 1.4rem; }
+.buscar-cartel label { display: flex; flex-direction: column; gap: 6px; font: .74rem var(--mono); text-transform: uppercase; color: var(--ceniza); }
+.buscar-cartel input { width: min(320px, 80vw); padding: 9px 10px; background: var(--tinta); color: var(--hueso); border: 1px solid var(--borde); font: .95rem var(--mono); }
+.buscar-cartel .cuenta { margin: 0 0 8px; }
+.cartel-festival { padding: clamp(20px, 4vw, 48px) clamp(14px, 3vw, 40px); background: #e9e6dc url("../assets/decoracion/fotocopia.webp") center / 600px; color: #111; border: 3px solid #050505; box-shadow: 8px 8px 0 var(--rojo); text-align: center; }
+.renglon-cartel { margin: 0 0 .5em; line-height: 1.05; text-wrap: balance; }
+.renglon-cartel + .renglon-cartel { padding-top: .5em; border-top: 2px dashed rgba(0,0,0,.25); }
+.nombre-cartel { color: inherit; text-decoration: none; text-transform: uppercase; transition: color .1s; }
+.nombre-cartel:is(:hover, :focus-visible) { color: var(--rojo); text-decoration: underline; text-decoration-thickness: 3px; }
+.separador-cartel { color: var(--rojo); }
+.nivel-1 .nombre-cartel { font: italic 900 clamp(2.4rem, 6vw, 5rem)/.95 var(--display); letter-spacing: -.05em; }
+.nivel-2 .nombre-cartel { font: italic 900 clamp(1.7rem, 3.8vw, 3rem)/1 var(--display); letter-spacing: -.04em; }
+.nivel-3 .nombre-cartel { font: 800 clamp(1.2rem, 2.4vw, 1.9rem)/1.1 var(--display); letter-spacing: -.02em; }
+.nivel-4 .nombre-cartel { font: 700 clamp(.98rem, 1.6vw, 1.25rem)/1.25 var(--display); }
+.nivel-5 .nombre-cartel { font: 400 clamp(.82rem, 1.2vw, .98rem)/1.5 var(--mono); }
+.nivel-5 .nombre-cartel, .nivel-5 .separador-cartel { color: #2b2a26; }
+.nombre-cartel.apagado { opacity: .14; }
+.creditos-visuales { margin-top: 1.6rem; display: grid; gap: 1.1rem; text-align: center; }
+.bloque-creditos h3 { margin: 0 0 .35rem; font: 400 .9rem "Basura Pixel", var(--mono); color: #c6ff1a; text-transform: uppercase; letter-spacing: .08em; }
+.nombres-creditos { margin: 0; font: 700 clamp(1rem, 1.8vw, 1.3rem)/1.4 var(--display); text-wrap: balance; }
+.nombres-creditos .nombre-cartel { text-transform: none; color: var(--hueso); }

@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 6.3
+// CAPA PS2 — versión 6.4
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano, filtros de relieve y LOGROS.
 // Todo se guarda solo en el navegador de cada persona: no hay rastreo.
@@ -568,16 +568,16 @@
   const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
   const hora = +new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hourCycle: "h23" }).format(new Date());
   const primeraVez = !Object.keys(estado.logros).length && !estado.paginas.length;
-  const seccion = pagina === "ficha" ? "tocatas" : pagina === "artista" ? "artistas" : pagina;
-  // Foro dejó de existir en la 6.1: su lugar en la cuenta lo toma Artistas.
-  estado.paginas = estado.paginas.filter(p => p !== "foro");
-  if (estado.ratitas) estado.ratitas = estado.ratitas.filter(p => p !== "foro");
-  if (["inicio", "tocatas", "artistas", "editorial", "radio"].includes(seccion) && !estado.paginas.includes(seccion)) estado.paginas.push(seccion);
+  const seccion = pagina === "ficha" || pagina === "artista" ? "tocatas" : pagina;
+  // Foro (hasta la 6.0) y Artistas (6.1 a 6.3) ya no son páginas del menú: no cuentan.
+  estado.paginas = estado.paginas.filter(p => p !== "foro" && p !== "artistas");
+  if (estado.ratitas) estado.ratitas = estado.ratitas.filter(p => p !== "foro" && p !== "artistas");
+  if (["inicio", "tocatas", "editorial", "radio"].includes(seccion) && !estado.paginas.includes(seccion)) estado.paginas.push(seccion);
   if (!estado.dias.includes(hoy)) estado.dias.push(hoy);
   guardar();
   setTimeout(() => {
     if (!estado.logros.bienvenida) desbloquear("bienvenida");
-    if (estado.paginas.length >= 5) desbloquear("turista");
+    if (estado.paginas.length >= 4) desbloquear("turista");
     if (hora < 5) desbloquear("noctambulx");
     if (estado.dias.length >= 3) desbloquear("habitue");
   }, 900);
@@ -623,7 +623,7 @@
     if (!estado[lista].includes(valor)) { estado[lista].push(valor); guardar(); }
     return estado[lista].length;
   };
-  const LUGARES_SECRETOS = ["inicio", "tocatas", "ficha", "artistas", "editorial", "radio"];
+  const LUGARES_SECRETOS = ["inicio", "tocatas", "ficha", "artista", "editorial", "radio"];
   const lugar = LUGARES_SECRETOS.includes(pagina) ? pagina : null;
   const sonar = (frecuencias, tipo = "square", largo = .09) => {
     try { if (localStorage.getItem("bm-sonido") === "no") return; } catch {}
@@ -648,13 +648,14 @@
   sesion.escribir("recargas", recargas);
   if (recargas >= 4) setTimeout(() => desbloquear("recarga"), 1000);
 
-  // TAS ANY%: las cinco páginas del menú en menos de 5 segundos.
-  if (["inicio", "tocatas", "artistas", "editorial", "radio"].includes(pagina)) {
+  // TAS ANY%: las cuatro páginas del menú en menos de 5 segundos.
+  const MENU = ["inicio", "tocatas", "editorial", "radio"];
+  if (MENU.includes(pagina)) {
     const ahora = Date.now();
     const visitas = { ...sesion.leer("speedrun", {}), [pagina]: ahora };
     sesion.escribir("speedrun", visitas);
-    const tiempos = Object.values(visitas);
-    if (tiempos.length === 5 && ahora - Math.min(...tiempos) <= 5000) setTimeout(() => desbloquear("tas"), 600);
+    const tiempos = MENU.filter(p => visitas[p]).map(p => visitas[p]);
+    if (tiempos.length === MENU.length && ahora - Math.min(...tiempos) <= 5000) setTimeout(() => desbloquear("tas"), 600);
   }
 
   // ROGUELIKE: llegar al inicio por tres caminos distintos (menú, logo del pie, botón 88×31, página 404...).
@@ -725,7 +726,7 @@
     "tocatas": ["#archivo", "right:6px;top:4px;--giro:14deg"],
     "editorial": ["#mesa", "left:-6px;top:58%;--giro:-80deg"],
     "radio": ["#rotacion", "left:47%;bottom:2px;--giro:180deg"],
-    "artistas": ["#lista-visuales", "right:6px;bottom:-14px;--giro:8deg"],
+    "artista": ["#ficha-artista", "right:4px;top:4px;--giro:8deg"],
     "ficha:2022-11-19-festival-no-somos-indies": [".figura-afiche", "right:-10px;bottom:22%;--giro:30deg"],
     "ficha:2023-04-14-festival-no-somos-indies-2": [".nota-archivo", "right:2px;bottom:2px;--giro:-12deg"],
     "ficha:2024-11-01-festival-rizoma": [".desc-evento", "right:0;top:0;--giro:20deg"],

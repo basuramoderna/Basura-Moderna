@@ -28,7 +28,7 @@ function puntosDelCircuito(tocatas, salas) {
 function contenidoDelPunto(punto) {
   const caja = nodo("div", "globo-circuito");
   for (const sala of punto.salas) {
-    caja.append(nodo("h3", "", sala.nombre));
+    caja.append(nodo("h3", "barra-globo", sala.nombre));
     if (sala.direccion) caja.append(nodo("p", "direccion-sala", [sala.direccion, sala.ciudad].join(", ")));
     const lista = nodo("ul");
     for (const t of sala.tocatas) {
@@ -74,11 +74,25 @@ async function iniciarMapaCircuito(tocatas) {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(mapa);
+    // Textura de fotocopia sobre todo el mapa (no atrapa clics) y un HUD de juego alrededor.
+    const toner = nodo("div", "capa-toner");
+    toner.setAttribute("aria-hidden", "true");
+    contenedor.append(toner);
+    const marco = contenedor.parentElement;
+    const hud = nodo("div", "hud-mapa");
+    hud.setAttribute("aria-hidden", "true");
+    const zonaHud = nodo("span", "hud-mapa-zona", "CIRCUITO.MAP");
+    const coordenadas = nodo("span", "hud-mapa-coord", "LAT --.---- LNG --.----");
+    hud.append(nodo("i", "esquina e1"), nodo("i", "esquina e2"), nodo("i", "esquina e3"), nodo("i", "esquina e4"),
+      zonaHud, nodo("span", "hud-mapa-rec", "● REC  SEÑAL ▮▮▮▯"), coordenadas, nodo("span", "hud-mapa-escala", "ESC 1:FOTOCOPIA"));
+    marco.append(hud);
+    mapa.on("mousemove", e => { coordenadas.textContent = "LAT " + e.latlng.lat.toFixed(4) + "  LNG " + e.latlng.lng.toFixed(4); });
+    contenedor.hudZona = zonaHud;
     mapa.on("click", () => mapa.scrollWheelZoom.enable());
     contenedor.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());
     for (const punto of puntos) {
       const total = punto.salas.reduce((n, s) => n + s.tocatas.length, 0);
-      const icono = L.divIcon({ className: "pin-circuito", html: "<b><span>" + total + "</span></b>", iconSize: [34, 34], iconAnchor: [17, 34], popupAnchor: [0, -30] });
+      const icono = L.divIcon({ className: "pin-circuito", html: "<b>" + total + "</b>", iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -18] });
       const nombre = punto.salas.map(s => s.nombre).join(" / ");
       const marca = L.marker([punto.lat, punto.lng], { icon: icono, title: nombre, alt: nombre + ": " + total + " tocatas", keyboard: true })
         .bindPopup(() => contenidoDelPunto(punto), { maxWidth: 300, className: "popup-circuito" });
@@ -95,6 +109,7 @@ async function iniciarMapaCircuito(tocatas) {
     for (const boton of selector.querySelectorAll("button")) boton.setAttribute("aria-pressed", String(boton.dataset.zona === zona));
     respaldo.replaceChildren(listaDelCircuito(puntos, zona));
     if (!mapa) return;
+    if (contenedor.hudZona) contenedor.hudZona.textContent = "CIRCUITO.MAP // ZONA: " + zona.toUpperCase();
     mapa.closePopup();
     const marcas = capas.filter(c => c.punto.zona === zona).map(c => c.marca);
     if (marcas.length === 1) mapa.setView(marcas[0].getLatLng(), 16);
