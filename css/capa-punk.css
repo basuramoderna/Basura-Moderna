@@ -456,6 +456,7 @@
 .boton-ciudad[aria-pressed="true"] small { color: #050505; }
 .marco-mapa { border: 2px solid var(--hueso); box-shadow: 6px 6px 0 var(--rojo); }
 .mapa-circuito { height: clamp(340px, 52vh, 560px); background: #0c0c0c; }
+.mapa-circuito .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.82) contrast(.92) saturate(.5); }
 .mapa-circuito.sin-mapa { display: grid; place-items: center; color: var(--ceniza); font: .9rem var(--mono); }
 .pin-circuito { display: grid; place-items: center; }
 .pin-circuito b { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid #050505; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--rojo); box-shadow: 3px 3px 0 #050505; }
@@ -532,3 +533,7 @@
 .ticket-acciones .boton-calendario { position: relative; z-index: 2; font: .74rem var(--mono); min-height: 0; padding: 6px 10px; background: #fffd; color: #111; border-color: #111; }
 .ticket-acciones .boton-calendario:is(:hover, :focus-visible) { background: #c6ff1a; }
 @media (max-width: 760px) { .lista-artistas { gap: 6px; } .tarjeta-artista a { padding: 8px 10px; } .tarjeta-artista strong { font-size: .92rem; } }
+
+/* Ningún adorno (estrellas, cintas, marquesina) debe crear scroll horizontal en pantallas angostas. */
+html, body { overflow-x: clip; }
+.aviso-sin-js { margin: 1rem auto; max-width: 720px; padding: 14px 16px; border: 2px solid var(--rojo); background: #1b1a19; font: .9rem/1.5 var(--mono); }

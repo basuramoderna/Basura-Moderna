@@ -1,5 +1,5 @@
 // Mapa del circuito (colectivo.html): las salas donde hubo tocatas, ciudad por ciudad.
-// Usa Leaflet con el mapa de OpenStreetMap (estilo oscuro de CARTO). Las coordenadas están en data/salas.json.
+// Usa Leaflet con el mapa estándar de OpenStreetMap, oscurecido con CSS. Las coordenadas están en data/salas.json.
 // Si el mapa no carga (sin internet, bloqueado), queda la lista de salas que va debajo.
 
 const ZONAS = { "La Florida": "Santiago", "Quinta Normal": "Santiago", "San Miguel": "Santiago" };
@@ -69,9 +69,10 @@ async function iniciarMapaCircuito(tocatas) {
   const capas = [];
   if (window.L) {
     mapa = L.map(contenedor, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      maxZoom: 19, subdomains: "abcd",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    // Mapa estándar de OpenStreetMap (no pide clave). El tono oscuro se lo da el CSS (.mapa-circuito .leaflet-tile-pane).
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(mapa);
     mapa.on("click", () => mapa.scrollWheelZoom.enable());
     contenedor.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());

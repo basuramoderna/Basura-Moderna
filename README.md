@@ -1,4 +1,4 @@
-# Basura Moderna — versión 6.2
+# Basura Moderna — versión 6.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -82,7 +82,7 @@ Cada nombre que aparece en un cartel, como afichista o como fotógrafx tiene su 
 
 ## Mapa del circuito
 
-En **Tocatas**, antes del archivo, un mapa muestra las salas de cada ciudad con un punto por sala y la lista de tocatas que hubo ahí. Usa Leaflet y el mapa de OpenStreetMap (estilo oscuro de CARTO); no usa cookies. Las coordenadas están en `data/salas.json` y **son aproximadas**: revísenlas y corríjanlas desde el panel (clic derecho sobre el lugar en Google Maps → copiar las coordenadas) y marquen «Ubicación revisada». Una sala nueva necesita su fila en ese archivo, con el nombre y la ciudad escritos igual que en la tocata.
+En **Tocatas**, antes del archivo, un mapa muestra las salas de cada ciudad con un punto por sala y la lista de tocatas que hubo ahí. Usa Leaflet y el mapa estándar de OpenStreetMap (sin clave de acceso), oscurecido con CSS para que combine con el sitio; no usa cookies. Las coordenadas están en `data/salas.json` y **son aproximadas**: revísenlas y corríjanlas desde el panel (clic derecho sobre el lugar en Google Maps → copiar las coordenadas) y marquen «Ubicación revisada». Una sala nueva necesita su fila en ese archivo, con el nombre y la ciudad escritos igual que en la tocata.
 
 ## Compartir una tocata y agregarla al calendario
 
@@ -185,6 +185,16 @@ Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la ra
 El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+
+## Cambios respecto a la 6.2
+
+- Conexiones lentas: con «ahorro de datos» activado o en 2G/3G, los banners no descargan los videos de los canales (unos 660 KB por página) y muestran solo la estática dibujada.
+- El logo del pie usa una versión chica (`bm-letras-blanco-pie.webp`, 15 KB en vez de 152 KB) que se carga recién al llegar al pie.
+- Ningún adorno (estrellas, cintas, marquesina) genera scroll horizontal, ni siquiera en pantallas de 320 px.
+- Si el navegador tiene JavaScript desactivado, cada página avisa que lo necesita en vez de quedar vacía.
+- Mapa del circuito: el mapa de CARTO empezó a pedir clave de acceso («API key required»), así que ahora usa el mapa estándar de OpenStreetMap, que no la pide, oscurecido con CSS.
+- Miniaturas de afiches (`-mini.webp`) a 360 px de ancho en vez de 480: el archivo completo pasa de 4,4 MB a 2,4 MB. En celular se ven igual de nítidas; si en algún momento se ven blandas en pantallas grandes, se pueden volver a generar a 480.
+- Número de versión de CSS y JS: `?v=6.3`.
 
 ## Cambios respecto a la 6.1
 
