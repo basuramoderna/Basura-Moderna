@@ -206,7 +206,14 @@ async function iniciarMapaCircuito(tocatas) {
     });
     selector.append(boton);
   }
-  if (zonas.length) elegir(zonas[0]);
+  // Desde el buscador del sitio: colectivo.html?local=VGN#circuito abre ese local.
+  const pedido = new URLSearchParams(location.search).get("local");
+  const buscado = pedido && marcas.find(m => m.local.sigla === pedido.toUpperCase());
+  if (buscado) {
+    elegir(buscado.local.zona);
+    buscado.marca.fire("click");
+    if (mapa) mapa.setView(buscado.marca.getLatLng(), 16);
+  } else if (zonas.length) elegir(zonas[0]);
 }
 
 window.datosListos.then(datos => iniciarMapaCircuito(datos.tocatas));

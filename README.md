@@ -1,4 +1,4 @@
-# Basura Moderna — versión 7.1
+# Basura Moderna — versión 7.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -200,6 +200,19 @@ El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, 
 
 Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
 
+## Cambios respecto a la 7.1
+
+- **Buscador del sitio** a la izquierda del menú (en el celular, en la barra de arriba). Mientras se escribe propone resultados por sección, con el subtítulo destacado: «Flores en **Archivo de tocatas**», «Flores en **Nuestros amigos artistas**», «El Vagón Multiespacio en **Mapa del circuito**», además de En rotación, Videoteca, Habla Basura y los subtítulos de cada página. Busca solo en los datos del sitio, sin servicios externos. Se usa con mouse, toque o teclado (flechas y Enter).
+- El menú (Inicio · Tocatas · Editorial · Radio) queda alineado a la derecha, bajo el «EN VIVO / reloj».
+- La barra de sistema de arriba pasa a negro.
+- **Basura OS** aparece cada vez que se recarga la página o se entra al sitio desde fuera; al pasar de una página a otra del sitio no aparece.
+- **Logros**: la memory card vuelve a estar siempre abierta, sin botón para cerrarla.
+- **Ciudad de campeones**: el vagón ya no está en el manifiesto; el logro se gana abriendo El Vagón Multiespacio en el mapa de La Calera.
+- **Archivo**: todos los años parten abiertos y cada uno tiene a la izquierda su botón «Contraer» / «Expandir».
+- Enlaces nuevos para Tocatas: `colectivo.html?artista=…#artistas` llega con el cartel filtrado y `colectivo.html?local=SIGLA#circuito` abre ese local en el mapa.
+- **Warén FM**: la tele de la Videoteca trae el botón «▶ YouTube» en el mueble (reemplaza el botón suelto de abajo). Warén XM es una sola tele centrada, con la pantalla trizada y solo los botones de canal.
+- Número de versión de CSS y JS: `?v=7.2`.
+
 ## Cambios respecto a la 6.7
 
 - **Arreglo:** se recuperaron unas 80 reglas de `css/capa-punk.css` que se habían borrado por error en la 6.5. Vuelven a verse bien Editorial Laucha (gatos que se alternan, Habla Basura y Haz tu fanzine), el botón «Agregar al calendario» del inicio y el aviso sin JavaScript; se acabó el scroll horizontal en Laucha en el celular.
@@ -207,7 +220,7 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `text
 - **Inicio:** un vagón de La Calera junto al manifiesto (logro Ciudad de campeones); la memory card de logros se abre y se cierra con un botón; títulos secundarios sin caja ni cinta.
 - **Tocatas:** anclas Mapa · Archivo · Artistas pegadas arriba; los años anteriores del archivo quedan plegados (con búsqueda o filtros se ve todo); sin textos introductorios; la sección se llama «Nuestros amigos artistas» y el cartel ya no tiene cabecera ni talón. El cuadrito de Bar Vienés ya no tapa al de Von Bar.
 - **Warén FM:** Warén XM y la Videoteca son un televisor con guía de canales, botones CH ▲/▼ y número de canal en pantalla. Los títulos salen de `data/radio.json` (Panel → Warén FM); los videos sin título aparecen como «Señal sin identificar».
-- **Capa Y2K:** barra de sistema arriba (junta la franja del colectivo con el «EN VIVO / reloj»), pantalla de arranque «Basura OS» la primera vez (se salta con un clic o una tecla) y botoncitos de título en las ventanas. Las ventanas no se arrastran ni se minimizan: queda como posibilidad para más adelante.
+- **Capa Y2K:** barra de sistema arriba (junta la franja del colectivo con el «EN VIVO / reloj»), pantalla de arranque «Basura OS» la primera vez (desde la 7.2, en cada recarga; se salta con un clic o una tecla) y botoncitos de título en las ventanas. Las ventanas no se arrastran ni se minimizan: queda como posibilidad para más adelante.
 - **Accesibilidad:** botón «Movimiento: no» en el pie; rojo más profundo bajo el texto blanco (manifiesto y Radio); foco visible en los reproductores; texto de lectura de al menos 13 px; ids de medallas únicos; el lector de pantalla anuncia solo el nombre del local del mapa.
 - Número de versión de CSS y JS: `?v=7.1`.
 

@@ -650,29 +650,20 @@ html, body { overflow-x: clip; }
   .pagina-colectivo main > .seccion { scroll-margin-top: 58px; }
 }
 
-/* Archivo: años anteriores plegados */
-.plegar-anio { display: flex; align-items: center; gap: .9rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
-.plegar-anio small { font: 700 .9rem var(--mono); color: var(--ceniza); }
-.plegar-anio b { display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--acido); color: var(--acido); font: 700 1rem/1 var(--mono); }
-.plegar-anio:is(:hover, :focus-visible) b { background: var(--acido); color: #0b0b0b; }
-.plegar-anio[aria-expanded="false"] span { background: #2b2a26; color: var(--hueso); box-shadow: 4px 4px 0 #0b0b0b; }
+/* Archivo: años que se contraen y expanden, con el botón a la izquierda */
+.plegar-anio { flex: none; padding: 7px 12px 6px; border: 2px solid var(--acido); background: #0b0b0b; color: var(--acido); font: 16px/1 var(--pixel); cursor: pointer; box-shadow: 3px 3px 0 var(--rojo); }
+.plegar-anio b { font-weight: 400; }
+.plegar-anio:is(:hover, :focus-visible) { background: var(--acido); color: #0b0b0b; }
+.plegar-anio[aria-expanded="false"] { border-color: var(--hueso); color: var(--hueso); }
+.cuenta-anio { flex: none; font: 700 .8125rem var(--mono); color: var(--ceniza); }
+.banner-anio:has(.plegar-anio[aria-expanded="false"]) > span { background: #2b2a26; color: var(--hueso); box-shadow: 4px 4px 0 #0b0b0b; }
 .banner-anio:has(.plegar-anio) { margin-top: 1.4rem; }
-
-/* El vagón de La Calera, estacionado bajo el manifiesto */
-.vagon-calera { position: absolute; left: max(0px, calc(50% - 27.5rem - 7.5rem)); top: 24rem; z-index: 2; width: clamp(96px, 9vw, 132px); padding: 0; border: 0; background: none; cursor: pointer; transform: rotate(-4deg); filter: drop-shadow(3px 3px 0 #0b0b0b); }
-.vagon-calera svg { display: block; width: 100%; height: auto; overflow: visible; }
-.vagon-calera:is(:hover, :focus-visible) { outline: none; filter: drop-shadow(-2px 0 var(--cian)) drop-shadow(2px 0 var(--magenta)) drop-shadow(3px 3px 0 #0b0b0b); }
-.vagon-calera:focus-visible { outline: 3px solid var(--acido); outline-offset: 4px; }
-.vagon-calera:active .vagon-caja, .vagon-calera.pitando .vagon-caja { transform: translateY(-2px); }
-.vagon-calera.pitando .vagon-ruedas circle { stroke: var(--acido); }
-/* En pantallas angostas no hay costados libres: el vagón se estaciona bajo la ventana, sin tapar texto */
-@media (max-width: 1180px) { .vagon-calera { position: relative; left: auto; top: auto; display: block; width: 104px; margin: 14px 4px -6px auto; transform: rotate(-3deg); } }
 
 /* Foco visible también en los reproductores de audio */
 audio:focus-visible { outline: 3px solid var(--acido); outline-offset: 3px; }
 
 /* Texto que hay que leer: nunca bajo 13 px */
 .folio-info, .nombre-cara, .pista-cara, .quitar-cara, .firma-escrito, .panel-salas, .taller-privado, .taller-modo,
-.plegar-anio small, .logro-info small, .logro-como, .afiche-pie .meta, .ticket-acciones .boton-calendario,
+.logro-info small, .logro-como, .afiche-pie .meta, .ticket-acciones .boton-calendario,
 .ticket .meta, .portal-txt p, .contacto-enlace span, .borrar-logros, .filtros label, .rotulo-creditos, .pie-interior p,
 .pista-afiche, .datos dt, .rotulo-artista, .fila-tocata-artista span, .sello-info, .plataforma, .enlace-linea, .equipo .meta { font-size: .8125rem !important; }

@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 7.1
+// CAPA PS2 — versión 7.2
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano, filtros de relieve y LOGROS.
 // Todo se guarda solo en el navegador de cada persona: no hay rastreo.
@@ -411,7 +411,7 @@
     { id: "fanzine", nombre: "HAZLO TÚ MISMX", como: "Genera tu propio fanzine en Haz tu fanzine.", texto: "Imprime, reparte y repite.", forma: "copia", color: "magenta", icono: "DIY" },
     { id: "habla", nombre: "DÍMELO, BASURA", como: "Haz clic en el formulario de Habla Basura.", texto: "Todxs tienen algo que decir.", forma: "globo", color: "cromo", icono: "..." },
     { id: "sacrilegio", nombre: "SACRILEGIO", como: "Hojea un fanzine de principio a fin.", texto: "Definitivamente se siente mejor en físico.", forma: "afiche", color: "cian", icono: "1/8" },
-    { id: "campeones", nombre: "CIUDAD DE CAMPEONES", como: "Haz clic en el vagón.", texto: "Calera querida, siempre en mi corazón.", forma: "corazon", color: "rojo", icono: "LC" },
+    { id: "campeones", nombre: "CIUDAD DE CAMPEONES", como: "Haz clic en el vagón (está en el mapa).", texto: "Calera querida, siempre en mi corazón.", forma: "corazon", color: "rojo", icono: "LC" },
     { id: "quietos", nombre: "UY, QUIETOS", como: "Desactiva el movimiento del sitio.", texto: "Si no te mueves, no te ve.", forma: "ojo", color: "cromo", icono: "||" },
     { id: "platino", nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", forma: "corona", color: "platino", icono: "P" }
   ];
@@ -579,21 +579,6 @@
       armado = false; borrar.textContent = "Progreso borrado";
     });
     pintarPanel();
-    // Memory card plegable (7.1): se ve el contador y la barra; las medallas se abren con el botón.
-    const lista = document.getElementById("lista-logros");
-    const abrir = panel.querySelector(".abrir-memoria");
-    if (lista && abrir) {
-      const poner = abierta => {
-        lista.hidden = !abierta;
-        abrir.setAttribute("aria-expanded", String(abierta));
-        abrir.lastChild.textContent = abierta ? "Cerrar memory card ▴" : "Abrir memory card ▾";
-        try { localStorage.setItem("bm-memoria", abierta ? "abierta" : "cerrada"); } catch {}
-      };
-      let abierta = false;
-      try { abierta = localStorage.getItem("bm-memoria") === "abierta"; } catch {}
-      poner(abierta);
-      abrir.addEventListener("click", () => poner(lista.hidden));
-    }
   }
   montarPanel();
 
@@ -645,6 +630,7 @@
   // 7.1: logros de la fila nueva
   document.addEventListener("bm:local", e => {
     desbloquear("pin");
+    if (e.detail.sigla === "VGN") desbloquear("campeones");  // CIUDAD DE CAMPEONES: El Vagón Multiespacio, en el mapa de La Calera
     if (agregarA("locales", e.detail.sigla) >= e.detail.total) desbloquear("locales");
   });
   document.addEventListener("bm:zona", e => { if (agregarA("zonas", e.detail.zona) >= e.detail.total) desbloquear("gira"); });
@@ -656,13 +642,6 @@
     if (!(t instanceof Element)) return;
     if (t.closest(".boton-compartir")) desbloquear("compartir");
     if (t.closest("#habla-contenido a[href*='docs.google'], #habla-contenido .habla-intro a")) desbloquear("habla");
-    const vagon = t.closest(".vagon-calera");
-    if (vagon) {
-      desbloquear("campeones");
-      vagon.classList.add("pitando");
-      sonar([660, 523, 660, 523], "square", .12);  // ¡chu-chu!
-      setTimeout(() => vagon.classList.remove("pitando"), 700);
-    }
   }, true);
 
   // ------------------------------------------------------------------

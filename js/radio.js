@@ -86,15 +86,10 @@ function iniciarRadio(radio, tocatas) {
   } else equipo.replaceChildren(nodo("p", "ticket-vacio", "La próxima emisión se anunciará aquí."));
 
   iniciarTransmisiones(radio.transmisiones || []);
-  iniciarVideos(document.getElementById("xm"), radio.xm || [], "WARÉN XM");
+  iniciarVideos(document.getElementById("xm"), radio.xm || [], { marca: "WARÉN XM", guia: false, rota: true });
   iniciarRotacion(radio.rotacion || [], tocatas);
   const videoteca = document.getElementById("videoteca");
-  iniciarVideos(videoteca, radio.videos || []);
-  if (urlExterna(radio.canal)) {
-    const canal = nodo("p", "canal-youtube");
-    canal.append(externo("Ir al canal de YouTube", radio.canal, "boton"));
-    videoteca.after(canal);
-  }
+  iniciarVideos(videoteca, radio.videos || [], { canal: radio.canal });
 }
 
 // Transmisiones oficiales: los programas completos, para descargar desde un sitio externo.
@@ -169,7 +164,9 @@ function videoYoutube(video) {
 // Televisor con canales (7.1): una pantalla y la lista de canales al lado. Cada canal es un video;
 // al cambiar de canal hay un golpe de estática y el número de canal aparece en pantalla, como en una tele de verdad.
 // YouTube sigue sin cargarse hasta que alguien aprieta play.
-function iniciarVideos(caja, lista, marca = "BASURA-VISIÓN") {
+// Opciones: marca (nombre en el mueble), guia (lista de canales al lado), rota (pantalla trizada,
+// para Warén XM) y canal (enlace al canal de YouTube, como un botón más de la tele).
+function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = true, rota = false, canal = "" } = {}) {
   if (!caja) return;
   const videos = lista.filter(v => v && v.url);
   if (!videos.length) { caja.append(nodo("p", "transmisiones-vacio", "Sin señal por ahora.")); return; }
@@ -191,7 +188,23 @@ function iniciarVideos(caja, lista, marca = "BASURA-VISIÓN") {
   const led = nodo("i", "tele-led");
   led.setAttribute("aria-hidden", "true");
   panelTele.append(nodo("span", "tele-marca", marca), led, anterior, siguiente);
+  if (urlExterna(canal)) {
+    const youtube = externo("▶ YouTube", canal, "tele-boton tele-youtube");
+    youtube.setAttribute("aria-label", "Ir al canal de YouTube (se abre en otra pestaña)");
+    panelTele.append(youtube);
+  }
   mueble.append(pantalla, panelTele);
+  let trizadura = null;
+  if (rota) {
+    tele.classList.add("tele-rota");
+    trizadura = nodo("span", "tele-trizadura");
+    trizadura.setAttribute("aria-hidden", "true");
+    trizadura.innerHTML = '<svg viewBox="0 0 160 90" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-linecap="round" vector-effect="non-scaling-stroke">'
+      + '<path vector-effect="non-scaling-stroke" d="M112 26 L160 6 M112 26 L150 0 M112 26 L160 30 M112 26 L138 90 M112 26 L96 90 M112 26 L60 62 L0 70 M112 26 L72 0 M112 26 L40 14 L0 10 M112 26 L126 54 L160 66" stroke-width="1.3" opacity=".6"/>'
+      + '<path vector-effect="non-scaling-stroke" d="M104 20 L120 18 L124 32 L108 36 Z M98 12 L104 20 M120 18 L128 12 M124 32 L132 40 M108 36 L100 44" stroke-width="1.1" opacity=".85"/>'
+      + '<path vector-effect="non-scaling-stroke" d="M86 34 L94 46 L82 50 M136 18 L144 24 L140 34 M70 60 L76 72 M118 60 L124 74" stroke-width=".8" opacity=".45"/></g>'
+      + '<circle cx="112" cy="26" r="2.2" fill="#fff" opacity=".85"/></svg>';
+  }
   const guia = nodo("div", "tele-guia");
   const ahora = nodo("div", "tele-ahora");
   ahora.setAttribute("aria-live", "polite");
@@ -209,7 +222,9 @@ function iniciarVideos(caja, lista, marca = "BASURA-VISIÓN") {
     return boton;
   });
   guia.append(nodo("p", "tele-guia-titulo", "Guía de canales"), canales);
-  tele.append(mueble, guia);
+  tele.append(mueble);
+  if (conGuia) tele.append(guia);
+  else tele.classList.add("tele-sola");
   caja.append(tele);
   let actual = -1, esperaNieve = 0, esperaOsd = 0;
   function sintonizar(i, primera = false) {
@@ -218,10 +233,11 @@ function iniciarVideos(caja, lista, marca = "BASURA-VISIÓN") {
     const tarjeta = videoYoutube({ ...video, titulo: video.titulo || "Canal " + numero(actual) });
     const nuevaPantalla = tarjeta.querySelector(".video-pantalla");
     pantalla.replaceChildren(nuevaPantalla, osd, nieve);
+    if (trizadura) pantalla.append(trizadura);
     botones.forEach((b, n) => b.setAttribute("aria-pressed", String(n === actual)));
     ahora.replaceChildren(nodo("span", "tele-ahora-numero", "AHORA EN CH " + numero(actual)), nodo("strong", "", nombreDe(video)));
     if (video.credito) ahora.append(nodo("span", "", video.credito));
-    osd.textContent = "CH " + numero(actual);
+    osd.textContent = conGuia ? "CH " + numero(actual) : "CH " + numero(actual) + (video.titulo ? " · " + video.titulo : "");
     clearTimeout(esperaOsd); clearTimeout(esperaNieve);
     tele.classList.add("con-osd");
     esperaOsd = setTimeout(() => tele.classList.remove("con-osd"), 2600);
