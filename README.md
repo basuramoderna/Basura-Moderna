@@ -47,7 +47,7 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 Entra a [app.pagescms.org](https://app.pagescms.org) con la cuenta de GitHub del colectivo y elige el sitio. A la izquierda están las seis partes, en el orden del menú del sitio:
 
 1. **Tocatas**: la cartelera y el archivo. Para sumar una fecha, abre «Tocatas», baja hasta el final de la lista y aprieta **Add an entry**. Lo obligatorio es nombre, fecha, sala y ciudad; todo lo demás se puede llenar después. Cada banda del cartel tiene ficha sola.
-2. **Artistas**: solo para completar fichas (ciudad, redes, discos). El nombre tiene que estar escrito igual que en los carteles.
+2. **Artistas**: solo para completar fichas (ciudad, redes, discos). El nombre tiene que estar escrito igual que en los carteles. Para trabajar entre varias personas a la vez es mejor la planilla de Google («Archivo de tocatas Basura Moderna», pestaña «Artistas», con su pestaña de instrucciones «Cómo llenar Artistas»): se descarga como CSV y `python3 herramientas/importar_artistas.py Artistas.csv` la pasa a `data/artistas.json`. Mientras se trabaja en la planilla, no editen artistas en el panel.
 3. **Salas del mapa**: los locales y su ubicación. La sala tiene que llamarse igual que en las tocatas.
 4. **Radio**: el reproductor, las transmisiones, Warén XM, En rotación, la Videoteca y La cabina.
 5. **Editorial**: Sobre Laucha, Habla Basura y el muestrario.
