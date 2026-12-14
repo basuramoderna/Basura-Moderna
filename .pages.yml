@@ -1,16 +1,28 @@
-# Configuración del panel de edición (Pages CMS: https://app.pagescms.org)
-# Define qué archivos se pueden editar desde el panel y con qué formularios.
-# Las personas invitadas como colaboradoras NO pueden cambiar este archivo.
+# ==========================================================================
+# Panel de edición del sitio (Pages CMS: https://app.pagescms.org)
+#
+# Este archivo arma los formularios del panel: qué se puede editar y cómo.
+# Las personas invitadas como colaboradoras NO pueden cambiarlo.
+#
+# Reglas para quien lo mantenga:
+# - Las secciones van en el mismo orden que el menú del sitio
+#   (Inicio/Tocatas → Radio → Editorial → Ajustes).
+# - Dentro de cada formulario, los campos van en el orden en que una persona
+#   los llenaría: primero lo obligatorio, después lo opcional, al final lo interno.
+# - Cada etiqueta dice dónde se ve el dato en el sitio, y si es opcional.
+# - Lo que el sitio genera solo (miniaturas, identificadores) va oculto.
+# - Después de guardar, el sitio tarda unos 2 minutos en actualizarse.
+# ==========================================================================
 
 media:
   - name: afiches
-    label: Afiches
+    label: Afiches e imágenes de Laucha
     input: assets/afiches
     output: assets/afiches
     extensions: [webp, jpg, jpeg, png]
     rename: safe
   - name: fotos
-    label: Fotos de tocatas
+    label: Fotos (de tocatas y de locales)
     input: assets/fotos
     output: assets/fotos
     extensions: [webp, jpg, jpeg, png]
@@ -22,21 +34,25 @@ media:
     extensions: [webp, jpg, jpeg, png]
     rename: safe
   - name: videos
-    label: Videos del banner (zapping)
+    label: Videos de fondo de los banners
     input: assets/videos
     output: assets/videos
     extensions: [mp4, webm]
     rename: safe
   - name: audio
-    label: Audio (demos de Warén FM)
+    label: Audios (demos de Warén FM y voz del DJ)
     input: assets/audio
     output: assets/audio
     extensions: [mp3]
     rename: safe
 
 content:
+
+  # ------------------------------------------------------------------------
+  # 1. TOCATAS: la cartelera del inicio y el archivo de la página Tocatas
+  # ------------------------------------------------------------------------
   - name: tocatas
-    label: Tocatas (cartelera y archivo)
+    label: "1 · Tocatas (cartelera y archivo)"
     type: file
     path: data/tocatas.json
     operations:
@@ -44,15 +60,17 @@ content:
     fields:
       - name: tocatas
         label: Tocatas
-        description: Cada tocata aparece en el archivo. Las que tienen fecha de hoy en adelante aparecen además en la cartelera del inicio. El orden de esta lista no importa; el sitio ordena por fecha.
+        description: "Para sumar una tocata, aprieta «Add an entry» al final de la lista. Las de hoy en adelante salen en la cartelera del inicio; todas salen en el archivo. El orden de la lista no importa: el sitio ordena por fecha. Solo «Nombre», «Fecha», «Ciudad» y «Sala» son obligatorios."
         type: object
         list:
           collapsible:
             collapsed: true
             summary: "{fields.fecha} · {fields.titulo}"
         fields:
+          # -- Lo básico (obligatorio) --
           - name: titulo
             label: Nombre de la tocata
+            description: Tal como aparece en el afiche.
             type: string
             required: true
           - name: fecha
@@ -62,25 +80,96 @@ content:
             options:
               format: yyyy-MM-dd
           - name: hora
-            label: Hora (por ejemplo 21:00)
+            label: Hora (opcional)
+            description: Escríbela así, 21:00.
             type: string
             pattern:
               regex: '^$|^([01][0-9]|2[0-3]):[0-5][0-9]$'
               message: Escribe la hora como 21:00, o déjala vacía.
+          - name: sala
+            label: Sala o local
+            description: Escríbelo igual que en «3 · Salas del mapa», así la tocata aparece en su punto del mapa.
+            type: string
+            required: true
           - name: ciudad
             label: Ciudad
             type: string
             required: true
-          - name: sala
-            label: Sala o recinto
-            type: string
-            required: true
           - name: direccion
-            label: Dirección
+            label: Dirección (opcional)
             type: string
+          # -- El cartel --
+          - name: bandas
+            label: Bandas del cartel
+            description: Una banda por casilla, en el orden del afiche. Cada nombre se convierte solo en una ficha de artista.
+            type: string
+            list: true
+          - name: entrada
+            label: Enlace para comprar entradas (opcional)
+            description: Pega el link completo de la ticketera (empieza con https://). Si lo dejas vacío, la cartelera muestra «Entradas por anunciar». El botón desaparece solo al día siguiente de la tocata.
+            type: string
+            pattern:
+              regex: '^$|^https?://.+'
+              message: El enlace debe empezar con https://
+          # -- El afiche --
+          - name: afiche
+            label: Afiche
+            description: Súbelo en WEBP o JPG, idealmente de menos de 1 MB. La miniatura y la versión mediana se hacen solas al guardar.
+            type: image
+            options:
+              media: afiches
+          - name: alt
+            label: Qué se ve en el afiche (para personas ciegas)
+            description: Una frase que describa la imagen, por ejemplo «Rata roja tocando guitarra sobre un cerro».
+            type: string
+          - name: afichista
+            label: Quién hizo el afiche (opcional)
+            description: Escribe el nombre igual que en su ficha de artista, así salen sus redes. Si son varias personas, sepáralas con comas o con «y». Déjalo vacío si no se sabe.
+            type: string
+          - name: adicionales
+            label: Más imágenes del afiche (opcional)
+            description: Afiche de la gira, versiones alternativas… Se apilan detrás del afiche principal y en la ficha un botón las va pasando.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.titulo}"
+            fields:
+              - name: src
+                label: Imagen
+                type: image
+                options:
+                  media: afiches
+              - name: titulo
+                label: Qué es (por ejemplo «Afiche de la gira»)
+                type: string
+              - name: alt
+                label: Qué se ve en la imagen (para personas ciegas)
+                type: string
+              - name: medio
+                label: Versión mediana (interna)
+                type: image
+                hidden: true
+                options:
+                  media: afiches
+              - name: mini
+                label: Miniatura (interna)
+                type: image
+                hidden: true
+                options:
+                  media: afiches
+          # -- Los textos de la ficha --
+          - name: descripcion
+            label: Descripción (opcional)
+            description: "Qué fue la tocata, de forma objetiva. Sale en la ficha antes del cartel. Escribe [[así]] para que un nombre salga en la letra pixelada verde."
+            type: text
+          - name: nota
+            label: Nota de archivo (opcional)
+            description: Comentarios personales del colectivo sobre la fecha. Si queda vacía, la ficha dice «Aún no hay notas sobre esta fecha».
+            type: text
           - name: organiza
-            label: Organiza
-            description: Una casilla por organización. El enlace es opcional. Si lo dejas vacío, la ficha muestra «Basura Moderna».
+            label: Quién organiza (opcional)
+            description: Una casilla por organización. Si lo dejas vacío, la ficha dice «Basura Moderna».
             type: object
             list:
               collapsible:
@@ -97,8 +186,8 @@ content:
                   regex: '^$|^https?://.+'
                   message: El enlace debe empezar con https://
           - name: colabora
-            label: Colabora
-            description: Una casilla por colaboración. El enlace es opcional.
+            label: Quién colabora (opcional)
+            description: Una casilla por colaboración.
             type: object
             list:
               collapsible:
@@ -114,108 +203,10 @@ content:
                 pattern:
                   regex: '^$|^https?://.+'
                   message: El enlace debe empezar con https://
-          - name: descripcion
-            label: Descripción
-            description: Explicación objetiva de la tocata. Aparece en la ficha antes de la lista de bandas.
-            type: text
-          - name: bandas
-            label: Bandas del cartel
-            description: Una banda por casilla, en el orden del afiche.
-            type: string
-            list: true
-          - name: entrada
-            label: Enlace para comprar entradas
-            description: Pega el link completo de la ticketera (empieza con https://). El botón desaparece solo al día siguiente de la tocata.
-            type: string
-            pattern:
-              regex: '^$|^https?://.+'
-              message: El enlace debe empezar con https://
-          - name: afiche
-            label: Afiche
-            description: Sube el afiche en WEBP o JPG, idealmente de menos de 1 MB.
-            type: image
-            options:
-              media: afiches
-          - name: mini
-            label: Miniatura del afiche (se hace sola)
-            description: Versión chica del afiche (360 px). Si la dejas vacía, el sitio la crea solo al guardar.
-            type: image
-            options:
-              media: afiches
-          - name: medio
-            label: Versión mediana del afiche (se hace sola)
-            description: La que se ve en la ficha (1040 px de ancho). Si la dejas vacía, el sitio la crea solo al guardar.
-            type: image
-            options:
-              media: afiches
-          - name: alt
-            label: Descripción del afiche para personas ciegas
-            description: Qué se ve en el afiche, en una frase.
-            type: string
-          - name: adicionales
-            label: Imágenes adicionales (afiche de la gira, versiones alternativas)
-            description: Se apilan detrás del afiche principal como un mazo de cartas; en la ficha, un botón trae la siguiente al frente.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.titulo}"
-            fields:
-              - name: src
-                label: Imagen
-                type: image
-                options:
-                  media: afiches
-              - name: titulo
-                label: Qué es (por ejemplo «Afiche de la gira»)
-                type: string
-              - name: alt
-                label: Qué se ve en la imagen
-                type: string
-              - name: medio
-                label: Versión mediana (opcional)
-                type: image
-                options:
-                  media: afiches
-              - name: mini
-                label: Miniatura (opcional)
-                type: image
-                options:
-                  media: afiches
-          - name: afichista
-            label: Afichista
-            description: Escribe el nombre igual que en su ficha de Artistas (Tocatas → Artistas) para que salgan sus redes. Si son varias personas, sepáralas con comas o «y». Déjalo vacío si no se sabe.
-            type: string
-          - name: nota
-            label: Nota de archivo
-            description: Comentarios personales o adicionales del colectivo sobre la fecha. Si queda vacía, la ficha muestra «Aún no hay notas sobre esta fecha».
-            type: text
-          - name: otrasFechas
-            label: Otras fechas de la gira (opcional)
-            description: Solo para giras con un mismo afiche.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.fecha} · {fields.ciudad}"
-            fields:
-              - name: fecha
-                label: Fecha
-                type: date
-                options:
-                  format: yyyy-MM-dd
-              - name: sala
-                label: Sala
-                type: string
-              - name: ciudad
-                label: Ciudad
-                type: string
-              - name: visibleCartelera
-                label: Mostrar esta fecha en la cartelera del inicio
-                type: boolean
-                default: true
+          # -- Después de la tocata --
           - name: fotos
-            label: Registro fotográfico
+            label: Fotos de la tocata (opcional)
+            description: Salen en la ficha como «Registro fotográfico». Quien sacó la foto también tiene su ficha de artista.
             type: object
             list:
               collapsible:
@@ -231,25 +222,66 @@ content:
                 label: Quién tomó la foto
                 type: string
               - name: alt
-                label: Qué se ve en la foto
+                label: Qué se ve en la foto (para personas ciegas)
                 type: string
+          # -- Casos especiales --
+          - name: otrasFechas
+            label: Otras fechas de la gira (opcional)
+            description: Solo para giras que usan un mismo afiche. Cada fecha sale aparte en la cartelera.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.fecha} · {fields.ciudad}"
+            fields:
+              - name: fecha
+                label: Fecha
+                type: date
+                options:
+                  format: yyyy-MM-dd
+              - name: sala
+                label: Sala o local
+                type: string
+              - name: ciudad
+                label: Ciudad
+                type: string
+              - name: visibleCartelera
+                label: Mostrar esta fecha en la cartelera del inicio
+                type: boolean
+                default: true
           - name: visibleCartelera
             label: Mostrar en la cartelera del inicio
+            description: Desmárcalo para que una fecha próxima salga solo en el archivo.
             type: boolean
             default: true
           - name: simulada
-            label: Tocata simulada (solo cartelera)
-            description: Para probar la cartelera mientras no hay una fecha real. No aparece en el archivo ni tiene ficha.
+            label: Tocata de prueba
+            description: Solo para probar cómo se ve la cartelera. No aparece en el archivo ni tiene ficha. Bórrala cuando haya una fecha real.
             type: boolean
             default: false
+          # -- Interno: lo llena el sitio solo --
+          - name: mini
+            label: Miniatura del afiche (se hace sola)
+            type: image
+            hidden: true
+            options:
+              media: afiches
+          - name: medio
+            label: Versión mediana del afiche (se hace sola)
+            type: image
+            hidden: true
+            options:
+              media: afiches
           - name: id
-            label: Identificador interno
-            description: Se completa solo. No lo cambies, porque es parte del enlace de la ficha.
+            label: Identificador interno (se hace solo)
             type: string
             hidden: true
 
+  # ------------------------------------------------------------------------
+  # 2. ARTISTAS: las fichas de artista (página Tocatas → Artistas)
+  # ------------------------------------------------------------------------
   - name: artistas
-    label: Artistas
+    label: "2 · Artistas (fichas)"
     type: file
     path: data/artistas.json
     operations:
@@ -257,7 +289,7 @@ content:
     fields:
       - name: artistas
         label: Artistas
-        description: Todo nombre que aparece en un cartel, como afichista o como fotógrafx ya tiene ficha automática. Aquí se suma lo que no sale del archivo.
+        description: "No hace falta crear una ficha para cada banda: todo nombre que aparece en un cartel, como afichista o como fotógrafx ya tiene ficha automática. Aquí solo se suma lo que no sale de las tocatas: de dónde son, sus redes, sus discos. Para completar una ficha, crea una entrada con el nombre escrito exactamente igual que en los carteles."
         type: object
         list:
           collapsible:
@@ -265,37 +297,39 @@ content:
             summary: "{fields.nombre}"
         fields:
           - name: nombre
-            label: Nombre como aparece en carteles y créditos
+            label: Nombre
+            description: Escrito exactamente igual que en los carteles y créditos.
             type: string
             required: true
-          - name: id
-            label: Identificador del enlace (no tocar)
-            type: string
           - name: tipo
-            label: Tipo
+            label: Qué hace
             type: select
             options:
-              values: [musical, visual]
-          - name: alias
-            label: Otros nombres con que aparece
-            type: string
-            list: true
-          - name: ciudad
-            label: Ciudad de procedencia
-            type: string
+              values:
+                - value: musical
+                  label: Música (banda, solista, DJ)
+                - value: visual
+                  label: Artes visuales (afiches, fotos)
           - name: region
-            label: Región de procedencia (agrupa el cartel de artistas)
+            label: Región de procedencia
+            description: Agrupa el cartel de artistas por región.
             type: select
             options:
               values: ["Región de Arica y Parinacota", "Región de Tarapacá", "Región de Antofagasta", "Región de Atacama", "Región de Coquimbo", "Región de Valparaíso", "Región Metropolitana", "Región de O'Higgins", "Región del Maule", "Región de Ñuble", "Región del Biobío", "Región de La Araucanía", "Región de Los Ríos", "Región de Los Lagos", "Región de Aysén", "Región de Magallanes", "Fuera de Chile"]
+          - name: ciudad
+            label: Ciudad de procedencia (opcional)
+            type: string
           - name: descripcion
-            label: Descripción breve
-            description: Usa [[texto]] para la letra pixelada verde.
+            label: Descripción breve (opcional)
+            description: Escribe [[así]] para que una palabra salga en la letra pixelada verde.
             type: text
           - name: redes
-            label: Redes
+            label: Redes (opcional)
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.red}"
             fields:
               - name: red
                 label: Nombre de la red (Instagram, Bandcamp, Spotify…)
@@ -307,9 +341,12 @@ content:
                   regex: '^https?://.+'
                   message: El enlace debe empezar con https://
           - name: discografia
-            label: Discografía
+            label: Discos (opcional, solo para música)
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.anio} · {fields.titulo}"
             fields:
               - name: titulo
                 label: Título del disco
@@ -317,12 +354,30 @@ content:
               - name: anio
                 label: Año
                 type: string
+                pattern:
+                  regex: '^$|^[0-9]{4}$'
+                  message: Escribe el año con cuatro números, por ejemplo 2024.
               - name: url
-                label: Enlace para escucharlo
+                label: Enlace para escucharlo (opcional)
                 type: string
+                pattern:
+                  regex: '^$|^https?://.+'
+                  message: El enlace debe empezar con https://
+          - name: alias
+            label: Otros nombres con que aparece (opcional)
+            description: Si en algún cartel salió escrito distinto (por ejemplo «Los Flores»), anótalo aquí para que todo se junte en una sola ficha.
+            type: string
+            list: true
+          - name: id
+            label: Identificador del enlace (se hace solo)
+            type: string
+            hidden: true
 
+  # ------------------------------------------------------------------------
+  # 3. SALAS: los locales del mapa del circuito (página Tocatas)
+  # ------------------------------------------------------------------------
   - name: salas
-    label: Salas (mapa del circuito)
+    label: "3 · Salas del mapa"
     type: file
     path: data/salas.json
     operations:
@@ -330,12 +385,12 @@ content:
     fields:
       - name: salas
         label: Salas
-        description: El nombre y la ciudad deben ser iguales a los de las tocatas. Para sacar las coordenadas, haz clic derecho sobre el lugar en Google Maps y copia los dos números.
+        description: El nombre y la ciudad tienen que ser iguales a los que usas en las tocatas, así el mapa las junta.
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{fields.nombre} · {fields.ciudad}"
+            summary: "{fields.sigla} · {fields.nombre} · {fields.ciudad}"
         fields:
           - name: nombre
             label: Nombre de la sala
@@ -346,26 +401,33 @@ content:
             type: string
             required: true
           - name: sigla
-            label: Sigla de tres letras que se ve en el mapa
+            label: Sigla que se ve en el mapa
+            description: Tres letras en mayúscula, por ejemplo VGN.
             type: string
-          - name: globo
-            label: Hacia dónde sale el cuadrito en el mapa (solo si tapa a otro local; si no, se calcula solo)
-            type: select
-            options:
-              values: ["ne", "no", "se", "so"]
-          - name: lugar
-            label: Local (solo si varias salas comparten local, como Café y Teatro Journal)
-            type: string
+            pattern:
+              regex: '^$|^[A-ZÑ]{3}$'
+              message: Usa tres letras en mayúscula, por ejemplo VGN.
+          - name: lat
+            label: Latitud (el primer número, por ejemplo -33.0447)
+            description: En Google Maps, haz clic derecho sobre el local y aprieta los dos números que aparecen arriba para copiarlos. El primero va aquí.
+            type: number
+          - name: lng
+            label: Longitud (el segundo número, por ejemplo -71.6246)
+            type: number
           - name: direccion
-            label: Dirección
+            label: Dirección (opcional)
             type: string
           - name: descripcion
-            label: Descripción del local
+            label: Descripción del local (opcional)
             type: text
           - name: fotos
-            label: Fotos del local (si no hay, el panel muestra los afiches de sus tocatas)
+            label: Fotos del local (opcional)
+            description: Si no hay, el mapa muestra los afiches de las tocatas que se hicieron ahí.
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.alt}"
             fields:
               - name: src
                 label: Foto
@@ -373,32 +435,44 @@ content:
                 options:
                   media: fotos
               - name: alt
-                label: Qué se ve en la foto
+                label: Qué se ve en la foto (para personas ciegas)
                 type: string
-          - name: lat
-            label: Latitud (ej. -33.0447)
-            type: number
-          - name: lng
-            label: Longitud (ej. -71.6246)
-            type: number
+          - name: lugar
+            label: Local que comparte con otras salas (opcional)
+            description: Solo si varias salas están en un mismo edificio, como el Café y el Teatro Journal. Escribe el mismo nombre en todas.
+            type: string
+          - name: globo
+            label: Hacia dónde sale la sigla (opcional)
+            description: Solo si la sigla tapa a otro local. Si lo dejas vacío, el mapa lo decide solo.
+            type: select
+            options:
+              values:
+                - value: ne
+                  label: Arriba a la derecha
+                - value: "no"
+                  label: Arriba a la izquierda
+                - value: se
+                  label: Abajo a la derecha
+                - value: so
+                  label: Abajo a la izquierda
           - name: verificada
-            label: Ubicación revisada en el mapa
+            label: Ya revisé que la ubicación está bien en el mapa
             type: boolean
             default: false
 
+  # ------------------------------------------------------------------------
+  # 4. WARÉN FM: la página Radio
+  # ------------------------------------------------------------------------
   - name: radio
-    label: Warén FM
+    label: "4 · Radio (Warén FM)"
     type: file
     path: data/radio.json
     operations:
       delete: false
     fields:
-      - name: canal
-        label: Canal de YouTube
-        type: string
       - name: programas
-        label: Programas
-        description: El primero de la lista es el que suena al entrar. Con dos o más aparece un selector.
+        label: Frecuencia modulada (el reproductor)
+        description: El primer programa de la lista es el que suena al entrar. Con dos o más aparece un selector.
         type: object
         list:
           collapsible:
@@ -416,30 +490,35 @@ content:
             label: Descripción
             type: text
           - name: audio
-            label: Demo en MP3 (corta, para escuchar en la página)
+            label: Demo en MP3 (corta, se escucha en la página)
             type: file
             options:
               media: audio
           - name: descarga
-            label: Enlace de descarga del programa completo (MediaFire u otro)
+            label: Enlace para descargar el programa completo (opcional)
+            description: Súbelo a MediaFire o similar y pega aquí el enlace. Guarden siempre una copia propia.
             type: string
             pattern:
               regex: '^$|^https?://.+'
               message: El enlace debe empezar con https://
           - name: cortes
-            label: Cortes del programa
+            label: Cortes del programa (opcional)
+            description: Las partes del programa. Se pueden apretar para saltar a cada una.
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.segundo} s · {fields.titulo}"
             fields:
               - name: segundo
-                label: Segundo en que empieza
+                label: Segundo en que empieza (por ejemplo 90 para el minuto 1:30)
                 type: number
               - name: titulo
                 label: Título del corte
                 type: string
       - name: transmisiones
-        label: Transmisiones oficiales
-        description: Programas completos para descargar gratis desde un sitio externo (MediaFire u otro). Si la lista está vacía, la caja avisa que se publicarán ahí.
+        label: Transmisiones oficiales (programas para descargar)
+        description: Programas completos para descargar gratis desde otro sitio (MediaFire u otro). Si la lista está vacía, la caja avisa que todavía no hay.
         type: object
         list:
           collapsible:
@@ -459,58 +538,40 @@ content:
               regex: '^$|^https?://.+'
               message: El enlace debe empezar con https://
       - name: xm
-        label: Warén XM (videos especiales)
+        label: Warén XM (videos especiales de YouTube)
+        description: Cada video es un canal de la tele. El canal «Estática de protesta» se agrega solo al final.
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{fields.url}"
+            summary: "{fields.titulo} · {fields.url}"
         fields:
+          - name: url
+            label: Enlace de YouTube
+            type: string
+            pattern:
+              regex: '^$|^https?://(www\.|m\.)?(youtube\.com|youtu\.be)/.+'
+              message: Pega un enlace de YouTube (empieza con https://www.youtube.com o https://youtu.be).
           - name: titulo
             label: Título (opcional)
             type: string
           - name: credito
             label: Crédito (opcional)
             type: string
-          - name: url
-            label: Enlace de YouTube
-            type: string
       - name: estatica
         label: Warén XM · canal «Estática de protesta»
-        description: Un canal de pura estática que siempre está al final del dial de Warén XM.
+        description: Un canal de pura estática que siempre está al final de la tele de Warén XM.
         type: object
         fields:
           - name: titulo
             label: Nombre del canal
             type: string
           - name: texto
-            label: Texto sobre la estática
+            label: Texto que se ve sobre la estática
             type: text
-      - name: codec
-        label: Cabina del DJ (codec)
-        description: El DJ contesta con un saludo, la pista de un logro que le falte a quien llama y una despedida, elegidos al azar.
-        type: object
-        fields:
-          - name: nombre
-            label: Nombre del DJ
-            type: string
-          - name: saludos
-            label: Saludos
-            type: string
-            list: true
-          - name: despedidas
-            label: Despedidas
-            type: string
-            list: true
-          - name: voz
-            label: Audio de la voz (opcional, MP3)
-            description: Suena al empezar la llamada. Si queda vacío, la llamada es solo texto.
-            type: file
-            options:
-              media: audio
       - name: rotacion
-        label: En rotación
-        description: Para cambiar la música de la semana basta con editar estos temas. Lo mínimo es canción, banda y link de YouTube (de ahí sale la imagen y el reproductor). La portada propia y los botones de otras plataformas son opcionales.
+        label: En rotación (la música de la semana)
+        description: "Para cambiar la música de la semana basta con editar estos temas. Lo mínimo es canción, banda y un enlace (YouTube o, en «Dónde escucharlo», Spotify o Bandcamp)."
         type: object
         list:
           collapsible:
@@ -526,20 +587,20 @@ content:
           - name: ciudad
             label: Ciudad (sale como «Desde …»)
             type: string
-          - name: portada
-            label: Portada del tema
-            description: Opcional. Imagen cuadrada (idealmente 600 × 600 px). Si la dejas vacía, se usa la imagen del video de YouTube.
-            type: image
-            options:
-              media: rotacion
           - name: youtube
-            label: Enlace de YouTube (se reproduce en la página)
+            label: Enlace de YouTube (opcional, se reproduce en la página)
             type: string
+            pattern:
+              regex: '^$|^https?://(www\.|m\.)?(youtube\.com|youtu\.be)/.+'
+              message: Pega un enlace de YouTube (empieza con https://www.youtube.com o https://youtu.be).
           - name: enlaces
             label: Dónde escucharlo
-            description: Un botón por plataforma (Spotify, Bandcamp, SoundCloud, Apple Music, etc.).
+            description: Un botón por plataforma (Spotify, Bandcamp, SoundCloud…).
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.plataforma}"
             fields:
               - name: plataforma
                 label: Plataforma (texto del botón)
@@ -547,50 +608,97 @@ content:
               - name: url
                 label: Enlace
                 type: string
+                pattern:
+                  regex: '^$|^https?://.+'
+                  message: El enlace debe empezar con https://
+          - name: portada
+            label: Portada del tema (opcional)
+            description: Imagen cuadrada (idealmente 600 × 600 px). Si la dejas vacía, se usa la imagen del video de YouTube.
+            type: image
+            options:
+              media: rotacion
           - name: tocata
-            label: Tocata relacionada
-            description: Copia lo que va después de «id=» en el enlace de la ficha de la tocata.
+            label: Tocata donde tocaron (opcional)
+            description: Abre la ficha de la tocata en el sitio, copia lo que sale después de «id=» en la barra de direcciones y pégalo aquí. Por ejemplo 2026-09-05-festival-basura.
             type: string
       - name: videos
-        label: Videoteca
+        label: Videoteca (videos de amigxs)
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{fields.url}"
+            summary: "{fields.titulo} · {fields.url}"
         fields:
+          - name: url
+            label: Enlace de YouTube
+            type: string
+            pattern:
+              regex: '^$|^https?://(www\.|m\.)?(youtube\.com|youtu\.be)/.+'
+              message: Pega un enlace de YouTube (empieza con https://www.youtube.com o https://youtu.be).
           - name: titulo
             label: Título (opcional)
             type: string
           - name: credito
             label: Crédito (opcional)
             type: string
-          - name: url
-            label: Enlace de YouTube
+      - name: codec
+        label: La cabina (DJ Toloza Homo Chan)
+        description: Al llamar, el DJ contesta con un saludo, la pista de una medalla que le falte a quien llama y una despedida, elegidos al azar.
+        type: object
+        fields:
+          - name: nombre
+            label: Nombre del DJ
             type: string
+          - name: saludos
+            label: Saludos (uno por casilla)
+            type: string
+            list: true
+          - name: despedidas
+            label: Despedidas (una por casilla)
+            type: string
+            list: true
+          - name: voz
+            label: Audio de la voz (opcional, MP3)
+            description: Suena al empezar la llamada. Si queda vacío, la llamada es solo texto.
+            type: file
+            options:
+              media: audio
+      - name: canal
+        label: Canal de YouTube del colectivo
+        description: El botón «YouTube» de la Videoteca lleva aquí.
+        type: string
+        pattern:
+          regex: '^$|^https?://.+'
+          message: El enlace debe empezar con https://
 
+  # ------------------------------------------------------------------------
+  # 5. EDITORIAL LAUCHA: la página Editorial
+  # ------------------------------------------------------------------------
   - name: editorial
-    label: Editorial Laucha
+    label: "5 · Editorial (Laucha)"
     type: file
     path: data/editorial.json
     operations:
       delete: false
     fields:
       - name: sobre
-        label: Sobre Laucha
+        label: Sobre Laucha (lo primero de la página)
         type: object
         fields:
           - name: titulo
             label: Título
             type: string
           - name: parrafos
-            label: Párrafos
+            label: Párrafos (uno por casilla)
             type: text
             list: true
           - name: imagenes
             label: Imágenes que se van alternando (5 o 6)
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.alt}"
             fields:
               - name: src
                 label: Imagen
@@ -598,67 +706,29 @@ content:
                 options:
                   media: afiches
               - name: alt
-                label: Qué se ve en la imagen
-                type: string
-      - name: ejemplo
-        label: Fanzine de ejemplo
-        type: object
-        fields:
-          - name: titulo
-            label: Título
-            type: string
-          - name: tipo
-            label: Tipo
-            type: string
-          - name: nota
-            label: Descripción
-            type: text
-          - name: disponibilidad
-            label: Disponibilidad
-            type: string
-          - name: paginas
-            label: Páginas (portada, seis páginas y contraportada)
-            type: object
-            list: true
-            fields:
-              - name: portada
-                label: Es portada o contraportada
-                type: boolean
-              - name: contraportada
-                label: Es la contraportada
-                type: boolean
-              - name: titulo
-                label: Título de la página
-                type: string
-              - name: imagen
-                label: Imagen
-                type: image
-                options:
-                  media: afiches
-              - name: alt
-                label: Qué se ve en la imagen
-                type: string
-              - name: pie
-                label: Pie de página
+                label: Qué se ve en la imagen (para personas ciegas)
                 type: string
       - name: hablaBasura
-        label: Habla Basura
+        label: Habla Basura (textos de amigxs)
         type: object
         fields:
           - name: intro
-            label: Texto de presentación (párrafos)
+            label: Texto de presentación (un párrafo por casilla)
             type: text
             list: true
           - name: formulario
-            label: Enlace del formulario para mandar textos
+            label: Enlace del formulario para mandar textos (Google Forms)
             type: string
+            pattern:
+              regex: '^$|^https?://.+'
+              message: El enlace debe empezar con https://
           - name: textos
             label: Textos publicados
             type: object
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.titulo}"
+                summary: "{fields.fecha} · {fields.titulo}"
             fields:
               - name: titulo
                 label: Título
@@ -669,14 +739,62 @@ content:
               - name: fecha
                 label: Fecha de publicación
                 type: date
+                options:
+                  format: yyyy-MM-dd
               - name: cuerpo
-                label: Texto completo (separa los párrafos con una línea en blanco)
+                label: Texto completo
+                description: Separa los párrafos con una línea en blanco.
                 type: text
+      - name: ejemplo
+        label: Fanzine de ejemplo (muestrario mientras no haya publicaciones reales)
+        type: object
+        fields:
+          - name: titulo
+            label: Título
+            type: string
+          - name: tipo
+            label: Tipo (fanzine, afiche, libro…)
+            type: string
+          - name: nota
+            label: Descripción
+            type: text
+          - name: disponibilidad
+            label: Disponibilidad (por ejemplo «Ejemplar de muestra»)
+            type: string
+          - name: paginas
+            label: Páginas, en orden (portada, seis páginas y contraportada)
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.titulo}"
+            fields:
+              - name: titulo
+                label: Título de la página
+                type: string
+              - name: imagen
+                label: Imagen
+                type: image
+                options:
+                  media: afiches
+              - name: alt
+                label: Qué se ve en la imagen (para personas ciegas)
+                type: string
+              - name: pie
+                label: Pie de página (opcional)
+                type: string
+              - name: portada
+                label: Es una tapa (portada o contraportada)
+                type: boolean
+              - name: contraportada
+                label: Es la tapa de atrás (contraportada)
+                type: boolean
       - name: mostrar
-        label: Mostrar el catálogo de publicaciones reales («Sobre la mesa»)
+        label: Mostrar las publicaciones reales en el muestrario
+        description: Márcalo cuando haya al menos una publicación real abajo. Mientras esté desmarcado, el muestrario muestra el fanzine de ejemplo.
         type: boolean
       - name: publicaciones
-        label: Publicaciones reales
+        label: Publicaciones reales (muestrario)
         type: object
         list:
           collapsible:
@@ -693,22 +811,16 @@ content:
             label: Descripción
             type: text
           - name: disponibilidad
-            label: Disponibilidad
-            type: string
-          - name: video
-            label: Video del ejemplar (ruta de un MP4 propio, opcional)
+            label: Disponibilidad (por ejemplo «Agotado» o «En venta en tocatas»)
             type: string
           - name: paginas
-            label: Páginas
+            label: Páginas, en orden
             type: object
-            list: true
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.titulo}"
             fields:
-              - name: portada
-                label: Es portada o contraportada
-                type: boolean
-              - name: contraportada
-                label: Es la contraportada
-                type: boolean
               - name: titulo
                 label: Título de la página
                 type: string
@@ -718,35 +830,46 @@ content:
                 options:
                   media: afiches
               - name: alt
-                label: Qué se ve en la imagen
+                label: Qué se ve en la imagen (para personas ciegas)
                 type: string
               - name: pie
-                label: Pie de página
+                label: Pie de página (opcional)
                 type: string
+              - name: portada
+                label: Es una tapa (portada o contraportada)
+                type: boolean
+              - name: contraportada
+                label: Es la tapa de atrás (contraportada)
+                type: boolean
+          - name: video
+            label: Video del ejemplar (opcional, para quien programa)
+            description: Ruta de un MP4 propio dentro del sitio, por ejemplo assets/videos/fanzine.mp4.
+            type: string
 
+  # ------------------------------------------------------------------------
+  # 6. AJUSTES: lo que se ve en todas las páginas
+  # ------------------------------------------------------------------------
   - name: sitio
-    label: Ajustes del sitio
+    label: "6 · Ajustes generales"
     type: file
     path: data/sitio.json
     operations:
       delete: false
     fields:
-      - name: version
-        label: Versión del sitio (no tocar)
-        description: La cambia quien programa. Sirve para que los navegadores no se queden con archivos viejos.
-        type: string
-        hidden: true
       - name: limiteCartelera
-        label: Cantidad de fechas en la cartelera del inicio (de 1 a 5)
+        label: Cuántas fechas muestra la cartelera del inicio (de 1 a 5)
         type: number
+        options:
+          min: 1
+          max: 5
       - name: marquesina
-        label: Frases de la marquesina
+        label: Frases de la cinta que corre bajo los banners (una por casilla)
         description: En el inicio se suma sola la próxima tocata. Escribe ~~así~~ para que una palabra salga tachada.
         type: string
         list: true
       - name: canales
-        label: Canales del banner (zapping)
-        description: Videos cortos de fondo para los banners. Cada uno se ve 2,5 segundos y entre uno y otro hay un segundo de estática. Si la lista queda vacía, solo se ve estática. Usen material propio o con permiso.
+        label: Videos de fondo de los banners (opcional)
+        description: Cada uno se ve 2,5 segundos, con un segundo de estática entre uno y otro. Si la lista queda vacía, solo se ve estática. Usen material propio o con permiso.
         type: object
         list:
           collapsible:
@@ -754,11 +877,17 @@ content:
             summary: "{fields.video}"
         fields:
           - name: video
-            label: Video (MP4, sin sonido, idealmente menos de 1,5 MB)
+            label: Video (MP4, sin sonido, idealmente de menos de 1,5 MB)
             type: file
             options:
               media: videos
           - name: desde
             label: Segundo desde el que se reproduce
-            description: Para elegir qué parte del video se ve. Déjalo en 0 para empezar desde el inicio.
+            description: Para elegir qué parte del video se ve. Déjalo en 0 para empezar desde el principio.
             type: number
+            options:
+              min: 0
+      - name: version
+        label: Versión del sitio (interna)
+        type: string
+        hidden: true

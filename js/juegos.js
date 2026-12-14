@@ -1,6 +1,6 @@
 // ==========================================================================
 // JUEGOS — versión 8.1
-// Sin señal: si se cae internet mientras se navega, aparece SIN_SEÑAL.EXE con un
+// Sin señal: si se cae internet mientras se navega, aparece sin_señal.exe con un
 // minijuego: la rata corre por el cerro y salta bolsas de basura. Espacio, flecha
 // arriba, Enter o un toque para saltar. Funciona sin conexión porque no descarga nada:
 // todo se dibuja con código. El mejor puntaje se anota en la memory card.
@@ -17,7 +17,7 @@
     ventana.setAttribute("aria-label", "Sin señal");
     ventana.setAttribute("aria-modal", "true");
     const barra = nodo("div", "ventana-barra");
-    barra.append(nodo("span", "", "SIN_SEÑAL.EXE"));
+    barra.append(nodo("span", "", "sin_señal.exe"));
     const cuerpo = nodo("div", "ventana-cuerpo");
     const aviso = nodo("p", "", "Se cortó internet. Mientras vuelve la señal, ayuda a la rata a cruzar el cerro: salta con espacio o tocando la pantalla.");
     aviso.setAttribute("aria-live", "polite");
