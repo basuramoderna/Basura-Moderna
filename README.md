@@ -15,7 +15,7 @@ Desde la 3.1 el contenido vive en archivos de datos (`data/`). Los navegadores n
 1. Sube los cambios al repositorio (rama `main`).
 2. En GitHub, entra al repositorio → **Settings → Pages**.
 3. En **Source** elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
-4. En uno o dos minutos el sitio queda en `https://basuramoderna.github.io/Basura-Moderna/`.
+4. En uno o dos minutos el sitio queda en `https://basuramoderna.cl/` (antes `basuramoderna.github.io/Basura-Moderna/`, que ahora redirige ahí).
 
 Cada cambio que se guarda en `main` (desde VS Code o desde el panel) se publica solo, en aproximadamente un minuto.
 
@@ -89,7 +89,7 @@ En tu computador: `python3 herramientas/construir.py --sin-red` (sin internet ha
 
 ## Cartelera suscribible
 
-`https://basuramoderna.github.io/Basura-Moderna/cartelera.ics` se puede **suscribir** (no importar) desde Google Calendar («Otros calendarios → Desde URL»), Apple Calendar u Outlook. Así las fechas nuevas aparecen solas en el calendario de cada persona.
+`https://basuramoderna.cl/cartelera.ics` se puede **suscribir** (no importar) desde Google Calendar («Otros calendarios → Desde URL»), Apple Calendar u Outlook. Así las fechas nuevas aparecen solas en el calendario de cada persona.
 
 ## Frecuencias impresas
 
@@ -218,14 +218,12 @@ Los carruseles de fotos se detienen al pasar el mouse por encima; en el celular,
 
 Hasta 760 px la barra de sistema queda pegada arriba (BM//OS, hora y una lupa que abre el buscador), el menú baja al borde inferior en cuatro casilleros y la barra de anclas aparece bajo la barra de sistema con nombres cortos (MAPA · ARCHIVO · ARTISTAS). El archivo abre solo el año en curso. Entre 761 y 1000 px el buscador sube a una fila propia en la barra de sistema.
 
-## Cuando estrenen dominio propio
+## Dominio propio: basuramoderna.cl
 
-1. Compren el dominio (por ejemplo en nic.cl) y en **Settings → Pages → Custom domain** escriban `basuramoderna.cl`. GitHub crea el archivo `CNAME`.
-2. Configuren el DNS del dominio según la guía de GitHub Pages y activen **Enforce HTTPS**.
-3. Borren la línea `<meta name="robots" content="noindex">` de cada `.html`. Está ahí para que Google no indexe la dirección provisional.
-4. Cambien `https://basuramoderna.github.io/Basura-Moderna/` por `https://basuramoderna.cl/` en las etiquetas `og:image` de cada `.html`.
-
-El panel sigue funcionando igual con dominio propio, porque edita el repositorio y no la dirección.
+- El dominio se compró en **NIC Chile** (nic.cl), a nombre del colectivo. **Hay que renovarlo cada año** (o pagar varios años): si vence, se puede perder.
+- El DNS está en **Cloudflare** (plan gratis), con los servidores `jonah.ns.cloudflare.com` y `mira.ns.cloudflare.com` anotados en NIC Chile. Registros: cuatro **A** para `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) y un **CNAME** `www` → `basuramoderna.github.io`, todos en **DNS only** (nube gris): Cloudflare solo dice dónde está el sitio y no ve las visitas. No los pasen a «Proxied» (nube naranja), aunque Cloudflare lo sugiera.
+- En GitHub: **Settings → Pages → Custom domain** = `basuramoderna.cl`, con **Enforce HTTPS** marcado. El archivo `CNAME` del repositorio guarda ese dato; no lo borren.
+- La dirección vieja (basuramoderna.github.io/Basura-Moderna) redirige sola a la nueva.
 
 ## Fuentes y licencias
 

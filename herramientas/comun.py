@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-SITIO = "https://basuramoderna.github.io/Basura-Moderna/"
+SITIO = "https://basuramoderna.cl/"
 
 
 def leer_json(ruta):
