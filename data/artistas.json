@@ -75,12 +75,36 @@
       "nombre": "Alondra Noctvrna",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/alondranoctvrna/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/7npbsKFbHVlRPcn0xbnP6P?si=uDO-b7FpT9-uMxhDrXR6EA"
+        },
+        {
+          "red": "Bandcamp",
+          "url": "https://alondranoctvrna.bandcamp.com/"
+        }
+      ],
       "id": "alondra-noctvrna"
     },
     {
       "nombre": "Amoracrema",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/amoracrema/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/1X4n6gCbpzvZd1t5kM7770?si=DMfvVk5ITE2AyK62tNuizg"
+        }
+      ],
       "id": "amoracrema"
     },
     {
@@ -537,6 +561,16 @@
       "nombre": "Girasole",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/girasole.musika/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/0Sox7b9VcqqW34ooDnAj3F?si=qiMhsr7JRzmpIDcV2VTzSA"
+        }
+      ],
       "id": "girasole"
     },
     {
