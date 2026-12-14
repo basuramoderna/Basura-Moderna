@@ -1,4 +1,7 @@
-// Warén FM: una demo en la página; los programas completos se descargan desde enlaces externos.
+// Warén FM (waren-fm.html): el equipo con la demo, las transmisiones oficiales, la cabina del DJ
+// (codec), Warén XM con su canal de estática, En rotación y la Videoteca.
+// YouTube no se carga hasta que alguien aprieta play, y sus imágenes salen de la copia local
+// (assets/espejo/) cuando la construcción automática ya la hizo.
 function minutos(segundos) {
   const s = Math.floor(segundos);
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
@@ -86,7 +89,10 @@ function iniciarRadio(radio, tocatas) {
   } else equipo.replaceChildren(nodo("p", "ticket-vacio", "La próxima emisión se anunciará aquí."));
 
   iniciarTransmisiones(radio.transmisiones || []);
-  iniciarVideos(document.getElementById("xm"), radio.xm || [], { marca: "WARÉN XM", guia: false, rota: true });
+  // Warén XM siempre tiene un canal de pura estática, al final del dial.
+  const estatica = { estatica: true, titulo: radio.estatica?.titulo || "Estática de protesta", texto: radio.estatica?.texto || "" };
+  iniciarVideos(document.getElementById("xm"), [...(radio.xm || []), estatica], { marca: "WARÉN XM", guia: false, rota: true });
+  iniciarCodec(radio.codec || {});
   iniciarRotacion(radio.rotacion || [], tocatas);
   const videoteca = document.getElementById("videoteca");
   iniciarVideos(videoteca, radio.videos || [], { canal: radio.canal });
@@ -98,7 +104,7 @@ function iniciarTransmisiones(lista) {
   if (!caja) return;
   const validas = lista.filter(t => t && t.titulo);
   if (!validas.length) {
-    caja.append(nodo("p", "transmisiones-vacio", "Las transmisiones oficiales se publicarán aquí, para descargar gratis."));
+    caja.append(nodo("p", "transmisiones-vacio", "Sin transmisiones todavía. Cuando salgan, se descargan gratis desde aquí."));
     return;
   }
   const ul = nodo("ul", "transmisiones-lista");
@@ -140,7 +146,7 @@ function videoYoutube(video) {
   boton.type = "button";
   boton.dataset.video = id;
   boton.setAttribute("aria-label", "Reproducir " + (video.titulo || "video") + " (carga YouTube)");
-  const miniatura = imagen("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg", "");
+  const miniatura = imagen(copiaLocal("yt:" + id, "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"), "");
   miniatura.loading = "lazy";
   boton.append(miniatura, nodo("span", "video-play", "▶"));
   boton.addEventListener("click", () => {
@@ -161,6 +167,37 @@ function videoYoutube(video) {
   }
   return tarjeta;
 }
+// Estática de protesta: un canal de pura nieve, con su texto encima. No descarga nada.
+// La tarjeta trae su propio «detener», para apagar la nieve al cambiar de canal.
+function canalDeEstatica(canal) {
+  const tarjeta = nodo("article", "video-tarjeta");
+  const pantalla = nodo("div", "video-pantalla estatica-protesta");
+  const lienzo = nodo("canvas");
+  lienzo.width = 320; lienzo.height = 180;
+  lienzo.setAttribute("aria-hidden", "true");
+  const texto = nodo("p", "estatica-texto");
+  texto.append(nodo("strong", "", canal.titulo));
+  if (canal.texto) texto.append(nodo("span", "", canal.texto));
+  pantalla.append(lienzo, texto);
+  tarjeta.append(pantalla);
+  const ctx = lienzo.getContext("2d", { alpha: false });
+  const nieve = texturasDeRuido(5, 110, 60, 128).map(t => ctx.createPattern(t, "repeat"));
+  let cuadro = 0, pedido = 0, ultimo = 0;
+  const dibujar = () => {
+    ctx.setTransform(1, 0, 0, 1, -Math.random() * 128, -Math.random() * 128);
+    ctx.fillStyle = nieve[cuadro++ % nieve.length];
+    ctx.fillRect(0, 0, lienzo.width + 128, lienzo.height + 128);
+  };
+  const bucle = t => {
+    pedido = requestAnimationFrame(bucle);
+    if (t - ultimo > 60) { ultimo = t; dibujar(); }
+  };
+  dibujar();
+  if (!movimientoReducido.matches) pedido = requestAnimationFrame(bucle);
+  tarjeta.detener = () => cancelAnimationFrame(pedido);
+  return tarjeta;
+}
+
 // Televisor con canales (7.1): una pantalla y la lista de canales al lado. Cada canal es un video;
 // al cambiar de canal hay un golpe de estática y el número de canal aparece en pantalla, como en una tele de verdad.
 // YouTube sigue sin cargarse hasta que alguien aprieta play.
@@ -168,7 +205,7 @@ function videoYoutube(video) {
 // para Warén XM) y canal (enlace al canal de YouTube, como un botón más de la tele).
 function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = true, rota = false, canal = "" } = {}) {
   if (!caja) return;
-  const videos = lista.filter(v => v && v.url);
+  const videos = lista.filter(v => v && (v.url || v.estatica));
   if (!videos.length) { caja.append(nodo("p", "transmisiones-vacio", "Sin señal por ahora.")); return; }
   const numero = i => String(i + 1).padStart(2, "0");
   const nombreDe = v => v.titulo || "Señal sin identificar";
@@ -180,8 +217,8 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   const nieve = nodo("span", "tele-nieve");
   nieve.setAttribute("aria-hidden", "true");
   const panelTele = nodo("div", "tele-panel");
-  const anterior = nodo("button", "tele-boton", "CH ▼");
-  const siguiente = nodo("button", "tele-boton", "CH ▲");
+  const anterior = nodo("button", "boton-sistema tele-boton", "CH ▼");
+  const siguiente = nodo("button", "boton-sistema tele-boton", "CH ▲");
   anterior.type = siguiente.type = "button";
   anterior.setAttribute("aria-label", "Canal anterior");
   siguiente.setAttribute("aria-label", "Canal siguiente");
@@ -189,7 +226,7 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   led.setAttribute("aria-hidden", "true");
   panelTele.append(nodo("span", "tele-marca", marca), led, anterior, siguiente);
   if (urlExterna(canal)) {
-    const youtube = externo("▶ YouTube", canal, "tele-boton tele-youtube");
+    const youtube = externo("▶ YouTube", canal, "boton-sistema tele-boton tele-youtube");
     youtube.setAttribute("aria-label", "Ir al canal de YouTube (se abre en otra pestaña)");
     panelTele.append(youtube);
   }
@@ -226,11 +263,13 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   if (conGuia) tele.append(guia);
   else tele.classList.add("tele-sola");
   caja.append(tele);
-  let actual = -1, esperaNieve = 0, esperaOsd = 0;
+  let actual = -1, esperaNieve = 0, esperaOsd = 0, alAire = null;
   function sintonizar(i, primera = false) {
     actual = (i + videos.length) % videos.length;
     const video = videos[actual];
-    const tarjeta = videoYoutube({ ...video, titulo: video.titulo || "Canal " + numero(actual) });
+    alAire?.detener?.();
+    const tarjeta = video.estatica ? canalDeEstatica(video) : videoYoutube({ ...video, titulo: video.titulo || "Canal " + numero(actual) });
+    alAire = tarjeta;
     const nuevaPantalla = tarjeta.querySelector(".video-pantalla");
     pantalla.replaceChildren(nuevaPantalla, osd, nieve);
     if (trizadura) pantalla.append(trizadura);
@@ -272,14 +311,14 @@ function portadaDeTema(tema) {
   const titulo = (tema.tema || "tema") + (tema.banda ? " de " + tema.banda : "");
   // Sin portada propia, se usa la imagen del video de YouTube (así basta con pegar el link).
   const valido = /^[\w-]{6,}$/.test(id);
-  const origen = tema.portada || (valido ? "https://i.ytimg.com/vi/" + id + "/hq720.jpg" : "");
+  const origen = tema.portada || (valido ? copiaLocal("yt:" + id, "https://i.ytimg.com/vi/" + id + "/hq720.jpg") : "");
   const arte = origen ? imagen(origen, "Portada de " + titulo) : nodo("span", "portada-nota", "♪");
   if (arte.tagName === "IMG") {
     arte.loading = "lazy";
     let intentos = 0;
     arte.addEventListener("error", () => {
       // La imagen grande de YouTube no siempre existe: se prueba la mediana antes de rendirse.
-      if (!tema.portada && valido && intentos++ === 0) { arte.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; return; }
+      if (!tema.portada && valido && intentos++ === 0 && /ytimg/.test(arte.src)) { arte.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; return; }
       // Si nada carga, queda la textura de fotocopia en vez de la imagen rota.
       arte.remove(); caja.classList.add("portada-vacia");
     });
@@ -332,6 +371,179 @@ function iniciarRotacion(lista, tocatas) {
     ficha.append(portadaDeTema(tema), detalle);
     caja.append(ficha);
   }
+}
+
+
+// ------------------------------------------------------------------
+// Cabina del DJ (codec): una llamada al estilo de Metal Gear. Retratos a los lados,
+// la frecuencia al medio y el texto que se escribe solo. El DJ da la pista de un logro
+// que falte (js/logros.js). Una frecuencia impresa abre aquí su transmisión secreta.
+// El audio (campo «voz») es opcional: todo se entiende sin sonido.
+// ------------------------------------------------------------------
+const RETRATO_DJ = [
+  "..kk............kk..",
+  ".kbbk..........kbbk.",
+  ".kbcbk.kkkkkk.kbcbk.",
+  ".kbbbkkaaaaaakkbbbk.",
+  "..kkkaabbbbbbaakkk..",
+  "..kddkabbbbbbbakddk.",
+  "..kddkbkkbbkkbbkddk.",
+  "..kddkbkcbbkcbbkddk.",
+  "..kddkbbbbbbbbbkddk.",
+  "...kkkbbbbbbbbbkkk..",
+  ".....kbbbbkkbbbk....",
+  ".....kcbbbkkbbck....",
+  "......kbbbbbbbk.kk..",
+  "......kbkkkkkbk.kdk.",
+  ".......kbbbbbk.kdk..",
+  "........kkkkk.kk....",
+  "......kaaaaaaak.....",
+  "....kaaaaaaaaaaak...",
+  "...kaaaaaaaaaaaaak..",
+  "..kaaaaaaaaaaaaaaak."
+];
+const RETRATO_TU = [
+  "....................",
+  "......kkkkkkkk......",
+  ".....kaaaaaaaak.....",
+  "....kaaaaaaaaaak....",
+  "....kaaaakkaaaak....",
+  "....kaaakaakaaak....",
+  "....kaaaaaakaaak....",
+  "....kaaaaakaaaak....",
+  ".....kaaaakaaak.....",
+  "......kaaaaaak......",
+  ".......kaakaak......",
+  "........kkkk........",
+  "....................",
+  "......kaaaaaak......",
+  "....kaaaaaaaaaak....",
+  "...kaaaaaaaaaaaak...",
+  "..kaaaaaaaaaaaaaak..",
+  "..kaaaaaaaaaaaaaak..",
+  "..kaaaaaaaaaaaaaak..",
+  "..kaaaaaaaaaaaaaak.."
+];
+const TINTAS_CODEC = { k: "#041a06", a: "#1f6b2a", b: "#3fa64f", c: "#9dff8a", d: "#c6ff1a" };
+function retratoCodec(mapa) {
+  const rects = mapa.flatMap((fila, y) => [...fila].map((c, x) => TINTAS_CODEC[c] ? `<rect x="${x}" y="${y}" width="1" height="1" fill="${TINTAS_CODEC[c]}"/>` : "")).join("");
+  return `<svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+const elegirUna = lista => lista[Math.floor(Math.random() * lista.length)];
+
+function iniciarCodec(codec) {
+  const caja = document.getElementById("codec-cabina");
+  if (!caja) return;
+  const nombreDJ = codec.nombre || "DJ Toloza Homo Chan";
+  const saludos = (codec.saludos || []).filter(Boolean);
+  const despedidas = (codec.despedidas || []).filter(Boolean);
+
+  const retrato = (clase, mapa, nombre) => {
+    const marco = nodo("figure", "codec-retrato " + clase);
+    marco.innerHTML = retratoCodec(mapa);
+    marco.append(nodo("figcaption", "", nombre));
+    return marco;
+  };
+  const centro = nodo("div", "codec-centro");
+  centro.setAttribute("aria-hidden", "true");
+  const frecuencia = nodo("span", "codec-frecuencia", "66.6");
+  const barras = nodo("span", "codec-barras");
+  for (let i = 0; i < 9; i++) barras.append(nodo("i"));
+  centro.append(nodo("span", "codec-ptt", "PTT"), frecuencia, barras, nodo("span", "codec-memoria", "MEMORY"));
+  const dj = retrato("codec-dj", RETRATO_DJ, nombreDJ.toUpperCase());
+  const tu = retrato("codec-tu", RETRATO_TU, "TÚ");
+  const dialogo = nodo("div", "codec-dialogo");
+  const cabeza = nodo("p", "codec-quien");
+  const pantalla = nodo("p", "codec-texto");
+  pantalla.setAttribute("aria-hidden", "true");
+  const lector = nodo("p", "solo-lector");
+  lector.setAttribute("aria-live", "polite");
+  dialogo.append(cabeza, pantalla, lector);
+  const botones = nodo("div", "codec-botones");
+  const llamar = nodo("button", "boton-sistema codec-llamar", "Llamar");
+  const seguir = nodo("button", "boton-sistema codec-seguir", "Siguiente ▶");
+  const colgar = nodo("button", "boton-sistema codec-colgar", "Colgar");
+  [llamar, seguir, colgar].forEach(b => { b.type = "button"; });
+  botones.append(llamar, seguir, colgar);
+  caja.append(dj, centro, tu, dialogo, botones);
+
+  let lineas = [], paso = 0, escribiendo = 0, voz = null;
+  const enLlamada = activa => {
+    caja.classList.toggle("en-llamada", activa);
+    llamar.hidden = activa;
+    seguir.hidden = colgar.hidden = !activa;
+  };
+  // Texto que se escribe solo (de golpe si el movimiento está apagado)
+  function escribir(texto) {
+    clearInterval(escribiendo);
+    lector.textContent = texto;
+    if (movimientoReducido.matches) { pantalla.textContent = texto; return; }
+    let n = 0;
+    pantalla.textContent = "";
+    escribiendo = setInterval(() => {
+      n += 2;
+      pantalla.textContent = texto.slice(0, n);
+      if (n >= texto.length) clearInterval(escribiendo);
+    }, 28);
+  }
+  function mostrar() {
+    const linea = lineas[paso];
+    seguir.textContent = paso < lineas.length - 1 ? "Siguiente ▶" : "Terminar";
+    escribir(linea);
+  }
+  function abrir(quien, texto, frec = "66.6") {
+    lineas = texto;
+    paso = 0;
+    cabeza.textContent = quien;
+    frecuencia.textContent = frec;
+    enLlamada(true);
+    mostrar();
+    seguir.focus({ preventScroll: true });
+    if (codec.voz) {
+      try { voz = voz || new Audio(ruta(codec.voz)); voz.currentTime = 0; voz.play().catch(() => {}); } catch {}
+    }
+  }
+  function cortar(conFoco = true) {
+    clearInterval(escribiendo);
+    voz?.pause();
+    enLlamada(false);
+    cabeza.textContent = "";
+    frecuencia.textContent = "66.6";
+    escribir("Sin llamadas. La cabina está esperando.");
+    if (conFoco) llamar.focus({ preventScroll: true });
+  }
+  seguir.addEventListener("click", () => {
+    if (pantalla.textContent.length < lineas[paso].length && !movimientoReducido.matches) {  // primero termina de escribir
+      clearInterval(escribiendo);
+      pantalla.textContent = lineas[paso];
+      return;
+    }
+    if (++paso >= lineas.length) cortar(); else mostrar();
+  });
+  colgar.addEventListener("click", () => cortar());
+  llamar.addEventListener("click", () => {
+    const faltan = window.BM_LOGROS?.bloqueados() || [];
+    const dato = faltan.length
+      ? "Te tengo un dato, pero no le digai a nadie: " + elegirUna(faltan).pista
+      : "No te queda ninguna medalla por sacar. Ándate a una tocata, mejor.";
+    abrir(nombreDJ, [
+      elegirUna(saludos.length ? saludos : ["Aló, aló. Aquí " + nombreDJ + ", desde la 66.6."]),
+      dato,
+      elegirUna(despedidas.length ? despedidas : ["Cambio y fuera."])
+    ]);
+  });
+
+  // Transmisión secreta que llega desde el buscador (frecuencia impresa)
+  function transmisionPendiente() {
+    let transmision = null;
+    try { transmision = JSON.parse(sessionStorage.getItem("bm-transmision") || "null"); sessionStorage.removeItem("bm-transmision"); } catch {}
+    if (!transmision?.lineas?.length) return;
+    document.getElementById("codec")?.scrollIntoView({ block: "start" });
+    abrir(nombreDJ + " · " + (transmision.titulo || "Transmisión secreta"), transmision.lineas, "??.?");
+  }
+  document.addEventListener("bm:transmision", transmisionPendiente);
+  cortar(false);
+  transmisionPendiente();
 }
 
 window.datosListos.then(datos => iniciarRadio(datos.radio, datos.tocatas));

@@ -16,7 +16,9 @@ function iniciarArchivo(tocatas) {
   consulta.value = params.get("q") || "";
   if (ciudades.includes(params.get("ciudad"))) ciudad.value = params.get("ciudad");
   if (anios.includes(params.get("anio"))) anio.value = params.get("anio");
-  const abiertos = new Set(anios);  // todos los años parten abiertos
+  // Años plegables: en el computador todos parten abiertos; en el celular, solo el año en curso
+  // (así llegar a Artistas no carga las 70 miniaturas). Con cualquier búsqueda o filtro, todo se abre.
+  const abiertos = new Set(matchMedia("(max-width: 760px)").matches ? anios.slice(0, 1) : anios);
   function pintar() {
     const texto = normalizar(consulta.value);
     const seleccion = eventos.filter(e =>
@@ -39,8 +41,6 @@ function iniciarArchivo(tocatas) {
     document.getElementById("cuenta-archivo").textContent = seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas");
     muro.replaceChildren();
     if (!seleccion.length) muro.append(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra banda, ciudad o año."));
-    // Años plegables (7.2): todos parten abiertos; cada año tiene a la izquierda su botón
-    // «Contraer» / «Expandir». Con cualquier búsqueda o filtro, todo queda abierto.
     const filtrando = Boolean(texto || ciudad.value || anio.value);
     const porAnio = {};
     seleccion.forEach(e => { const a = e.fecha.slice(0, 4); porAnio[a] = (porAnio[a] || 0) + 1; });
@@ -53,7 +53,7 @@ function iniciarArchivo(tocatas) {
         if (filtrando) separador.append(nodo("span", "", anioEvento));
         else {
           const abierto = abiertos.has(anioEvento);
-          const boton = nodo("button", "plegar-anio");
+          const boton = nodo("button", "boton-sistema plegar-anio");
           boton.type = "button";
           boton.setAttribute("aria-expanded", String(abierto));
           boton.dataset.anio = anioEvento;
@@ -84,11 +84,44 @@ function iniciarArchivo(tocatas) {
       muro.append(tarjeta);
     }
   }
+  filtros.append(botonCanalAlAzar(eventos));
   filtros.addEventListener("input", pintar);
   filtros.addEventListener("submit", e => { e.preventDefault(); pintar(); });
   filtros.addEventListener("reset", () => setTimeout(pintar, 0));
   window.addEventListener("pageshow", pintar);
   pintar();
+}
+
+// «CH ?»: salta a una tocata al azar del archivo, con un golpe de nieve como al cambiar de canal.
+function botonCanalAlAzar(tocatas, menos = "") {
+  const boton = nodo("button", "boton-sistema canal-azar");
+  boton.type = "button";
+  boton.append(nodo("span", "", "CH ?"));
+  boton.setAttribute("aria-label", "Ir a una tocata al azar");
+  boton.title = "Tocata al azar";
+  boton.addEventListener("click", () => {
+    const opciones = tocatas.filter(t => t.id !== menos);
+    const destino = opciones[Math.floor(Math.random() * opciones.length)];
+    if (!destino) return;
+    const ir = () => { location.href = fichaURL(destino.id); };
+    if (movimientoReducido.matches) { ir(); return; }
+    const nieve = nodo("div", "nieve-zapping");
+    nieve.setAttribute("aria-hidden", "true");
+    const lienzo = nodo("canvas");
+    lienzo.width = 240; lienzo.height = 160;
+    nieve.append(lienzo, nodo("span", "", "CH " + String(1 + tocatas.indexOf(destino)).padStart(2, "0")));
+    document.body.append(nieve);
+    const ctx = lienzo.getContext("2d", { alpha: false });
+    const texturas = texturasDeRuido(4, 105, 52, 128).map(t => ctx.createPattern(t, "repeat"));
+    let cuadro = 0;
+    const reloj = setInterval(() => {
+      ctx.setTransform(1, 0, 0, 1, -Math.random() * 128, -Math.random() * 128);
+      ctx.fillStyle = texturas[cuadro++ % texturas.length];
+      ctx.fillRect(0, 0, 400, 300);
+    }, 50);
+    setTimeout(() => { clearInterval(reloj); ir(); }, 520);
+  });
+  return boton;
 }
 
 function visorDeImagen(origen, alt, rotulo, pie = "", miniatura = "") {
@@ -176,7 +209,14 @@ function iniciarFicha(tocatas, buscarArtista) {
   const evento = tocatas.find(t => t.id === id);
   ficha.replaceChildren();
   if (!evento) {
-    ficha.append(nodo("h1", "", "Ficha no encontrada"), enlace("Buscar una tocata", "colectivo.html#archivo", "boton"));
+    volver.remove();
+    document.title = "Tocata no encontrada — Basura Moderna";
+    ficha.append(dialogoNoEncontrado({
+      archivo: "ARCHIVO_DE_TOCATAS.EXE",
+      titulo: "No se puede encontrar esta tocata.",
+      texto: "Puede que el enlace esté incompleto o que la fecha haya cambiado de nombre.",
+      acciones: [["Buscar en el archivo", "colectivo.html#archivo", "principal"], ["Cerrar", "index.html", "secundario"]]
+    }));
     return;
   }
   document.title = evento.titulo + " — Basura Moderna";
@@ -217,7 +257,7 @@ function iniciarFicha(tocatas, buscarArtista) {
     figura.append(nodo("p", "pista-afiche", "Haz clic en el afiche para verlo completo."));
     if (nodos.length > 1) {
       mazo.classList.add("con-cartas");
-      const siguiente = nodo("button", "boton barajar");
+      const siguiente = nodo("button", "boton boton-secundario barajar");
       siguiente.type = "button";
       const rotular = () => {
         siguiente.textContent = "⟳ Siguiente imagen (" + (frente + 1) + "/" + nodos.length + ")";
@@ -241,6 +281,7 @@ function iniciarFicha(tocatas, buscarArtista) {
   const acciones = nodo("div", "acciones-ficha");
   acciones.append(botonCompartir(evento));
   if (evento.fecha >= hoyEnChile()) acciones.append(botonCalendario(evento));
+  acciones.append(botonCanalAlAzar(tocatas, evento.id));
   texto.append(acciones);
   if (evento.descripcion) texto.append(nodo("h2", "", "Descripción"), parrafoConCorchetes(evento.descripcion, "descripcion-tocata"));
   const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);

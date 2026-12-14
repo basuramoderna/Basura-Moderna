@@ -1,0 +1,683 @@
+/* ==========================================================================
+   Cabecera: barra de sistema (BM//OS), menú, buscador del sitio y barra de anclas.
+   Computador (más de 1000 px): barra de sistema arriba, menú rojo pegado con el buscador a la izquierda.
+   Tablet (761–1000 px): el buscador sube a una fila propia en la barra de sistema.
+   Celular (hasta 760 px): la barra de sistema queda pegada arriba (BM//OS, hora y lupa),
+   el menú baja al borde inferior y la barra de anclas aparece bajo la barra de sistema.
+   ========================================================================== */
+@layer sitio {
+
+  /* ---- Saltar al contenido ---- */
+  .saltar {
+    position: fixed;
+    z-index: 30;
+    left: 12px;
+    top: 9px;
+    transform: translateY(-155%);
+    padding: 9px 14px;
+    background: var(--hueso);
+    color: var(--negro);
+  }
+  .saltar:focus {
+    transform: none;
+  }
+
+  /* ---- Barra de sistema ---- */
+  /* Sin JavaScript queda la franja «Colectivo artístico Basura Moderna» */
+  .cabecera-identidad {
+    background: #090909;
+    border-bottom: 1px solid var(--rojo);
+  }
+  .cabecera-identidad .cabecera-interior {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.15rem;
+    color: #fff;
+    font: 900 clamp(.75rem, .9vw, .94rem)/1.05 var(--display);
+    letter-spacing: .09em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .cabecera-identidad strong {
+    color: var(--rojo);
+    font-weight: inherit;
+  }
+  /* Brillo arriba y línea roja abajo, como las barras de los reproductores de 2000 */
+  .barra-sistema {
+    position: relative;
+    z-index: 13;
+    border-bottom: 1px solid var(--rojo);
+    color: var(--hueso);
+    background: linear-gradient(#2e2e2e 0%, #1a1a1a 48%, var(--tinta-fotocopia) 52%, var(--negro-profundo) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .9);
+  }
+  .barra-sistema-interior {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 28px;
+    font: 400 16px/1 var(--letra-sistema);
+  }
+  /* «Agarradera» punteada, como las toolbars de Internet Explorer */
+  .barra-sistema-interior::before,
+  .con-buscador .franja-interior::before,
+  .barra-anclas-interior::before {
+    content: "";
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    width: 4px;
+    height: 70%;
+    transform: translateY(-50%);
+    background: radial-gradient(circle, rgba(255, 255, 255, .55) 0 1px, transparent 1.2px) 0 0 / 4px 4px;
+  }
+  .barra-sistema-marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .barra-sistema-icono {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    image-rendering: pixelated;
+  }
+  .barra-sistema-os {
+    flex: none;
+    padding: 3px 8px;
+    border: 1px solid var(--acido);
+    background: var(--tinta-fotocopia);
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
+    box-shadow: 2px 2px 0 var(--rojo);
+  }
+  .barra-sistema-nombre {
+    min-width: 0;
+    overflow: hidden;
+    color: #fff;
+    font: 16px/1 var(--letra-sistema);
+    letter-spacing: .04em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .barra-sistema-nombre strong {
+    color: var(--rojo);
+  }
+  .barra-sistema-estado {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 12px;
+    border-left: 1px solid #3a3a3a;
+    color: var(--hueso);
+    font: 16px/1 var(--letra-sistema);
+  }
+  .barra-sistema-envivo {
+    color: var(--rojo);
+    animation: hud-latido 2s steps(1) infinite;
+  }
+  .barra-sistema-senal {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+  .barra-sistema-senal i {
+    width: 3px;
+    height: 4px;
+    background: var(--acido);
+  }
+  .barra-sistema-senal i:nth-child(2) {
+    height: 6px;
+  }
+  .barra-sistema-senal i:nth-child(3) {
+    height: 9px;
+  }
+  .barra-sistema-senal i:nth-child(4) {
+    height: 12px;
+    background: #4a4a4a;
+  }
+  .barra-sistema-bateria {
+    position: relative;
+    width: 22px;
+    height: 11px;
+    border: 1px solid var(--hueso);
+  }
+  .barra-sistema-bateria::after {
+    content: "";
+    position: absolute;
+    right: -4px;
+    top: 3px;
+    width: 2px;
+    height: 3px;
+    background: var(--hueso);
+  }
+  .barra-sistema-bateria i {
+    position: absolute;
+    inset: 1px auto 1px 1px;
+    width: 35%;
+    background: var(--rojo);
+  }
+  .barra-sistema-reloj {
+    display: inline-flex;
+    gap: .5em;
+    color: var(--acido);
+    text-align: right;
+    white-space: nowrap;
+  }
+  /* Lupa de la barra de sistema: solo en celular, abre y cierra el buscador */
+  .barra-sistema-lupa {
+    display: none;
+  }
+
+  /* ---- Menú (franja roja pegada arriba) ---- */
+  .franja-localidades {
+    position: sticky;
+    top: 0;
+    z-index: 12;
+    overflow: visible;
+    border-block: 1px solid var(--negro-profundo);
+    color: #100c0a;
+    background: linear-gradient(rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .08) 48%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .14) 100%), var(--rojo);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 2px 0 rgba(0, 0, 0, .35);
+  }
+  .localidades {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2.5vw, 38px);
+    width: 100%;
+    min-width: 0;
+    min-height: 39px;
+    margin: auto;
+    padding: 2px 4px;
+    font: italic 900 .87rem/1 var(--display);
+    letter-spacing: .035em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .localidades a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    padding: .35em .8em;
+    border: 1px solid currentColor;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform .08s, box-shadow .08s;
+  }
+  .localidades a:is(:hover, :focus-visible) {
+    transform: translate(-2px, -2px);
+    background: #1b1513;
+    box-shadow: 3px 3px 0 var(--tinta-fotocopia);
+    color: var(--acido);
+  }
+  .localidades a[aria-current] {
+    border-color: #161312;
+    background: #161312;
+    color: var(--rojo);
+  }
+  /* Estrellitas separadoras */
+  .localidades i {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    background: currentColor;
+    font-size: 0;
+    clip-path: polygon(50% 0, 57% 32%, 82% 11%, 68% 40%, 100% 48%, 69% 57%, 88% 87%, 57% 68%, 50% 100%, 41% 69%, 12% 89%, 31% 59%, 0 50%, 33% 40%, 13% 11%, 42% 31%);
+  }
+  .nav-icon {
+    font: bold 1.12em/1 Arial, sans-serif;
+  }
+  .nav-icon.icono-boleto {
+    width: 1.16em;
+    height: .79em;
+  }
+  .nav-icon.icono-ondas {
+    width: 1.15em;
+    height: .87em;
+  }
+  /* Con JavaScript: buscador a la izquierda y menú a la derecha */
+  .con-buscador .franja-interior {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .con-buscador .franja-interior::before {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, .55) 0 1px, transparent 1.2px);
+  }
+  .con-buscador .localidades {
+    justify-content: flex-end;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding-inline: 0;
+  }
+  @media (min-width: 761px) {
+    /* Botones blancos en relieve, todos del alto del buscador */
+    .con-buscador .franja-interior {
+      min-height: 48px;
+    }
+    .con-buscador .localidades {
+      gap: 10px;
+      min-height: 0;
+      font: 400 16px/1 var(--letra-sistema);
+      font-style: normal;
+      letter-spacing: .02em;
+    }
+    .con-buscador .localidades i {
+      color: var(--tinta-fotocopia);
+      font-size: 14px;
+      opacity: .7;
+    }
+    .con-buscador .localidades a {
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--tinta-fotocopia);
+      background: linear-gradient(#ffffff 0%, #f3f3f1 55%, #dcdcd6 100%);
+      color: var(--tinta-fotocopia);
+      box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 2px 2px 0 rgba(0, 0, 0, .45);
+    }
+    .con-buscador .localidades a:is(:hover, :focus-visible) {
+      background: linear-gradient(#ffffff, #fff2b8);
+      color: var(--tinta-fotocopia);
+    }
+    .con-buscador .localidades a:active {
+      transform: translate(1px, 1px);
+      box-shadow: inset 1px 1px 0 #9a9890, inset -1px -1px 0 #fff;
+    }
+    .con-buscador .localidades a[aria-current] {
+      border-color: var(--tinta-fotocopia);
+      background: var(--tinta-fotocopia);
+      color: #fff;
+      box-shadow: inset 2px 2px 0 #000, inset -1px -1px 0 #3a3a3a;
+    }
+    .con-buscador .localidades a[aria-current] .nav-icon {
+      color: var(--rojo);
+    }
+  }
+
+  /* ---- Buscador del sitio: caja de texto de Windows XP ---- */
+  .buscador-sitio {
+    position: relative;
+    flex: 1 1 300px;
+    max-width: 420px;
+  }
+  .buscador-sitio .buscador-campo {
+    box-sizing: border-box;
+    width: 100%;
+    height: 36px;
+    min-height: 0;
+    padding: 0 10px 0 34px;
+    border: 1px solid #7f9db9;
+    border-radius: 2px;
+    background: #fff;
+    color: var(--tinta-fotocopia);
+    font: 400 16px/34px var(--letra-sistema);
+    box-shadow: inset 1px 1px 0 #c3d2df, 2px 2px 0 rgba(0, 0, 0, .35);
+  }
+  .buscador-sitio .buscador-campo::placeholder {
+    color: #6d6d6d;
+  }
+  .buscador-sitio .buscador-campo:focus {
+    border-color: var(--tinta-fotocopia);
+    outline: none;
+    box-shadow: inset 1px 1px 0 #c3d2df, 0 0 0 2px var(--acido), 2px 2px 0 rgba(0, 0, 0, .35);
+  }
+  .buscador-lupa {
+    position: absolute;
+    z-index: 1;
+    left: 11px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    margin-top: -7px;
+    border: 2px solid var(--tinta-fotocopia);
+    border-radius: 50%;
+    font-size: 0;
+    pointer-events: none;
+  }
+  .buscador-lupa::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    bottom: -5px;
+    width: 7px;
+    height: 2px;
+    transform: rotate(45deg);
+    background: var(--tinta-fotocopia);
+  }
+  .buscador-lista {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 6px);
+    z-index: 60;
+    width: max(100%, 380px);
+    max-height: min(60vh, 420px);
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    border: 2px solid var(--hueso);
+    background: #0d0d0d;
+    box-shadow: 6px 6px 0 var(--rojo), 6px 6px 0 2px var(--tinta-fotocopia);
+    font-style: normal;
+    letter-spacing: 0;
+    list-style: none;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+  }
+  .buscador-opcion + .buscador-opcion {
+    border-top: 1px dashed #333;
+  }
+  .buscador-opcion a {
+    display: block;
+    padding: 9px 10px;
+    color: var(--hueso);
+    font: 400 .95rem/1.3 var(--texto);
+    text-decoration: none;
+  }
+  .buscador-que {
+    font-weight: 700;
+  }
+  .buscador-seccion {
+    padding: 1px 6px;
+    background: var(--acido);
+    color: var(--tinta-fotocopia);
+    font: 400 16px/1.2 var(--letra-sistema);
+  }
+  .buscador-pagina {
+    display: block;
+    margin-top: 3px;
+    color: var(--ceniza);
+    font: .8125rem var(--mono);
+  }
+  .buscador-opcion[aria-selected="true"] a,
+  .buscador-opcion a:hover {
+    background: var(--rojo);
+    color: var(--tinta-fotocopia);
+  }
+  .buscador-opcion[aria-selected="true"] .buscador-pagina,
+  .buscador-opcion a:hover .buscador-pagina {
+    color: var(--tinta-fotocopia);
+  }
+  .buscador-opcion[aria-selected="true"] .buscador-seccion,
+  .buscador-opcion a:hover .buscador-seccion {
+    background: var(--tinta-fotocopia);
+    color: var(--acido);
+  }
+  .buscador-vacio {
+    padding: 10px;
+    color: var(--ceniza);
+    font: .86rem var(--mono);
+  }
+  .buscador-vacio strong {
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
+  }
+
+  /* ---- Barra de anclas (7.4): baja bajo el menú cuando el banner sale de la pantalla ---- */
+  .barra-anclas {
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    background: linear-gradient(#ffffff 0%, #f1f1ef 50%, #e2e1dc 100%);
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #9a9890;
+    transition: max-height .24s steps(4), visibility 0s .24s;
+  }
+  .barra-anclas.visible {
+    max-height: 60px;
+    visibility: visible;
+    border-block: 1px solid var(--tinta-fotocopia);
+    transition: max-height .24s steps(4), visibility 0s;
+  }
+  .barra-anclas-interior {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 44px;
+  }
+  .barra-anclas-interior::before {
+    height: 60%;
+    background-image: radial-gradient(circle, rgba(0, 0, 0, .45) 0 1px, transparent 1.2px);
+  }
+  .barra-anclas-rotulo {
+    flex: none;
+    color: #555;
+    font: 400 16px/1 var(--letra-sistema);
+  }
+  .barra-anclas-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .barra-anclas-botones a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid #000;
+    background: linear-gradient(#3a3a3a, var(--tinta-fotocopia) 55%, #000);
+    color: #fff;
+    font: 400 16px/1 var(--letra-sistema);
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 2px 2px 0 rgba(0, 0, 0, .3);
+  }
+  .barra-anclas-botones a:is(:hover, :focus-visible) {
+    background: linear-gradient(#ff8a80, #e02a22 55%, var(--rojo-profundo));
+  }
+  .barra-anclas-botones a.aqui {
+    background: linear-gradient(#ff6a5c, #d8231b 55%, #a3150f);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 2px 2px 0 rgba(0, 0, 0, .3);
+  }
+  /* Nombre corto de cada ancla: solo en celular */
+  .ancla-corta {
+    display: none;
+  }
+
+  /* ---- Tablet: el buscador sube a una fila propia en la barra de sistema ---- */
+  @media (max-width: 1000px) {
+    .barra-sistema-nombre {
+      display: none;
+    }
+    .barra-sistema .buscador-sitio {
+      flex: none;
+      max-width: none;
+      padding: 0 var(--margen) 8px;
+    }
+    .barra-sistema .buscador-lista {
+      left: var(--margen);
+      right: var(--margen);
+      width: auto;
+    }
+    .barra-sistema .buscador-lupa {
+      left: calc(var(--margen) + 11px);
+      margin-top: -11px;
+    }
+    .con-buscador .localidades {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  /* ---- Celular ---- */
+  @media (max-width: 760px) {
+    /* Barra de sistema pegada arriba: solo BM//OS, la hora y la lupa */
+    .barra-sistema {
+      position: sticky;
+      top: 0;
+      z-index: 84;
+    }
+    .barra-sistema-interior {
+      gap: 8px;
+      min-height: 40px;
+    }
+    .barra-sistema-nombre,
+    .barra-sistema-canal,
+    .barra-sistema-senal,
+    .barra-sistema-bateria,
+    .barra-sistema-fecha {
+      display: none;
+    }
+    .barra-sistema-estado {
+      gap: 10px;
+      margin-left: auto;
+      padding-left: 10px;
+    }
+    .barra-sistema-lupa {
+      display: inline-grid;
+      place-items: center;
+      width: 40px;
+      height: 32px;
+      margin-right: -6px;
+      border: 1px solid #4a4a4a;
+      background: linear-gradient(#3a3a3a, var(--tinta-fotocopia));
+      color: var(--hueso);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+    .barra-sistema-lupa[aria-expanded="true"] {
+      border-color: var(--acido);
+      color: var(--acido);
+    }
+    .barra-sistema-lupa .buscador-lupa {
+      position: relative;
+      left: -2px;
+      top: -2px;
+      margin: 0;
+      border-color: currentColor;
+    }
+    .barra-sistema-lupa .buscador-lupa::after {
+      background: currentColor;
+    }
+    .barra-sistema .buscador-sitio {
+      padding-top: 2px;
+      padding-bottom: 10px;
+    }
+    .barra-sistema .buscador-sitio[hidden] {
+      display: none;
+    }
+
+    /* Menú en el borde de abajo: cuatro casilleros, en la letra del sistema */
+    .franja-localidades {
+      position: fixed;
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 80;
+      padding-bottom: env(safe-area-inset-bottom);
+      border-top: 2px solid var(--tinta-fotocopia);
+      border-bottom: 0;
+      box-shadow: 0 -4px 0 rgba(0, 0, 0, .45);
+    }
+    .con-buscador .franja-interior {
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .localidades,
+    .con-buscador .localidades {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      width: 100%;
+      min-height: 60px;
+      padding: 0;
+      font: 400 16px/1 var(--letra-sistema);
+      letter-spacing: .02em;
+    }
+    .localidades i {
+      display: none;
+    }
+    .localidades a {
+      flex-direction: column;
+      gap: 6px;
+      min-height: 60px;
+      padding: 9px 2px 8px;
+      border: 0;
+      border-right: 1px solid rgba(0, 0, 0, .3);
+      box-shadow: none;
+    }
+    .localidades a:last-child {
+      border-right: 0;
+    }
+    .localidades a:is(:hover, :focus-visible) {
+      transform: none;
+      box-shadow: none;
+    }
+    .localidades .nav-icon {
+      font-size: 1.35em;
+    }
+    .localidades a[aria-current] {
+      background: var(--tinta-fotocopia);
+      color: var(--rojo);
+    }
+
+    /* Anclas: bajo la barra de sistema, con nombres cortos */
+    .barra-anclas {
+      position: fixed;
+      top: var(--alto-barra-sistema, 41px);
+      left: 0;
+      right: 0;
+      z-index: 83;
+    }
+    .barra-anclas.visible {
+      border-top: 0;
+    }
+    .barra-anclas-interior {
+      min-height: 42px;
+      padding-inline: 10px;
+    }
+    .barra-anclas-rotulo,
+    .ancla-larga {
+      display: none;
+    }
+    .ancla-corta {
+      display: inline;
+    }
+    .barra-anclas-botones {
+      justify-content: space-between;
+      width: 100%;
+    }
+    .barra-anclas-botones a {
+      flex: 1 1 0;
+      justify-content: center;
+      padding: 0 8px;
+    }
+  }
+  @media (max-width: 360px) {
+    .localidades .nav-icon {
+      display: none;
+    }
+  }
+  @media (hover: none) {
+    .localidades a:is(:hover, :focus-visible) {
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .localidades a {
+      transition: none;
+    }
+  }
+}

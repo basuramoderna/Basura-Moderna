@@ -1,0 +1,331 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .estrella {
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    background: var(--rojo);
+    clip-path: polygon(50% 0,60% 33%,85% 14%,69% 41%,100% 48%,69% 58%,87% 88%,59% 70%,50% 100%,39% 69%,13% 87%,30% 59%,0 50%,31% 40%,13% 12%,40% 32%);
+  }
+  .laterales {
+    position: fixed;
+    top: 56%;
+    left: 0;
+    right: 0;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .laterales a {
+    pointer-events: auto;
+    position: absolute;
+    width: 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #d8d3ca;
+    text-decoration: none;
+    font: 700 .72rem/1 var(--mono);
+    text-transform: uppercase;
+  }
+  .laterales a:hover,
+  .laterales a:focus-visible {
+    color: var(--rojo);
+  }
+  .laterales b {
+    font: 900 1.7rem/1 Arial,sans-serif;
+  }
+  .laterales a span {
+    writing-mode: vertical-rl;
+  }
+  .laterales .anterior {
+    left: 0;
+  }
+  .laterales .anterior span {
+    transform: rotate(180deg);
+  }
+  .laterales .siguiente {
+    right: 0;
+  }
+  @media(max-width: 1000px) {
+    .laterales {
+      position: static;
+      display: flex;
+      margin: 0 var(--margen) 18px;
+    }
+    .laterales a {
+      position: static;
+      flex-direction: row;
+      width: auto;
+      min-height: 38px;
+      gap: 8px;
+    }
+    .laterales a span {
+      writing-mode: horizontal-tb;
+    }
+    .laterales .anterior span {
+      transform: none;
+    }
+    .laterales .siguiente {
+      margin-left: auto;
+      flex-direction: row-reverse;
+    }
+  }
+  @media(min-width: 1001px) {
+    .laterales {
+      top:max(52vh,var(--borde-nav,0px));
+    }
+  }
+  /* Estrellas repartidas */
+  .capa-estrellas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .estrella-sembrada {
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+  .estrellas-costados {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  @media (max-width: 1000px) {
+    .estrellas-costados {
+      display: none;
+    }
+  }
+
+  /* ---- Capa Y2K: herramientas ---- */
+  /* Las piezas pixeladas no se suavizan al escalar */
+  .marquesina,
+  .pie-gif,
+  .gif-estrella {
+    image-rendering: pixelated;
+  }
+  /* --------------------------------------------------------------------------
+     Marquesina bajo la navegación
+     -------------------------------------------------------------------------- */
+  .marquesina {
+    position: relative;
+    z-index: 11;
+    overflow: hidden;
+    background: var(--acido);
+    color: var(--tinta-fotocopia);
+    border-block: 2px solid var(--tinta-fotocopia);
+    font: 16px/1 var(--letra-pixel);
+    /* 7.4: la cinta vuelve a Basura Pixel, más chica */
+    height: 30px;
+    display: flex;
+    align-items: center;
+  }
+  .marquesina:empty {
+    display: none;
+  }
+  .marquesina-pista {
+    display: flex;
+    width: max-content;
+    animation: marquesina 48s linear infinite;
+  }
+  .marquesina-grupo {
+    display: flex;
+    align-items: center;
+    gap: 1.1em;
+    padding-right: 1.1em;
+    white-space: nowrap;
+  }
+  .marquesina-grupo b {
+    color: var(--rojo);
+    font-weight: 400;
+  }
+  /* --------------------------------------------------------------------------
+     Stickers recortados de las marcas del colectivo
+     -------------------------------------------------------------------------- */
+  .sticker {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 0 0 transparent);
+    animation: flotar 7s ease-in-out infinite alternate;
+  }
+  .gif-estrella {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    pointer-events: none;
+  }
+  .pie-gif {
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+  }
+  @media (max-width: 760px) {
+    .marquesina {
+      height: 30px;
+    }
+    .pie-gif {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquesina-pista,
+    .sticker {
+      animation: none;
+    }
+    .gif-estrella,
+    .pie-gif {
+      display: none;
+    }
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  /* --------------------------------------------------------------------------
+     Tachados (en la marquesina se escriben ~~así~~)
+     -------------------------------------------------------------------------- */
+  .marquesina s {
+    text-decoration: line-through;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--rojo);
+  }
+
+  /* ---- Capa PS2: juego ---- */
+  /* Estrellas de cromo sueltas por el banner */
+  .estrella-cromo {
+    position: absolute;
+    pointer-events: none;
+    animation: girar-cromo 16s linear infinite;
+    filter: drop-shadow(2px 3px 0 #000);
+  }
+  @media (max-width: 760px) {
+    .estrella-cromo {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .estrella-cromo {
+      animation: none;
+    }
+  }
+  /* Estrellas de cromo repartidas por la página, en los márgenes */
+  .cromo-costados {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .cromo-costados .estrella-cromo {
+    opacity: .9;
+  }
+  @media (max-width: 1099px) {
+    .cromo-costados {
+      display: none;
+    }
+  }
+  /* EL DIABLO EN LOS DETALLES: la estrella en espejo gira al revés */
+  /* EL DIABLO EN LOS DETALLES: la estrella que gira al revés es un botón (se alcanza con el teclado) */
+  .capa-estrellas .estrella-contraria {
+    position: absolute;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: translate(-50%, -50%) scaleX(-1);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .estrella-contraria img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .estrella-contraria:focus-visible {
+    outline: 2px dashed var(--acido);
+    outline-offset: 3px;
+  }
+  /* BIPOLARIDAD: la rata del inicio cambia de color */
+  .rata-tocable {
+    cursor: pointer;
+  }
+  /* ÉSTER EX: huevos de cromo escondidos */
+  .huevo-cromo {
+    position: absolute;
+    z-index: 5;
+    width: 20px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    opacity: .78;
+    transform: rotate(var(--giro, 0deg));
+    transition: transform .15s, opacity .15s;
+  }
+  .huevo-cromo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .huevo-cromo:hover,
+  .huevo-cromo:focus-visible {
+    opacity: 1;
+    transform: rotate(var(--giro, 0deg)) scale(1.2);
+  }
+  .huevo-cromo.encontrado {
+    transform: translateY(-30px) scale(1.6);
+    opacity: 0;
+    transition: transform .5s, opacity .5s;
+  }
+  /* CONTROL DE PLAGAS: la ratita que cruza la pantalla */
+  .ratita {
+    position: fixed;
+    left: -80px;
+    bottom: 10px;
+    z-index: 60;
+    width: 58px;
+    height: 29px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: crosshair;
+  }
+  .ratita svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .ratita.corriendo {
+    animation: ratita-cruza 5.5s linear forwards;
+  }
+  .ratita.corriendo svg {
+    animation: ratita-trote .18s steps(2) infinite;
+  }
+  .ratita.aplastada {
+    animation: none;
+    cursor: default;
+  }
+  .ratita.aplastada svg {
+    transform: scaleY(.25) scaleX(1.25);
+    transform-origin: bottom;
+    filter: saturate(.4);
+    transition: transform .08s;
+  }
+  .ratita.asomada {
+    left: -26px;
+  }
+  @media (max-width: 760px) {
+    .ratita {
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .huevo-cromo,
+    .huevo-cromo.encontrado {
+      transition: none;
+    }
+  }
+}

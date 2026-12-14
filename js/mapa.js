@@ -1,5 +1,6 @@
 // Mapa del circuito (colectivo.html): los locales donde hubo tocatas, ciudad por ciudad.
-// Leaflet + mapa estándar de OpenStreetMap, pasado a gris tóner con CSS. Los datos de cada local
+// Leaflet (copia local en vendor/leaflet/) + mapa estándar de OpenStreetMap, pasado a gris tóner con CSS.
+// Los mosaicos de OpenStreetMap son lo único que esta página pide a otro sitio. Los datos de cada local
 // (sigla, coordenadas, descripción, fotos) están en data/salas.json.
 // Cada local es un cuadrito con su sigla, unido a su ubicación exacta por una punta, como un globo de cómic.
 // Al hacer clic, su ficha aparece en el panel de la derecha (debajo, en el celular).
@@ -57,9 +58,26 @@ function iconoDelLocal(local, direccion) {
   });
 }
 
+// Leaflet se carga desde la copia del sitio; si todavía no está (la construcción automática la
+// descarga), se pide a cdnjs.
+function cargarLeaflet() {
+  if (window.L) return Promise.resolve(window.L);
+  const probar = src => new Promise((listo, falla) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = () => (window.L ? listo(window.L) : falla());
+    script.onerror = falla;
+    document.head.append(script);
+  });
+  return probar("vendor/leaflet/leaflet.js")
+    .catch(() => probar("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"))
+    .catch(() => null);
+}
+
 function pintarPanel(panel, local) {
+  panel.classList.toggle("vacio", !local);
   if (!local) {
-    panel.replaceChildren(nodo("p", "panel-vacio", "Elige un local en el mapa."));
+    panel.replaceChildren(nodo("p", "panel-vacio", matchMedia("(hover: none)").matches ? "Toca un local del mapa." : "Elige un local en el mapa."));
     return;
   }
   const cabeza = nodo("header", "panel-cabeza");
@@ -143,8 +161,8 @@ async function iniciarMapaCircuito(tocatas) {
   let mapa = null;
   let zonaHud = null;
   const marcas = [];
-  if (window.L) {
-    mapa = L.map(contenedor, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+  if (await cargarLeaflet()) {
+    mapa = L.map(contenedor, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, zoomSnap: .5 });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -193,7 +211,11 @@ async function iniciarMapaCircuito(tocatas) {
     marcas.forEach(m => m.marca.getElement()?.classList.remove("elegido"));
     const propias = marcas.filter(m => m.local.zona === zona).map(m => m.marca);
     if (propias.length === 1) mapa.setView(propias[0].getLatLng(), 16);
-    else mapa.fitBounds(L.featureGroup(propias).getBounds(), { padding: [70, 70], maxZoom: 16 });
+    else {
+      mapa.fitBounds(L.featureGroup(propias).getBounds(), { padding: enCelular.matches ? [30, 30] : [70, 70], maxZoom: 16 });
+      // En el celular, medio paso más de zoom: las siglas se enciman menos (los bordes se ven arrastrando)
+      if (enCelular.matches) mapa.setZoom(mapa.getZoom() + .5, { animate: false });
+    }
   }
   for (const zona of zonas) {
     const boton = nodo("button", "boton-ciudad");

@@ -96,12 +96,12 @@ function montarHablaBasura(habla) {
   if (!caja || !habla) return;
   const intro = nodo("div", "habla-intro");
   (habla.intro || []).forEach(p => intro.append(parrafoConCorchetes(p)));
-  if (urlExterna(habla.formulario)) intro.append(externo("Manda tu texto", habla.formulario, "boton rojo"));
+  if (urlExterna(habla.formulario)) intro.append(externo("Manda tu texto", habla.formulario, "boton boton-secundario"));
   caja.append(intro);
   const textos = (habla.textos || []).filter(t => t && t.titulo);
   const lista = nodo("div", "habla-textos");
   if (!textos.length) {
-    lista.append(nodo("p", "habla-vacio", "Los primeros textos llegan muy pronto."));
+    lista.append(nodo("p", "habla-vacio", "Todavía no llega ningún texto. El tuyo puede ser el primero."));
   }
   for (const escrito of textos) {
     const articulo = nodo("details", "escrito");

@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Capa «estados»: modos que le ganan a todo el diseño sin necesitar !important,
+   porque la capa va después de «sitio» (ver css/sitio.css).
+     1. Movimiento apagado (botón del pie) y «reducir movimiento» del sistema
+     2. Hoja de impresión de la ficha de tocata (y de artista): blanco y negro, para pegar
+   ========================================================================== */
+@layer estados {
+
+  /* ---- 1. Movimiento ---- */
+  html.quieto *,
+  html.quieto *::before,
+  html.quieto *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+  html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .obra-gif, .barrido-senal) {
+    display: none;
+  }
+  html.quieto :is(.afiche-card, .contacto-enlace, .localidades a, .boton.rojo, .botones-88 a, .boton-88):is(:hover, :focus-visible) {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html:not(.movimiento-elegido) *,
+    html:not(.movimiento-elegido) *::before,
+    html:not(.movimiento-elegido) *::after {
+      animation: none;
+      transition: none;
+      scroll-behavior: auto;
+    }
+    :is(.afiche-card, .contacto-enlace, .localidades a, .boton.rojo, .botones-88 a, .boton-88):is(:hover, :focus-visible) {
+      transform: none;
+    }
+  }
+
+  /* ---- 2. Impresión ---- */
+  @media print {
+    @page {
+      margin: 12mm;
+    }
+    html,
+    body {
+      background: #fff;
+      color: #000;
+    }
+    body {
+      padding: 0;
+      font: 11pt/1.4 var(--texto);
+    }
+    /* Fuera todo lo que es pantalla: barras, banner, adornos, pie, juegos */
+    :is(.barra-sistema, .cabecera-identidad, .franja-localidades, .barra-anclas, .marquesina, .pie, .saltar,
+      .volver-archivo, .acciones-ficha, .avisos-logro, .aviso-huevos, .ratita, .huevo-cromo, .galletas, .volver-arriba,
+      .estrellas-costados, .cromo-costados, .barajar, .pista-afiche, .carrusel-fotos, .muro-artista, .filtros-ps2, .sin-senal) {
+      display: none;
+    }
+    html::after,
+    body::before,
+    body::after {
+      display: none;
+    }
+    main,
+    .ficha,
+    .ancho {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    /* Afiche grande arriba, datos abajo, todo en tinta */
+    .detalle-evento {
+      display: block;
+    }
+    .columna-afiche,
+    .figura-afiche {
+      position: static;
+      margin: 0 0 8mm;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      transform: none;
+    }
+    .mazo-afiches {
+      height: auto;
+    }
+    .mazo-afiches > :not([data-pos="0"]) {
+      display: none;
+    }
+    .mazo-afiches > [data-pos="0"] {
+      position: static;
+      transform: none;
+    }
+    .mazo-afiches img {
+      display: block;
+      max-width: 100%;
+      max-height: 160mm;
+      margin: 0 auto;
+      filter: grayscale(1) contrast(1.15);
+    }
+    .credito-afiche,
+    .credito-afiche a {
+      background: none;
+      color: #000;
+    }
+    .desc-evento,
+    .desc-evento * {
+      border-color: #000;
+      background: none;
+      color: #000;
+      text-shadow: none;
+      box-shadow: none;
+    }
+    .desc-evento h1 {
+      font: 900 22pt/1.05 var(--display);
+    }
+    .desc-evento h1::before,
+    .desc-evento h1::after {
+      display: none;
+    }
+    .desc-evento h2 {
+      margin-top: 6mm;
+      font: 900 13pt/1.1 var(--display);
+    }
+    .desc-evento a {
+      text-decoration: underline;
+    }
+    .desc-evento *::before,
+    .desc-evento *::after,
+    body > *:not(main)::before {
+      content: none;
+    }
+    .desc-evento * {
+      filter: none;
+      animation: none;
+    }
+    .desc-evento h2:has(+ .carrusel-fotos) {
+      display: none;
+    }
+    .desc-evento .corchetes {
+      font-family: inherit;
+    }
+    /* Pie de la hoja: de dónde salió */
+    .ficha::after {
+      content: "Archivo de Basura Moderna · basuramoderna.github.io/Basura-Moderna";
+      display: block;
+      margin-top: 8mm;
+      padding-top: 3mm;
+      border-top: 1px solid #000;
+      font: 9pt var(--mono);
+    }
+  }
+}

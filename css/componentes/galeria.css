@@ -1,0 +1,111 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .galeria figcaption {
+    margin-top: 8px;
+  }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 25px 22px;
+    margin-top: 20px;
+  }
+  .pista-fotos {
+    display: flex;
+    width: max-content;
+    animation: pasar-fotos 42s linear infinite;
+  }
+  .grupo-fotos {
+    display: flex;
+    gap: 9px;
+    padding-right: 9px;
+  }
+  .grupo-fotos .ampliar {
+    width: clamp(100px,12vw,175px);
+    aspect-ratio: 1;
+  }
+  .grupo-fotos img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .carrusel-fotos:is(:hover,:focus-within) .pista-fotos {
+    animation-play-state: paused;
+  }
+  .foto-ampliada {
+    display: grid;
+    grid-template-rows: minmax(0,1fr) auto;
+    gap: 12px;
+    height: 100%;
+  }
+  .foto-ampliada figcaption {
+    color: white;
+    text-align: center;
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .carrusel-fotos {
+      overflow-x: auto;
+    }
+    .grupo-fotos[aria-hidden] {
+      display: none;
+    }
+  }
+  .galeria-inicio {
+    position: relative;
+    margin-top: 1.1rem;
+    padding-bottom: .4rem;
+  }
+  .galeria-inicio .pista-fotos {
+    animation: none;
+  }
+  .galeria-inicio.en-movimiento .pista-fotos {
+    animation: pasar-fotos 44s linear infinite;
+  }
+  .galeria-inicio.en-pausa .pista-fotos {
+    animation-play-state: paused;
+  }
+  .galeria-inicio .grupo-fotos > img {
+    width: clamp(7rem, 16vw, 14.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .galeria-inicio .grupo-fotos[aria-hidden] {
+      display: none;
+    }
+  }
+  /* Carrusel del inicio: solo el loop, sin barra de desplazamiento */
+  .galeria-inicio .carrusel-fotos {
+    overflow-x: auto;
+    overflow: hidden;
+    scrollbar-width: none;
+  }
+
+  /* ---- Capa Y2K: herramientas ---- */
+  html.quieto .galeria-inicio .grupo-fotos[aria-hidden] {
+    display: none;
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  /* --------------------------------------------------------------------------
+     Carrusel: loop infinito, sin barra ni botón
+     -------------------------------------------------------------------------- */
+  .carrusel-fotos {
+    width: 100%;
+    overflow: hidden;
+    scrollbar-width: none;
+  }
+  .carrusel-fotos::-webkit-scrollbar {
+    display: none;
+  }
+  .carrusel-fotos .pista-fotos {
+    animation: none;
+  }
+  .carrusel-fotos.en-loop .pista-fotos {
+    animation: pasar-loop var(--duracion, 30s) linear infinite;
+  }
+  .carrusel-fotos.en-pausa .pista-fotos {
+    animation-play-state: paused;
+  }
+}

@@ -1,0 +1,10 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+}

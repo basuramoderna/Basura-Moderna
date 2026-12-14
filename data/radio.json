@@ -4,7 +4,7 @@
     {
       "titulo": "66.6 WARÉNFM_DEMO_NO_FILTRAR",
       "tipo": "SEÑAL FILTRADA",
-      "descripcion": "Una cortina sintetizada para esta maqueta. El dial busca señal, entra el pulso y la frecuencia se despide.",
+      "descripcion": "Una cortina sintetizada mientras llega la señal original. El dial busca señal, entra el pulso y la frecuencia se despide.",
       "audio": "assets/audio/senal-de-prueba.mp3",
       "descarga": "",
       "cortes": [
@@ -161,5 +161,23 @@
       "titulo": "",
       "url": "https://www.youtube.com/watch?v=6sAXWtOYwIU"
     }
-  ]
+  ],
+  "estatica": {
+    "titulo": "Estática de protesta",
+    "texto": "Este canal se corta a propósito. Mientras haya algo que denunciar, la estática queda al aire."
+  },
+  "codec": {
+    "nombre": "DJ Toloza Homo Chan",
+    "voz": "",
+    "saludos": [
+      "Aló, aló. ¿Me escuchai? Aquí DJ Toloza Homo Chan, en vivo desde las cañerías de la 66.6.",
+      "Llegó una llamada a la cabina. Pásala, pásala.",
+      "Estamos al aire. Que no se entere nadie."
+    ],
+    "despedidas": [
+      "Cambio y fuera.",
+      "Te dejo, que se me quema el disco.",
+      "Sigue sintonizando antes de que nos clausuren."
+    ]
+  }
 }

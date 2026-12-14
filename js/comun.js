@@ -1,4 +1,19 @@
-// Utilidades compartidas. Los textos editables se insertan como texto, nunca como HTML.
+// ==========================================================================
+// UTILIDADES COMPARTIDAS — versión 8.1
+// Las usan todas las páginas. Los textos editables se insertan como texto, nunca como HTML.
+//
+// Índice
+//   1. Nodos, enlaces e imágenes
+//   2. Fechas en hora de Chile
+//   3. Movimiento (sí / no) y sonido
+//   4. Pantalla de tele: estática y zapping de los banners
+//   5. Marquesina
+//   6. Compartir y calendario
+//   7. Letras recortadas, carrusel y estrellas
+//   8. Frecuencias impresas (códigos «BM#…»)
+// ==========================================================================
+
+// ---- 1. Nodos, enlaces e imágenes ----
 function nodo(etiqueta, clase, texto) {
   const elemento = document.createElement(etiqueta);
   if (clase) elemento.className = clase;
@@ -14,6 +29,18 @@ function parrafoConCorchetes(texto, clase) {
     else if (parte) p.append(document.createTextNode(parte));
   }
   return p;
+}
+
+// Qué página es, según la clase del <body>: inicio, tocatas, ficha, artista, editorial, radio u otra.
+function paginaActual() {
+  const c = document.body.classList;
+  if (c.contains("pagina-inicio")) return "inicio";
+  if (c.contains("pagina-ficha")) return "ficha";
+  if (c.contains("pagina-ficha-artista")) return "artista";
+  if (c.contains("pagina-colectivo")) return "tocatas";
+  if (c.contains("pagina-editorial")) return "editorial";
+  if (c.contains("pagina-radio")) return "radio";
+  return "otra";
 }
 
 function enlace(texto, destino, clase) {
@@ -46,14 +73,45 @@ function ruta(valor) {
   return String(valor).replace(/^\/+/, "");
 }
 
+const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
+
+// Copias locales de imágenes externas (portadas de Spotify, imágenes de YouTube) que la
+// construcción automática deja en assets/espejo/ (herramientas/imagenes.py). Si todavía no
+// hay copia, se usa la original.
+function copiaLocal(clave, original = clave) {
+  return (window.datosEspejo || {})[clave] || original;
+}
+
 function imagen(origen, alternativo, clase) {
   const img = nodo("img", clase);
-  img.src = ruta(origen);
+  img.src = ruta(copiaLocal(origen));
   img.alt = alternativo || "";
   img.decoding = "async";
   return img;
 }
 
+// Diálogo «no se puede encontrar», con la gramática de los errores de Windows: el título nombra
+// la función (no el problema), una frase simple, la causa y la salida. Sin «Aceptar» ni exclamaciones.
+// acciones: [[texto, destino, "principal" | "secundario"], ...]
+function dialogoNoEncontrado({ archivo, titulo, texto, acciones }) {
+  const ventana = nodo("div", "ventana ventana-aviso");
+  ventana.setAttribute("role", "alert");
+  const barra = nodo("div", "ventana-barra");
+  barra.append(nodo("span", "", archivo));
+  const cuerpo = nodo("div", "ventana-cuerpo");
+  const icono = nodo("span", "aviso-icono", "?");
+  icono.setAttribute("aria-hidden", "true");
+  const textos = nodo("div", "aviso-textos");
+  textos.append(nodo("h1", "", titulo), nodo("p", "", texto));
+  const botones = nodo("p", "aviso-acciones");
+  for (const [rotulo, destino, nivel] of acciones) botones.append(enlace(rotulo, destino, nivel === "principal" ? "boton rojo" : "boton boton-secundario"), " ");
+  textos.append(botones);
+  cuerpo.append(icono, textos);
+  ventana.append(barra, cuerpo);
+  return ventana;
+}
+
+// ---- 2. Fechas en hora de Chile ----
 function partesChile() {
   const partes = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit",
@@ -110,26 +168,30 @@ function aficheTipografico(evento) {
   return lamina;
 }
 
-// Movimiento: se detiene si el sistema pide «reducir movimiento» o si la persona aprieta «Movimiento: no»
-// en el pie (7.1). Esa elección se guarda solo en este navegador. Se usa igual que un matchMedia:
+// ---- 3. Movimiento y sonido ----
+// Movimiento: se detiene si la persona aprieta «Movimiento: no» en el pie (7.1) y, mientras no haya
+// elegido nada, si el sistema pide «reducir movimiento» (técnica SCR40 de la W3C). La elección se
+// guarda solo en este navegador. Se usa igual que un matchMedia:
 // movimientoReducido.matches y movimientoReducido.addEventListener("change", ...).
 const movimientoReducido = (() => {
   const sistema = matchMedia("(prefers-reduced-motion: reduce)");
   const oyentes = new Set();
-  let quieto = false;
-  try { quieto = localStorage.getItem("bm-movimiento") === "no"; } catch {}
-  document.documentElement.classList.toggle("quieto", quieto);
+  let eleccion = null;
+  try { eleccion = localStorage.getItem("bm-movimiento"); } catch {}
+  const quieto = () => (eleccion ? eleccion === "no" : sistema.matches);
+  document.documentElement.classList.toggle("quieto", eleccion === "no");
   const avisar = () => oyentes.forEach(f => f());
   sistema.addEventListener("change", avisar);
   return {
-    get matches() { return sistema.matches || quieto; },
-    get quieto() { return quieto; },
+    get matches() { return quieto(); },
+    get quieto() { return quieto(); },
     poner(valor) {
-      quieto = !!valor;
-      try { localStorage.setItem("bm-movimiento", quieto ? "no" : "si"); } catch {}
-      document.documentElement.classList.toggle("quieto", quieto);
+      eleccion = valor ? "no" : "si";
+      try { localStorage.setItem("bm-movimiento", eleccion); } catch {}
+      document.documentElement.classList.toggle("quieto", !!valor);
+      document.documentElement.classList.toggle("movimiento-elegido", !valor);
       avisar();
-      document.dispatchEvent(new CustomEvent("bm:quieto", { detail: { quieto } }));
+      document.dispatchEvent(new CustomEvent("bm:quieto", { detail: { quieto: !!valor } }));
     },
     addEventListener(tipo, f) { if (tipo === "change") oyentes.add(f); }
   };
@@ -137,7 +199,7 @@ const movimientoReducido = (() => {
 
 // Botón «Movimiento: sí / no» junto al de sonido, en la fila de botones del pie.
 function iniciarBotonMovimiento() {
-  const boton = nodo("button", "boton-sonido boton-movimiento");
+  const boton = nodo("button", "boton-sistema boton-sonido boton-movimiento");
   boton.type = "button";
   const pintar = () => {
     const quieto = movimientoReducido.quieto;
@@ -152,6 +214,137 @@ function iniciarBotonMovimiento() {
   else document.querySelector(".botones-88")?.prepend(boton);
 }
 
+// Sonidos de interfaz sintetizados en el navegador: no hay archivos de audio que descargar.
+// Suenan desde el primer clic o toque (antes, el navegador no lo permite) y se pueden silenciar.
+const sonido = (() => {
+  const clave = "bm-sonido";
+  let silenciado = false;
+  try { silenciado = localStorage.getItem(clave) === "no"; } catch {}
+  let contexto = null;
+  let ultimoRoce = 0;
+  function ctx() {
+    if (silenciado) return null;
+    if (!contexto) {
+      const Contexto = window.AudioContext || window.webkitAudioContext;
+      if (!Contexto) return null;
+      contexto = new Contexto();
+    }
+    if (contexto.state === "suspended") contexto.resume();
+    return contexto;
+  }
+  function estatica(duracion = .05, volumen = .035) {
+    const c = ctx(); if (!c || c.state !== "running") return;
+    const largo = Math.floor(c.sampleRate * duracion);
+    const buffer = c.createBuffer(1, largo, c.sampleRate);
+    const datos = buffer.getChannelData(0);
+    for (let i = 0; i < largo; i++) datos[i] = (Math.random() * 2 - 1) * (1 - i / largo);
+    const fuente = c.createBufferSource();
+    fuente.buffer = buffer;
+    const filtro = c.createBiquadFilter();
+    filtro.type = "bandpass"; filtro.frequency.value = 2400 + Math.random() * 2400; filtro.Q.value = .8;
+    const ganancia = c.createGain(); ganancia.gain.value = volumen;
+    fuente.connect(filtro).connect(ganancia).connect(c.destination);
+    fuente.start();
+  }
+  function blip() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime;
+    const osc = c.createOscillator();
+    const ganancia = c.createGain();
+    osc.type = "square";
+    osc.frequency.setValueAtTime(880, t);
+    osc.frequency.setValueAtTime(1320, t + .045);
+    ganancia.gain.setValueAtTime(.045, t);
+    ganancia.gain.exponentialRampToValueAtTime(.0001, t + .11);
+    osc.connect(ganancia).connect(c.destination);
+    osc.start(t); osc.stop(t + .12);
+  }
+  // Scratch de disco: ruido filtrado con un barrido rápido de ida y vuelta.
+  function scratch() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime, dur = .22;
+    const largo = Math.floor(c.sampleRate * dur);
+    const buffer = c.createBuffer(1, largo, c.sampleRate);
+    const datos = buffer.getChannelData(0);
+    for (let i = 0; i < largo; i++) datos[i] = Math.random() * 2 - 1;
+    const fuente = c.createBufferSource(); fuente.buffer = buffer;
+    const filtro = c.createBiquadFilter(); filtro.type = "bandpass"; filtro.Q.value = 6;
+    filtro.frequency.setValueAtTime(500, t);
+    filtro.frequency.exponentialRampToValueAtTime(3200, t + .07);
+    filtro.frequency.exponentialRampToValueAtTime(380, t + .2);
+    const ganancia = c.createGain();
+    ganancia.gain.setValueAtTime(.0001, t);
+    ganancia.gain.exponentialRampToValueAtTime(.16, t + .02);
+    ganancia.gain.exponentialRampToValueAtTime(.05, t + .09);
+    ganancia.gain.exponentialRampToValueAtTime(.12, t + .12);
+    ganancia.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    fuente.connect(filtro).connect(ganancia).connect(c.destination);
+    fuente.start(t); fuente.stop(t + dur);
+  }
+  // Bajo digital: golpe grave que cae de tono, saturado.
+  function bajo() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime;
+    const osc = c.createOscillator(); osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(110, t);
+    osc.frequency.exponentialRampToValueAtTime(38, t + .25);
+    const filtro = c.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 420;
+    const saturacion = c.createWaveShaper();
+    const curva = new Float32Array(256);
+    for (let i = 0; i < 256; i++) { const x = i / 128 - 1; curva[i] = Math.tanh(x * 3.5); }
+    saturacion.curve = curva;
+    const ganancia = c.createGain();
+    ganancia.gain.setValueAtTime(.22, t);
+    ganancia.gain.exponentialRampToValueAtTime(.0001, t + .3);
+    osc.connect(saturacion).connect(filtro).connect(ganancia).connect(c.destination);
+    osc.start(t); osc.stop(t + .32);
+  }
+  // Cada clic elige un sonido: 8-bit, scratch o bajo.
+  const repertorio = [blip, blip, scratch, bajo];
+  let anterior = -1;
+  function clic() {
+    let i;
+    do { i = Math.floor(Math.random() * repertorio.length); } while (i === anterior && repertorio.length > 1);
+    anterior = i;
+    repertorio[i]();
+  }
+
+  function iniciar() {
+    const boton = nodo("button", "boton-sistema boton-sonido");
+    boton.type = "button";
+    const pintar = () => {
+      boton.textContent = silenciado ? "♪ Sonido: no" : "♪ Sonido: sí";
+      boton.setAttribute("aria-pressed", String(!silenciado));
+      boton.setAttribute("aria-label", silenciado ? "Activar sonidos de la página" : "Silenciar sonidos de la página");
+    };
+    boton.addEventListener("click", () => {
+      silenciado = !silenciado;
+      try { localStorage.setItem(clave, silenciado ? "no" : "si"); } catch {}
+      pintar();
+      if (!silenciado) blip();
+    });
+    pintar();
+    const fila = document.querySelector(".botones-88");
+    if (fila) fila.prepend(boton);  // primero en la fila de botones del pie
+    else document.body.append(boton);
+    document.addEventListener("pointerdown", e => {
+      if (e.target.closest("a,button,summary,select,label,.ampliar") && !e.target.closest(".boton-sonido")) clic();
+      else ctx();
+    }, { passive: true });
+    document.addEventListener("pointerover", e => {
+      if (e.pointerType !== "mouse") return;
+      const blanco = e.target.closest("a,button,summary");
+      if (!blanco || blanco.contains(e.relatedTarget)) return;
+      const ahora = performance.now();
+      if (ahora - ultimoRoce < 70) return;
+      ultimoRoce = ahora;
+      estatica();
+    });
+  }
+  return { iniciar };
+})();
+
+// ---- 4. Pantalla de tele ----
 // Estática de tele vieja hecha con código (no descarga ningún video) y zapping entre canales.
 // Sin canales: estática oscura continua. Con canales (Panel → Ajustes del sitio → Canales del banner):
 // cada video se ve completo, en orden, y entre uno y otro hay nieve de duración al azar, como haciendo zapping.
@@ -251,8 +444,11 @@ function iniciarPantalla(pantalla, canales) {
 
   // Zapping: dos reproductores que se turnan, para que el siguiente canal cargue durante la nieve.
   // Sin videos con «ahorro de datos» activado o con conexión lenta (2G/3G): queda solo la estática dibujada.
+  // Safari y Firefox no dicen cómo es la conexión: ahí los videos esperan unos segundos con la
+  // pestaña abierta y el banner a la vista, así quien solo pasa no descarga nada.
   const conexion = navigator.connection;
   const ahorro = Boolean(conexion && (conexion.saveData || /(^|-)2g|3g/.test(conexion.effectiveType || "")));
+  let espera = conexion ? 0 : 4000;
   const lista = (canales || []).filter(c => c && c.video);
   let reproductores = [];
   let turno = 0;
@@ -265,7 +461,7 @@ function iniciarPantalla(pantalla, canales) {
       const v = document.createElement("video");
       v.muted = true;
       v.playsInline = true;
-      v.preload = "auto";
+      v.preload = "none";  // ninguno descarga hasta que le toca
       v.setAttribute("aria-hidden", "true");
       v.className = "canal";
       pantalla.prepend(v);
@@ -275,6 +471,7 @@ function iniciarPantalla(pantalla, canales) {
   function preparar(v, canal) {
     if (v.dataset.src !== canal.video) {
       v.dataset.src = canal.video;
+      v.preload = "auto";
       v.src = ruta(canal.video);
     }
     const inicio = Number(canal.desde) || 0;
@@ -322,6 +519,11 @@ function iniciarPantalla(pantalla, canales) {
       modo = "estatica";
       return;
     }
+    if (espera) {
+      const estaSesion = sesion;
+      reloj = setTimeout(() => { if (estaSesion === sesion) { espera = 0; hacerNieve(); } }, espera);
+      return;
+    }
     hacerNieve();
   }
   encender();
@@ -332,6 +534,7 @@ function iniciarFondo(canales) {
 }
 
 
+// ---- 5. Marquesina ----
 // Escribe ~~así~~ en una frase para que salga tachada.
 function conTachados(frase) {
   const span = nodo("span");
@@ -391,149 +594,18 @@ function iniciarMarquesina(sitio, extra = []) {
   if (ancho) pista.style.animationDuration = Math.round(ancho / 60) + "s";
 }
 
-// Sonidos de interfaz sintetizados en el navegador: no hay archivos de audio que descargar.
-// Suenan desde el primer clic o toque (antes, el navegador no lo permite) y se pueden silenciar.
-const sonido = (() => {
-  const clave = "bm-sonido";
-  let silenciado = false;
-  try { silenciado = localStorage.getItem(clave) === "no"; } catch {}
-  let contexto = null;
-  let ultimoRoce = 0;
-  function ctx() {
-    if (silenciado) return null;
-    if (!contexto) {
-      const Contexto = window.AudioContext || window.webkitAudioContext;
-      if (!Contexto) return null;
-      contexto = new Contexto();
-    }
-    if (contexto.state === "suspended") contexto.resume();
-    return contexto;
-  }
-  function estatica(duracion = .05, volumen = .035) {
-    const c = ctx(); if (!c || c.state !== "running") return;
-    const largo = Math.floor(c.sampleRate * duracion);
-    const buffer = c.createBuffer(1, largo, c.sampleRate);
-    const datos = buffer.getChannelData(0);
-    for (let i = 0; i < largo; i++) datos[i] = (Math.random() * 2 - 1) * (1 - i / largo);
-    const fuente = c.createBufferSource();
-    fuente.buffer = buffer;
-    const filtro = c.createBiquadFilter();
-    filtro.type = "bandpass"; filtro.frequency.value = 2400 + Math.random() * 2400; filtro.Q.value = .8;
-    const ganancia = c.createGain(); ganancia.gain.value = volumen;
-    fuente.connect(filtro).connect(ganancia).connect(c.destination);
-    fuente.start();
-  }
-  function blip() {
-    const c = ctx(); if (!c) return;
-    const t = c.currentTime;
-    const osc = c.createOscillator();
-    const ganancia = c.createGain();
-    osc.type = "square";
-    osc.frequency.setValueAtTime(880, t);
-    osc.frequency.setValueAtTime(1320, t + .045);
-    ganancia.gain.setValueAtTime(.045, t);
-    ganancia.gain.exponentialRampToValueAtTime(.0001, t + .11);
-    osc.connect(ganancia).connect(c.destination);
-    osc.start(t); osc.stop(t + .12);
-  }
-  // Scratch de disco: ruido filtrado con un barrido rápido de ida y vuelta.
-  function scratch() {
-    const c = ctx(); if (!c) return;
-    const t = c.currentTime, dur = .22;
-    const largo = Math.floor(c.sampleRate * dur);
-    const buffer = c.createBuffer(1, largo, c.sampleRate);
-    const datos = buffer.getChannelData(0);
-    for (let i = 0; i < largo; i++) datos[i] = Math.random() * 2 - 1;
-    const fuente = c.createBufferSource(); fuente.buffer = buffer;
-    const filtro = c.createBiquadFilter(); filtro.type = "bandpass"; filtro.Q.value = 6;
-    filtro.frequency.setValueAtTime(500, t);
-    filtro.frequency.exponentialRampToValueAtTime(3200, t + .07);
-    filtro.frequency.exponentialRampToValueAtTime(380, t + .2);
-    const ganancia = c.createGain();
-    ganancia.gain.setValueAtTime(.0001, t);
-    ganancia.gain.exponentialRampToValueAtTime(.16, t + .02);
-    ganancia.gain.exponentialRampToValueAtTime(.05, t + .09);
-    ganancia.gain.exponentialRampToValueAtTime(.12, t + .12);
-    ganancia.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    fuente.connect(filtro).connect(ganancia).connect(c.destination);
-    fuente.start(t); fuente.stop(t + dur);
-  }
-  // Bajo digital: golpe grave que cae de tono, saturado.
-  function bajo() {
-    const c = ctx(); if (!c) return;
-    const t = c.currentTime;
-    const osc = c.createOscillator(); osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(110, t);
-    osc.frequency.exponentialRampToValueAtTime(38, t + .25);
-    const filtro = c.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.value = 420;
-    const saturacion = c.createWaveShaper();
-    const curva = new Float32Array(256);
-    for (let i = 0; i < 256; i++) { const x = i / 128 - 1; curva[i] = Math.tanh(x * 3.5); }
-    saturacion.curve = curva;
-    const ganancia = c.createGain();
-    ganancia.gain.setValueAtTime(.22, t);
-    ganancia.gain.exponentialRampToValueAtTime(.0001, t + .3);
-    osc.connect(saturacion).connect(filtro).connect(ganancia).connect(c.destination);
-    osc.start(t); osc.stop(t + .32);
-  }
-  // Cada clic elige un sonido: 8-bit, scratch o bajo.
-  const repertorio = [blip, blip, scratch, bajo];
-  let anterior = -1;
-  function clic() {
-    let i;
-    do { i = Math.floor(Math.random() * repertorio.length); } while (i === anterior && repertorio.length > 1);
-    anterior = i;
-    repertorio[i]();
-  }
-
-  function iniciar() {
-    const boton = nodo("button", "boton-sonido");
-    boton.type = "button";
-    const pintar = () => {
-      boton.textContent = silenciado ? "♪ Sonido: no" : "♪ Sonido: sí";
-      boton.setAttribute("aria-pressed", String(!silenciado));
-      boton.setAttribute("aria-label", silenciado ? "Activar sonidos de la página" : "Silenciar sonidos de la página");
-    };
-    boton.addEventListener("click", () => {
-      silenciado = !silenciado;
-      try { localStorage.setItem(clave, silenciado ? "no" : "si"); } catch {}
-      pintar();
-      if (!silenciado) blip();
-    });
-    pintar();
-    const fila = document.querySelector(".botones-88");
-    if (fila) fila.prepend(boton);  // primero en la fila de botones del pie
-    else document.body.append(boton);
-    document.addEventListener("pointerdown", e => {
-      if (e.target.closest("a,button,summary,select,label,.ampliar") && !e.target.closest(".boton-sonido")) clic();
-      else ctx();
-    }, { passive: true });
-    document.addEventListener("pointerover", e => {
-      if (e.pointerType !== "mouse") return;
-      const blanco = e.target.closest("a,button,summary");
-      if (!blanco || blanco.contains(e.relatedTarget)) return;
-      const ahora = performance.now();
-      if (ahora - ultimoRoce < 70) return;
-      ultimoRoce = ahora;
-      estatica();
-    });
-  }
-  return { iniciar };
-})();
-
-// Compartir una ficha: el enlace apunta a t/<id>.html, que trae la vista previa con el afiche
-// (WhatsApp e Instagram la leen de ahí) y manda a la ficha real.
+// ---- 6. Compartir y calendario ----
+// Compartir una ficha: el enlace apunta a t/<id>.html (tocatas) o t/artista-<id>.html, que traen
+// la vista previa con el afiche (WhatsApp e Instagram la leen de ahí) y mandan a la ficha real.
 function enlaceParaCompartir(evento) {
   return new URL("t/" + encodeURIComponent(evento.id) + ".html", location.href.replace(/[^/]*$/, "")).href;
 }
-function botonCompartir(evento) {
-  const boton = nodo("button", "boton boton-compartir", "Compartir");
+function botonCompartir(evento, { url = enlaceParaCompartir(evento), texto = evento.titulo + " · " + fechaCL(evento.fecha) } = {}) {
+  const boton = nodo("button", "boton boton-secundario boton-compartir", "Compartir");
   boton.type = "button";
   boton.addEventListener("click", async () => {
-    const url = enlaceParaCompartir(evento);
-    const texto = evento.titulo + " · " + fechaCL(evento.fecha);
     if (navigator.share) {
-      try { await navigator.share({ title: evento.titulo, text: texto, url }); return; } catch (e) { if (e.name === "AbortError") return; }
+      try { await navigator.share({ title: evento.titulo || evento.nombre, text: texto, url }); return; } catch (e) { if (e.name === "AbortError") return; }
     }
     window.open("https://wa.me/?text=" + encodeURIComponent(texto + " " + url), "_blank", "noopener");
   });
@@ -578,13 +650,14 @@ function descargarCalendario(evento) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
-function botonCalendario(evento, clase = "boton boton-calendario") {
+function botonCalendario(evento, clase = "boton boton-secundario boton-calendario") {
   const boton = nodo("button", clase, "Agregar al calendario");
   boton.type = "button";
   boton.addEventListener("click", e => { e.stopPropagation(); descargarCalendario(evento); });
   return boton;
 }
 
+// ---- 7. Letras recortadas, carrusel y estrellas ----
 // Letras recortadas tipo carta de rescate. Quien usa lector de pantalla oye la palabra completa.
 function recortar(elemento) {
   const texto = elemento.textContent.trim();
@@ -715,6 +788,34 @@ function iniciarVolverArriba() {
   celular.addEventListener("change", revisar);
 }
 iniciarVolverArriba();
+
+// ---- 8. Frecuencias impresas ----
+// Códigos «BM#…» que solo aparecen en papel (afiches, fanzines). En el sitio no están escritos:
+// data/frecuencias.json guarda una huella de cada código y su transmisión cifrada con el mismo
+// código, así que solo quien lo tiene en la mano puede leerla. Se generan con
+// herramientas/frecuencias.mjs a partir de un archivo privado que no se sube al repositorio.
+const FRECUENCIA = { vueltas: 150000, salId: "bm:frecuencia:id", salClave: "bm:frecuencia:clave" };
+const normalizarFrecuencia = texto => String(texto || "").toUpperCase().replace(/\s+/g, "");
+async function derivarFrecuencia(codigo, sal, uso) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(codigo), "PBKDF2", false, ["deriveBits", "deriveKey"]);
+  const parametros = { name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(sal), iterations: FRECUENCIA.vueltas };
+  return uso === "clave"
+    ? crypto.subtle.deriveKey(parametros, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"])
+    : crypto.subtle.deriveBits(parametros, base, 256);
+}
+// Devuelve { id, titulo, lineas } si el código es una frecuencia real; si no, null.
+async function abrirFrecuencia(texto) {
+  const codigo = normalizarFrecuencia(texto);
+  if (!/^BM#[A-Z0-9]{4,}$/.test(codigo) || !window.crypto?.subtle) return null;
+  const lista = (await (await fetch("data/frecuencias.json", { cache: "no-cache" })).json()).frecuencias || [];
+  const huella = [...new Uint8Array(await derivarFrecuencia(codigo, FRECUENCIA.salId))].map(b => b.toString(16).padStart(2, "0")).join("");
+  const entrada = lista.find(f => f.id === huella);
+  if (!entrada) return null;
+  const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const clave = await derivarFrecuencia(codigo, FRECUENCIA.salClave, "clave");
+  const claro = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(entrada.iv) }, clave, bytes(entrada.datos));
+  return { id: huella.slice(0, 12), ...JSON.parse(new TextDecoder().decode(claro)) };
+}
 
 document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();

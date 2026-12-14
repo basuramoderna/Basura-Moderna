@@ -67,18 +67,19 @@ function mostrarCartelera(datos) {
     if (evento.bandas?.length) info.append(nodo("p", "", evento.bandas.join(" · ")));
     info.append(nodo("p", "subdato", [evento.hora && evento.hora + " h", evento.direccion].filter(Boolean).join(" · ")));
     fila.append(dia, miniatura, info);
-    // Cada próxima fecha lleva su botón a la ticketera, y toda la fila funciona como ese enlace.
+    // Cada próxima fecha lleva su botón de entradas, y toda la fila funciona como ese enlace.
+    // Sin enlace todavía: el botón queda gris y deshabilitado, como en Windows.
     if (vigente) {
       const acciones = nodo("div", "ticket-acciones");
       if (urlExterna(evento.entrada)) {
-        const boton = externo("Ir a la ticketera", evento.entrada, "boton rojo enlace-ticket");
+        const boton = externo("Entradas", evento.entrada, "boton rojo enlace-ticket");
+        boton.setAttribute("aria-label", "Entradas para " + evento.titulo + " (se abre en otra pestaña)");
         acciones.append(boton);
         fila.classList.add("ticket-clic");
         fila.addEventListener("click", e => { if (!e.target.closest("a, button")) boton.click(); });
       } else {
-        const espera = nodo("span", "boton rojo deshabilitado", "Ir a la ticketera");
+        const espera = nodo("span", "boton rojo deshabilitado", "Entradas por anunciar");
         espera.setAttribute("aria-disabled", "true");
-        espera.title = "Entradas por anunciar";
         acciones.append(espera);
       }
       acciones.append(botonCalendario(evento, "accion-peq boton-calendario"));

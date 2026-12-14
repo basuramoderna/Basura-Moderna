@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL">
+<html lang="es-CL" data-version="8.1">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,35 +18,42 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="La rata roja de Basura Moderna junto al logo del colectivo">
     <meta name="twitter:card" content="summary_large_image">
+    <!-- comun:cabeza -->
     <link rel="icon" href="assets/marcas/icono.png">
-    <link rel="preload" href="assets/fuentes/basura-pixel.woff" as="font" type="font/woff" crossorigin>
+    <link rel="preload" href="assets/fuentes/dotgothic16-gruesa.woff" as="font" type="font/woff" crossorigin>
     <script>
-      // Antes de pintar: movimiento apagado (botón del pie) y pantalla de arranque (js/y2k.js)
-      // cada vez que se recarga la página o se entra al sitio desde fuera.
+      // Antes de pintar: marca que hay JavaScript, el movimiento apagado (botón del pie) y la
+      // pantalla de arranque (js/y2k.js), que sale al recargar o al entrar al sitio desde fuera.
+      // Si la persona nunca tocó «Movimiento», manda la preferencia del sistema.
       (function () {
+        var raiz = document.documentElement;
+        raiz.classList.add("js");
         try {
-          var raiz = document.documentElement, quieto = localStorage.getItem("bm-movimiento") === "no";
-          if (quieto) raiz.classList.add("quieto");
+          var eleccion = localStorage.getItem("bm-movimiento");
+          var quieto = eleccion ? eleccion === "no" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (eleccion === "no") raiz.classList.add("quieto");
+          if (eleccion === "si") raiz.classList.add("movimiento-elegido");
           var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
           var recarga = nav && nav.type === "reload";
           var deFuera = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
-          if (!quieto && (recarga || deFuera) && !matchMedia("(prefers-reduced-motion: reduce)").matches) raiz.classList.add("arrancando");
+          if (!quieto && (recarga || deFuera)) raiz.classList.add("arrancando");
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/estilos.css?v=7.4">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=7.4">
-    <link rel="stylesheet" href="css/capa-punk.css?v=7.4">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=7.4">
-    <!-- Solo celulares y pantallas táctiles: el computador no usa este archivo -->
-    <link rel="stylesheet" href="css/movil.css?v=7.4" media="(max-width: 760px), (hover: none)">
-    <script src="js/datos.js?v=7.4" defer></script>
-    <script src="js/comun.js?v=7.4" defer></script>
-    <script src="js/archivo.js?v=7.4" defer></script>
-    <script src="js/y2k.js?v=7.4" defer></script>
-    <script src="js/ps2.js?v=7.4" defer></script>
+    <link rel="stylesheet" href="css/sitio.css?v=8.1">
+    <!-- /comun -->
+    <!-- comun:scripts archivo -->
+    <script src="js/datos.js?v=8.1" defer></script>
+    <script src="js/comun.js?v=8.1" defer></script>
+    <script src="js/archivo.js?v=8.1" defer></script>
+    <script src="js/y2k.js?v=8.1" defer></script>
+    <script src="js/ps2.js?v=8.1" defer></script>
+    <script src="js/logros.js?v=8.1" defer></script>
+    <script src="js/juegos.js?v=8.1" defer></script>
+    <!-- /comun -->
   </head>
   <body class="pagina-colectivo pagina-ficha">
+    <!-- comun:cabecera tocatas -->
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <header class="franja-localidades">
@@ -60,14 +67,16 @@
         <a href="waren-fm.html"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
       </nav>
     </header>
+    <!-- /comun -->
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal" class="ancho seccion ficha">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <a id="volver-archivo" class="boton volver-archivo" href="colectivo.html#archivo">Volver al archivo</a>
+      <a id="volver-archivo" class="boton boton-secundario volver-archivo" href="colectivo.html#archivo">← Volver al archivo</a>
       <article id="ficha-tocata">
         <h1>Ficha de tocata</h1>
       </article>
     </main>
+    <!-- comun:pie -->
     <footer class="pie">
       <div class="franja-boletos" aria-hidden="true"><span>COLECTIVO BASURA MODERNA</span><span>AUTOGESTIÓN DESDE 2022</span><span>COLECTIVO BASURA MODERNA</span><span>V REGIÓN</span><span>COLECTIVO BASURA MODERNA</span><span>NO AL CENTRALISMO</span><span>COLECTIVO BASURA MODERNA</span></div>
       <div class="ancho pie-interior">
@@ -82,10 +91,11 @@
         <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
         <a href="waren-fm.html"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
         <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
-        <img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31">
-        <img src="assets/decoracion/boton-diy.png" alt="D.I.Y., hazlo tú mismo" width="88" height="31">
+        <button class="boton-88 boton-sin-rastreo" type="button"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31"></button>
+        <img src="assets/decoracion/boton-diy.png" alt="D.I.Y., hazlo tú mismx" width="88" height="31">
         <img src="assets/decoracion/boton-valparaiso-antifascista.png" alt="Valparaíso antifascista" width="88" height="31">
       </div>
     </footer>
+    <!-- /comun -->
   </body>
 </html>

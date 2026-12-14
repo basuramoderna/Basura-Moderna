@@ -1,0 +1,382 @@
+@layer sitio {
+
+  /* ---- Capa Y2K: herramientas ---- */
+  /* Los logros, dentro de su ventana */
+  .ventana-logros .panel-logros {
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  /* Texto que hay que leer: nunca bajo 13 px */
+  .logro-info small,
+  .logro-como {
+    font-size: .8125rem;
+  }
+
+  /* ---- Capa PS2: juego ---- */
+  /* --------------------------------------------------------------------------
+     Relieve y posterizado al pasar el mouse
+     -------------------------------------------------------------------------- */
+  .filtros-ps2 {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+  /* --------------------------------------------------------------------------
+     Logros
+     -------------------------------------------------------------------------- */
+  .panel-logros {
+    border: 2px solid var(--hueso);
+    background: linear-gradient(rgba(14, 14, 14, .9), rgba(14, 14, 14, .9)), url("../../assets/decoracion/fotocopia.webp") center/300px;
+    box-shadow: 7px 7px 0 var(--rojo);
+    padding: clamp(14px, 2.4vw, 26px);
+  }
+  .logros-cabeza {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .logros-cabeza canvas {
+    width: 96px;
+    height: 96px;
+    image-rendering: pixelated;
+    flex: none;
+  }
+  .contador-logros {
+    display: grid;
+    gap: 6px;
+  }
+  .contador-etiqueta {
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
+  }
+  /* Cromo líquido */
+  .contador-numero {
+    background: linear-gradient(180deg, #ffffff 0%, #c9d4df 36%, #7d8896 50%, #f1f5f9 58%, #8b95a1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 0 #000);
+    font: 48px/1 var(--letra-sistema);
+  }
+  .contador-barra {
+    display: block;
+    width: min(280px, 60vw);
+    height: 12px;
+    padding: 2px;
+    border: 1px solid #e8e5de;
+    background: #111;
+  }
+  .contador-barra i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--rojo), var(--amarillo), var(--acido));
+    transition: width .4s;
+  }
+  /* Torres de memoria: una por sección, crecen con las visitas. No se explican. */
+  .torres-memoria {
+    flex: none;
+    width: 132px;
+    height: 72px;
+    image-rendering: pixelated;
+  }
+  /* Guardar, cargar y formatear la memory card */
+  .tarjeta-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-left: auto;
+    align-self: flex-end;
+  }
+  .tarjeta-acciones .borrar-logros:not(:hover, :focus-visible) {
+    color: #c9c5bd;
+  }
+  .tarjeta-estado {
+    min-height: 1.2em;
+    margin: -10px 0 16px;
+    color: var(--acido);
+    font: 16px/1.2 var(--letra-sistema);
+  }
+  .tarjeta-estado:empty {
+    display: none;
+  }
+  .lista-logros {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px 8px;
+  }
+  /* Filas de 12 (6 en pantallas angostas): la pista de las medallas de los bordes se alinea hacia adentro. */
+  .logro:nth-child(12n + 1) .logro-info,
+  .logro:nth-child(12n + 2) .logro-info {
+    left: 0;
+    transform: none;
+  }
+  .logro:nth-child(12n) .logro-info,
+  .logro:nth-child(12n + 11) .logro-info {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  @media (max-width: 1000px) {
+    .lista-logros {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .logro:nth-child(6n + 1) .logro-info {
+      left: 0;
+      right: auto;
+      transform: none;
+    }
+    .logro:nth-child(6n) .logro-info {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+  }
+  .logro {
+    position: relative;
+  }
+  .logro-medalla {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 6px;
+    border: 0;
+    background: none;
+    transition: transform .1s;
+  }
+  .logro-medalla svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(3px 4px 0 #000);
+  }
+  .logro-medalla text {
+    font: 26px "Basura Pixel", monospace;
+    fill: var(--negro-profundo);
+  }
+  /* Bloqueada: solo la silueta, en negro, con borde punteado */
+  .medalla-silueta {
+    fill: #070707;
+    stroke: #4a4844;
+    stroke-width: 3;
+    stroke-dasharray: 6 5;
+  }
+  .logro:not(.hecho) .logro-medalla svg {
+    filter: none;
+  }
+  .logro:not(.hecho) .logro-medalla[aria-expanded="true"] .medalla-silueta {
+    stroke: var(--acido);
+  }
+  .logro.hecho .logro-medalla:is(:hover, :focus-visible) {
+    transform: rotate(-8deg) scale(1.08);
+  }
+  .logro-info {
+    position: absolute;
+    z-index: 20;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    display: none;
+    width: 220px;
+    max-width: 72vw;
+    transform: translateX(-50%);
+    padding: 9px 11px;
+    background: var(--tinta-fotocopia);
+    border: 2px solid var(--acido);
+    box-shadow: 4px 4px 0 var(--rojo);
+    text-align: left;
+  }
+  .logro:is(:hover, :focus-within) .logro-info {
+    display: grid;
+    gap: 3px;
+  }
+  .logro-info strong {
+    font: 900 1rem/1.15 var(--display);
+  }
+  .logro-info .logro-frase {
+    color: var(--amarillo);
+    font: italic 900 .88rem/1.35 var(--display);
+  }
+  .logro-info .logro-como {
+    color: #e8e5de;
+    font-size: .85rem;
+    line-height: 1.35;
+  }
+  .logro-info small {
+    color: var(--acido);
+    font: 16px/1.2 var(--letra-sistema);
+  }
+  .logro:not(.hecho) .logro-info strong {
+    color: #9d9a92;
+  }
+  .logro-info .logro-pista {
+    color: var(--acido);
+    font-size: .85rem;
+    line-height: 1.35;
+  }
+  .logro-info .logro-pista[hidden] {
+    display: none;
+  }
+  /* Aviso «LOGRO DESBLOQUEADO»: arriba a la derecha, bajo las barras, para no tapar contenido */
+  .avisos-logro {
+    position: fixed;
+    right: 16px;
+    top: 64px;
+    z-index: 95;
+    display: grid;
+    gap: 10px;
+    pointer-events: none;
+  }
+  html.anclas-visibles .avisos-logro {
+    top: 110px;
+  }
+  .aviso-logro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(340px, calc(100vw - 32px));
+    padding: 10px 14px 10px 10px;
+    background: linear-gradient(180deg, #2a2f38, #0b0d11);
+    border: 2px solid #cfd8e3;
+    box-shadow: 0 0 0 2px #000, 5px 5px 0 2px var(--rojo);
+    color: #fff;
+    animation: aviso-entra .3s steps(4) both;
+  }
+  .aviso-logro.saliendo {
+    animation: aviso-sale .45s steps(4) both;
+  }
+  .aviso-medalla {
+    flex: none;
+    width: 54px;
+    height: 54px;
+  }
+  .aviso-medalla svg {
+    width: 100%;
+    height: 100%;
+  }
+  .aviso-medalla text {
+    font: 26px "Basura Pixel", monospace;
+    fill: var(--negro-profundo);
+  }
+  .aviso-texto {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .aviso-etiqueta {
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
+  }
+  .aviso-texto strong {
+    font: 900 1.05rem/1.1 var(--display);
+  }
+  .aviso-texto small {
+    color: #c9c5bd;
+    font-size: .78rem;
+    line-height: 1.3;
+  }
+  @media (max-width: 760px) {
+    .lista-logros {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px 4px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .aviso-logro,
+    .aviso-logro.saliendo {
+      animation: none;
+    }
+    .logro-medalla {
+      transition: none;
+    }
+  }
+  .aviso-huevos {
+    position: fixed;
+    left: 50%;
+    top: 18px;
+    z-index: 96;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    background: var(--tinta-fotocopia);
+    border: 2px solid #9aa6b4;
+    box-shadow: 3px 3px 0 var(--rojo);
+    color: #e8edf3;
+    font: 16px/1 var(--letra-sistema);
+    pointer-events: none;
+  }
+
+  /* ---- Pantallas angostas ---- */
+  @media (hover: none) {
+    .logro.hecho .logro-medalla:is(:hover, :focus-visible) {
+      transform: none;
+    }
+  }
+  @media (max-width: 760px) {
+    /* Avisos de logros y textos de ayuda: arriba de la barra */
+    .avisos-logro {
+      left: 10px;
+      right: 10px;
+      top: calc(var(--alto-barra-sistema, 41px) + 8px);
+    }
+    html.anclas-visibles .avisos-logro {
+      top: calc(var(--alto-barra-sistema, 41px) + 50px);
+    }
+    .aviso-logro {
+      width: auto;
+      padding: 8px 10px;
+      gap: 10px;
+    }
+    .aviso-medalla {
+      width: 42px;
+      height: 42px;
+    }
+    .aviso-texto strong {
+      font-size: .95rem;
+    }
+    /* ------------------------------------------------------------------------
+       Logros: cabecera compacta; la pista aparece fija abajo al tocar una medalla
+       ------------------------------------------------------------------------ */
+    .logros-cabeza {
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .logros-cabeza canvas {
+      width: 64px;
+      height: 64px;
+    }
+    .contador-numero {
+      font-size: 32px;
+    }
+    .torres-memoria {
+      order: 3;
+    }
+    .tarjeta-acciones {
+      order: 4;
+      width: 100%;
+      margin-left: 0;
+    }
+    .tarjeta-acciones .boton-sistema {
+      flex: 1 1 auto;
+      min-height: 40px;
+    }
+    .logro-info,
+    .lista-logros .logro .logro-info {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(70px + env(safe-area-inset-bottom));
+      width: auto;
+      max-width: none;
+      transform: none;
+      z-index: 85;
+    }
+  }
+}

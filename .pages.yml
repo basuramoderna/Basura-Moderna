@@ -137,14 +137,14 @@ content:
             options:
               media: afiches
           - name: mini
-            label: Miniatura del afiche (opcional)
-            description: Versión chica del afiche. Si la dejas vacía, se usa el afiche grande.
+            label: Miniatura del afiche (se hace sola)
+            description: Versión chica del afiche (360 px). Si la dejas vacía, el sitio la crea solo al guardar.
             type: image
             options:
               media: afiches
           - name: medio
-            label: Versión mediana del afiche (opcional)
-            description: La que se ve en la ficha (unos 1000 px de ancho). Si la dejas vacía, se usa el afiche grande.
+            label: Versión mediana del afiche (se hace sola)
+            description: La que se ve en la ficha (1040 px de ancho). Si la dejas vacía, el sitio la crea solo al guardar.
             type: image
             options:
               media: afiches
@@ -152,9 +152,39 @@ content:
             label: Descripción del afiche para personas ciegas
             description: Qué se ve en el afiche, en una frase.
             type: string
+          - name: adicionales
+            label: Imágenes adicionales (afiche de la gira, versiones alternativas)
+            description: Se apilan detrás del afiche principal como un mazo de cartas; en la ficha, un botón trae la siguiente al frente.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.titulo}"
+            fields:
+              - name: src
+                label: Imagen
+                type: image
+                options:
+                  media: afiches
+              - name: titulo
+                label: Qué es (por ejemplo «Afiche de la gira»)
+                type: string
+              - name: alt
+                label: Qué se ve en la imagen
+                type: string
+              - name: medio
+                label: Versión mediana (opcional)
+                type: image
+                options:
+                  media: afiches
+              - name: mini
+                label: Miniatura (opcional)
+                type: image
+                options:
+                  media: afiches
           - name: afichista
             label: Afichista
-            description: Escribe el nombre igual que aparece en «Afichistas» para que salgan sus redes. Déjalo vacío si no se sabe.
+            description: Escribe el nombre igual que en su ficha de Artistas (Tocatas → Artistas) para que salgan sus redes. Si son varias personas, sepáralas con comas o «y». Déjalo vacío si no se sabe.
             type: string
           - name: nota
             label: Nota de archivo
@@ -445,6 +475,39 @@ content:
           - name: url
             label: Enlace de YouTube
             type: string
+      - name: estatica
+        label: Warén XM · canal «Estática de protesta»
+        description: Un canal de pura estática que siempre está al final del dial de Warén XM.
+        type: object
+        fields:
+          - name: titulo
+            label: Nombre del canal
+            type: string
+          - name: texto
+            label: Texto sobre la estática
+            type: text
+      - name: codec
+        label: Cabina del DJ (codec)
+        description: El DJ contesta con un saludo, la pista de un logro que le falte a quien llama y una despedida, elegidos al azar.
+        type: object
+        fields:
+          - name: nombre
+            label: Nombre del DJ
+            type: string
+          - name: saludos
+            label: Saludos
+            type: string
+            list: true
+          - name: despedidas
+            label: Despedidas
+            type: string
+            list: true
+          - name: voz
+            label: Audio de la voz (opcional, MP3)
+            description: Suena al empezar la llamada. Si queda vacío, la llamada es solo texto.
+            type: file
+            options:
+              media: audio
       - name: rotacion
         label: En rotación
         description: Para cambiar la música de la semana basta con editar estos temas. Lo mínimo es canción, banda y link de YouTube (de ahí sale la imagen y el reproductor). La portada propia y los botones de otras plataformas son opcionales.
@@ -668,6 +731,11 @@ content:
     operations:
       delete: false
     fields:
+      - name: version
+        label: Versión del sitio (no tocar)
+        description: La cambia quien programa. Sirve para que los navegadores no se queden con archivos viejos.
+        type: string
+        hidden: true
       - name: limiteCartelera
         label: Cantidad de fechas en la cartelera del inicio (de 1 a 5)
         type: number

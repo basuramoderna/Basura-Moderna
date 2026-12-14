@@ -1,0 +1,218 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .pie-interior p {
+    font: 700 .78rem/1.45 var(--mono);
+    letter-spacing: .065em;
+    text-transform: uppercase;
+  }
+  .pie nav a {
+    font: 700 .86rem/1.25 var(--mono);
+  }
+  .pie nav a:hover {
+    color: var(--rojo);
+    border-color: var(--rojo);
+  }
+  .pie {
+    margin-top: 30px;
+    border-top: 1px solid var(--borde);
+    background: #151515;
+  }
+  .pie-interior {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-block: 30px;
+  }
+  .pie-marca img {
+    width: 130px;
+    height: auto;
+  }
+  .pie-interior p {
+    font-weight: 400;
+    font-size: .76rem;
+    color: #bbb8b0;
+  }
+  .pie nav {
+    margin-left: auto;
+    display: flex;
+    gap: 22px;
+  }
+  .pie nav a {
+    color: var(--hueso);
+  }
+  @media(max-width: 760px) {
+    .pie-interior {
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .pie nav {
+      gap: 15px;
+    }
+  }
+  @media(max-width: 520px) {
+    .pie-interior {
+      display: grid;
+      grid-template-columns: max-content minmax(0,1fr);
+      gap: 16px 19px;
+    }
+    .pie-marca img {
+      width: 100px;
+    }
+    .pie nav {
+      margin: 0;
+      grid-column: 1/-1;
+    }
+  }
+  .contacto-enlaces {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 1rem;
+  }
+  .contacto-enlace {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .3rem;
+    padding: clamp(.9rem, 2vw, 1.55rem);
+    background: #171717;
+    border: 1px solid #66635d;
+    text-decoration: none;
+  }
+  .contacto-enlace span {
+    font: bold .8rem/1.4 var(--mono);
+    text-transform: uppercase;
+    color: var(--ceniza);
+  }
+  .contacto-enlace strong {
+    font: 900 clamp(1rem, 1.8vw, 1.55rem)/1.2 var(--display);
+    overflow-wrap: anywhere;
+  }
+  .contacto-enlace:is(:hover,:focus-visible) {
+    border-color: var(--rojo);
+  }
+  .contacto-enlace:is(:hover,:focus-visible) strong {
+    color: var(--rojo);
+  }
+  @media (max-width: 520px) {
+    .contacto-enlaces {
+      grid-template-columns: 1fr;
+      gap: .65rem;
+    }
+  }
+
+  /* ---- Capa Y2K: herramientas ---- */
+  /* --------------------------------------------------------------------------
+     Contacto y proyectos
+     -------------------------------------------------------------------------- */
+  .contacto-enlaces {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .contacto-enlace {
+    transition: transform .08s, box-shadow .08s;
+  }
+  .contacto-enlace:is(:hover, :focus-visible) {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--rojo);
+  }
+  /* Mismo estilo que «✱ PRÓXIMOS EVENTOS» de la cartelera */
+  .contacto-subtitulo {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    margin: 2rem 0 .8rem;
+    padding-top: 10px;
+    border-top: 1px solid var(--borde);
+    color: var(--rojo);
+    font: 16px/1.2 var(--letra-sistema);
+    text-transform: uppercase;
+  }
+  .contacto-subtitulo::before {
+    content: "✱";
+  }
+  .contacto-enlaces.secundarios .contacto-enlace strong {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+  }
+  /* --------------------------------------------------------------------------
+     Pie con botones de 88×31
+     -------------------------------------------------------------------------- */
+  /* Pie compacto */
+  .pie {
+    margin-top: 20px;
+  }
+  .pie-interior {
+    align-items: center;
+    padding-block: 14px 10px;
+    gap: 20px;
+  }
+  .pie-marca img {
+    width: 110px;
+    height: auto;
+  }
+  /* Aviso cuando los datos no cargan */
+  .aviso-datos {
+    margin: 1rem var(--margen);
+    padding: 1rem 1.2rem;
+    border: 2px solid var(--amarillo);
+    background: #1d1a0a;
+    color: var(--amarillo);
+    font: 700 .95rem/1.5 var(--mono);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contacto-enlace {
+      transition: none;
+    }
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  .contacto-enlace {
+    background-image: linear-gradient(rgba(23, 23, 23, .8), rgba(23, 23, 23, .8)), url("../../assets/decoracion/fotocopia.webp");
+    background-size: auto, 300px;
+  }
+  /* Texto que hay que leer: nunca bajo 13 px */
+  .contacto-enlace span,
+  .pie-interior p {
+    font-size: .8125rem !important;
+  }
+
+  /* ---- Capa PS2: juego ---- */
+  /* --------------------------------------------------------------------------
+     Franja de boletos sobre el pie
+     -------------------------------------------------------------------------- */
+  .franja-boletos {
+    display: flex;
+    gap: 4px;
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--tinta-fotocopia);
+    border-bottom: 1px solid #2a2a2a;
+    padding: 4px 0;
+  }
+  .franja-boletos span {
+    flex: 1 0 auto;
+    text-align: center;
+    padding: 4px 14px 3px;
+    font: 900 12px/1 var(--display);
+    letter-spacing: .03em;
+  }
+  .franja-boletos span:nth-child(odd) {
+    background: #fff;
+    color: var(--rojo);
+  }
+  .franja-boletos span:nth-child(even) {
+    background: var(--rojo);
+    color: #fff;
+  }
+
+  /* ---- Pantallas angostas ---- */
+  @media (hover: none) {
+    .contacto-enlace:is(:hover, :focus-visible) {
+      transform: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .pie-interior {
+      padding-block: 16px 12px;
+    }
+  }
+}

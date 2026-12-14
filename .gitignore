@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# Textos privados de las frecuencias impresas (ver herramientas/frecuencias.mjs). Nunca se suben.
+herramientas/frecuencias-privadas.json

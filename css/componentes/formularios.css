@@ -1,0 +1,99 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  /* Archivo y fichas de las tocatas */
+  .filtros {
+    display: grid;
+    grid-template-columns: minmax(190px,1.4fr) minmax(140px,1fr) minmax(135px,.8fr) auto;
+    gap: 16px;
+    align-items: end;
+    background: #1b1b1b;
+    border: 1px solid var(--borde);
+    padding: 18px;
+  }
+  .filtros .enlace-linea {
+    margin: 0 4px 7px;
+    justify-self: start;
+  }
+  @media(max-width: 760px) {
+    .filtros {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media(max-width: 520px) {
+    .filtros {
+      padding: 13px;
+      gap: 13px 10px;
+    }
+    .filtros>label:first-child {
+      grid-column: 1/-1;
+    }
+    .filtros .enlace-linea {
+      margin: 0;
+    }
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  .filtros-artistas {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  }
+  @media (max-width: 760px) {
+    .filtros-artistas {
+      grid-template-columns: 1fr;
+    }
+  }
+  .aviso-sin-js {
+    margin: 1rem auto;
+    max-width: 720px;
+    padding: 14px 16px;
+    border: 2px solid var(--rojo);
+    background: #1b1a19;
+    font: .9rem/1.5 var(--mono);
+  }
+  .filtros-cartel {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  @media (max-width: 520px) {
+    .filtros-cartel {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Texto que hay que leer: nunca bajo 13 px */
+  .filtros label {
+    font: 700 .78rem/1.45 var(--mono);
+    letter-spacing: .065em;
+    text-transform: uppercase;
+    color: #ccc7bf;
+    display: grid;
+    gap: 7px;
+    font-size: .8125rem !important;
+  }
+
+  /* ---- Pantallas angostas ---- */
+  @media (max-width: 760px) {
+    /* ------------------------------------------------------------------------
+       Archivo: filtros en una columna, a 16 px para que el iPhone no haga zoom
+       ------------------------------------------------------------------------ */
+    .filtros {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .filtros label {
+      display: grid;
+      gap: 6px;
+    }
+    .filtros input,
+    .filtros select {
+      width: 100%;
+      min-height: 46px;
+      font-size: 16px;
+    }
+    .filtros .enlace-linea {
+      justify-self: start;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+}

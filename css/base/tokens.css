@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Variables del sitio: colores, letras y medidas.
+   Si un color o una letra se repite, va aquí con nombre.
+   ========================================================================== */
+@layer sitio {
+  :root {
+    color-scheme: dark;
+
+    /* Negros y papeles */
+    --negro: #101010;             /* fondo general */
+    --tinta: #161616;             /* fondo de tarjetas */
+    --tinta-fotocopia: #0b0b0b;   /* contornos, sombras duras y textos sobre claro */
+    --negro-profundo: #050505;    /* fondos de pantallas y cajas oscuras */
+    --hueso: #f1f0e9;             /* texto principal y papel */
+    --ceniza: #c1c0ba;            /* texto secundario */
+    --borde: #484843;
+
+    /* Rojos de la casa */
+    --rojo: #ff372f;
+    --rojo-profundo: #c81e17;     /* ventanas XP y fondos con texto blanco */
+    --rojo-sombra: #5a0d0a;       /* bordes y sombras de lo rojo */
+
+    /* Colores de la capa PS2 / Y2K */
+    --acido: var(--acido);
+    --magenta: #ff2fd0;
+    --cian: #2ff3ff;
+    --amarillo: #ffe14a;
+
+    /* Letras */
+    --display: Roboto, "Arial Black", Arial, sans-serif;        /* títulos (solo peso 900) */
+    --mono: "DejaVu Mono BM", Consolas, "Liberation Mono", monospace;
+    --letra-sistema: "BM Sistema", "Basura Pixel", "DejaVu Mono BM", monospace; /* DotGothic16 engrosada: menús, botones, ventanas */
+    --letra-pixel: "Basura Pixel", var(--mono);                 /* fuente original del colectivo: marquesina y medallas */
+    --texto: Tahoma, Verdana, Arial, sans-serif;                /* textos largos: la letra de Windows en 2000 */
+    --sistema: "Charcoal", "Chicago", "Geneva", Tahoma, Verdana, sans-serif;
+
+    /* Medidas */
+    --ancho: 1320px;
+    --margen: clamp(20px, 5vw, 80px);
+    --alto-banner: clamp(22rem, 31vw, 26rem);
+  }
+}

@@ -1,38 +1,106 @@
 <!doctype html>
-<html lang="es-CL">
+<html lang="es-CL" data-version="8.1">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101010">
     <meta name="robots" content="noindex">
-    <title>Página no encontrada — Basura Moderna</title>
+    <title>Memory card corrupta — Basura Moderna</title>
     <script>
-      // Fija la base del sitio para que estilos e imágenes carguen desde cualquier ruta rota.
+      // GitHub Pages muestra esta página para cualquier ruta rota (por ejemplo /Basura-Moderna/a/b/c).
+      // La base hace que estilos, imágenes y enlaces carguen desde la raíz del sitio. Va antes que todo lo demás.
       (function () {
-        var base = location.pathname.indexOf("/Basura-Moderna/") === 0 ? "/Basura-Moderna/" : "/";
-        document.write('<base href="' + base + '">');
+        var base = document.createElement("base");
+        base.href = location.pathname.indexOf("/Basura-Moderna/") === 0 ? "/Basura-Moderna/" : "/";
+        document.head.appendChild(base);
       })();
     </script>
+    <!-- comun:cabeza -->
     <link rel="icon" href="assets/marcas/icono.png">
-    <link rel="stylesheet" href="css/estilos.css?v=7.4">
-    <link rel="stylesheet" href="css/capa-y2k.css?v=7.4">
-    <link rel="stylesheet" href="css/capa-punk.css?v=7.4">
-    <link rel="stylesheet" href="css/capa-ps2.css?v=7.4">
-    <link rel="stylesheet" href="css/movil.css?v=7.4" media="(max-width: 760px), (hover: none)">
-    <script src="js/y2k.js?v=7.4" defer></script>
+    <link rel="preload" href="assets/fuentes/dotgothic16-gruesa.woff" as="font" type="font/woff" crossorigin>
+    <script>
+      // Antes de pintar: marca que hay JavaScript, el movimiento apagado (botón del pie) y la
+      // pantalla de arranque (js/y2k.js), que sale al recargar o al entrar al sitio desde fuera.
+      // Si la persona nunca tocó «Movimiento», manda la preferencia del sistema.
+      (function () {
+        var raiz = document.documentElement;
+        raiz.classList.add("js");
+        try {
+          var eleccion = localStorage.getItem("bm-movimiento");
+          var quieto = eleccion ? eleccion === "no" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (eleccion === "no") raiz.classList.add("quieto");
+          if (eleccion === "si") raiz.classList.add("movimiento-elegido");
+          var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+          var recarga = nav && nav.type === "reload";
+          var deFuera = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
+          if (!quieto && (recarga || deFuera)) raiz.classList.add("arrancando");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/sitio.css?v=8.1">
+    <!-- /comun -->
+    <!-- comun:scripts -->
+    <script src="js/datos.js?v=8.1" defer></script>
+    <script src="js/comun.js?v=8.1" defer></script>
+    <script src="js/y2k.js?v=8.1" defer></script>
+    <script src="js/ps2.js?v=8.1" defer></script>
+    <script src="js/logros.js?v=8.1" defer></script>
+    <script src="js/juegos.js?v=8.1" defer></script>
+    <!-- /comun -->
   </head>
   <body class="pagina-404">
+    <!-- comun:cabecera -->
+    <a class="saltar" href="#principal">Saltar al contenido</a>
+    <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
+    <header class="franja-localidades">
+      <nav class="localidades" aria-label="Principal">
+        <a href="index.html"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
+        <i aria-hidden="true"></i>
+        <a href="colectivo.html"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
+        <i aria-hidden="true"></i>
+        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
+        <i aria-hidden="true"></i>
+        <a href="waren-fm.html"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
+      </nav>
+    </header>
+    <!-- /comun -->
     <main id="principal" class="ancho seccion">
-      <div class="ventana error-404">
-        <div class="ventana-barra"><span>error_404.exe</span></div>
+      <div class="ventana error-404 memoria-corrupta">
+        <div class="ventana-barra"><span>ERROR_404.EXE</span></div>
         <div class="ventana-cuerpo">
-          <img src="assets/decoracion/rata-baila.gif" alt="" width="150" height="150">
+          <div class="tarjeta-rota" aria-hidden="true">
+            <span class="tarjeta-rota-etiqueta">BM1</span>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
           <div>
-            <h1>404</h1>
-            <p>Esta página no existe o cambió de lugar. Puede que el enlace esté mal escrito.</p>
-            <p class="acciones-404"><a class="boton rojo" href="index.html">Volver al inicio</a> <a class="boton" href="colectivo.html#archivo">Buscar una tocata</a></p>
+            <p class="error-404-codigo">MEMORY CARD (BM1) · RANURA ??</p>
+            <h1>No se puede leer esta página.</h1>
+            <p>Los datos de esta ruta están dañados o nunca existieron. Puede que el enlace esté mal escrito o que la página haya cambiado de lugar.</p>
+            <p class="acciones-404"><a class="boton rojo" href="index.html">Ir al inicio</a> <a class="boton boton-secundario" href="colectivo.html#archivo">Buscar en el archivo</a></p>
           </div>
         </div>
       </div>
     </main>
+    <!-- comun:pie -->
+    <footer class="pie">
+      <div class="franja-boletos" aria-hidden="true"><span>COLECTIVO BASURA MODERNA</span><span>AUTOGESTIÓN DESDE 2022</span><span>COLECTIVO BASURA MODERNA</span><span>V REGIÓN</span><span>COLECTIVO BASURA MODERNA</span><span>NO AL CENTRALISMO</span><span>COLECTIVO BASURA MODERNA</span></div>
+      <div class="ancho pie-interior">
+        <a href="index.html" class="pie-marca">
+          <img src="assets/marcas/bm-letras-blanco-pie.webp" alt="Basura Moderna" width="138" height="42" loading="lazy">
+        </a>
+        <p>Autogestión desde 2022<br>Región de Valparaíso, Chile</p>
+        <img class="pie-gif" src="assets/decoracion/rata-baila.gif" alt="" width="75" height="75">
+      </div>
+      <div class="ancho botones-88">
+        <a href="index.html"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
+        <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
+        <a href="waren-fm.html"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
+        <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
+        <button class="boton-88 boton-sin-rastreo" type="button"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31"></button>
+        <img src="assets/decoracion/boton-diy.png" alt="D.I.Y., hazlo tú mismx" width="88" height="31">
+        <img src="assets/decoracion/boton-valparaiso-antifascista.png" alt="Valparaíso antifascista" width="88" height="31">
+      </div>
+    </footer>
+    <!-- /comun -->
   </body>
 </html>

@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Cabina del DJ (codec de Warén FM) y canal «Estática de protesta» de Warén XM.
+   El codec es verde monocromo, como una pantalla de llamada de los 90:
+   retrato del DJ a la izquierda, frecuencia al medio, «TÚ» a la derecha y el texto abajo.
+   ========================================================================== */
+@layer sitio {
+
+  .ventana-codec {
+    max-width: 880px;
+    margin-inline: auto;
+  }
+  .ventana-codec .ventana-cuerpo {
+    padding: 0;
+  }
+  .codec {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-areas: "dj centro tu" "dialogo dialogo dialogo" "botones botones botones";
+    gap: 14px 18px;
+    padding: 18px;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, #0f2a12, #020a03 70%);
+    color: #9dff8a;
+  }
+  .codec-retrato {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    justify-items: center;
+  }
+  .codec-dj {
+    grid-area: dj;
+  }
+  .codec-tu {
+    grid-area: tu;
+  }
+  .codec-retrato svg {
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1;
+    border: 2px solid #3fa64f;
+    background: #041a06;
+    box-shadow: 0 0 0 2px #041a06, 0 0 14px rgba(63, 166, 79, .45);
+  }
+  .codec-tu svg {
+    opacity: .7;
+  }
+  .en-llamada .codec-dj svg {
+    animation: codec-habla .5s steps(2) infinite;
+  }
+  .codec-retrato figcaption {
+    color: var(--acido);
+    font: 16px/1.2 var(--letra-sistema);
+    text-align: center;
+  }
+  .codec-centro {
+    grid-area: centro;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 10px;
+    font-family: var(--letra-sistema);
+  }
+  .codec-ptt,
+  .codec-memoria {
+    padding: 2px 8px;
+    border: 1px solid #3fa64f;
+    font-size: 16px;
+  }
+  .codec-frecuencia {
+    color: var(--acido);
+    font-size: 48px;
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(198, 255, 26, .6);
+  }
+  .codec-barras {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 28px;
+  }
+  .codec-barras i {
+    width: 8px;
+    height: 30%;
+    background: #3fa64f;
+  }
+  .en-llamada .codec-barras i {
+    animation: codec-barra .6s steps(3) infinite alternate;
+  }
+  .codec-barras i:nth-child(2n) {
+    animation-delay: -.2s;
+  }
+  .codec-barras i:nth-child(3n) {
+    animation-delay: -.4s;
+  }
+  .codec-dialogo {
+    grid-area: dialogo;
+    min-height: 7.5em;
+    padding: 12px 16px;
+    border: 2px solid #3fa64f;
+    background: rgba(2, 10, 3, .85);
+  }
+  .codec-quien {
+    margin: 0 0 .4rem;
+    color: var(--acido);
+    font: 16px/1.2 var(--letra-sistema);
+  }
+  .codec-texto {
+    margin: 0;
+    color: #d9ffd0;
+    font: 400 1.05rem/1.55 var(--texto);
+  }
+  .codec-botones {
+    grid-area: botones;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  @keyframes codec-habla {
+    50% { filter: brightness(1.35); }
+  }
+  @keyframes codec-barra {
+    from { height: 20%; }
+    to { height: 100%; }
+  }
+
+  /* ---- Estática de protesta ---- */
+  .estatica-protesta {
+    position: relative;
+    display: grid;
+    place-items: center;
+    background: #111;
+  }
+  .estatica-protesta canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .estatica-texto {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    max-width: 80%;
+    margin: 0;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, .78);
+    color: #fff;
+    text-align: center;
+  }
+  .estatica-texto strong {
+    color: var(--rojo);
+    font: 24px/1.1 var(--letra-sistema);
+    text-transform: uppercase;
+  }
+  .estatica-texto span {
+    font: 400 .95rem/1.4 var(--texto);
+  }
+
+  @media (max-width: 760px) {
+    .codec {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas: "dj tu" "centro centro" "dialogo dialogo" "botones botones";
+      gap: 12px;
+      padding: 14px;
+    }
+    .codec-retrato svg {
+      max-width: 112px;
+    }
+    .codec-centro {
+      grid-auto-flow: column;
+      align-items: center;
+    }
+    .codec-frecuencia {
+      font-size: 32px;
+    }
+    .codec-botones .boton-sistema {
+      flex: 1 1 auto;
+      min-height: 42px;
+    }
+    .estatica-texto strong {
+      font-size: 16px;
+    }
+    .estatica-texto span {
+      font-size: .85rem;
+    }
+  }
+}

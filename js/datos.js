@@ -1,8 +1,9 @@
-// Lee los archivos de la carpeta data/. Se editan desde el panel (Pages CMS) o a mano.
+// Lee los archivos de la carpeta data/. Se editan desde el panel (Pages CMS) o a mano,
+// salvo data/espejo.json, que escribe la construcción automática (herramientas/construir.py).
 // Los navegadores no permiten leerlos abriendo index.html con doble clic:
 // usa Live Server en VS Code o la versión publicada.
 window.datosListos = (async () => {
-  const archivos = ["tocatas", "artistas", "radio", "editorial", "sitio"];
+  const archivos = ["tocatas", "artistas", "radio", "editorial", "sitio", "espejo"];
   // Si un archivo secundario falla, el sitio sigue funcionando con lo demás; solo las tocatas son imprescindibles.
   const leidos = await Promise.all(archivos.map(async nombre => {
     try {
@@ -15,7 +16,8 @@ window.datosListos = (async () => {
       return {};
     }
   }));
-  const [tocatas, artistasJson, radio, editorial, sitio] = leidos;
+  const [tocatas, artistasJson, radio, editorial, sitio, espejo] = leidos;
+  window.datosEspejo = espejo.imagenes || {};  // copias locales de imágenes externas (ver copiaLocal en js/comun.js)
   const lista = (tocatas.tocatas || []).filter(t => t && t.titulo && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || ""));
   for (const t of lista) t.id = t.id || idDesde(t.fecha, t.titulo);
   const archivo = lista.filter(t => !t.simulada);
@@ -32,7 +34,7 @@ window.datosListos = (async () => {
   };
 })();
 
-// Artistas: cada nombre que aparece en un cartel, como afichista o como fotógrafx tiene ficha.
+// Artistas: cada nombre que aparece en un cartel (mismas reglas en herramientas/artistas.py), como afichista o como fotógrafx tiene ficha.
 // data/artistas.json agrega lo que no sale del archivo: ciudad, redes, discografía, descripción.
 const NO_SON_ARTISTAS = ["artistaslocales"];
 function claveArtista(nombre) {
