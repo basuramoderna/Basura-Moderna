@@ -1,4 +1,4 @@
-# Basura Moderna — versión 8.1
+# Basura Moderna — versión 8.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -42,6 +42,19 @@ Antes de invitar al equipo, invítate con un segundo correo y prueba lo que ve u
 
 Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si dos personas editan el mismo archivo a la vez, el panel muestra ambas versiones para elegir antes de guardar.
 
+## Guía del panel (para quien no programa)
+
+Entra a [app.pagescms.org](https://app.pagescms.org) con la cuenta de GitHub del colectivo y elige el sitio. A la izquierda están las seis partes, en el orden del menú del sitio:
+
+1. **Tocatas**: la cartelera y el archivo. Para sumar una fecha, abre «Tocatas», baja hasta el final de la lista y aprieta **Add an entry**. Lo obligatorio es nombre, fecha, sala y ciudad; todo lo demás se puede llenar después. Cada banda del cartel tiene ficha sola.
+2. **Artistas**: solo para completar fichas (ciudad, redes, discos). El nombre tiene que estar escrito igual que en los carteles.
+3. **Salas del mapa**: los locales y su ubicación. La sala tiene que llamarse igual que en las tocatas.
+4. **Radio**: el reproductor, las transmisiones, Warén XM, En rotación, la Videoteca y La cabina.
+5. **Editorial**: Sobre Laucha, Habla Basura y el muestrario.
+6. **Ajustes generales**: la cinta que corre bajo los banners, cuántas fechas muestra la cartelera y los videos de fondo.
+
+Para guardar, aprieta **Save** arriba a la derecha. El sitio tarda unos **2 minutos** en mostrar el cambio (y el navegador puede guardar la versión anterior unos minutos más: recarga con Ctrl + Shift + R). Cada campo dice dónde se ve en el sitio y si es opcional. Las imágenes se suben desde el mismo campo; las miniaturas se hacen solas. Si algo sale mal, cada guardado queda registrado en GitHub y se puede deshacer.
+
 ## Dónde está cada cosa
 
 | Contenido | Archivo | Se edita desde |
@@ -49,7 +62,7 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 | Tocatas (cartelera y archivo) | `data/tocatas.json` | Panel → Tocatas |
 | Artistas: ciudad, redes, discografía, descripción | `data/artistas.json` (y la pestaña «Artistas» de la planilla) | Panel → Artistas |
 | Salas del mapa del circuito (coordenadas) | `data/salas.json` | Panel → Salas |
-| Warén FM: programas, rotación, videos, estática de protesta, cabina del DJ | `data/radio.json` | Panel → Warén FM |
+| Warén FM: programas, rotación, videos, estática de protesta, la cabina | `data/radio.json` | Panel → Warén FM |
 | Editorial Laucha: sobre Laucha, fanzine de ejemplo, Habla Basura | `data/editorial.json` | Panel → Editorial Laucha |
 | Frases de la marquesina, cantidad de fechas y canales del banner, versión del sitio | `data/sitio.json` | Panel → Ajustes del sitio (la versión la cambia quien programa) |
 | Páginas para compartir, miniaturas, copias de portadas, `cartelera.ics` | `t/`, `assets/compartir/`, `assets/espejo/`, `data/espejo.json` | Se generan solas (ver «Construcción automática») |
@@ -182,8 +195,8 @@ Para que la mezcla se lea como intención y no como desorden, cada capa tiene su
 
 Reglas fijas desde la 8.1:
 
-- **Ventanas .TXT** solo para las introducciones de los banners (y textos que son contenido, como el manifiesto o Habla Basura). Las demás introducciones son bajadas.
-- **Nombres de ventana**: `MAYÚSCULAS_CON_GUION_BAJO.EXT`, con tildes (`WARÉN_FM_66-6.TXT`, `ERROR_404.EXE`). El lector de pantalla oye el nombre de la sección, sin guiones ni extensión.
+- **Ventanas .txt** solo para las introducciones de los banners (y textos que son contenido, como el manifiesto o Habla Basura). Las demás secciones van sin introducción o, si la necesitan, con una bajada.
+- **Nombres de ventana**: `minúsculas_con_guion_bajo.ext`, con tildes (`warén_fm_66-6.txt`, `error_404.exe`). El lector de pantalla oye el nombre de la sección, sin guiones ni extensión.
 - **Botones**, cuatro niveles (detalle en `css/componentes/botones.css`): **sistema** (relieve Y2K, letra del sistema: controles del aparato), **principal** rojo relleno (uno por pantalla), **secundario** con contorno (Compartir, Calendario, Volver, Eventos pasados) y **enlace** subrayado.
 - **Letras**: la letra del sistema (DotGothic16 engrosada) se usa solo en 16, 24, 32 o 48 px, que es su grilla; los textos largos van en Tahoma (o Verdana).
 - **Eco cian/magenta** en los títulos grandes de contenido: excepción documentada a la regla de capas.
@@ -222,7 +235,7 @@ Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono
 
 - **Frecuencia modulada:** el reproductor con una demo corta en MP3 (Panel → Warén FM → Audio). El programa completo se descarga desde un enlace externo, como MediaFire: pégalo en **Enlace de descarga del programa completo**. Guarden siempre una copia propia de cada programa.
 - **Transmisiones oficiales:** Panel → Warén FM → Transmisiones oficiales. Título, descripción y enlace de descarga externo.
-- **Cabina del DJ:** un codec al estilo Metal Gear. Al llamar, DJ Toloza Homo Chan contesta con un saludo, la **pista** de un logro que le falte a quien llama y una despedida (Panel → Warén FM → Cabina del DJ). El audio de la voz es opcional: todo se entiende sin sonido. Las frecuencias impresas abren aquí su transmisión.
+- **La cabina** (al final de la página): un codec al estilo Metal Gear, en la ventana `dj_toloza_homo_chan.exe`. Al llamar, DJ Toloza Homo Chan contesta con un saludo, la **pista** de un logro que le falte a quien llama y una despedida (Panel → 4 · Radio → La cabina). El audio de la voz es opcional: todo se entiende sin sonido. Las frecuencias impresas abren aquí su transmisión.
 - **Warén XM** y **Videoteca:** enlaces de YouTube. La página muestra la imagen (copia local) y carga el reproductor de YouTube (sin cookies) solo cuando alguien pulsa ▶. Warén XM tiene siempre, al final del dial, el canal **Estática de protesta** (nombre y texto en el panel).
 - **En rotación:** pega el enlace de la canción en Spotify (aparece el reproductor con la portada) o en YouTube. Si no hay enlace, se ve un recuadro vacío con una nota musical.
 
@@ -256,6 +269,15 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 - **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
 - **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
 - **Sin señal:** si se cae internet mientras se navega, aparece un minijuego de la rata saltando bolsas de basura (espacio, flecha arriba o tocar la pantalla). No descarga nada.
+
+## Cambios respecto a la 8.1
+
+- **Color ácido recuperado:** en la 8.1 la variable del verde ácido quedó apuntando a sí misma y todo lo ácido se veía negro o desaparecía.
+- **Banner del inicio** del mismo alto que los de las otras páginas.
+- **Sin introducciones** en Logros, Warén XM, Videoteca y La cabina.
+- **La cabina** (antes «Cabina del DJ») pasa al final de la página de la radio, en la ventana `dj_toloza_homo_chan.exe`.
+- **Títulos de todas las ventanas en minúsculas** (`warén_fm_66-6.txt`, `memory_card_bm1.sav`, `error_404.exe`).
+- **Panel reordenado** para que lo pueda usar cualquiera: secciones numeradas en el orden del menú, campos en el orden en que se llenan (lo obligatorio primero), cada etiqueta dice dónde se ve el dato y si es opcional, ayudas en palabras simples, listas que se pliegan con un resumen legible, opciones con nombres claros («Arriba a la derecha» en vez de «ne»), enlaces de YouTube y años validados, y lo que el sitio llena solo (miniaturas, identificadores) oculto. Guía del panel en este README.
 
 ## Cambios respecto a la 7.4
 

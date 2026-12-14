@@ -154,7 +154,7 @@ function iniciarFichaArtista(artistas) {
     document.getElementById("volver-artistas")?.remove();
     document.title = "Artista no encontrado — Basura Moderna";
     ficha.replaceChildren(dialogoNoEncontrado({
-      archivo: "ARTISTAS.EXE",
+      archivo: "artistas.exe",
       titulo: "No se puede encontrar esta ficha.",
       texto: "Puede que el enlace esté incompleto o que el nombre se escriba distinto en los carteles.",
       acciones: [["Buscar en el cartel", "colectivo.html#artistas", "principal"], ["Cerrar", "index.html", "secundario"]]

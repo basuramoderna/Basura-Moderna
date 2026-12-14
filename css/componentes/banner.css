@@ -747,11 +747,11 @@
     opacity: 1;
   }
   /* Portada: logo en letras a la izquierda, la rata a la derecha */
+  /* Mismo alto que los banners de las otras páginas (--alto-banner) */
   .portada.portada-zapping {
     display: flex;
     align-items: center;
-    height: auto;
-    min-height: clamp(460px, 64vh, 640px);
+    height: var(--alto-banner);
   }
   .portada-grid {
     position: relative;

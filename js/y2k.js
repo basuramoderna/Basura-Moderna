@@ -84,10 +84,10 @@
     ["Haz tu fanzine", "Editorial", "editorial-laucha.html#haz-tu-fanzine"],
     ["Warén FM", "Radio", "waren-fm.html"],
     ["Frecuencia modulada", "Radio", "waren-fm.html#reproductor"],
-    ["Cabina del DJ", "Radio", "waren-fm.html#codec"],
     ["Warén XM", "Radio", "waren-fm.html#waren-xm"],
     ["En rotación", "Radio", "waren-fm.html#rotacion"],
-    ["Videoteca", "Radio", "waren-fm.html#videoteca-seccion"]
+    ["Videoteca", "Radio", "waren-fm.html#videoteca-seccion"],
+    ["La cabina", "Radio", "waren-fm.html#codec"]
   ];
   // Cómo se dice en la calle → cómo está escrito en el sitio (o la parte del sitio).
   const ALIAS = [
@@ -291,7 +291,7 @@
   const CORTOS = {
     "QUÉ $%&! ES BASURA MODERNA": "QUÉ ES", "CONTÁCTANOS": "CONTACTO", "MAPA DEL CIRCUITO": "MAPA",
     "ARCHIVO DE TOCATAS": "ARCHIVO", "LO MÁS NUEVO": "NUEVO", "HABLA BASURA": "HABLA", "MUESTRARIO VIRTUAL": "MUESTRARIO",
-    "HAZ TU FANZINE": "FANZINE", "FRECUENCIA MODULADA": "FM", "CABINA DEL DJ": "CABINA", "EN ROTACIÓN": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
+    "HAZ TU FANZINE": "FANZINE", "FRECUENCIA MODULADA": "FM", "LA CABINA": "CABINA", "EN ROTACIÓN": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
   };
   function montarAnclas() {
     const cabecera = document.querySelector(".franja-localidades.con-buscador");

@@ -212,7 +212,7 @@ function iniciarFicha(tocatas, buscarArtista) {
     volver.remove();
     document.title = "Tocata no encontrada — Basura Moderna";
     ficha.append(dialogoNoEncontrado({
-      archivo: "ARCHIVO_DE_TOCATAS.EXE",
+      archivo: "archivo_de_tocatas.exe",
       titulo: "No se puede encontrar esta tocata.",
       texto: "Puede que el enlace esté incompleto o que la fecha haya cambiado de nombre.",
       acciones: [["Buscar en el archivo", "colectivo.html#archivo", "principal"], ["Cerrar", "index.html", "secundario"]]

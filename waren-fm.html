@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="8.1">
+<html lang="es-CL" data-version="8.2">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -40,16 +40,16 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=8.1">
+    <link rel="stylesheet" href="css/sitio.css?v=8.2">
     <!-- /comun -->
     <!-- comun:scripts radio -->
-    <script src="js/datos.js?v=8.1" defer></script>
-    <script src="js/comun.js?v=8.1" defer></script>
-    <script src="js/radio.js?v=8.1" defer></script>
-    <script src="js/y2k.js?v=8.1" defer></script>
-    <script src="js/ps2.js?v=8.1" defer></script>
-    <script src="js/logros.js?v=8.1" defer></script>
-    <script src="js/juegos.js?v=8.1" defer></script>
+    <script src="js/datos.js?v=8.2" defer></script>
+    <script src="js/comun.js?v=8.2" defer></script>
+    <script src="js/radio.js?v=8.2" defer></script>
+    <script src="js/y2k.js?v=8.2" defer></script>
+    <script src="js/ps2.js?v=8.2" defer></script>
+    <script src="js/logros.js?v=8.2" defer></script>
+    <script src="js/juegos.js?v=8.2" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-radio">
@@ -95,7 +95,7 @@
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
       <div class="ancho seccion intro-pagina">
         <div class="ventana ventana-manifiesto ventana-intro">
-          <div class="ventana-barra"><span>WARÉN_FM_66-6.TXT</span></div>
+          <div class="ventana-barra"><span>warén_fm_66-6.txt</span></div>
           <div class="ventana-cuerpo">
             <div class="manifiesto-texto"><p>Sintoniza la 66.6 <span class="corchetes">[[FRECUENCIA MODULADA]]</span> ahora mismo para escuchar un poco de lo que suena entre las cañerías menos limpias de esta ciudad, música de la mejor calidad traída por los peores cuadrúpedos que encontramos. <span class="corchetes">[[66.6 WARÉN FM]]</span> Sintoniza ya, antes de que nos encuentren y nos clausuren.</p></div>
           </div>
@@ -104,31 +104,20 @@
       <section class="ancho seccion" id="reproductor">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">FRECUENCIA MODULADA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div class="ventana ventana-radio">
-          <div class="ventana-barra"><span>WARÉNFM_666_LEAK_2032_REAL_FITMOUSEREPACK.WAV</span></div>
+          <div class="ventana-barra"><span>warénfm_666_leak_2032_real_fitmouserepack.wav</span></div>
           <div class="ventana-cuerpo">
             <div class="equipo" id="radio-equipo"></div>
           </div>
         </div>
         <div class="ventana ventana-transmisiones">
-          <div class="ventana-barra"><span>TRANSMISIONES_OFICIALES.ZIP</span></div>
+          <div class="ventana-barra"><span>transmisiones_oficiales.zip</span></div>
           <div class="ventana-cuerpo">
             <div class="transmisiones" id="transmisiones"></div>
           </div>
         </div>
       </section>
-      <section class="ancho seccion" id="codec" aria-labelledby="titulo-codec">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-codec">CABINA DEL DJ</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <p class="bajada-seccion">Llama a la cabina y el DJ te tira una pista de algún logro que te falte. Si encuentras una <span class="corchetes">[[FRECUENCIA IMPRESA]]</span> en papel, escríbela en el buscador.</p>
-        <div class="ventana ventana-codec">
-          <div class="ventana-barra"><span>CODEC_66-6.EXE</span></div>
-          <div class="ventana-cuerpo">
-            <div class="codec" id="codec-cabina"></div>
-          </div>
-        </div>
-      </section>
       <section class="ancho seccion" id="waren-xm">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">WARÉN XM</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <p class="bajada-seccion"><span class="corchetes">[[ESPECIAL]]</span> Programación visual de corta vida útil. Consúmela antes de que sea eliminada para siempre.</p>
         <div class="tele-contenedor" id="xm"></div>
       </section>
       <section class="ancho seccion" id="rotacion">
@@ -138,8 +127,16 @@
       </section>
       <section class="ancho seccion" id="videoteca-seccion">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">VIDEOTECA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <p class="bajada-seccion">Videos de amigxs del circuito. Dale play, dale like y compártelos.</p>
         <div class="tele-contenedor" id="videoteca"></div>
+      </section>
+      <section class="ancho seccion" id="codec" aria-labelledby="titulo-codec">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-codec">LA CABINA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="ventana ventana-codec">
+          <div class="ventana-barra"><span>dj_toloza_homo_chan.exe</span></div>
+          <div class="ventana-cuerpo">
+            <div class="codec" id="codec-cabina"></div>
+          </div>
+        </div>
       </section>
     </main>
     <!-- comun:pie -->

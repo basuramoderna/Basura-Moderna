@@ -653,7 +653,7 @@
     caja.setAttribute("role", "region");
     caja.setAttribute("aria-label", "Aviso sobre cookies");
     const barra = nodo("div", "ventana-barra");
-    barra.append(nodo("span", "", "COOKIES.TXT"));
+    barra.append(nodo("span", "", "cookies.txt"));
     const cuerpo = nodo("div", "ventana-cuerpo");
     const aceptar = nodo("button", "boton-sistema", "Aceptar");
     aceptar.type = "button";
