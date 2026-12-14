@@ -220,7 +220,7 @@ Hasta 760 px la barra de sistema queda pegada arriba (BM//OS, hora y una lupa qu
 
 ## Dominio propio: basuramoderna.cl
 
-- El dominio se compró en **NIC Chile** (nic.cl), a nombre del colectivo. **Hay que renovarlo cada año** (o pagar varios años): si vence, se puede perder.
+- El dominio se compró en **NIC Chile** (nic.cl) el 14-12-2026 y está pagado **hasta el 14-12-2028**. Antes de esa fecha hay que renovarlo en nic.cl (llega un aviso al correo del titular): si vence, se puede perder.
 - El DNS está en **Cloudflare** (plan gratis), con los servidores `jonah.ns.cloudflare.com` y `mira.ns.cloudflare.com` anotados en NIC Chile. Registros: cuatro **A** para `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) y un **CNAME** `www` → `basuramoderna.github.io`, todos en **DNS only** (nube gris): Cloudflare solo dice dónde está el sitio y no ve las visitas. No los pasen a «Proxied» (nube naranja), aunque Cloudflare lo sugiera.
 - En GitHub: **Settings → Pages → Custom domain** = `basuramoderna.cl`, con **Enforce HTTPS** marcado. El archivo `CNAME` del repositorio guarda ese dato; no lo borren.
 - La dirección vieja (basuramoderna.github.io/Basura-Moderna) redirige sola a la nueva.
