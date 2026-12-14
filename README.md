@@ -1,4 +1,4 @@
-# Basura Moderna — versión 7.4
+# Basura Moderna — versión 8.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -49,15 +49,50 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 | Tocatas (cartelera y archivo) | `data/tocatas.json` | Panel → Tocatas |
 | Artistas: ciudad, redes, discografía, descripción | `data/artistas.json` (y la pestaña «Artistas» de la planilla) | Panel → Artistas |
 | Salas del mapa del circuito (coordenadas) | `data/salas.json` | Panel → Salas |
-| Warén FM: programas, rotación, videos | `data/radio.json` | Panel → Warén FM |
+| Warén FM: programas, rotación, videos, estática de protesta, cabina del DJ | `data/radio.json` | Panel → Warén FM |
 | Editorial Laucha: sobre Laucha, fanzine de ejemplo, Habla Basura | `data/editorial.json` | Panel → Editorial Laucha |
-| Páginas para compartir cada tocata | `t/` y `assets/compartir/` | Se generan solas (ver abajo) |
-| Frases de la marquesina, cantidad de fechas y canales del banner | `data/sitio.json` | Panel → Ajustes del sitio |
+| Frases de la marquesina, cantidad de fechas y canales del banner, versión del sitio | `data/sitio.json` | Panel → Ajustes del sitio (la versión la cambia quien programa) |
+| Páginas para compartir, miniaturas, copias de portadas, `cartelera.ics` | `t/`, `assets/compartir/`, `assets/espejo/`, `data/espejo.json` | Se generan solas (ver «Construcción automática») |
+| Frecuencias impresas (transmisiones secretas, cifradas) | `data/frecuencias.json` | `node herramientas/frecuencias.mjs` (ver abajo) |
 | Textos fijos de cada página | archivos `.html` | VS Code |
-| Base: estructura, orden, legibilidad | `css/estilos.css` | VS Code |
-| Capa Y2K: fuentes, ventanas, stickers, movimiento, barra de sistema, arranque «Basura OS», televisor | `css/capa-y2k.css` y `js/y2k.js` | VS Code |
-| Capa punk: títulos recortados, fotocopia, cintas, imperdibles, glitch | `css/capa-punk.css` | VS Code |
-| Capa PS2: HUD, logros, 3D low poly, cromo, tribal, polvo, relieve | `css/capa-ps2.css` y `js/ps2.js` | VS Code |
+| Menú, barra de sistema y pie (iguales en todas las páginas) | `herramientas/plantillas/` | VS Code, y luego `python3 herramientas/construir.py --sin-red` |
+| Estilos | `css/sitio.css` y sus partes (ver «Cómo está ordenado el CSS») | VS Code |
+| Barra de sistema, buscador, anclas, ventanas, arranque BM//OS | `js/y2k.js` | VS Code |
+| HUD, 3D low poly, cromo y filtros de la capa PS2 | `js/ps2.js` | VS Code |
+| Logros, memory card, .sav, torres, huevos, aviso de galletas | `js/logros.js` | VS Code |
+| Minijuego «Sin señal» | `js/juegos.js` | VS Code |
+| Utilidades compartidas (nodos, fechas, tele, compartir, frecuencias) | `js/comun.js` | VS Code |
+
+## Construcción automática
+
+`herramientas/construir.py` es la única puerta de entrada a todo lo que el sitio genera solo. En GitHub corre en cada cambio de `main` (también los que se hacen desde el panel) y una vez al día (`.github/workflows/construir.yml`), y guarda el resultado con un commit automático. Una corrida espera a la anterior y, si entretanto llegó otro cambio, se suma encima antes de subir.
+
+- **Páginas** (`paginas.py`): copia la cabeza, el menú, la barra de sistema, los scripts y el pie de `herramientas/plantillas/` a cada HTML, entre las marcas `<!-- comun:… -->` y `<!-- /comun -->`, y pone la versión de `data/sitio.json` en todos los `?v=`. La versión vive en un solo lugar.
+- **Imágenes** (`imagenes.py`): crea la miniatura (360 px) y la versión mediana (1040 px) de cada afiche nuevo y las anota en `data/tocatas.json`; copia a `assets/espejo/` las portadas de Spotify y las imágenes de YouTube (así quien visita no le entrega su IP a esos servicios solo por abrir la página) y deja Leaflet en `vendor/leaflet/`.
+- **Compartir** (`compartir.py`): `t/<id>.html` para cada tocata y `t/artista-<id>.html` para cada artista, con vista previa de 1200 × 630.
+- **Calendario** (`calendario.py`): `cartelera.ics` con todas las próximas fechas.
+
+En tu computador: `python3 herramientas/construir.py --sin-red` (sin internet hace todo menos las copias externas). Necesita Pillow (`pip install pillow`).
+
+## Cartelera suscribible
+
+`https://basuramoderna.github.io/Basura-Moderna/cartelera.ics` se puede **suscribir** (no importar) desde Google Calendar («Otros calendarios → Desde URL»), Apple Calendar u Outlook. Así las fechas nuevas aparecen solas en el calendario de cada persona.
+
+## Frecuencias impresas
+
+Códigos «BM#…» que solo existen en papel. Escritos en el buscador del sitio abren una transmisión secreta en la cabina de Warén FM y quedan anotados en la memory card. **Los códigos no se escriben en el sitio ni en este README**: viven en `herramientas/frecuencias-privadas.json`, que está en `.gitignore` y nunca se sube. `node herramientas/frecuencias.mjs` lee ese archivo y escribe `data/frecuencias.json` con la huella de cada código y su texto cifrado con el mismo código: sin el papel, no se puede leer. Guarden una copia del archivo privado fuera del repositorio.
+
+## Cómo está ordenado el CSS
+
+`css/sitio.css` es el único archivo que enlazan las páginas. Declara tres capas (`@layer vendor, sitio, estados`) e importa las partes por función, no por historia:
+
+- `base/`: fuentes, animaciones, variables (`tokens.css`: colores, letras, medidas), estilos base y utilidades.
+- `componentes/`: una pieza por archivo (cabecera, banner, HUD, decoración, títulos, botones, formularios, ventanas, cartelera, galería, logros, diálogos, codec, pie).
+- `paginas/`: lo propio de cada página (tocatas, fichas, radio, editorial).
+- `movil.css`: el aire extra del celular (solo hasta 760 px).
+- `estados.css`: movimiento apagado e impresión, que deben ganarle a todo sin `!important`.
+
+Leaflet entra en la capa `vendor` (`css/mapa-vendor.css`), así que cualquier regla del sitio le gana. Cortes de pantalla: 1000 px (tablet), 760 px (celular), 520 y 365 px (celulares chicos).
 
 ## Fichas de tocata
 
@@ -88,17 +123,14 @@ Cada local es un cuadrito con su sigla que sale hacia un lado del punto exacto. 
 
 ## Compartir una tocata y agregarla al calendario
 
-- Cada ficha tiene un botón **Compartir**. El enlace apunta a `t/<id>.html`, una página con el afiche como vista previa (WhatsApp e Instagram la leen de ahí) que manda de inmediato a la ficha real.
-- Esas páginas y sus imágenes (`assets/compartir/<id>.jpg`) se generan con `python3 herramientas/generar_compartir.py`. En GitHub se regeneran solas cada vez que cambian las tocatas, incluso si el cambio se hizo desde el panel (`.github/workflows/compartir.yml`).
-- Las próximas fechas (cartelera y fichas) tienen **Agregar al calendario**: descarga un archivo `.ics` que abren Google Calendar, Apple y Outlook, sin pasar por ningún servicio externo.
+- Cada ficha de tocata y de artista tiene un botón **Compartir**. El enlace apunta a `t/<id>.html` o `t/artista-<id>.html`, páginas con vista previa (WhatsApp e Instagram la leen de ahí) que mandan de inmediato a la ficha real. Se generan solas (ver «Construcción automática»).
+- Las próximas fechas tienen **Agregar al calendario** (un `.ics` de esa fecha), y toda la cartelera se puede suscribir (ver «Cartelera suscribible»).
+- **CH ?** (en la búsqueda del archivo y en cada ficha) salta a una tocata al azar.
+- La ficha de tocata tiene **hoja de impresión**: al imprimirla sale en blanco y negro, con el afiche grande arriba y los datos abajo, lista para pegar.
 
 ## Editorial Laucha
 
 La página tiene cuatro partes, en este orden: **Sobre Laucha** (texto e imágenes que se van alternando), **Fanzine de ejemplo**, **Habla Basura** y **Haz tu fanzine**. Habla Basura reúne escritos de amigxs del circuito: cada texto lleva título, autor, fecha y cuerpo (párrafos separados por una línea en blanco), y el botón «Manda tu texto» abre el formulario de Google. Haz tu fanzine arma, en el navegador y sin subir nada, un PDF carta horizontal con las ocho caras impuestas, los dobleces punteados y el corte marcado en rojo.
-
-## Warén FM
-
-La página reproduce una demo corta en MP3 (sube el archivo desde el panel, en «Audio»). El programa completo se descarga desde un enlace externo, como MediaFire: pégalo en **Enlace de descarga del programa completo** y aparece un botón. Guarden siempre una copia propia de cada programa por si el enlace externo se cae.
 
 ## Reemplazar la decoración por gráfica propia
 
@@ -140,15 +172,22 @@ Los títulos de sección se escriben en los `.html` y el sitio los arma solo con
 
 Desde la 7.1 la caja amarilla con cinta de obra queda para los títulos principales de cada página. Los secundarios llevan la clase `titular-secundario`: mantienen las letras recortadas, sin caja ni cinta.
 
-## Reglas de las capas (7.1)
+## Reglas de las capas
 
 Para que la mezcla se lea como intención y no como desorden, cada capa tiene su terreno:
 
-- **Punk fotocopia** (`capa-punk.css`): el contenido. Afiches, cartel de artistas, fanzines, títulos recortados.
-- **Y2K** (`capa-y2k.css`, `js/y2k.js`): las herramientas. Ventanas, buscadores, reproductor, televisor, barra de sistema y el arranque «Basura OS». Tiene que verse dosmilero de verdad, no como un guiño.
-- **PS2** (`capa-ps2.css`, `js/ps2.js`): el sistema de juego. HUD del banner, mapa, logros y memory card.
+- **Punk fotocopia**: el contenido. Afiches, cartel de artistas, fanzines, títulos recortados y las **bajadas** bajo cada título (recorte de fotocopia con cinta).
+- **Y2K** (`js/y2k.js`): las herramientas. Ventanas, buscadores, reproductor, televisor, barra de sistema, codec y el arranque «BM//OS». Tiene que verse dosmilero de verdad, no como un guiño.
+- **PS2** (`js/ps2.js`, `js/logros.js`): el sistema de juego. HUD del banner, mapa, logros y memory card.
 
-Botones: **principal** rojo relleno (`boton rojo`, uno por pantalla) y **secundario** con contorno (`boton`).
+Reglas fijas desde la 8.1:
+
+- **Ventanas .TXT** solo para las introducciones de los banners (y textos que son contenido, como el manifiesto o Habla Basura). Las demás introducciones son bajadas.
+- **Nombres de ventana**: `MAYÚSCULAS_CON_GUION_BAJO.EXT`, con tildes (`WARÉN_FM_66-6.TXT`, `ERROR_404.EXE`). El lector de pantalla oye el nombre de la sección, sin guiones ni extensión.
+- **Botones**, cuatro niveles (detalle en `css/componentes/botones.css`): **sistema** (relieve Y2K, letra del sistema: controles del aparato), **principal** rojo relleno (uno por pantalla), **secundario** con contorno (Compartir, Calendario, Volver, Eventos pasados) y **enlace** subrayado.
+- **Letras**: la letra del sistema (DotGothic16 engrosada) se usa solo en 16, 24, 32 o 48 px, que es su grilla; los textos largos van en Tahoma (o Verdana).
+- **Eco cian/magenta** en los títulos grandes de contenido: excepción documentada a la regla de capas.
+- **Errores** con la gramática de Windows: el título nombra la función, una frase, la causa y la salida («No se puede encontrar esta tocata.»).
 
 ## Sonidos
 
@@ -156,9 +195,15 @@ Los sonidos de la interfaz se generan en el navegador (no hay archivos de audio)
 
 ## Accesibilidad y movimiento
 
-El pie tiene un botón **«▶ Movimiento: sí / no»** junto al de sonido: apagado, el sitio se queda quieto en todas las páginas y la elección se guarda solo en ese navegador. Si una persona tiene activada la opción «reducir movimiento» en su sistema, el sitio también se queda quieto: sin marquesina, sin estática, sin stickers ni cintas en movimiento, sin cortes de glitch y sin gifs animados.
+El pie tiene un botón **«Movimiento: sí / no»** junto al de sonido: apagado, el sitio se queda quieto en todas las páginas y la elección se guarda solo en ese navegador. Mientras la persona no lo toque, manda la opción «reducir movimiento» de su sistema (y el botón la muestra). Quieto significa: sin marquesina, sin estática, sin stickers ni cintas en movimiento, sin cortes de glitch, sin gifs animados y sin pantalla de arranque.
+
+Sin JavaScript el sitio se lee igual; lo que depende de él (mapa, filtros) se esconde en vez de quedar vacío. Los logros que antes pedían mouse (RASTRÉAME, la estrella que gira al revés) también se consiguen con el teclado.
 
 Los carruseles de fotos se detienen al pasar el mouse por encima; en el celular, se pausan y reanudan al tocarlos.
+
+## Celular
+
+Hasta 760 px la barra de sistema queda pegada arriba (BM//OS, hora y una lupa que abre el buscador), el menú baja al borde inferior en cuatro casilleros y la barra de anclas aparece bajo la barra de sistema con nombres cortos (MAPA · ARCHIVO · ARTISTAS). El archivo abre solo el año en curso. Entre 761 y 1000 px el buscador sube a una fila propia en la barra de sistema.
 
 ## Cuando estrenen dominio propio
 
@@ -175,30 +220,53 @@ Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono
 
 ## Warén FM
 
-- **Frecuencia modulada:** el reproductor con la demo (hoy «Señal de prueba» con otro nombre, a la espera del audio original).
+- **Frecuencia modulada:** el reproductor con una demo corta en MP3 (Panel → Warén FM → Audio). El programa completo se descarga desde un enlace externo, como MediaFire: pégalo en **Enlace de descarga del programa completo**. Guarden siempre una copia propia de cada programa.
 - **Transmisiones oficiales:** Panel → Warén FM → Transmisiones oficiales. Título, descripción y enlace de descarga externo.
-- **Warén XM** y **Videoteca:** enlaces de YouTube. La página muestra la miniatura y carga el reproductor de YouTube solo cuando alguien pulsa ▶ (así no se cargan cookies de YouTube a quien no lo pide).
+- **Cabina del DJ:** un codec al estilo Metal Gear. Al llamar, DJ Toloza Homo Chan contesta con un saludo, la **pista** de un logro que le falte a quien llama y una despedida (Panel → Warén FM → Cabina del DJ). El audio de la voz es opcional: todo se entiende sin sonido. Las frecuencias impresas abren aquí su transmisión.
+- **Warén XM** y **Videoteca:** enlaces de YouTube. La página muestra la imagen (copia local) y carga el reproductor de YouTube (sin cookies) solo cuando alguien pulsa ▶. Warén XM tiene siempre, al final del dial, el canal **Estática de protesta** (nombre y texto en el panel).
 - **En rotación:** pega el enlace de la canción en Spotify (aparece el reproductor con la portada) o en YouTube. Si no hay enlace, se ve un recuadro vacío con una nota musical.
 
 ## Capa PS2 y logros
 
-La cuarta capa imita la interfaz de un juego de los 2000. Vive en `css/capa-ps2.css` y `js/ps2.js`; para apagarla, quita esas dos líneas de cada `.html`.
+La cuarta capa imita la interfaz de un juego de los 2000. Vive en `js/ps2.js` (HUD, 3D, cromo, filtros) y `js/logros.js` (logros y memory card).
 
-- **HUD en los banners:** barra de estado con la hora real de Chile, una alerta que cambia cada pocos segundos, el radar «BM-SCAN» con un globo 3D de alambre donde un punto rojo marca La Calera, una cinta diagonal con una frase y una anotación que señala el dibujo. Los textos están al principio de `js/ps2.js` (`ALERTAS`, `CINTAS`, `ANOTACIONES`) y se editan ahí. Cada anotación tiene además su lugar propio: `caja` dice dónde va el recuadro (en % del dibujo) y `linea` las coordenadas de inicio y fin de la línea. Escribe `[[así]]` para que una palabra salga en letra pixelada.
-- **3D low poly:** se dibuja con código en canvas chiquitos que se agrandan sin suavizar, como en la PS2. No usa librerías. Hay un globo (radar), un CD roto (Warén FM) y una estrella dorada (logros).
-- **Suciedad y cromo:** polvo y rayas de escáner como fondo de la página (solo se ve entre el banner y el pie), estrellas de cromo repartidas por los márgenes, colores corridos en algunos títulos, ecos con contorno, números de cromo y el ornamento tribal entre secciones (`assets/decoracion/tribal.svg`).
+- **HUD en los banners:** barra de estado con la hora real de Chile, una alerta que cambia cada pocos segundos, el radar «BM-SCAN» con un globo 3D de alambre donde un punto rojo marca La Calera, una cinta diagonal con una frase y una anotación que señala el dibujo. Los textos están al principio de `js/ps2.js` (`ALERTAS`, `CINTAS`, `ANOTACIONES`). Cada anotación tiene además su lugar propio: `caja` dice dónde va el recuadro (en % del dibujo) y `linea` las coordenadas de inicio y fin de la línea. Escribe `[[así]]` para que una palabra salga en letra pixelada.
+- **3D low poly:** se dibuja con código en canvas chiquitos que se agrandan sin suavizar, como en la PS2. No usa librerías. Hay un globo (radar), un CD roto (Warén FM), una estrella dorada y las torres de memoria (logros).
+- **Suciedad y cromo:** polvo y rayas de escáner como fondo, estrellas de cromo en los márgenes, colores corridos en algunos títulos, ecos con contorno y el ornamento tribal entre secciones (`assets/decoracion/tribal.svg`).
 - **Relieve:** los afiches del archivo pasan por un filtro de «relieve» al pasar el mouse.
 - **Warén FM:** la «vida de la señal» se va vaciando mientras suena el audio.
 
 ### Logros
 
-Hay 23 medallas que se desbloquean usando el sitio (abrir fichas, escuchar la radio, buscar una banda, volver tres días distintos, etc.). Al conseguir una aparece un aviso «LOGRO DESBLOQUEADO» con una fanfarria (que respeta el botón de sonido). En el inicio, la sección **Logros** muestra todas las medallas. Al pasar el mouse o tocar una bloqueada, se ve «???» y su frase; ya desbloqueada, se ven el nombre, la frase, cómo se consiguió y la fecha.
+Hay **48 medallas** que se desbloquean usando el sitio. Al conseguir una aparece arriba a la derecha un aviso «LOGRO DESBLOQUEADO» con una fanfarria (que respeta el botón de sonido). En el inicio, la memory card muestra todas las medallas:
 
-«Lo vi antes de que lo borraran» se consigue mirando un video de **Warén XM**: mientras esa sección no tenga videos cargados, ese logro (y por lo tanto «Dead God») no se puede conseguir.
+- **Desbloqueada:** nombre, frase, cómo se consiguió y fecha.
+- **Bloqueada:** solo la silueta. Al tocarla (o con Enter) aparece una **pista**, distinta de la frase; desbloqueada, la pista se reemplaza por la frase.
 
-El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Por lo mismo, si alguien cambia de navegador o borra sus datos, empieza de cero. El botón «Borrar mi progreso» reinicia las medallas.
+El progreso se guarda **solo en el navegador de cada persona** (`localStorage`, clave `bm-logros`): no se envía a ningún lado, no hay cuentas ni rastreo. Para llevarlo a otro navegador, **Guardar .sav** descarga un archivo y **Cargar .sav** lo suma a lo que ya hay (no borra nada). **Formatear** reinicia la memory card. Las **torres de memoria** crecen con las visitas a cada sección y no se explican.
 
-Para cambiar los logros, edita la lista `LOGROS` en `js/ps2.js`: `nombre`, `texto` (la frase), `como` (cómo se consigue), forma, color e ícono. Las condiciones para desbloquearlos están más abajo, en el mismo archivo.
+La memoria también anota, para logros futuros, cosas que todavía no dan medalla: las frecuencias impresas encontradas, el aviso de galletas, la página rota (404), el récord de «Sin señal», los respaldos y traspasos de .sav y las pistas pedidas.
+
+«Lo vi antes de que lo borraran» se consigue mirando un video de **Warén XM** (la estática no cuenta): mientras no haya videos cargados, ese logro y «Dead God» no se pueden conseguir.
+
+Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `como`, `texto` (la frase), `pista`, forma, color e ícono. Las condiciones están más abajo, en el mismo archivo.
+
+### Otros juegos
+
+- **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
+- **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
+- **Sin señal:** si se cae internet mientras se navega, aparece un minijuego de la rata saltando bolsas de basura (espacio, flecha arriba o tocar la pantalla). No descarga nada.
+
+## Cambios respecto a la 7.4
+
+- **Errores corregidos:** el título de la pestaña ya no queda pegado en «Ficha de tocata — …»; el menú del celular tiene cuatro casilleros; el buscador ya no tapa INICIO entre 761 y 1000 px; la barra de anclas del celular va bajo la barra de sistema con nombres cortos; el aviso «Ficha en obra» dice exactamente qué falta; el huevo de cromo del inicio volvió (estaba en una sección que ya no existía), así que VERDADERO HUEVÓN y DEAD GOD vuelven a ser posibles; TURISTA DE LA V y TAS ANY% hablan de las cuatro páginas del menú.
+- **Memory card:** siluetas con pista, Guardar/Cargar .sav, torres de memoria; CAZATALENTOS y FISCALIZACIÓN; el aviso de logro sube arriba; RASTRÉAME y la estrella al revés con teclado; el aria del huevo dice «Un huevo...».
+- **Funciones nuevas:** cabina del DJ (codec) con DJ Toloza Homo Chan, frecuencias impresas en el buscador, Estática de protesta en Warén XM, «CH ?», hoja de impresión de la ficha, `cartelera.ics` suscribible, páginas `t/` para artistas, galletas de verdad, página rota y «Sin señal». Haz tu fanzine va en su ventana con barra de bloques.
+- **Buscador:** alias (valpo, viña, calera, laucha, warén, radio, editorial…), Enter va directo al resultado, la búsqueda conserva lo escrito y cada resultado muestra la ruta (Tocatas › Archivo).
+- **Celular:** barra de sistema pegada arriba con lupa, menú en la letra del sistema, más aire entre secciones y piezas, archivo con solo el año en curso abierto, mapa con más zoom y panel compacto, avisos que no tapan el menú.
+- **Coherencia:** reglas fijas de ventanas, nombres, botones (cuatro niveles) y letras; bajadas punk en vez de cajas sueltas; errores con gramática de Windows; Tahoma en textos largos; la letra del sistema en su grilla de 16 px y sin el espacio de más después del punto; textos inclusivos (mismx, amigxs).
+- **Infraestructura:** construcción automática única (`herramientas/construir.py`) con versión en un solo lugar, partes compartidas de los HTML, miniaturas de afiches, copias locales de portadas e imágenes de YouTube, Leaflet local, la Action espera su turno y se suma a cambios del panel; 404 sin `document.write`; precarga de la letra del sistema; videos del banner que no descargan hasta que les toca (y esperan unos segundos en Safari y Firefox); imágenes del inicio en dos tamaños.
+- **Código ordenado:** CSS por componente con `@layer` (antes: por historia), sin `!important` en los estados; JavaScript con índice al principio de cada archivo y los logros separados de la capa PS2.
 
 ## Cambios respecto a la 7.3
 

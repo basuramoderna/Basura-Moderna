@@ -1,0 +1,64 @@
+@keyframes pulso {
+  from {
+    transform: scaleY(.5);
+  }
+
+  to {
+    transform: scaleY(1.08);
+  }
+
+}
+
+@keyframes pasar-fotos { to { transform: translateX(-50%); } }
+
+@keyframes marquesina { to { transform: translateX(-50%); } }
+
+@keyframes interferencia {
+  0%, 93%, 100% { text-shadow: none; transform: none; }
+  94% { text-shadow: -3px 0 var(--cian), 3px 0 var(--magenta); transform: translateX(2px); }
+  96% { text-shadow: 3px 0 var(--cian), -3px 0 var(--magenta); transform: skewX(-8deg); }
+  98% { text-shadow: -1px 0 var(--acido); transform: translateX(-1px); }
+}
+
+@keyframes flotar {
+  from { transform: rotate(var(--giro, -4deg)) translateY(0); }
+  to { transform: rotate(calc(var(--giro, -4deg) * -1)) translateY(-8px); }
+}
+
+@keyframes arranque-respaldo { to { visibility: hidden; } }
+
+@keyframes tele-nieve { 50% { background-position: 37px 11px, 0 1px; } }
+
+@keyframes cinta-obra { to { background-position: 34px 0; } }
+
+@keyframes corte-digital {
+  0%, 88%, 100% { clip-path: none; transform: none; filter: drop-shadow(4px 6px 0 #090909); }
+  89% { clip-path: inset(18% 0 58% 0); transform: translateX(-10px); filter: drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta)); }
+  90% { clip-path: inset(62% 0 8% 0); transform: translateX(8px) skewX(-10deg); filter: drop-shadow(4px 0 var(--cian)); }
+  91% { clip-path: inset(30% 0 40% 0); transform: translateX(-4px); filter: drop-shadow(-3px 0 var(--acido)); }
+  92% { clip-path: none; transform: translateX(3px); filter: drop-shadow(-3px 0 var(--magenta)) drop-shadow(3px 0 var(--cian)); }
+}
+
+@keyframes barrido {
+  0% { top: -20%; }
+  14% { top: 110%; }
+  100% { top: 110%; }
+}
+
+@keyframes pasar-loop { to { transform: translateX(var(--desplazar, -50%)); } }
+
+@keyframes rec-mapa { 50% { opacity: .35; } }
+
+@keyframes hud-latido { 50% { opacity: .25; } }
+
+@keyframes hud-cambio { 0% { transform: translateX(-4px); filter: hue-rotate(160deg); } 100% { transform: none; filter: none; } }
+
+@keyframes girar-cromo { to { transform: rotate(360deg); } }
+
+@keyframes aviso-entra { from { transform: translateX(110%); } }
+
+@keyframes aviso-sale { to { transform: translateX(110%); opacity: 0; } }
+
+@keyframes ratita-cruza { from { left: -80px; } to { left: calc(100vw + 20px); } }
+
+@keyframes ratita-trote { 50% { transform: translateY(-2px) rotate(-3deg); } }

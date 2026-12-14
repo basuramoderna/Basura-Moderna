@@ -4,7 +4,6 @@
 const fichaArtistaURL = id => "artista.html?id=" + encodeURIComponent(id);
 const esMusical = a => a.tipo === "musical" || (a.tocatas.length > 0 && a.tipo !== "visual");
 const esVisual = a => a.tipo === "visual" || a.afiches.length > 0 || a.fotos.length > 0;
-const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
 
 // Cartel de festival (sección «Artistas del circuito» en colectivo.html): un bloque por región de procedencia,
 // con los nombres más grandes mientras más tocatas tienen. Los visuales van aparte, como créditos.
@@ -127,14 +126,39 @@ function bloqueTocatas(titulo, tocatas, detalle) {
   return caja;
 }
 
+// Columna derecha de la ficha (computador): mosaico con los afiches de sus tocatas, como una pared.
+function muroDeAfiches(artista) {
+  const columna = nodo("aside", "muro-artista");
+  columna.setAttribute("aria-label", "Afiches de " + artista.nombre);
+  const vistas = new Set();
+  for (const t of [...artista.tocatas, ...artista.afiches, ...artista.fotos]) {
+    if (!t.afiche || vistas.has(t.id) || vistas.size >= 12) continue;
+    vistas.add(t.id);
+    const a = enlace("", fichaURL(t.id), "muro-afiche");
+    a.setAttribute("aria-label", t.titulo + ", " + fechaCL(t.fecha));
+    const img = imagen(t.mini || t.afiche, "");
+    img.loading = "lazy";
+    a.append(img);
+    a.style.setProperty("--giro", ((vistas.size * 37) % 9 - 4) + "deg");
+    columna.append(a);
+  }
+  return columna;
+}
+
 function iniciarFichaArtista(artistas) {
   const ficha = document.getElementById("ficha-artista");
   if (!ficha) return;
   const id = new URLSearchParams(location.search).get("id");
   const artista = artistas.find(a => a.id === id);
   if (!artista) {
-    ficha.replaceChildren(nodo("h1", "", "No encontramos a este artista"),
-      nodo("p", "", "Puede que el enlace esté incompleto."), enlace("Ver todos los artistas", "artistas.html", "boton rojo"));
+    document.getElementById("volver-artistas")?.remove();
+    document.title = "Artista no encontrado — Basura Moderna";
+    ficha.replaceChildren(dialogoNoEncontrado({
+      archivo: "ARTISTAS.EXE",
+      titulo: "No se puede encontrar esta ficha.",
+      texto: "Puede que el enlace esté incompleto o que el nombre se escriba distinto en los carteles.",
+      acciones: [["Buscar en el cartel", "colectivo.html#artistas", "principal"], ["Cerrar", "index.html", "secundario"]]
+    }));
     return;
   }
   document.title = artista.nombre + " — Artistas — Basura Moderna";
@@ -178,15 +202,26 @@ function iniciarFichaArtista(artistas) {
     }
     cuerpo.append(nodo("h2", "", "Discografía"), lista);
   }
-  if (!artista.descripcion && !artista.ciudad && !redes.length && !discos.length) {
-    cuerpo.append(nodo("p", "ficha-en-obra", "Ficha en construcción: pronto sumaremos procedencia, redes y discografía."));
-  }
+  // Ficha en obra: nombra solo lo que falta (los visuales no llevan discografía).
+  const faltan = [
+    !artista.ciudad && !artista.region && "procedencia",
+    !redes.length && "redes",
+    musical && !discos.length && "discografía",
+    !artista.descripcion && "descripción"
+  ].filter(Boolean);
+  if (faltan.length) cuerpo.append(nodo("p", "ficha-en-obra", "FICHA EN OBRA — faltan: " + faltan.join(" · ")));
+  const acciones = nodo("div", "acciones-ficha");
+  acciones.append(botonCompartir({ ...artista, titulo: artista.nombre }, {
+    url: new URL("t/artista-" + encodeURIComponent(artista.id) + ".html", location.href.replace(/[^/]*$/, "")).href,
+    texto: artista.nombre + " en el archivo de Basura Moderna"
+  }));
+  cabeza.append(acciones);
   cuerpo.append(
     bloqueTocatas(visual && !musical ? "Tocatas donde ha participado" : "Tocatas en el archivo", artista.tocatas),
     bloqueTocatas("Afiches que ha realizado", artista.afiches),
     bloqueTocatas("Registro fotográfico", artista.fotos, t => plural((t.fotos || []).filter(f => normalizar(f.autor) === normalizar(artista.nombre)).length, "foto", "fotos")));
   ficha.classList.add("desc-evento");
-  ficha.replaceChildren(cabeza, cuerpo);
+  ficha.replaceChildren(cabeza, cuerpo, muroDeAfiches(artista));
 }
 
 window.datosListos.then(datos => {

@@ -1,0 +1,44 @@
+@font-face {
+  font-family: Roboto;
+  src: url("../../assets/fuentes/roboto-negra.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Roboto;
+  src: url("../../assets/fuentes/roboto-negra-italica.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Tipografía protagónica de la interfaz (7.4): DotGothic16 engrosada (cada glifo duplicado
+   un poquito a la derecha, el efecto «+1px»), con aire de Windows japonés de 2000.
+   Licencia SIL OFL (assets/fuentes/dotgothic16-OFL.txt). */
+@font-face {
+  font-family: "BM Sistema";
+  src: url("../../assets/fuentes/dotgothic16-gruesa.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Basura Pixel";
+  src: url("../../assets/fuentes/basura-pixel.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DejaVu Mono BM";
+  src: url("../../assets/fuentes/dejavu-mono.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DejaVu Mono BM";
+  src: url("../../assets/fuentes/dejavu-mono-negrita.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}

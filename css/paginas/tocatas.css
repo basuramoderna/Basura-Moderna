@@ -1,0 +1,774 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .muro-historia {
+    position: relative;
+    height: clamp(215px,23vw,330px);
+    min-width: 0;
+    background: repeating-linear-gradient(0deg,#bab8b01c 0 1px,transparent 1px 4px);
+    transform: rotate(-4deg);
+  }
+  .muro-historia img {
+    position: absolute;
+    height: 91%;
+    width: auto;
+    box-shadow: 5px 6px 0 #080808;
+    top: 4%;
+  }
+  .muro-historia img:nth-child(1) {
+    left: 0;
+    transform: rotate(-10deg);
+  }
+  .muro-historia img:nth-child(2) {
+    left: 29%;
+    transform: rotate(4deg);
+  }
+  .muro-historia img:nth-child(3) {
+    right: 0;
+    transform: rotate(12deg);
+  }
+  .intro-archivo {
+    color: #d4d1ca;
+    margin-bottom: 22px;
+    max-width: 65ch;
+  }
+  .muro {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 25px 22px;
+  }
+  .afiche-card>img,
+  .afiche-card>.afiche-tipo {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: contain;
+    background: #171715;
+    display: block;
+  }
+  .afiche-card:hover {
+    border-color: #eae5d9;
+  }
+  .afiche-pie {
+    padding: 15px 16px 18px;
+    border-top: 1px solid var(--borde);
+  }
+  .afiche-pie h3 {
+    font-size: clamp(1.35rem,1.9vw,1.95rem);
+    margin: 7px 0;
+  }
+  .afiche-pie .meta {
+    color: #cecabf;
+    font-size: .74rem;
+  }
+  .afiche-fecha {
+    font: 400 .84rem/1.45 var(--mono);
+    color: #c3c0b9;
+  }
+  .sin-resultados {
+    grid-column: 1/-1;
+    border: 1px dashed var(--borde);
+    padding: 23px;
+  }
+  .afiche-tipo {
+    display: flex!important;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 9%;
+    aspect-ratio: 4/5;
+    color: #171514;
+    background: repeating-linear-gradient(-16deg,transparent 0 13px,#1111 13px 14px),var(--rojo)!important;
+  }
+  .afiche-tipo strong {
+    font: italic 900 clamp(1.8rem,4vw,4.5rem)/.94 var(--display);
+    letter-spacing: -.06em;
+  }
+  @media(max-width:950px) {
+    .muro {
+      gap: 16px;
+    }
+  }
+  @media(max-width:760px) {
+    .muro {
+      grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+  }
+  @media(max-width:560px) {
+    .muro-historia {
+      width: min(90%,330px);
+      height: 174px;
+      justify-self: center;
+      margin-top: 4px;
+    }
+    .muro {
+      gap: 14px 10px;
+    }
+    .afiche-pie {
+      padding: 10px;
+    }
+    .afiche-pie h3 {
+      font-size: 1.12rem;
+    }
+    .afiche-pie .meta,
+    .afiche-fecha {
+      font-size: .75rem;
+    }
+  }
+  .globo {
+    position: absolute;
+    inset: 5% 12% 44% 44%;
+    background: var(--hueso);
+    transform: rotate(8deg);
+    clip-path: polygon(0 0,100% 0,100% 78%,46% 78%,17% 100%,21% 78%,0 78%);
+  }
+  .globo i {
+    position: absolute;
+    inset: 19% 9% 44%;
+    background: radial-gradient(circle, #191817 0 18%, transparent 20%) center / 33.333% 100% repeat-x;
+  }
+  @media (min-width: 951px) {
+    .muro {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px 16px;
+    }
+    .afiche-pie h3 {
+      font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+    }
+  }
+  /* Ficha: el afiche abre en pestaña nueva */
+  .afiche-completo {
+    display: block;
+    background: #222;
+  }
+  .afiche-completo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---- Capa Y2K: herramientas ---- */
+  .afiche-card:is(:hover, :focus-visible) {
+    transform: rotate(-1.4deg) scale(1.02);
+    box-shadow: 7px 7px 0 var(--rojo);
+    z-index: 1;
+    position: relative;
+  }
+  .afiche-card:nth-child(2n):is(:hover, :focus-visible) {
+    transform: rotate(1.4deg) scale(1.02);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .afiche-card {
+      transition: none;
+    }
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  /* Archivo: los afiches se inclinan al pasar el mouse, como pegados en un muro */
+  /* --------------------------------------------------------------------------
+     Cinta adhesiva sobre los afiches
+     -------------------------------------------------------------------------- */
+  .afiche-card {
+    display: block;
+    text-decoration: none;
+    border: 1px solid var(--borde);
+    background: #181817;
+    height: 100%;
+    transition: transform .12s, box-shadow .12s;
+    position: relative;
+  }
+  .afiche-card::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -11px;
+    left: 50%;
+    width: 96px;
+    height: 26px;
+    background: url("../../assets/decoracion/cinta.webp") center/100% 100% no-repeat;
+    transform: translateX(-50%) rotate(-4deg);
+    pointer-events: none;
+  }
+  .afiche-card:nth-of-type(3n)::before {
+    left: 24%;
+    transform: translateX(-50%) rotate(6deg);
+  }
+  .afiche-card:nth-of-type(4n)::before {
+    background-image: url("../../assets/decoracion/cinta-amarilla.webp");
+    left: 72%;
+    transform: translateX(-50%) rotate(-8deg);
+  }
+  /* Mazo de afiches (5.3): afiche principal + imágenes adicionales apiladas como cartas. */
+  .mazo-afiches {
+    display: grid;
+  }
+  .mazo-afiches > .afiche-completo {
+    grid-area: 1 / 1;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), filter .35s;
+    transform-origin: 50% 100%;
+  }
+  .mazo-afiches.con-cartas {
+    padding: 0 14px 12px 0;
+  }
+  .mazo-afiches > [data-pos="1"] {
+    transform: translate(10px, 8px) rotate(3deg);
+    filter: brightness(.55);
+    pointer-events: none;
+  }
+  .mazo-afiches > [data-pos="2"] {
+    transform: translate(16px, 14px) rotate(-2deg);
+    filter: brightness(.4);
+    pointer-events: none;
+  }
+  .mazo-afiches > [data-pos="3"] {
+    transform: translate(20px, 18px) rotate(5deg);
+    filter: brightness(.3);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mazo-afiches > .afiche-completo {
+      transition: none;
+    }
+  }
+  .artistas .ventana-filtros {
+    margin-bottom: 2.4rem;
+  }
+  .artistas .titular {
+    margin-top: 2.6rem;
+  }
+  .lista-artistas {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 8px;
+  }
+  .tarjeta-artista a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--borde);
+    background: var(--tinta);
+    color: var(--hueso);
+    text-decoration: none;
+    transition: border-color .12s, transform .12s;
+  }
+  .tarjeta-artista strong {
+    font: 900 1.02rem/1.15 var(--display);
+  }
+  .tarjeta-artista a:is(:hover, :focus-visible) {
+    border-color: var(--rojo);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--rojo);
+  }
+  @media (max-width: 760px) {
+    .lista-artistas {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .ciudades-circuito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1.2rem 0 1rem;
+  }
+  .circuito-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+    gap: 14px;
+    align-items: stretch;
+  }
+  .mapa-circuito {
+    height: clamp(380px, 60vh, 620px);
+    background: #6f6d68;
+    cursor: crosshair;
+  }
+  .mapa-circuito.sin-mapa {
+    display: grid;
+    place-items: center;
+    background: #0c0c0c;
+    color: var(--ceniza);
+    font: .9rem var(--mono);
+  }
+  /* Gris tóner: fondo gris medio, nombres de calles en negro */
+  .mapa-circuito .leaflet-tile-pane {
+    filter: grayscale(1) brightness(.6) contrast(1.45);
+  }
+  .capa-toner {
+    position: absolute;
+    inset: 0;
+    z-index: 450;
+    pointer-events: none;
+    background: url("../../assets/decoracion/fotocopia.webp") center / 520px repeat, repeating-linear-gradient(0deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+    opacity: .7;
+  }
+  /* Leaflet está en la capa «vendor»: estas reglas le ganan sin !important */
+  .leaflet-top .leaflet-control-zoom {
+    margin-top: 46px;
+  }
+  .leaflet-bar .leaflet-control-zoom a,
+  .leaflet-control-zoom a {
+    border-radius: 0;
+    background: var(--negro-profundo);
+    color: var(--acido);
+    border: 1px solid var(--acido);
+    font-family: var(--mono);
+  }
+  .leaflet-container {
+    font-family: var(--mono);
+  }
+  .leaflet-container .leaflet-control-attribution {
+    background: rgba(5,5,5,.8);
+    color: var(--ceniza);
+    font-size: .62rem;
+  }
+  .leaflet-control-attribution a {
+    color: var(--hueso);
+  }
+  /* Locales: globo de cómic. El icono mide 0×0 y está anclado en la coordenada exacta;
+     el cuadrito sale hacia un lado y una punta lo une al punto. */
+  .pin-circuito {
+    overflow: visible;
+  }
+  .pin-circuito .punto-exacto {
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    background: var(--negro-profundo);
+    border: 2px solid var(--rojo);
+    border-radius: 50%;
+  }
+  .pin-circuito b {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    min-width: 46px;
+    height: 28px;
+    padding: 0 6px;
+    border: 3px solid var(--negro-profundo);
+    background: var(--rojo);
+    color: var(--negro-profundo);
+    font: 400 16px/1 var(--letra-sistema);
+    letter-spacing: .04em;
+    box-shadow: -3px 0 0 var(--cian), 3px 0 0 var(--magenta), 4px 5px 0 var(--negro-profundo);
+    cursor: pointer;
+    transition: background .12s, transform .12s;
+    white-space: nowrap;
+  }
+  .globo-ne b {
+    left: 16px;
+    bottom: 16px;
+  }
+  .globo-no b {
+    right: 16px;
+    bottom: 16px;
+  }
+  .globo-se b {
+    left: 16px;
+    top: 16px;
+  }
+  .globo-so b {
+    right: 16px;
+    top: 16px;
+  }
+  /* La punta del globo: un triángulo negro desde el punto exacto hasta el borde del cuadrito */
+  .pin-circuito::before {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    left: 0;
+    top: -30px;
+    background: var(--negro-profundo);
+    clip-path: polygon(0 100%, 50% 47%, 100% 47%);
+    pointer-events: none;
+  }
+  .globo-no::before {
+    left: -30px;
+    transform: scaleX(-1);
+  }
+  .globo-se::before {
+    top: 0;
+    transform: scaleY(-1);
+  }
+  .globo-so::before {
+    left: -30px;
+    top: 0;
+    transform: scale(-1, -1);
+  }
+  .pin-circuito:is(:hover, :focus-visible) b,
+  .pin-circuito.elegido b {
+    background: var(--acido);
+  }
+  .pin-circuito.elegido b {
+    transform: scale(1.12);
+  }
+  /* Panel del local */
+  .panel-local {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    height: calc(clamp(380px, 60vh, 620px) + 6px);
+    padding: 18px;
+    background: var(--rojo);
+    color: var(--negro-profundo);
+    border: 3px solid var(--negro-profundo);
+    box-shadow: 8px 8px 0 var(--negro-profundo);
+    overflow: hidden;
+    scroll-margin-top: 70px;
+  }
+  .panel-local > * {
+    flex: none;
+  }
+  /* Carrusel de afiches: todos del mismo tamaño, enteros (sin recortar) y siempre en movimiento */
+  .panel-carrusel {
+    overflow: hidden;
+    margin: 0 -18px;
+    padding: 4px 0;
+    background: var(--negro-profundo);
+  }
+  .panel-pista {
+    display: flex;
+    width: max-content;
+  }
+  .panel-carrusel.en-loop .panel-pista {
+    animation: pasar-loop var(--duracion, 20s) linear infinite;
+  }
+  .panel-grupo {
+    display: flex;
+    gap: 8px;
+    padding-right: 8px;
+  }
+  .panel-afiche {
+    display: block;
+    width: 96px;
+    height: 120px;
+    background: var(--negro-profundo);
+  }
+  .panel-afiche img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  /* La lista de tocatas es lo único que se desplaza, dentro de su propia caja */
+  .panel-lista {
+    flex: 1 1 auto !important;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    background: var(--negro-profundo);
+    color: var(--hueso);
+    overflow: hidden;
+  }
+  .panel-tocatas {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 0 4px 0 0;
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    font: .8rem/1.35 var(--mono);
+    scrollbar-width: thin;
+    scrollbar-color: var(--rojo) var(--negro-profundo);
+  }
+  .panel-vacio {
+    margin: auto;
+    font: 400 16px/1.3 var(--letra-sistema);
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .panel-cabeza {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .panel-sigla {
+    margin: 0;
+    font: 400 16px var(--letra-sistema);
+  }
+  .panel-cabeza h3 {
+    margin: 0;
+    font: italic 900 clamp(1.6rem, 2.6vw, 2.3rem)/.95 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -.04em;
+  }
+  .panel-salas,
+  .panel-direccion {
+    margin: 0;
+    font: 900 .92rem/1.3 var(--display);
+    text-transform: uppercase;
+  }
+  .panel-salas {
+    font: .78rem var(--mono);
+    text-transform: none;
+  }
+  .panel-descripcion {
+    margin: 0;
+    font: 900 .9rem/1.45 var(--display);
+  }
+  .panel-lista h4 {
+    margin: 0 0 8px;
+    font: 900 .9rem var(--display);
+    text-transform: uppercase;
+  }
+  .panel-tocatas time {
+    color: var(--acido);
+  }
+  .panel-tocatas a {
+    color: var(--hueso);
+  }
+  .panel-coordenadas {
+    margin: 0;
+    font: 700 .86rem var(--mono);
+  }
+  @media (max-width: 960px) {
+    .circuito-cuerpo {
+      grid-template-columns: 1fr;
+    }
+  }
+  .cuenta-cartel {
+    margin: 0 0 1.6rem;
+  }
+  .cartel-festival {
+    position: relative;
+    margin-top: 2.2rem;
+    padding: clamp(30px, 4vw, 52px) clamp(14px, 3.4vw, 46px);
+    background: #e9e6dc url("../../assets/decoracion/fotocopia.webp") center / 600px;
+    color: #111;
+    border: 3px solid var(--negro-profundo);
+    box-shadow: -4px 0 0 var(--cian), 4px 0 0 var(--magenta), 10px 10px 0 var(--rojo);
+    text-align: center;
+  }
+  /* Cintas que lo sostienen y un imperdible */
+  .cartel-festival::before,
+  .cartel-festival::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -14px;
+    width: 120px;
+    height: 32px;
+    background: url("../../assets/decoracion/cinta.webp") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .cartel-festival::before {
+    left: -26px;
+    transform: rotate(-24deg);
+  }
+  .cartel-festival::after {
+    right: -26px;
+    transform: rotate(22deg);
+    background-image: url("../../assets/decoracion/cinta-amarilla.webp");
+  }
+  /* Cada región: rótulo de cinta negra entre dos líneas, con el número de artistas */
+  .bloque-region + .bloque-region {
+    margin-top: 2em;
+  }
+  .titulo-region {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 .9em;
+    font: 400 clamp(.82rem, 1.3vw, 1rem) var(--letra-sistema);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  .titulo-region::before,
+  .titulo-region::after {
+    content: "";
+    flex: 1;
+    height: 0;
+    border-top: 3px solid var(--negro-profundo);
+    box-shadow: 0 4px 0 -1px rgba(0,0,0,.35);
+  }
+  .titulo-region > span {
+    padding: 6px 12px;
+    background: var(--negro-profundo);
+    color: var(--acido);
+    transform: rotate(-1.5deg);
+    box-shadow: 3px 3px 0 var(--rojo);
+  }
+  .bloque-region:nth-child(even) .titulo-region > span {
+    transform: rotate(1.2deg);
+    box-shadow: -3px 3px 0 var(--rojo);
+  }
+  .cuantos-region {
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 7px;
+    border: 2px solid var(--negro-profundo);
+    border-radius: 999px;
+    background: var(--rojo);
+    color: var(--negro-profundo);
+    font: 700 .78rem var(--mono);
+    transform: rotate(8deg);
+  }
+  .sin-region .titulo-region > span {
+    background: #2b2a26;
+    color: var(--hueso);
+  }
+  /* Nombres: grandes según cuántas veces han tocado, nunca cortados entre líneas */
+  .renglon-cartel {
+    margin: 0;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .nombre-cartel {
+    display: inline-block;
+    padding: 0 .08em;
+    color: inherit;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color .1s, background-color .1s, transform .1s;
+  }
+  .renglon-cartel,
+  .creditos-region {
+    overflow-wrap: normal;
+  }
+  .nombre-cartel:is(:hover, :focus-visible) {
+    background: var(--negro-profundo);
+    color: var(--acido);
+    transform: rotate(-1.5deg);
+    outline: none;
+    box-shadow: 3px 3px 0 var(--rojo);
+  }
+  .separador-cartel {
+    color: var(--rojo);
+  }
+  .renglon-cartel .nombre-cartel {
+    font: 900 clamp(1rem, 1.7vw, 1.3rem)/1.4 var(--display);
+    letter-spacing: -.01em;
+  }
+  .renglon-cartel .nombre-cartel:is(.nivel-1, .nivel-2) {
+    font: italic 900 clamp(1.25rem, 2.3vw, 1.8rem)/1.3 var(--display);
+    letter-spacing: -.03em;
+  }
+  .renglon-cartel .nombre-cartel.nivel-5 {
+    font-weight: 700;
+    color: #2b2a26;
+  }
+  .nombre-cartel.apagado {
+    opacity: .14;
+  }
+  /* Afiches y fotos: créditos al pie de la región, como un timbre */
+  .creditos-region {
+    margin: 1.1em auto 0;
+    max-width: 62rem;
+    padding: 10px 14px;
+    border: 2px dashed rgba(0,0,0,.45);
+    background: rgba(255,255,255,.35);
+    font: 900 clamp(.9rem, 1.4vw, 1.05rem)/1.6 var(--display);
+    text-wrap: balance;
+  }
+  .creditos-region .nombre-cartel {
+    text-transform: none;
+  }
+  @media (max-width: 620px) {
+    .cartel-festival::before,
+    .cartel-festival::after {
+      width: 84px;
+      height: 24px;
+      top: -10px;
+    }
+    .titulo-region {
+      gap: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nombre-cartel {
+      transition: none;
+    }
+  }
+  /* Archivo: año, cantidad y cinta; el botón «Contraer» / «Expandir», chico, al lado derecho */
+  .plegar-anio {
+    order: 3;
+    flex: none;
+    min-height: 28px;
+  }
+  .plegar-anio b {
+    font-weight: 400;
+  }
+  .cuenta-anio {
+    order: 1;
+    flex: none;
+    font: 700 .8125rem var(--mono);
+    color: var(--ceniza);
+  }
+  /* Texto que hay que leer: nunca bajo 13 px */
+  .panel-salas,
+  .afiche-pie .meta {
+    font-size: .8125rem !important;
+  }
+  /* Leaflet trae sus capas con z-index altos: se quedan dentro del marco y no tapan las barras */
+  .marco-mapa {
+    position: relative;
+    border: 3px solid var(--negro-profundo);
+    outline: 2px solid var(--hueso);
+    box-shadow: 8px 8px 0 var(--rojo);
+    isolation: isolate;
+    z-index: 0;
+  }
+
+  /* ---- Capa PS2: juego ---- */
+  /* Afiches: al pasar el mouse se separan los canales de color */
+  .afiche-card:is(:hover, :focus-visible) > img {
+    filter: url(#relieve-ps2) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta));
+  }
+
+  /* ---- Pantallas angostas ---- */
+  @media (hover: none) {
+    .afiche-card:is(:hover, :focus-visible),
+    .afiche-card:nth-child(2n):is(:hover, :focus-visible) {
+      transform: none;
+    }
+    .afiche-card:is(:hover, :focus-visible) > img {
+      filter: none;
+    }
+  }
+}
+
+/* ---- 8.1 ---- */
+@layer sitio {
+  /* Cuenta del archivo con el atajo a Artistas al lado */
+  .cuenta-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 18px;
+  }
+  /* «CH ?» al final de la ventana de búsqueda del archivo */
+  .filtros .canal-azar {
+    align-self: end;
+    min-height: 43px;
+  }
+  /* Sin JavaScript no hay mapa ni panel: se esconden en vez de quedar vacíos */
+  html:not(.js) :is(.circuito-cuerpo, .ciudades-circuito, .ventana-filtros, .cuenta-fila) {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    /* Mapa en celular: sin local elegido, el panel es una franja de una línea */
+    .panel-local.vacio {
+      height: auto;
+      min-height: 0;
+      padding: 12px 16px;
+    }
+    .panel-local.vacio .panel-vacio {
+      margin: 0;
+    }
+  }
+}

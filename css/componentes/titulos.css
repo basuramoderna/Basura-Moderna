@@ -1,0 +1,393 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .seccion {
+    padding-block: clamp(32px,4.2vw,65px);
+  }
+  .seccion+.seccion {
+    padding-top: 10px;
+  }
+  .titular {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+  }
+  .rotulo,
+  .cuenta {
+    font: 700 .78rem/1.45 var(--mono);
+    letter-spacing: .065em;
+    text-transform: uppercase;
+  }
+  .rotulo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    color: var(--ceniza);
+  }
+  .rotulo .separador {
+    color: var(--rojo);
+  }
+  .bajada {
+    max-width: 53ch;
+    line-height: 1.49;
+    color: #e2dfda;
+    font-size: clamp(1rem,1.28vw,1.13rem);
+  }
+  .seccion.labor {
+    padding-top: 35px;
+  }
+  @media(max-width:760px) {
+    .titular {
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+  }
+  @media(max-width:560px) {
+    .bajada {
+      max-width: 44ch;
+    }
+  }
+  .pagina-inicio .titular {
+    text-align: center;
+  }
+  .titular {
+    gap: clamp(.55rem, 1.6vw, 1.5rem);
+  }
+
+  /* ---- Capa Y2K: herramientas ---- */
+  /* --------------------------------------------------------------------------
+     Títulos con interferencia breve (una vez cada pocos segundos, nunca parpadeo)
+     -------------------------------------------------------------------------- */
+  .titular h2 {
+    animation: interferencia 6s steps(1) infinite;
+  }
+  .seccion:nth-of-type(2n) .titular h2 {
+    animation-delay: -2.2s;
+  }
+  .seccion:nth-of-type(3n) .titular h2 {
+    animation-delay: -4.1s;
+  }
+  /* --------------------------------------------------------------------------
+     Secciones en obra (Editorial Laucha y Habla Basura)
+     -------------------------------------------------------------------------- */
+  .en-obra .cinta-obra {
+    height: 40px;
+    background: url("../../assets/decoracion/en-obra.gif") repeat-x left center / auto 40px;
+    border-block: 2px solid var(--tinta-fotocopia);
+  }
+  .obra-contenido {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+    padding: clamp(1.25rem, 4vw, 3rem);
+  }
+  /* Las piezas pixeladas no se suavizan al escalar */
+  .obra-gif {
+    image-rendering: pixelated;
+    width: clamp(96px, 14vw, 150px);
+    height: auto;
+    flex: none;
+  }
+  .obra-contenido h2 {
+    font: 32px/1 var(--letra-sistema);
+    color: var(--amarillo);
+    letter-spacing: 0;
+    margin-bottom: .6rem;
+  }
+  .obra-contenido p {
+    max-width: 52ch;
+  }
+  .obra-contenido a {
+    color: var(--acido);
+  }
+  @media (max-width: 760px) {
+    .obra-contenido {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .titular h2 {
+      animation: none;
+    }
+    .obra-gif {
+      display: none;
+    }
+    .en-obra .cinta-obra {
+      background: repeating-linear-gradient(-55deg, var(--amarillo) 0 14px, var(--tinta-fotocopia) 14px 28px);
+    }
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  /* --------------------------------------------------------------------------
+     Títulos de sección: cinta de obra en movimiento + caja con letras recortadas
+     -------------------------------------------------------------------------- */
+  .titular.titular-obra {
+    display: flex;
+    align-items: center;
+    gap: clamp(.45rem, 1.3vw, 1rem);
+    margin-bottom: 30px;
+  }
+  .cinta-titulo {
+    flex: 1 1 2rem;
+    min-width: 1.2rem;
+    height: 26px;
+    border-block: 2px solid var(--tinta-fotocopia);
+    background-image: linear-gradient(45deg, var(--tinta-fotocopia) 25%, var(--amarillo) 25% 50%, var(--tinta-fotocopia) 50% 75%, var(--amarillo) 75%);
+    background-size: 34px 34px;
+    animation: cinta-obra 4.2s steps(6) infinite;
+    /*COMENTARIO*/
+    /* 7.3: vuelve a moverse, a saltos y lento */
+    opacity: .92;
+  }
+  .titular-obra .caja-titulo {
+    flex: 0 1 auto;
+    max-width: 82%;
+    margin: 0;
+    padding: .38em .6em .42em;
+    background: var(--tinta-fotocopia);
+    border: 2px solid var(--amarillo);
+    box-shadow: 5px 5px 0 var(--rojo);
+    font-size: clamp(1.15rem, 2.3vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-align: center;
+  }
+  /* Letras de carta de rescate: cada una es un recorte distinto */
+  .recortes {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .22em .5em;
+  }
+  .palabra-recorte {
+    display: inline-flex;
+    gap: .07em;
+    white-space: nowrap;
+  }
+  .recorte {
+    display: inline-block;
+    padding: .07em .15em .03em;
+    line-height: 1;
+    transform: rotate(var(--giro, 0deg)) translateY(var(--alto, 0px));
+    box-shadow: 1px 2px 0 rgba(0, 0, 0, .65);
+    clip-path: polygon(3% 5%, 96% 0, 100% 92%, 5% 100%);
+  }
+  .r1 {
+    background: var(--hueso);
+    color: var(--tinta-fotocopia);
+    font: italic 900 1em/1 var(--display);
+  }
+  .r2 {
+    background: var(--tinta-fotocopia);
+    color: var(--hueso);
+    font: 400 .9em/1 var(--letra-sistema);
+    box-shadow: inset 0 0 0 1px var(--hueso);
+    clip-path: none;
+  }
+  .r3 {
+    background: var(--rojo);
+    color: var(--tinta-fotocopia);
+    font: 700 1.04em/1 Georgia, "Times New Roman", serif;
+  }
+  .r4 {
+    background: var(--amarillo);
+    color: var(--tinta-fotocopia);
+    font: 700 .9em/1 var(--mono);
+  }
+  .r5 {
+    background: #fffdf6;
+    color: var(--rojo);
+    font: italic 700 1.06em/1 "Times New Roman", Times, serif;
+  }
+  .r6 {
+    background: var(--acido);
+    color: var(--tinta-fotocopia);
+    font: 900 .96em/1 "Arial Black", Arial, sans-serif;
+  }
+  .r7 {
+    background: url("../../assets/decoracion/fotocopia-oscura.webp") center/180px, #d8d1bf;
+    color: #111;
+    font: 700 .96em/1 "Courier New", Courier, monospace;
+  }
+  /* El nombre «Habla Basura» del banner del foro, también recortado */
+  .recortes-banner .recortes {
+    justify-content: flex-start;
+    gap: .12em .35em;
+  }
+  .recortes-banner .recorte {
+    padding: .05em .12em .02em;
+  }
+  @media (max-width: 760px) {
+    .titular-obra .caja-titulo {
+      max-width: 88%;
+      font-size: 1.12rem;
+      padding: .32em .45em .36em;
+    }
+    .cinta-titulo {
+      height: 20px;
+      min-width: .8rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cinta-titulo {
+      animation: none;
+    }
+  }
+  /* Textos entre [[corchetes]] */
+  .corchetes {
+    color: var(--acido);
+    font: 400 1.1em/1 var(--letra-sistema);
+    letter-spacing: 0;
+    text-shadow: none;
+    white-space: normal;
+  }
+  /* Bajada: texto breve bajo un título de sección, como un recorte de fotocopia pegado con cinta.
+     (Regla 8.1: solo las introducciones de los banners van en ventana .TXT; el resto es bajada.) */
+  .bajada-seccion {
+    position: relative;
+    max-width: 62ch;
+    margin: -4px auto 28px;
+    padding: .85rem 1.15rem;
+    border: 1px solid #2c2c2a;
+    background: linear-gradient(rgba(241, 240, 233, .9), rgba(241, 240, 233, .9)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
+    color: var(--tinta-fotocopia);
+    font: 700 1rem/1.5 var(--texto);
+    text-align: left;
+    box-shadow: 4px 4px 0 var(--tinta-fotocopia);
+    transform: rotate(-.4deg);
+  }
+  .bajada-seccion::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -9px;
+    width: 74px;
+    height: 16px;
+    transform: translateX(-50%) rotate(2deg);
+    background: rgba(255, 225, 74, .72);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+  }
+  .bajada-seccion .corchetes {
+    padding: 0 .25em;
+    background: var(--tinta-fotocopia);
+  }
+  .rotulo-artista {
+    font: .78rem var(--mono);
+    color: var(--acido);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin: 0 0 .4rem;
+  }
+  .rotulo-creditos {
+    display: inline-block;
+    margin-right: .5em;
+    padding: 2px 8px;
+    border: 2px solid #b3241c;
+    color: #b3241c;
+    font: 400 16px var(--letra-sistema);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    transform: rotate(-3deg);
+  }
+  /* Texto que hay que leer: nunca bajo 13 px */
+  .rotulo-creditos,
+  .rotulo-artista {
+    font-size: .8125rem !important;
+  }
+  /* El texto que antes iba bajo el título del banner ahora es una ventana, antes del primer subtítulo */
+  .intro-pagina {
+    padding-bottom: 0;
+  }
+  /* Con la barra de anclas visible, los saltos dejan espacio para las dos barras */
+  main .seccion {
+    scroll-margin-top: 104px;
+  }
+  @media (max-width: 760px) {
+    main .seccion {
+      scroll-margin-top: 58px;
+    }
+  }
+
+  /* ---- Capa PS2: juego ---- */
+  /* Títulos repetidos con contorno, como «MACHINEGIRL ×3» */
+  .con-eco {
+    position: relative;
+    isolation: isolate;
+  }
+  .con-eco::before,
+  .con-eco::after {
+    content: attr(data-eco);
+    content: attr(data-eco) / "";
+    /* el eco es decorativo: los lectores de pantalla no lo leen */
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: transparent;
+    pointer-events: none;
+    text-shadow: none;
+  }
+  .con-eco::before {
+    transform: translate(5px, 5px);
+    -webkit-text-stroke: 1px var(--magenta);
+  }
+  .con-eco::after {
+    transform: translate(10px, 10px);
+    -webkit-text-stroke: 1px var(--cian);
+  }
+  /* Cromo líquido */
+  .cuenta {
+    margin: 20px 0 15px;
+    font: 16px/1 var(--letra-sistema);
+    background: linear-gradient(180deg, #ffffff 0%, #c9d4df 36%, #7d8896 50%, #f1f5f9 58%, #8b95a1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 0 #000);
+  }
+  /* --------------------------------------------------------------------------
+     Ornamento tribal entre secciones
+     -------------------------------------------------------------------------- */
+  main > .seccion + .seccion::before {
+    content: "";
+    display: block;
+    width: min(620px, 86%);
+    height: 38px;
+    margin: 0 auto 38px;
+    background: url("../../assets/decoracion/tribal.svg") center / contain no-repeat;
+  }
+  @media (max-width: 760px) {
+    main > .seccion + .seccion::before {
+      height: 26px;
+      margin-bottom: 26px;
+    }
+  }
+
+  /* ---- Pantallas angostas ---- */
+  @media (max-width: 760px) {
+    /* ------------------------------------------------------------------------
+       Ritmo de lectura
+       ------------------------------------------------------------------------ */
+    .seccion {
+      padding-block: 26px;
+    }
+    .seccion + .seccion {
+      padding-top: 4px;
+    }
+    main > .seccion + .seccion::before {
+      height: 22px;
+      margin-bottom: 22px;
+    }
+    .titular.titular-obra {
+      margin-bottom: 20px;
+    }
+    .con-eco::before {
+      transform: translate(3px, 3px);
+    }
+    .con-eco::after {
+      transform: translate(6px, 6px);
+    }
+  }
+}

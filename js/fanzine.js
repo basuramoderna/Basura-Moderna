@@ -189,31 +189,48 @@ function iniciarTallerFanzine() {
   generar.type = "button";
   const aviso = nodo("p", "taller-aviso");
   aviso.setAttribute("role", "status");
-  generar.addEventListener("click", () => {
+  // Barra de progreso en bloques, como la del arranque de BM//OS
+  const progreso = nodo("div", "barra-bloques taller-progreso");
+  progreso.setAttribute("aria-hidden", "true");
+  const BLOQUES = 18;
+  for (let i = 0; i < BLOQUES; i++) progreso.append(nodo("i"));
+  progreso.hidden = true;
+  const llenar = cuantos => [...progreso.children].forEach((b, i) => b.classList.toggle("lleno", i < cuantos));
+  const esperar = ms => new Promise(listo => setTimeout(listo, movimientoReducido.matches ? 0 : ms));
+  generar.addEventListener("click", async () => {
     if (!Object.keys(imagenes).length) { aviso.textContent = "Pon al menos una imagen antes de generar el PDF."; return; }
     generar.disabled = true;
-    aviso.textContent = "Armando tu fanzine…";
-    setTimeout(() => {
-      try {
-        const pdf = pdfDesdeLienzo(dibujarPliego(imagenes, selector.value));
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(pdf);
-        a.download = "mi-fanzine-laucha.pdf";
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-        aviso.textContent = "Listo: revisa tus descargas. Imprímelo a tamaño real.";
-        document.dispatchEvent(new CustomEvent("bm:fanzine"));
-      } catch (error) {
-        console.error(error);
-        aviso.textContent = "Algo falló al armar el PDF. Prueba con imágenes más livianas.";
-      }
-      generar.disabled = false;
-    }, 30);
+    progreso.hidden = false;
+    llenar(0);
+    try {
+      aviso.textContent = "Leyendo imágenes…";
+      for (let i = 1; i <= 6; i++) { llenar(i); await esperar(70); }
+      aviso.textContent = "Armando el pliego…";
+      await esperar(120);
+      const lienzo = dibujarPliego(imagenes, selector.value);
+      for (let i = 7; i <= 13; i++) { llenar(i); await esperar(60); }
+      aviso.textContent = "Fotocopiando…";
+      await esperar(120);
+      const pdf = pdfDesdeLienzo(lienzo);
+      for (let i = 14; i <= BLOQUES; i++) { llenar(i); await esperar(50); }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(pdf);
+      a.download = "mi-fanzine-laucha.pdf";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      aviso.textContent = "Listo: revisa tus descargas. Imprímelo a tamaño real.";
+      document.dispatchEvent(new CustomEvent("bm:fanzine"));
+    } catch (error) {
+      console.error(error);
+      aviso.textContent = "No se pudo armar el PDF. Prueba con imágenes más livianas.";
+      progreso.hidden = true;
+    }
+    generar.disabled = false;
   });
   mandos.append(modo, generar);
-  taller.append(intro, rejilla, mandos, aviso);
+  taller.append(intro, rejilla, mandos, progreso, aviso);
 }
 
 iniciarTallerFanzine();

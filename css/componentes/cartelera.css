@@ -1,0 +1,410 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .boleto-nav {
+    font: 700 .86rem/1.25 var(--mono);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--hueso);
+    border: 1px solid #77756f;
+    padding: 10px 15px;
+  }
+  .boleto-nav:hover {
+    background: var(--hueso);
+    color: #131313;
+  }
+  .icono-boleto {
+    display: inline-block;
+    position: relative;
+    width: 22px;
+    height: 14px;
+    flex: none;
+    transform: rotate(-14deg);
+    border: 1.7px solid currentColor;
+    border-radius: 2px;
+    mask: radial-gradient(circle 2.3px at left center,transparent 97%,#000) left/52% 100% no-repeat,radial-gradient(circle 2.3px at right center,transparent 97%,#000) right/52% 100% no-repeat;
+  }
+  .icono-boleto::before {
+    content: "";
+    position: absolute;
+    inset: 1px auto 1px 5px;
+    border-left: 1px dashed currentColor;
+  }
+  /* Cartelera y pie de página */
+  .ticket {
+    display: grid;
+    grid-template-columns: 119px minmax(0,1fr) auto;
+    align-items: stretch;
+    background: var(--hueso);
+    color: #151412;
+    border: 1px solid var(--hueso);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .fecha-boleto {
+    background: var(--rojo);
+    color: #150f0e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1px;
+    padding: 15px 9px;
+    border-right: 2px dashed #26211d;
+  }
+  .fecha-boleto span {
+    font: 700 .9rem/1.2 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+  .fecha-boleto b {
+    font: italic 900 3.75rem/.96 var(--display);
+    letter-spacing: -.08em;
+  }
+  .ticket-info {
+    padding: 21px max(18px,2.4vw);
+    align-self: center;
+  }
+  .ticket-info h3 {
+    margin: 6px 0 8px;
+  }
+  .ticket-info p {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .ticket-info .subdato {
+    font-size: .84rem;
+    line-height: 1.5;
+    color: #56534e;
+  }
+  .ticket-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    padding: 19px 30px;
+    border-left: 1px dashed #817d75;
+  }
+  .ticket-acciones .enlace-linea {
+    color: #27231f;
+    border-color: #716d64;
+  }
+  .ticket-vacio {
+    padding: 27px;
+    border: 1px dashed var(--borde);
+  }
+  .ticket-vacio p,
+  .ticket-vacio a {
+    margin-top: 14px;
+  }
+  @media(max-width:950px) {
+    .ticket {
+      grid-template-columns: 96px minmax(0,1fr) auto;
+    }
+    .ticket-acciones {
+      padding: 14px;
+    }
+  }
+  @media(max-width:760px) {
+    .boleto-nav {
+      margin-left: auto;
+      padding: 8px 10px;
+      font-size: .79rem;
+    }
+    .boleto-nav .icono-boleto {
+      width: 18px;
+      height: 12px;
+    }
+    .ticket {
+      grid-template-columns: 80px minmax(0,1fr);
+    }
+    .ticket-acciones {
+      grid-column: 2;
+      flex-direction: row;
+      justify-content: flex-start;
+      border-left: 0;
+      padding: 0 18px 18px;
+    }
+    .fecha-boleto {
+      grid-row: span 2;
+    }
+    .ticket-info {
+      padding: 18px;
+    }
+  }
+  @media(max-width:560px) {
+    .ticket {
+      grid-template-columns: 64px minmax(0,1fr);
+    }
+    .fecha-boleto b {
+      font-size: 2.6rem;
+    }
+    .ticket-info {
+      padding: 15px;
+    }
+    .ticket-acciones {
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 15px 14px;
+    }
+    .ticket-acciones .boton {
+      min-height: 38px;
+      padding: 9px 10px;
+      font-size: .8rem;
+    }
+  }
+  @media(max-width:365px) {
+    .boleto-nav {
+      gap: 7px;
+      padding: 7px 8px;
+    }
+  }
+  /* Cartelera de cinco fechas. Las miniaturas conservan el encuadre completo. */
+  .ticket {
+    grid-template-columns: clamp(78px,8vw,119px) clamp(80px,8.5vw,118px) minmax(0,1fr) auto;
+  }
+  .fecha-boleto {
+    grid-row: 1;
+  }
+  .ticket.pasada .fecha-boleto {
+    background: #b3b1aa;
+  }
+  .mini-cartelera {
+    align-self: center;
+    display: grid;
+    align-items: center;
+    height: 112px;
+    min-width: 0;
+    margin: 12px 0 12px 14px;
+    background: #201f1d;
+    overflow: hidden;
+  }
+  .mini-cartelera img {
+    width: 100%;
+    height: 112px;
+    object-fit: contain;
+  }
+  .mini-cartelera .afiche-tipo {
+    height: 100%;
+    min-height: 0;
+    padding: 5px;
+  }
+  .mini-cartelera .afiche-tipo strong {
+    font-size: 1rem;
+  }
+  @media(max-width:900px) {
+    .ticket-acciones {
+      padding: 12px;
+    }
+  }
+  @media(max-width:760px) {
+    .ticket {
+      grid-template-columns: 62px 82px minmax(0,1fr);
+    }
+    .ticket-acciones {
+      grid-column: 3;
+      padding: 0 12px 12px;
+      border: 0;
+      align-items: flex-start;
+    }
+    .ticket .fecha-boleto,
+    .mini-cartelera {
+      grid-row: 1 / span 2;
+    }
+    .mini-cartelera {
+      margin: 8px 0 8px 9px;
+    }
+    .ticket-info {
+      padding: 12px;
+    }
+    .ticket-info .meta,
+    .ticket-info .subdato {
+      font-size: .75rem;
+    }
+    .ticket-info p {
+      font-size: .9rem;
+    }
+  }
+  @media(max-width:560px) {
+    .ticket {
+      grid-template-columns: 47px minmax(0,1fr) 71px;
+    }
+    .ticket .fecha-boleto {
+      grid-column: 1;
+      padding-inline: 4px;
+    }
+    .fecha-boleto span {
+      font-size: .7rem;
+    }
+    .fecha-boleto b {
+      font-size: 2rem;
+    }
+    .ticket-info {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 12px 8px;
+    }
+    .ticket-info h3 {
+      font-size: 1.32rem;
+    }
+    .ticket-acciones {
+      grid-column: 2;
+      padding-left: 8px;
+    }
+    .mini-cartelera {
+      grid-column: 3;
+      height: auto;
+      margin: 8px 6px 8px 0;
+    }
+    .mini-cartelera img {
+      height: auto;
+      max-height: 110px;
+    }
+  }
+  .corte-cartelera::after {
+    height: 1px;
+    flex: 1;
+    background: var(--borde);
+    content:none;
+  }
+  .mini-cartelera {
+    height:auto;
+    background:transparent;
+    overflow:visible;
+    justify-items:center;
+  }
+  .mini-cartelera img {
+    width:auto;
+    max-width:100%;
+    height:auto;
+    max-height:136px;
+    object-fit:contain;
+  }
+  @media(min-width:761px) {
+    .ticket {
+      grid-template-columns:clamp(78px,8vw,119px) clamp(96px,10vw,142px) minmax(0,1fr) auto;
+    }
+  }
+  @media(max-width:560px) {
+    .ticket {
+      grid-template-columns:47px minmax(0,1fr) 81px;
+    }
+  }
+  .eventos-proximos > .corte-cartelera {
+    color: var(--rojo);
+    font-size: .9rem;
+    gap: .55rem;
+  }
+  .eventos-proximos .estrella {
+    flex: none;
+  }
+
+  /* ---- Capa Y2K: herramientas ---- */
+  /* --------------------------------------------------------------------------
+     Cartelera: la próxima fecha manda
+     -------------------------------------------------------------------------- */
+  .ticket {
+    position: relative;
+  }
+  .ticket-destacado {
+    box-shadow: 7px 7px 0 var(--rojo);
+    outline: 2px solid var(--tinta-fotocopia);
+  }
+  /* Las piezas pixeladas no se suavizan al escalar */
+  .sello-proxima {
+    image-rendering: pixelated;
+    position: absolute;
+    z-index: 2;
+    top: -15px;
+    right: 14px;
+    width: 124px;
+    height: 34px;
+    transform: rotate(3deg);
+    pointer-events: none;
+  }
+  .corte-cartelera {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    color: #c2bfb8;
+    text-transform: uppercase;
+    border-top:1px solid var(--borde);
+    padding-block:10px 6px;
+    margin:8px 0;
+    font: 16px/1.2 var(--letra-sistema);
+    letter-spacing: 0;
+  }
+  .eventos-proximos > .corte-cartelera {
+    font-size: 20px;
+  }
+  @media (max-width: 760px) {
+    .sello-proxima {
+      right: 6px;
+      width: 100px;
+      height: 27px;
+      top: -12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sello-proxima {
+      display: none;
+    }
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  .ticket {
+    background-image: linear-gradient(rgba(241, 240, 233, .62), rgba(241, 240, 233, .62)), url("../../assets/decoracion/fotocopia-oscura.webp");
+    background-size: auto, 360px;
+  }
+  .ticket.pasada {
+    background-image: none;
+  }
+  .mini-cartelera:is(:hover, :focus-visible) img {
+    filter: drop-shadow(-3px 0 var(--cian)) drop-shadow(3px 0 var(--magenta));
+  }
+  .ticket .sello-proxima {
+    z-index: 2;
+    pointer-events: none;
+  }
+  .ticket-acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .ticket-acciones .boton-calendario {
+    position: relative;
+    z-index: 2;
+    font: .74rem var(--mono);
+    min-height: 0;
+    padding: 6px 10px;
+    background: #fffd;
+    color: #111;
+    border-color: #111;
+  }
+  .ticket-acciones .boton-calendario:is(:hover, :focus-visible) {
+    background: var(--acido);
+  }
+  /* Texto que hay que leer: nunca bajo 13 px */
+  .ticket-acciones .boton-calendario,
+  .ticket .meta {
+    font-size: .8125rem !important;
+  }
+
+  /* ---- Capa PS2: juego ---- */
+  .mini-cartelera:is(:hover, :focus-visible) img {
+    filter: url(#posterizar-ps2);
+  }
+
+  /* ---- Pantallas angostas ---- */
+  @media (hover: none) {
+    .mini-cartelera:is(:hover, :focus-visible) img {
+      filter: none;
+    }
+  }
+}

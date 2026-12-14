@@ -1,0 +1,309 @@
+/* ==========================================================================
+   Botones: cuatro niveles, nada más.
+
+   sistema      Relieve Y2K en la letra del sistema (BM Sistema). Controles del «aparato»:
+                menú, CH ▲/▼, CH ?, Sonido, Movimiento, Contraer/Expandir, Minimizar,
+                Guardar/Cargar/Formatear la memory card, codec.        .boton-sistema
+   principal    Rojo relleno, letra mono. Uno por pantalla: la acción que importa.   .boton.rojo
+   secundario   Contorno, letra mono. Compartir, Calendario, Eventos pasados,
+                Anterior/Siguiente, Volver.                            .boton.boton-secundario, .accion-peq
+   enlace       Texto subrayado: Limpiar, Ver tocata, Ver artistas.   .enlace-linea
+
+   Lo que no se puede usar todavía se ve deshabilitado (gris), no desaparece: .deshabilitado
+   ========================================================================== */
+@layer sitio {
+
+  /* ---- Principal y secundario: la forma común ---- */
+  .boton,
+  .accion-peq {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    text-decoration: none;
+    font: 700 .91rem/1.25 var(--mono);
+  }
+  .boton {
+    min-height: 48px;
+    padding: 13px 19px;
+    border: 1px solid var(--borde);
+    background: transparent;
+    color: var(--hueso);
+  }
+  .boton:hover {
+    background: var(--hueso);
+    color: #121212;
+  }
+
+  /* ---- Principal ---- */
+  .boton.rojo {
+    border-color: var(--rojo);
+    background: var(--rojo);
+    color: #130e0c;
+    box-shadow: 4px 4px 0 var(--tinta-fotocopia);
+    transition: transform .08s, box-shadow .08s;
+  }
+  .boton.rojo:is(:hover, :focus-visible) {
+    border-color: #fff1e9;
+    background: #fff1e9;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--tinta-fotocopia);
+  }
+
+  /* ---- Secundario ---- */
+  .boton.boton-secundario,
+  .accion-peq,
+  details.eventos-pasados > summary {
+    border: 1px solid #8b877c;
+    background: transparent;
+    color: var(--hueso);
+  }
+  .accion-peq {
+    min-height: 37px;
+    padding: 7px 10px;
+    font-size: .86rem;
+  }
+  :is(.boton.boton-secundario, .accion-peq, details.eventos-pasados > summary):is(:hover, :focus-visible) {
+    border-color: var(--hueso);
+    background: var(--hueso);
+    color: #121212;
+  }
+  .accion-peq:disabled {
+    border-color: #514f49;
+    background: transparent;
+    color: #8e8a80;
+  }
+
+  /* ---- Enlace ---- */
+  .enlace-linea {
+    display: inline-block;
+    padding: 5px 0;
+    border: 0;
+    border-bottom: 1px solid #96948c;
+    background: none;
+    color: var(--hueso);
+    font: 700 .8125rem/1.25 var(--mono);
+    text-decoration: none;
+  }
+  .enlace-linea:hover {
+    border-color: var(--rojo);
+    color: var(--rojo);
+  }
+
+  /* ---- Sistema ---- */
+  .boton-sistema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid #000;
+    background: linear-gradient(#3a3a3a, var(--tinta-fotocopia) 55%, #000);
+    color: #fff;
+    font: 400 16px/1 var(--letra-sistema);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 2px 2px 0 var(--rojo);
+  }
+  .boton-sistema:is(:hover, :focus-visible) {
+    background: linear-gradient(#ff8a80, #e02a22 55%, var(--rojo-profundo));
+  }
+  .boton-sistema:active {
+    transform: translate(1px, 1px);
+    box-shadow: inset 0 1px 0 rgba(0, 0, 0, .6), 1px 1px 0 var(--rojo);
+  }
+  /* Interruptores (Sonido, Movimiento): encendido en verde ácido, apagado en gris */
+  .boton-sistema[aria-pressed="true"] {
+    color: var(--acido);
+  }
+  .boton-sistema[aria-pressed="false"] {
+    color: #9d9a92;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 2px 2px 0 #333;
+  }
+  .boton-sistema[hidden] {
+    display: none;
+  }
+
+  /* ---- Deshabilitado ---- */
+  .boton.deshabilitado {
+    cursor: not-allowed;
+    opacity: .55;
+    filter: grayscale(.6);
+  }
+
+  /* ---- Pie: botones de 88×31 a 1,5 veces su tamaño ---- */
+  .botones-88 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 16px;
+  }
+  .botones-88 > * {
+    display: block;
+  }
+  .botones-88 img {
+    display: block;
+    width: 132px;
+    height: auto;
+    aspect-ratio: 88 / 31;
+    image-rendering: pixelated;
+  }
+  .botones-88 a,
+  .boton-88 {
+    transition: transform .08s;
+  }
+  .botones-88 a:is(:hover, :focus-visible),
+  .boton-88:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+  }
+  /* «Sin rastreo» es un botón de verdad (RASTRÉAME se consigue también con teclado) */
+  .boton-88 {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .botones-88 .boton-sistema {
+    min-width: 132px;
+    height: 46.5px;
+  }
+
+  /* ---- Botón para volver arriba (celular) ---- */
+  .volver-arriba {
+    display: none;
+  }
+
+  /* ---- Ciudades del mapa ---- */
+  .boton-ciudad {
+    padding: 8px 12px;
+    border: 1px solid var(--borde);
+    background: var(--tinta);
+    color: var(--hueso);
+    font: 700 .82rem var(--mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .boton-ciudad .codigo-ciudad {
+    color: var(--ceniza);
+    font: 400 16px var(--letra-sistema);
+  }
+  .boton-ciudad small {
+    color: var(--acido);
+    font-size: .74rem;
+  }
+  .boton-ciudad:is(:hover, :focus-visible) {
+    border-color: var(--rojo);
+  }
+  .boton-ciudad[aria-pressed="true"] {
+    border-color: var(--rojo);
+    background: var(--rojo);
+    color: var(--negro-profundo);
+  }
+  .boton-ciudad[aria-pressed="true"] :is(small, .codigo-ciudad) {
+    color: var(--negro-profundo);
+  }
+
+  /* ---- Cartelera: la fila completa de una próxima fecha lleva a las entradas ---- */
+  .ticket-clic {
+    cursor: pointer;
+  }
+  .ticket-clic:hover {
+    outline: 2px solid var(--rojo);
+    outline-offset: 2px;
+  }
+  .ticket-clic:hover .mini-cartelera img {
+    filter: drop-shadow(-3px 0 var(--cian)) drop-shadow(3px 0 var(--magenta));
+  }
+  .ticket-clic:has(.enlace-ticket:focus-visible) {
+    outline: 3px solid var(--acido);
+    outline-offset: 2px;
+  }
+
+  /* ---- Carruseles ---- */
+  .control-carrusel {
+    display: block;
+    margin: .55rem 0 0 auto;
+    padding: .4rem .7rem;
+    border: 1px solid var(--borde);
+    background: #191919;
+    color: var(--hueso);
+    font: 700 .78rem/1.4 var(--mono);
+  }
+  .control-carrusel[hidden] {
+    display: none;
+  }
+  .control-carrusel:is(:hover, :focus-visible) {
+    border-color: var(--rojo);
+  }
+  .plus {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 29px;
+    height: 29px;
+    border: 1px solid #6a6862;
+    color: var(--hueso);
+    font: 400 24px/1 var(--mono);
+  }
+
+  /* ---- Celular ---- */
+  @media (max-width: 760px) {
+    .botones-88 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .botones-88 img {
+      width: 100%;
+    }
+    .botones-88 a,
+    .botones-88 .boton-88 {
+      min-height: 36px;
+    }
+    .botones-88 .boton-sistema {
+      grid-column: span 2;
+      width: 100%;
+      min-width: 0;
+      height: 40px;
+    }
+    .volver-arriba {
+      position: fixed;
+      right: 12px;
+      bottom: calc(72px + env(safe-area-inset-bottom));
+      z-index: 79;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--acido);
+      background: var(--tinta-fotocopia);
+      color: var(--acido);
+      font: 16px/1 var(--letra-sistema);
+      box-shadow: 3px 3px 0 var(--rojo);
+    }
+    .volver-arriba[hidden] {
+      display: none;
+    }
+    .plus {
+      width: 26px;
+      height: 26px;
+      font-size: 20px;
+    }
+  }
+  @media (hover: none) {
+    .boton.rojo:is(:hover, :focus-visible) {
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .boton.rojo,
+    .botones-88 a,
+    .boton-88 {
+      transition: none;
+    }
+  }
+}

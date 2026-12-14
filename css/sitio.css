@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Basura Moderna — hoja principal
+   Capas de la cascada (la última gana cuando dos reglas chocan):
+     vendor   estilos de terceros (Leaflet)
+     sitio    todo el diseño de Basura Moderna
+     estados  modos que deben ganarle a todo: movimiento apagado, impresión (css/estados.css)
+   Las capas estéticas (punk = contenido, Y2K = herramientas, PS2 = juego)
+   van como secciones rotuladas dentro de cada archivo de componente, cada
+   una con sus media queries al lado. Cortes de pantalla: 1000 px (tablet),
+   760 px (celular), 520 px y 365 px (celulares chicos).
+   ========================================================================== */
+@layer vendor, sitio, estados;
+
+@import url("base/fuentes.css?v=8.1");
+@import url("base/animaciones.css?v=8.1");
+@import url("base/tokens.css?v=8.1");
+@import url("base/base.css?v=8.1");
+@import url("base/utilidades.css?v=8.1");
+@import url("componentes/cabecera.css?v=8.1");
+@import url("componentes/banner.css?v=8.1");
+@import url("componentes/hud.css?v=8.1");
+@import url("componentes/decoracion.css?v=8.1");
+@import url("componentes/titulos.css?v=8.1");
+@import url("componentes/botones.css?v=8.1");
+@import url("componentes/formularios.css?v=8.1");
+@import url("componentes/ventanas.css?v=8.1");
+@import url("componentes/cartelera.css?v=8.1");
+@import url("componentes/galeria.css?v=8.1");
+@import url("componentes/logros.css?v=8.1");
+@import url("componentes/dialogos.css?v=8.1");
+@import url("componentes/codec.css?v=8.1");
+@import url("componentes/pie.css?v=8.1");
+@import url("paginas/tocatas.css?v=8.1");
+@import url("paginas/fichas.css?v=8.1");
+@import url("paginas/radio.css?v=8.1");
+@import url("paginas/editorial.css?v=8.1");
+@import url("otros.css?v=8.1");
+@import url("movil.css?v=8.1");
+@import url("estados.css?v=8.1");

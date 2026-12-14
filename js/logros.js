@@ -1,0 +1,671 @@
+// ==========================================================================
+// LOGROS Y MEMORY CARD — versión 8.1
+// Medallas que se desbloquean usando el sitio. Todo se guarda solo en este
+// navegador (localStorage «bm-logros»): no sale de aquí, no hay cuentas ni rastreo.
+// La persona puede llevarse su progreso en un archivo .sav y cargarlo en otro navegador.
+//
+// Índice
+//   1. Catálogo de logros (nombre, cómo, frase y pista)
+//   2. Memoria: estado guardado, .sav y mezcla de memorias
+//   3. Medallas (SVG) y avisos «LOGRO DESBLOQUEADO»
+//   4. Memory card del inicio: medallas, siluetas con pista y torres de memoria
+//   5. Disparadores comunes (visitas, clics y eventos «bm:» de las otras páginas)
+//   6. Logros secretos (huevos, ratitas, recargas, speedrun, pestaña, estrella…)
+//   7. Galletas de verdad (aviso falso de cookies)
+//
+// Otras partes del sitio piden un logro con:
+//   document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id } }))
+// y anotan algo en la memoria (para logros futuros) con:
+//   document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista, valor } }))
+// ==========================================================================
+(() => {
+  const quieto = movimientoReducido;
+  const pagina = paginaActual();
+  const decorativo = e => { e.setAttribute("aria-hidden", "true"); return e; };
+  const fechaChile = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
+
+  // ------------------------------------------------------------------
+  // 1. Catálogo
+  // nombre · como: cómo se consigue (se ve al desbloquear) · texto: la frase (se ve al desbloquear)
+  // pista: se ve solo si la persona la pide, mientras está bloqueada
+  // ------------------------------------------------------------------
+  const LOGROS = [
+    { id: "bienvenida", nombre: "DONDE EMANA LA BASURA", como: "Entra por primera vez al sitio.", texto: "¡Bienvenidx!!!!!!", pista: "Ya casi: solo hay que llegar.", forma: "hex", color: "rojo", icono: "BM" },
+    { id: "turista", nombre: "TURISTA DE LA V", como: "Visita las cuatro páginas del menú.", texto: "Desde La Calera hasta Playa Ancha.", pista: "Pasa por cada puerta del menú.", forma: "escudo", color: "acido", icono: "V" },
+    { id: "archivista", nombre: "SE HACEN TOCATAS", como: "Abre la ficha de una tocata.", texto: "Esta tocata efectivamente pasó.", pista: "Cada afiche del archivo esconde una ficha.", forma: "ticket", color: "cromo", icono: "01" },
+    { id: "coleccionista", nombre: "CATADOR DEL UNDER", como: "Abre la ficha de 10 tocatas distintas.", texto: "Larga trayectoria.", pista: "Diez fichas de tocata, las que quieras.", forma: "afiche", color: "cian", icono: "10" },
+    { id: "fichas20", nombre: "CÓMO SALGO DE AQUÍ", como: "Abre la ficha de 20 tocatas distintas.", texto: "Hay más cosas en el sitio...", pista: "Veinte fichas. El archivo da para rato.", forma: "afiche", color: "magenta", icono: "20" },
+    { id: "fichas30", nombre: "YO SOY ARCHIVO", como: "Abre la ficha de 30 tocatas distintas.", texto: "MAMÁ, SOY ARCHIVO.", pista: "Treinta fichas. Ya te sabes los afiches.", forma: "afiche", color: "oro", icono: "30" },
+    { id: "fichas40", nombre: "BASURA Y LOS MODERNOS", como: "Abre la ficha de 40 tocatas distintas.", texto: "¿Te gusta esto?", pista: "Cuarenta fichas de tocata.", forma: "afiche", color: "rojo", icono: "40" },
+    { id: "fichas50", nombre: "ACTIVIDAD OPCIONAL", como: "Abre la ficha de 50 tocatas distintas.", texto: "Bastante tiempo invertido aquí.", pista: "Cincuenta fichas. Casi todo el archivo.", forma: "afiche", color: "acido", icono: "50" },
+    { id: "fichastodas", nombre: "UN RATÓN PARA ACABAR CON TODOS LOS RATONES", como: "Abre todas las fichas del archivo.", texto: "Me he convertido en Basura, el hacedor de tocatas.", pista: "No dejes ni una ficha sin abrir.", forma: "rata", color: "oro", icono: "★" },
+    { id: "ojo", nombre: "LA IA NUNCA PODRÁ", como: "Abre un afiche en tamaño completo.", texto: "Pirateen todo lo de Adobe.", pista: "En la ficha, el afiche se puede ver entero.", forma: "ojo", color: "magenta", icono: "IA" },
+    { id: "detective", nombre: "FAN REAL", como: "Busca una banda en el archivo.", texto: "Y de antes de que fueran famosos.", pista: "El archivo tiene su propio buscador.", forma: "lupa", color: "cian", icono: "?!" },
+    { id: "primera", nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente nos pusimos nombre.", pista: "Todo empezó en noviembre de 2022.", forma: "estrella5", color: "cromo", icono: "22" },
+    { id: "fomo", nombre: "FOMO", como: "Revisa las tocatas pasadas.", texto: "La pasamos bien en esa.", pista: "La cartelera también guarda lo que ya pasó.", forma: "circulo", color: "magenta", icono: "<<" },
+    { id: "entrada", nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", pista: "Cuando haya fecha, la cartelera tiene un botón para ti.", forma: "ticket", color: "rojo", icono: "$" },
+    { id: "sintonizadx", nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales salen caro.", pista: "Dale play a la radio.", forma: "casete", color: "acido", icono: "FM" },
+    { id: "pirata", nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", pista: "La programación especial de la radio dura poco.", forma: "pantalla", color: "rojo", icono: "XM" },
+    { id: "escenero", nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de buen gusto.", pista: "Haz zapping: tres canales de la Videoteca.", forma: "pantalla", color: "magenta", icono: "x3" },
+    { id: "sigilo", nombre: "CÁLLATE", como: "Silencia el sitio.", texto: "Perdón.", pista: "Al pie de cada página hay un botón que calla todo.", forma: "parlante", color: "cromo", icono: "♪" },
+    { id: "roguelike", nombre: "ROGUELIKE", como: "Llega a la página de inicio de tres formas distintas.", texto: "Redundante pero funcional.", pista: "Al inicio se llega por más de un camino.", forma: "puerta", color: "oro", icono: "x3" },
+    { id: "huevo", nombre: "ÉSTER EX", como: "Encuentra un huevo de cromo.", texto: "Para echarle al pan.", pista: "Algo de cromo brilla escondido en alguna página.", forma: "huevo", color: "cromo", icono: "0" },
+    { id: "huevos", nombre: "VERDADERO HUEVÓN", como: "Encuentra todos los huevos de cromo.", texto: "¡Feliz Pascua!", pista: "Son doce: en las páginas, en una ficha de artista y en algunas fichas de tocata.", forma: "huevo", color: "cromo", icono: "00" },
+    { id: "rastreame", nombre: "RASTRÉAME", como: "Presiona el botón «Sin rastreo».", texto: "Si insistes...", pista: "Uno de los botoncitos del pie hace una promesa.", forma: "escudo", color: "acido", icono: "!" },
+    { id: "contacto", nombre: "NADA COMO VERNOS LAS CARAS", como: "Abre una de nuestras redes sociales.", texto: "Mándame un zumbido.", pista: "Búscanos fuera de aquí.", forma: "globo", color: "cian", icono: "@" },
+    { id: "noctambulx", nombre: "NÓCTULO", como: "Visita el sitio en un horario indecente (entre las 00:00 y las 05:00).", texto: "A esta hora salen mobs.", pista: "Vuelve cuando todxs duerman.", forma: "luna", color: "cian", icono: "Zz" },
+    { id: "habitue", nombre: "LE BASURE HABITUÉL", como: "Visita el sitio en tres días distintos.", texto: "Mi casa, su casa.", pista: "Vuelve otro día. Y otro.", forma: "corazon", color: "oro", icono: "♥" },
+    { id: "obediencia", nombre: "OBEDIENCIA", como: "Haz clic cuando te lo pidan.", texto: "Preguntas sobre el libre albedrío.", pista: "La alerta del banner a veces pide algo. Hazle caso a tiempo.", forma: "triangulo", color: "cian", icono: "OK?" },
+    { id: "tas", nombre: "TAS ANY%", como: "Recorre las cuatro páginas del menú en menos de 5 segundos.", texto: "El rayo macuín.", pista: "El menú completo, de una, rapidísimo.", forma: "rayo", color: "oro", icono: "5s" },
+    { id: "plagas", nombre: "CONTROL DE PLAGAS", como: "Aplasta todas las ratitas.", texto: "Llamen al exorcista.", pista: "Algo cruza la pantalla de vez en cuando. Son seis.", forma: "rata", color: "rojo", icono: "x6" },
+    { id: "newgrounds", nombre: "ORIGINAL WEB USER", como: "Haz clic en un enlace que lleve a Newgrounds.", texto: "De aquí salieron leyendas.", pista: "Algunxs artistas tienen obra en un portal legendario del flash. Revisa sus redes.", forma: "hex", color: "oro", icono: "NG" },
+    { id: "logro", nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", pista: "No lo pienses tanto.", forma: "rombo", color: "acido", icono: "OK" },
+    { id: "recarga", nombre: "QUÉ QUIERES DE MÍ", como: "Recarga la página 4 veces seguidas.", texto: "Se siente como que te hundan la cabeza en el agua.", pista: "Insiste con la misma página.", forma: "circulo", color: "cian", icono: "F5" },
+    { id: "diablo", nombre: "EL DIABLO EN LOS DETALLES", como: "Haz clic en la estrella que gira al revés.", texto: "No se le escapa ni una.", pista: "En el banner de Editorial Laucha, una estrella no gira como las demás.", forma: "diablo", color: "rojo", icono: "666" },
+    { id: "marisenal", nombre: "LA RATASEÑAL", como: "Vuelve a la página en el momento justo.", texto: "Problemas de abandono aquí.", pista: "Si te vas de la pestaña, te llama. Vuelve cuando grite.", forma: "estrella", color: "magenta", icono: "!!" },
+    { id: "bipolaridad", nombre: "LA RATA ES UN REPTIL", como: "Cambia al ratón de color 20 veces.", texto: "¿Quién te lo dijo?", pista: "La rata del inicio es más sensible de lo que parece.", forma: "rata", color: "magenta", icono: "20" },
+    { id: "copion", nombre: "PILLÍN PILLUELO", como: "Copia un texto del sitio.", texto: "Recuerda citar la fuente.", pista: "Llévate un pedazo de texto.", forma: "copia", color: "cromo", icono: "C+V" },
+    // 7.1: fila de lo nuevo de la 6.x (mapa, artistas, compartir, Laucha, movimiento). Nombres y frases de Noctan.
+    { id: "pin", nombre: "ZONA DE BATALLA", como: "Abre un local en el mapa del circuito.", texto: "De aquí salen duendes.", pista: "Los puntos del mapa se pueden abrir.", forma: "globo", color: "rojo", icono: "M1" },
+    { id: "gira", nombre: "BASURA WORLD TOUR", como: "Recorre todos los mapas, de M1 a M7.", texto: "Hasta a tu living llegamos si queremos.", pista: "El mapa tiene siete zonas.", forma: "estrella", color: "acido", icono: "M7" },
+    { id: "locales", nombre: "FISCALIZACIÓN", como: "Abre todos los locales del mapa.", texto: "Un poco de todo en el abanico de calidad.", pista: "Cada local del mapa, sin excepción.", forma: "puerta", color: "cromo", icono: "✓" },
+    { id: "groupie", nombre: "CAZATALENTOS", como: "Abre la ficha de un artista.", texto: "Oye, yo a ti te he visto en internet...", pista: "Cada nombre del cartel de artistas lleva a algún lado.", forma: "estrella5", color: "cian", icono: "FAN" },
+    { id: "porteno", nombre: "ESTE PUERTO ESCURRE CULTURA", como: "Abre la ficha de 15 artistas de la región de Valparaíso.", texto: "SANTIAGO, NUNCA TE HEMOS NECESITADO.", pista: "Quince fichas de artistas de la región.", forma: "escudo", color: "acido", icono: "V" },
+    { id: "manager", nombre: "MANAGER", como: "Abre la ficha de 30 artistas distintos.", texto: "Te pagamos con visibilidad.", pista: "Treinta fichas de artistas, de donde sean.", forma: "afiche", color: "oro", icono: "30" },
+    { id: "compartir", nombre: "BOCA A BOCA", como: "Comparte una tocata.", texto: "Como un buen beso.", pista: "Una ficha se puede mandar a alguien.", forma: "globo", color: "acido", icono: "↗" },
+    { id: "fanzine", nombre: "HAZLO TÚ MISMX", como: "Genera tu propio fanzine en Haz tu fanzine.", texto: "Imprime, reparte y repite.", pista: "Laucha te presta la fotocopiadora.", forma: "copia", color: "magenta", icono: "DIY" },
+    { id: "habla", nombre: "DÍMELO, BASURA", como: "Haz clic en el formulario de Habla Basura.", texto: "Todxs tienen algo que decir.", pista: "Habla Basura recibe textos.", forma: "globo", color: "cromo", icono: "..." },
+    { id: "sacrilegio", nombre: "SACRILEGIO", como: "Hojea un fanzine de principio a fin.", texto: "Definitivamente se siente mejor en físico.", pista: "El muestrario se hojea hasta la última página.", forma: "afiche", color: "cian", icono: "1/8" },
+    { id: "campeones", nombre: "CIUDAD DE CAMPEONES", como: "Haz clic en el vagón (está en el mapa).", texto: "Calera querida, siempre en mi corazón.", pista: "En el mapa de La Calera hay un vagón.", forma: "corazon", color: "rojo", icono: "LC" },
+    { id: "quietos", nombre: "UY, QUIETOS", como: "Desactiva el movimiento del sitio.", texto: "Si no te mueves, no te ve.", pista: "Al pie de cada página hay un botón para que todo se quede quieto.", forma: "ojo", color: "cromo", icono: "||" },
+    { id: "platino", nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", pista: "Todas las demás.", forma: "corona", color: "platino", icono: "P" }
+  ];
+  const porId = id => LOGROS.find(l => l.id === id);
+
+  // ------------------------------------------------------------------
+  // 2. Memoria
+  // ------------------------------------------------------------------
+  const CLAVE = "bm-logros";
+  const VACIO = () => ({ logros: {}, paginas: [], fichas: [], dias: [], visitas: {} });
+  let estado = VACIO();
+  try { estado = { ...estado, ...JSON.parse(localStorage.getItem(CLAVE) || "{}") }; } catch {}
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {} };
+  const agregarA = (lista, valor) => {
+    estado[lista] = Array.isArray(estado[lista]) ? estado[lista] : [];
+    if (!estado[lista].includes(valor)) { estado[lista].push(valor); guardar(); }
+    return estado[lista].length;
+  };
+  const sesion = {
+    leer(clave, base) { try { return JSON.parse(sessionStorage.getItem("bm-" + clave)) ?? base; } catch { return base; } },
+    escribir(clave, valor) { try { sessionStorage.setItem("bm-" + clave, JSON.stringify(valor)); } catch {} }
+  };
+
+  // Dos memorias se juntan sin perder nada: logros (con la fecha más antigua), listas sin repetir
+  // y contadores con el número mayor. Sirve para cargar un .sav sin borrar lo de este navegador.
+  function mezclar(a, b) {
+    const resultado = { ...a };
+    for (const [campo, valor] of Object.entries(b || {})) {
+      const actual = resultado[campo];
+      if (campo === "logros") {
+        resultado.logros = { ...actual };
+        for (const [id, fecha] of Object.entries(valor || {})) {
+          if (porId(id) && (!actual?.[id] || String(fecha) < actual[id])) resultado.logros[id] = String(fecha);
+        }
+      } else if (Array.isArray(valor)) {
+        resultado[campo] = [...new Set([...(Array.isArray(actual) ? actual : []), ...valor.filter(v => typeof v !== "object")])];
+      } else if (typeof valor === "number") {
+        resultado[campo] = Math.max(Number(actual) || 0, valor);
+      } else if (valor && typeof valor === "object") {
+        resultado[campo] = mezclar(actual && typeof actual === "object" ? actual : {}, valor);
+      } else if (actual === undefined) {
+        resultado[campo] = valor;
+      }
+    }
+    return resultado;
+  }
+
+  // Archivo .sav: el mismo contenido de la memoria, con una cabecera para reconocerlo.
+  function exportarSav() {
+    const contenido = { formato: "BM1", version: document.documentElement.dataset.version || "", guardado: fechaChile(), memoria: estado };
+    const archivo = new Blob([JSON.stringify(contenido, null, 1)], { type: "application/octet-stream" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(archivo);
+    a.download = "BASURA_MODERNA_BM1.sav";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    agregarA("respaldos", fechaChile());
+  }
+  async function importarSav(archivo) {
+    const texto = await archivo.text();
+    const datos = JSON.parse(texto);
+    if (datos?.formato !== "BM1" || typeof datos.memoria?.logros !== "object") throw new Error("formato");
+    estado = mezclar(estado, datos.memoria);
+    agregarA("traspasos", fechaChile());
+    guardar();
+    revisarPlatino();
+    pintarPanel();
+  }
+
+  // ------------------------------------------------------------------
+  // 3. Medallas y avisos
+  // ------------------------------------------------------------------
+  const COLORES = {
+    rojo: ["#ff8a80", "#ff372f", "#7a0f0b"], acido: ["#f3ffb0", "#c6ff1a", "#4a6600"], cromo: ["#ffffff", "#9aa6b4", "#2b3038"],
+    oro: ["#fff2a8", "#f5b821", "#6b4300"], magenta: ["#ffc2f1", "#ff2fd0", "#6b0058"], cian: ["#c9fbff", "#2ff3ff", "#005a63"],
+    platino: ["#ffffff", "#d9e6ff", "#6f7c99"]
+  };
+  const FORMAS = {
+    hex: "50,4 90,27 90,73 50,96 10,73 10,27",
+    rombo: "50,3 95,50 50,97 5,50",
+    escudo: "12,8 88,8 88,52 50,96 12,52",
+    estrella: Array.from({ length: 16 }, (_, k) => { const r = k % 2 ? 26 : 48, a = -Math.PI / 2 + k * Math.PI / 8; return (50 + r * Math.cos(a)).toFixed(1) + "," + (50 + r * Math.sin(a)).toFixed(1); }).join(" "),
+    estrella5: "50,4 62,38 98,38 69,60 80,95 50,74 20,95 31,60 2,38 38,38",
+    triangulo: "50,5 97,91 3,91",
+    rayo: "60,2 14,58 44,58 34,98 88,38 56,38 70,2",
+    corona: "5,84 10,22 32,50 50,10 68,50 90,22 95,84",
+    // Formas con curvas (trazos SVG)
+    huevo: "M50 4C28 4 13 38 13 60a37 37 0 0 0 74 0C87 38 72 4 50 4Z",
+    ticket: "M6 22h88v18a10 10 0 0 0 0 20v18H6V60a10 10 0 0 0 0-20Z",
+    afiche: "M18 4h48l16 16v76H18Z",
+    pantalla: "M33 24 19 8l5-4 16 20h20l16-20 5 4-14 16h24v62H6V24Z",
+    casete: "M4 22h92v60H4Z",
+    corazon: "M50 92 12 54C-2 38 8 10 30 10c10 0 16 6 20 14 4-8 10-14 20-14 22 0 32 28 18 44Z",
+    luna: "M60 4A46 46 0 1 0 96 66 37 37 0 1 1 60 4Z",
+    rata: "M10 74c2-24 20-40 42-40 10 0 18 3 24 8l8-4c6-1 11 5 13 11 1 5-2 9-7 9l-8 2c-5 10-16 18-34 18H12ZM60 34a11 11 0 1 1 20 8ZM12 74C4 74 2 82 8 90l3-2c-4-5-2-10 3-10Z",
+    ojo: "M2 50C20 16 80 16 98 50 80 84 20 84 2 50Z",
+    lupa: "M42 4a36 36 0 1 1 0 72 36 36 0 1 1 0-72ZM68 62l30 30-8 8-30-30Z",
+    parlante: "M8 34h22L58 8v84L30 66H8Z",
+    puerta: "M12 96V42a38 38 0 0 1 76 0v54Z",
+    globo: "M8 10h84v58H48L24 92V68H8Z",
+    diablo: "M18 4l18 24h28L82 4l4 32c7 9 9 19 6 30-6 18-23 30-42 30S14 84 8 66c-3-11-1-21 6-30Z",
+    copia: "M6 30h54v64H6ZM40 6h54v64H66V30H40Z"
+  };
+  let numeroMedalla = 0;
+  // Bloqueada: solo la silueta de la forma, sin color ni ícono.
+  function medalla(logro, desbloqueado) {
+    const forma = FORMAS[logro.forma] || "";
+    const figura = logro.forma === "circulo" ? '<circle cx="50" cy="50" r="44"/>'
+      : forma.startsWith("M") ? `<path d="${forma}"/>` : `<polygon points="${forma}"/>`;
+    if (!desbloqueado) return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="medalla-silueta">${figura}</g></svg>`;
+    const [claro, medio, oscuro] = COLORES[logro.color];
+    const g = "g" + logro.id + "-" + (++numeroMedalla);  // id único: la misma medalla puede estar en el aviso y en el panel
+    return `<svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${claro}"/><stop offset=".45" stop-color="${medio}"/><stop offset=".52" stop-color="${oscuro}"/><stop offset=".6" stop-color="${claro}"/><stop offset="1" stop-color="${medio}"/>
+      </linearGradient></defs>
+      <g fill="url(#${g})" stroke="#050505" stroke-width="5" stroke-linejoin="round">${figura}</g>
+      <text x="50" y="59" text-anchor="middle">${logro.icono}</text></svg>`;
+  }
+
+  // Sonidos (respetan el botón de silencio del sitio)
+  let audio = null;
+  function contextoAudio() {
+    try { if (localStorage.getItem("bm-sonido") === "no") return null; } catch {}
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    audio = audio || new C();
+    if (audio.state === "suspended") audio.resume();
+    return audio;
+  }
+  function sonar(frecuencias, tipo = "square", largo = .09, volumen = .05) {
+    const c = contextoAudio();
+    if (!c || c.state !== "running") return;
+    const t = c.currentTime;
+    frecuencias.forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = tipo; o.frequency.setValueAtTime(f, t + i * largo);
+      g.gain.setValueAtTime(volumen, t + i * largo);
+      g.gain.exponentialRampToValueAtTime(.0001, t + (i + 1) * largo);
+      o.connect(g).connect(c.destination);
+      o.start(t + i * largo); o.stop(t + (i + 1) * largo + .02);
+    });
+  }
+  const fanfarria = () => sonar([523, 659, 784, 1047], "square", .1);
+
+  // Avisos «LOGRO DESBLOQUEADO», uno tras otro. Se anuncian sin robar el foco.
+  const avisos = nodo("div", "avisos-logro");
+  avisos.setAttribute("role", "status");
+  avisos.setAttribute("aria-live", "polite");
+  document.body.append(avisos);
+  const cola = [];
+  let mostrando = false;
+  function siguienteAviso() {
+    if (mostrando || !cola.length) return;
+    mostrando = true;
+    const logro = cola.shift();
+    const aviso = nodo("div", "aviso-logro");
+    const icono = nodo("div", "aviso-medalla");
+    icono.innerHTML = medalla(logro, true);
+    const texto = nodo("div", "aviso-texto");
+    texto.append(nodo("span", "aviso-etiqueta", "LOGRO DESBLOQUEADO"), nodo("strong", "", logro.nombre), nodo("small", "", logro.texto));
+    aviso.append(icono, texto);
+    avisos.append(aviso);
+    fanfarria();
+    setTimeout(() => aviso.classList.add("saliendo"), 3600);
+    setTimeout(() => { aviso.remove(); mostrando = false; siguienteAviso(); }, 4100);
+  }
+  function desbloquear(id) {
+    if (estado.logros[id]) return;
+    const logro = porId(id);
+    if (!logro) return;
+    estado.logros[id] = fechaChile();
+    guardar();
+    cola.push(logro);
+    siguienteAviso();
+    pintarPanel();
+    revisarPlatino();
+  }
+  function revisarPlatino() {
+    if (!estado.logros.platino && LOGROS.every(l => l.id === "platino" || estado.logros[l.id])) desbloquear("platino");
+  }
+  document.addEventListener("bm:logro", e => desbloquear(e.detail?.id));
+  document.addEventListener("bm:anotar", e => { if (e.detail?.lista) agregarA(e.detail.lista, e.detail.valor); });
+
+  // Lo que necesitan otras partes: la pantalla de arranque (contador) y el codec de Warén FM (pistas).
+  window.BM_LOGROS = {
+    total: LOGROS.length,
+    hechos: () => Object.keys(estado.logros).filter(porId).length,
+    bloqueados: () => LOGROS.filter(l => !estado.logros[l.id] && l.id !== "platino").map(({ id, nombre, pista }) => ({ id, nombre, pista }))
+  };
+
+  // ------------------------------------------------------------------
+  // 4. Memory card del inicio
+  // ------------------------------------------------------------------
+  function pintarPanel() {
+    const lista = document.getElementById("lista-logros");
+    if (!lista) return;
+    const total = LOGROS.length, hechos = LOGROS.filter(l => estado.logros[l.id]).length;
+    const contador = document.getElementById("contador-logros");
+    if (contador) {
+      contador.querySelector(".contador-numero").textContent = String(hechos).padStart(2, "0") + " / " + total;
+      contador.querySelector(".contador-barra i").style.width = Math.round(hechos / total * 100) + "%";
+    }
+    lista.replaceChildren();
+    LOGROS.forEach(logro => {
+      const hecho = estado.logros[logro.id];
+      const item = nodo("li", "logro" + (hecho ? " hecho" : ""));
+      const boton = nodo("button", "logro-medalla");
+      boton.type = "button";
+      const info = nodo("div", "logro-info");
+      info.id = "info-" + logro.id;
+      info.setAttribute("role", "tooltip");
+      boton.setAttribute("aria-describedby", info.id);
+      boton.innerHTML = medalla(logro, !!hecho);
+      if (hecho) {
+        boton.setAttribute("aria-label", "Logro desbloqueado: " + logro.nombre);
+        info.append(nodo("strong", "", logro.nombre), nodo("em", "logro-frase", logro.texto), nodo("span", "logro-como", logro.como),
+          nodo("small", "", "Desbloqueado el " + hecho.split("-").reverse().join("/")));
+      } else {
+        // Silueta: la pista aparece solo si se pide (segundo toque o Enter), para no arruinar la sorpresa.
+        boton.setAttribute("aria-label", "Logro bloqueado. Ver pista");
+        boton.setAttribute("aria-expanded", "false");
+        const ayuda = nodo("small", "logro-ayuda", "Bloqueado · toca para ver la pista");
+        const pista = nodo("span", "logro-pista", "Pista: " + logro.pista);
+        pista.hidden = true;
+        info.append(nodo("strong", "", "???"), ayuda, pista);
+        boton.addEventListener("click", () => {
+          const ver = pista.hidden;
+          pista.hidden = !ver;
+          ayuda.textContent = ver ? "Bloqueado" : "Bloqueado · toca para ver la pista";
+          boton.setAttribute("aria-expanded", String(ver));
+          if (ver) agregarA("pistas", logro.id);
+        });
+      }
+      if (logro.id === "logro") boton.addEventListener("click", () => desbloquear("logro"));
+      item.append(boton, info);
+      lista.append(item);
+    });
+  }
+
+  // Torres de memoria: una torre por sección, que crece con cada visita. No se explica.
+  const TORRES = [["inicio", "#ff372f"], ["tocatas", "#c6ff1a"], ["fichas", "#9aa6b4"], ["artistas", "#2ff3ff"], ["editorial", "#ff2fd0"], ["radio", "#f5b821"]];
+  function torresDeMemoria(lienzo) {
+    if (!window.BM3D) return;
+    const pisos = TORRES.map(([seccion]) => Math.min(5, Math.ceil(Math.log2((estado.visitas?.[seccion] || 0) + 1) * 1.2)));
+    const vertices = [], caras = [], colores = [];
+    const cubo = (x, y, z, l, color) => {
+      const b = vertices.length;
+      for (const [dx, dy, dz] of [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]) vertices.push([x + dx * l, y - dy * l, z + dz * l]);
+      for (const c of [[0, 1, 2, 3], [5, 4, 7, 6], [4, 0, 3, 7], [1, 5, 6, 2], [3, 2, 6, 7], [4, 5, 1, 0]]) { caras.push(c.map(i => b + i)); colores.push(color); }
+    };
+    const lado = .2, separacion = .34;
+    pisos.forEach((n, i) => {
+      const x = (i - (TORRES.length - 1) / 2) * separacion - lado / 2;
+      for (let p = 0; p < n; p++) cubo(x, .62 - p * (lado + .03), -lado / 2, lado, TORRES[i][1]);
+    });
+    if (!vertices.length) return;
+    window.BM3D.animar(lienzo, (ctx, t) => {
+      const W = lienzo.width, H = lienzo.height;
+      ctx.clearRect(0, 0, W, H);
+      window.BM3D.pintarMalla(ctx, vertices, caras, (i, luz) => {
+        const c = colores[i];
+        const k = .35 + luz * .65;
+        const [r, g, b] = [1, 3, 5].map(j => Math.round(parseInt(c.slice(j, j + 2), 16) * k));
+        return `rgba(${r},${g},${b},.82)`;
+      }, { ancho: W, alto: H, escala: H * 2.4, ay: Math.sin(t * .35) * .5 + .35, ax: .32 });
+    }, 10);
+  }
+
+  function montarPanel() {
+    const panel = document.getElementById("panel-logros");
+    if (!panel) return;
+    const lienzo = panel.querySelector(".logros-cabeza canvas");
+    if (lienzo && window.BM3D) window.BM3D.estrellaDorada(lienzo);
+    const torres = panel.querySelector(".torres-memoria");
+    if (torres) torresDeMemoria(torres);
+
+    // Guardar, cargar y borrar
+    const estadoTarjeta = panel.querySelector(".tarjeta-estado");
+    const avisar = texto => { if (estadoTarjeta) estadoTarjeta.textContent = texto; };
+    panel.querySelector(".guardar-sav")?.addEventListener("click", () => { exportarSav(); avisar("Memoria guardada en BASURA_MODERNA_BM1.sav."); });
+    const campoSav = panel.querySelector(".campo-sav");
+    panel.querySelector(".cargar-sav")?.addEventListener("click", () => campoSav?.click());
+    campoSav?.addEventListener("change", async () => {
+      const archivo = campoSav.files?.[0];
+      campoSav.value = "";
+      if (!archivo) return;
+      try { await importarSav(archivo); avisar("Memoria cargada. Se sumó a lo que ya tenías en este navegador."); }
+      catch { avisar("No se puede leer ese archivo. Elige un .sav descargado desde este sitio."); }
+    });
+    const borrar = panel.querySelector(".borrar-logros");
+    let armado = false, espera;
+    borrar?.addEventListener("click", () => {
+      if (!armado) {
+        armado = true; borrar.textContent = "¿Seguro? Pulsa otra vez";
+        espera = setTimeout(() => { armado = false; borrar.textContent = "Formatear"; }, 3500);
+        return;
+      }
+      clearTimeout(espera);
+      const teniaPlatino = !!estado.logros.platino;
+      estado = VACIO();
+      if (teniaPlatino) estado.formateos = 1;  // para un logro futuro (NEW GAME+)
+      try { ["recargas", "speedrun", "camino"].forEach(c => sessionStorage.removeItem("bm-" + c)); } catch {}
+      guardar(); pintarPanel();
+      armado = false; borrar.textContent = "Formatear";
+      avisar("Memory card formateada.");
+    });
+    pintarPanel();
+  }
+  montarPanel();
+
+  // ------------------------------------------------------------------
+  // 5. Disparadores comunes
+  // ------------------------------------------------------------------
+  const hoy = fechaChile();
+  const hora = +new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hourCycle: "h23" }).format(new Date());
+  const MENU = ["inicio", "tocatas", "editorial", "radio"];
+  const seccion = pagina === "ficha" || pagina === "artista" ? "tocatas" : pagina;
+  // Foro (hasta la 6.0) y Artistas (6.1 a 6.3) ya no son páginas del menú: no cuentan.
+  estado.paginas = (estado.paginas || []).filter(p => MENU.includes(p));
+  if (estado.ratitas) estado.ratitas = estado.ratitas.filter(p => p !== "foro" && p !== "artistas");
+  if (MENU.includes(seccion) && !estado.paginas.includes(seccion)) estado.paginas.push(seccion);
+  if (!estado.dias.includes(hoy)) estado.dias.push(hoy);
+  // Torres de memoria: cuántas veces se ha entrado a cada sección
+  const torre = pagina === "ficha" ? "fichas" : pagina === "artista" ? "artistas" : pagina;
+  if (TORRES.some(([s]) => s === torre)) {
+    estado.visitas = estado.visitas || {};
+    estado.visitas[torre] = (estado.visitas[torre] || 0) + 1;
+  }
+  if (pagina === "otra" && document.body.classList.contains("pagina-404")) agregarA("rotas", hoy);
+  guardar();
+  setTimeout(() => {
+    desbloquear("bienvenida");
+    if (estado.paginas.length >= MENU.length) desbloquear("turista");
+    if (hora < 5) desbloquear("noctambulx");
+    if (estado.dias.length >= 3) desbloquear("habitue");
+  }, 900);
+
+  document.addEventListener("click", e => {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.closest(".afiche-completo")) desbloquear("ojo");
+    if (t.closest(".ticket-acciones a")) desbloquear("entrada");
+    if (t.closest('a[href*="newgrounds.com"]')) desbloquear("newgrounds");
+    const red = t.closest(".contacto-enlace");
+    if (red && !red.href.startsWith("mailto:")) desbloquear("contacto");
+    if (t.closest(".boton-sin-rastreo")) desbloquear("rastreame");
+    const sonido = t.closest(".boton-sonido:not(.boton-movimiento)");
+    if (sonido && sonido.getAttribute("aria-pressed") === "false") desbloquear("sigilo");
+    if (t.closest(".boton-compartir")) desbloquear("compartir");
+    if (t.closest("#habla-contenido a[href*='docs.google'], #habla-contenido .habla-intro a")) desbloquear("habla");
+  });
+  document.addEventListener("play", e => { if (e.target.closest?.("#radio-equipo")) desbloquear("sintonizadx"); }, true);
+  // Videos: en la fase de captura, porque el botón del video se reemplaza por el reproductor al hacer clic.
+  document.addEventListener("click", e => {
+    const video = e.target.closest?.(".video-portada");
+    if (!video) return;
+    if (video.closest("#xm")) desbloquear("pirata");
+    if (video.closest("#videoteca") && video.dataset.video && agregarA("videos", video.dataset.video) >= 3) desbloquear("escenero");
+  }, true);
+  document.addEventListener("copy", () => { if (String(getSelection()).trim().length >= 3) desbloquear("copion"); });
+  document.addEventListener("toggle", e => { if (e.target.matches?.(".eventos-pasados") && e.target.open) desbloquear("fomo"); }, true);
+  document.addEventListener("input", e => { if (e.target.name === "consulta" && e.target.value.trim().length >= 3) desbloquear("detective"); });
+  document.addEventListener("bm:local", e => {
+    desbloquear("pin");
+    if (e.detail.sigla === "VGN") desbloquear("campeones");  // El Vagón Multiespacio, en el mapa de La Calera
+    if (agregarA("locales", e.detail.sigla) >= e.detail.total) desbloquear("locales");
+  });
+  document.addEventListener("bm:zona", e => { if (agregarA("zonas", e.detail.zona) >= e.detail.total) desbloquear("gira"); });
+  document.addEventListener("bm:fanzine", () => desbloquear("fanzine"));
+  document.addEventListener("bm:hojeado", () => desbloquear("sacrilegio"));
+  document.addEventListener("bm:quieto", e => { if (e.detail.quieto) desbloquear("quietos"); });
+
+  window.datosListos?.then(datos => {
+    const id = new URLSearchParams(location.search).get("id");
+    if (pagina === "ficha" && datos.tocatas.some(t => t.id === id)) {
+      desbloquear("archivista");
+      agregarA("fichas", id);
+      const vistas = estado.fichas.filter(f => datos.tocatas.some(t => t.id === f)).length;
+      [[10, "coleccionista"], [20, "fichas20"], [30, "fichas30"], [40, "fichas40"], [50, "fichas50"]].forEach(([n, logro]) => { if (vistas >= n) desbloquear(logro); });
+      if (vistas >= datos.tocatas.length) desbloquear("fichastodas");
+      const primera = [...datos.tocatas].sort((x, y) => x.fecha.localeCompare(y.fecha))[0];
+      if (primera?.id === id) desbloquear("primera");
+    }
+    if (pagina === "artista" && (datos.artistas || []).some(a => a.id === id)) {
+      desbloquear("groupie");
+      if (agregarA("artistas", id) >= 30) desbloquear("manager");
+      // ESTE PUERTO ESCURRE CULTURA: 15 fichas distintas de artistas de la región de Valparaíso
+      const porRegion = new Map((datos.artistas || []).map(a => [a.id, a.region]));
+      if (estado.artistas.filter(a => porRegion.get(a) === "Región de Valparaíso").length >= 15) desbloquear("porteno");
+    }
+  }).catch(() => {});
+
+  // ------------------------------------------------------------------
+  // 6. Logros secretos
+  // ------------------------------------------------------------------
+  // QUÉ QUIERES DE MÍ: cuatro recargas seguidas de la misma página.
+  const navegacion = performance.getEntriesByType?.("navigation")[0];
+  const recargas = navegacion?.type === "reload" ? sesion.leer("recargas", 0) + 1 : 0;
+  sesion.escribir("recargas", recargas);
+  if (recargas >= 4) setTimeout(() => desbloquear("recarga"), 1000);
+
+  // TAS ANY%: las cuatro páginas del menú en menos de 5 segundos.
+  if (MENU.includes(pagina)) {
+    const ahora = Date.now();
+    const visitas = { ...sesion.leer("speedrun", {}), [pagina]: ahora };
+    sesion.escribir("speedrun", visitas);
+    const tiempos = MENU.filter(p => visitas[p]).map(p => visitas[p]);
+    if (tiempos.length === MENU.length && ahora - Math.min(...tiempos) <= 5000) setTimeout(() => desbloquear("tas"), 600);
+  }
+
+  // ROGUELIKE: llegar al inicio por tres caminos distintos (menú, logo del pie, botón 88×31, página 404...).
+  document.addEventListener("click", e => {
+    const enlaceInicio = e.target.closest?.('a[href="index.html"], a[href="./"], a[href="/"]');
+    if (!enlaceInicio) return;
+    const camino = enlaceInicio.closest("nav") ? "menu"
+      : enlaceInicio.closest(".botones-88") ? "boton"
+      : enlaceInicio.closest("footer") ? "pie"
+      : enlaceInicio.closest(".error-404") ? "error"
+      : enlaceInicio.closest("header") ? "cabecera" : "otro";
+    sesion.escribir("camino", camino);
+  });
+  if (pagina === "inicio") {
+    const camino = sesion.leer("camino", null);
+    sesion.escribir("camino", null);
+    if (camino && agregarA("caminos", camino) >= 3) setTimeout(() => desbloquear("roguelike"), 900);
+  }
+
+  // LA RATASEÑAL: la pestaña llama de vuelta; hay que volver justo cuando dice «AHORA!».
+  // El título se lee al salir (las fichas lo cambian después de cargar) y se devuelve al volver.
+  let tituloOriginal = document.title, salida = 0, relojTitulo = 0;
+  const LLAMADOS = [[0, "Te fuiste?"], [3, "Está bien..."], [6, "oye pero..."], [9, "hay un secreto"], [12, "si vuelves en..."],
+    [15, "3..."], [16, "2..."], [17, "1..."], [18, "AHORA!"], [20.5, "fua.."], [23, "bueno ya fue"], [26, "en que estabamos?"], [29, null]];
+  const AHORA = [18, 20.5];  // ventana para volver
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      tituloOriginal = document.title;
+      salida = Date.now();
+      relojTitulo = setInterval(() => {
+        const s = (Date.now() - salida) / 1000;
+        document.title = LLAMADOS.filter(([desde]) => s >= desde).pop()[1] || tituloOriginal;
+        if (s >= LLAMADOS[LLAMADOS.length - 1][0]) clearInterval(relojTitulo);
+      }, 250);
+    } else if (salida) {
+      clearInterval(relojTitulo);
+      document.title = tituloOriginal;
+      const s = (Date.now() - salida) / 1000;
+      if (s >= AHORA[0] && s < AHORA[1]) desbloquear("marisenal");
+      salida = 0;
+    }
+  });
+
+  // EL DIABLO EN LOS DETALLES: una estrella del banner de Editorial Laucha gira al revés.
+  // Es un botón de verdad: se alcanza con el teclado y el lector la nombra sin decir cuál es el secreto.
+  if (pagina === "editorial") setTimeout(() => {
+    const estrellas = [...document.querySelectorAll(".capa-estrellas .estrella-sembrada")];
+    const elegida = estrellas[estrellas.length - 1];
+    if (!elegida) return;
+    const boton = nodo("button", "estrella-contraria");
+    boton.type = "button";
+    boton.setAttribute("aria-label", "Una estrella");
+    boton.style.cssText = elegida.style.cssText;
+    elegida.removeAttribute("style");
+    elegida.classList.remove("estrella-sembrada");
+    elegida.replaceWith(boton);
+    boton.append(elegida);
+    boton.closest("[aria-hidden]")?.removeAttribute("aria-hidden");  // las otras estrellas tienen alt vacío: el lector las ignora
+    boton.addEventListener("click", () => { sonar([1400, 700]); desbloquear("diablo"); });
+  }, 1200);
+
+  // LA RATA ES UN REPTIL: la rata del inicio cambia de color con cada clic.
+  const rata = document.querySelector(".raton-portada > img:first-child");
+  if (rata) {
+    let giro = 0;
+    rata.classList.add("rata-tocable");
+    rata.addEventListener("click", () => {
+      giro = (giro + 40 + Math.floor(Math.random() * 100)) % 360;
+      rata.parentElement.style.filter = `hue-rotate(${giro}deg) saturate(1.4)`;  // en el contenedor: la imagen ya anima su propio filtro
+      sonar([300 + giro, 500 + giro], "triangle", .05);
+      estado.colores = (estado.colores || 0) + 1;
+      guardar();
+      if (estado.colores >= 20) desbloquear("bipolaridad");
+    });
+  }
+
+  // ÉSTER EX / VERDADERO HUEVÓN: doce huevos de cromo, cada uno en un lugar distinto.
+  // Uno en cada página del menú, uno en las fichas de artista y seis en fichas especiales de tocata.
+  const NIDOS = {
+    "inicio": ["section.contacto", "right:4px;bottom:4px;--giro:-24deg"],
+    "tocatas": ["#archivo", "right:6px;top:4px;--giro:14deg"],
+    "editorial": ["#mesa", "left:-6px;top:58%;--giro:-80deg"],
+    "radio": ["#rotacion", "left:47%;bottom:2px;--giro:180deg"],
+    "artista": ["#ficha-artista", "right:4px;top:4px;--giro:8deg"],
+    "ficha:2022-11-19-festival-no-somos-indies": [".figura-afiche", "right:-10px;bottom:22%;--giro:30deg"],
+    "ficha:2023-04-14-festival-no-somos-indies-2": [".nota-archivo", "right:2px;bottom:2px;--giro:-12deg"],
+    "ficha:2024-11-01-festival-rizoma": [".desc-evento", "right:0;top:0;--giro:20deg"],
+    "ficha:2026-09-05-festival-basura": [".columna-afiche", "left:-8px;top:10px;--giro:-35deg"],
+    "ficha:2023-09-16-antifonda-basura-moderna": [".nota-archivo", "left:2px;bottom:2px;--giro:200deg"],
+    "ficha:2025-04-12-antropofagia-en-valparaiso": [".figura-afiche", "left:-8px;top:-8px;--giro:-150deg"],
+    "ficha:2026-08-01-phuyu-y-la-fantasma-en-valpo": [".desc-evento dl", "right:2px;bottom:-2px;--giro:95deg"]
+  };
+  const TOTAL_HUEVOS = Object.keys(NIDOS).length;
+  function esconderHuevo() {
+    const clave = pagina === "ficha" ? "ficha:" + new URLSearchParams(location.search).get("id") : pagina;
+    if (!NIDOS[clave] || (estado.huevos || []).includes(clave)) return;
+    const [selector, lugarHuevo] = NIDOS[clave];
+    const nido = document.querySelector(selector);
+    if (!nido) return;
+    if (getComputedStyle(nido).position === "static") nido.style.position = "relative";
+    const huevo = nodo("button", "huevo-cromo");
+    huevo.type = "button";
+    huevo.style.cssText = lugarHuevo;
+    huevo.setAttribute("aria-label", "Un huevo...");
+    huevo.innerHTML = '<svg viewBox="0 0 40 52" aria-hidden="true"><defs><linearGradient id="cromo-huevo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#9aa6b4"/><stop offset=".5" stop-color="#2b3038"/><stop offset=".58" stop-color="#e8edf3"/><stop offset="1" stop-color="#6f7c99"/></linearGradient></defs><path d="M20 2C9 2 2 20 2 32a18 18 0 0 0 36 0C38 20 31 2 20 2Z" fill="url(#cromo-huevo)" stroke="#050505" stroke-width="2.5"/><ellipse cx="13" cy="18" rx="4" ry="7" fill="#fff" opacity=".8"/></svg>';
+    huevo.addEventListener("click", () => {
+      sonar([880, 1320, 1760]);
+      huevo.classList.add("encontrado");
+      setTimeout(() => huevo.remove(), 600);
+      desbloquear("huevo");
+      const encontrados = (agregarA("huevos", clave), estado.huevos.filter(k => NIDOS[k]).length);
+      if (encontrados >= TOTAL_HUEVOS) desbloquear("huevos");
+      else avisoHuevos(encontrados);
+    }, { once: true });
+    nido.append(huevo);
+  }
+  // Contador discreto: «HUEVO 3/12» en un aviso corto.
+  function avisoHuevos(cuantos) {
+    const aviso = nodo("div", "aviso-huevos", "HUEVO " + Math.min(cuantos, TOTAL_HUEVOS) + "/" + TOTAL_HUEVOS);
+    aviso.setAttribute("role", "status");
+    document.body.append(aviso);
+    setTimeout(() => aviso.remove(), 2200);
+  }
+
+  // CONTROL DE PLAGAS: una ratita cruza cada página de vez en cuando; hay que aplastar las seis.
+  const LUGARES_RATITAS = ["inicio", "tocatas", "ficha", "artista", "editorial", "radio"];
+  function soltarRatita() {
+    if (!LUGARES_RATITAS.includes(pagina) || (estado.ratitas || []).includes(pagina)) return;
+    const ratita = nodo("button", "ratita");
+    ratita.type = "button";
+    ratita.setAttribute("aria-label", "Aplastar a la ratita");
+    ratita.innerHTML = '<svg viewBox="0 0 64 32" aria-hidden="true"><path d="M6 22c-4 0-6-2-5-3s3 1 6 1c2 0 3-1 5-2" fill="none" stroke="#ff372f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22c0-8 9-14 21-14 6 0 10 2 14 4l7-2c3 0 5 3 7 6 1 2 0 4-3 4l-6 1c-3 4-9 6-19 6H16c-3 0-4-1-4-3Z" fill="#ff372f" stroke="#050505" stroke-width="2"/><circle cx="50" cy="12" r="4.5" fill="#ff8a80" stroke="#050505" stroke-width="1.5"/><circle cx="56" cy="16" r="1.6" fill="#050505"/><path d="M22 28v3M30 28v3M40 28v3M46 27v3" stroke="#050505" stroke-width="2.5" stroke-linecap="round"/></svg>';
+    let vuelta = 0;
+    const cruzar = () => {
+      if (document.hidden || !ratita.isConnected) { vuelta = setTimeout(cruzar, 5000); return; }
+      ratita.classList.remove("corriendo"); void ratita.offsetWidth; ratita.classList.add("corriendo");
+      vuelta = setTimeout(cruzar, 25000 + Math.random() * 25000);
+    };
+    ratita.addEventListener("click", () => {
+      clearTimeout(vuelta);
+      sonar([180, 90], "sawtooth", .08);
+      const x = ratita.getBoundingClientRect().left;
+      ratita.classList.remove("corriendo");
+      ratita.classList.add("aplastada");
+      ratita.style.left = x + "px";
+      ratita.disabled = true;
+      setTimeout(() => ratita.remove(), 2500);
+      if (agregarA("ratitas", pagina) >= LUGARES_RATITAS.length) desbloquear("plagas");
+    }, { once: true });
+    document.body.append(ratita);
+    if (quieto.matches) ratita.classList.add("asomada");  // sin movimiento: se queda asomada en una esquina
+    else vuelta = setTimeout(cruzar, 6000 + Math.random() * 9000);
+  }
+  // Los huevos de las fichas esperan a que la ficha exista.
+  (window.datosListos || Promise.resolve()).finally(() => setTimeout(() => { esconderHuevo(); soltarRatita(); }, 600));
+
+  // ------------------------------------------------------------------
+  // 7. Galletas de verdad: un aviso de cookies que no pide nada, una sola vez por navegador.
+  // ------------------------------------------------------------------
+  function galletas() {
+    if (estado.galletas || pagina === "otra") return;
+    const caja = nodo("div", "galletas ventana");
+    caja.setAttribute("role", "region");
+    caja.setAttribute("aria-label", "Aviso sobre cookies");
+    const barra = nodo("div", "ventana-barra");
+    barra.append(nodo("span", "", "COOKIES.TXT"));
+    const cuerpo = nodo("div", "ventana-cuerpo");
+    const aceptar = nodo("button", "boton-sistema", "Aceptar");
+    aceptar.type = "button";
+    cuerpo.append(nodo("p", "", "Este sitio no usa cookies, solo una memory card. Lo que juegas aquí se queda en tu navegador."), aceptar);
+    caja.append(barra, cuerpo);
+    aceptar.addEventListener("click", () => {
+      estado.galletas = fechaChile();  // para un logro futuro (NI COOKIES NI GALLETAS)
+      guardar();
+      caja.remove();
+    });
+    document.body.append(caja);
+  }
+  // Después de la pantalla de arranque y del primer logro, para no amontonar avisos.
+  setTimeout(galletas, document.querySelector(".arranque") ? 7000 : 5000);
+})();

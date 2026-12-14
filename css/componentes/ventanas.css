@@ -1,0 +1,422 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .manifiesto-texto p + p {
+    margin-top:1em;
+  }
+  .manifiesto h2 {
+    max-width: none;
+  }
+  @media (max-width: 620px) {
+    .manifiesto h2 {
+      font-size: clamp(1.08rem, 4.35vw, 1.56rem);
+    }
+  }
+
+  /* ---- Capa Y2K: herramientas ---- */
+  /* Las piezas pixeladas no se suavizan al escalar */
+  .ventana-barra,
+  .error-404 img {
+    image-rendering: pixelated;
+  }
+  .ventana-barra i {
+    display: flex;
+    gap: 4px;
+    font-style: normal;
+    flex: none;
+  }
+  .ventana-barra b {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 20px;
+    background: var(--hueso);
+    color: var(--tinta-fotocopia);
+    font: 400 16px/1 var(--mono);
+    border: 1px solid var(--tinta-fotocopia);
+    box-shadow: inset -2px -2px 0 #8d8b84, inset 2px 2px 0 #fff;
+  }
+  .ventana-manifiesto {
+    max-width: 55rem;
+    margin-inline: auto;
+  }
+  .ventana-manifiesto .manifiesto-texto {
+    margin: 0;
+    max-width: none;
+  }
+  .ventana-radio .equipo {
+    border: 0;
+  }
+  .ventana-filtros {
+    margin-bottom: 1.9rem;
+  }
+  .ventana-filtros .filtros {
+    border: 0;
+    margin: 0;
+  }
+  .manifiesto {
+    position: relative;
+  }
+  .sticker-manifiesto {
+    right: calc(50% - 27.5rem - 8.4rem);
+    top: 7rem;
+    width: clamp(78px, 9vw, 140px);
+    z-index: 2;
+    --giro: 9deg;
+  }
+  .error-404 {
+    max-width: 40rem;
+    width: 100%;
+  }
+  .error-404 .ventana-cuerpo {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 2rem;
+  }
+  .error-404 h1 {
+    font: 64px/1 var(--letra-sistema);
+    color: var(--rojo);
+    letter-spacing: 0;
+    margin-bottom: .6rem;
+  }
+  .error-404 p + p {
+    margin-top: 1rem;
+  }
+  .acciones-404 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+  }
+  @media (max-width: 1180px) {
+    .sticker-manifiesto {
+      right: .4rem;
+      top: auto;
+      bottom: 9rem;
+      width: 92px;
+    }
+  }
+  @media (max-width: 760px) {
+    .sticker-manifiesto {
+      display: none;
+    }
+    .error-404 .ventana-cuerpo {
+      flex-direction: column;
+      text-align: center;
+    }
+    .acciones-404 {
+      justify-content: center;
+    }
+  }
+  .arranque {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: linear-gradient(rgba(22, 22, 22, .9), rgba(22, 22, 22, .9)), url("../../assets/decoracion/fotocopia-oscura.webp") center / 420px, #161616;
+    cursor: wait;
+  }
+  .arranque-rata {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 0 #000);
+  }
+  .arranque-textos {
+    flex: 1;
+    min-width: 0;
+  }
+  .arranque-textos p {
+    margin: 0;
+  }
+  .arranque-version {
+    margin-top: 6px !important;
+    font: 12px var(--sistema);
+    color: #333;
+  }
+  .arranque-estado {
+    margin-top: 14px !important;
+    min-height: 1.2em;
+    font: 700 12px var(--sistema);
+  }
+  /* Barra de progreso en bloques, como la de Windows 95/98 */
+  .arranque-barra {
+    display: flex;
+    gap: 2px;
+    height: 18px;
+    margin-top: 6px;
+    padding: 2px;
+    border: 1px solid;
+    border-color: #808080 #fff #fff #808080;
+    background: #fff;
+    box-shadow: inset 1px 1px 0 #000;
+  }
+  .arranque-barra i {
+    flex: 1;
+    background: transparent;
+  }
+  .arranque-barra i.lleno {
+    background: var(--rojo-profundo);
+  }
+  @media (max-width: 520px) {
+    .arranque-cuerpo {
+      gap: 12px;
+      padding: 16px;
+    }
+    .arranque-rata {
+      width: 64px;
+      height: 64px;
+    }
+    .arranque-nombre {
+      font-size: 2rem;
+    }
+    .arranque-saltar {
+      left: 16px;
+      right: auto;
+      bottom: 60px;
+    }
+  }
+  /* --------------------------------------------------------------------------
+     Ventanas al estilo de un escritorio Y2K
+     -------------------------------------------------------------------------- */
+  /* Ventanas tipo Windows XP / Frutiger Aero, en el rojo de la casa */
+  .ventana {
+    position: relative;
+    border: 0;
+    border-radius: 9px 9px 0 0;
+    background: var(--rojo-profundo);
+    padding: 0 4px 4px;
+    box-shadow: inset 0 0 0 1px var(--rojo-sombra), 7px 7px 0 rgba(0, 0, 0, .55);
+  }
+  .ventana-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 2px solid var(--hueso);
+    position: relative;
+    min-height: 34px;
+    margin: 0 -4px;
+    padding: 4px 6px 3px 12px;
+    border: 0;
+    border-radius: 9px 9px 0 0;
+    background: linear-gradient(180deg, #ffb3aa 0%, #ff6a5c 6%, #e8392d 28%, #d8231b 50%, var(--rojo-profundo) 86%, #a3150f 100%);
+    color: #fff;
+    font: 400 24px/1 var(--letra-sistema);
+    letter-spacing: .02em;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 1px 0 0 rgba(255, 255, 255, .25), inset -1px 0 0 rgba(0, 0, 0, .25);
+  }
+  /* El brillo de vidrio en la mitad de arriba (Frutiger Aero) */
+  .ventana-barra::after {
+    content: "";
+    position: absolute;
+    inset: 1px 6px 52% 6px;
+    border-radius: 8px 8px 30px 30px / 8px 8px 10px 10px;
+    background: linear-gradient(rgba(255, 255, 255, .42), rgba(255, 255, 255, .06));
+    pointer-events: none;
+  }
+  .ventana-barra span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+    line-height: 1.3;
+    padding-bottom: 2px;
+  }
+  .ventana-cuerpo {
+    position: relative;
+    background: #0d0d0d;
+    border: 1px solid var(--rojo-sombra);
+  }
+  .ventana-cuerpo[hidden] {
+    display: none !important;
+  }
+  .ventana.minimizada {
+    padding-bottom: 0;
+    box-shadow: inset 0 0 0 1px var(--rojo-sombra), 4px 4px 0 rgba(0, 0, 0, .5);
+  }
+  .ventana.minimizada .ventana-barra {
+    border-radius: 9px 9px 3px 3px;
+  }
+  .ventana-minimizar {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    display: grid;
+    place-items: end center;
+    width: 25px;
+    height: 23px;
+    padding: 0 0 5px;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #ff9d93 0%, #f0473c 45%, var(--rojo-profundo) 100%);
+    box-shadow: inset 0 0 0 1px rgba(90, 13, 10, .6), 0 1px 0 rgba(0, 0, 0, .35);
+    cursor: pointer;
+  }
+  .ventana-minimizar::before {
+    content: "";
+    width: 9px;
+    height: 3px;
+    background: #fff;
+    box-shadow: 1px 1px 0 var(--rojo-sombra);
+  }
+  .ventana.minimizada .ventana-minimizar {
+    place-items: center;
+    padding: 0;
+  }
+  .ventana.minimizada .ventana-minimizar::before {
+    width: 9px;
+    height: 8px;
+    background: none;
+    border: 2px solid #fff;
+    border-top-width: 3px;
+  }
+  .ventana-minimizar:is(:hover, :focus-visible) {
+    background: linear-gradient(180deg, #ffc4bd 0%, #ff6a5c 45%, #e02a22 100%);
+    outline: none;
+  }
+  .ventana-minimizar:focus-visible {
+    box-shadow: 0 0 0 2px var(--acido);
+  }
+  @media (max-width: 760px) {
+    .ventana {
+      padding: 0 3px 3px;
+      box-shadow: inset 0 0 0 1px var(--rojo-sombra), 5px 5px 0 rgba(0, 0, 0, .55);
+    }
+    .ventana-barra {
+      margin: 0 -3px;
+      font-size: 19px;
+      min-height: 30px;
+    }
+  }
+  /* Arranque como cuadro de diálogo de Windows 98/2000: gris con relieve y barra de título en degradado */
+  .arranque-ventana {
+    color: #000;
+    width: min(480px, 100%);
+    padding: 3px;
+    background: #d4d0c8;
+    border: 1px solid;
+    border-color: #fff #404040 #404040 #fff;
+    box-shadow: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #808080, 8px 8px 0 var(--rojo), 8px 8px 0 1px #000;
+  }
+  .arranque-titulo {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: 24px;
+    margin: 0;
+    padding: 0 6px;
+    background: linear-gradient(90deg, var(--rojo-sombra) 0%, #a3150f 45%, #e8392d 100%);
+    border: 0;
+  }
+  .arranque-titulo::before {
+    position: absolute;
+    left: 6px;
+    top: 3px;
+    width: 11px;
+    height: 11px;
+    background: #ddd;
+    border: 1px solid #000;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #8a8a8a;
+    content: none;
+  }
+  .arranque-titulo span {
+    padding: 0;
+    background: none;
+    color: #fff;
+    font: 700 13px/1 Tahoma, Verdana, var(--sistema);
+    letter-spacing: .02em;
+  }
+  .arranque-cuerpo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 18px 18px;
+  }
+  .arranque-nombre {
+    font: italic 900 2.3rem/.9 var(--display);
+    letter-spacing: -.05em;
+    color: var(--tinta-fotocopia);
+    text-transform: uppercase;
+  }
+  .arranque-version,
+  .arranque-estado {
+    font-family: Tahoma, Verdana, var(--sistema);
+  }
+  .arranque-saltar {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    margin: 0;
+    color: #9d9a92;
+    font: 12px Tahoma, Verdana, var(--sistema);
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  .ventana-cuerpo .filtros {
+    background-image: linear-gradient(rgba(23, 23, 23, .82), rgba(23, 23, 23, .82)), url("../../assets/decoracion/fotocopia.webp");
+    background-size: auto, 300px;
+  }
+  .ventana-manifiesto::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    left: -26px;
+    top: 44px;
+    width: 86px;
+    height: 52px;
+    background: url("../../assets/decoracion/imperdible.webp") center/contain no-repeat;
+    transform: rotate(-60deg);
+    pointer-events: none;
+  }
+  @media (max-width: 760px) {
+    .ventana-manifiesto::before {
+      left: -14px;
+      width: 60px;
+      height: 36px;
+    }
+  }
+  /* --------------------------------------------------------------------------
+     Fotocopia: grano de tóner sobre papel y superficies
+     -------------------------------------------------------------------------- */
+  /* Manifiesto en blanco */
+  .manifiesto-texto {
+    margin-inline:auto;
+    max-width: 55rem;
+    padding: clamp(1.25rem, 3.75vw, 3.25rem);
+    text-align: center;
+    font: 400 1rem/1.5 var(--texto);
+    font-weight: 700;
+    line-height: 1.55;
+    background: linear-gradient(rgba(200, 30, 23, .84), rgba(200, 30, 23, .84)), url("../../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo-profundo);
+    color: #fff;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, .55);
+  }
+  /* Transmisiones oficiales */
+  .ventana-transmisiones {
+    margin-top: 28px;
+  }
+  /* Texto blanco sobre rojo: rojo un poco más profundo (5.7:1) y alineado a la izquierda para leer de corrido */
+  .manifiesto-texto {
+    text-align: left;
+  }
+  .ventana-intro {
+    max-width: 55rem;
+    margin-inline: auto;
+  }
+
+  /* ---- Pantallas angostas ---- */
+  @media (max-width: 760px) {
+    .manifiesto-texto {
+      text-align: left;
+      padding: 1.1rem 1.05rem;
+      line-height: 1.55;
+    }
+  }
+}

@@ -1,0 +1,658 @@
+@layer sitio {
+
+  /* ---- Base ---- */
+  .pantalla-fm {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 21px 17px;
+    border: 1px solid #7f302d;
+    background: repeating-linear-gradient(0deg,transparent 0 3px,#7f261730 3px 4px),#270f0d;
+    color: #ff7e67;
+  }
+  .pantalla-fm .meta {
+    color: #ffac9d;
+  }
+  .radio-lista {
+    padding: clamp(18px,3vw,36px);
+    border-left: 1px solid var(--borde);
+  }
+  .radio-lista h3 {
+    font-size: 1.5rem;
+    margin: 13px 0;
+  }
+  .radio-lista>p {
+    font-size: 1rem;
+    color: #d8d4cc;
+  }
+  .cortes {
+    list-style: none;
+    padding: 0;
+    margin: 4px 0 0;
+  }
+  .cortes button {
+    width: 100%;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    border-bottom: 1px dotted #66645c;
+    display: flex;
+    gap: 13px;
+    text-align: left;
+    padding: 8px 3px;
+    font: 400 .87rem/1.4 var(--mono);
+  }
+  .cortes button:hover {
+    color: #ff857b;
+  }
+  .cortes button span {
+    color: #ffa393;
+  }
+  .rotacion {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 17px;
+    align-items: center;
+    background: #1b1b1a;
+    border: 1px solid var(--borde);
+    padding: 14px;
+  }
+  .rotacion img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+  }
+  .rotacion h3 {
+    font-size: 1.6rem;
+    margin: 5px 0;
+  }
+  .rotacion p {
+    font-size: .92rem;
+  }
+  .rotacion .acciones {
+    gap: 13px;
+    margin-top: 9px;
+  }
+  .rotacion .enlace-linea {
+    font-size: .77rem;
+  }
+  .video-simbolo {
+    width: 66px;
+    aspect-ratio: 4/3;
+    display: grid;
+    place-items: center;
+    background: repeating-linear-gradient(0deg,transparent 0 3px,#4c171799 3px 4px),var(--rojo);
+  }
+  .video-simbolo::after {
+    content: "";
+    width: 15px;
+    height: 18px;
+    background: #131313;
+    clip-path: polygon(0 0,100% 50%,0 100%);
+  }
+  @media(max-width:950px) {
+    .rotacion {
+      grid-template-columns: 75px 1fr;
+      padding: 10px;
+      gap: 11px;
+    }
+  }
+  @media(max-width:760px) {
+    .rotaciones {
+      grid-template-columns: 1fr;
+    }
+    .radio-lista {
+      border-left: none;
+      border-top: 1px solid var(--borde);
+    }
+  }
+  @media(max-width:560px) {
+    .video-simbolo {
+      width: 46px;
+    }
+  }
+  .canal-numero {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    right: 18px;
+    font: 30px/1 "Basura Pixel", monospace;
+    color: var(--acido, var(--acido));
+    text-shadow: 2px 2px 0 #000;
+    opacity: 0;
+  }
+  @media (max-width: 760px) {
+    .canal-numero {
+      font-size: 22px;
+      top: 10px;
+      right: 12px;
+    }
+  }
+
+  /* ---- Capa Y2K: herramientas ---- */
+  /* --------------------------------------------------------------------------
+     Radio
+     -------------------------------------------------------------------------- */
+  .descarga-programa {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: .5rem;
+    justify-items: start;
+  }
+  /* Televisor con canales (Warén XM y Videoteca) */
+  .tele {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(250px, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .tele-sola {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 820px;
+    margin-inline: auto;
+  }
+  .tele-boton.tele-youtube {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    background: linear-gradient(#ff6a62, var(--rojo-profundo));
+    color: #fff;
+  }
+  .tele-boton.tele-youtube:is(:hover, :focus-visible) {
+    background: linear-gradient(#ff8a80, #e02a22);
+  }
+  /* Warén XM: la tele con la pantalla trizada y unos píxeles muertos */
+  .tele-rota .tele-mueble {
+    transform: rotate(-.6deg);
+  }
+  .tele-trizadura {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .tele-trizadura svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, .6));
+  }
+  .tele-rota .tele-pantalla::before {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    right: 6%;
+    top: 58%;
+    width: 26%;
+    height: 9px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--magenta) 0 30%, var(--cian) 30% 62%, var(--acido) 62% 100%);
+    opacity: .55;
+    mix-blend-mode: screen;
+    box-shadow: -40px 22px 0 -2px rgba(47, 243, 255, .35);
+  }
+  .tele-rota .tele-led {
+    animation: hud-latido .9s steps(1) infinite;
+  }
+  .tele-mueble {
+    padding: 18px 18px 0;
+    background: linear-gradient(#444 0%, #262626 40%, #161616 100%);
+    border: 2px solid var(--tinta-fotocopia);
+    border-radius: 20px 20px 12px 12px;
+    box-shadow: inset 0 2px 0 #6a6a6a, inset 0 -4px 0 var(--tinta-fotocopia), 8px 8px 0 var(--rojo);
+  }
+  .tele-pantalla {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 3px solid var(--tinta-fotocopia);
+    border-radius: 26px / 20px;
+    background: #000;
+    box-shadow: 0 0 0 2px #5a5a5a;
+  }
+  .tele-pantalla .video-pantalla {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+  .tele-pantalla::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(120% 95% at 50% 50%, transparent 62%, rgba(0, 0, 0, .55) 100%), linear-gradient(160deg, rgba(255, 255, 255, .13) 0 18%, transparent 30%), repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px);
+  }
+  .tele-osd {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    right: 18px;
+    opacity: 0;
+    pointer-events: none;
+    font: 24px/1 var(--letra-sistema);
+    color: #4dff6a;
+    text-shadow: 2px 2px 0 #000, -1px -1px 0 #000;
+  }
+  .tele.con-osd .tele-osd {
+    opacity: 1;
+  }
+  .tele-nieve {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    opacity: 0;
+    pointer-events: none;
+    background: url("../../assets/decoracion/fotocopia-oscura.webp") center / 260px, repeating-linear-gradient(0deg, #ddd 0 1px, #222 1px 2px);
+    mix-blend-mode: normal;
+  }
+  .tele.cambiando .tele-nieve {
+    opacity: 1;
+    animation: tele-nieve .12s steps(2) infinite;
+  }
+  .tele-panel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px 14px;
+  }
+  .tele-marca {
+    margin-right: auto;
+    font: italic 900 .95rem/1 var(--display);
+    letter-spacing: .08em;
+    background: linear-gradient(180deg, #fff 0%, #c9d4df 40%, #7d8896 52%, #f1f5f9 62%, #8b95a1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .tele-led {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rojo);
+    box-shadow: 0 0 6px var(--rojo);
+  }
+  .tele-boton {
+    min-width: 64px;
+  }
+  .tele-boton:focus-visible,
+  .tele-canal:focus-visible {
+    outline: 3px solid var(--acido);
+    outline-offset: 2px;
+  }
+  .tele-guia {
+    border: 2px solid var(--hueso);
+    background: #0d0d0d;
+    box-shadow: 6px 6px 0 var(--tinta-fotocopia);
+  }
+  .tele-ahora {
+    display: grid;
+    gap: 4px;
+    padding: 12px 14px;
+    background: linear-gradient(rgba(200, 30, 23, .88), rgba(200, 30, 23, .88)), url("../../assets/decoracion/fotocopia-oscura.webp") center / 300px, var(--rojo-profundo);
+    color: #fff;
+    border-bottom: 2px solid var(--hueso);
+  }
+  .tele-ahora-numero {
+    font: 16px/1 var(--letra-sistema);
+    color: #fff;
+  }
+  .tele-ahora strong {
+    font: italic 900 1.2rem/1.1 var(--display);
+    text-transform: uppercase;
+  }
+  .tele-ahora span:not(.tele-ahora-numero) {
+    font: .86rem var(--mono);
+  }
+  .tele-guia-titulo {
+    margin: 0;
+    padding: 10px 14px 6px;
+    font: 16px/1 var(--letra-sistema);
+    color: var(--acido);
+  }
+  .tele-canales {
+    list-style: none;
+    margin: 0;
+    padding: 0 8px 10px;
+    max-height: 340px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rojo) #0d0d0d;
+  }
+  .tele-canal {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 10px;
+    width: 100%;
+    padding: 8px 8px;
+    border: 0;
+    border-bottom: 1px dashed #333;
+    background: none;
+    color: var(--hueso);
+    text-align: left;
+    cursor: pointer;
+  }
+  .tele-canal-numero {
+    grid-row: span 2;
+    align-self: center;
+    font: 16px/1 var(--letra-sistema);
+    color: var(--acido);
+  }
+  .tele-canal-nombre {
+    font: 900 .95rem/1.25 var(--display);
+  }
+  .tele-canal small {
+    grid-column: 2;
+    font: .8125rem var(--mono);
+    color: var(--ceniza);
+  }
+  .tele-canal:hover {
+    background: #1b1b1b;
+  }
+  .tele-canal[aria-pressed="true"] {
+    background: var(--acido);
+    color: var(--tinta-fotocopia);
+  }
+  .tele-canal[aria-pressed="true"] :is(.tele-canal-numero, small) {
+    color: var(--tinta-fotocopia);
+  }
+  @media (max-width: 900px) {
+    .tele {
+      grid-template-columns: 1fr;
+    }
+    .tele-canales {
+      max-height: 260px;
+    }
+  }
+  @media (max-width: 760px) {
+    .tele-mueble {
+      padding: 10px 10px 0;
+      border-radius: 14px 14px 10px 10px;
+      box-shadow: inset 0 2px 0 #6a6a6a, 5px 5px 0 var(--rojo);
+    }
+    .tele-osd {
+      font-size: 20px;
+      top: 8px;
+      right: 12px;
+    }
+    .tele-marca {
+      font-size: .78rem;
+    }
+    .tele-boton {
+      min-width: 54px;
+    }
+  }
+
+  /* ---- Capa punk: contenido ---- */
+  .transmisiones {
+    padding: 1.1rem 1.3rem;
+  }
+  .transmisiones-vacio {
+    color: #b9b5ac;
+    font: 700 .9rem/1.5 var(--mono);
+  }
+  .transmisiones-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .transmisiones-lista li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 10px 0;
+    border-bottom: 1px dashed #4a4844;
+  }
+  .transmisiones-lista strong {
+    font: 900 1.15rem/1.2 var(--display);
+  }
+  .video-tarjeta {
+    border: 2px solid var(--hueso);
+    background: #0d0d0d;
+    box-shadow: 5px 5px 0 var(--rojo);
+  }
+  .video-pantalla {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .video-pantalla iframe,
+  .video-portada,
+  .video-portada img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-portada {
+    padding: 0;
+    background: #000;
+    display: block;
+  }
+  .video-portada img {
+    object-fit: cover;
+    filter: saturate(.85) brightness(.82);
+    transition: filter .15s;
+  }
+  .video-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 44px;
+    background: var(--rojo);
+    color: var(--tinta-fotocopia);
+    font-size: 22px;
+    box-shadow: 4px 4px 0 var(--tinta-fotocopia);
+  }
+  .video-vacio {
+    display: grid;
+    place-items: center;
+    background: url("../../assets/decoracion/fotocopia.webp") center/260px, #111;
+  }
+  .video-vacio span {
+    font: 16px/1 var(--letra-sistema);
+    color: var(--amarillo);
+  }
+  .video-pie {
+    padding: 10px 12px;
+  }
+  .video-pie h3 {
+    font-size: 1.05rem;
+  }
+  .video-pie p {
+    color: #b9b5ac;
+    font-size: .85rem;
+  }
+  /* En rotación: reproductor con la portada, y debajo el tema */
+  .rotaciones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .rotaciones .rotacion {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    border: 2px solid var(--hueso);
+    background: #121212;
+    box-shadow: 5px 5px 0 var(--rojo);
+  }
+  .rotacion-portada {
+    position: relative;
+    aspect-ratio: 1;
+    min-height: 0;
+    background: var(--tinta-fotocopia);
+    border-bottom: 2px solid var(--hueso);
+    overflow: hidden;
+  }
+  .rotacion-portada.sonando {
+    aspect-ratio: 16 / 9;
+  }
+  .rotacion .rotacion-portada img,
+  .tema-play,
+  .rotacion-portada iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .rotacion .rotacion-portada img {
+    object-fit: cover;
+    color: transparent;
+  }
+  .tema-play {
+    padding: 0;
+    background: #000;
+    display: block;
+    cursor: pointer;
+  }
+  .tema-play img {
+    transition: filter .15s;
+  }
+  .tema-play:is(:hover, :focus-visible) img {
+    filter: brightness(.7);
+  }
+  .rotacion-portada.portada-vacia {
+    display: grid;
+    place-items: center;
+    background: url("../../assets/decoracion/fotocopia.webp") center/260px, #151515;
+  }
+  .rotacion-texto {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 14px 16px 16px;
+  }
+  .rotacion-texto .meta {
+    color: var(--acido);
+  }
+  .rotacion-texto h3 {
+    margin: 4px 0 2px;
+    font: italic 900 clamp(1.15rem, 1.6vw, 1.5rem)/1.1 var(--display);
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .rotacion-banda {
+    color: #e8e5de;
+    font-weight: 700;
+  }
+  .plataformas {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .plataformas a.plataforma {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 3px 9px;
+    border: 1px solid var(--hueso);
+    color: var(--hueso);
+    font: 700 .72rem/1 var(--mono, monospace);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-decoration: none;
+    background: var(--tinta-fotocopia);
+  }
+  .plataformas a.plataforma:is(:hover, :focus-visible) {
+    background: var(--acido);
+    border-color: var(--acido);
+    color: #000;
+  }
+  .rotacion-texto .acciones {
+    margin-top: auto;
+    padding-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  @media (max-width: 1000px) {
+    .rotaciones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .rotaciones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .transmisiones-lista li {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+  /* Texto que hay que leer: nunca bajo 13 px */
+  .plataforma {
+    font-size: .8125rem !important;
+  }
+
+  /* ---- Capa PS2: juego ---- */
+  .rotacion-texto h3,
+  .video-pie h3 {
+    text-shadow: -1.5px 0 rgba(47, 243, 255, .65), 1.5px 0 rgba(255, 47, 208, .65);
+  }
+  .video-portada:is(:hover, :focus-visible) img {
+    filter: url(#posterizar-ps2);
+  }
+  /* Nombres largos sin espacios (como el del demo) pueden cortarse en varias líneas */
+  .pantalla-fm h3 {
+    margin: 9px 0 15px;
+    color: #fff0dc;
+    overflow-wrap: anywhere;
+    padding-right: 84px;
+  }
+  @media (max-width: 760px) {
+    .pantalla-fm h3 {
+      padding-right: 60px;
+    }
+  }
+
+  /* ---- Pantallas angostas ---- */
+  @media (hover: none) {
+    .video-portada:is(:hover, :focus-visible) img {
+      filter: none;
+    }
+  }
+  @media (max-width: 760px) {
+    /* ------------------------------------------------------------------------
+       Warén FM: menos alto en lo que aún está vacío
+       ------------------------------------------------------------------------ */
+    .rotacion-texto {
+      padding: 10px 10px 12px;
+    }
+    .rotacion-texto h3 {
+      font-size: 1.05rem;
+    }
+    .rotacion-banda {
+      font-size: .85rem;
+    }
+    .plataformas a.plataforma {
+      min-height: 36px;
+      padding: 4px 8px;
+      font-size: .68rem;
+    }
+    .cortes button {
+      min-height: 44px;
+    }
+    .rotacion-texto .acciones a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+    }
+  }
+}
