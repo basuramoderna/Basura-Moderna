@@ -1,4 +1,4 @@
-# Basura Moderna — versión 8.2
+# Basura Moderna — versión 8.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -222,7 +222,7 @@ Hasta 760 px la barra de sistema queda pegada arriba (BM//OS, hora y una lupa qu
 
 - El dominio se compró en **NIC Chile** (nic.cl) el 14-12-2026 y está pagado **hasta el 14-12-2028**. Antes de esa fecha hay que renovarlo en nic.cl (llega un aviso al correo del titular): si vence, se puede perder.
 - El DNS está en **Cloudflare** (plan gratis), con los servidores `jonah.ns.cloudflare.com` y `mira.ns.cloudflare.com` anotados en NIC Chile. Registros: cuatro **A** para `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) y un **CNAME** `www` → `basuramoderna.github.io`, todos en **DNS only** (nube gris): Cloudflare solo dice dónde está el sitio y no ve las visitas. No los pasen a «Proxied» (nube naranja), aunque Cloudflare lo sugiera.
-- En GitHub: **Settings → Pages → Custom domain** = `basuramoderna.cl`, con **Enforce HTTPS** marcado. El archivo `CNAME` del repositorio guarda ese dato; no lo borren.
+- En GitHub: **Settings → Pages → Custom domain** = `basuramoderna.cl`, con **Enforce HTTPS** marcado. GitHub guarda ese dato en el archivo `CNAME` del repositorio; no lo borren.
 - La dirección vieja (basuramoderna.github.io/Basura-Moderna) redirige sola a la nueva.
 
 ## Fuentes y licencias
@@ -267,6 +267,12 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 - **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
 - **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
 - **Sin señal:** si se cae internet mientras se navega, aparece un minijuego de la rata saltando bolsas de basura (espacio, flecha arriba o tocar la pantalla). No descarga nada.
+
+## Cambios respecto a la 8.2
+
+- **Dominio propio:** el sitio pasa a `https://basuramoderna.cl/`. Las páginas para compartir, el calendario y la hoja de impresión usan la dirección nueva, y se quitó la marca que le pedía a Google no indexar el sitio.
+- **Pistas de logros** escritas por Noctan (las 48).
+- **Planilla de artistas:** la pestaña «Artistas» de la planilla tiene una columna por red y una pestaña de instrucciones; `herramientas/importar_artistas.py` la pasa al sitio. La pestaña «Logros» lista las medallas con su requisito, frase y pista.
 
 ## Cambios respecto a la 8.1
 
