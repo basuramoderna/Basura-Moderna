@@ -100,7 +100,7 @@
     font: 700 .82rem/1.4 var(--mono);
     white-space: nowrap;
   }
-  @media(max-width:760px) {
+  @media(max-width: 760px) {
     :root {
       --margen: clamp(18px,5vw,36px);
     }
@@ -127,7 +127,7 @@
     margin: 1rem 0;
     font: 700 .91rem/1.25 var(--mono);
   }
-  @media (max-width: 620px) {
+  @media (max-width: 520px) {
     :root {
       --alto-banner: 19rem;
     }
@@ -214,7 +214,7 @@
     outline: 3px solid var(--acido);
     outline-offset: 3px;
   }
-  @media (min-width: 621px) {
+  @media (min-width: 521px) {
     :root {
       --alto-banner: clamp(520px, 72vh, 720px);
     }

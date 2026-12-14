@@ -83,17 +83,17 @@
     font: italic 900 clamp(1.8rem,4vw,4.5rem)/.94 var(--display);
     letter-spacing: -.06em;
   }
-  @media(max-width:950px) {
+  @media(max-width: 1000px) {
     .muro {
       gap: 16px;
     }
   }
-  @media(max-width:760px) {
+  @media(max-width: 760px) {
     .muro {
       grid-template-columns: repeat(2,minmax(0,1fr));
     }
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .muro-historia {
       width: min(90%,330px);
       height: 174px;
@@ -126,7 +126,7 @@
     inset: 19% 9% 44%;
     background: radial-gradient(circle, #191817 0 18%, transparent 20%) center / 33.333% 100% repeat-x;
   }
-  @media (min-width: 951px) {
+  @media (min-width: 1001px) {
     .muro {
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 24px 16px;
@@ -531,7 +531,7 @@
     margin: 0;
     font: 700 .86rem var(--mono);
   }
-  @media (max-width: 960px) {
+  @media (max-width: 1000px) {
     .circuito-cuerpo {
       grid-template-columns: 1fr;
     }
@@ -677,7 +677,7 @@
   .creditos-region .nombre-cartel {
     text-transform: none;
   }
-  @media (max-width: 620px) {
+  @media (max-width: 520px) {
     .cartel-festival::before,
     .cartel-festival::after {
       width: 84px;

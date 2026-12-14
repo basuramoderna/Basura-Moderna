@@ -41,7 +41,7 @@
   .pie nav a {
     color: var(--hueso);
   }
-  @media(max-width:760px) {
+  @media(max-width: 760px) {
     .pie-interior {
       flex-wrap: wrap;
       gap: 18px;
@@ -50,7 +50,7 @@
       gap: 15px;
     }
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .pie-interior {
       display: grid;
       grid-template-columns: max-content minmax(0,1fr);
@@ -94,7 +94,7 @@
   .contacto-enlace:is(:hover,:focus-visible) strong {
     color: var(--rojo);
   }
-  @media (max-width: 620px) {
+  @media (max-width: 520px) {
     .contacto-enlaces {
       grid-template-columns: 1fr;
       gap: .65rem;

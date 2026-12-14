@@ -375,7 +375,7 @@
     object-fit: contain;
     transform: rotate(-9deg);
   }
-  @media(min-width:1550px) {
+  @media(min-width: 1550px) {
     .portada-interior {
       min-height: 515px;
     }
@@ -383,7 +383,7 @@
       max-width: 680px;
     }
   }
-  @media(max-width:760px) {
+  @media(max-width: 760px) {
     .portada-interior {
       grid-template-columns: 1.07fr .93fr;
       gap: 0;
@@ -423,7 +423,7 @@
       height: 190px;
     }
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .titulo-logo {
       max-width: 470px;
       margin: 16px 0 13px;
@@ -587,7 +587,7 @@
     border-block: 4px double #34312b;
     background: repeating-linear-gradient(-40deg,transparent 0 3px,#35322b 3px 4px);
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .portada-interior {
       grid-template-columns: 1fr;
       padding-block: 24px 12px;
@@ -688,7 +688,7 @@
     font-style: italic;
     letter-spacing: -.075em;
   }
-  @media (max-width: 620px) {
+  @media (max-width: 520px) {
     .nombre-banner {
       align-self: center;
     }
@@ -782,7 +782,7 @@
       width: 170px;
     }
   }
-  @media (min-width: 621px) {
+  @media (min-width: 521px) {
     .cab-seccion .titulo-marca .recortes-banner {
       font-size: clamp(2.6rem, 5.6vw, 5rem);
     }
@@ -967,7 +967,7 @@
       display: none;
     }
   }
-  @media (min-width: 621px) {
+  @media (min-width: 521px) {
     .banner-arte .plancha {
       inset: 2% 1%;
     }
@@ -977,7 +977,7 @@
     font-size: 54px;
     color: #3c3a36;
   }
-  @media (max-width: 620px) {
+  @media (max-width: 520px) {
     /* En el celular el banner crece con su texto, para que no se corte */
     .cab-seccion {
       height: auto;
@@ -1009,7 +1009,7 @@
   .banner-anio:has(.plegar-anio) {
     margin-top: 1.4rem;
   }
-  @media (min-width: 621px) {
+  @media (min-width: 521px) {
     /* Banners de sección con la misma proporción que la portada: nombre grande a la izquierda */
     .interior-cab {
       gap: 1.1rem clamp(24px, 4vw, 70px);

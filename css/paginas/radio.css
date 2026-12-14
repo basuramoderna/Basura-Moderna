@@ -89,14 +89,14 @@
     background: #131313;
     clip-path: polygon(0 0,100% 50%,0 100%);
   }
-  @media(max-width:950px) {
+  @media(max-width: 1000px) {
     .rotacion {
       grid-template-columns: 75px 1fr;
       padding: 10px;
       gap: 11px;
     }
   }
-  @media(max-width:760px) {
+  @media(max-width: 760px) {
     .rotaciones {
       grid-template-columns: 1fr;
     }
@@ -105,7 +105,7 @@
       border-top: 1px solid var(--borde);
     }
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .video-simbolo {
       width: 46px;
     }
@@ -357,7 +357,7 @@
   .tele-canal[aria-pressed="true"] :is(.tele-canal-numero, small) {
     color: var(--tinta-fotocopia);
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1000px) {
     .tele {
       grid-template-columns: 1fr;
     }

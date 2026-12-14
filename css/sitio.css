@@ -7,7 +7,9 @@
    Las capas estéticas (punk = contenido, Y2K = herramientas, PS2 = juego)
    van como secciones rotuladas dentro de cada archivo de componente, cada
    una con sus media queries al lado. Cortes de pantalla: 1000 px (tablet),
-   760 px (celular), 520 px y 365 px (celulares chicos).
+   760 px (celular), 520 px y 365 px (celulares chicos). Excepciones solo de
+   computador, que no se tocaron para no mover su diseño: 1099 px (decoración),
+   1180 px (ventanas anchas) y 1550 px (banner en pantallas grandes).
    ========================================================================== */
 @layer vendor, sitio, estados;
 

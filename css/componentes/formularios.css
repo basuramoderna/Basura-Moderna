@@ -15,12 +15,12 @@
     margin: 0 4px 7px;
     justify-self: start;
   }
-  @media(max-width:760px) {
+  @media(max-width: 760px) {
     .filtros {
       grid-template-columns: 1fr 1fr;
     }
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .filtros {
       padding: 13px;
       gap: 13px 10px;
@@ -53,7 +53,7 @@
   .filtros-cartel {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  @media (max-width: 620px) {
+  @media (max-width: 520px) {
     .filtros-cartel {
       grid-template-columns: 1fr;
     }

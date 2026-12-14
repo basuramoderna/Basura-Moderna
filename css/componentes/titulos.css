@@ -38,13 +38,13 @@
   .seccion.labor {
     padding-top: 35px;
   }
-  @media(max-width:760px) {
+  @media(max-width: 760px) {
     .titular {
       gap: 16px;
       margin-bottom: 18px;
     }
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .bajada {
       max-width: 44ch;
     }

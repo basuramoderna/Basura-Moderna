@@ -109,7 +109,7 @@
     animation: pulso .85s ease-in-out infinite alternate;
     animation-delay: var(--fase);
   }
-  @media(max-width:760px) {
+  @media(max-width: 760px) {
     .equipo {
       grid-template-columns: 1fr;
     }
@@ -118,7 +118,7 @@
       gap: 22px;
     }
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .labor,
     .detalle-evento {
       grid-template-columns: 1fr;
@@ -155,7 +155,7 @@
   .credito-afiche strong {
     margin-right: auto;
   }
-  @media(max-width:560px) {
+  @media(max-width: 520px) {
     .columna-afiche {
       max-width: 370px;
       margin: auto;

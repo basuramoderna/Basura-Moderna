@@ -21,7 +21,7 @@
     --rojo-sombra: #5a0d0a;       /* bordes y sombras de lo rojo */
 
     /* Colores de la capa PS2 / Y2K */
-    --acido: #c6ff1a;
+    --acido: var(--acido);
     --magenta: #ff2fd0;
     --cian: #2ff3ff;
     --amarillo: #ffe14a;

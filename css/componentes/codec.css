@@ -50,7 +50,7 @@
     animation: codec-habla .5s steps(2) infinite;
   }
   .codec-retrato figcaption {
-    color: #c6ff1a;
+    color: var(--acido);
     font: 16px/1.2 var(--letra-sistema);
     text-align: center;
   }
@@ -69,7 +69,7 @@
     font-size: 16px;
   }
   .codec-frecuencia {
-    color: #c6ff1a;
+    color: var(--acido);
     font-size: 48px;
     line-height: 1;
     text-shadow: 0 0 8px rgba(198, 255, 26, .6);
@@ -103,7 +103,7 @@
   }
   .codec-quien {
     margin: 0 0 .4rem;
-    color: #c6ff1a;
+    color: var(--acido);
     font: 16px/1.2 var(--letra-sistema);
   }
   .codec-texto {
