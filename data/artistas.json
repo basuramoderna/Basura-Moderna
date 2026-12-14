@@ -117,6 +117,16 @@
       "nombre": "Aureola Incoherente",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/aureola.incoherente/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/1IFQ4iBt2IAlheQiHCrpR6?si=4B0NrCo7Qja4KUupBpvsfg"
+        }
+      ],
       "id": "aureola-incoherente"
     },
     {
