@@ -1,4 +1,4 @@
-# Basura Moderna — versión 8.2
+# Basura Moderna — versión 8.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -15,7 +15,7 @@ Desde la 3.1 el contenido vive en archivos de datos (`data/`). Los navegadores n
 1. Sube los cambios al repositorio (rama `main`).
 2. En GitHub, entra al repositorio → **Settings → Pages**.
 3. En **Source** elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`, y guarda.
-4. En uno o dos minutos el sitio queda en `https://basuramoderna.github.io/Basura-Moderna/`.
+4. En uno o dos minutos el sitio queda en `https://basuramoderna.cl/` (antes `basuramoderna.github.io/Basura-Moderna/`, que ahora redirige ahí).
 
 Cada cambio que se guarda en `main` (desde VS Code o desde el panel) se publica solo, en aproximadamente un minuto.
 
@@ -47,7 +47,7 @@ Cada guardado queda registrado en el historial de GitHub y se puede deshacer. Si
 Entra a [app.pagescms.org](https://app.pagescms.org) con la cuenta de GitHub del colectivo y elige el sitio. A la izquierda están las seis partes, en el orden del menú del sitio:
 
 1. **Tocatas**: la cartelera y el archivo. Para sumar una fecha, abre «Tocatas», baja hasta el final de la lista y aprieta **Add an entry**. Lo obligatorio es nombre, fecha, sala y ciudad; todo lo demás se puede llenar después. Cada banda del cartel tiene ficha sola.
-2. **Artistas**: solo para completar fichas (ciudad, redes, discos). El nombre tiene que estar escrito igual que en los carteles.
+2. **Artistas**: solo para completar fichas (ciudad, redes, discos). El nombre tiene que estar escrito igual que en los carteles. Para trabajar entre varias personas a la vez es mejor la planilla de Google («Archivo de tocatas Basura Moderna», pestaña «Artistas», con su pestaña de instrucciones «Cómo llenar Artistas»): se descarga como CSV y `python3 herramientas/importar_artistas.py Artistas.csv` la pasa a `data/artistas.json`. Mientras se trabaja en la planilla, no editen artistas en el panel.
 3. **Salas del mapa**: los locales y su ubicación. La sala tiene que llamarse igual que en las tocatas.
 4. **Radio**: el reproductor, las transmisiones, Warén XM, En rotación, la Videoteca y La cabina.
 5. **Editorial**: Sobre Laucha, Habla Basura y el muestrario.
@@ -89,7 +89,7 @@ En tu computador: `python3 herramientas/construir.py --sin-red` (sin internet ha
 
 ## Cartelera suscribible
 
-`https://basuramoderna.github.io/Basura-Moderna/cartelera.ics` se puede **suscribir** (no importar) desde Google Calendar («Otros calendarios → Desde URL»), Apple Calendar u Outlook. Así las fechas nuevas aparecen solas en el calendario de cada persona.
+`https://basuramoderna.cl/cartelera.ics` se puede **suscribir** (no importar) desde Google Calendar («Otros calendarios → Desde URL»), Apple Calendar u Outlook. Así las fechas nuevas aparecen solas en el calendario de cada persona.
 
 ## Frecuencias impresas
 
@@ -218,14 +218,12 @@ Los carruseles de fotos se detienen al pasar el mouse por encima; en el celular,
 
 Hasta 760 px la barra de sistema queda pegada arriba (BM//OS, hora y una lupa que abre el buscador), el menú baja al borde inferior en cuatro casilleros y la barra de anclas aparece bajo la barra de sistema con nombres cortos (MAPA · ARCHIVO · ARTISTAS). El archivo abre solo el año en curso. Entre 761 y 1000 px el buscador sube a una fila propia en la barra de sistema.
 
-## Cuando estrenen dominio propio
+## Dominio propio: basuramoderna.cl
 
-1. Compren el dominio (por ejemplo en nic.cl) y en **Settings → Pages → Custom domain** escriban `basuramoderna.cl`. GitHub crea el archivo `CNAME`.
-2. Configuren el DNS del dominio según la guía de GitHub Pages y activen **Enforce HTTPS**.
-3. Borren la línea `<meta name="robots" content="noindex">` de cada `.html`. Está ahí para que Google no indexe la dirección provisional.
-4. Cambien `https://basuramoderna.github.io/Basura-Moderna/` por `https://basuramoderna.cl/` en las etiquetas `og:image` de cada `.html`.
-
-El panel sigue funcionando igual con dominio propio, porque edita el repositorio y no la dirección.
+- El dominio se compró en **NIC Chile** (nic.cl) el 14-12-2026 y está pagado **hasta el 14-12-2028**. Antes de esa fecha hay que renovarlo en nic.cl (llega un aviso al correo del titular): si vence, se puede perder.
+- El DNS está en **Cloudflare** (plan gratis), con los servidores `jonah.ns.cloudflare.com` y `mira.ns.cloudflare.com` anotados en NIC Chile. Registros: cuatro **A** para `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) y un **CNAME** `www` → `basuramoderna.github.io`, todos en **DNS only** (nube gris): Cloudflare solo dice dónde está el sitio y no ve las visitas. No los pasen a «Proxied» (nube naranja), aunque Cloudflare lo sugiera.
+- En GitHub: **Settings → Pages → Custom domain** = `basuramoderna.cl`, con **Enforce HTTPS** marcado. GitHub guarda ese dato en el archivo `CNAME` del repositorio; no lo borren.
+- La dirección vieja (basuramoderna.github.io/Basura-Moderna) redirige sola a la nueva.
 
 ## Fuentes y licencias
 
@@ -269,6 +267,12 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 - **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
 - **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
 - **Sin señal:** si se cae internet mientras se navega, aparece un minijuego de la rata saltando bolsas de basura (espacio, flecha arriba o tocar la pantalla). No descarga nada.
+
+## Cambios respecto a la 8.2
+
+- **Dominio propio:** el sitio pasa a `https://basuramoderna.cl/`. Las páginas para compartir, el calendario y la hoja de impresión usan la dirección nueva, y se quitó la marca que le pedía a Google no indexar el sitio.
+- **Pistas de logros** escritas por Noctan (las 48).
+- **Planilla de artistas:** la pestaña «Artistas» de la planilla tiene una columna por red y una pestaña de instrucciones; `herramientas/importar_artistas.py` la pasa al sitio. La pestaña «Logros» lista las medallas con su requisito, frase y pista.
 
 ## Cambios respecto a la 8.1
 

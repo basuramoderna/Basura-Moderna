@@ -140,7 +140,7 @@
     }
     /* Pie de la hoja: de dónde salió */
     .ficha::after {
-      content: "Archivo de Basura Moderna · basuramoderna.github.io/Basura-Moderna";
+      content: "Archivo de Basura Moderna · basuramoderna.cl";
       display: block;
       margin-top: 8mm;
       padding-top: 3mm;
