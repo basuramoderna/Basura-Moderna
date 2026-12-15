@@ -1,4 +1,4 @@
-# Basura Moderna — versión 8.3
+# Basura Moderna — versión 8.4
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -267,6 +267,11 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 - **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
 - **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
 - **Sin señal:** si se cae internet mientras se navega, aparece un minijuego de la rata saltando bolsas de basura (espacio, flecha arriba o tocar la pantalla). No descarga nada.
+
+## Cambios respecto a la 8.3
+
+- **Fichas de artistas desde la planilla:** se importaron las fichas llenadas en la pestaña «Artistas» (109 de 202 con cambios: redes, ciudad, discografía, alias). Dos artistas cambiaron de nombre (El Último Juan → Jota Ampuero, Transparente → Catalina Almendra); el nombre anterior quedó como alias, así siguen ligados a sus tocatas.
+- **Importador más tolerante:** `importar_artistas.py` acepta «;» con o sin espacios, discos separados por « : » y discos escritos sin los dos puntos antes del enlace.
 
 ## Cambios respecto a la 8.2
 

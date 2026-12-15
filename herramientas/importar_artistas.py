@@ -25,7 +25,7 @@ REDES = ["Instagram", "Spotify", "Bandcamp", "SoundCloud", "YouTube"]
 
 
 def partes(texto):
-    return [p.strip() for p in re.split(r"\s;\s|\n", texto or "") if p.strip()]
+    return [p.strip() for p in re.split(r"\s*;\s*|\n", texto or "") if p.strip()]
 
 
 def otras_redes(texto):
@@ -40,8 +40,11 @@ def otras_redes(texto):
 
 def discos(texto):
     lista = []
-    for p in partes(texto):
-        m = re.match(r"^(?P<titulo>.*?)(?:\s*\((?P<anio>\d{4})\))?\s*(?::\s*(?P<url>https?://\S+))?$", p)
+    # Tolera "Disco (2024): url : Otro (2025): url" (dos puntos en vez de
+    # punto y coma) y "Disco (2024) url" (sin los dos puntos).
+    trozos = [t for p in partes(texto) for t in re.split(r"(?<=\S)\s+:\s+(?!//)", p) if t.strip()]
+    for p in trozos:
+        m = re.match(r"^(?P<titulo>.*?)(?:\s*\((?P<anio>\d{4})\))?\s*(?::?\s*(?P<url>https?://\S+))?$", p.strip())
         disco = {"titulo": m["titulo"].strip()}
         if m["anio"]:
             disco["anio"] = m["anio"]
