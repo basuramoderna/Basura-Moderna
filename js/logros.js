@@ -87,12 +87,12 @@
     // 8.5: logros nuevos de Noctan (planilla «Logros»)
     { id: "guardar", nivel: 2, nombre: "CTRL + S", como: "Guarda tu memory card en un archivo .sav.", texto: "En caso de accidentes.", pista: "Asegúrate de que no se te vayan a perder.", forma: "copia", color: "cromo", icono: "S" },
     { id: "bestia", nivel: 2, nombre: "LA MARCA DE LA BESTIA", como: "Busca 666 en el buscador y hazle clic.", texto: "La rata es un ángel caído.", pista: "Algo satánico en el buscador.", forma: "diablo", color: "rojo", icono: "6" },
-    { id: "offline", nivel: 2, nombre: "NOOB", como: "Consigue 100 puntos o más en el minijuego.", texto: "Vibe-coded BasuraSlop.", pista: "Apaga el internet y saca 100 puntos.", forma: "pantalla", color: "acido", icono: "100" },
+    { id: "offline", nivel: 2, nombre: "NOOB", como: "Consigue 30 puntos o más en el minijuego.", texto: "Vibe-coded BasuraSlop.", pista: "Apaga el internet y saca 30 puntos.", forma: "pantalla", color: "acido", icono: "30" },
     { id: "konami", nivel: 2, nombre: "CÓDIGO RATAMI", como: "↑ ↑ ↓ ↓ ← → ← → B A", texto: "Por supuesto que sí.", pista: "El código Konami.", forma: "estrella", color: "magenta", icono: "BA" },
     { id: "aplastar", nivel: 1, nombre: "NOOOOOO", como: "Aplasta una ratita.", texto: "¡LLAMEN A UNA AMBULANCIA!!!!!!", pista: "Apaga la llama de una vida inocente.", forma: "rata", color: "rojo", icono: "x1" },
     { id: "error", nivel: 3, nombre: "PARTIDA CORRUPTA", como: "Llega a una página rota.", texto: "01000011 01001000 01010101 01010000 01000001 01001100 01001111", pista: "Hay páginas que simplemente no existen.", forma: "hex", color: "cromo", icono: "404" },
     { id: "pedido", nivel: 2, nombre: "LOGRO AL DENTE", como: "Pídele un logro al buscador.", texto: "¿Para servir o llevar?", pista: "Solo tienes que pedirlo.", forma: "globo", color: "oro", icono: "?" },
-    { id: "offline2", nivel: 3, nombre: "PRO", como: "Consigue 300 puntos o más en el minijuego.", texto: "Official Basura Moment #37", pista: "Triplica tu puntaje.", forma: "pantalla", color: "oro", icono: "300" },
+    { id: "offline2", nivel: 3, nombre: "PRO", como: "Consigue 100 puntos o más en el minijuego.", texto: "Official Basura Moment #37", pista: "Un puntaje de tres dígitos.", forma: "pantalla", color: "oro", icono: "100" },
     { id: "dj", nivel: 1, nombre: "DJ T.H.C", como: "Llama al DJ.", texto: "¡TOLOZA HOMO CHAN SINTONIZANDO EN VIVO!!!", pista: "Él te espera en su cabina.", forma: "casete", color: "cian", icono: "DJ" },
     { id: "zapping", nivel: 1, nombre: "ZAPPING", como: "Haz clic en «Tocata aleatoria» 5 veces.", texto: "Podría hacer esto todo el día.", pista: "Revisa 5 tocatas, pero yo elijo cuáles.", forma: "pantalla", color: "cian", icono: "CH" },
     { id: "impaciente", nivel: 1, nombre: "IMPACIENTE", como: "Sáltate la pantalla de arranque.", texto: "Ey, ey, más despacio, cerebrito.", pista: "No esperes ni un segundo para entrar.", forma: "rayo", color: "acido", icono: ">>" },
@@ -121,6 +121,19 @@
   let estado = VACIO();
   try { estado = { ...estado, ...JSON.parse(localStorage.getItem(CLAVE) || "{}") }; } catch {}
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {} };
+  // 8.6: en la 8.5, NOOB, PRO y HACKER se daban con el puntaje del corredor viejo (otros puntos).
+  // Una sola vez: se quitan si no se ganaron jugando las salas (y el platino, si dependía de PRO).
+  if (!estado.revisionSinSenal) {
+    const salas = Math.max(0, ...(estado.salasSinSenal || []).map(Number).filter(Number.isFinite));
+    for (const [id, meta] of [["offline", 30], ["offline2", 100], ["secreto6", 666]]) {
+      if (estado.logros[id] && salas < meta) {
+        delete estado.logros[id];
+        if (id === "offline2") delete estado.logros.platino;
+      }
+    }
+    estado.revisionSinSenal = 1;
+    guardar();
+  }
   const agregarA = (lista, valor) => {
     estado[lista] = Array.isArray(estado[lista]) ? estado[lista] : [];
     if (!estado[lista].includes(valor)) { estado[lista].push(valor); guardar(); }
@@ -300,7 +313,7 @@
     if (!e.detail?.lista) return;
     agregarA(e.detail.lista, e.detail.valor);
     if (e.detail.lista === "frecuencias") revisarFrecuencias();
-    if (e.detail.lista === "sinSenal") revisarSinSenal();
+    if (e.detail.lista === "salasSinSenal") revisarSinSenal();
   });
   // ARG / TENEMOS QUE IR MÁS PROFUNDO: frecuencias impresas encontradas (son 6, ver herramientas/frecuencias.mjs).
   function revisarFrecuencias() {
@@ -308,11 +321,12 @@
     if (encontradas >= 1) desbloquear("secreto1");
     if (encontradas >= 6) desbloquear("secreto2");
   }
-  // NOOB / PRO / HACKER: mejor puntaje de Sin señal (js/juegos.js).
+  // NOOB / PRO / HACKER: mejor puntaje de Sin señal en salas (js/juegos.js).
+  // La lista «sinSenal» es del corredor de antes de la 8.5, con otros puntos: no cuenta.
   function revisarSinSenal() {
-    const mejor = Math.max(0, ...(estado.sinSenal || []).map(Number).filter(Number.isFinite));
-    if (mejor >= 100) desbloquear("offline");
-    if (mejor >= 300) desbloquear("offline2");
+    const mejor = Math.max(0, ...(estado.salasSinSenal || []).map(Number).filter(Number.isFinite));
+    if (mejor >= 30) desbloquear("offline");
+    if (mejor >= 100) desbloquear("offline2");
     if (mejor >= 666) desbloquear("secreto6");
   }
 

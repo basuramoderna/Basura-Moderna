@@ -4,7 +4,8 @@
 // minijuego al estilo The Binding of Isaac: la rata limpia salas del basural, una tras
 // otra. Cada sala limpia vale 1 punto y cada 10 salas hay un jefe. Funciona sin
 // conexión porque no descarga nada: todo se dibuja con código. El mejor puntaje se
-// anota en la memory card (lista «sinSenal»), para los logros de puntaje.
+// anota en la memory card (lista «salasSinSenal»), para los logros de puntaje. La lista vieja
+// «sinSenal» era del corredor de antes de la 8.5 (otros puntos) y ya no se usa.
 //
 // Controles: WASD para moverse y flechas para disparar. En pantallas táctiles, arrastrar
 // en la mitad izquierda mueve y en la mitad derecha dispara. Escape cierra.
@@ -28,7 +29,7 @@
   const CENTRO = W / 2;
   const PASO = 1000 / 60;
   // Dificultad: sube cada 10 salas, rápido hasta la sala 100 y después lento hasta la 400.
-  // Pensado para que 100 puntos cueste, 300 sea difícil y 666 sea ridículo.
+  // Logros: NOOB a los 30 puntos, PRO a los 100 y HACKER (secreto) a los 666.
   const multiplicador = sala => {
     const ciclo = Math.floor((sala - 1) / 10);
     return ciclo <= 10 ? 1 + ciclo * .07 : Math.min(2.3, 1.7 + (ciclo - 10) * .02);
@@ -49,7 +50,7 @@
 
   function mejorGuardado() {
     try {
-      const lista = JSON.parse(localStorage.getItem("bm-logros") || "{}").sinSenal;
+      const lista = JSON.parse(localStorage.getItem("bm-logros") || "{}").salasSinSenal;
       return Array.isArray(lista) ? Math.max(0, ...lista.map(Number).filter(Number.isFinite)) : 0;
     } catch { return 0; }
   }
@@ -282,7 +283,7 @@
       fase = "muerta";
       esperaMuerte = 40;
       mejor = Math.max(mejor, puntos);
-      document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "sinSenal", valor: mejor } }));
+      document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "salasSinSenal", valor: mejor } }));
       aviso.textContent = "Perdiste en la sala " + sala + " con " + puntos + (puntos === 1 ? " punto" : " puntos") + ". Toca la pantalla o aprieta una tecla para volver a jugar.";
       actualizarMarcador();
     }
@@ -290,9 +291,9 @@
       limpia = true;
       puntos = sala;
       // NOOB, PRO y HACKER se dan en el momento, sin esperar a perder.
-      if ([100, 300, 666].includes(puntos)) {
+      if ([30, 100, 666].includes(puntos)) {
         mejor = Math.max(mejor, puntos);
-        document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "sinSenal", valor: puntos } }));
+        document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "salasSinSenal", valor: puntos } }));
       }
       if (jefe) {
         const [texto, aplicar] = MEJORAS[(sala / 10 - 1) % MEJORAS.length];
@@ -575,7 +576,7 @@
       cancelAnimationFrame(pedido);
       if (fase === "jugando" && puntos > mejor) {
         mejor = puntos;
-        document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "sinSenal", valor: mejor } }));
+        document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "salasSinSenal", valor: mejor } }));
       }
       ventana.remove();
       ventana = null;

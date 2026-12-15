@@ -1,4 +1,4 @@
-# Basura Moderna — versión 8.5
+# Basura Moderna — versión 8.6
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -270,6 +270,11 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 - **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
 - **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
 - **Sin señal:** si se cae internet mientras se navega, aparece un minijuego al estilo The Binding of Isaac: la rata limpia salas del basural. Cada sala limpia vale 1 punto y cada 10 salas hay un jefe (Bolsa Madre, El Camión y Rata Rey, por turnos); al vencerlo, la rata recupera vida y gana una mejora. WASD para moverse y flechas para disparar; en pantalla táctil, arrastrar a la izquierda mueve y a la derecha dispara. La dificultad sube cada 10 salas hasta la 400. El mejor puntaje queda en la memory card (lista `sinSenal`). Solo se abre sin internet y no descarga nada. Para probarlo: modo avión, o en las herramientas del navegador, Red → Sin conexión.
+
+## Cambios respecto a la 8.5
+
+- **Metas de Sin señal:** NOOB con 30 puntos, PRO con 100 y HACKER (secreto) sigue con 666.
+- **Sin señal:** NOOB, PRO y HACKER ya no se dan con el puntaje del corredor viejo (que contaba otros puntos). El juego anota sus salas en la lista `salasSinSenal`; a quien los recibió por error se le quitan una sola vez.
 
 ## Cambios respecto a la 8.4
 
