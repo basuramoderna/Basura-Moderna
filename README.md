@@ -1,13 +1,16 @@
-# BASURAMODERNA.CL VERSIÓN 8.6
+# BASURAMODERNA.CL VERSIÓN 8.7
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
 
-### Versión 8.6
+### Versión 8.7
 
 - **README ordenado:** solo el historial de versiones. La guía técnica y del panel pasó a un documento de Google Docs del colectivo, «Documentación del sitio Basura Moderna».
-- **Metas de Sin señal:** NOOB con 30 puntos, PRO con 100 y HACKER (secreto) sigue con 666.
+
+### Versión 8.6
+
+- **Metas de Sin señal:** NOOB con 30 puntos, PRO con 100 y HACKER (secreto) sigue con 666. Pista de PRO: «Un puntaje de tres dígitos.»
 - **Sin señal:** NOOB, PRO y HACKER ya no se dan con el puntaje del corredor viejo (que contaba otros puntos). El juego anota sus salas en la lista `salasSinSenal`; a quien los recibió por error se le quitan una sola vez.
 
 ### Versión 8.5
