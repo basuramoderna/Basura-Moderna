@@ -20,6 +20,13 @@
     --rojo-profundo: #c81e17;     /* ventanas XP y fondos con texto blanco */
     --rojo-sombra: #5a0d0a;       /* bordes y sombras de lo rojo */
 
+    /* Borde de las medallas según su nivel (ver js/logros.js). No se nombra en el sitio. */
+    --nivel-1: #35e05a;
+    --nivel-2: #3a7bff;
+    --nivel-3: #ff2b2b;
+    --nivel-4: #ffd400;
+    --nivel-5: #a944ff;
+
     /* Colores de la capa PS2 / Y2K */
     --acido: #c6ff1a;
     --magenta: #ff2fd0;

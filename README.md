@@ -1,4 +1,4 @@
-# Basura Moderna — versión 8.4
+# Basura Moderna — versión 8.5
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -138,7 +138,7 @@ Cada local es un cuadrito con su sigla que sale hacia un lado del punto exacto. 
 
 - Cada ficha de tocata y de artista tiene un botón **Compartir**. El enlace apunta a `t/<id>.html` o `t/artista-<id>.html`, páginas con vista previa (WhatsApp e Instagram la leen de ahí) que mandan de inmediato a la ficha real. Se generan solas (ver «Construcción automática»).
 - Las próximas fechas tienen **Agregar al calendario** (un `.ics` de esa fecha), y toda la cartelera se puede suscribir (ver «Cartelera suscribible»).
-- **CH ?** (en la búsqueda del archivo y en cada ficha) salta a una tocata al azar.
+- **Al final de cada ficha**, debajo de las fotos: «Tocata anterior», «Tocata aleatoria» y «Tocata siguiente», por orden de fecha. La aleatoria cambia de canal con estática en pantalla completa y muestra su número: la primera tocata del archivo es CH01.
 - La ficha de tocata tiene **hoja de impresión**: al imprimirla sale en blanco y negro, con el afiche grande arriba y los datos abajo, lista para pegar.
 
 ## Editorial Laucha
@@ -233,7 +233,7 @@ Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono
 
 - **Frecuencia modulada:** el reproductor con una demo corta en MP3 (Panel → Warén FM → Audio). El programa completo se descarga desde un enlace externo, como MediaFire: pégalo en **Enlace de descarga del programa completo**. Guarden siempre una copia propia de cada programa.
 - **Transmisiones oficiales:** Panel → Warén FM → Transmisiones oficiales. Título, descripción y enlace de descarga externo.
-- **La cabina** (al final de la página): un codec al estilo Metal Gear, en la ventana `dj_toloza_homo_chan.exe`. Al llamar, DJ Toloza Homo Chan contesta con un saludo, la **pista** de un logro que le falte a quien llama y una despedida (Panel → 4 · Radio → La cabina). El audio de la voz es opcional: todo se entiende sin sonido. Las frecuencias impresas abren aquí su transmisión.
+- **La cabina** (al final de la página): un codec al estilo Metal Gear, en la ventana `dj_toloza_homo_chan.exe`, con el programa «Roedores en vivo» de DJ T.H.C. Sin llamada, el DJ dice una frase de locutor. Al llamar saluda, deja hablar a quien llama y ofrece cinco temas: **Pista** (la única forma de pedir la pista de un logro; quien tiene el platino recibe, en morado, la de un secreto), **Recomendación** (un artista o disco del archivo de artistas), **Personal**, **Consejo** (algo del sitio para probar) y **Anécdota** (la nota de archivo de una tocata). Cada tema termina con un cierre y una despedida. Todas las frases se editan en el panel (4 · Radio → La cabina), una por casilla. El audio de la voz es opcional. Las frecuencias impresas abren aquí su transmisión.
 - **Warén XM** y **Videoteca:** enlaces de YouTube. La página muestra la imagen (copia local) y carga el reproductor de YouTube (sin cookies) solo cuando alguien pulsa ▶. Warén XM tiene siempre, al final del dial, el canal **Estática de protesta** (nombre y texto en el panel).
 - **En rotación:** pega el enlace de la canción en Spotify (aparece el reproductor con la portada) o en YouTube. Si no hay enlace, se ve un recuadro vacío con una nota musical.
 
@@ -260,13 +260,26 @@ La memoria también anota, para logros futuros, cosas que todavía no dan medall
 
 «Lo vi antes de que lo borraran» se consigue mirando un video de **Warén XM** (la estática no cuenta): mientras no haya videos cargados, ese logro y «Dead God» no se pueden conseguir.
 
-Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `como`, `texto` (la frase), `pista`, forma, color e ícono. Las condiciones están más abajo, en el mismo archivo.
+Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `como`, `texto` (la frase), `pista`, `nivel`, forma, color e ícono. Las condiciones están más abajo, en el mismo archivo.
+
+- **Nivel:** cada medalla lleva un aro fino del color de su nivel y el panel las ordena así, sin títulos ni bloques: el color es la única pista. 1 verde, 2 azul, 3 rojo, 4 amarillo (solo «Dead God») y 5 morado (secretos). Los secretos no aparecen en el panel hasta desbloquearlos y no cuentan para el total ni para el platino (como en Cookie Clicker). Los colores están en `css/base/tokens.css` (`--nivel-1` a `--nivel-5`).
+- **Medallas dibujadas:** con `imagen: true`, la medalla es `assets/logros/<id>.webp` y su silueta bloqueada `assets/logros/<id>-bloqueado.webp` (256 × 256, fondo transparente). Las demás se dibujan con forma, color e ícono.
 
 ### Otros juegos
 
 - **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
 - **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
-- **Sin señal:** si se cae internet mientras se navega, aparece un minijuego de la rata saltando bolsas de basura (espacio, flecha arriba o tocar la pantalla). No descarga nada.
+- **Sin señal:** si se cae internet mientras se navega, aparece un minijuego al estilo The Binding of Isaac: la rata limpia salas del basural. Cada sala limpia vale 1 punto y cada 10 salas hay un jefe (Bolsa Madre, El Camión y Rata Rey, por turnos); al vencerlo, la rata recupera vida y gana una mejora. WASD para moverse y flechas para disparar; en pantalla táctil, arrastrar a la izquierda mueve y a la derecha dispara. La dificultad sube cada 10 salas hasta la 400. El mejor puntaje queda en la memory card (lista `sinSenal`). Solo se abre sin internet y no descarga nada. Para probarlo: modo avión, o en las herramientas del navegador, Red → Sin conexión.
+
+## Cambios respecto a la 8.4
+
+- **Medallas nuevas de Noctan** para los 11 primeros logros (de «Donde emana la basura» a «Fan real»), cada una con su silueta bloqueada.
+- **La cabina, de nuevo:** frases de locutor, saludos, conversación y cinco temas (Pista, Recomendación, Personal, Consejo, Anécdota). Las pistas salen del panel de logros: solo las da el DJ.
+- **Panel arreglado:** los formularios de Radio (cortes del programa) y del Mapa (latitud y longitud) no se podían guardar porque esos números tenían decimales; ahora son texto y aceptan decimales.
+- **Logros de la planilla:** 12 logros nuevos (de CTRL + S a OYENTE FRECUENTE; ahora son 60 más los secretos) y 9 secretos (quedan 3 por hacer). RUTA GENOCIDA reemplaza a CONTROL DE PLAGAS: las ratitas vuelven en cada visita y la memoria las suma. Resultados especiales en el buscador («666» y «Quiero un logro»), código Konami en el inicio (o pegado en el buscador), llamadas al DJ sumadas, saltarse la pantalla de arranque, imprimir una ficha y un punto escondido en el mapa. Ortografía revisada.
+- **Fichas:** «CH ?» se reemplaza por «Tocata anterior · Tocata aleatoria · Tocata siguiente» al final de cada ficha.
+- **Sin señal, de nuevo:** el minijuego pasa de corredor a salas al estilo The Binding of Isaac: 1 punto por sala, un jefe cada 10 salas y velocidad pareja en cualquier pantalla.
+- **Logros por nivel:** aro de color en cada medalla (desbloqueada o no) y panel ordenado de verde a amarillo. Sin palabras que lo digan. Lugar preparado para logros secretos (morado), que no se ven ni cuentan hasta conseguirlos.
 
 ## Cambios respecto a la 8.3
 

@@ -751,11 +751,6 @@
     justify-content: space-between;
     gap: 8px 18px;
   }
-  /* «CH ?» al final de la ventana de búsqueda del archivo */
-  .filtros .canal-azar {
-    align-self: end;
-    min-height: 43px;
-  }
   /* Sin JavaScript no hay mapa ni panel: se esconden en vez de quedar vacíos */
   html:not(.js) :is(.circuito-cuerpo, .ciudades-circuito, .ventana-filtros, .cuenta-fila) {
     display: none;

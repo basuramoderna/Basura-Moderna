@@ -65,10 +65,7 @@
     background: #2b5fd9;
   }
 
-  /* ---- «CH ?»: golpe de nieve antes de saltar a una tocata al azar ---- */
-  .canal-azar span {
-    letter-spacing: .04em;
-  }
+  /* ---- «Tocata aleatoria»: golpe de nieve con el número de canal antes de saltar ---- */
   .nieve-zapping {
     position: fixed;
     inset: 0;
@@ -185,11 +182,11 @@
   .sin-senal canvas {
     width: 100%;
     height: auto;
-    aspect-ratio: 3 / 1;
+    aspect-ratio: 17 / 11;
     border: 2px solid var(--tinta-fotocopia);
     background: #f1f0e9;
     image-rendering: pixelated;
-    touch-action: manipulation;
+    touch-action: none;
     cursor: pointer;
   }
   .sin-senal p {

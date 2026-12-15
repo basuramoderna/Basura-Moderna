@@ -152,13 +152,25 @@
     background: none;
     transition: transform .1s;
   }
-  .logro-medalla svg {
+  .logro-medalla :is(svg, img) {
     display: block;
     width: 100%;
     height: 100%;
     overflow: visible;
-    filter: drop-shadow(3px 4px 0 #000);
+    object-fit: contain;
+    filter: var(--aro) drop-shadow(3px 4px 0 #000);
   }
+  /* Aro fino del color del nivel, pegado al contorno de la medalla (dibujo o forma) */
+  :is(.logro, .aviso-medalla) {
+    --aro-color: var(--borde);
+    --aro: drop-shadow(2px 0 0 var(--aro-color)) drop-shadow(-2px 0 0 var(--aro-color))
+      drop-shadow(0 2px 0 var(--aro-color)) drop-shadow(0 -2px 0 var(--aro-color));
+  }
+  :is(.logro, .aviso-medalla).nivel-1 { --aro-color: var(--nivel-1); }
+  :is(.logro, .aviso-medalla).nivel-2 { --aro-color: var(--nivel-2); }
+  :is(.logro, .aviso-medalla).nivel-3 { --aro-color: var(--nivel-3); }
+  :is(.logro, .aviso-medalla).nivel-4 { --aro-color: var(--nivel-4); }
+  :is(.logro, .aviso-medalla).nivel-5 { --aro-color: var(--nivel-5); }
   .logro-medalla text {
     font: 26px "Basura Pixel", monospace;
     fill: var(--negro-profundo);
@@ -170,11 +182,8 @@
     stroke-width: 3;
     stroke-dasharray: 6 5;
   }
-  .logro:not(.hecho) .logro-medalla svg {
-    filter: none;
-  }
-  .logro:not(.hecho) .logro-medalla[aria-expanded="true"] .medalla-silueta {
-    stroke: var(--acido);
+  .logro:not(.hecho) .logro-medalla :is(svg, img) {
+    filter: var(--aro);
   }
   .logro.hecho .logro-medalla:is(:hover, :focus-visible) {
     transform: rotate(-8deg) scale(1.08);
@@ -202,6 +211,7 @@
     font: 900 1rem/1.15 var(--display);
   }
   .logro-info .logro-frase {
+    white-space: pre-line;
     color: var(--amarillo);
     font: italic 900 .88rem/1.35 var(--display);
   }
@@ -216,14 +226,6 @@
   }
   .logro:not(.hecho) .logro-info strong {
     color: #9d9a92;
-  }
-  .logro-info .logro-pista {
-    color: var(--acido);
-    font-size: .85rem;
-    line-height: 1.35;
-  }
-  .logro-info .logro-pista[hidden] {
-    display: none;
   }
   /* Aviso «LOGRO DESBLOQUEADO»: arriba a la derecha, bajo las barras, para no tapar contenido */
   .avisos-logro {
@@ -258,9 +260,13 @@
     width: 54px;
     height: 54px;
   }
-  .aviso-medalla svg {
+  .aviso-medalla :is(svg, img) {
+    display: block;
     width: 100%;
     height: 100%;
+    overflow: visible;
+    object-fit: contain;
+    filter: var(--aro);
   }
   .aviso-medalla text {
     font: 26px "Basura Pixel", monospace;
@@ -279,6 +285,7 @@
     font: 900 1.05rem/1.1 var(--display);
   }
   .aviso-texto small {
+    white-space: pre-line;
     color: #c9c5bd;
     font-size: .78rem;
     line-height: 1.3;

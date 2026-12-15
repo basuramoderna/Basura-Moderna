@@ -410,10 +410,16 @@ content:
           - name: lat
             label: Latitud (el primer número, por ejemplo -33.0447)
             description: En Google Maps, haz clic derecho sobre el local y aprieta los dos números que aparecen arriba para copiarlos. El primero va aquí.
-            type: number
+            type: string
+            pattern:
+              regex: '^$|^-?\d+([.,]\d+)?$'
+              message: Escribe solo el número, por ejemplo -33.0447.
           - name: lng
             label: Longitud (el segundo número, por ejemplo -71.6246)
-            type: number
+            type: string
+            pattern:
+              regex: '^$|^-?\d+([.,]\d+)?$'
+              message: Escribe solo el número, por ejemplo -33.0447.
           - name: direccion
             label: Dirección (opcional)
             type: string
@@ -511,8 +517,11 @@ content:
                 summary: "{fields.segundo} s · {fields.titulo}"
             fields:
               - name: segundo
-                label: Segundo en que empieza (por ejemplo 90 para el minuto 1:30)
-                type: number
+                label: Segundo en que empieza (por ejemplo 90 para el minuto 1:30; se puede con decimales, 2.15)
+                type: string
+                pattern:
+                  regex: '^\d+([.,]\d+)?$'
+                  message: Escribe solo el número de segundos (por ejemplo 90 o 2.15).
               - name: titulo
                 label: Título del corte
                 type: string
@@ -642,19 +651,96 @@ content:
             label: Crédito (opcional)
             type: string
       - name: codec
-        label: La cabina (DJ Toloza Homo Chan)
-        description: Al llamar, el DJ contesta con un saludo, la pista de una medalla que le falte a quien llama y una despedida, elegidos al azar.
+        label: La cabina (DJ T.H.C)
+        description: "Una frase por casilla. El DJ elige una al azar de cada lista. Se puede escribir [[entre corchetes]], como en el resto del sitio."
         type: object
         fields:
           - name: nombre
-            label: Nombre del DJ
+            label: Nombre del DJ (sale bajo su retrato)
             type: string
+          - name: porDefecto
+            label: "1 · Frases de locutor (sin llamada)"
+            description: "Lo que dice el DJ cuando nadie llama. Se elige una al azar cada vez."
+            type: string
+            list: true
           - name: saludos
-            label: Saludos (uno por casilla)
+            label: "2 · Saludos (al apretar «Llamar»)"
+            type: string
+            list: true
+          - name: conversacion
+            label: "3 · Conversación (para que hable quien llama)"
+            description: "Después de esta frase aparecen los temas: Pista, Recomendación, Personal, Consejo y Anécdota."
+            type: string
+            list: true
+          - name: pistaInicio
+            label: "Pista · 1. Entrada"
+            type: string
+            list: true
+          - name: pistaFuente
+            label: "Pista · 2. De dónde sacó la pista"
+            description: "Después viene la pista del logro, entre comillas (se escribe en la planilla de logros)."
+            type: string
+            list: true
+          - name: pistaPlatino
+            label: "Pista con platino · 1. Entrada"
+            description: "Solo para quien ya tiene todos los logros."
+            type: string
+            list: true
+          - name: pistaPlatinoFuente
+            label: "Pista con platino · 2. Cosas raras"
+            type: string
+            list: true
+          - name: pistaPlatinoRaro
+            label: "Pista con platino · 3. El roedor extraño"
+            description: "Después viene la pista de un secreto, en morado."
+            type: string
+            list: true
+          - name: pistaNadaMas
+            label: "Pista con platino · si ya no quedan secretos"
+            type: string
+            list: true
+          - name: recomendacionInicio
+            label: "Recomendación · 1. Entrada"
+            type: string
+            list: true
+          - name: recomendacionPresenta
+            label: "Recomendación · 2. Presentación"
+            description: "Después viene un artista o un disco del archivo de artistas, entre [[corchetes]]."
+            type: string
+            list: true
+          - name: personalInicio
+            label: "Personal · 1. Entrada"
+            type: string
+            list: true
+          - name: personal
+            label: "Personal · 2. El DJ habla de sí mismo o del programa"
+            type: string
+            list: true
+          - name: consejoInicio
+            label: "Consejo · 1. Entrada"
+            type: string
+            list: true
+          - name: consejos
+            label: "Consejo · 2. Algo del sitio para probar o explorar"
+            type: string
+            list: true
+          - name: anecdotaInicio
+            label: "Anécdota · 1. Entrada"
+            description: "Después viene una tocata con nota de archivo y la nota entre comillas."
+            type: string
+            list: true
+          - name: anecdotaReaccion
+            label: "Anécdota · 2. Reacción del DJ"
+            type: string
+            list: true
+          - name: cierres
+            label: "Cierres (se acabó el tiempo)"
+            description: "Van al final de cada tema."
             type: string
             list: true
           - name: despedidas
-            label: Despedidas (una por casilla)
+            label: "Despedidas"
+            description: "La última frase de cada llamada."
             type: string
             list: true
           - name: voz

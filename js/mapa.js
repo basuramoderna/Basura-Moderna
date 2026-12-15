@@ -14,11 +14,13 @@ const fechaCorta = fecha => fechaCL(fecha, { day: "numeric", month: "short", yea
 function localesDelCircuito(tocatas, salas) {
   const locales = new Map();
   for (const sala of salas) {
-    if (typeof sala.lat !== "number" || typeof sala.lng !== "number") continue;
+    // En el panel las coordenadas son texto (admite decimales con punto o coma).
+    const lat = Number(String(sala.lat ?? "").replace(",", ".")), lng = Number(String(sala.lng ?? "").replace(",", "."));
+    if (sala.lat === "" || sala.lng === "" || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
     const clave = sala.lugar || sala.nombre + "|" + sala.ciudad;
     if (!locales.has(clave)) {
       locales.set(clave, { nombre: sala.lugar || sala.nombre, sigla: sala.sigla || sala.nombre.slice(0, 3).toUpperCase(),
-        lat: sala.lat, lng: sala.lng, ciudad: sala.ciudad, zona: zonaDeCiudad(sala.ciudad), direccion: sala.direccion || "",
+        lat, lng, ciudad: sala.ciudad, zona: zonaDeCiudad(sala.ciudad), direccion: sala.direccion || "",
         globo: ["ne", "no", "se", "so"].includes(sala.globo) ? sala.globo : "",
         descripcion: "", fotos: [], salas: [], tocatas: [] });
     }
@@ -180,6 +182,15 @@ async function iniciarMapaCircuito(tocatas) {
     contenedor.parentElement.append(hud);
     mapa.on("mousemove", e => { coordenadas.textContent = "LAT " + e.latlng.lat.toFixed(4) + "  LNG " + e.latlng.lng.toFixed(4); });
     mapa.on("click", () => mapa.scrollWheelZoom.enable());
+    // NOCLIP (secreto): un clic en LAT 66 LNG 666, que da la vuelta al mundo y cae en Groenlandia.
+    // Sin marcador ni nada. Vale en cualquier copia del mapa, con un margen de 12 px.
+    mapa.on("click", e => {
+      const vuelta = ((e.latlng.lng + 180) % 360 + 360) % 360 - 180;
+      const objetivo = L.latLng(66, e.latlng.lng + ((-54 - vuelta + 540) % 360 - 180));
+      if (mapa.latLngToContainerPoint(objetivo).distanceTo(e.containerPoint) <= 12) {
+        document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "secreto8" } }));
+      }
+    });
     contenedor.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());
 
     for (const local of locales) {

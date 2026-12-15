@@ -7,7 +7,7 @@ function minutos(segundos) {
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 
-function iniciarRadio(radio, tocatas) {
+function iniciarRadio(radio, tocatas, datosRadio = {}) {
   const equipo = document.getElementById("radio-equipo");
   const frente = nodo("div", "radio-frente");
   const pantalla = nodo("div", "pantalla-fm");
@@ -47,13 +47,14 @@ function iniciarRadio(radio, tocatas) {
     partes.replaceChildren();
     tituloCortes.hidden = !programa.cortes?.length;
     for (const corte of programa.cortes || []) {
+      const segundo = Number(String(corte.segundo ?? 0).replace(",", ".")) || 0;  // en el panel es texto (admite decimales)
       const item = nodo("li");
       const boton = nodo("button");
       boton.type = "button";
-      boton.append(nodo("span", "", minutos(corte.segundo || 0)), document.createTextNode(corte.titulo || ""));
+      boton.append(nodo("span", "", minutos(segundo)), document.createTextNode(corte.titulo || ""));
       boton.addEventListener("click", () => {
         function iniciarCorte() {
-          audio.currentTime = Number(corte.segundo) || 0;
+          audio.currentTime = segundo;
           audio.play().catch(() => { estadoAudio.textContent = "Pulsa reproducir en los controles de audio."; });
         }
         if (audio.readyState >= 1) iniciarCorte();
@@ -92,7 +93,7 @@ function iniciarRadio(radio, tocatas) {
   // Warén XM siempre tiene un canal de pura estática, al final del dial.
   const estatica = { estatica: true, titulo: radio.estatica?.titulo || "Estática de protesta", texto: radio.estatica?.texto || "" };
   iniciarVideos(document.getElementById("xm"), [...(radio.xm || []), estatica], { marca: "WARÉN XM", guia: false, rota: true });
-  iniciarCodec(radio.codec || {});
+  iniciarCodec(radio.codec || {}, datosRadio);
   iniciarRotacion(radio.rotacion || [], tocatas);
   const videoteca = document.getElementById("videoteca");
   iniciarVideos(videoteca, radio.videos || [], { canal: radio.canal });
@@ -431,12 +432,24 @@ function retratoCodec(mapa) {
 }
 const elegirUna = lista => lista[Math.floor(Math.random() * lista.length)];
 
-function iniciarCodec(codec) {
+// La cabina, paso a paso:
+//   1. Sin llamada, el DJ dice una frase de locutor (porDefecto).
+//   2. «Llamar»: un saludo y una frase para que hable quien llama (conversacion).
+//   3. Aparecen cinco temas: Pista, Recomendación, Personal, Consejo y Anécdota.
+//   4. Cada tema tiene su secuencia; todas terminan con un cierre (se acaba el tiempo) y una despedida.
+// Todas las frases se editan en el panel (Radio → La cabina). Una línea puede llevar [[corchetes]]:
+// se ven como en el resto del sitio y, si se sabe adónde, son enlace.
+const TEMAS_CODEC = [["pista", "Pista"], ["recomendacion", "Recomendación"], ["personal", "Personal"], ["consejo", "Consejo"], ["anecdota", "Anécdota"]];
+
+function iniciarCodec(codec, datos = {}) {
   const caja = document.getElementById("codec-cabina");
   if (!caja) return;
   const nombreDJ = codec.nombre || "DJ Toloza Homo Chan";
-  const saludos = (codec.saludos || []).filter(Boolean);
-  const despedidas = (codec.despedidas || []).filter(Boolean);
+  const lista = (clave, porDefecto) => {
+    const frases = (codec[clave] || []).filter(Boolean);
+    return frases.length ? frases : porDefecto;
+  };
+  const una = (clave, porDefecto) => elegirUna(lista(clave, porDefecto));
 
   const retrato = (clase, mapa, nombre) => {
     const marco = nodo("figure", "codec-retrato " + clase);
@@ -463,75 +476,162 @@ function iniciarCodec(codec) {
   const llamar = nodo("button", "boton-sistema codec-llamar", "Llamar");
   const seguir = nodo("button", "boton-sistema codec-seguir", "Siguiente ▶");
   const colgar = nodo("button", "boton-sistema codec-colgar", "Colgar");
-  [llamar, seguir, colgar].forEach(b => { b.type = "button"; });
-  botones.append(llamar, seguir, colgar);
+  const temas = nodo("div", "codec-temas");
+  temas.setAttribute("role", "group");
+  temas.setAttribute("aria-label", "¿De qué quieres hablar?");
+  const botonesTema = TEMAS_CODEC.map(([clave, texto]) => {
+    const b = nodo("button", "boton-sistema codec-tema", texto);
+    b.addEventListener("click", () => conversar(clave));
+    temas.append(b);
+    return b;
+  });
+  [llamar, seguir, colgar, ...botonesTema].forEach(b => { b.type = "button"; });
+  botones.append(temas, llamar, seguir, colgar);
   caja.append(dj, centro, tu, dialogo, botones);
 
-  let lineas = [], paso = 0, escribiendo = 0, voz = null;
-  const enLlamada = activa => {
-    caja.classList.toggle("en-llamada", activa);
-    llamar.hidden = activa;
-    seguir.hidden = colgar.hidden = !activa;
+  // Una línea es texto, o un objeto { texto, enlaces: { "Nombre": url }, secreto } para las que llevan formato.
+  const textoDe = linea => typeof linea === "string" ? linea : linea.texto;
+  function pintarLinea(linea) {
+    const destino = typeof linea === "string" ? pantalla : nodo("span", linea.secreto ? "codec-secreto" : "");
+    for (const parte of textoDe(linea).split(/(\[\[[^\]]+\]\])/)) {
+      const nombre = /^\[\[([^\]]+)\]\]$/.exec(parte)?.[1];
+      if (!nombre) { if (parte) destino.append(document.createTextNode(parte)); continue; }
+      const href = linea.enlaces?.[nombre];
+      const marca = href ? enlace(parte, href, "corchetes") : nodo("span", "corchetes", parte);
+      if (href && /^https?:/.test(href)) { marca.target = "_blank"; marca.rel = "noopener"; }
+      destino.append(marca);
+    }
+    if (destino !== pantalla) pantalla.append(destino);
+  }
+
+  let lineas = [], paso = 0, escribiendo = 0, voz = null, alTerminar = null;
+  const estado = modo => {
+    caja.classList.toggle("en-llamada", modo !== "libre");
+    llamar.hidden = modo !== "libre";
+    seguir.hidden = modo !== "hablando";
+    colgar.hidden = modo === "libre";
+    temas.hidden = modo !== "temas";
   };
-  // Texto que se escribe solo (de golpe si el movimiento está apagado)
-  function escribir(texto) {
+  // Texto que se escribe solo (de golpe si el movimiento está apagado); al terminar se le da formato.
+  function escribir(linea) {
     clearInterval(escribiendo);
-    lector.textContent = texto;
-    if (movimientoReducido.matches) { pantalla.textContent = texto; return; }
+    const texto = textoDe(linea);
+    lector.textContent = texto.replace(/\[\[|\]\]/g, "");
+    const terminar = () => { clearInterval(escribiendo); escribiendo = 0; pantalla.replaceChildren(); pintarLinea(linea); };
+    if (movimientoReducido.matches) { terminar(); return; }
     let n = 0;
     pantalla.textContent = "";
     escribiendo = setInterval(() => {
       n += 2;
       pantalla.textContent = texto.slice(0, n);
-      if (n >= texto.length) clearInterval(escribiendo);
+      if (n >= texto.length) terminar();
     }, 28);
   }
   function mostrar() {
-    const linea = lineas[paso];
-    seguir.textContent = paso < lineas.length - 1 ? "Siguiente ▶" : "Terminar";
-    escribir(linea);
+    seguir.textContent = paso < lineas.length - 1 || alTerminar ? "Siguiente ▶" : "Terminar";
+    escribir(lineas[paso]);
   }
-  function abrir(quien, texto, frec = "66.6") {
-    lineas = texto;
+  function hablar(nuevas, despues = null) {
+    lineas = nuevas;
     paso = 0;
-    cabeza.textContent = quien;
-    frecuencia.textContent = frec;
-    enLlamada(true);
+    alTerminar = despues;
+    estado("hablando");
     mostrar();
     seguir.focus({ preventScroll: true });
+  }
+  function abrir(quien, texto, frec = "66.6", despues = null) {
+    cabeza.textContent = quien;
+    frecuencia.textContent = frec;
+    hablar(texto, despues);
     if (codec.voz) {
       try { voz = voz || new Audio(ruta(codec.voz)); voz.currentTime = 0; voz.play().catch(() => {}); } catch {}
     }
   }
+  // Sin llamada: el DJ sigue al aire con una frase de locutor.
   function cortar(conFoco = true) {
     clearInterval(escribiendo);
     voz?.pause();
-    enLlamada(false);
-    cabeza.textContent = "";
+    estado("libre");
+    cabeza.textContent = nombreDJ.toUpperCase() + " · AL AIRE";
     frecuencia.textContent = "66.6";
-    escribir("Sin llamadas. La cabina está esperando.");
+    escribir(una("porDefecto", ["¡WARÉN FM, AL AIRE!!!"]));
     if (conFoco) llamar.focus({ preventScroll: true });
   }
   seguir.addEventListener("click", () => {
-    if (pantalla.textContent.length < lineas[paso].length && !movimientoReducido.matches) {  // primero termina de escribir
-      clearInterval(escribiendo);
-      pantalla.textContent = lineas[paso];
+    if (escribiendo) {  // primero termina de escribir
+      clearInterval(escribiendo); escribiendo = 0;
+      pantalla.replaceChildren(); pintarLinea(lineas[paso]);
       return;
     }
-    if (++paso >= lineas.length) cortar(); else mostrar();
+    if (++paso < lineas.length) { mostrar(); return; }
+    if (alTerminar) { const f = alTerminar; alTerminar = null; f(); } else cortar();
   });
   colgar.addEventListener("click", () => cortar());
   llamar.addEventListener("click", () => {
-    const faltan = window.BM_LOGROS?.bloqueados() || [];
-    const dato = faltan.length
-      ? "Te tengo un dato, pero no le digai a nadie: " + elegirUna(faltan).pista
-      : "No te queda ninguna medalla por sacar. Ándate a una tocata, mejor.";
-    abrir(nombreDJ, [
-      elegirUna(saludos.length ? saludos : ["Aló, aló. Aquí " + nombreDJ + ", desde la 66.6."]),
-      dato,
-      elegirUna(despedidas.length ? despedidas : ["Cambio y fuera."])
-    ]);
+    document.dispatchEvent(new CustomEvent("bm:llamada"));  // logros DJ T.H.C, OYENTE FRECUENTE y SPAM
+    abrir(nombreDJ, [una("saludos", ["¡LLEGÓ UNA LLAMADA A LA CABINA!!!"]), una("conversacion", ["¿CÓMO TE PODEMOS AYUDAR, QUERIDO AUDITOR?"])], "66.6", () => {
+      estado("temas");  // después de la conversación, quien llama elige el tema
+      botonesTema[0].focus({ preventScroll: true });
+    });
   });
+
+  const cierre = () => [una("cierres", ["¡SE NOS ACABÓ EL TIEMPO!!!"]), una("despedidas", ["¡CAMBIO Y FUERA!!!"])];
+  const TEMA = {
+    pista() {
+      const faltan = window.BM_LOGROS?.bloqueados() || [];
+      if (faltan.length) {
+        const logro = elegirUna(faltan);
+        document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "pistas", valor: logro.id } }));
+        return [una("pistaInicio", ["¿UNA PISTA???"]), una("pistaFuente", ["ME DIJERON ALGO ASÍ COMO..."]), "«" + logro.pista + "»"];
+      }
+      // Basura de platino: el DJ cuenta la pista de un secreto, en morado.
+      const secretos = window.BM_LOGROS?.secretosBloqueados?.() || [];
+      const inicio = [una("pistaPlatino", ["¿UNA PISTA PARA UNA BASURA DE PLATINO???"]), una("pistaPlatinoFuente", ["EJEM..."]), una("pistaPlatinoRaro", ["...quizás a ti sí te haga algo de sentido..."])];
+      if (!secretos.length) return [...inicio, una("pistaNadaMas", ["...aunque ya lo sabes todo."])];
+      const secreto = elegirUna(secretos);
+      document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "pistas", valor: secreto.id } }));
+      return [...inicio, { texto: "«" + secreto.pista + "»", secreto: true }];
+    },
+    recomendacion() {
+      const musicales = (datos.artistas || []).filter(a => (a.tipo || "musical") === "musical" && (a.tocatas || []).length);
+      const conDiscos = musicales.filter(a => (a.discografia || []).some(d => d.titulo));
+      const artista = conDiscos.length && Math.random() < .5 ? elegirUna(conDiscos) : elegirUna(musicales);
+      if (!artista) return [una("recomendacionInicio", ["¡UNA RECOMENDACIÓN!!!"]), "...EL ARCHIVO ESTÁ VACÍO. ¡ANDA A UNA TOCATA Y DESPUÉS ME CUENTAS!!!"];
+      const fichaArtista = "artista.html?id=" + encodeURIComponent(artista.id);
+      const nombre = artista.nombre.toUpperCase();
+      const discos = (artista.discografia || []).filter(d => d.titulo);
+      let linea;
+      if (discos.length && Math.random() < .7) {
+        const disco = elegirUna(discos);
+        const titulo = disco.titulo.toUpperCase();
+        const enlaces = { [nombre]: fichaArtista };
+        if (disco.url) enlaces[titulo] = disco.url;
+        linea = { texto: "[[" + titulo + "]]" + (disco.anio ? " (" + disco.anio + ")" : "") + ", ¡DE [[" + nombre + "]]!!!", enlaces };
+      } else {
+        linea = { texto: "¡[[" + nombre + "]]!!!", enlaces: { [nombre]: fichaArtista } };
+      }
+      return [una("recomendacionInicio", ["¡UNA RECOMENDACIÓN!!!"]), una("recomendacionPresenta", ["TE PRESENTO A..."]), linea];
+    },
+    personal: () => [una("personalInicio", ["¡UNA PREGUNTA PERSONAL!!!"]), una("personal", ["TRANSMITO DESDE EL SUBSUELO."])],
+    consejo: () => [una("consejoInicio", ["¡UN CONSEJO!!!"]), una("consejos", ["MIRA BIEN LOS RINCONES DE LA PÁGINA."])],
+    anecdota() {
+      const conNota = (datos.tocatas || []).filter(t => t.nota);
+      const inicio = una("anecdotaInicio", ["¡UNA ANÉCDOTA!!!"]);
+      if (!conNota.length) return [inicio, "...EL ARCHIVO NO TIENE ANÉCDOTAS TODAVÍA. ¡VAYAN A MÁS TOCATAS PARA QUE PASEN COSAS!!!"];
+      const t = elegirUna(conNota);
+      const titulo = t.titulo.toUpperCase();
+      const lugar = [t.sala, t.ciudad].filter(Boolean).join(", ").toUpperCase();
+      return [
+        inicio,
+        { texto: "FUE EN [[" + titulo + "]], EL " + fechaCL(t.fecha).toUpperCase() + (lugar ? ", EN " + lugar : "") + ". LA NOTA DE ARCHIVO DICE...", enlaces: { [titulo]: fichaURL(t.id) } },
+        "«" + t.nota.trim() + "»",
+        una("anecdotaReaccion", ["¡QUÉ TIEMPOS AQUELLOS!!!"])
+      ];
+    }
+  };
+  function conversar(clave) {
+    hablar([...TEMA[clave](), ...cierre()]);
+  }
 
   // Transmisión secreta que llega desde el buscador (frecuencia impresa)
   function transmisionPendiente() {
@@ -546,4 +646,4 @@ function iniciarCodec(codec) {
   transmisionPendiente();
 }
 
-window.datosListos.then(datos => iniciarRadio(datos.radio, datos.tocatas));
+window.datosListos.then(datos => iniciarRadio(datos.radio, datos.tocatas, datos));
