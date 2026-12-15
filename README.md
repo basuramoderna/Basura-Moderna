@@ -1,4 +1,4 @@
-# Basura Moderna — versión 8.4
+# Basura Moderna — versión 8.5
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas. Se publica gratis con GitHub Pages y su contenido se edita desde un panel web (Pages CMS).
 
@@ -260,13 +260,21 @@ La memoria también anota, para logros futuros, cosas que todavía no dan medall
 
 «Lo vi antes de que lo borraran» se consigue mirando un video de **Warén XM** (la estática no cuenta): mientras no haya videos cargados, ese logro y «Dead God» no se pueden conseguir.
 
-Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `como`, `texto` (la frase), `pista`, forma, color e ícono. Las condiciones están más abajo, en el mismo archivo.
+Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `como`, `texto` (la frase), `pista`, `nivel`, forma, color e ícono. Las condiciones están más abajo, en el mismo archivo.
+
+- **Nivel:** cada medalla lleva un aro fino del color de su nivel y el panel las ordena así, sin títulos ni bloques: el color es la única pista. 1 verde, 2 azul, 3 rojo, 4 amarillo (solo «Dead God») y 5 morado (secretos). Los secretos no aparecen en el panel hasta desbloquearlos y no cuentan para el total ni para el platino (como en Cookie Clicker). Los colores están en `css/base/tokens.css` (`--nivel-1` a `--nivel-5`).
+- **Medallas dibujadas:** con `imagen: true`, la medalla es `assets/logros/<id>.webp` y su silueta bloqueada `assets/logros/<id>-bloqueado.webp` (256 × 256, fondo transparente). Las demás se dibujan con forma, color e ícono.
 
 ### Otros juegos
 
 - **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
 - **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
 - **Sin señal:** si se cae internet mientras se navega, aparece un minijuego de la rata saltando bolsas de basura (espacio, flecha arriba o tocar la pantalla). No descarga nada.
+
+## Cambios respecto a la 8.4
+
+- **Medallas nuevas de Noctan** para los 11 primeros logros (de «Donde emana la basura» a «Fan real»), cada una con su silueta bloqueada.
+- **Logros por nivel:** aro de color en cada medalla (desbloqueada o no) y panel ordenado de verde a amarillo. Sin palabras que lo digan. Lugar preparado para logros secretos (morado), que no se ven ni cuentan hasta conseguirlos.
 
 ## Cambios respecto a la 8.3
 

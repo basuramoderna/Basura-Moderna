@@ -152,13 +152,25 @@
     background: none;
     transition: transform .1s;
   }
-  .logro-medalla svg {
+  .logro-medalla :is(svg, img) {
     display: block;
     width: 100%;
     height: 100%;
     overflow: visible;
-    filter: drop-shadow(3px 4px 0 #000);
+    object-fit: contain;
+    filter: var(--aro) drop-shadow(3px 4px 0 #000);
   }
+  /* Aro fino del color del nivel, pegado al contorno de la medalla (dibujo o forma) */
+  :is(.logro, .aviso-medalla) {
+    --aro-color: var(--borde);
+    --aro: drop-shadow(2px 0 0 var(--aro-color)) drop-shadow(-2px 0 0 var(--aro-color))
+      drop-shadow(0 2px 0 var(--aro-color)) drop-shadow(0 -2px 0 var(--aro-color));
+  }
+  :is(.logro, .aviso-medalla).nivel-1 { --aro-color: var(--nivel-1); }
+  :is(.logro, .aviso-medalla).nivel-2 { --aro-color: var(--nivel-2); }
+  :is(.logro, .aviso-medalla).nivel-3 { --aro-color: var(--nivel-3); }
+  :is(.logro, .aviso-medalla).nivel-4 { --aro-color: var(--nivel-4); }
+  :is(.logro, .aviso-medalla).nivel-5 { --aro-color: var(--nivel-5); }
   .logro-medalla text {
     font: 26px "Basura Pixel", monospace;
     fill: var(--negro-profundo);
@@ -170,11 +182,14 @@
     stroke-width: 3;
     stroke-dasharray: 6 5;
   }
-  .logro:not(.hecho) .logro-medalla svg {
-    filter: none;
+  .logro:not(.hecho) .logro-medalla :is(svg, img) {
+    filter: var(--aro);
   }
   .logro:not(.hecho) .logro-medalla[aria-expanded="true"] .medalla-silueta {
     stroke: var(--acido);
+  }
+  .logro:not(.hecho) .logro-medalla[aria-expanded="true"] img {
+    filter: var(--aro) brightness(1.5);
   }
   .logro.hecho .logro-medalla:is(:hover, :focus-visible) {
     transform: rotate(-8deg) scale(1.08);
@@ -258,9 +273,13 @@
     width: 54px;
     height: 54px;
   }
-  .aviso-medalla svg {
+  .aviso-medalla :is(svg, img) {
+    display: block;
     width: 100%;
     height: 100%;
+    overflow: visible;
+    object-fit: contain;
+    filter: var(--aro);
   }
   .aviso-medalla text {
     font: 26px "Basura Pixel", monospace;
