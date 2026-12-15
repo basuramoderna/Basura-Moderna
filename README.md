@@ -233,7 +233,7 @@ Las licencias están en `assets/fuentes/`: Roboto (Apache 2.0), DejaVu Sans Mono
 
 - **Frecuencia modulada:** el reproductor con una demo corta en MP3 (Panel → Warén FM → Audio). El programa completo se descarga desde un enlace externo, como MediaFire: pégalo en **Enlace de descarga del programa completo**. Guarden siempre una copia propia de cada programa.
 - **Transmisiones oficiales:** Panel → Warén FM → Transmisiones oficiales. Título, descripción y enlace de descarga externo.
-- **La cabina** (al final de la página): un codec al estilo Metal Gear, en la ventana `dj_toloza_homo_chan.exe`. Al llamar, DJ Toloza Homo Chan contesta con un saludo, la **pista** de un logro que le falte a quien llama y una despedida (Panel → 4 · Radio → La cabina). El audio de la voz es opcional: todo se entiende sin sonido. Las frecuencias impresas abren aquí su transmisión.
+- **La cabina** (al final de la página): un codec al estilo Metal Gear, en la ventana `dj_toloza_homo_chan.exe`, con el programa «Roedores en vivo» de DJ T.H.C. Sin llamada, el DJ dice una frase de locutor. Al llamar saluda, deja hablar a quien llama y ofrece cinco temas: **Pista** (la única forma de pedir la pista de un logro; quien tiene el platino recibe, en morado, la de un secreto), **Recomendación** (un artista o disco del archivo de artistas), **Personal**, **Consejo** (algo del sitio para probar) y **Anécdota** (la nota de archivo de una tocata). Cada tema termina con un cierre y una despedida. Todas las frases se editan en el panel (4 · Radio → La cabina), una por casilla. El audio de la voz es opcional. Las frecuencias impresas abren aquí su transmisión.
 - **Warén XM** y **Videoteca:** enlaces de YouTube. La página muestra la imagen (copia local) y carga el reproductor de YouTube (sin cookies) solo cuando alguien pulsa ▶. Warén XM tiene siempre, al final del dial, el canal **Estática de protesta** (nombre y texto en el panel).
 - **En rotación:** pega el enlace de la canción en Spotify (aparece el reproductor con la portada) o en YouTube. Si no hay enlace, se ve un recuadro vacío con una nota musical.
 
@@ -274,6 +274,8 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 ## Cambios respecto a la 8.4
 
 - **Medallas nuevas de Noctan** para los 11 primeros logros (de «Donde emana la basura» a «Fan real»), cada una con su silueta bloqueada.
+- **La cabina, de nuevo:** frases de locutor, saludos, conversación y cinco temas (Pista, Recomendación, Personal, Consejo, Anécdota). Las pistas salen del panel de logros: solo las da el DJ.
+- **Panel arreglado:** los formularios de Radio (cortes del programa) y del Mapa (latitud y longitud) no se podían guardar porque esos números tenían decimales; ahora son texto y aceptan decimales.
 - **Logros de la planilla:** 12 logros nuevos (de CTRL + S a OYENTE FRECUENTE; ahora son 60 más los secretos) y 9 secretos (quedan 3 por hacer). RUTA GENOCIDA reemplaza a CONTROL DE PLAGAS: las ratitas vuelven en cada visita y la memoria las suma. Resultados especiales en el buscador («666» y «Quiero un logro»), código Konami en el inicio (o pegado en el buscador), llamadas al DJ sumadas, saltarse la pantalla de arranque, imprimir una ficha y un punto escondido en el mapa. Ortografía revisada.
 - **Fichas:** «CH ?» se reemplaza por «Tocata anterior · Tocata aleatoria · Tocata siguiente» al final de cada ficha.
 - **Sin señal, de nuevo:** el minijuego pasa de corredor a salas al estilo The Binding of Isaac: 1 punto por sala, un jefe cada 10 salas y velocidad pareja en cualquier pantalla.

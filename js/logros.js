@@ -27,7 +27,8 @@
   // ------------------------------------------------------------------
   // 1. Catálogo
   // nombre · como: cómo se consigue (se ve al desbloquear) · texto: la frase (se ve al desbloquear)
-  // pista: se ve solo si la persona la pide, mientras está bloqueada
+  // pista: la da DJ T.H.C en La cabina de Warén FM (js/radio.js); el panel ya no la muestra.
+  //   Las pistas de los secretos solo las da a quien ya tiene el platino, en morado.
   // nivel: el color del borde de la medalla, y el orden en el panel. En el sitio no se nombra nunca:
   //   1 verde · 2 azul · 3 rojo · 4 amarillo (solo el platino) · 5 morado (secretos)
   //   Los de nivel 5 no aparecen hasta desbloquearlos y no cuentan para el total ni para el platino.
@@ -97,15 +98,15 @@
     { id: "impaciente", nivel: 1, nombre: "IMPACIENTE", como: "Sáltate la pantalla de arranque.", texto: "Ey, ey, más despacio, cerebrito.", pista: "No esperes ni un segundo para entrar.", forma: "rayo", color: "acido", icono: ">>" },
     { id: "dj2", nivel: 3, nombre: "OYENTE FRECUENTE", como: "Llama al DJ 16 veces.", texto: "¡QUERIDO AUDITOR, LA PROGRAMACIÓN DE HOY ESTÁ DEDICADA A TI!!!", pista: "Sintonízalo harto.", forma: "casete", color: "magenta", icono: "x16" },
     // Secretos (nivel 5): no se ven hasta conseguirlos y no cuentan para el total ni para el platino.
-    { id: "secreto1", nivel: 5, nombre: "ARG", como: "Encuentra un código impreso.", texto: "El DJ quiere hablar contigo...", pista: "", forma: "casete", color: "magenta", icono: "#" },
-    { id: "secreto2", nivel: 5, nombre: "TENEMOS QUE IR MÁS PROFUNDO", como: "Encuentra todos los códigos impresos.", texto: "CIGARRA6606", pista: "", forma: "ojo", color: "cromo", icono: "x6" },
-    { id: "secreto3", nivel: 5, nombre: "NEW GAME+", como: "Formatea la memory card después de conseguir el platino.", texto: "Un verdadero GAMER.", pista: "", forma: "corona", color: "platino", icono: "+" },
-    { id: "secreto5", nivel: 5, nombre: "CUARTA PARED", como: "Imprime la ficha de una tocata.", texto: "Interacciones ya consideradas.", pista: "", forma: "copia", color: "cromo", icono: "P" },
-    { id: "secreto6", nivel: 5, nombre: "HACKER", como: "Consigue 666 puntos o más en el minijuego.", texto: "giveitem c118\nrepeat 50", pista: "", forma: "pantalla", color: "rojo", icono: "666" },
-    { id: "secreto7", nivel: 5, nombre: "RUTA RARA", como: "Aplasta 666 ratitas.", texto: "Ella se hizo más fuerte.", pista: "", forma: "rata", color: "magenta", icono: "666" },
-    { id: "secreto8", nivel: 5, nombre: "NOCLIP", como: "LAT 66 LNG 666", texto: "La ubicación del objeto.", pista: "", forma: "estrella", color: "cian", icono: "?" },
-    { id: "secreto9", nivel: 5, nombre: "ALQUIMIA RATÓNICA", como: "Haz clic en el logro de platino desbloqueado 66 veces.", texto: "BASURA DE AMATISTA", pista: "", forma: "corona", color: "magenta", icono: "66" },
-    { id: "secreto11", nivel: 5, nombre: "SPAM", como: "Llama al DJ 666 veces.", texto: "HORA DE HACER UN TRATO MUY [[SPECIL]]", pista: "", forma: "globo", color: "oro", icono: "$" },
+    { id: "secreto1", nivel: 5, nombre: "ARG", como: "Encuentra un código impreso.", texto: "El DJ quiere hablar contigo...", pista: "Hay frecuencias que solo existen en papel.", forma: "casete", color: "magenta", icono: "#" },
+    { id: "secreto2", nivel: 5, nombre: "TENEMOS QUE IR MÁS PROFUNDO", como: "Encuentra todos los códigos impresos.", texto: "CIGARRA6606", pista: "Seis frecuencias impresas... y ninguna repetida.", forma: "ojo", color: "cromo", icono: "x6" },
+    { id: "secreto3", nivel: 5, nombre: "NEW GAME+", como: "Formatea la memory card después de conseguir el platino.", texto: "Un verdadero GAMER.", pista: "Para empezar de nuevo, primero hay que terminarlo todo.", forma: "corona", color: "platino", icono: "+" },
+    { id: "secreto5", nivel: 5, nombre: "CUARTA PARED", como: "Imprime la ficha de una tocata.", texto: "Interacciones ya consideradas.", pista: "Este archivo también existe en papel.", forma: "copia", color: "cromo", icono: "P" },
+    { id: "secreto6", nivel: 5, nombre: "HACKER", como: "Consigue 666 puntos o más en el minijuego.", texto: "giveitem c118\nrepeat 50", pista: "Seiscientas sesenta y seis salas sin señal.", forma: "pantalla", color: "rojo", icono: "666" },
+    { id: "secreto7", nivel: 5, nombre: "RUTA RARA", como: "Aplasta 666 ratitas.", texto: "Ella se hizo más fuerte.", pista: "Seiscientas sesenta y seis vidas inocentes.", forma: "rata", color: "magenta", icono: "666" },
+    { id: "secreto8", nivel: 5, nombre: "NOCLIP", como: "LAT 66 LNG 666", texto: "La ubicación del objeto.", pista: "Al norte del norte, donde el mapa da la vuelta: 66 y 666.", forma: "estrella", color: "cian", icono: "?" },
+    { id: "secreto9", nivel: 5, nombre: "ALQUIMIA RATÓNICA", como: "Haz clic en el logro de platino desbloqueado 66 veces.", texto: "BASURA DE AMATISTA", pista: "El platino se transmuta a fuerza de insistir.", forma: "corona", color: "magenta", icono: "66" },
+    { id: "secreto11", nivel: 5, nombre: "SPAM", como: "Llama al DJ 666 veces.", texto: "HORA DE HACER UN TRATO MUY [[SPECIL]]", pista: "Llama, llama, llama... seiscientas sesenta y seis veces.", forma: "globo", color: "oro", icono: "$" },
     { id: "platino", nivel: 4, nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", pista: "BASURA DE PLATINO.", forma: "corona", color: "platino", icono: "P" }
   ];
   const porId = id => LOGROS.find(l => l.id === id);
@@ -320,6 +321,7 @@
     total: CUENTAN.length,
     hechos: () => CUENTAN.filter(l => estado.logros[l.id]).length,
     bloqueados: () => CUENTAN.filter(l => !estado.logros[l.id] && l.id !== "platino").map(({ id, nombre, pista }) => ({ id, nombre, pista })),
+    secretosBloqueados: () => LOGROS.filter(l => secreto(l) && !estado.logros[l.id] && l.pista).map(({ id, nombre, pista }) => ({ id, nombre, pista })),
     // Resultados especiales del buscador (js/y2k.js). Con «accion» se pueden elegir; sin ella son solo un aviso.
     buscador(texto) {
       const t = String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,;:]/g, "").replace(/\s+/g, " ").trim();
@@ -365,20 +367,9 @@
         info.append(nodo("strong", "", logro.nombre), nodo("em", "logro-frase", logro.texto), nodo("span", "logro-como", logro.como),
           nodo("small", "", "Desbloqueado el " + hecho.split("-").reverse().join("/")));
       } else {
-        // Silueta: la pista aparece solo si se pide (segundo toque o Enter), para no arruinar la sorpresa.
-        boton.setAttribute("aria-label", "Logro bloqueado. Ver pista");
-        boton.setAttribute("aria-expanded", "false");
-        const ayuda = nodo("small", "logro-ayuda", "Bloqueado · toca para ver la pista");
-        const pista = nodo("span", "logro-pista", "Pista: " + logro.pista);
-        pista.hidden = true;
-        info.append(nodo("strong", "", "???"), ayuda, pista);
-        boton.addEventListener("click", () => {
-          const ver = pista.hidden;
-          pista.hidden = !ver;
-          ayuda.textContent = ver ? "Bloqueado" : "Bloqueado · toca para ver la pista";
-          boton.setAttribute("aria-expanded", String(ver));
-          if (ver) agregarA("pistas", logro.id);
-        });
+        // Silueta sin pista: las pistas las da DJ T.H.C en La cabina de Warén FM.
+        boton.setAttribute("aria-label", "Logro bloqueado");
+        info.append(nodo("strong", "", "???"), nodo("small", "logro-ayuda", "Bloqueado"));
       }
       if (logro.id === "logro") boton.addEventListener("click", () => desbloquear("logro"));
       // ALQUIMIA RATÓNICA: 66 clics en la medalla de platino ya desbloqueada.

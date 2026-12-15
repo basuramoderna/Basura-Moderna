@@ -185,12 +185,6 @@
   .logro:not(.hecho) .logro-medalla :is(svg, img) {
     filter: var(--aro);
   }
-  .logro:not(.hecho) .logro-medalla[aria-expanded="true"] .medalla-silueta {
-    stroke: var(--acido);
-  }
-  .logro:not(.hecho) .logro-medalla[aria-expanded="true"] img {
-    filter: var(--aro) brightness(1.5);
-  }
   .logro.hecho .logro-medalla:is(:hover, :focus-visible) {
     transform: rotate(-8deg) scale(1.08);
   }
@@ -232,14 +226,6 @@
   }
   .logro:not(.hecho) .logro-info strong {
     color: #9d9a92;
-  }
-  .logro-info .logro-pista {
-    color: var(--acido);
-    font-size: .85rem;
-    line-height: 1.35;
-  }
-  .logro-info .logro-pista[hidden] {
-    display: none;
   }
   /* Aviso «LOGRO DESBLOQUEADO»: arriba a la derecha, bajo las barras, para no tapar contenido */
   .avisos-logro {

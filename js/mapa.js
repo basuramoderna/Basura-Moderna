@@ -14,11 +14,13 @@ const fechaCorta = fecha => fechaCL(fecha, { day: "numeric", month: "short", yea
 function localesDelCircuito(tocatas, salas) {
   const locales = new Map();
   for (const sala of salas) {
-    if (typeof sala.lat !== "number" || typeof sala.lng !== "number") continue;
+    // En el panel las coordenadas son texto (admite decimales con punto o coma).
+    const lat = Number(String(sala.lat ?? "").replace(",", ".")), lng = Number(String(sala.lng ?? "").replace(",", "."));
+    if (sala.lat === "" || sala.lng === "" || !Number.isFinite(lat) || !Number.isFinite(lng)) continue;
     const clave = sala.lugar || sala.nombre + "|" + sala.ciudad;
     if (!locales.has(clave)) {
       locales.set(clave, { nombre: sala.lugar || sala.nombre, sigla: sala.sigla || sala.nombre.slice(0, 3).toUpperCase(),
-        lat: sala.lat, lng: sala.lng, ciudad: sala.ciudad, zona: zonaDeCiudad(sala.ciudad), direccion: sala.direccion || "",
+        lat, lng, ciudad: sala.ciudad, zona: zonaDeCiudad(sala.ciudad), direccion: sala.direccion || "",
         globo: ["ne", "no", "se", "so"].includes(sala.globo) ? sala.globo : "",
         descripcion: "", fotos: [], salas: [], tocatas: [] });
     }
