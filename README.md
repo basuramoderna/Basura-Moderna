@@ -15,7 +15,7 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 
 ### Versión 8.5
 
-- **Medallas nuevas de Noctan** para los 11 primeros logros (de «Donde emana la basura» a «Fan real»), cada una con su silueta bloqueada.
+- **Medallas nuevas de Vroppet** para los 11 primeros logros (de «Donde emana la basura» a «Fan real»), cada una con su silueta bloqueada.
 - **La cabina, de nuevo:** frases de locutor, saludos, conversación y cinco temas (Pista, Recomendación, Personal, Consejo, Anécdota). Las pistas salen del panel de logros: solo las da el DJ.
 - **Panel arreglado:** los formularios de Radio (cortes del programa) y del Mapa (latitud y longitud) no se podían guardar porque esos números tenían decimales; ahora son texto y aceptan decimales.
 - **Logros de la planilla:** 12 logros nuevos (de CTRL + S a OYENTE FRECUENTE; ahora son 60 más los secretos) y 9 secretos (quedan 3 por hacer). RUTA GENOCIDA reemplaza a CONTROL DE PLAGAS: las ratitas vuelven en cada visita y la memoria las suma. Resultados especiales en el buscador («666» y «Quiero un logro»), código Konami en el inicio (o pegado en el buscador), llamadas al DJ sumadas, saltarse la pantalla de arranque, imprimir una ficha y un punto escondido en el mapa. Ortografía revisada.
