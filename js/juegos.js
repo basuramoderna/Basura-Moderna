@@ -289,6 +289,11 @@
     function salaLimpia() {
       limpia = true;
       puntos = sala;
+      // NOOB, PRO y HACKER se dan en el momento, sin esperar a perder.
+      if ([100, 300, 666].includes(puntos)) {
+        mejor = Math.max(mejor, puntos);
+        document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "sinSenal", valor: puntos } }));
+      }
       if (jefe) {
         const [texto, aplicar] = MEJORAS[(sala / 10 - 1) % MEJORAS.length];
         aplicar(jugador);

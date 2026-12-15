@@ -217,6 +217,7 @@
     font: 900 1rem/1.15 var(--display);
   }
   .logro-info .logro-frase {
+    white-space: pre-line;
     color: var(--amarillo);
     font: italic 900 .88rem/1.35 var(--display);
   }
@@ -298,6 +299,7 @@
     font: 900 1.05rem/1.1 var(--display);
   }
   .aviso-texto small {
+    white-space: pre-line;
     color: #c9c5bd;
     font-size: .78rem;
     line-height: 1.3;

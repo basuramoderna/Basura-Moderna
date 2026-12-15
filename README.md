@@ -138,7 +138,7 @@ Cada local es un cuadrito con su sigla que sale hacia un lado del punto exacto. 
 
 - Cada ficha de tocata y de artista tiene un botón **Compartir**. El enlace apunta a `t/<id>.html` o `t/artista-<id>.html`, páginas con vista previa (WhatsApp e Instagram la leen de ahí) que mandan de inmediato a la ficha real. Se generan solas (ver «Construcción automática»).
 - Las próximas fechas tienen **Agregar al calendario** (un `.ics` de esa fecha), y toda la cartelera se puede suscribir (ver «Cartelera suscribible»).
-- **CH ?** (en la búsqueda del archivo y en cada ficha) salta a una tocata al azar.
+- **Al final de cada ficha**, debajo de las fotos: «Tocata anterior», «Tocata aleatoria» y «Tocata siguiente», por orden de fecha. La aleatoria cambia de canal con estática en pantalla completa y muestra su número: la primera tocata del archivo es CH01.
 - La ficha de tocata tiene **hoja de impresión**: al imprimirla sale en blanco y negro, con el afiche grande arriba y los datos abajo, lista para pegar.
 
 ## Editorial Laucha
@@ -274,6 +274,8 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 ## Cambios respecto a la 8.4
 
 - **Medallas nuevas de Noctan** para los 11 primeros logros (de «Donde emana la basura» a «Fan real»), cada una con su silueta bloqueada.
+- **Logros de la planilla:** 12 logros nuevos (de CTRL + S a OYENTE FRECUENTE; ahora son 60 más los secretos) y 11 secretos. RUTA GENOCIDA reemplaza a CONTROL DE PLAGAS: las ratitas vuelven en cada visita y la memoria las suma. Resultados especiales en el buscador («666» y «Quiero un logro»), código Konami en el inicio (o pegado en el buscador), llamadas al DJ sumadas, saltarse la pantalla de arranque, imprimir una ficha y un punto escondido en el mapa. Ortografía revisada.
+- **Fichas:** «CH ?» se reemplaza por «Tocata anterior · Tocata aleatoria · Tocata siguiente» al final de cada ficha.
 - **Sin señal, de nuevo:** el minijuego pasa de corredor a salas al estilo The Binding of Isaac: 1 punto por sala, un jefe cada 10 salas y velocidad pareja en cualquier pantalla.
 - **Logros por nivel:** aro de color en cada medalla (desbloqueada o no) y panel ordenado de verde a amarillo. Sin palabras que lo digan. Lugar preparado para logros secretos (morado), que no se ven ni cuentan hasta conseguirlos.
 

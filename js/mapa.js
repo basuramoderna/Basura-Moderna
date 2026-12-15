@@ -180,6 +180,15 @@ async function iniciarMapaCircuito(tocatas) {
     contenedor.parentElement.append(hud);
     mapa.on("mousemove", e => { coordenadas.textContent = "LAT " + e.latlng.lat.toFixed(4) + "  LNG " + e.latlng.lng.toFixed(4); });
     mapa.on("click", () => mapa.scrollWheelZoom.enable());
+    // NOCLIP (secreto): un clic en LAT 66 LNG 666, que da la vuelta al mundo y cae en Groenlandia.
+    // Sin marcador ni nada. Vale en cualquier copia del mapa, con un margen de 12 px.
+    mapa.on("click", e => {
+      const vuelta = ((e.latlng.lng + 180) % 360 + 360) % 360 - 180;
+      const objetivo = L.latLng(66, e.latlng.lng + ((-54 - vuelta + 540) % 360 - 180));
+      if (mapa.latLngToContainerPoint(objetivo).distanceTo(e.containerPoint) <= 12) {
+        document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "secreto8" } }));
+      }
+    });
     contenedor.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());
 
     for (const local of locales) {

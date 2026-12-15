@@ -65,10 +65,7 @@
     background: #2b5fd9;
   }
 
-  /* ---- «CH ?»: golpe de nieve antes de saltar a una tocata al azar ---- */
-  .canal-azar span {
-    letter-spacing: .04em;
-  }
+  /* ---- «Tocata aleatoria»: golpe de nieve con el número de canal antes de saltar ---- */
   .nieve-zapping {
     position: fixed;
     inset: 0;

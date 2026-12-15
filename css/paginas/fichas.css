@@ -429,6 +429,31 @@
   .acciones-ficha .boton {
     padding: 9px 14px;
   }
+  /* Al final de la ficha: anterior · aleatoria · siguiente (8.5) */
+  .navegar-tocatas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 2rem 0 .4rem;
+  }
+  .navegar-tocatas .boton {
+    justify-content: center;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .navegar-tocatas .deshabilitado {
+    opacity: .4;
+    pointer-events: none;
+  }
+  @media (max-width: 520px) {
+    .navegar-tocatas {
+      grid-template-columns: 1fr 1fr;
+    }
+    .navegar-tocatas .canal-azar {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
   /* Texto que hay que leer: nunca bajo 13 px */
   .pista-afiche,
   .datos dt,

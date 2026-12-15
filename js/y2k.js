@@ -139,7 +139,9 @@
       : { que: dicho, seccion: "Habla Basura", ruta: "Editorial › Habla Basura", href: "editorial-laucha.html#habla-basura" });
     SUBTITULOS.filter(([titulo]) => { const t = normalizar(titulo); return t.includes(q) || t.includes(original); })
       .forEach(([titulo, pagina, href]) => lista.push({ ir: true, seccion: titulo, ruta: pagina, href }));
-    return lista.slice(0, 8);
+    // Resultados especiales de los logros (js/logros.js) que se pueden elegir: van primero.
+    const especiales = (window.BM_LOGROS?.buscador?.(texto) || []).filter(e => e.accion);
+    return [...especiales, ...lista].slice(0, 8);
   }
 
   // Frecuencias impresas: códigos «BM#…» que solo existen en papel. Si el código es real,
@@ -217,12 +219,19 @@
       activa = -1;
       campo.removeAttribute("aria-activedescendant");
       if (!campo.value.trim() || plano(campo.value).length < 2) { cerrar(); return; }
+      const avisos = (window.BM_LOGROS?.buscador?.(campo.value) || []).filter(e => !e.accion);
+      avisos.forEach(e => {
+        const item = nodo("li", "buscador-vacio");
+        item.setAttribute("role", "presentation");
+        item.append(nodo("strong", "", e.titulo));
+        lista.append(item);
+      });
       if (/^bm#/i.test(campo.value.trim())) {
         const codigo = nodo("li", "buscador-vacio");
         codigo.setAttribute("role", "presentation");
         codigo.append(nodo("strong", "", "Frecuencia impresa. "), "Aprieta Enter para sintonizarla.");
         lista.append(codigo);
-      } else if (!opciones.length) {
+      } else if (!opciones.length && !avisos.length) {
         const vacio = nodo("li", "buscador-vacio");
         vacio.setAttribute("role", "presentation");
         vacio.append(nodo("strong", "", "Sin señal. "), "Prueba con una banda, un local o una ciudad.");
@@ -233,12 +242,15 @@
         item.id = "buscador-opcion-" + i;
         item.setAttribute("role", "option");
         item.setAttribute("aria-selected", "false");
-        const a = enlace("", o.href);
+        const a = enlace("", o.href || "#");
         a.tabIndex = -1;
-        if (o.ir) a.append(nodo("span", "buscador-que", "Ir a "), nodo("strong", "buscador-seccion", o.seccion));
+        if (o.accion) {
+          a.append(nodo("span", "buscador-que", o.titulo), nodo("small", "buscador-pagina", o.detalle || ""));
+          a.addEventListener("click", e => { e.preventDefault(); o.accion(); campo.value = ""; cerrar(); });
+        } else if (o.ir) a.append(nodo("span", "buscador-que", "Ir a "), nodo("strong", "buscador-seccion", o.seccion));
         else if (o.nombre) a.append(nodo("span", "buscador-que", o.nombre), " en ", nodo("strong", "buscador-seccion", o.seccion));
         else a.append(nodo("span", "buscador-que", "“" + o.que + "”"), " en ", nodo("strong", "buscador-seccion", o.seccion));
-        a.append(nodo("small", "buscador-pagina", o.ruta));
+        if (!o.accion) a.append(nodo("small", "buscador-pagina", o.ruta));
         item.append(a);
         item.addEventListener("pointerdown", e => e.preventDefault());  // que el campo no pierda el foco antes del clic
         lista.append(item);
@@ -278,7 +290,8 @@
       await cargarIndice();
       opciones = resultados(campo.value);
       const elegida = opciones[activa >= 0 ? activa : 0];
-      if (elegida) location.href = elegida.href;
+      if (elegida?.accion) { elegida.accion(); campo.value = ""; cerrar(); }
+      else if (elegida) location.href = elegida.href;
     });
   }
   montarBuscador();
@@ -410,7 +423,7 @@
     const pasos = [
       [0, "Iniciando…"],
       [450, "Comprobando MEMORY CARD (BM1)…"],
-      [950, () => "Cargando logros: " + String(window.BM_LOGROS?.hechos() ?? 0).padStart(2, "0") + " / " + (window.BM_LOGROS?.total || 48)],
+      [950, () => "Cargando logros: " + String(window.BM_LOGROS?.hechos() ?? 0).padStart(2, "0") + " / " + (window.BM_LOGROS?.total || 60)],
       [1450, "Sintonizando 66.6 FM…"],
       [1950, "Listo."]
     ];
@@ -422,9 +435,11 @@
       esperas.push(setTimeout(() => bloque.classList.add("lleno"), t));
     });
     let cerrado = false;
-    const cerrar = () => {
+    const cerrar = e => {
       if (cerrado) return;
       cerrado = true;
+      // IMPACIENTE: la persona se saltó la pantalla (clic, toque o tecla), no esperó a que terminara.
+      if (e) setTimeout(() => document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "impaciente" } })), 300);
       esperas.forEach(clearTimeout);
       removeEventListener("keydown", cerrar);
       capa.remove();  // corte seco, sin fundido

@@ -62,7 +62,7 @@
     { id: "habitue", nivel: 2, nombre: "LE BASURE HABITUÉL", como: "Visita el sitio en tres días distintos.", texto: "Mi casa, su casa.", pista: "Vuelve otro día. Y otro.", forma: "corazon", color: "oro", icono: "♥" },
     { id: "obediencia", nivel: 2, nombre: "OBEDIENCIA", como: "Haz clic cuando te lo pidan.", texto: "Preguntas sobre el libre albedrío.", pista: "Hazle caso al botón.", forma: "triangulo", color: "cian", icono: "OK?" },
     { id: "tas", nivel: 3, nombre: "TAS ANY%", como: "Recorre las cuatro páginas del menú en menos de 5 segundos.", texto: "El rayo macuín.", pista: "La vuelta al mundo en 5 segundos.", forma: "rayo", color: "oro", icono: "5s" },
-    { id: "plagas", nivel: 3, nombre: "CONTROL DE PLAGAS", como: "Aplasta todas las ratitas.", texto: "Llamen al exorcista.", pista: "Apaga la llama de una vida inocente 6 veces.", forma: "rata", color: "rojo", icono: "x6" },
+    { id: "plagas", nivel: 3, nombre: "RUTA GENOCIDA", como: "Aplasta 16 ratitas.", texto: "En días como estos... niños como tú...", pista: "15 left.", forma: "rata", color: "rojo", icono: "x16" },
     { id: "newgrounds", nivel: 2, nombre: "ORIGINAL WEB USER", como: "Haz clic en un enlace que lleve a Newgrounds.", texto: "De aquí salieron leyendas.", pista: "Llega hasta el lugar donde nació TBOI.", forma: "hex", color: "oro", icono: "NG" },
     { id: "logro", nivel: 1, nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", pista: "No lo pienses tanto.", forma: "rombo", color: "acido", icono: "OK" },
     { id: "recarga", nivel: 2, nombre: "QUÉ QUIERES DE MÍ", como: "Recarga la página 4 veces seguidas.", texto: "Se siente como que te hundan la cabeza en el agua.", pista: "Insiste, hasta que cargue bien.", forma: "circulo", color: "cian", icono: "F5" },
@@ -76,13 +76,36 @@
     { id: "locales", nivel: 3, nombre: "FISCALIZACIÓN", como: "Abre todos los locales del mapa.", texto: "Un poco de todo en el abanico de calidad.", pista: "Cada local, sin excepción.", forma: "puerta", color: "cromo", icono: "✓" },
     { id: "groupie", nivel: 1, nombre: "CAZATALENTOS", como: "Abre la ficha de un artista.", texto: "Oye, yo a ti te he visto en internet...", pista: "Sapea a uno de nuestros amigos.", forma: "estrella5", color: "cian", icono: "FAN" },
     { id: "porteno", nivel: 2, nombre: "ESTE PUERTO ESCURRE CULTURA", como: "Abre la ficha de 15 artistas de la región de Valparaíso.", texto: "SANTIAGO, NUNCA TE HEMOS NECESITADO.", pista: "En mi región abundan las mentes maestras.", forma: "escudo", color: "acido", icono: "V" },
-    { id: "manager", nivel: 3, nombre: "MANAGER", como: "Abre la ficha de 30 artistas distintos.", texto: "Te pagamos con visibilidad.", pista: "Ayyy me encanta la escena.", forma: "afiche", color: "oro", icono: "30" },
+    { id: "manager", nivel: 3, nombre: "MANAGER", como: "Abre la ficha de 30 artistas distintos.", texto: "Te pagamos con visibilidad.", pista: "veintinueve músicos y después uno más.", forma: "afiche", color: "oro", icono: "30" },
     { id: "compartir", nivel: 1, nombre: "BOCA A BOCA", como: "Comparte una tocata.", texto: "Como un buen beso.", pista: "Que tu amigo que no fue sepa lo que se perdió.", forma: "globo", color: "acido", icono: "↗" },
     { id: "fanzine", nivel: 2, nombre: "HAZLO TÚ MISMX", como: "Genera tu propio fanzine en Haz tu fanzine.", texto: "Imprime, reparte y repite.", pista: "Laucha te presta la impresora.", forma: "copia", color: "magenta", icono: "DIY" },
     { id: "habla", nivel: 1, nombre: "DÍMELO, BASURA", como: "Haz clic en el formulario de Habla Basura.", texto: "Todxs tienen algo que decir.", pista: "Se reciben textos.", forma: "globo", color: "cromo", icono: "..." },
     { id: "sacrilegio", nivel: 2, nombre: "SACRILEGIO", como: "Hojea un fanzine de principio a fin.", texto: "Definitivamente se siente mejor en físico.", pista: "hasta la última página.", forma: "afiche", color: "cian", icono: "1/8" },
     { id: "campeones", nivel: 2, nombre: "CIUDAD DE CAMPEONES", como: "Haz clic en el vagón (está en el mapa).", texto: "Calera querida, siempre en mi corazón.", pista: "El recinto que nos vio nacer.", forma: "corazon", color: "rojo", icono: "LC" },
     { id: "quietos", nivel: 1, nombre: "UY, QUIETOS", como: "Desactiva el movimiento del sitio.", texto: "Si no te mueves, no te ve.", pista: "Mucho movimiento, parenlo.", forma: "ojo", color: "cromo", icono: "||" },
+    // 8.5: logros nuevos de Noctan (planilla «Logros»)
+    { id: "guardar", nivel: 2, nombre: "CTRL + S", como: "Guarda tu memory card en un archivo .sav.", texto: "En caso de accidentes.", pista: "Asegúrate de que no se te vayan a perder.", forma: "copia", color: "cromo", icono: "S" },
+    { id: "bestia", nivel: 2, nombre: "LA MARCA DE LA BESTIA", como: "Busca 666 en el buscador y hazle clic.", texto: "La rata es un ángel caído.", pista: "Algo satánico en el buscador.", forma: "diablo", color: "rojo", icono: "6" },
+    { id: "offline", nivel: 2, nombre: "NOOB", como: "Consigue 100 puntos o más en el minijuego.", texto: "Vibe-coded BasuraSlop.", pista: "Apaga el internet y saca 100 puntos.", forma: "pantalla", color: "acido", icono: "100" },
+    { id: "konami", nivel: 2, nombre: "CÓDIGO RATAMI", como: "↑ ↑ ↓ ↓ ← → ← → B A", texto: "Por supuesto que sí.", pista: "El código Konami.", forma: "estrella", color: "magenta", icono: "BA" },
+    { id: "aplastar", nivel: 1, nombre: "NOOOOOO", como: "Aplasta una ratita.", texto: "¡LLAMEN A UNA AMBULANCIA!!!!!!", pista: "Apaga la llama de una vida inocente.", forma: "rata", color: "rojo", icono: "x1" },
+    { id: "error", nivel: 3, nombre: "PARTIDA CORRUPTA", como: "Llega a una página rota.", texto: "01000011 01001000 01010101 01010000 01000001 01001100 01001111", pista: "Hay páginas que simplemente no existen.", forma: "hex", color: "cromo", icono: "404" },
+    { id: "pedido", nivel: 2, nombre: "LOGRO AL DENTE", como: "Pídele un logro al buscador.", texto: "¿Para servir o llevar?", pista: "Solo tienes que pedirlo.", forma: "globo", color: "oro", icono: "?" },
+    { id: "offline2", nivel: 3, nombre: "PRO", como: "Consigue 300 puntos o más en el minijuego.", texto: "Official Basura Moment #37", pista: "Triplica tu puntaje.", forma: "pantalla", color: "oro", icono: "300" },
+    { id: "dj", nivel: 1, nombre: "DJ T.H.C", como: "Llama al DJ.", texto: "¡TOLOZA HOMO CHAN SINTONIZANDO EN VIVO!!!", pista: "Él te espera en su cabina.", forma: "casete", color: "cian", icono: "DJ" },
+    { id: "zapping", nivel: 1, nombre: "ZAPPING", como: "Haz clic en «Tocata aleatoria» 5 veces.", texto: "Podría hacer esto todo el día.", pista: "Revisa 5 tocatas, pero yo elijo cuáles.", forma: "pantalla", color: "cian", icono: "CH" },
+    { id: "impaciente", nivel: 1, nombre: "IMPACIENTE", como: "Sáltate la pantalla de arranque.", texto: "Ey, ey, más despacio, cerebrito.", pista: "No esperes ni un segundo para entrar.", forma: "rayo", color: "acido", icono: ">>" },
+    { id: "dj2", nivel: 3, nombre: "OYENTE FRECUENTE", como: "Llama al DJ 16 veces.", texto: "¡QUERIDO AUDITOR, LA PROGRAMACIÓN DE HOY ESTÁ DEDICADA A TI!!!", pista: "Sintonízalo harto.", forma: "casete", color: "magenta", icono: "x16" },
+    // Secretos (nivel 5): no se ven hasta conseguirlos y no cuentan para el total ni para el platino.
+    { id: "secreto1", nivel: 5, nombre: "ARG", como: "Encuentra un código impreso.", texto: "El DJ quiere hablar contigo...", pista: "", forma: "casete", color: "magenta", icono: "#" },
+    { id: "secreto2", nivel: 5, nombre: "TENEMOS QUE IR MÁS PROFUNDO", como: "Encuentra todos los códigos impresos.", texto: "CIGARRA6606", pista: "", forma: "ojo", color: "cromo", icono: "x6" },
+    { id: "secreto3", nivel: 5, nombre: "NEW GAME+", como: "Formatea la memory card después de conseguir el platino.", texto: "Un verdadero GAMER.", pista: "", forma: "corona", color: "platino", icono: "+" },
+    { id: "secreto5", nivel: 5, nombre: "CUARTA PARED", como: "Imprime la ficha de una tocata.", texto: "Interacciones ya consideradas.", pista: "", forma: "copia", color: "cromo", icono: "P" },
+    { id: "secreto6", nivel: 5, nombre: "HACKER", como: "Consigue 666 puntos o más en el minijuego.", texto: "giveitem c118\nrepeat 50", pista: "", forma: "pantalla", color: "rojo", icono: "666" },
+    { id: "secreto7", nivel: 5, nombre: "RUTA RARA", como: "Aplasta 666 ratitas.", texto: "Ella se hizo más fuerte.", pista: "", forma: "rata", color: "magenta", icono: "666" },
+    { id: "secreto8", nivel: 5, nombre: "NOCLIP", como: "LAT 66 LNG 666", texto: "La ubicación del objeto.", pista: "", forma: "estrella", color: "cian", icono: "?" },
+    { id: "secreto9", nivel: 5, nombre: "ALQUIMIA RATÓNICA", como: "Haz clic en el logro de platino desbloqueado 66 veces.", texto: "BASURA DE AMATISTA", pista: "", forma: "corona", color: "magenta", icono: "66" },
+    { id: "secreto11", nivel: 5, nombre: "SPAM", como: "Llama al DJ 666 veces.", texto: "HORA DE HACER UN TRATO MUY [[SPECIL]]", pista: "", forma: "globo", color: "oro", icono: "$" },
     { id: "platino", nivel: 4, nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", pista: "BASURA DE PLATINO.", forma: "corona", color: "platino", icono: "P" }
   ];
   const porId = id => LOGROS.find(l => l.id === id);
@@ -143,6 +166,7 @@
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     agregarA("respaldos", fechaChile());
+    desbloquear("guardar");
   }
   async function importarSav(archivo) {
     const texto = await archivo.text();
@@ -271,13 +295,43 @@
     if (!estado.logros.platino && CUENTAN.every(l => l.id === "platino" || estado.logros[l.id])) desbloquear("platino");
   }
   document.addEventListener("bm:logro", e => desbloquear(e.detail?.id));
-  document.addEventListener("bm:anotar", e => { if (e.detail?.lista) agregarA(e.detail.lista, e.detail.valor); });
+  document.addEventListener("bm:anotar", e => {
+    if (!e.detail?.lista) return;
+    agregarA(e.detail.lista, e.detail.valor);
+    if (e.detail.lista === "frecuencias") revisarFrecuencias();
+    if (e.detail.lista === "sinSenal") revisarSinSenal();
+  });
+  // ARG / TENEMOS QUE IR MÁS PROFUNDO: frecuencias impresas encontradas (son 6, ver herramientas/frecuencias.mjs).
+  function revisarFrecuencias() {
+    const encontradas = (estado.frecuencias || []).length;
+    if (encontradas >= 1) desbloquear("secreto1");
+    if (encontradas >= 6) desbloquear("secreto2");
+  }
+  // NOOB / PRO / HACKER: mejor puntaje de Sin señal (js/juegos.js).
+  function revisarSinSenal() {
+    const mejor = Math.max(0, ...(estado.sinSenal || []).map(Number).filter(Number.isFinite));
+    if (mejor >= 100) desbloquear("offline");
+    if (mejor >= 300) desbloquear("offline2");
+    if (mejor >= 666) desbloquear("secreto6");
+  }
 
   // Lo que necesitan otras partes: la pantalla de arranque (contador) y el codec de Warén FM (pistas).
   window.BM_LOGROS = {
     total: CUENTAN.length,
     hechos: () => CUENTAN.filter(l => estado.logros[l.id]).length,
-    bloqueados: () => CUENTAN.filter(l => !estado.logros[l.id] && l.id !== "platino").map(({ id, nombre, pista }) => ({ id, nombre, pista }))
+    bloqueados: () => CUENTAN.filter(l => !estado.logros[l.id] && l.id !== "platino").map(({ id, nombre, pista }) => ({ id, nombre, pista })),
+    // Resultados especiales del buscador (js/y2k.js). Con «accion» se pueden elegir; sin ella son solo un aviso.
+    buscador(texto) {
+      const t = String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[¿?¡!.,;:]/g, "").replace(/\s+/g, " ").trim();
+      const lista = [];
+      // LA MARCA DE LA BESTIA: no lleva a ningún lado y desaparece una vez conseguido.
+      if (t === "666" && !estado.logros.bestia) lista.push({ titulo: "666", detalle: "▒▒▒ ▒▒▒▒▒▒ ▒▒▒▒▒", accion: () => desbloquear("bestia") });
+      // LOGRO AL DENTE: hay que escribir la frase completa.
+      if (t === "quiero un logro") lista.push(estado.logros.pedido
+        ? { titulo: "Lo siento, es solo uno por persona." }
+        : { titulo: "¿Un logro? Claro, aquí tienes.", detalle: "Haz clic para recibirlo", accion: () => desbloquear("pedido") });
+      return lista;
+    }
   };
 
   // ------------------------------------------------------------------
@@ -327,6 +381,12 @@
         });
       }
       if (logro.id === "logro") boton.addEventListener("click", () => desbloquear("logro"));
+      // ALQUIMIA RATÓNICA: 66 clics en la medalla de platino ya desbloqueada.
+      if (logro.id === "platino" && hecho) boton.addEventListener("click", () => {
+        estado.clicsPlatino = (estado.clicsPlatino || 0) + 1;
+        guardar();
+        if (estado.clicsPlatino >= 66) desbloquear("secreto9");
+      });
       item.append(boton, info);
       lista.append(item);
     });
@@ -398,6 +458,7 @@
       guardar(); pintarPanel();
       armado = false; borrar.textContent = "Formatear";
       avisar("Memory card formateada.");
+      if (teniaPlatino) desbloquear("secreto3");
     });
     pintarPanel();
   }
@@ -428,6 +489,9 @@
     if (estado.paginas.length >= MENU.length) desbloquear("turista");
     if (hora < 5) desbloquear("noctambulx");
     if (estado.dias.length >= 3) desbloquear("habitue");
+    if (pagina === "otra" && document.body.classList.contains("pagina-404")) desbloquear("error");
+    revisarFrecuencias();
+    revisarSinSenal();
   }, 900);
 
   document.addEventListener("click", e => {
@@ -464,6 +528,35 @@
   document.addEventListener("bm:fanzine", () => desbloquear("fanzine"));
   document.addEventListener("bm:hojeado", () => desbloquear("sacrilegio"));
   document.addEventListener("bm:quieto", e => { if (e.detail.quieto) desbloquear("quietos"); });
+  // DJ T.H.C / OYENTE FRECUENTE / SPAM: llamadas a la cabina, sumadas entre visitas (js/radio.js).
+  document.addEventListener("bm:llamada", () => {
+    estado.llamadas = (estado.llamadas || 0) + 1;
+    guardar();
+    if (estado.llamadas >= 1) desbloquear("dj");
+    if (estado.llamadas >= 16) desbloquear("dj2");
+    if (estado.llamadas >= 666) desbloquear("secreto11");
+  });
+  // ZAPPING: botón «Tocata aleatoria» de las fichas (js/archivo.js), sumado entre visitas.
+  document.addEventListener("bm:zapping", () => {
+    estado.zapping = (estado.zapping || 0) + 1;
+    guardar();
+    if (estado.zapping >= 5) desbloquear("zapping");
+  });
+  // CUARTA PARED: imprimir la ficha de una tocata.
+  if (pagina === "ficha") addEventListener("beforeprint", () => desbloquear("secreto5"));
+  // CÓDIGO RATAMI: con el teclado en la página de inicio, o pegando las flechas en el buscador (celular).
+  const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+  let konami = 0;
+  if (pagina === "inicio") addEventListener("keydown", e => {
+    if (e.target.closest?.("input, textarea, select")) return;
+    const tecla = e.key.toLowerCase();
+    konami = tecla === KONAMI[konami] ? konami + 1 : tecla === KONAMI[0] ? (konami === 2 ? 2 : 1) : 0;
+    if (konami === KONAMI.length) { konami = 0; desbloquear("konami"); }
+  });
+  document.addEventListener("input", e => {
+    if (e.target.id !== "buscador-sitio-campo") return;
+    if (e.target.value.replace(/\s+/g, "").toLowerCase() === "↑↑↓↓←→←→ba") desbloquear("konami");
+  });
 
   window.datosListos?.then(datos => {
     const id = new URLSearchParams(location.search).get("id");
@@ -625,14 +718,17 @@
     setTimeout(() => aviso.remove(), 2200);
   }
 
-  // CONTROL DE PLAGAS: una ratita cruza cada página de vez en cuando; hay que aplastar las seis.
+  // NOOOOOO / RUTA GENOCIDA / RUTA RARA: una ratita cruza estas páginas de vez en cuando, en cada
+  // visita. Cuando se aplasta una, otra vuelve a pasar más tarde. La memoria cuenta todas las aplastadas.
   const LUGARES_RATITAS = ["inicio", "tocatas", "ficha", "artista", "editorial", "radio"];
-  function soltarRatita() {
-    if (!LUGARES_RATITAS.includes(pagina) || (estado.ratitas || []).includes(pagina)) return;
+  if (typeof estado.aplastadas !== "number") estado.aplastadas = (estado.ratitas || []).length;  // antes de la 8.5: una por página
+  const SVG_RATITA = '<svg viewBox="0 0 64 32" aria-hidden="true"><path d="M6 22c-4 0-6-2-5-3s3 1 6 1c2 0 3-1 5-2" fill="none" stroke="#ff372f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22c0-8 9-14 21-14 6 0 10 2 14 4l7-2c3 0 5 3 7 6 1 2 0 4-3 4l-6 1c-3 4-9 6-19 6H16c-3 0-4-1-4-3Z" fill="#ff372f" stroke="#050505" stroke-width="2"/><circle cx="50" cy="12" r="4.5" fill="#ff8a80" stroke="#050505" stroke-width="1.5"/><circle cx="56" cy="16" r="1.6" fill="#050505"/><path d="M22 28v3M30 28v3M40 28v3M46 27v3" stroke="#050505" stroke-width="2.5" stroke-linecap="round"/></svg>';
+  function soltarRatita(primera = true) {
+    if (!LUGARES_RATITAS.includes(pagina)) return;
     const ratita = nodo("button", "ratita");
     ratita.type = "button";
     ratita.setAttribute("aria-label", "Aplastar a la ratita");
-    ratita.innerHTML = '<svg viewBox="0 0 64 32" aria-hidden="true"><path d="M6 22c-4 0-6-2-5-3s3 1 6 1c2 0 3-1 5-2" fill="none" stroke="#ff372f" stroke-width="2.5" stroke-linecap="round"/><path d="M12 22c0-8 9-14 21-14 6 0 10 2 14 4l7-2c3 0 5 3 7 6 1 2 0 4-3 4l-6 1c-3 4-9 6-19 6H16c-3 0-4-1-4-3Z" fill="#ff372f" stroke="#050505" stroke-width="2"/><circle cx="50" cy="12" r="4.5" fill="#ff8a80" stroke="#050505" stroke-width="1.5"/><circle cx="56" cy="16" r="1.6" fill="#050505"/><path d="M22 28v3M30 28v3M40 28v3M46 27v3" stroke="#050505" stroke-width="2.5" stroke-linecap="round"/></svg>';
+    ratita.innerHTML = SVG_RATITA;
     let vuelta = 0;
     const cruzar = () => {
       if (document.hidden || !ratita.isConnected) { vuelta = setTimeout(cruzar, 5000); return; }
@@ -648,11 +744,16 @@
       ratita.style.left = x + "px";
       ratita.disabled = true;
       setTimeout(() => ratita.remove(), 2500);
-      if (agregarA("ratitas", pagina) >= LUGARES_RATITAS.length) desbloquear("plagas");
+      estado.aplastadas = (estado.aplastadas || 0) + 1;
+      guardar();
+      if (estado.aplastadas >= 1) desbloquear("aplastar");
+      if (estado.aplastadas >= 16) desbloquear("plagas");
+      if (estado.aplastadas >= 666) desbloquear("secreto7");
+      setTimeout(() => soltarRatita(false), 20000 + Math.random() * 20000);  // viene otra
     }, { once: true });
     document.body.append(ratita);
     if (quieto.matches) ratita.classList.add("asomada");  // sin movimiento: se queda asomada en una esquina
-    else vuelta = setTimeout(cruzar, 6000 + Math.random() * 9000);
+    else vuelta = setTimeout(cruzar, primera ? 6000 + Math.random() * 9000 : 0);
   }
   // Los huevos de las fichas esperan a que la ficha exista.
   (window.datosListos || Promise.resolve()).finally(() => setTimeout(() => { esconderHuevo(); soltarRatita(); }, 600));

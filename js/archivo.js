@@ -84,7 +84,6 @@ function iniciarArchivo(tocatas) {
       muro.append(tarjeta);
     }
   }
-  filtros.append(botonCanalAlAzar(eventos));
   filtros.addEventListener("input", pintar);
   filtros.addEventListener("submit", e => { e.preventDefault(); pintar(); });
   filtros.addEventListener("reset", () => setTimeout(pintar, 0));
@@ -92,24 +91,48 @@ function iniciarArchivo(tocatas) {
   pintar();
 }
 
-// «CH ?»: salta a una tocata al azar del archivo, con un golpe de nieve como al cambiar de canal.
-function botonCanalAlAzar(tocatas, menos = "") {
-  const boton = nodo("button", "boton-sistema canal-azar");
+// Las tocatas en orden de fecha: la primera es el canal 1 (CH01), y así sucesivamente.
+function tocatasEnOrden(tocatas) {
+  return [...tocatas].sort((a, b) => a.fecha.localeCompare(b.fecha) || a.id.localeCompare(b.id));
+}
+const canalDe = (orden, tocata) => "CH" + String(1 + orden.indexOf(tocata)).padStart(2, "0");
+
+// Al final de cada ficha: tocata anterior, tocata aleatoria y tocata siguiente (por fecha).
+// La aleatoria cambia de canal con un golpe de nieve en pantalla completa.
+function navegacionTocatas(tocatas, evento) {
+  const orden = tocatasEnOrden(tocatas);
+  const i = orden.indexOf(evento);
+  const barra = nodo("nav", "navegar-tocatas");
+  barra.setAttribute("aria-label", "Otras tocatas");
+  const vecina = (tocata, texto, clase) => {
+    if (!tocata) {
+      const vacio = nodo("span", "boton boton-secundario " + clase + " deshabilitado", texto);
+      vacio.setAttribute("aria-disabled", "true");
+      return vacio;
+    }
+    const a = enlace(texto, fichaURL(tocata.id), "boton boton-secundario " + clase);
+    a.title = canalDe(orden, tocata) + " · " + tocata.titulo;
+    return a;
+  };
+  barra.append(vecina(orden[i - 1], "← Tocata anterior", "tocata-anterior"), botonTocataAleatoria(orden, evento), vecina(orden[i + 1], "Tocata siguiente →", "tocata-siguiente"));
+  return barra;
+}
+
+function botonTocataAleatoria(orden, actual) {
+  const boton = nodo("button", "boton canal-azar", "Tocata aleatoria");
   boton.type = "button";
-  boton.append(nodo("span", "", "CH ?"));
-  boton.setAttribute("aria-label", "Ir a una tocata al azar");
-  boton.title = "Tocata al azar";
   boton.addEventListener("click", () => {
-    const opciones = tocatas.filter(t => t.id !== menos);
+    const opciones = orden.filter(t => t !== actual);
     const destino = opciones[Math.floor(Math.random() * opciones.length)];
     if (!destino) return;
+    document.dispatchEvent(new CustomEvent("bm:zapping"));  // logro ZAPPING
     const ir = () => { location.href = fichaURL(destino.id); };
     if (movimientoReducido.matches) { ir(); return; }
     const nieve = nodo("div", "nieve-zapping");
     nieve.setAttribute("aria-hidden", "true");
     const lienzo = nodo("canvas");
     lienzo.width = 240; lienzo.height = 160;
-    nieve.append(lienzo, nodo("span", "", "CH " + String(1 + tocatas.indexOf(destino)).padStart(2, "0")));
+    nieve.append(lienzo, nodo("span", "", canalDe(orden, destino)));
     document.body.append(nieve);
     const ctx = lienzo.getContext("2d", { alpha: false });
     const texturas = texturasDeRuido(4, 105, 52, 128).map(t => ctx.createPattern(t, "repeat"));
@@ -281,7 +304,6 @@ function iniciarFicha(tocatas, buscarArtista) {
   const acciones = nodo("div", "acciones-ficha");
   acciones.append(botonCompartir(evento));
   if (evento.fecha >= hoyEnChile()) acciones.append(botonCalendario(evento));
-  acciones.append(botonCanalAlAzar(tocatas, evento.id));
   texto.append(acciones);
   if (evento.descripcion) texto.append(nodo("h2", "", "Descripción"), parrafoConCorchetes(evento.descripcion, "descripcion-tocata"));
   const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);
@@ -313,6 +335,7 @@ function iniciarFicha(tocatas, buscarArtista) {
   const registro = registroFotografico(evento);
   texto.append(nodo("h2", "", "Registro fotográfico"), registro);
   iniciarCarrusel(registro);
+  texto.append(navegacionTocatas(tocatas, evento));
 }
 
 const ORGANIZA_POR_DEFECTO = [{ nombre: "Basura Moderna", url: "https://www.instagram.com/basuramoderna.cl/" }];

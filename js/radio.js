@@ -522,6 +522,7 @@ function iniciarCodec(codec) {
   });
   colgar.addEventListener("click", () => cortar());
   llamar.addEventListener("click", () => {
+    document.dispatchEvent(new CustomEvent("bm:llamada"));  // logros DJ T.H.C, OYENTE FRECUENTE y SPAM
     const faltan = window.BM_LOGROS?.bloqueados() || [];
     const dato = faltan.length
       ? "Te tengo un dato, pero no le digai a nadie: " + elegirUna(faltan).pista
