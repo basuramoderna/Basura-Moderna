@@ -29,7 +29,7 @@
   const CENTRO = W / 2;
   const PASO = 1000 / 60;
   // Dificultad: sube cada 10 salas, rápido hasta la sala 100 y después lento hasta la 400.
-  // Pensado para que 100 puntos cueste, 300 sea difícil y 666 sea ridículo.
+  // Logros: NOOB a los 30 puntos, PRO a los 100 y HACKER (secreto) a los 666.
   const multiplicador = sala => {
     const ciclo = Math.floor((sala - 1) / 10);
     return ciclo <= 10 ? 1 + ciclo * .07 : Math.min(2.3, 1.7 + (ciclo - 10) * .02);
@@ -291,7 +291,7 @@
       limpia = true;
       puntos = sala;
       // NOOB, PRO y HACKER se dan en el momento, sin esperar a perder.
-      if ([100, 300, 666].includes(puntos)) {
+      if ([30, 100, 666].includes(puntos)) {
         mejor = Math.max(mejor, puntos);
         document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "salasSinSenal", valor: puntos } }));
       }

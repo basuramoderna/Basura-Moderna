@@ -273,6 +273,7 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 
 ## Cambios respecto a la 8.5
 
+- **Metas de Sin señal:** NOOB con 30 puntos, PRO con 100 y HACKER (secreto) sigue con 666.
 - **Sin señal:** NOOB, PRO y HACKER ya no se dan con el puntaje del corredor viejo (que contaba otros puntos). El juego anota sus salas en la lista `salasSinSenal`; a quien los recibió por error se le quitan una sola vez.
 
 ## Cambios respecto a la 8.4
