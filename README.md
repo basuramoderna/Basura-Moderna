@@ -269,11 +269,12 @@ Para cambiar los logros, edita la lista `LOGROS` en `js/logros.js`: `nombre`, `c
 
 - **Galletas de verdad:** la primera vez, un aviso de «cookies» que dice que el sitio no usa cookies, solo una memory card.
 - **Página rota:** la página 404 es una memory card corrupta, con la barra, el menú y el pie de siempre.
-- **Sin señal:** si se cae internet mientras se navega, aparece un minijuego de la rata saltando bolsas de basura (espacio, flecha arriba o tocar la pantalla). No descarga nada.
+- **Sin señal:** si se cae internet mientras se navega, aparece un minijuego al estilo The Binding of Isaac: la rata limpia salas del basural. Cada sala limpia vale 1 punto y cada 10 salas hay un jefe (Bolsa Madre, El Camión y Rata Rey, por turnos); al vencerlo, la rata recupera vida y gana una mejora. WASD para moverse y flechas para disparar; en pantalla táctil, arrastrar a la izquierda mueve y a la derecha dispara. La dificultad sube cada 10 salas hasta la 400. El mejor puntaje queda en la memory card (lista `sinSenal`). Solo se abre sin internet y no descarga nada. Para probarlo: modo avión, o en las herramientas del navegador, Red → Sin conexión.
 
 ## Cambios respecto a la 8.4
 
 - **Medallas nuevas de Noctan** para los 11 primeros logros (de «Donde emana la basura» a «Fan real»), cada una con su silueta bloqueada.
+- **Sin señal, de nuevo:** el minijuego pasa de corredor a salas al estilo The Binding of Isaac: 1 punto por sala, un jefe cada 10 salas y velocidad pareja en cualquier pantalla.
 - **Logros por nivel:** aro de color en cada medalla (desbloqueada o no) y panel ordenado de verde a amarillo. Sin palabras que lo digan. Lugar preparado para logros secretos (morado), que no se ven ni cuentan hasta conseguirlos.
 
 ## Cambios respecto a la 8.3
