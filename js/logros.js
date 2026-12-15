@@ -121,6 +121,19 @@
   let estado = VACIO();
   try { estado = { ...estado, ...JSON.parse(localStorage.getItem(CLAVE) || "{}") }; } catch {}
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {} };
+  // 8.6: en la 8.5, NOOB, PRO y HACKER se daban con el puntaje del corredor viejo (otros puntos).
+  // Una sola vez: se quitan si no se ganaron jugando las salas (y el platino, si dependía de PRO).
+  if (!estado.revisionSinSenal) {
+    const salas = Math.max(0, ...(estado.salasSinSenal || []).map(Number).filter(Number.isFinite));
+    for (const [id, meta] of [["offline", 100], ["offline2", 300], ["secreto6", 666]]) {
+      if (estado.logros[id] && salas < meta) {
+        delete estado.logros[id];
+        if (id === "offline2") delete estado.logros.platino;
+      }
+    }
+    estado.revisionSinSenal = 1;
+    guardar();
+  }
   const agregarA = (lista, valor) => {
     estado[lista] = Array.isArray(estado[lista]) ? estado[lista] : [];
     if (!estado[lista].includes(valor)) { estado[lista].push(valor); guardar(); }
@@ -300,7 +313,7 @@
     if (!e.detail?.lista) return;
     agregarA(e.detail.lista, e.detail.valor);
     if (e.detail.lista === "frecuencias") revisarFrecuencias();
-    if (e.detail.lista === "sinSenal") revisarSinSenal();
+    if (e.detail.lista === "salasSinSenal") revisarSinSenal();
   });
   // ARG / TENEMOS QUE IR MÁS PROFUNDO: frecuencias impresas encontradas (son 6, ver herramientas/frecuencias.mjs).
   function revisarFrecuencias() {
@@ -308,9 +321,10 @@
     if (encontradas >= 1) desbloquear("secreto1");
     if (encontradas >= 6) desbloquear("secreto2");
   }
-  // NOOB / PRO / HACKER: mejor puntaje de Sin señal (js/juegos.js).
+  // NOOB / PRO / HACKER: mejor puntaje de Sin señal en salas (js/juegos.js).
+  // La lista «sinSenal» es del corredor de antes de la 8.5, con otros puntos: no cuenta.
   function revisarSinSenal() {
-    const mejor = Math.max(0, ...(estado.sinSenal || []).map(Number).filter(Number.isFinite));
+    const mejor = Math.max(0, ...(estado.salasSinSenal || []).map(Number).filter(Number.isFinite));
     if (mejor >= 100) desbloquear("offline");
     if (mejor >= 300) desbloquear("offline2");
     if (mejor >= 666) desbloquear("secreto6");
