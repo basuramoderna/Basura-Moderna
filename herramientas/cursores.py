@@ -26,11 +26,13 @@ from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
+# Tamaño de los cursores (9.6): las formas se dibujan más grandes, pero cada pixel sigue siendo un pixel.
+ESCALA = 1.15  # más que esto, algunos cursores pasarían de 32 px y Chrome los esconde cerca de su barra
 DESTINO = RAIZ / "assets" / "cursores"
-CURSORES = ["flecha", "mano", "texto", "espera", "prohibido", "lupa-mas", "lupa-menos", "mira"]
+CURSORES = ["flecha", "mano", "texto", "espera", "prohibido", "lupa-mas", "lupa-menos", "mira", "mapa", "arrastrar"]
 VERSION = __import__("json").loads((RAIZ / "data" / "sitio.json").read_text(encoding="utf-8")).get("version", "1")
 RESPALDO = {"flecha": "default", "mano": "pointer", "texto": "text", "espera": "wait", "prohibido": "not-allowed",
-            "lupa-mas": "zoom-in", "lupa-menos": "zoom-out", "mira": "crosshair"}
+            "lupa-mas": "zoom-in", "lupa-menos": "zoom-out", "mira": "crosshair", "mapa": "grab", "arrastrar": "grabbing"}
 
 
 # ======================================================================
@@ -79,17 +81,51 @@ def contornear(m, letra="X"):
     return recortar(nuevo)
 
 
+def agrandar(m):
+    """Agranda un dibujo hecho a mano sin engordar sus pixeles: el relleno crece ESCALA veces, las
+    líneas de adentro siguen siendo de 1 pixel y el contorno de afuera se vuelve a trazar."""
+    alto, ancho = len(m), len(m[0])
+    def afuera(x, y):
+        return not (0 <= x < ancho and 0 <= y < alto) or m[y][x] == "."
+    borde = {(x, y) for y in range(alto) for x in range(ancho)
+             if m[y][x] == "X" and any(afuera(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    nuevo_ancho, nuevo_alto = round(ancho * ESCALA), round(alto * ESCALA)
+    fuente = lambda i, total, viejo: min(viejo - 1, int((i + .5) * viejo / total))
+    nuevo = lienzo(nuevo_ancho, nuevo_alto)
+    for y in range(nuevo_alto):
+        sy = fuente(y, nuevo_alto, alto)
+        for x in range(nuevo_ancho):
+            sx = fuente(x, nuevo_ancho, ancho)
+            letra = m[sy][sx]
+            if letra == "." or (sx, sy) in borde:
+                continue
+            if letra == "X":
+                # una línea de adentro: solo la primera fila o columna de su bloque, para que siga fina
+                primera_x = x == 0 or fuente(x - 1, nuevo_ancho, ancho) != sx
+                primera_y = y == 0 or fuente(y - 1, nuevo_alto, alto) != sy
+                vecinos_x = 0 < sx < ancho - 1 and m[sy][sx - 1] == "X" and m[sy][sx + 1] == "X"
+                vecinos_y = 0 < sy < alto - 1 and m[sy - 1][sx] == "X" and m[sy + 1][sx] == "X"
+                if not ((vecinos_x and primera_y) or (vecinos_y and primera_x) or (primera_x and primera_y)):
+                    # relleno que había alrededor de la línea
+                    letra = next((m[sy + dy][sx + dx] for dx, dy in ((1, 0), (0, 1), (-1, 0), (0, -1))
+                                  if 0 <= sx + dx < ancho and 0 <= sy + dy < alto and m[sy + dy][sx + dx] not in ".X"), "X")
+            nuevo[y][x] = letra
+    return contornear(nuevo)
+
+
 def halo(m, letra="W"):
     """Segundo contorno por fuera, para que se vea sobre fondo negro y sobre fondo claro."""
     return contornear(m, letra)
 
 
 def mascara(ancho, alto, dentro, letra="o"):
-    """Pinta cada pixel cuyo centro cumple dentro(x, y) (que puede devolver la letra a usar)."""
+    """Pinta cada pixel cuyo centro cumple dentro(x, y) (que puede devolver la letra a usar).
+    Las medidas van en el tamaño de diseño; el lienzo sale ESCALA veces más grande."""
+    ancho, alto = math.ceil(ancho * ESCALA), math.ceil(alto * ESCALA)
     m = lienzo(ancho, alto)
     for y in range(alto):
         for x in range(ancho):
-            r = dentro(x + .5, y + .5)
+            r = dentro((x + .5) / ESCALA, (y + .5) / ESCALA)
             if r:
                 m[y][x] = r if isinstance(r, str) else letra
     return m
@@ -134,14 +170,14 @@ def armar(partes, angulo=0, sin_linea=(), pliegues=()):
     líneas extra [(parte, forma)] dentro de una parte. Gira la figura «angulo» grados a la izquierda."""
     a = math.radians(angulo)
     c, s = math.cos(a), math.sin(a)
-    a_local = lambda x, y: (x * c - y * s, x * s + y * c)
+    a_local = lambda x, y: ((x * c - y * s) / ESCALA, (x * s + y * c) / ESCALA)
     def parte_en(x, y):
         u, v = a_local(x, y)
         for nombre, letra, forma in partes:
             if forma(u, v):
                 return nombre, letra
         return None, "."
-    n, off = 70, 35
+    n, off = 90, 45
     g = [[parte_en(x - off + .5, y - off + .5) for x in range(n)] for y in range(n)]
     m = [[letra for _, letra in fila] for fila in g]
     orden = [p[0] for p in partes]
@@ -174,7 +210,7 @@ def flecha_base(letra="o"):
     return contornear(mascara(16, 25, poligono(FLECHA_PUNTOS), letra))
 
 
-def ibeam(alto=19):
+def ibeam(alto=22):
     filas = ["www.www", "wXXwXXw", ".wwXww."] + ["..wXw.."] * (alto - 6) + [".wwXww.", "wXXwXXw", "www.www"]
     return [list(f) for f in filas]
 
@@ -228,16 +264,16 @@ def lupa(signo, aro="o", vidrio="g", mango="r"):
             return mango
         return None
     m = contornear(mascara(n, n, d))
-    centro = 9  # centro del vidrio, ya con el contorno
-    for i in range(centro - 3, centro + 4):
+    centro = round(c * ESCALA) + 1  # centro del vidrio, ya con el contorno
+    for i in range(centro - 4, centro + 5):
         m[centro][i] = "X"
         if signo == "+":
             m[i][centro] = "X"
     return m
 
 
-def mira(linea="r", centro="r", hueco=4):
-    n, c = 23, 11
+def mira(linea="r", centro="r", hueco=5):
+    n, c = 27, 13
     m = lienzo(n, n)
     for i in range(1, n - 1):
         if abs(i - c) >= hueco:
@@ -245,6 +281,27 @@ def mira(linea="r", centro="r", hueco=4):
             m[i][c] = linea
     m[c][c] = centro
     return contornear(m)
+
+
+def alfiler(cabeza="o", centro="g"):
+    """Para el mapa (9.6): un alfiler de ubicación; hace clic con la punta."""
+    def d(x, y):
+        if math.hypot(x - 7.5, y - 7.5) <= 2.4:
+            return centro
+        if math.hypot(x - 7.5, y - 7.5) <= 6.6 or poligono([(1.6, 9.6), (13.4, 9.6), (7.5, 20.5)])(x, y):
+            return cabeza
+        return None
+    return contornear(mascara(15, 21, d))
+
+
+def cruz_mover(letra="o"):
+    """Para arrastrar el mapa (9.6): cuatro flechas que salen del centro."""
+    c = 10
+    puntos = [(c - 1.6, c - 1.6), (c - 1.6, 4), (c - 4.2, 4), (c, -.2), (c + 4.2, 4), (c + 1.6, 4), (c + 1.6, c - 1.6),
+              (16, c - 1.6), (16, c - 4.2), (20.2, c), (16, c + 4.2), (16, c + 1.6), (c + 1.6, c + 1.6),
+              (c + 1.6, 16), (c + 4.2, 16), (c, 20.2), (c - 4.2, 16), (c - 1.6, 16), (c - 1.6, c + 1.6),
+              (4, c + 1.6), (4, c + 4.2), (-.2, c), (4, c - 4.2), (4, c - 1.6)]
+    return contornear(mascara(21, 21, poligono(puntos), letra))
 
 
 # ======================================================================
@@ -318,12 +375,12 @@ def alambre(m):
 
 def fosforo_flecha():
     m = alambre(mascara(16, 25, poligono(FLECHA_PUNTOS)))
-    for y in range(5, 10):  # el cursor de texto que parpadea, adentro de la flecha
-        m[y][3] = "a"
+    for y in range(7, 13):  # el cursor de texto que parpadea, adentro de la flecha
+        m[y][4] = "a"
     return m
 
 
-def corchetes(n=19, brazo=6, centro=True):
+def corchetes(n=21, brazo=7, centro=True):
     m = lienzo(n, n)
     for i in range(brazo):
         for g in (0, 1):
@@ -339,7 +396,7 @@ def corchetes(n=19, brazo=6, centro=True):
 
 
 def bloque_texto():
-    return contornear([["a"] * 6 for _ in range(16)])
+    return contornear([["a"] * 7 for _ in range(18)])
 
 
 def giro():
@@ -358,7 +415,7 @@ def giro():
 
 
 def caja_tachada():
-    n = 17
+    n = 19
     m = lienzo(n, n)
     for i in range(n):
         for g in (0, 1):
@@ -370,15 +427,15 @@ def caja_tachada():
 
 def lupa_alambre(signo):
     """Corchetes de selección con un + o un − adentro."""
-    n = 19
+    n = 21
     m = lienzo(n, n)
-    for i in range(5):
+    for i in range(6):
         for g in (0, 1):
             for x, y in ((i, g), (g, i), (n - 1 - i, g), (n - 1 - g, i), (i, n - 1 - g), (g, n - 1 - i),
                          (n - 1 - i, n - 1 - g), (n - 1 - g, n - 1 - i)):
                 m[y][x] = "a"
     c = n // 2
-    for i in range(c - 3, c + 4):
+    for i in range(c - 4, c + 5):
         m[c][i] = "a"
         if signo == "+":
             m[i][c] = "a"
@@ -434,11 +491,12 @@ def disco():
 def plaga_flecha():
     """Flecha de pelaje gris con una cola rosada larga que sale de la base y ondea."""
     base = mascara(32, 36, poligono(FLECHA_PUNTOS))
-    for i in range(300):
-        t = i / 299
-        x = 11 + 15 * t + 3.2 * math.sin(t * 7)
-        y = 23.5 + 9 * t * (1 - t) * 1.6 + 3.2 * (math.cos(t * 7) - 1) * t
-        if 0 <= int(x) < 32 and 0 <= int(y) < 36 and base[int(y)][int(x)] == ".":
+    alto, ancho = len(base), len(base[0])
+    for i in range(400):
+        t = i / 399
+        x = (11 + 12 * t + 2.8 * math.sin(t * 7)) * ESCALA
+        y = (23.5 + 9 * t * (1 - t) * 1.6 + 3.2 * (math.cos(t * 7) - 1) * t) * ESCALA
+        if 0 <= int(x) < ancho and 0 <= int(y) < alto and base[int(y)][int(x)] == ".":
             base[int(y)][int(x)] = "p"
     return contornear(recortar(base))
 
@@ -516,7 +574,7 @@ XbbXXXXbbbXXXXbbX
 
 
 def aguja():
-    filas = ["W.W.W", "XWXWX", ".WXW."] + [".WXW."] * 12 + [".WrW.", "WrrrW", ".WrW.", "..W.."]
+    filas = ["W.W.W", "XWXWX", ".WXW."] + [".WXW."] * 14 + [".WrW.", "WrrrW", ".WrW.", "..W.."]
     return [list(f) for f in filas]
 
 
@@ -560,8 +618,9 @@ def hexa(c):
 JUEGOS = {
     "basura": {
         "nombre": "Mano de obra",
-        "dibujos": {"flecha": guante(), "mano": MANO_ROCK, "texto": ibeam(), "espera": reloj_arena(),
-                    "prohibido": prohibido(), "lupa-mas": lupa("+"), "lupa-menos": lupa("-"), "mira": mira()},
+        "dibujos": {"flecha": guante(), "mano": agrandar(MANO_ROCK), "texto": ibeam(), "espera": agrandar(reloj_arena()),
+                    "prohibido": prohibido(), "lupa-mas": lupa("+"), "lupa-menos": lupa("-"), "mira": mira(),
+                    "mapa": alfiler("r", "o"), "arrastrar": cruz_mover()},
         "colores": {"X": "#0b0b0b", "o": "#f1f0e9", "r": "#ff372f", "w": "#f1f0e9", "s": "#ff372f", "k": "#bdb9ae",
                     "g": ("#2ff3ff", 70)},
         "luz": "#ffffff", "sombra": "#aaa69c", "proyectada": 110,
@@ -570,7 +629,8 @@ JUEGOS = {
         "nombre": "Fósforo",
         "dibujos": {"flecha": fosforo_flecha(), "mano": corchetes(), "texto": bloque_texto(), "espera": giro(),
                     "prohibido": caja_tachada(), "lupa-mas": lupa_alambre("+"), "lupa-menos": lupa_alambre("-"),
-                    "mira": mira("a", "a", 3)},
+                    "mira": mira("a", "a", 3), "mapa": alambre(mascara(15, 21, lambda x, y: math.hypot(x - 7.5, y - 7.5) <= 6.6 or poligono([(1.6, 9.6), (13.4, 9.6), (7.5, 20.5)])(x, y))),
+                    "arrastrar": alambre(cruz_mover())},
         "colores": {"X": "#000000", "a": "#c6ff1a", "n": ("#000000", 150), "b": "#a6d816", "c": "#7fa812",
                     "d": "#5a780d", "e": "#3d5209"},
         "proyectada": 0,
@@ -579,7 +639,7 @@ JUEGOS = {
         "nombre": "Plata quemada",
         "dibujos": {"flecha": plata_flecha(), "mano": destello(), "texto": ibeam(), "espera": disco(),
                     "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
-                    "mira": destello(7.5, 17)},
+                    "mira": destello(7.5, 17), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},
         "colores": {"X": "#0b0b0b", "o": "#d7deec", "d": "#6f7c99", "w": "#ffffff", "e": "#ffd6f5", "f": "#cfeeff",
                     "g": ("#d9e6ff", 110), "h": "#fff1c2", "t": ("#ffffff", 60)},
         "luz": "#ffffff", "sombra": "#4a5470", "proyectada": 110,
@@ -589,26 +649,27 @@ JUEGOS = {
         "nombre": "Plaga",
         "dibujos": {"flecha": plaga_flecha(), "mano": cara_rata(), "texto": ibeam(), "espera": queso(),
                     "prohibido": prohibido("p"), "lupa-mas": lupa("+", "o", "g", "p"), "lupa-menos": lupa("-", "o", "g", "p"),
-                    "mira": mira("p", "o")},
+                    "mira": mira("p", "o"), "mapa": alfiler("p", "q"), "arrastrar": cruz_mover()},
         "colores": {"X": "#1b1716", "o": "#9b958c", "p": "#ff9ab8", "q": "#e0577f", "w": "#ff9ab8",
                     "y": "#ffd23f", "v": "#fff09a", "z": "#c7951a", "g": ("#fff3d6", 90)},
         "luz": "#c9c3b8", "sombra": "#5e5953", "proyectada": 110,
     },
     "tinta": {
         "nombre": "Tinta y aguja",
-        "dibujos": {"flecha": daga(), "mano": corazon(), "texto": aguja(), "espera": halo(CALAVERA),
+        "dibujos": {"flecha": daga(), "mano": corazon(), "texto": aguja(), "espera": halo(agrandar(CALAVERA)),
                     "prohibido": halo(prohibido("o")), "lupa-mas": halo(lupa("+", "o", "g", "o")),
-                    "lupa-menos": halo(lupa("-", "o", "g", "o")), "mira": halo(mira("o", "o", 3))},
+                    "lupa-menos": halo(lupa("-", "o", "g", "o")), "mira": halo(mira("o", "o", 3)),
+                    "mapa": halo(alfiler("h", "i")), "arrastrar": halo(cruz_mover())},
         "colores": {"X": "#0b0b0b", "W": "#f4f2ea", "o": "#d4142e", "h": "#d4142e", "i": "#ffffff", "b": "#f4ecd6",
                     "r": "#d4142e", "g": ("#2a9d5c", 140), "c": "#bdb39a", "k": "#0b0b0b"},
         "luz": "#ff6b7d", "sombra": "#6e0614", "proyectada": 0,
     },
     "oficina": {
         "nombre": "Horario de oficina",
-        "dibujos": {"flecha": flecha_base(), "mano": MANITO, "texto": ibeam(),
-                    "espera": [[{"r": "X"}.get(c, c) for c in f] for f in reloj_arena()],
+        "dibujos": {"flecha": flecha_base(), "mano": agrandar(MANITO), "texto": ibeam(),
+                    "espera": agrandar([[{"r": "X"}.get(c, c) for c in f] for f in reloj_arena()]),
                     "prohibido": prohibido("r", "o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
-                    "mira": mira("X", "X")},
+                    "mira": mira("X", "X"), "mapa": alfiler("o", "d"), "arrastrar": cruz_mover()},
         "colores": {"X": "#000000", "o": "#ffffff", "w": "#ffffff", "r": "#e01b1b", "s": "#e8c84a", "g": ("#a6caf0", 150),
                     "d": "#808080"},
         "proyectada": 0,
@@ -656,8 +717,11 @@ def caliente(nombre, m, juego):
         y = min(p[1] for p in pintados)
         xs = [p[0] for p in pintados if p[1] == y]
         return (round(sum(xs) / len(xs)), y)
+    if nombre == "mapa":  # la punta del alfiler
+        y = max(p[1] for p in pintados)
+        return (round(sum(p[0] for p in pintados if p[1] == y) / len([p for p in pintados if p[1] == y])), y)
     if nombre.startswith("lupa") and juego != "fosforo":
-        return (9, 9)
+        return (round(8.5 * ESCALA) + 1, round(8.5 * ESCALA) + 1)
     return (len(m[0]) // 2, len(m) // 2)
 
 
@@ -703,6 +767,19 @@ def escribir_css():
     :disabled {{
       cursor: var(--cursor-prohibido);
     }}
+    /* El mapa del circuito: alfiler para recorrerlo, cruz al arrastrarlo, mano sobre los locales */
+    .mapa-circuito,
+    .mapa-circuito .leaflet-grab {{
+      cursor: var(--cursor-mapa);
+    }}
+    .mapa-circuito.leaflet-dragging .leaflet-grab,
+    .mapa-circuito .leaflet-dragging .leaflet-grab {{
+      cursor: var(--cursor-arrastrar);
+    }}
+    .mapa-circuito .leaflet-interactive,
+    .mapa-circuito .leaflet-control a {{
+      cursor: var(--cursor-mano);
+    }}
   }}
 }}
 """
@@ -720,7 +797,7 @@ def main():
     escribir_css()
     print(f"cursores: {len(JUEGOS)} juegos × {len(CURSORES)} cursores en assets/cursores/ y css/componentes/cursores.css")
     if "--muestra" in sys.argv:
-        escala, celda = 5, 34
+        escala, celda = 5, 36
         lamina = Image.new("RGBA", (celda * escala * len(CURSORES), celda * escala * len(JUEGOS) * 2), (0, 0, 0, 255))
         for j, juego in enumerate(JUEGOS.values()):
             for fondo in (0, 1):

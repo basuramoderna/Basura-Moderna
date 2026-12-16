@@ -115,6 +115,11 @@ function montarHablaBasura(habla) {
     lista.append(articulo);
   }
   caja.append(lista);
+  // Mientras no abre (9.6): la caja se ve igual, pero sus textos salen en 0 y 1 y la cruzan las cintas
+  if (habla.proximamente) {
+    aBinario(caja);
+    clausurar(caja.closest(".ventana"));
+  }
 }
 
 window.datosListos.then(({ editorial }) => {

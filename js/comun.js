@@ -3,7 +3,8 @@
 // Las usan todas las páginas. Los textos editables se insertan como texto, nunca como HTML.
 //
 // Índice
-//   1. Nodos, enlaces e imágenes
+//   1. Nodos, enlaces e imágenes (y los avisos: «no se puede encontrar», zapping a otra página,
+//      cintas de «PRÓXIMAMENTE» y texto en 0 y 1)
 //   2. Fechas en hora de Chile
 //   3. Movimiento (sí / no) y sonido
 //   4. Pantalla de tele: estática y zapping de los banners
@@ -138,6 +139,56 @@ function dialogoNoEncontrado({ archivo, titulo, texto, acciones }) {
   cuerpo.append(icono, textos);
   ventana.append(barra, cuerpo);
   return ventana;
+}
+
+// Cambio de canal a otra página: golpe de nieve en pantalla completa con el número de canal
+// (tocata aleatoria y artista aleatorio). Con movimiento apagado, va directo.
+function zappingA(destino, rotulo) {
+  if (movimientoReducido.matches) { location.href = destino; return; }
+  const nieve = nodo("div", "nieve-zapping");
+  nieve.setAttribute("aria-hidden", "true");
+  const lienzo = nodo("canvas");
+  lienzo.width = 240; lienzo.height = 160;
+  nieve.append(lienzo, nodo("span", "", rotulo));
+  document.body.append(nieve);
+  const ctx = lienzo.getContext("2d", { alpha: false });
+  const texturas = texturasDeRuido(4, 105, 52, 128).map(t => ctx.createPattern(t, "repeat"));
+  let cuadro = 0;
+  const reloj = setInterval(() => {
+    ctx.setTransform(1, 0, 0, 1, -Math.random() * 128, -Math.random() * 128);
+    ctx.fillStyle = texturas[cuadro++ % texturas.length];
+    ctx.fillRect(0, 0, 400, 300);
+  }, 50);
+  setTimeout(() => { clearInterval(reloj); location.href = destino; }, 520);
+}
+addEventListener("pageshow", () => document.querySelectorAll(".nieve-zapping").forEach(n => n.remove()));
+
+// Cintas de escena del crimen (9.6): marcan una sección que todavía no abre. El contenido queda
+// detrás, sin poder tocarse, y quien usa lector de pantalla oye solo «Próximamente».
+function clausurar(caja, texto = "PRÓXIMAMENTE") {
+  if (!caja || caja.classList.contains("clausurada")) return;
+  caja.classList.add("clausurada");
+  for (const hijo of caja.children) {
+    hijo.inert = true;
+    hijo.setAttribute("aria-hidden", "true");
+  }
+  const cintas = nodo("div", "cintas-policiales");
+  cintas.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i++) {
+    const cinta = nodo("div", "cinta-policial cinta-" + (i + 1));
+    cinta.append(nodo("span", "", Array(14).fill(texto).join("   ✕   ")));
+    cintas.append(cinta);
+  }
+  caja.append(cintas, nodo("p", "solo-lector", texto.charAt(0) + texto.slice(1).toLowerCase() + "."));
+}
+
+// Texto «encriptado»: cada letra pasa a ser un 0 o un 1 (los espacios y saltos se mantienen).
+function aBinario(raiz) {
+  const recorrido = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+  let semilla = 7;
+  for (let n = recorrido.nextNode(); n; n = recorrido.nextNode()) {
+    n.textContent = n.textContent.replace(/\S/g, () => ((semilla = (semilla * 16807) % 2147483647) & 1) ? "1" : "0");
+  }
 }
 
 // ---- 2. Fechas en hora de Chile ----
@@ -377,7 +428,7 @@ const sonido = (() => {
     if (fila) fila.prepend(boton);  // primero en la fila de botones del pie
     else document.body.append(boton);
     document.addEventListener("pointerdown", e => {
-      if (e.target.closest("a,button,summary,select,label,.ampliar") && !e.target.closest(".boton-sonido")) clic();
+      if (e.target.closest("a,button,summary,select,label,.ampliar,.leaflet-marker-icon") && !e.target.closest(".boton-sonido")) clic();  // también los locales del mapa (9.6)
       else ctx();
     }, { passive: true });
     document.addEventListener("pointerover", e => {

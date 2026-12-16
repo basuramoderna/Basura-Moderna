@@ -129,13 +129,13 @@
   }
   @media (max-width: 520px) {
     :root {
-      --alto-banner: 19rem;
+      --alto-banner: 13rem;  /* 9.6: más bajo, sin el espacio vacío de abajo */
     }
   }
 
   /* ---- Capa Y2K: herramientas ---- */
   ::selection {
-    background: var(--magenta);
+    background: var(--rojo-claro);  /* sigue a la paleta de BM//OS (9.6) */
     color: var(--tinta-fotocopia);
   }
   /* Los cursores viven en componentes/cursores.css (9.2) */
@@ -207,6 +207,11 @@
   @media (min-width: 521px) {
     :root {
       --alto-banner: clamp(520px, 72vh, 720px);
+    }
+  }
+  @media (min-width: 521px) and (max-width: 760px) {
+    :root {
+      --alto-banner: 20rem;
     }
   }
 

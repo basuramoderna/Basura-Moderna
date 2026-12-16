@@ -337,14 +337,12 @@
   .medidor i {
     display: block;
     flex: 1;
-    background: #ff604b;
+    background: var(--rojo-claro);
     opacity: .78;
   }
+  /* El <audio> no se ve: lo maneja la barra del reproductor (radio.css, 9.6) */
   .radio-frente audio {
-    display: block;
-    width: 100%;
-    margin-top: 17px;
-    min-height: 42px;
+    display: none;
   }
   /* Editorial Laucha y lector de fanzines */
   .editorial-cab {
@@ -972,11 +970,6 @@
       inset: 2% 1%;
     }
   }
-  .portada-vacia .portada-nota,
-  .portada-vacia .tema-play span.portada-nota {
-    font-size: 54px;
-    color: #3c3a36;
-  }
   @media (max-width: 520px) {
     /* En el celular el banner crece con su texto, para que no se corte */
     .cab-seccion {
@@ -1042,7 +1035,7 @@
     height: 16%;
     top: -20%;
     pointer-events: none;
-    background: url("../../assets/decoracion/fotocopia.webp") center/220px, linear-gradient(rgba(255, 55, 47, .18), rgba(47, 243, 255, .14));
+    background: url("../../assets/decoracion/fotocopia.webp") center/220px, linear-gradient(color-mix(in srgb, var(--rojo) 18%, transparent), rgba(47, 243, 255, .14));
     mix-blend-mode: screen;
     opacity: .9;
     animation: barrido 9s linear infinite;
@@ -1066,18 +1059,18 @@
     /* ------------------------------------------------------------------------
        Banners: más compactos, para que el contenido aparezca antes
        ------------------------------------------------------------------------ */
+    /* 9.6: en el celular el inicio queda igual que en el computador: logo a la izquierda, rata a la derecha */
     .portada-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr);
       justify-items: center;
       text-align: center;
-      padding-block: 30px 34px;
-      padding-top: 46px;
-      padding-bottom: 24px;
-      gap: 12px;
+      padding-top: 40px;
+      padding-bottom: 16px;
+      gap: 8px;
     }
     .raton-portada,
     .raton-portada > img:first-child {
-      width: 124px;
+      width: min(100%, 150px);
     }
     .intro-portada {
       margin-inline: auto;
@@ -1090,9 +1083,6 @@
     .cab-seccion .descripcion-banner {
       font-size: .98rem;
       line-height: 1.5;
-    }
-    .portada-vacia .portada-nota {
-      font-size: 36px;
     }
   }
 }

@@ -92,7 +92,6 @@ function iniciarArchivo(tocatas) {
 }
 
 // Al volver atrás, el navegador puede restaurar la página tal como quedó, con la nieve encima: se quita.
-addEventListener("pageshow", () => document.querySelectorAll(".nieve-zapping").forEach(n => n.remove()));
 
 // Las tocatas en orden de fecha: la primera es el canal 1 (CH01), y así sucesivamente.
 function tocatasEnOrden(tocatas) {
@@ -129,23 +128,7 @@ function botonTocataAleatoria(orden, actual) {
     const destino = opciones[Math.floor(Math.random() * opciones.length)];
     if (!destino) return;
     document.dispatchEvent(new CustomEvent("bm:zapping"));  // logro ZAPPING
-    const ir = () => { location.href = fichaURL(destino.id); };
-    if (movimientoReducido.matches) { ir(); return; }
-    const nieve = nodo("div", "nieve-zapping");
-    nieve.setAttribute("aria-hidden", "true");
-    const lienzo = nodo("canvas");
-    lienzo.width = 240; lienzo.height = 160;
-    nieve.append(lienzo, nodo("span", "", canalDe(orden, destino)));
-    document.body.append(nieve);
-    const ctx = lienzo.getContext("2d", { alpha: false });
-    const texturas = texturasDeRuido(4, 105, 52, 128).map(t => ctx.createPattern(t, "repeat"));
-    let cuadro = 0;
-    const reloj = setInterval(() => {
-      ctx.setTransform(1, 0, 0, 1, -Math.random() * 128, -Math.random() * 128);
-      ctx.fillStyle = texturas[cuadro++ % texturas.length];
-      ctx.fillRect(0, 0, 400, 300);
-    }, 50);
-    setTimeout(() => { clearInterval(reloj); ir(); }, 520);
+    zappingA(fichaURL(destino.id), canalDe(orden, destino));
   });
   return boton;
 }

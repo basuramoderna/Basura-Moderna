@@ -5,12 +5,13 @@
     position: relative;
     overflow: hidden;
     padding: 20px 21px 17px;
-    border: 1px solid #7f302d;
-    background: repeating-linear-gradient(0deg,transparent 0 3px,#7f261730 3px 4px),#270f0d;
-    color: #ff7e67;
+    /* la pantalla del equipo toma el color de la paleta de BM//OS (9.6) */
+    border: 1px solid color-mix(in srgb, var(--rojo-oscuro) 70%, #000);
+    background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--rojo-oscuro) 19%, transparent) 3px 4px), color-mix(in srgb, var(--rojo-oscuro) 22%, #050505);
+    color: var(--rojo-brillo);
   }
   .pantalla-fm .meta {
-    color: #ffac9d;
+    color: var(--rojo-luz);
   }
   .radio-lista {
     padding: clamp(18px,3vw,36px);
@@ -42,38 +43,10 @@
     font: 400 .87rem/1.4 var(--mono);
   }
   .cortes button:hover {
-    color: #ff857b;
+    color: var(--rojo-brillo);
   }
   .cortes button span {
-    color: #ffa393;
-  }
-  .rotacion {
-    display: grid;
-    grid-template-columns: 100px 1fr;
-    gap: 17px;
-    align-items: center;
-    background: #1b1b1a;
-    border: 1px solid var(--borde);
-    padding: 14px;
-  }
-  .rotacion img {
-    width: 100%;
-    height: 115px;
-    object-fit: cover;
-  }
-  .rotacion h3 {
-    font-size: 1.6rem;
-    margin: 5px 0;
-  }
-  .rotacion p {
-    font-size: .92rem;
-  }
-  .rotacion .acciones {
-    gap: 13px;
-    margin-top: 9px;
-  }
-  .rotacion .enlace-linea {
-    font-size: .77rem;
+    color: var(--rojo-luz);
   }
   .video-simbolo {
     width: 66px;
@@ -89,17 +62,7 @@
     background: #131313;
     clip-path: polygon(0 0,100% 50%,0 100%);
   }
-  @media(max-width: 1000px) {
-    .rotacion {
-      grid-template-columns: 75px 1fr;
-      padding: 10px;
-      gap: 11px;
-    }
-  }
   @media(max-width: 760px) {
-    .rotaciones {
-      grid-template-columns: 1fr;
-    }
     .radio-lista {
       border-left: none;
       border-top: 1px solid var(--borde);
@@ -472,77 +435,165 @@
     color: #b9b5ac;
     font-size: .85rem;
   }
-  /* En rotación: reproductor con la portada, y debajo el tema */
-  .rotaciones {
+  /* En rotación (9.6): cada disco es un vinilo con la portada impresa, que gira mientras suena */
+  .semana-cabeza {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .semana-rotulo {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    font: 24px/1 var(--letra-sistema);
+  }
+  .semana-cabeza .semana-rotulo {
+    margin: 0;
+    min-width: 13ch;
+  }
+  .semana-estado {
+    padding: 4px 6px;
+    background: var(--rojo);
+    color: var(--tinta-fotocopia);
+    font-size: 16px;
+  }
+  .discos-rotacion {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 22px;
   }
-  .rotaciones .rotacion {
+  .disco-rotacion {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 0;
     border: 2px solid var(--hueso);
     background: #121212;
     box-shadow: 5px 5px 0 var(--rojo);
   }
-  .rotacion-portada {
+  .tocadiscos {
     position: relative;
-    aspect-ratio: 1;
-    min-height: 0;
-    background: var(--tinta-fotocopia);
+    display: grid;
+    place-items: center;
+    padding: 16px;
     border-bottom: 2px solid var(--hueso);
+    background: radial-gradient(circle at 50% 45%, #2a2a28, #0c0c0c 70%);
+  }
+  .vinilo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
     overflow: hidden;
+    border-radius: 50%;
+    background: #0b0b0b;
+    box-shadow: 0 0 0 3px #050505, 0 0 0 4px #3a3a37, 0 10px 22px rgba(0, 0, 0, .7);
+    animation: vinilo-gira 1.8s linear infinite paused;
   }
-  .rotacion-portada.sonando {
-    aspect-ratio: 16 / 9;
+  .girando .vinilo {
+    animation-play-state: running;
   }
-  .rotacion .rotacion-portada img,
-  .tema-play,
-  .rotacion-portada iframe {
+  .vinilo img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    border: 0;
-  }
-  .rotacion .rotacion-portada img {
     object-fit: cover;
-    color: transparent;
   }
-  .tema-play {
-    padding: 0;
-    background: #000;
-    display: block;
-    cursor: var(--cursor-mano);
+  .vinilo-liso {
+    background: url("../../assets/decoracion/fotocopia-oscura.webp") center/220px, #151515;
   }
-  .tema-play img {
-    transition: filter .15s;
+  /* Surcos y brillo del vinilo sobre la portada */
+  .vinilo-surcos {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px),
+      conic-gradient(from 30deg, transparent 0 12%, rgba(255, 255, 255, .22) 16%, transparent 22% 62%, rgba(255, 255, 255, .14) 66%, transparent 72%);
+    mix-blend-mode: hard-light;
   }
-  .tema-play:is(:hover, :focus-visible) img {
-    filter: brightness(.7);
+  .vinilo-hoyo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9%;
+    aspect-ratio: 1;
+    border: 3px solid #050505;
+    border-radius: 50%;
+    background: #1b1b1a;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .35);
   }
-  .rotacion-portada.portada-vacia {
+  @keyframes vinilo-gira {
+    to { transform: rotate(1turn); }
+  }
+  .disco-play {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
     display: grid;
     place-items: center;
-    background: url("../../assets/decoracion/fotocopia.webp") center/260px, #151515;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--tinta-fotocopia);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--rojo-claro) 45%, var(--rojo-profundo));
+    color: var(--tinta-fotocopia);
+    font: 16px/1 var(--letra-sistema);
+    box-shadow: 2px 3px 0 var(--tinta-fotocopia);
   }
-  .rotacion-texto {
+  .disco-play:is(:hover, :focus-visible) {
+    background: radial-gradient(circle at 35% 30%, #fff, var(--acido) 45%, #4d6b00);
+  }
+  .disco-play:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  /* El video de YouTube chico, visible (YouTube lo exige) bajo el disco */
+  .disco-video {
+    border-bottom: 2px solid var(--hueso);
+    background: #000;
+  }
+  .disco-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    border: 0;
+  }
+  .disco-video.disco-spotify iframe {
+    aspect-ratio: auto;
+    height: 152px;
+    min-height: 0;
+  }
+  .disco-rotacion.con-video {
+    order: 0;
+  }
+  .disco-rotacion .disco-video {
+    order: 1;
+  }
+  .disco-texto {
+    order: 2;
     display: flex;
     flex-direction: column;
     flex: 1;
+    gap: 2px;
     padding: 14px 16px 16px;
   }
-  .rotacion-texto .meta {
+  .disco-texto .meta {
     color: var(--acido);
   }
-  .rotacion-texto h3 {
+  .disco-texto h3 {
     margin: 4px 0 2px;
     font: italic 900 clamp(1.15rem, 1.6vw, 1.5rem)/1.1 var(--display);
     text-transform: uppercase;
     overflow-wrap: anywhere;
+  }
+  .disco-texto .enlace-linea {
+    margin-top: auto;
+    padding-top: 12px;
   }
   .rotacion-banda {
     color: #e8e5de;
@@ -574,22 +625,21 @@
     border-color: var(--acido);
     color: #000;
   }
-  .rotacion-texto .acciones {
-    margin-top: auto;
-    padding-top: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
   @media (max-width: 1000px) {
-    .rotaciones {
+    .discos-rotacion {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 760px) {
-    .rotaciones {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .discos-rotacion {
       gap: 14px;
+    }
+    /* Sonando, el disco ocupa todo el ancho para que el video alcance los 200 px que pide YouTube */
+    .disco-rotacion.con-video {
+      grid-column: 1 / -1;
+    }
+    .disco-rotacion.con-video .vinilo {
+      max-width: 240px;
     }
     .transmisiones-lista li {
       flex-direction: column;
@@ -602,7 +652,7 @@
   }
 
   /* ---- Capa PS2: juego ---- */
-  .rotacion-texto h3,
+  .disco-texto h3,
   .video-pie h3 {
     text-shadow: -1.5px 0 rgba(47, 243, 255, .65), 1.5px 0 rgba(255, 47, 208, .65);
   }
@@ -632,11 +682,20 @@
     /* ------------------------------------------------------------------------
        Warén FM: menos alto en lo que aún está vacío
        ------------------------------------------------------------------------ */
-    .rotacion-texto {
+    .disco-texto {
       padding: 10px 10px 12px;
     }
-    .rotacion-texto h3 {
+    .disco-texto h3 {
       font-size: 1.05rem;
+    }
+    .tocadiscos {
+      padding: 10px;
+    }
+    .disco-play {
+      right: 6px;
+      bottom: 6px;
+      width: 44px;
+      height: 44px;
     }
     .rotacion-banda {
       font-size: .85rem;
@@ -649,10 +708,91 @@
     .cortes button {
       min-height: 44px;
     }
-    .rotacion-texto .acciones a {
+    .disco-texto .enlace-linea {
       display: inline-flex;
       align-items: center;
       min-height: 40px;
+    }
+  }
+
+  /* ---- Barra del reproductor de Warén FM (9.6): reproductor de los 2000 con el color de la paleta ---- */
+  .barra-audio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 7px 10px;
+    border: 1px solid var(--tinta-fotocopia);
+    border-radius: 8px;
+    background: linear-gradient(#2c2c2a, #141413 55%, #0c0c0b);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 1px var(--rojo-oscuro), 3px 3px 0 var(--tinta-fotocopia);
+  }
+  .barra-audio-play {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--tinta-fotocopia);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #fff, var(--rojo-claro) 40%, var(--rojo-profundo));
+    color: var(--tinta-fotocopia);
+    font: 16px/1 var(--letra-sistema);
+    box-shadow: 0 2px 0 var(--tinta-fotocopia);
+  }
+  .barra-audio-play:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  .barra-audio-avance {
+    flex: 1;
+    min-width: 60px;
+  }
+  .barra-audio-tiempo {
+    flex: none;
+    padding: 3px 6px;
+    border: 1px solid #000;
+    background: #050805;
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
+  }
+  .barra-audio-altavoz {
+    flex: none;
+    font-size: 15px;
+  }
+  .barra-audio-volumen {
+    flex: none;
+    width: 80px;
+  }
+  :root:is([data-paleta="mate"], [data-paleta="w2k"], [data-paleta="acido"]) .barra-audio {
+    border-radius: 0;
+  }
+  :root[data-paleta="w2k"] .barra-audio {
+    background: #d4d0c8;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, 3px 3px 0 var(--tinta-fotocopia);
+  }
+  :root[data-paleta="w2k"] .barra-audio-play {
+    border-radius: 0;
+    background: #d4d0c8;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040;
+  }
+  :root[data-paleta="acido"] .barra-audio,
+  :root[data-paleta="acido"] .barra-audio-play {
+    border-radius: 0;
+    border-color: #b4f01a;
+    background: #050805;
+    color: #b4f01a;
+    box-shadow: none;
+  }
+  @media (max-width: 520px) {
+    .barra-audio {
+      flex-wrap: wrap;
+    }
+    .barra-audio-avance {
+      flex-basis: calc(100% - 50px);
+    }
+    .barra-audio-volumen {
+      flex: 1;
     }
   }
 }

@@ -283,7 +283,6 @@
   .mapa-circuito {
     height: clamp(380px, 60vh, 620px);
     background: #6f6d68;
-    cursor: var(--cursor-mira);
   }
   .mapa-circuito.sin-mapa {
     display: grid;
