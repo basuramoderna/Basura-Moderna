@@ -195,6 +195,35 @@ function tarjetaDisco(disco, artista) {
   return tarjeta;
 }
 
+// Al final de cada ficha (9.6): artista anterior, aleatorio y siguiente, en orden alfabético.
+// El aleatorio cambia de canal como la tocata aleatoria; el número es su lugar en el abecedario.
+function navegacionArtistas(artistas, artista) {
+  const orden = [...artistas].sort((a, b) => a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" }));
+  const i = orden.indexOf(artista);
+  const canal = a => "CH" + String(1 + orden.indexOf(a)).padStart(2, "0");
+  const barra = nodo("nav", "navegar-tocatas navegar-artistas");
+  barra.setAttribute("aria-label", "Otros artistas");
+  const vecino = (otro, texto, clase) => {
+    if (!otro) {
+      const vacio = nodo("span", "boton boton-secundario " + clase + " deshabilitado", texto);
+      vacio.setAttribute("aria-disabled", "true");
+      return vacio;
+    }
+    const a = enlace(texto, fichaArtistaURL(otro.id), "boton boton-secundario " + clase);
+    a.title = canal(otro) + " · " + otro.nombre;
+    return a;
+  };
+  const azar = nodo("button", "boton canal-azar", "Artista aleatorio");
+  azar.type = "button";
+  azar.addEventListener("click", () => {
+    const opciones = orden.filter(a => a !== artista);
+    const destino = opciones[Math.floor(Math.random() * opciones.length)];
+    if (destino) zappingA(fichaArtistaURL(destino.id), canal(destino));
+  });
+  barra.append(vecino(orden[i - 1], "← Artista anterior", "tocata-anterior"), azar, vecino(orden[i + 1], "Artista siguiente →", "tocata-siguiente"));
+  return barra;
+}
+
 function iniciarFichaArtista(artistas) {
   const ficha = document.getElementById("ficha-artista");
   if (!ficha) return;
@@ -291,6 +320,7 @@ function iniciarFichaArtista(artistas) {
   ].filter(Boolean);
   if (faltan.length) cuerpo.append(nodo("p", "ficha-en-obra", "FICHA EN OBRA — faltan: " + faltan.join(" · ")));
   ficha.classList.add("ficha-artista-91");
+  cuerpo.append(navegacionArtistas(artistas, artista));
   ficha.replaceChildren(cabeza, cuerpo);
   recortar(nombre);
 }

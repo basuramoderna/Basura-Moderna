@@ -299,7 +299,14 @@
     height: 100%;
   }
   .ratita.corriendo {
-    animation: ratita-cruza 5.5s linear forwards;
+    animation: ratita-cruza var(--carrera, 5.5s) linear forwards;
+  }
+  /* De derecha a izquierda: el mismo cruce al revés, con la ratita mirando hacia el otro lado */
+  .ratita.al-reves {
+    transform: scaleX(-1);
+  }
+  .ratita.al-reves.corriendo {
+    animation-direction: reverse;
   }
   .ratita.corriendo svg {
     animation: ratita-trote .18s steps(2) infinite;

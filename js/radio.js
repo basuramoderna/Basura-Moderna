@@ -23,8 +23,47 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
   }
   pantalla.append(tipoPrograma, tituloPrograma, medidor);
   const audio = nodo("audio");
-  audio.controls = true;
   audio.preload = "metadata";
+  // Controles propios (9.6): una barra de reproductor de los 2000 que sigue a la paleta de BM//OS.
+  const barraAudio = nodo("div", "barra-audio");
+  const tocar = nodo("button", "barra-audio-play");
+  tocar.type = "button";
+  tocar.setAttribute("aria-label", "Reproducir");
+  tocar.append(nodo("span", "", "▶"));
+  const avance = Object.assign(nodo("input", "barra-audio-avance"), { type: "range", min: 0, max: 1000, value: 0, step: 1 });
+  avance.setAttribute("aria-label", "Posición en el programa");
+  const reloj = nodo("span", "barra-audio-tiempo", "0:00 / 0:00");
+  const volumen = Object.assign(nodo("input", "barra-audio-volumen"), { type: "range", min: 0, max: 100, value: 80, step: 1 });
+  volumen.setAttribute("aria-label", "Volumen");
+  const altavoz = nodo("span", "barra-audio-altavoz", "🔊");
+  altavoz.setAttribute("aria-hidden", "true");
+  barraAudio.append(tocar, avance, reloj, altavoz, volumen);
+  const llenar = rango => rango.style.setProperty("--lleno", (100 * (rango.value - rango.min) / (rango.max - rango.min)) + "%");
+  const pintarTiempo = () => {
+    const total = isFinite(audio.duration) ? audio.duration : 0;
+    if (!arrastrando) avance.value = total ? Math.round(1000 * audio.currentTime / total) : 0;
+    llenar(avance);
+    reloj.textContent = minutos(audio.currentTime || 0) + " / " + minutos(total);
+  };
+  let arrastrando = false;
+  tocar.addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(() => { estadoAudio.textContent = "No se pudo reproducir este audio."; });
+    else audio.pause();
+  });
+  avance.addEventListener("input", () => { arrastrando = true; llenar(avance); });
+  avance.addEventListener("change", () => {
+    arrastrando = false;
+    if (isFinite(audio.duration)) audio.currentTime = audio.duration * avance.value / 1000;
+  });
+  volumen.addEventListener("input", () => { audio.volume = volumen.value / 100; llenar(volumen); });
+  audio.volume = .8;
+  llenar(volumen);
+  for (const evento of ["timeupdate", "loadedmetadata", "durationchange", "emptied"]) audio.addEventListener(evento, pintarTiempo);
+  const pintarBoton = () => {
+    tocar.firstChild.textContent = audio.paused ? "▶" : "❚❚";
+    tocar.setAttribute("aria-label", audio.paused ? "Reproducir" : "Pausar");
+  };
+  for (const evento of ["play", "pause", "ended", "emptied"]) audio.addEventListener(evento, pintarBoton);
   const informacion = nodo("div", "radio-lista");
   const descripcion = nodo("p");
   const tituloCortes = nodo("h3", "", "Cortes del programa");
@@ -33,7 +72,7 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
   const estadoAudio = nodo("p", "subdato");
   estadoAudio.setAttribute("role", "status");
   informacion.append(descripcion, tituloCortes, partes, descarga);
-  frente.append(pantalla, audio, estadoAudio);
+  frente.append(pantalla, audio, barraAudio, estadoAudio);
   equipo.append(frente, informacion);
 
   function cargarPrograma(programa) {
@@ -55,7 +94,7 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
       boton.addEventListener("click", () => {
         function iniciarCorte() {
           audio.currentTime = segundo;
-          audio.play().catch(() => { estadoAudio.textContent = "Pulsa reproducir en los controles de audio."; });
+          audio.play().catch(() => { estadoAudio.textContent = "Pulsa ▶ en la barra del reproductor."; });
         }
         if (audio.readyState >= 1) iniciarCorte();
         else {
@@ -685,8 +724,11 @@ function iniciarCodec(codec, datos = {}) {
   }
   let alMostrar = null;
   function mostrar() {
-    if (paso < lineas.length - 1 || alTerminar) rotularBoton(seguir, "seguir", "Siguiente");
-    else rotularBoton(seguir, "terminar", "Terminar");
+    // En la última línea la única opción es terminar: solo queda «Colgar» (9.6)
+    const ultima = paso >= lineas.length - 1 && !alTerminar;
+    rotularBoton(seguir, "seguir", "Siguiente");
+    seguir.hidden = ultima;
+    if (ultima && document.activeElement === seguir) colgar.focus({ preventScroll: true });
     escribir(lineas[paso]);
     alMostrar?.(paso);
   }
@@ -697,7 +739,7 @@ function iniciarCodec(codec, datos = {}) {
     alMostrar = cadaLinea;
     estado("hablando");
     mostrar();
-    seguir.focus({ preventScroll: true });
+    (seguir.hidden ? colgar : seguir).focus({ preventScroll: true });
   }
   // Arriba del texto siempre: DJ TOLOZA HOMO CHAN · AL AIRE (el «· AL AIRE» parpadea).
   function rotularCabeza() {

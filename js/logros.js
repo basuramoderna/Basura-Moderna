@@ -865,10 +865,16 @@
     ratita.setAttribute("aria-label", "Aplastar a la ratita");
     ratita.innerHTML = SVG_RATITA;
     let vuelta = 0;
+    // 9.6: pasa menos seguido y sin ritmo fijo (entre 45 s y 3 min), a veces de derecha a izquierda
+    // y cada vez a su propia velocidad.
+    const espera = () => 45000 + Math.random() * Math.random() * 135000;
     const cruzar = () => {
       if (document.hidden || !ratita.isConnected) { vuelta = setTimeout(cruzar, 5000); return; }
-      ratita.classList.remove("corriendo"); void ratita.offsetWidth; ratita.classList.add("corriendo");
-      vuelta = setTimeout(cruzar, 25000 + Math.random() * 25000);
+      ratita.classList.remove("corriendo"); void ratita.offsetWidth;
+      ratita.classList.toggle("al-reves", Math.random() < .5);
+      ratita.style.setProperty("--carrera", (4.5 + Math.random() * 3.5).toFixed(1) + "s");
+      ratita.classList.add("corriendo");
+      vuelta = setTimeout(cruzar, espera());
     };
     ratita.addEventListener("click", () => {
       clearTimeout(vuelta);
@@ -884,11 +890,11 @@
       if (estado.aplastadas >= 1) desbloquear("aplastar");
       if (estado.aplastadas >= 16) desbloquear("plagas");
       if (estado.aplastadas >= 666) desbloquear("secreto7");
-      setTimeout(() => soltarRatita(false), 20000 + Math.random() * 20000);  // viene otra
+      setTimeout(() => soltarRatita(false), 40000 + Math.random() * 80000);  // viene otra
     }, { once: true });
     document.body.append(ratita);
     if (quieto.matches) ratita.classList.add("asomada");  // sin movimiento: se queda asomada en una esquina
-    else vuelta = setTimeout(cruzar, primera ? 6000 + Math.random() * 9000 : 0);
+    else vuelta = setTimeout(cruzar, primera ? 12000 + Math.random() * 40000 : 0);
   }
   // Los huevos de las fichas esperan a que la ficha exista.
   (window.datosListos || Promise.resolve()).finally(() => setTimeout(() => { esconderHuevo(); soltarRatita(); }, 600));

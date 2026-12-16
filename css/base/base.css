@@ -135,7 +135,7 @@
 
   /* ---- Capa Y2K: herramientas ---- */
   ::selection {
-    background: var(--magenta);
+    background: var(--rojo-claro);  /* sigue a la paleta de BM//OS (9.6) */
     color: var(--tinta-fotocopia);
   }
   /* Los cursores viven en componentes/cursores.css (9.2) */

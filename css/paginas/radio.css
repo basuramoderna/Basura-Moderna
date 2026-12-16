@@ -5,12 +5,13 @@
     position: relative;
     overflow: hidden;
     padding: 20px 21px 17px;
-    border: 1px solid #7f302d;
-    background: repeating-linear-gradient(0deg,transparent 0 3px,#7f261730 3px 4px),#270f0d;
-    color: #ff7e67;
+    /* la pantalla del equipo toma el color de la paleta de BM//OS (9.6) */
+    border: 1px solid color-mix(in srgb, var(--rojo-oscuro) 70%, #000);
+    background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--rojo-oscuro) 19%, transparent) 3px 4px), color-mix(in srgb, var(--rojo-oscuro) 22%, #050505);
+    color: var(--rojo-brillo);
   }
   .pantalla-fm .meta {
-    color: #ffac9d;
+    color: var(--rojo-luz);
   }
   .radio-lista {
     padding: clamp(18px,3vw,36px);
@@ -42,10 +43,10 @@
     font: 400 .87rem/1.4 var(--mono);
   }
   .cortes button:hover {
-    color: #ff857b;
+    color: var(--rojo-brillo);
   }
   .cortes button span {
-    color: #ffa393;
+    color: var(--rojo-luz);
   }
   .video-simbolo {
     width: 66px;
@@ -711,6 +712,87 @@
       display: inline-flex;
       align-items: center;
       min-height: 40px;
+    }
+  }
+
+  /* ---- Barra del reproductor de Warén FM (9.6): reproductor de los 2000 con el color de la paleta ---- */
+  .barra-audio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 7px 10px;
+    border: 1px solid var(--tinta-fotocopia);
+    border-radius: 8px;
+    background: linear-gradient(#2c2c2a, #141413 55%, #0c0c0b);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 1px var(--rojo-oscuro), 3px 3px 0 var(--tinta-fotocopia);
+  }
+  .barra-audio-play {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--tinta-fotocopia);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 28%, #fff, var(--rojo-claro) 40%, var(--rojo-profundo));
+    color: var(--tinta-fotocopia);
+    font: 16px/1 var(--letra-sistema);
+    box-shadow: 0 2px 0 var(--tinta-fotocopia);
+  }
+  .barra-audio-play:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  .barra-audio-avance {
+    flex: 1;
+    min-width: 60px;
+  }
+  .barra-audio-tiempo {
+    flex: none;
+    padding: 3px 6px;
+    border: 1px solid #000;
+    background: #050805;
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
+  }
+  .barra-audio-altavoz {
+    flex: none;
+    font-size: 15px;
+  }
+  .barra-audio-volumen {
+    flex: none;
+    width: 80px;
+  }
+  :root:is([data-paleta="mate"], [data-paleta="w2k"], [data-paleta="acido"]) .barra-audio {
+    border-radius: 0;
+  }
+  :root[data-paleta="w2k"] .barra-audio {
+    background: #d4d0c8;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, 3px 3px 0 var(--tinta-fotocopia);
+  }
+  :root[data-paleta="w2k"] .barra-audio-play {
+    border-radius: 0;
+    background: #d4d0c8;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040;
+  }
+  :root[data-paleta="acido"] .barra-audio,
+  :root[data-paleta="acido"] .barra-audio-play {
+    border-radius: 0;
+    border-color: #b4f01a;
+    background: #050805;
+    color: #b4f01a;
+    box-shadow: none;
+  }
+  @media (max-width: 520px) {
+    .barra-audio {
+      flex-wrap: wrap;
+    }
+    .barra-audio-avance {
+      flex-basis: calc(100% - 50px);
+    }
+    .barra-audio-volumen {
+      flex: 1;
     }
   }
 }

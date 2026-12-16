@@ -140,6 +140,28 @@ function dialogoNoEncontrado({ archivo, titulo, texto, acciones }) {
   return ventana;
 }
 
+// Cambio de canal a otra página: golpe de nieve en pantalla completa con el número de canal
+// (tocata aleatoria y artista aleatorio). Con movimiento apagado, va directo.
+function zappingA(destino, rotulo) {
+  if (movimientoReducido.matches) { location.href = destino; return; }
+  const nieve = nodo("div", "nieve-zapping");
+  nieve.setAttribute("aria-hidden", "true");
+  const lienzo = nodo("canvas");
+  lienzo.width = 240; lienzo.height = 160;
+  nieve.append(lienzo, nodo("span", "", rotulo));
+  document.body.append(nieve);
+  const ctx = lienzo.getContext("2d", { alpha: false });
+  const texturas = texturasDeRuido(4, 105, 52, 128).map(t => ctx.createPattern(t, "repeat"));
+  let cuadro = 0;
+  const reloj = setInterval(() => {
+    ctx.setTransform(1, 0, 0, 1, -Math.random() * 128, -Math.random() * 128);
+    ctx.fillStyle = texturas[cuadro++ % texturas.length];
+    ctx.fillRect(0, 0, 400, 300);
+  }, 50);
+  setTimeout(() => { clearInterval(reloj); location.href = destino; }, 520);
+}
+addEventListener("pageshow", () => document.querySelectorAll(".nieve-zapping").forEach(n => n.remove()));
+
 // Cintas de escena del crimen (9.6): marcan una sección que todavía no abre. El contenido queda
 // detrás, sin poder tocarse, y quien usa lector de pantalla oye solo «Próximamente».
 function clausurar(caja, texto = "PRÓXIMAMENTE") {
@@ -405,7 +427,7 @@ const sonido = (() => {
     if (fila) fila.prepend(boton);  // primero en la fila de botones del pie
     else document.body.append(boton);
     document.addEventListener("pointerdown", e => {
-      if (e.target.closest("a,button,summary,select,label,.ampliar") && !e.target.closest(".boton-sonido")) clic();
+      if (e.target.closest("a,button,summary,select,label,.ampliar,.leaflet-marker-icon") && !e.target.closest(".boton-sonido")) clic();  // también los locales del mapa (9.6)
       else ctx();
     }, { passive: true });
     document.addEventListener("pointerover", e => {
