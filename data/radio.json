@@ -62,7 +62,7 @@
           "ciudad": "Santiago",
           "youtube": "https://www.youtube.com/watch?v=rtYxRQAS4Us",
           "spotify": "https://open.spotify.com/track/4aPom8g8h7TClfttG0GPrH",
-          "bandcamp": "https://narrativa.bandcamp.com/",
+          "bandcamp": "https://narrativa.bandcamp.com/album/el-rusio",
           "tocata": "2026-11-13-valpo-is-yours"
         }
       ]
@@ -71,35 +71,39 @@
       "semana": 2,
       "discos": [
         {
-          "tema": "Éfira - Sesiones La Vagoneta",
-          "banda": "Éfira",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/6YUQjFOiePVtU1zNwGwOaR",
+          "tema": "No tengo el control de nada",
+          "banda": "A Veces Millä y Benjanubes",
+          "ciudad": "Viña del Mar",
+          "youtube": "https://www.youtube.com/watch?v=FuE4z1197RU",
+          "spotify": "https://open.spotify.com/intl-es/track/3FKulnzsN3KFqIYzuY9n6O",
+          "bandcamp": "",
+          "artistas": [
+            "A Veces Millä",
+            "Benjanubes"
+          ]
+        },
+        {
+          "tema": "Giras",
+          "banda": "Rosa Moribunda",
+          "ciudad": "Valparaíso",
+          "youtube": "https://www.youtube.com/watch?v=VUm64Kr_Vlo",
+          "spotify": "https://open.spotify.com/intl-es/track/1MMvCK8BNB88GbDfgAP7kK",
           "bandcamp": ""
         },
         {
-          "tema": "Avísale!",
-          "banda": "Yambo",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/4g7zdiX2ZdyzhrWstwr4ib",
+          "tema": "La Subtrama Mas Piola De Kim (Matar A Dios)",
+          "banda": "F.A.M.E.H",
+          "ciudad": "Valparaíso",
+          "youtube": "https://www.youtube.com/watch?v=N7X01d6-W5Y",
+          "spotify": "https://open.spotify.com/intl-es/track/2OZEalhR9oEthof0NHkdZx",
           "bandcamp": ""
         },
         {
-          "tema": "LAGUNAS",
-          "banda": "Tvlkmetra",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/2Dobupc5kXV5a65E2PLcDl",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Miel",
-          "banda": "Vacaciones en Kabul",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/36GfjetD966ZQjTYLL0GMj",
+          "tema": "Día de Playa (Single Version)",
+          "banda": "La Divina Visitante",
+          "ciudad": "La Calera",
+          "youtube": "https://www.youtube.com/watch?v=fKnbqKsJPNM",
+          "spotify": "https://open.spotify.com/intl-es/track/3Ee3CaKBSnannUdz2OSIyk",
           "bandcamp": ""
         }
       ]
@@ -108,442 +112,35 @@
       "semana": 3,
       "discos": [
         {
-          "tema": "Qué Es Trazo Elina?",
-          "banda": "Trazo Elina",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/1IHAgf32kckTrfH8iffMvi",
+          "tema": "Helíades; Roma, Mar y Sol",
+          "banda": "Javiera Electra",
+          "ciudad": "Concepción",
+          "youtube": "https://www.youtube.com/watch?v=bUTe3sxR268",
+          "spotify": "https://open.spotify.com/intl-es/track/1i46gwS33fZHa8qNz88Rgk",
           "bandcamp": ""
         },
         {
-          "tema": "Tito Castro",
+          "tema": "LA OPORTUNIDAD",
+          "banda": "Los Perros de Pavlov",
+          "ciudad": "Santiago",
+          "youtube": "https://www.youtube.com/watch?v=kIwsy_gUJr0",
+          "spotify": "https://open.spotify.com/intl-es/track/0BVgeIbZb0Ms0h7ZqupU6G",
+          "bandcamp": ""
+        },
+        {
+          "tema": "Fugo",
           "banda": "Tito Castro",
           "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/3OgiaqQ2u2eBu0x1EwUitN",
+          "youtube": "https://www.youtube.com/watch?v=6DYM8dSK6Jg",
+          "spotify": "https://open.spotify.com/intl-es/track/66BMfUbffEbwCvMar1HWkk",
           "bandcamp": ""
         },
         {
-          "tema": "Algo Tienes Que Inventar",
-          "banda": "Jota Ampuero",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/4gklnEUvysOC4ZML5aMS9Z",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Demos acústicas y unas con elécrticas",
-          "banda": "Chico Eléctrico",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/0aeu477zMZNg5VIn0prcJv",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 4,
-      "discos": [
-        {
-          "tema": "Manual de Contención, Vol.2",
-          "banda": "F.A.M.E.H",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/1ui3n3k9mcp5QGPl3diNsX",
-          "bandcamp": ""
-        },
-        {
-          "tema": "anís",
-          "banda": "Estrella de Miel",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/1F9iNhdCJImvGgQF4Q8Fnm",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Tempus Fugit (+)",
-          "banda": "El Significado de las Flores",
-          "ciudad": "Viña del Mar",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/7A6nT2dzOoNHig8y9u0QXa",
-          "bandcamp": ""
-        },
-        {
-          "tema": "En Vivo",
+          "tema": "Retina (7x7)",
           "banda": "Travis Moreno",
           "ciudad": "Quillota",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/0kVIThUb5NAGakWhVKNtMK",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 5,
-      "discos": [
-        {
-          "tema": "Amigos, Vecinos, Parientes",
-          "banda": "El Mejor de los Camilos",
-          "ciudad": "Villa Alemana",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/30n9IMy9Jdsmj6sUJ5G6S1",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Santo - Ramón - Incendio",
-          "banda": "Déjenme Dormir",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/7qqsqx8eOakkRzEHSv7hoh",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Morder",
-          "banda": "Cuando el Problema No Existe",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/11zDIxVrzWI2YwIQIQikHj",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Quimera Huaycotrópica",
-          "banda": "Cholo Visceral",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/54Shyev65k2Gu8SMafsRyA",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 6,
-      "discos": [
-        {
-          "tema": "El Otro Pueblo",
-          "banda": "Cristóbal Briceño",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/352rpj3k0Bg2XhLzaSafN5",
-          "bandcamp": ""
-        },
-        {
-          "tema": "L.W.S.D",
-          "banda": "Confío en tus Amigos",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/61YsX0EQ5lk2yOgSoKcYFE",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Herbario",
-          "banda": "Conejo Esquizoide",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/01uPPYQuYGoIb64ynyllZF",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Cerros",
-          "banda": "Dadalú",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/6rVH2cxIseCdeNQL9Ok1kp",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 7,
-      "discos": [
-        {
-          "tema": "Desarme en el aire",
-          "banda": "Columpios al Suelo",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/7weme0huq7ySu60FQ4PA3U",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Nostalgia",
-          "banda": "Centella",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/1bsu1vN7MsJCcndmQLS0lW",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Luz de Mis Ojos",
-          "banda": "Caos en el Plan",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/1mPxwFTLqMcveBQzcKcuxE",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Tanque Rudy",
-          "banda": "Tanque Rudy",
-          "ciudad": "La Calera",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/4zYDTLaqz4YToPxLFYMGem",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 8,
-      "discos": [
-        {
-          "tema": "Historia, reglas, técnicas",
-          "banda": "Blum",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/4fCpsC5ZltChJAQL8Vsthw",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Haciéndole Honor Al Nombre",
-          "banda": "Aureola Incoherente",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/6GQshgX1fI1XYezYK9iPdS",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Hijx de la máquina 01",
-          "banda": "Alondra Noctvrna",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/6bSq8O1SWXElBtVA2uhnHy",
-          "bandcamp": ""
-        },
-        {
-          "tema": "EP 2",
-          "banda": "Aquí Brillamos",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/6CbwSYYaXVLDlP4rj56IeD",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 9,
-      "discos": [
-        {
-          "tema": "Amor y Memoria",
-          "banda": "A Veces Millä",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/0qAUICmQ3t0lSAK55hx8Kf",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Yerko Urra (en vivo desde Rojas Magallanes)",
-          "banda": "Yerko Urra",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/3VR0PWhZLuxlc0J5E5F58f",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Bloop",
-          "banda": "Supertriste",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/46GRt3PsFnAFCbU41nNCkK",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Carta abierta",
-          "banda": "Cabro Yona",
-          "ciudad": "Viña del Mar",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/5yc11mniYEfHbzwlfSpBos",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 10,
-      "discos": [
-        {
-          "tema": "SANTIAGO... (5 Años Despues)",
-          "banda": "Fco. Chandía",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/7eDFOx0z9uq0t47PO3JIDg",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Fatiga_de_Material_EP",
-          "banda": "Fatiga de Material",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/6dKDav5udHwkUpfWyKbXMi",
-          "bandcamp": ""
-        },
-        {
-          "tema": "NO SE TE VAYA A OLVIDAR",
-          "banda": "Distancia Crítica",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/231SOPQtKdRhYzHk3wcCic",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Astrolabio",
-          "banda": "Cauce",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/0r0UCaAZq2bGpCspjWeiOI",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 11,
-      "discos": [
-        {
-          "tema": "Empleado Del Mes",
-          "banda": "De Perder Sus Pétalos",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/6aFjKFVYTLuSkLpk8dUY4R",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Demás Que Vas A Estar Mejor",
-          "banda": "Costamora",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/34sDizOrZ8g2r3NSAQBNNt",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Devuélvanme a lo mio",
-          "banda": "Cocoso",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/2Ohi9MArDzbl9c0cWLP4BD",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Disparate(s)",
-          "banda": "Circodelik",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/1Sag2qJzSALoKa04Z1G1ae",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 12,
-      "discos": [
-        {
-          "tema": "Transparente",
-          "banda": "Catalina Almendra",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/5lQQSJIjITJwWn2cKiV3dh",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Deseo, Carne y Voluntad",
-          "banda": "Candelabro",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/4XqjkJmo5IHFQEOm8PsGut",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Casa 5 estrellas (Banda sonora original)",
-          "banda": "Brillo ET",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/525TmnFzcvvdIp1W6Strsa",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Niños Dioses",
-          "banda": "Crisálida",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/2KwjXV7Bi6gSqHzPMel71h",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 13,
-      "discos": [
-        {
-          "tema": "Lo quiero intentar",
-          "banda": "Amoracrema",
-          "ciudad": "Valparaíso",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/album/17AKrVvenC04dnNKrfwfM5",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Los Árboles y sus Colores",
-          "banda": "Agonía",
-          "ciudad": "Quintero",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/4t9qEULepPbHmEsDvRviuV",
-          "bandcamp": ""
-        },
-        {
-          "tema": "a veces para siempre",
-          "banda": "Aeródromo",
-          "ciudad": "Concepción",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/1XLWcDVkmk7zqdYuAuOCuT",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Antigüedades de bajo costo",
-          "banda": "Cuchitamon",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/58HqyFYip0z1v89EstSLB9",
-          "bandcamp": ""
-        }
-      ]
-    },
-    {
-      "semana": 14,
-      "discos": [
-        {
-          "tema": "Deriva Lúgubre",
-          "banda": "Abducción",
-          "ciudad": "Concepción",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/4TDgcqLpBFlrDkEj2t533M",
-          "bandcamp": ""
-        },
-        {
-          "tema": "$Ex and the Ghetto",
-          "banda": "Violenta Esperanza",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/3SFi8k1xhT3dsZsPRVfjCZ",
-          "bandcamp": ""
-        },
-        {
-          "tema": "Masiva",
-          "banda": "Templada",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/54VSXLDq1XRi4pxcfcTl4X",
-          "bandcamp": ""
-        },
-        {
-          "tema": "La Dura Tristeza De Eros",
-          "banda": "Diego Rañileo",
-          "ciudad": "",
-          "youtube": "",
-          "spotify": "https://open.spotify.com/intl-es/album/57hGZHJF4C3Iiqluv00dvZ",
+          "youtube": "https://www.youtube.com/watch?v=gAKg8sUKdmk",
+          "spotify": "https://open.spotify.com/intl-es/track/0FvFlJHaVMQkQubt8R4zSx",
           "bandcamp": ""
         }
       ]

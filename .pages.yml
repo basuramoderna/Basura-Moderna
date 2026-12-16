@@ -588,7 +588,7 @@ content:
           format: yyyy-MM-dd
       - name: semanas
         label: Rotación semanal (una semana por elemento)
-        description: "Lo más cómodo es la pestaña «Rotación» de la planilla (python3 herramientas/importar_rotacion.py Rotacion.csv). Aquí también se puede: cada semana lleva sus discos; lo mínimo por disco es tema, banda y un enlace. La portada se copia sola desde Spotify o YouTube; con YouTube, el disco suena en la página."
+        description: "Lo más cómodo es la pestaña «Rotación» de la planilla (python3 herramientas/importar_rotacion.py Rotacion.csv): cada fila es una semana con 4 discos, la banda va entre [[ ]] y solo pasan las semanas marcadas «Listo». Aquí también se puede: cada semana lleva sus discos; lo mínimo por disco es tema, banda y un enlace. La portada se copia sola desde Spotify o YouTube; con YouTube, el disco suena en la página."
         type: object
         list:
           collapsible:

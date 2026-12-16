@@ -560,10 +560,19 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
     }
     mandos.append(plataformas);
   }
-  const artista = disco.banda && artistas.find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(disco.banda)));
+  // Un disco puede ser de varias bandas («[[A]] y [[B]]» en la planilla): una ficha por cada una
+  const buscar = nombre => artistas.find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(nombre)));
+  const nombres = disco.artistas && disco.artistas.length ? disco.artistas : [disco.banda].filter(Boolean);
+  const encontrados = nombres.map(buscar).filter((a, i, todos) => a && todos.indexOf(a) === i);
   const equipo = nodo("div", "disco-equipo");
   equipo.append(pantalla, progreso);
-  if (artista) equipo.append(enlace("Ver ficha del artista", "artista.html?id=" + encodeURIComponent(artista.id), "boton boton-secundario disco-ficha"));
+  const fichasDeArtistas = encontrados.map(a => enlace(nombres.length > 1 ? "Ficha de " + a.nombre : "Ver ficha del artista",
+    "artista.html?id=" + encodeURIComponent(a.id), "boton boton-secundario disco-ficha"));
+  if (fichasDeArtistas.length > 1) {
+    const grupo = nodo("div", "disco-fichas");
+    grupo.append(...fichasDeArtistas);
+    equipo.append(grupo);
+  } else equipo.append(...fichasDeArtistas);
   const plato = nodo("div", "tocadiscos");
   plato.append(equipo, cd);
   ficha.append(plato, reproductor);
