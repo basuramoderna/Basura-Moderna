@@ -28,7 +28,7 @@ media:
     extensions: [webp, jpg, jpeg, png]
     rename: safe
   - name: rotacion
-    label: Portadas de «En rotación»
+    label: Portadas de «Rotación semanal»
     input: assets/rotacion
     output: assets/rotacion
     extensions: [webp, jpg, jpeg, png]
@@ -583,17 +583,17 @@ content:
             label: Texto que se ve sobre la estática
             type: text
       - name: rotacionSemana
-        label: En rotación · semana al aire
+        label: Rotación semanal · semana al aire
         description: "El número de la semana que se ve ahora (cambia cada lunes). Las semanas anteriores quedan en el archivo; las que vienen no se muestran. Cuando se fije la fecha de la semana 1, el sitio contará las semanas solo."
         type: number
       - name: rotacionInicio
-        label: En rotación · lunes de la semana 1 (opcional)
+        label: Rotación semanal · lunes de la semana 1 (opcional)
         description: "Déjalo vacío por ahora. Con fecha, la semana al aire avanza sola cada lunes y el número de arriba deja de usarse."
         type: date
         options:
           format: yyyy-MM-dd
       - name: semanas
-        label: En rotación (una semana por elemento)
+        label: Rotación semanal (una semana por elemento)
         description: "Lo más cómodo es la pestaña «Rotación» de la planilla (python3 herramientas/importar_rotacion.py Rotacion.csv). Aquí también se puede: cada semana lleva sus discos; lo mínimo por disco es tema, banda y un enlace. La portada se copia sola desde Spotify o YouTube; con YouTube, el disco suena en la página."
         type: object
         list:

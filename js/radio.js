@@ -1,5 +1,5 @@
 // Warén FM (waren-fm.html): el equipo con la demo, las transmisiones oficiales, la cabina del DJ
-// (codec), Warén XM con su canal de estática, En rotación y la Videoteca.
+// (codec), Warén XM con su canal de estática, Rotación semanal y la Videoteca.
 // YouTube no se carga hasta que alguien aprieta play, y sus imágenes salen de la copia local
 // (assets/espejo/) cuando la construcción automática ya la hizo.
 function minutos(segundos) {
@@ -340,7 +340,7 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   guia.prepend(ahora);
 }
 
-// En rotación (9.6): la música de la semana, una semana por fila de la planilla («semanas»).
+// Rotación semanal (9.6; antes «En rotación»): la música de la semana, una semana por fila de la planilla («semanas»).
 // Cada disco es un CD con la portada impresa (como en Poolsuite); al darle play gira y suena el tema
 // desde YouTube, con el reproductor escondido. Sin YouTube, suena el de Spotify (también escondido).
 // Nada de eso se carga hasta que alguien aprieta play.
@@ -377,14 +377,37 @@ function cargarApiSpotify() {
   });
   return apiSpotify;
 }
-// 9.7: un solo botón manda. El reproductor de YouTube o Spotify queda escondido detrás del equipo
-// y solo se oye: play y pausa se aprietan en el disco. (Decisión del colectivo: YouTube y Spotify piden
-// que su reproductor se vea; si algún día dejan de sonar escondidos, se vuelve a mostrar en radio.css.)
+// Giro del CD con algo de física (9.8): al dar play agarra velocidad altiro y gira rápido;
+// al pausar se va frenando de a poco, como un disco de verdad. Con movimiento apagado no gira.
+function giroDeCd(cd) {
+  const VELOCIDAD = 460;  // grados por segundo a toda marcha
+  let angulo = 0, velocidad = 0, meta = 0, ultimo = 0, pedido = 0;
+  const paso = t => {
+    const dt = Math.min(.05, (t - (ultimo || t)) / 1000);
+    ultimo = t;
+    // acelera fuerte (arranque) y frena suave (inercia)
+    velocidad += (meta - velocidad) * Math.min(1, dt * (meta > velocidad ? 9 : 1.6));
+    angulo = (angulo + velocidad * dt) % 360;
+    cd.style.transform = `rotate(${angulo.toFixed(2)}deg)`;
+    if (meta === 0 && velocidad < 2) { velocidad = 0; pedido = 0; ultimo = 0; return; }
+    pedido = requestAnimationFrame(paso);
+  };
+  return si => {
+    meta = si && !movimientoReducido.matches ? VELOCIDAD : 0;
+    if (!pedido && (meta || velocidad)) pedido = requestAnimationFrame(paso);
+  };
+}
+// 9.7: un solo equipo manda. El reproductor de YouTube o Spotify queda escondido detrás del equipo
+// y solo se oye. (Decisión del colectivo: YouTube y Spotify piden que su reproductor se vea; si algún
+// día dejan de sonar escondidos, se vuelve a mostrar en radio.css.)
+// 9.8: botones de casetera (play y pausa por separado, el que está apretado queda hundido),
+// barra de avance que se puede arrastrar y botones de las plataformas con pictogramas.
 function discoDeRotacion(disco, artistas) {
   const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
   const youtube = idDeYoutube(urlExterna(disco.youtube) || "");
   const conYoutube = /^[\w-]{6,}$/.test(youtube);
   const spotify = idDeSpotify(urlExterna(disco.spotify) || "");
+  const suena = conYoutube || !!spotify;
   const ficha = nodo("article", "disco-rotacion");
   // Portada: la copia local que hace la construcción; si falta, la imagen del video de YouTube.
   const clave = "disco:" + (urlExterna(disco.spotify) || urlExterna(disco.youtube) || urlExterna(disco.bandcamp) || "");
@@ -399,91 +422,131 @@ function discoDeRotacion(disco, artistas) {
     cd.append(arte);
   } else cd.classList.add("cd-liso");
   cd.append(nodo("span", "cd-brillo"), nodo("span", "cd-centro"));
-  // La pantalla negra del equipo, con los datos del disco
+  const girar = giroDeCd(cd);
+  // La pantalla negra: de dónde es (arriba, en color secundario), el tema y la banda, y los mandos.
   const pantalla = nodo("div", "disco-pantalla");
+  if (disco.ciudad) pantalla.append(nodo("p", "meta", "Desde " + disco.ciudad));
   pantalla.append(nodo("h3", "", disco.tema), nodo("p", "rotacion-banda", disco.banda || ""));
-  const datos = nodo("p", "disco-datos");
-  if (disco.ciudad) datos.append(nodo("span", "", "Desde " + disco.ciudad));
-  const fuente = nodo("span", "", conYoutube ? "Suena en YouTube" : spotify ? "Avance de Spotify" : "Solo enlaces");
-  datos.append(fuente);
-  pantalla.append(datos);
-  const controles = nodo("div", "disco-controles");
+  const mandos = nodo("div", "disco-mandos");
+  pantalla.append(mandos);
   const reproductor = nodo("div", "disco-video");
   reproductor.setAttribute("aria-hidden", "true");
-  if (conYoutube || spotify) {
-    const play = nodo("button", "disco-play");
-    play.type = "button";
-    play.append(nodo("span", "disco-play-icono", "▶"));
+  const progreso = nodo("div", "disco-progreso");
+  const avance = Object.assign(nodo("input", "disco-avance"), { type: "range", min: 0, max: 1000, value: 0, step: 1 });
+  avance.setAttribute("aria-label", "Avance de " + titulo);
+  const reloj = nodo("span", "disco-tiempo", "0:00 / --:--");
+  progreso.append(avance, reloj);
+  if (suena) {
+    const play = nodo("button", "tecla-casetera tecla-play");
+    const pausa = nodo("button", "tecla-casetera tecla-pausa");
+    play.type = pausa.type = "button";
+    play.innerHTML = '<span aria-hidden="true">▶</span>';
+    pausa.innerHTML = '<span aria-hidden="true">❚❚</span>';
     play.setAttribute("aria-label", "Reproducir " + titulo);
-    let marco = null, spot = null, cargado = false;
-    const mandar = orden => marco?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: orden, args: [] }), "*");
-    const girar = si => {
-      ficha.classList.toggle("girando", si);
-      play.firstChild.textContent = si ? "❚❚" : "▶";
-      play.setAttribute("aria-label", (si ? "Pausar " : "Reproducir ") + titulo);
-      if (si && discoSonando && discoSonando !== control) discoSonando.pausar();
-      if (si) discoSonando = control;
+    pausa.setAttribute("aria-label", "Pausar " + titulo);
+    play.setAttribute("aria-pressed", "false");
+    pausa.setAttribute("aria-pressed", "false");
+    mandos.append(play, pausa);
+    let marco = null, spot = null, cargado = false, duracion = 0, arrastrando = false;
+    const mandar = (orden, args = []) => marco?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: orden, args }), "*");
+    // estado: "parado" (las dos teclas arriba), "sonando" (play hundida) o "pausado" (pausa hundida)
+    const poner = estado => {
+      play.setAttribute("aria-pressed", String(estado === "sonando"));
+      pausa.setAttribute("aria-pressed", String(estado === "pausado"));
+      ficha.classList.toggle("girando", estado === "sonando");
+      girar(estado === "sonando");
+      if (estado === "sonando" && discoSonando && discoSonando !== control) discoSonando.pausar();
+      if (estado === "sonando") discoSonando = control;
     };
-    const control = { pausar: () => { if (conYoutube) mandar("pauseVideo"); else spot?.pause(); girar(false); } };
+    const mostrarTiempo = (actual, total) => {
+      if (total > 0) duracion = total;
+      if (!arrastrando && duracion) avance.value = Math.round(1000 * actual / duracion);
+      avance.style.setProperty("--lleno", (avance.value / 10) + "%");
+      reloj.textContent = minutos(actual || 0) + " / " + (duracion ? minutos(duracion) : "--:--");
+    };
+    const control = { pausar: () => { if (conYoutube) mandar("pauseVideo"); else spot?.pause(); poner("pausado"); } };
     const abrir = () => {
+      cargado = true;
       if (conYoutube) {
         marco = document.createElement("iframe");
         marco.title = titulo + " en YouTube";
         marco.tabIndex = -1;
-        marco.allow = "autoplay; encrypted-media; picture-in-picture";
+        marco.allow = "autoplay; encrypted-media";
         marco.src = "https://www.youtube-nocookie.com/embed/" + youtube + "?autoplay=1&controls=0&disablekb=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
-        // YouTube avisa cuando el video se pausa o termina: el disco se detiene con él
+        // YouTube cuenta cómo va: estado, segundo actual y duración
         marco.addEventListener("load", () => marco.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
         addEventListener("message", e => {
           if (e.source !== marco.contentWindow) return;
           try {
-            const estado = JSON.parse(e.data).info?.playerState;
-            if (estado === 1) girar(true);
-            else if (estado === 0 || estado === 2) girar(false);
+            const info = JSON.parse(e.data).info || {};
+            if (info.playerState === 1) poner("sonando");
+            else if (info.playerState === 2) poner("pausado");
+            else if (info.playerState === 0) poner("parado");
+            if (typeof info.currentTime === "number" || typeof info.duration === "number") mostrarTiempo(info.currentTime ?? 0, info.duration ?? 0);
           } catch {}
         });
         reproductor.append(marco);
-        girar(true);
-        return;
+      } else {
+        const lugar = nodo("div");
+        reproductor.append(lugar);
+        cargarApiSpotify().then(api => api.createController(lugar, { uri: "spotify:" + spotify.replace("/", ":"), width: 200, height: 80 }, c => {
+          spot = c;
+          c.addListener("ready", () => c.play());
+          c.addListener("playback_update", e => {
+            const d = e.data || {};
+            if (!d.isPaused) poner("sonando");
+            else if (cargado && ficha.classList.contains("girando")) poner("pausado");
+            mostrarTiempo((d.position || 0) / 1000, (d.duration || 0) / 1000);
+          });
+        }));
       }
-      reproductor.classList.add("disco-spotify");
-      const lugar = nodo("div");
-      reproductor.append(lugar);
-      girar(true);
-      cargarApiSpotify().then(api => api.createController(lugar, { uri: "spotify:" + spotify.replace("/", ":"), width: "100%", height: 80 }, c => {
-        spot = c;
-        c.addListener("ready", () => c.play());
-        c.addListener("playback_update", e => girar(!e.data.isPaused));
-      }));
+      poner("sonando");
     };
     play.addEventListener("click", () => {
-      if (!cargado) { cargado = true; abrir(); return; }
-      const sonando = ficha.classList.contains("girando");
-      if (conYoutube) mandar(sonando ? "pauseVideo" : "playVideo");
-      else spot?.togglePlay();
-      girar(!sonando);
+      if (!cargado) { abrir(); return; }
+      if (conYoutube) mandar("playVideo"); else spot?.resume();
+      poner("sonando");
     });
-    controles.append(play);
-  }
+    pausa.addEventListener("click", () => {
+      if (!cargado) return;
+      if (conYoutube) mandar("pauseVideo"); else spot?.pause();
+      poner("pausado");
+    });
+    avance.addEventListener("input", () => {
+      arrastrando = true;
+      avance.style.setProperty("--lleno", (avance.value / 10) + "%");
+      if (duracion) reloj.textContent = minutos(duracion * avance.value / 1000) + " / " + minutos(duracion);
+    });
+    avance.addEventListener("change", () => {
+      arrastrando = false;
+      if (!duracion) return;
+      const segundo = duracion * avance.value / 1000;
+      if (conYoutube) mandar("seekTo", [segundo, true]); else spot?.seek(segundo);
+    });
+  } else progreso.hidden = true;
+  // Botones de las plataformas: pictogramas de cromo sobre colores propios, para que no parezcan mandos
   const enlaces = PLATAFORMAS_DISCO.filter(([campo]) => urlExterna(disco[campo]));
   if (enlaces.length) {
-    const plataformas = nodo("ul", "plataformas");
+    const plataformas = nodo("ul", "plataformas-disco");
     plataformas.setAttribute("aria-label", "Escuchar " + disco.tema + " en");
     for (const [campo, nombre] of enlaces) {
       const li = nodo("li");
-      li.append(externo(nombre, disco[campo], "plataforma"));
+      const a = externo("", disco[campo], "plataforma-disco plataforma-" + campo);
+      a.innerHTML = iconoCromo(tipoDeRed(nombre, disco[campo])[0]);
+      a.append(nodo("span", "solo-lector", nombre));
+      a.title = "Escuchar en " + nombre;
+      li.append(a);
       plataformas.append(li);
     }
-    controles.append(plataformas);
+    mandos.append(plataformas);
   }
-  // 9.7: en vez de «Ver tocata», un botón a la ficha de la banda (por nombre u otro nombre)
   const artista = disco.banda && artistas.find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(disco.banda)));
   const equipo = nodo("div", "disco-equipo");
-  equipo.append(pantalla, controles);
+  equipo.append(pantalla, progreso);
+  if (artista) equipo.append(enlace("Ver ficha del artista", "artista.html?id=" + encodeURIComponent(artista.id), "boton boton-secundario disco-ficha"));
   const plato = nodo("div", "tocadiscos");
   plato.append(equipo, cd);
   ficha.append(plato, reproductor);
-  if (artista) equipo.append(enlace("Ver ficha del artista", "artista.html?id=" + encodeURIComponent(artista.id), "boton boton-secundario disco-ficha"));
   return ficha;
 }
 function iniciarRotacion(radio, artistas) {

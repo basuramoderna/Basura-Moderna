@@ -1,8 +1,15 @@
-# BASURAMODERNA.CL VERSIÓN 9.7
+# BASURAMODERNA.CL VERSIÓN 9.8
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.8
+
+- **Rotación semanal:** la sección «En rotación» pasa a llamarse así, sin el texto de introducción, con «SEMANA 0X · AL AIRE» más grande y la ventana `rotación.txt` al final.
+- **Equipo de cada disco:** arriba de la pantalla va «Desde» la ciudad en color secundario; abajo, teclas de casetera separadas para play y pausa (la apretada queda hundida y la otra se levanta) y, al lado, botones redondos de colores con pictogramas para YouTube, Spotify y Bandcamp. Bajo la pantalla, una barra de avance que se puede arrastrar, con lo que lleva y lo que dura el tema. Abajo sigue «Ver ficha del artista».
+- **Giro realista del CD:** arranca rápido, gira mucho más veloz y al pausar se va frenando de a poco.
+- **Buscador:** vuelve a encontrar los temas de la rotación (desde la 9.6 los buscaba en el formato antiguo).
 
 ### Versión 9.7
 

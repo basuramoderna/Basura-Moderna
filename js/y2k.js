@@ -184,7 +184,7 @@
     ["Warén FM", "Radio", "waren-fm.html"],
     ["Frecuencia modulada", "Radio", "waren-fm.html#reproductor"],
     ["Warén XM", "Radio", "waren-fm.html#waren-xm"],
-    ["En rotación", "Radio", "waren-fm.html#rotacion"],
+    ["Rotación semanal", "Radio", "waren-fm.html#rotacion"],
     ["Videoteca", "Radio", "waren-fm.html#videoteca-seccion"],
     ["La cabina", "Radio", "waren-fm.html#codec"]
   ];
@@ -227,10 +227,12 @@
       lista.push({ nombre, seccion: "Mapa del circuito", ruta: "Tocatas › Mapa · " + s.ciudad, href: "colectivo.html?local=" + encodeURIComponent(s.sigla) + "#circuito" });
     });
     const radio = datos.radio || {};
-    const rotacion = (radio.rotacion || []).filter(r => coincide([r.tema, r.banda]));
+    // Rotación semanal (9.8): se busca en los discos de la semana al aire y las anteriores, no en las que vienen
+    const semanas = (radio.semanas || []).filter(s => s.semana <= (Number(radio.rotacionSemana) || 1));
+    const rotacion = semanas.flatMap(s => s.discos || []).filter(r => coincide([r.tema, r.banda]));
     if (rotacion.length) lista.push(rotacion.length === 1
-      ? { nombre: rotacion[0].tema + " de " + rotacion[0].banda, seccion: "En rotación", ruta: "Radio › En rotación", href: "waren-fm.html#rotacion" }
-      : { que: dicho, seccion: "En rotación", ruta: "Radio › En rotación", href: "waren-fm.html#rotacion" });
+      ? { nombre: rotacion[0].tema + " de " + rotacion[0].banda, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "waren-fm.html#rotacion" }
+      : { que: dicho, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "waren-fm.html#rotacion" });
     if ((radio.videos || []).some(v => coincide([v.titulo, v.credito]))) lista.push({ que: dicho, seccion: "Videoteca", ruta: "Radio › Videoteca", href: "waren-fm.html#videoteca-seccion" });
     const escritos = ((datos.editorial || {}).hablaBasura?.textos || []).filter(e => coincide([e.titulo, e.autor]));
     if (escritos.length) lista.push(escritos.length === 1
@@ -403,7 +405,7 @@
   const CORTOS = {
     "QUÉ $%&! ES BASURA MODERNA": "QUÉ ES", "CONTÁCTANOS": "CONTACTO", "MAPA DEL CIRCUITO": "MAPA",
     "ARCHIVO DE TOCATAS": "ARCHIVO", "LO MÁS NUEVO": "NUEVO", "HABLA BASURA": "HABLA", "MUESTRARIO VIRTUAL": "MUESTRARIO",
-    "HAZ TU FANZINE": "FANZINE", "FRECUENCIA MODULADA": "FM", "LA CABINA": "CABINA", "EN ROTACIÓN": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
+    "HAZ TU FANZINE": "FANZINE", "FRECUENCIA MODULADA": "FM", "LA CABINA": "CABINA", "ROTACIÓN SEMANAL": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
   };
   function montarAnclas() {
     const cabecera = document.querySelector(".franja-localidades.con-buscador");
