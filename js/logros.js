@@ -364,7 +364,13 @@
     const total = CUENTAN.length, hechos = CUENTAN.filter(l => estado.logros[l.id]).length;
     const contador = document.getElementById("contador-logros");
     if (contador) {
-      contador.querySelector(".contador-numero").textContent = String(hechos).padStart(2, "0") + " / " + total;
+      // Los secretos conseguidos se suman aparte, en morado: «44+1 / 60» (no cuentan para el total ni el platino).
+      const secretos = LOGROS.filter(l => secreto(l) && estado.logros[l.id]).length;
+      const numero = contador.querySelector(".contador-numero");
+      numero.replaceChildren(String(hechos).padStart(2, "0"));
+      if (secretos) numero.append(nodo("span", "contador-secretos", "+" + secretos));
+      numero.append(" / " + total);
+      numero.setAttribute("aria-label", hechos + " de " + total + " logros" + (secretos ? ", más " + secretos + (secretos === 1 ? " secreto" : " secretos") : ""));
       contador.querySelector(".contador-barra i").style.width = Math.round(hechos / total * 100) + "%";
     }
     lista.replaceChildren();

@@ -63,6 +63,12 @@
     filter: drop-shadow(2px 2px 0 #000);
     font: 48px/1 var(--letra-sistema);
   }
+  .contador-secretos {
+    background: none;
+    color: #b45cff;
+    -webkit-text-fill-color: #b45cff;
+    text-shadow: 0 0 8px rgba(169, 68, 255, .55);
+  }
   .contador-barra {
     display: block;
     width: min(280px, 60vw);
