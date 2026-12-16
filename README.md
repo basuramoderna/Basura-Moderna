@@ -1,8 +1,21 @@
-# BASURAMODERNA.CL VERSIÓN 9.10
+# BASURAMODERNA.CL VERSIÓN 9.11
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.11
+
+- **The Bolsing of Noisac, primera versión:** el juego sin conexión deja de ser «Sin señal» y pasa a ser un roguelike de salas al estilo The Binding of Isaac, con Pequeño Noise (del futuro cómic de Laucha) de protagonista, según el documento de diseño «TBON MASTERDOC». Se abre al caerse internet, con el botón [[GAMER]] o escribiendo «The Bolsing of Noisac» en el buscador.
+  - Pantalla de título, primera sala con los controles tallados en el suelo y, desde ahí, la run: cada pieza limpia vale un punto y abre una puerta al azar.
+  - 6 pisos al azar (Basural, Cañería, Cerro, Sala de Ensayo, El Vagón y La Cabina), cada uno con su color y sus enemigos; 12 enemigos comunes.
+  - 12 jefes, uno cada 10 piezas, con pantalla [[NOISAC]] VS [[JEFE]] y sin repetirse; cuando se acaban vuelven como élites de 8 colores (rojo, azul, amarillo, verde, morado, gris, naranjo y negro). En la pieza 666 espera [[???]]: al vencerlo, un ítem glitcheado corrompe la partida y, al cerrar el juego, se gana HACKER.
+  - 14 ítems pasivos que se acumulan y se combinan (cada jefe suelta uno y es obligatorio tomarlo) y 6 activos (tecla Q), escondidos en salas secretas de las piezas terminadas en 6 que se abren con una bomba.
+  - Bombas (E), medio corazón muy raro y dificultad que sube cada 3 jefes.
+  - Música propia hecha con código: lenta, grave y lúgubre, con batería hardcore punk de doble bombo en los jefes. Se silencia con M o con el botón de la ventana.
+  - En pantallas táctiles, dos palancas virtuales y los botones E y Q.
+- **Pesa poco y funciona sin internet:** el juego vive en `js/noisac.js` (28 KB comprimido, sin imágenes ni audio: todo se dibuja y suena con código) y `js/juegos.js` queda como un lanzador de 1 KB que lo descarga en segundo plano cuando la página ya cargó.
+- **Logros del juego:** NOOB a las 30 piezas, PRO a las 60 (antes 100) y HACKER al terminar la pieza 666. Actualizados también en la planilla.
 
 ### Versión 9.10
 
