@@ -91,6 +91,9 @@ function iniciarArchivo(tocatas) {
   pintar();
 }
 
+// Al volver atrás, el navegador puede restaurar la página tal como quedó, con la nieve encima: se quita.
+addEventListener("pageshow", () => document.querySelectorAll(".nieve-zapping").forEach(n => n.remove()));
+
 // Las tocatas en orden de fecha: la primera es el canal 1 (CH01), y así sucesivamente.
 function tocatasEnOrden(tocatas) {
   return [...tocatas].sort((a, b) => a.fecha.localeCompare(b.fecha) || a.id.localeCompare(b.id));

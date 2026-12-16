@@ -96,11 +96,50 @@ function iniciarCartel(artistas) {
   filtrar();
 }
 
-// Fila de tocata con su afiche en miniatura, enlazada a la ficha.
-function filaTocata(tocata, detalle) {
-  const item = nodo("li", "fila-tocata-artista");
-  const a = enlace("", fichaURL(tocata.id));
-  const marco = nodo("span", "mini-tocata");
+// ---- Ficha de artista (9.1) ----
+// Cabecera de fotocopia con el nombre recortado, redes con íconos de cromo y un HUD con lo que hay
+// en el archivo; después «Sobre», la discografía en tarjetas (portada y color complementario) y las
+// tocatas, afiches y fotos en carruseles infinitos. Cada dato aparece una sola vez.
+
+// Carrusel que pasa solo y en loop: el grupo original se copia hasta cubrir el ancho.
+// Con un solo elemento no se mueve. Se detiene al pasar el mouse o al tocarlo.
+function carruselInfinito(elementos, clase = "") {
+  const carrusel = nodo("div", "carrusel-artista " + clase);
+  const pista = nodo("div", "carrusel-artista-pista");
+  const grupo = nodo("ul", "carrusel-artista-grupo");
+  elementos.forEach(el => { const li = nodo("li"); li.append(el); grupo.append(li); });
+  pista.append(grupo);
+  carrusel.append(pista);
+  const llenar = () => {
+    pista.querySelectorAll(".copia").forEach(c => c.remove());
+    carrusel.classList.remove("en-loop");
+    if (movimientoReducido.matches || elementos.length < 2) return;
+    const ancho = grupo.getBoundingClientRect().width;
+    if (!ancho) return;
+    const copias = Math.ceil(carrusel.clientWidth / ancho) + 1;
+    for (let i = 0; i < copias; i++) {
+      const copia = grupo.cloneNode(true);
+      copia.classList.add("copia");
+      copia.setAttribute("aria-hidden", "true");
+      copia.querySelectorAll("a, button").forEach(x => { x.tabIndex = -1; });
+      pista.append(copia);
+    }
+    pista.style.setProperty("--desplazar", (-ancho) + "px");
+    pista.style.setProperty("--duracion", Math.max(8, ancho / 40).toFixed(1) + "s");
+    carrusel.classList.add("en-loop");
+  };
+  carrusel.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") carrusel.classList.toggle("en-pausa"); });
+  let espera;
+  addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(llenar, 200); });
+  movimientoReducido.addEventListener("change", llenar);
+  requestAnimationFrame(() => requestAnimationFrame(llenar));
+  return carrusel;
+}
+
+// Tarjeta de tocata para los carruseles: afiche entero, nombre, fecha y lugar.
+function tarjetaTocata(tocata, detalle) {
+  const a = enlace("", fichaURL(tocata.id), "tarjeta-tocata-artista");
+  const marco = nodo("span", "tarjeta-tocata-afiche");
   if (tocata.afiche) {
     const img = imagen(tocata.mini || tocata.afiche, "");
     img.loading = "lazy";
@@ -108,41 +147,52 @@ function filaTocata(tocata, detalle) {
   } else {
     marco.append(aficheTipografico(tocata));
   }
-  const texto = nodo("span", "texto-tocata");
-  texto.append(nodo("strong", "", tocata.titulo),
-    nodo("span", "", [fechaCL(tocata.fecha), [tocata.sala, tocata.ciudad].filter(Boolean).join(", ")].join(" · ")));
-  if (detalle) texto.append(nodo("small", "", detalle));
-  a.append(marco, texto);
-  item.append(a);
-  return item;
+  const pie = nodo("span", "tarjeta-tocata-pie");
+  pie.append(nodo("strong", "", tocata.titulo),
+    nodo("time", "", fechaCL(tocata.fecha, { day: "numeric", month: "short", year: "numeric" })),
+    nodo("span", "", [tocata.sala, tocata.ciudad].filter(Boolean).join(", ")));
+  if (detalle) pie.append(nodo("small", "", detalle));
+  a.append(marco, pie);
+  return a;
 }
 
-function bloqueTocatas(titulo, tocatas, detalle) {
-  const caja = document.createDocumentFragment();
-  if (!tocatas.length) return caja;
-  const lista = nodo("ul", "tocatas-artista");
-  tocatas.forEach(t => lista.append(filaTocata(t, detalle?.(t))));
-  caja.append(nodo("h2", "", titulo), lista);
-  return caja;
+// Título de sección en cinta adhesiva (capa punk: contenido).
+const tituloCinta = texto => nodo("h2", "titulo-cinta", texto);
+
+function seccionCarrusel(titulo, tocatas, detalle) {
+  if (!tocatas.length) return null;
+  const seccion = nodo("section", "seccion-artista");
+  seccion.append(tituloCinta(titulo + " · " + tocatas.length), carruselInfinito(tocatas.map(t => tarjetaTocata(t, detalle?.(t)))));
+  return seccion;
 }
 
-// Columna derecha de la ficha (computador): mosaico con los afiches de sus tocatas, como una pared.
-function muroDeAfiches(artista) {
-  const columna = nodo("aside", "muro-artista");
-  columna.setAttribute("aria-label", "Afiches de " + artista.nombre);
-  const vistas = new Set();
-  for (const t of [...artista.tocatas, ...artista.afiches, ...artista.fotos]) {
-    if (!t.afiche || vistas.has(t.id) || vistas.size >= 12) continue;
-    vistas.add(t.id);
-    const a = enlace("", fichaURL(t.id), "muro-afiche");
-    a.setAttribute("aria-label", t.titulo + ", " + fechaCL(t.fecha));
-    const img = imagen(t.mini || t.afiche, "");
+// Discografía: una tarjeta por disco, con su portada (copia local) y un fondo del color
+// complementario a la portada (lo calcula herramientas/imagenes.py).
+function tarjetaDisco(disco, artista) {
+  const url = urlExterna(disco.url);
+  const tarjeta = url ? externo("", disco.url, "tarjeta-disco") : nodo("div", "tarjeta-disco");
+  const color = (window.datosColores || {})["disco:" + disco.url];
+  if (color) { tarjeta.style.setProperty("--fondo-disco", color.fondo); tarjeta.style.setProperty("--texto-disco", color.texto); }
+  const portada = nodo("span", "tarjeta-disco-portada");
+  const copia = (window.datosEspejo || {})["disco:" + disco.url];
+  if (copia) {
+    const img = imagen(copia, "");
     img.loading = "lazy";
-    a.append(img);
-    a.style.setProperty("--giro", ((vistas.size * 37) % 9 - 4) + "deg");
-    columna.append(a);
+    portada.append(img);
+  } else {
+    portada.classList.add("sin-portada");
+    portada.append(nodo("span", "", disco.titulo));
   }
-  return columna;
+  const texto = nodo("span", "tarjeta-disco-texto");
+  texto.append(nodo("strong", "", disco.titulo));
+  const [tipo, red] = tipoDeRed("", disco.url || "");
+  const linea = nodo("span", "tarjeta-disco-datos");
+  if (disco.anio) linea.append(nodo("time", "", disco.anio));
+  if (url) { linea.insertAdjacentHTML("beforeend", iconoCromo(tipo)); linea.append(nodo("span", "", red)); }
+  texto.append(linea);
+  tarjeta.append(portada, texto);
+  if (url) tarjeta.setAttribute("aria-label", disco.titulo + (disco.anio ? " (" + disco.anio + ")" : "") + ", de " + artista.nombre + ", en " + red);
+  return tarjeta;
 }
 
 function iniciarFichaArtista(artistas) {
@@ -163,45 +213,75 @@ function iniciarFichaArtista(artistas) {
   }
   document.title = artista.nombre + " — Artistas — Basura Moderna";
   const visual = esVisual(artista), musical = esMusical(artista);
-
-  const cabeza = nodo("header", "cabeza-artista");
-  cabeza.append(nodo("p", "rotulo-artista", [musical && "Artista musical", visual && "Artista visual"].filter(Boolean).join(" · ")),
-    nodo("h1", "", artista.nombre));
-  if (artista.alias.length) cabeza.append(nodo("p", "alias-artista", "También como " + artista.alias.join(", ")));
-
-  const datos = nodo("dl", "datos");
-  const fila = (rotulo, valor) => {
-    if (!valor) return;
-    const dd = nodo("dd");
-    dd.append(valor);
-    datos.append(nodo("dt", "", rotulo), dd);
-  };
-  fila("Procedencia", [artista.ciudad, artista.region].filter(Boolean).join(", "));
   const todas = [...new Set([...artista.tocatas, ...artista.afiches, ...artista.fotos])].sort((a, b) => a.fecha.localeCompare(b.fecha));
-  if (todas.length) fila("En el archivo", "Desde " + fechaCL(todas[0].fecha, { month: "long", year: "numeric" }));
-  if (musical) fila("Tocatas", String(artista.tocatas.length));
-  if (artista.afiches.length) fila("Afiches", String(artista.afiches.length));
+
+  // Cabecera: fondo con el afiche más reciente fotocopiado, nombre recortado, procedencia y redes.
+  const cabeza = nodo("header", "hero-artista");
+  const reciente = [...todas].reverse().find(t => t.afiche);
+  // URL completa: dentro de una variable CSS, una ruta relativa se leería desde la carpeta del CSS.
+  if (reciente) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(reciente.medio || reciente.mini || reciente.afiche), location.href).href}")`);
+  const texto = nodo("div", "hero-artista-texto");
+  const etiquetas = nodo("p", "etiquetas-artista");
+  if (musical) etiquetas.append(nodo("span", "etiqueta-artista", "Artista musical"));
+  if (visual) etiquetas.append(nodo("span", "etiqueta-artista visual", "Artista visual"));
+  const nombre = nodo("h1", "nombre-artista", artista.nombre);
+  texto.append(etiquetas, nombre);
+  const procedencia = [artista.ciudad, artista.region].filter(Boolean).join(", ");
+  const bajada = [procedencia, artista.alias.length && "También como " + artista.alias.join(", ")].filter(Boolean);
+  if (bajada.length) texto.append(nodo("p", "bajada-artista", bajada.join(" · ")));
   const redes = (artista.redes || []).filter(r => r && urlExterna(r.url));
   if (redes.length) {
-    const caja = document.createDocumentFragment();
-    redes.forEach((r, i) => { if (i) caja.append(" · "); caja.append(externo(r.red || "Perfil", r.url)); });
-    fila("Redes", caja);
+    const lista = nodo("ul", "redes-cromo");
+    lista.setAttribute("aria-label", "Redes de " + artista.nombre);
+    for (const r of redes) {
+      const [tipo, red] = tipoDeRed(r.red, r.url);
+      const a = externo("", r.url, "red-cromo");
+      a.insertAdjacentHTML("afterbegin", iconoCromo(tipo));
+      a.append(nodo("span", "", r.red || red));
+      const li = nodo("li");
+      li.append(a);
+      lista.append(li);
+    }
+    texto.append(lista);
   }
+  const acciones = nodo("div", "acciones-ficha");
+  acciones.append(botonCompartir({ ...artista, titulo: artista.nombre }, {
+    url: new URL("t/artista-" + encodeURIComponent(artista.id) + ".html", location.href.replace(/[^/]*$/, "")).href,
+    texto: artista.nombre + " en el archivo de Basura Moderna"
+  }));
+  texto.append(acciones);
+
+  // HUD con lo que hay en el archivo (capa PS2): solo lo que no es cero.
+  const hud = nodo("dl", "hud-artista");
+  hud.setAttribute("aria-label", "En el archivo");
+  const dato = (rotulo, valor) => { if (valor) hud.append(nodo("dt", "", rotulo), nodo("dd", "", valor)); };
+  dato("Tocatas", artista.tocatas.length && String(artista.tocatas.length).padStart(2, "0"));
+  dato("Afiches", artista.afiches.length && String(artista.afiches.length).padStart(2, "0"));
+  dato("Registros", artista.fotos.length && String(artista.fotos.length).padStart(2, "0"));
+  if (todas.length) dato("Desde", fechaCL(todas[0].fecha, { month: "short", year: "numeric" }).replace(".", ""));
+  cabeza.append(texto);
+  if (hud.children.length) cabeza.append(hud);
 
   const cuerpo = nodo("div", "cuerpo-artista");
-  cuerpo.append(datos);
-  if (artista.descripcion) cuerpo.append(nodo("h2", "", "Sobre " + artista.nombre), parrafoConCorchetes(artista.descripcion, "descripcion-artista"));
-  const discos = (artista.discografia || []).filter(d => d && d.titulo);
-  if (discos.length) {
-    const lista = nodo("ul", "discografia");
-    for (const disco of discos) {
-      const item = nodo("li");
-      const titulo = disco.titulo + (disco.anio ? " (" + disco.anio + ")" : "");
-      item.append(urlExterna(disco.url) ? externo(titulo, disco.url) : titulo);
-      lista.append(item);
-    }
-    cuerpo.append(nodo("h2", "", "Discografía"), lista);
+  if (artista.descripcion) {
+    const sobre = nodo("section", "seccion-artista sobre-artista");
+    sobre.append(tituloCinta("Sobre " + artista.nombre), parrafoConCorchetes(artista.descripcion, "papel-artista"));
+    cuerpo.append(sobre);
   }
+  const discos = (artista.discografia || []).filter(d => d && d.titulo)
+    .sort((a, b) => (Number(b.anio) || 0) - (Number(a.anio) || 0));
+  if (discos.length) {
+    const seccion = nodo("section", "seccion-artista");
+    const grilla = nodo("div", "grilla-discos");
+    discos.forEach(d => grilla.append(tarjetaDisco(d, artista)));
+    seccion.append(tituloCinta("Discografía · " + discos.length), grilla);
+    cuerpo.append(seccion);
+  }
+  cuerpo.append(...[
+    seccionCarrusel(visual && !musical ? "Tocatas donde ha participado" : "Tocatas en el archivo", artista.tocatas),
+    seccionCarrusel("Afiches que ha realizado", artista.afiches),
+    seccionCarrusel("Registro fotográfico", artista.fotos, t => plural((t.fotos || []).filter(f => normalizar(f.autor) === normalizar(artista.nombre)).length, "foto", "fotos"))
+  ].filter(Boolean));
   // Ficha en obra: nombra solo lo que falta (los visuales no llevan discografía).
   const faltan = [
     !artista.ciudad && !artista.region && "procedencia",
@@ -210,18 +290,9 @@ function iniciarFichaArtista(artistas) {
     !artista.descripcion && "descripción"
   ].filter(Boolean);
   if (faltan.length) cuerpo.append(nodo("p", "ficha-en-obra", "FICHA EN OBRA — faltan: " + faltan.join(" · ")));
-  const acciones = nodo("div", "acciones-ficha");
-  acciones.append(botonCompartir({ ...artista, titulo: artista.nombre }, {
-    url: new URL("t/artista-" + encodeURIComponent(artista.id) + ".html", location.href.replace(/[^/]*$/, "")).href,
-    texto: artista.nombre + " en el archivo de Basura Moderna"
-  }));
-  cabeza.append(acciones);
-  cuerpo.append(
-    bloqueTocatas(visual && !musical ? "Tocatas donde ha participado" : "Tocatas en el archivo", artista.tocatas),
-    bloqueTocatas("Afiches que ha realizado", artista.afiches),
-    bloqueTocatas("Registro fotográfico", artista.fotos, t => plural((t.fotos || []).filter(f => normalizar(f.autor) === normalizar(artista.nombre)).length, "foto", "fotos")));
-  ficha.classList.add("desc-evento");
-  ficha.replaceChildren(cabeza, cuerpo, muroDeAfiches(artista));
+  ficha.classList.add("ficha-artista-91");
+  ficha.replaceChildren(cabeza, cuerpo);
+  recortar(nombre);
 }
 
 window.datosListos.then(datos => {

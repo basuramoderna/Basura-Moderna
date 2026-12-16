@@ -283,67 +283,364 @@
     text-transform: uppercase;
     letter-spacing: .04em;
   }
-  /* Ficha de artista: datos a la izquierda y, en computador, el muro de afiches a la derecha */
-  .ficha-artista #ficha-artista {
+  /* ---- Ficha de artista (9.1) ----
+     Cabecera de fotocopia con el afiche más reciente de fondo, nombre recortado, redes de cromo
+     y un HUD con lo que hay en el archivo. Después, secciones con título en cinta adhesiva. */
+  .ficha-artista-91 {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 380px);
-    grid-template-areas: "cabeza muro" "cuerpo muro";
-    align-items: start;
-    gap: 0 clamp(24px, 4vw, 56px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 48px);
     margin-top: .6rem;
   }
-  .cabeza-artista {
-    grid-area: cabeza;
+  .hero-artista {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px;
+    padding: clamp(22px, 4vw, 44px);
+    overflow: hidden;
+    border: 2px solid #3a3934;
+    background: #141414;
+    box-shadow: 6px 6px 0 var(--rojo);
+  }
+  .hero-artista::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    z-index: -2;
+    background: var(--fondo-hero, none) center 30% / cover no-repeat;
+    filter: grayscale(1) contrast(1.5) brightness(.8);
+    opacity: .6;
+    transform: rotate(-1.5deg) scale(1.08);
+  }
+  .hero-artista::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(10, 10, 10, .9) 0%, rgba(10, 10, 10, .5) 55%, rgba(10, 10, 10, .15)),
+      url("../../assets/decoracion/fotocopia-oscura.webp") center / 320px;
+    mix-blend-mode: normal;
+  }
+  .hero-artista-texto {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+    min-width: 0;
+  }
+  .etiquetas-artista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+  }
+  .etiqueta-artista {
+    padding: 3px 10px 2px;
+    background: var(--amarillo);
+    color: var(--tinta-fotocopia);
+    font: 700 .78rem/1.3 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+    box-shadow: 2px 2px 0 var(--tinta-fotocopia);
+  }
+  .etiqueta-artista.visual {
+    background: var(--acido);
+    transform: rotate(1deg);
+  }
+  .nombre-artista {
+    margin: 0;
+    font-size: clamp(2.1rem, 6vw, 4.6rem);
+    line-height: 1.1;
+  }
+  .nombre-artista .recortes {
+    justify-content: flex-start;
+    gap: .14em .4em;
+  }
+  .bajada-artista {
+    margin: 0;
+    padding: .45rem .8rem;
+    background: linear-gradient(rgba(241, 240, 233, .92), rgba(241, 240, 233, .92)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
+    color: var(--tinta-fotocopia);
+    font: 700 .95rem/1.4 var(--texto);
+    box-shadow: 3px 3px 0 var(--tinta-fotocopia);
+    transform: rotate(-.6deg);
+  }
+  .redes-cromo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .red-cromo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 8px;
+    border: 1px solid #66635d;
+    background: rgba(10, 10, 10, .75);
+    color: var(--hueso);
+    font: 16px/1 var(--letra-sistema);
+    text-decoration: none;
+    transition: transform .08s, box-shadow .08s;
+  }
+  .red-cromo:is(:hover, :focus-visible) {
+    border-color: var(--acido);
+    transform: translate(-2px, -2px);
+    box-shadow: 3px 3px 0 var(--acido);
+  }
+  .icono-cromo {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, .8));
+  }
+  .icono-cromo .hueco {
+    fill: #101010;
+  }
+  .hero-artista .acciones-ficha {
+    margin: 4px 0 0;
+  }
+  /* HUD del archivo (capa PS2): números de cromo como el contador de logros */
+  .hud-artista {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 6px 14px;
+    align-self: end;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--acido);
+    background: rgba(5, 5, 5, .82);
+    box-shadow: inset 0 0 0 3px rgba(198, 255, 26, .08);
+  }
+  .hud-artista dt {
+    align-self: center;
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
+    text-transform: uppercase;
+  }
+  .hud-artista dd {
+    margin: 0;
+    background: linear-gradient(180deg, #ffffff 0%, #c9d4df 36%, #7d8896 50%, #f1f5f9 58%, #8b95a1 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 0 #000);
+    font: 32px/1 var(--letra-sistema);
+    text-align: right;
+    text-transform: uppercase;
+  }
+  /* Títulos de sección en cinta adhesiva */
+  .titulo-cinta {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: .35em .9em .3em;
+    background: rgba(255, 225, 74, .88);
+    color: var(--tinta-fotocopia);
+    font: 700 1rem/1.2 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    transform: rotate(-1deg);
+    clip-path: polygon(0 8%, 3% 0, 97% 4%, 100% 0, 99% 92%, 96% 100%, 4% 96%, 0 100%);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .3);
   }
   .cuerpo-artista {
-    grid-area: cuerpo;
-    max-width: 880px;
-  }
-  .muro-artista {
-    grid-area: muro;
-    position: sticky;
-    top: 110px;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 44px);
+  }
+  .seccion-artista {
+    min-width: 0;
+  }
+  .seccion-artista:nth-of-type(2n) .titulo-cinta {
+    transform: rotate(.8deg);
+  }
+  .papel-artista {
+    max-width: 70ch;
+    margin: 0;
+    padding: 1.1rem 1.3rem;
+    background: linear-gradient(rgba(241, 240, 233, .93), rgba(241, 240, 233, .93)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
+    color: var(--tinta-fotocopia);
+    font: 1rem/1.6 var(--texto);
+    box-shadow: 5px 5px 0 var(--tinta-fotocopia);
+    transform: rotate(-.3deg);
+  }
+  .papel-artista .corchetes {
+    padding: 0 .25em;
+    background: var(--tinta-fotocopia);
+  }
+  /* Discografía: tarjetas con portada y fondo complementario */
+  .grilla-discos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+  }
+  .tarjeta-disco {
+    --fondo-disco: var(--acido);
+    --texto-disco: #050505;
+    display: grid;
     gap: 10px;
-    padding: 14px;
-    border: 1px solid var(--borde);
-    background: linear-gradient(rgba(14, 14, 14, .88), rgba(14, 14, 14, .88)), url("../../assets/decoracion/fotocopia.webp") center/300px;
+    padding: 12px 12px 14px;
+    border: 2px solid var(--tinta-fotocopia);
+    background: var(--fondo-disco);
+    color: var(--texto-disco);
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--tinta-fotocopia);
+    transform: rotate(-.8deg);
+    transition: transform .1s, box-shadow .1s;
   }
-  .muro-artista:empty {
-    display: none;
+  .grilla-discos > :nth-child(2n) {
+    transform: rotate(.7deg);
   }
-  .muro-afiche {
+  .tarjeta-disco:is(:hover, :focus-visible) {
+    transform: rotate(0) translate(-2px, -3px);
+    box-shadow: 7px 7px 0 var(--tinta-fotocopia);
+  }
+  .tarjeta-disco-portada {
     display: block;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1;
     overflow: hidden;
     border: 2px solid var(--tinta-fotocopia);
-    background: #222;
-    transform: rotate(var(--giro, 0deg));
-    box-shadow: 3px 3px 0 var(--tinta-fotocopia);
-    transition: transform .1s;
+    background: #111;
   }
-  .muro-afiche img {
+  .tarjeta-disco-portada img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .muro-afiche:is(:hover, :focus-visible) {
-    z-index: 1;
+  .tarjeta-disco-portada.sin-portada {
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: url("../../assets/decoracion/fotocopia-oscura.webp") center/220px, #111;
+    color: var(--hueso);
+    font: 16px/1.2 var(--letra-sistema);
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .tarjeta-disco-texto {
+    display: grid;
+    gap: 6px;
+  }
+  .tarjeta-disco-texto strong {
+    font: 900 1.05rem/1.2 var(--display);
+  }
+  .tarjeta-disco-datos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font: 700 .8125rem/1 var(--mono);
+  }
+  .tarjeta-disco-datos time {
+    margin-right: auto;
+  }
+  .tarjeta-disco-datos .icono-cromo {
+    width: 20px;
+    height: 20px;
+  }
+  /* Carruseles infinitos de tocatas, afiches y fotos */
+  .carrusel-artista {
+    overflow: hidden;
+    padding: 6px 0 14px;
+  }
+  .carrusel-artista-pista {
+    display: flex;
+    width: max-content;
+  }
+  .carrusel-artista.en-loop .carrusel-artista-pista {
+    animation: pasar-loop var(--duracion, 30s) linear infinite;
+  }
+  .carrusel-artista.en-loop:hover .carrusel-artista-pista,
+  .carrusel-artista.en-loop:focus-within .carrusel-artista-pista,
+  .carrusel-artista.en-pausa .carrusel-artista-pista {
+    animation-play-state: paused;
+  }
+  .carrusel-artista:not(.en-loop) .carrusel-artista-pista {
+    width: auto;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .carrusel-artista-grupo {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0 16px 0 0;
+    list-style: none;
+  }
+  .tarjeta-tocata-artista {
+    display: grid;
+    width: 210px;
+    gap: 8px;
+    color: var(--hueso);
+    text-decoration: none;
+  }
+  .tarjeta-tocata-afiche {
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 2px solid var(--tinta-fotocopia);
+    background: #222;
+    box-shadow: 4px 4px 0 var(--tinta-fotocopia);
+    transition: transform .1s, border-color .1s;
+  }
+  .tarjeta-tocata-afiche img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tarjeta-tocata-afiche .afiche-tipo {
+    transform: scale(.67);
+    transform-origin: top left;
+    width: 150%;
+  }
+  .tarjeta-tocata-artista:is(:hover, :focus-visible) .tarjeta-tocata-afiche {
     border-color: var(--rojo);
-    transform: rotate(0) scale(1.06);
+    transform: translate(-2px, -2px) rotate(-1deg);
   }
-  .cabeza-artista .acciones-ficha {
-    margin-bottom: 0;
+  .tarjeta-tocata-pie {
+    display: grid;
+    gap: 3px;
   }
-  @media (max-width: 1000px) {
-    .ficha-artista #ficha-artista {
+  .tarjeta-tocata-pie strong {
+    font: 900 1rem/1.2 var(--display);
+  }
+  .tarjeta-tocata-pie :is(time, span, small) {
+    color: var(--ceniza);
+    font: .8125rem/1.35 var(--mono);
+  }
+  .tarjeta-tocata-pie time {
+    color: var(--acido);
+  }
+  @media (max-width: 760px) {
+    .hero-artista {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "cabeza" "cuerpo";
+      box-shadow: 4px 4px 0 var(--rojo);
     }
-    .muro-artista {
-      display: none;
+    .hud-artista {
+      justify-self: start;
+      grid-template-columns: repeat(4, auto);
+    }
+    .hud-artista dd {
+      font-size: 24px;
+    }
+    .grilla-discos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .tarjeta-tocata-artista {
+      width: 168px;
+    }
+  }
+  @media (max-width: 365px) {
+    .hud-artista {
+      grid-template-columns: auto auto;
     }
   }
   .alias-artista {

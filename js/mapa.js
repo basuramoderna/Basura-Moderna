@@ -180,14 +180,19 @@ async function iniciarMapaCircuito(tocatas) {
     hud.append(nodo("i", "esquina e1"), nodo("i", "esquina e2"), nodo("i", "esquina e3"), nodo("i", "esquina e4"),
       nodo("span", "hud-mapa-zona", "CIRCUITO.MAP"), nodo("span", "hud-mapa-rec", "● REC  SEÑAL ▮▮▮▯"), coordenadas, zonaHud);
     contenedor.parentElement.append(hud);
-    mapa.on("mousemove", e => { coordenadas.textContent = "LAT " + e.latlng.lat.toFixed(4) + "  LNG " + e.latlng.lng.toFixed(4); });
+    const mostrarCoordenadas = ll => { coordenadas.textContent = "LAT " + ll.lat.toFixed(4) + "  LNG " + ll.lng.toFixed(4); };
+    mapa.on("mousemove", e => mostrarCoordenadas(e.latlng));
+    // En pantallas táctiles no hay mouse: el HUD muestra el centro del mapa al moverlo y el punto que se toca.
+    mapa.on("move", () => { if (!matchMedia("(hover: hover)").matches) mostrarCoordenadas(mapa.getCenter()); });
+    mapa.on("click", e => mostrarCoordenadas(e.latlng));
     mapa.on("click", () => mapa.scrollWheelZoom.enable());
     // NOCLIP (secreto): un clic en LAT 66 LNG 666, que da la vuelta al mundo y cae en Groenlandia.
-    // Sin marcador ni nada. Vale en cualquier copia del mapa, con un margen de 12 px.
+    // Sin marcador ni nada. Vale en cualquier copia del mapa, con un margen de 12 px (24 px con el dedo).
     mapa.on("click", e => {
       const vuelta = ((e.latlng.lng + 180) % 360 + 360) % 360 - 180;
       const objetivo = L.latLng(66, e.latlng.lng + ((-54 - vuelta + 540) % 360 - 180));
-      if (mapa.latLngToContainerPoint(objetivo).distanceTo(e.containerPoint) <= 12) {
+      const margen = matchMedia("(hover: hover)").matches ? 12 : 24;
+      if (mapa.latLngToContainerPoint(objetivo).distanceTo(e.containerPoint) <= margen) {
         document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "secreto8" } }));
       }
     });

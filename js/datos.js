@@ -18,6 +18,7 @@ window.datosListos = (async () => {
   }));
   const [tocatas, artistasJson, radio, editorial, sitio, espejo] = leidos;
   window.datosEspejo = espejo.imagenes || {};  // copias locales de imágenes externas (ver copiaLocal en js/comun.js)
+  window.datosColores = espejo.colores || {};  // color complementario de cada portada de disco (9.1)
   const lista = (tocatas.tocatas || []).filter(t => t && t.titulo && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || ""));
   for (const t of lista) t.id = t.id || idDesde(t.fecha, t.titulo);
   const archivo = lista.filter(t => !t.simulada);

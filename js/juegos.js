@@ -1,6 +1,6 @@
 // ==========================================================================
 // JUEGOS — versión 8.5
-// Sin señal: si se cae internet mientras se navega, aparece sin_señal.exe con un
+// Sin señal: si se cae internet mientras se navega (o con el botón [[GAMER]] del pie), aparece sin_señal.exe con un
 // minijuego al estilo The Binding of Isaac: la rata limpia salas del basural, una tras
 // otra. Cada sala limpia vale 1 punto y cada 10 salas hay un jefe. Funciona sin
 // conexión porque no descarga nada: todo se dibuja con código. El mejor puntaje se
@@ -58,7 +58,8 @@
   // ------------------------------------------------------------------
   // 2. Ventana
   // ------------------------------------------------------------------
-  function abrir() {
+  // porCorte: se abrió porque se cayó internet (si no, desde el botón [[GAMER]] del pie).
+  function abrir(porCorte = true) {
     if (ventana) return;
     const anterior = document.activeElement;
     ventana = nodo("div", "ventana sin-senal");
@@ -69,7 +70,7 @@
     barra.append(nodo("span", "", "sin_señal.exe"));
     const cuerpo = nodo("div", "ventana-cuerpo");
     const tactil = matchMedia("(pointer: coarse)").matches;
-    const aviso = nodo("p", "", "Se cortó internet. Mientras vuelve la señal, limpia el basural: " +
+    const aviso = nodo("p", "", (porCorte ? "Se cortó internet. Mientras vuelve la señal, limpia el basural: " : "Limpia el basural: ") +
       (tactil ? "arrastra en la mitad izquierda para moverte y en la derecha para disparar." : "muévete con WASD y dispara con las flechas.") +
       " Cada sala vale un punto; cada diez, un jefe.");
     aviso.setAttribute("aria-live", "polite");
@@ -588,5 +589,17 @@
     function volvio() { aviso.textContent = "Volvió la señal. Puedes cerrar la ventana o seguir jugando."; }
     addEventListener("online", volvio);
   }
-  addEventListener("offline", abrir);
+  addEventListener("offline", () => abrir(true));
+
+  // [[GAMER]]: el último botón de la fila del pie abre el juego cuando se quiera.
+  const fila = document.querySelector(".botones-88");
+  if (fila) {
+    const gamer = nodo("button", "boton-88 boton-gamer");
+    gamer.type = "button";
+    gamer.setAttribute("aria-label", "Jugar Sin señal, el minijuego del sitio");
+    gamer.title = "Sin señal";
+    gamer.append(nodo("span", "", "[[GAMER]]"));
+    gamer.addEventListener("click", () => abrir(false));
+    fila.append(gamer);
+  }
 })();

@@ -91,6 +91,27 @@
   .contacto-enlace:is(:hover,:focus-visible) {
     border-color: var(--rojo);
   }
+  /* Ícono de cromo de cada red (9.1) */
+  .contacto-enlace.con-cromo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: center;
+  }
+  .contacto-enlace.con-cromo .icono-cromo {
+    grid-row: span 2;
+    width: 52px;
+    height: 52px;
+  }
+  .contacto-enlace.con-cromo span:not(.icono-cromo) {
+    align-self: end;
+  }
+  .contacto-enlace.con-cromo strong {
+    align-self: start;
+  }
+  .icono-cromo .hueco {
+    fill: #101010;
+  }
   .contacto-enlace:is(:hover,:focus-visible) strong {
     color: var(--rojo);
   }

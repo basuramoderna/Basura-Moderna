@@ -90,6 +90,35 @@ function imagen(origen, alternativo, clase) {
   return img;
 }
 
+// ---- Íconos de cromo para redes (9.1) ----
+// Pictogramas propios (no los logos de las marcas): cámara, tele, disco, nube, casete, sobre y globo,
+// pintados con el mismo cromo líquido del contador de logros.
+const PICTOGRAMAS_RED = {
+  camara: '<path d="M2.5 8.5h4.5l1.8-3h6.4l1.8 3h4.5v11h-19z"/><circle class="hueco" cx="12" cy="13.6" r="4.3"/><circle cx="12" cy="13.6" r="2.3"/><rect class="hueco" x="17.2" y="10" width="1.8" height="1.4"/>',
+  tele: '<path fill="none" d="M8.5 2.5 12 6l3.5-3.5"/><rect x="2.5" y="6" width="19" height="14" rx="2"/><rect class="hueco" x="4.8" y="8.2" width="14.4" height="9.6" rx="1"/><path d="M10 10.3v5.4l4.6-2.7z"/>',
+  disco: '<circle cx="12" cy="12" r="9.5"/><circle fill="none" cx="12" cy="12" r="6.6"/><circle class="hueco" cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="1"/>',
+  nube: '<path d="M6.6 18.5a4.2 4.2 0 0 1-.7-8.36 5.7 5.7 0 0 1 10.9-1.7 4.9 4.9 0 1 1 .9 10.06z"/><path fill="none" d="M9 16v-3M12 16v-4.5M15 16v-3"/>',
+  casete: '<rect x="2.5" y="5.5" width="19" height="13" rx="1.5"/><rect class="hueco" x="5.8" y="8.3" width="12.4" height="4.6" rx="2"/><circle cx="9" cy="10.6" r="1.5"/><circle cx="15" cy="10.6" r="1.5"/><path d="M7 18.5l1.5-3h7l1.5 3"/>',
+  sobre: '<rect x="2.5" y="5.5" width="19" height="13" rx="1"/><path fill="none" d="M3 6.2l9 7 9-7"/>',
+  globo: '<circle cx="12" cy="12" r="9.5"/><path fill="none" d="M2.8 12h18.4M12 2.5c3.6 3.4 3.6 15.6 0 19M12 2.5c-3.6 3.4-3.6 15.6 0 19M4.5 7h15M4.5 17h15"/>'
+};
+// Qué red es, según el nombre que trae el dato o su dirección: [pictograma, nombre a mostrar].
+function tipoDeRed(nombre = "", url = "") {
+  const t = (nombre + " " + url).toLowerCase();
+  if (t.includes("instagram")) return ["camara", "Instagram"];
+  if (t.includes("youtu")) return ["tele", "YouTube"];
+  if (t.includes("spotify")) return ["disco", "Spotify"];
+  if (t.includes("soundcloud")) return ["nube", "SoundCloud"];
+  if (t.includes("bandcamp")) return ["casete", "Bandcamp"];
+  if (t.includes("mailto:") || t.includes("correo")) return ["sobre", "Correo"];
+  return ["globo", nombre || "Enlace"];
+}
+let cuentaCromo = 0;
+function iconoCromo(tipo) {
+  const id = "cromo-" + (++cuentaCromo);
+  return `<svg class="icono-cromo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".36" stop-color="#c9d4df"/><stop offset=".5" stop-color="#6f7a88"/><stop offset=".58" stop-color="#f1f5f9"/><stop offset="1" stop-color="#8b95a1"/></linearGradient></defs><g fill="url(#${id})" stroke="#0b0b0b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">${PICTOGRAMAS_RED[tipo] || PICTOGRAMAS_RED.globo}</g></svg>`;
+}
+
 // Diálogo «no se puede encontrar», con la gramática de los errores de Windows: el título nombra
 // la función (no el problema), una frase simple, la causa y la salida. Sin «Aceptar» ni exclamaciones.
 // acciones: [[texto, destino, "principal" | "secundario"], ...]
@@ -197,13 +226,32 @@ const movimientoReducido = (() => {
   };
 })();
 
-// Botón «Movimiento: sí / no» junto al de sonido, en la fila de botones del pie.
+// Botones del pie dibujados en 88 × 31, como los demás de la fila (se ven a 1,5 veces).
+// Relieve de botón de los 2000: luz arriba a la izquierda, sombra abajo a la derecha.
+function boton88(fondo, contenido) {
+  return `<svg viewBox="0 0 88 31" width="88" height="31" shape-rendering="crispEdges" aria-hidden="true">
+    <rect width="88" height="31" fill="#050505"/><rect x="1" y="1" width="86" height="29" fill="${fondo}"/>
+    <rect x="1" y="1" width="86" height="2" fill="#fff" opacity=".45"/><rect x="1" y="1" width="2" height="29" fill="#fff" opacity=".45"/>
+    <rect x="1" y="28" width="86" height="2" fill="#000" opacity=".45"/><rect x="85" y="1" width="2" height="29" fill="#000" opacity=".45"/>
+    ${contenido}</svg>`;
+}
+// Sonido: una nota gris; silenciado, la nota queda dentro de un círculo tachado.
+const SVG_NOTA = '<g fill="#050505"><rect x="45" y="6" width="3" height="16"/><rect x="48" y="6" width="5" height="3"/><rect x="51" y="9" width="3" height="3"/><rect x="39" y="19" width="7" height="5"/><rect x="40" y="18" width="5" height="7"/></g>';
+const SVG_TACHADO = '<g fill="none" stroke="#e01b1b" stroke-width="3" shape-rendering="geometricPrecision"><circle cx="45" cy="15.5" r="11"/><path d="M37 7.5 53 23.5"/></g>';
+// Movimiento: un semáforo peatonal. Sí: el monito verde camina (dos cuadros). No: el monito rojo quieto.
+const MONITO_QUIETO = '<g fill="#ff3b30"><rect x="42" y="5" width="4" height="4"/><rect x="41" y="10" width="6" height="8"/><rect x="39" y="10" width="2" height="7"/><rect x="47" y="10" width="2" height="7"/><rect x="41" y="18" width="2" height="8"/><rect x="45" y="18" width="2" height="8"/></g>';
+const MONITO_CAMINA = '<g fill="#3dff6e"><g class="paso-a"><rect x="43" y="5" width="4" height="4"/><rect x="42" y="10" width="5" height="8"/><rect x="47" y="11" width="3" height="2"/><rect x="49" y="13" width="2" height="3"/><rect x="39" y="12" width="3" height="2"/><rect x="38" y="14" width="2" height="3"/><rect x="45" y="18" width="2" height="4"/><rect x="47" y="21" width="2" height="5"/><rect x="42" y="18" width="2" height="4"/><rect x="40" y="21" width="2" height="5"/></g><g class="paso-b"><rect x="43" y="5" width="4" height="4"/><rect x="42" y="10" width="5" height="8"/><rect x="46" y="11" width="2" height="6"/><rect x="41" y="11" width="2" height="6"/><rect x="43" y="18" width="2" height="8"/><rect x="45" y="18" width="2" height="4"/><rect x="46" y="21" width="2" height="5"/></g></g>';
+const svgSemaforo = quieto => boton88(quieto ? "#c4161c" : "#1f9d3a",
+  '<rect x="31" y="3" width="26" height="25" fill="#111" stroke="#050505"/><rect x="33" y="4" width="22" height="2" fill="#2a2a2a"/>' + (quieto ? MONITO_QUIETO : MONITO_CAMINA));
+
+// Botón de movimiento junto al de sonido, en la fila de botones del pie.
 function iniciarBotonMovimiento() {
-  const boton = nodo("button", "boton-sistema boton-sonido boton-movimiento");
+  const boton = nodo("button", "boton-88 boton-icono boton-sonido boton-movimiento");
   boton.type = "button";
   const pintar = () => {
     const quieto = movimientoReducido.quieto;
-    boton.textContent = quieto ? "◼ Movimiento: no" : "▶ Movimiento: sí";
+    boton.innerHTML = svgSemaforo(quieto);
+    boton.title = quieto ? "Movimiento: no" : "Movimiento: sí";
     boton.setAttribute("aria-pressed", String(!quieto));
     boton.setAttribute("aria-label", quieto ? "Volver a activar el movimiento de la página" : "Detener carruseles y animaciones de la página");
   };
@@ -310,10 +358,11 @@ const sonido = (() => {
   }
 
   function iniciar() {
-    const boton = nodo("button", "boton-sistema boton-sonido");
+    const boton = nodo("button", "boton-88 boton-icono boton-sonido");
     boton.type = "button";
     const pintar = () => {
-      boton.textContent = silenciado ? "♪ Sonido: no" : "♪ Sonido: sí";
+      boton.innerHTML = boton88("#9a9a9a", SVG_NOTA + (silenciado ? SVG_TACHADO : ""));
+      boton.title = silenciado ? "Sonido: no" : "Sonido: sí";
       boton.setAttribute("aria-pressed", String(!silenciado));
       boton.setAttribute("aria-label", silenciado ? "Activar sonidos de la página" : "Silenciar sonidos de la página");
     };
@@ -788,6 +837,13 @@ function iniciarVolverArriba() {
   celular.addEventListener("change", revisar);
 }
 iniciarVolverArriba();
+
+// Contacto del inicio: cada enlace lleva el ícono de cromo de su red (9.1).
+document.querySelectorAll(".contacto-enlace").forEach(enlaceRed => {
+  const [tipo] = tipoDeRed(enlaceRed.querySelector("span")?.textContent, enlaceRed.href);
+  enlaceRed.insertAdjacentHTML("afterbegin", iconoCromo(tipo));
+  enlaceRed.classList.add("con-cromo");
+});
 
 // ---- 8. Frecuencias impresas ----
 // Códigos «BM#…» que solo aparecen en papel (afiches, fanzines). En el sitio no están escritos:

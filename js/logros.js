@@ -171,22 +171,26 @@
   // Archivo .sav: el mismo contenido de la memoria, con una cabecera para reconocerlo.
   function exportarSav() {
     const contenido = { formato: "BM1", version: document.documentElement.dataset.version || "", guardado: fechaChile(), memoria: estado };
+    // El archivo lleva el nombre de la partida, si tiene: BASURA_MODERNA_NOCTAN.sav
+    const nombreArchivo = (estado.nombre || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "").toUpperCase().slice(0, 24);
     const archivo = new Blob([JSON.stringify(contenido, null, 1)], { type: "application/octet-stream" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(archivo);
-    a.download = "BASURA_MODERNA_BM1.sav";
+    a.download = "BASURA_MODERNA_" + (nombreArchivo || "BM1") + ".sav";
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     agregarA("respaldos", fechaChile());
     desbloquear("guardar");
+    return a.download;
   }
   async function importarSav(archivo) {
     const texto = await archivo.text();
     const datos = JSON.parse(texto);
     if (datos?.formato !== "BM1" || typeof datos.memoria?.logros !== "object") throw new Error("formato");
     estado = mezclar(estado, datos.memoria);
+    if (typeof datos.memoria.nombre === "string" && datos.memoria.nombre.trim()) estado.nombre = datos.memoria.nombre.trim().slice(0, 32);  // la partida cargada trae su nombre
     agregarA("traspasos", fechaChile());
     guardar();
     revisarPlatino();
@@ -335,6 +339,7 @@
     total: CUENTAN.length,
     hechos: () => CUENTAN.filter(l => estado.logros[l.id]).length,
     bloqueados: () => CUENTAN.filter(l => !estado.logros[l.id] && l.id !== "platino").map(({ id, nombre, pista }) => ({ id, nombre, pista })),
+    nombre: () => estado.nombre || "",  // nombre de la partida (La cabina lo usa para quien llama)
     secretosBloqueados: () => LOGROS.filter(l => secreto(l) && !estado.logros[l.id] && l.pista).map(({ id, nombre, pista }) => ({ id, nombre, pista })),
     // Resultados especiales del buscador (js/y2k.js). Con «accion» se pueden elegir; sin ella son solo un aviso.
     buscador(texto) {
@@ -359,7 +364,13 @@
     const total = CUENTAN.length, hechos = CUENTAN.filter(l => estado.logros[l.id]).length;
     const contador = document.getElementById("contador-logros");
     if (contador) {
-      contador.querySelector(".contador-numero").textContent = String(hechos).padStart(2, "0") + " / " + total;
+      // Los secretos conseguidos se suman aparte, en morado: «44+1 / 60» (no cuentan para el total ni el platino).
+      const secretos = LOGROS.filter(l => secreto(l) && estado.logros[l.id]).length;
+      const numero = contador.querySelector(".contador-numero");
+      numero.replaceChildren(String(hechos).padStart(2, "0"));
+      if (secretos) numero.append(nodo("span", "contador-secretos", "+" + secretos));
+      numero.append(" / " + total);
+      numero.setAttribute("aria-label", hechos + " de " + total + " logros" + (secretos ? ", más " + secretos + (secretos === 1 ? " secreto" : " secretos") : ""));
       contador.querySelector(".contador-barra i").style.width = Math.round(hechos / total * 100) + "%";
     }
     lista.replaceChildren();
@@ -437,14 +448,54 @@
     // Guardar, cargar y borrar
     const estadoTarjeta = panel.querySelector(".tarjeta-estado");
     const avisar = texto => { if (estadoTarjeta) estadoTarjeta.textContent = texto; };
-    panel.querySelector(".guardar-sav")?.addEventListener("click", () => { exportarSav(); avisar("Memoria guardada en BASURA_MODERNA_BM1.sav."); });
+    panel.querySelector(".guardar-sav")?.addEventListener("click", () => { const archivo = exportarSav(); avisar("Memoria guardada en " + archivo + "."); });
+
+    // Nombre de la partida: [[Inserta tu nombre aquí]] → clic → se escribe → Enter.
+    const botonNombre = panel.querySelector(".nombre-partida");
+    const pintarNombre = () => {
+      if (!botonNombre) return;
+      botonNombre.firstElementChild.textContent = "[[" + (estado.nombre || "Inserta tu nombre aquí") + "]]";
+      botonNombre.setAttribute("aria-label", estado.nombre ? "Partida de " + estado.nombre + ". Cambiar el nombre" : "Ponerle nombre a tu partida");
+    };
+    botonNombre?.addEventListener("click", () => {
+      const campo = nodo("input", "campo-nombre-partida");
+      campo.type = "text";
+      campo.maxLength = 32;
+      campo.value = estado.nombre || "";
+      campo.placeholder = "Tu nombre";
+      campo.setAttribute("aria-label", "Nombre de tu partida");
+      campo.autocomplete = "off";
+      botonNombre.hidden = true;
+      botonNombre.before(campo);
+      campo.focus();
+      let listo = false;
+      const terminar = guardarNombre => {
+        if (listo) return;
+        listo = true;
+        if (guardarNombre) {
+          const nombre = campo.value.trim().slice(0, 32);
+          if (nombre) estado.nombre = nombre; else delete estado.nombre;
+          guardar();
+        }
+        campo.remove();
+        botonNombre.hidden = false;
+        pintarNombre();
+        botonNombre.focus();
+      };
+      campo.addEventListener("keydown", e => {
+        if (e.key === "Enter") { e.preventDefault(); terminar(true); }
+        else if (e.key === "Escape") { e.preventDefault(); terminar(false); }
+      });
+      campo.addEventListener("blur", () => terminar(true));
+    });
+    pintarNombre();
     const campoSav = panel.querySelector(".campo-sav");
     panel.querySelector(".cargar-sav")?.addEventListener("click", () => campoSav?.click());
     campoSav?.addEventListener("change", async () => {
       const archivo = campoSav.files?.[0];
       campoSav.value = "";
       if (!archivo) return;
-      try { await importarSav(archivo); avisar("Memoria cargada. Se sumó a lo que ya tenías en este navegador."); }
+      try { await importarSav(archivo); pintarNombre(); avisar("Memoria cargada. Se sumó a lo que ya tenías en este navegador."); }
       catch { avisar("No se puede leer ese archivo. Elige un .sav descargado desde este sitio."); }
     });
     const borrar = panel.querySelector(".borrar-logros");
@@ -460,7 +511,7 @@
       estado = VACIO();
       if (teniaPlatino) estado.formateos = 1;  // para un logro futuro (NEW GAME+)
       try { ["recargas", "speedrun", "camino"].forEach(c => sessionStorage.removeItem("bm-" + c)); } catch {}
-      guardar(); pintarPanel();
+      guardar(); pintarPanel(); pintarNombre();
       armado = false; borrar.textContent = "Formatear";
       avisar("Memory card formateada.");
       if (teniaPlatino) desbloquear("secreto3");

@@ -1,8 +1,22 @@
-# BASURAMODERNA.CL VERSIÓN 8.7
+# BASURAMODERNA.CL VERSIÓN 9.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.1
+
+- **Botones del pie:** sonido y movimiento ahora son botones de 88 × 31 como los demás. Sonido: una nota gris; al silenciar, queda dentro de un círculo tachado. Movimiento: un semáforo peatonal, verde con el monito caminando o rojo con el monito quieto.
+- **[[GAMER]]:** botón nuevo al final de la fila del pie que abre el minijuego Sin señal sin tener que cortar internet.
+- **Productoras enlazadas:** 33 sellos y productoras de «Organiza» y «Colabora» llevan ahora a su Instagram (59 apariciones en el archivo).
+- **Fichas de artista renovadas:** cabecera de fotocopia con el afiche más reciente de fondo, nombre en letras recortadas, procedencia en recorte, redes con íconos de cromo y un HUD con tocatas, afiches, registros y año de inicio (sin datos repetidos). La discografía va en tarjetas con la portada de cada disco y un fondo del color complementario a la portada (la construcción automática copia las portadas a `assets/espejo/` y calcula el color). Tocatas, afiches y fotos pasan en carruseles infinitos que se detienen al pasar el mouse o al tocarlos.
+- **Contacto del inicio:** cada enlace lleva su ícono de cromo (cámara, sobre, tele).
+- **Contador de logros:** los secretos conseguidos se suman aparte, en morado: «44+1 / 60». Siguen sin contar para el total ni para el platino.
+- **Banners más limpios:** se quitó el rótulo chico con estrella roja («Tocatas», «Editorial», «Radio») que iba sobre el nombre grande.
+- **La cabina:** arriba del texto siempre dice DJ TOLOZA HOMO CHAN · AL AIRE, con el «· AL AIRE» parpadeando entre verde y blanco. Sin llamada, el cuadro de quien llama es estática verde y dice [[SIN SEÑAL]]; al llamar muestra [[conectando...]] con una silueta, un teléfono y tres puntos que cargan, y con la segunda frase aparece la persona ([[tú]] o el nombre de la memory card) junto con los temas. Colgar va en negativo y todos los botones llevan un ícono chico.
+- **Nombre de la partida:** sobre los botones de la memory card aparece [[Inserta tu nombre aquí]]. Al hacer clic se escribe un nombre y queda con Enter. El .sav se descarga con ese nombre (BASURA_MODERNA_NOMBRE.sav) y al cargarlo vuelve con él, junto con todos los contadores (ratitas, llamadas, fichas, huevos), que se guardan sin mostrarse.
+- **Arreglos de feedback:** el buscador ya no hace subir la página con cada tecla; al volver atrás después de «Tocata aleatoria» ya no queda pegada la estática; en tablet y celular el mapa muestra las coordenadas al moverlo o tocarlo y NOCLIP acepta un toque con más margen.
+- **Ícono nuevo:** la pestaña del navegador muestra al rajón rojo, sin el cuadrado de fondo (también como ícono al guardar el sitio en la pantalla de inicio del celular).
 
 ### Versión 8.7
 

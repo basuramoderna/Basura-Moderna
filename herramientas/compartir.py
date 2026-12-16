@@ -107,7 +107,7 @@ PLANTILLA = """<!doctype html>
     <meta property="og:image:alt" content="{alt}">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="{ficha}">
-    <link rel="icon" href="../assets/marcas/icono.png">
+    <link rel="icon" href="../assets/marcas/icono-rajon.png" type="image/png">
     <script>location.replace("../{destino_js}");</script>
     <style>body{{background:#101010;color:#f1f0e9;font:16px/1.5 Tahoma,Verdana,sans-serif;padding:2rem}}a{{color:#ff372f}}</style>
   </head>
