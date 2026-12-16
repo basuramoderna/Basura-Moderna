@@ -1,8 +1,12 @@
-# BASURAMODERNA.CL VERSIÓN 9.6
+# BASURAMODERNA.CL VERSIÓN 9.7
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.7
+
+- **Videoteca en la planilla:** nueva pestaña «Videoteca» (una fila por canal, en orden: enlace de YouTube, título, crédito y comentarios que no se publican) y `herramientas/importar_videoteca.py` para pasarla al sitio. Los 12 canales que ya estaban ahora muestran su título y su crédito en la guía de canales, en vez de «Canal 01».
 
 ### Versión 9.6
 
