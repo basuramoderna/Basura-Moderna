@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 9.4
+// CAPA PS2 — versión 9.5
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -348,7 +348,7 @@
     elemento.dataset.eco = elemento.textContent.trim();
     elemento.classList.add("con-eco");
   }
-  document.querySelectorAll(".obra-contenido h2, .error-404 h1").forEach(eco);  // solo títulos grandes (7.1)
+  document.querySelectorAll(".obra-contenido h2").forEach(eco);  // solo títulos grandes de contenido (7.1); los errores no llevan eco (9.5)
 
 
   // ------------------------------------------------------------------

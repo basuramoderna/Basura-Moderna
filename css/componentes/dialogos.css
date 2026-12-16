@@ -111,17 +111,21 @@
     justify-self: end;
   }
 
-  /* ---- 404: memory card corrupta ---- */
+  /* ---- 404: memory card corrupta, con la misma forma de los avisos «no se puede encontrar» ---- */
+  .error-404 {
+    width: 100%;
+  }
+  .error-404 .ventana-cuerpo {
+    align-items: center;
+  }
   .error-404-codigo {
-    margin: 0 0 .4rem;
+    margin: 0 0 .5rem !important;
     color: var(--acido);
     font: 16px/1 var(--letra-sistema);
   }
-  .memoria-corrupta h1 {
-    margin-bottom: .8rem;
-    color: var(--hueso);
-    font: 900 clamp(1.5rem, 3vw, 2.1rem)/1.1 var(--display);
-    letter-spacing: -.02em;
+  .error-404 .aviso-textos > p:not([class]) {
+    color: var(--ceniza);
+    font: 400 .95rem/1.5 var(--texto);
   }
   .tarjeta-rota {
     position: relative;
@@ -129,9 +133,9 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 4px;
     flex: none;
-    width: 120px;
-    height: 150px;
-    padding: 34px 12px 14px;
+    width: 84px;
+    height: 106px;
+    padding: 26px 9px 10px;
     border: 3px solid var(--tinta-fotocopia);
     background: linear-gradient(160deg, #3b3f46, #15171a);
     clip-path: polygon(0 0, 78% 0, 100% 14%, 100% 100%, 0 100%);
@@ -139,8 +143,8 @@
   }
   .tarjeta-rota-etiqueta {
     position: absolute;
-    left: 12px;
-    top: 9px;
+    left: 9px;
+    top: 6px;
     color: #fff;
     font: 16px/1 var(--letra-sistema);
   }
@@ -207,16 +211,14 @@
       flex-direction: column;
       padding: 1.3rem 1.1rem;
     }
+    .error-404 .ventana-cuerpo {
+      align-items: flex-start;
+    }
     .galletas {
       left: 10px;
       right: 10px;
       bottom: calc(72px + env(safe-area-inset-bottom));
       width: auto;
-    }
-    .tarjeta-rota {
-      width: 96px;
-      height: 120px;
-      padding-top: 28px;
     }
   }
 }

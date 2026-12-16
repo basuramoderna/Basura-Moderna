@@ -64,30 +64,6 @@
     z-index: 2;
     --giro: 9deg;
   }
-  .error-404 {
-    max-width: 40rem;
-    width: 100%;
-  }
-  .error-404 .ventana-cuerpo {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-    padding: 2rem;
-  }
-  .error-404 h1 {
-    font: 64px/1 var(--letra-sistema);
-    color: var(--rojo);
-    letter-spacing: 0;
-    margin-bottom: .6rem;
-  }
-  .error-404 p + p {
-    margin-top: 1rem;
-  }
-  .acciones-404 {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .6rem;
-  }
   @media (max-width: 1180px) {
     .sticker-manifiesto {
       right: .4rem;
@@ -99,13 +75,6 @@
   @media (max-width: 760px) {
     .sticker-manifiesto {
       display: none;
-    }
-    .error-404 .ventana-cuerpo {
-      flex-direction: column;
-      text-align: center;
-    }
-    .acciones-404 {
-      justify-content: center;
     }
   }
   .arranque {
