@@ -300,6 +300,76 @@
       "titulo": "el mejor de los camilos - amigos, vecinos, parientes (en vivo desde la pieza del hermano del mati)",
       "credito": "Sello Invisible",
       "url": "https://www.youtube.com/watch?v=vh3b2xGki_E"
+    },
+    {
+      "titulo": "Rosa Moribunda en vivo - Thelonious 2025",
+      "credito": "Rosa Moribunda",
+      "url": "https://www.youtube.com/watch?v=U-M-R__Z0Iw"
+    },
+    {
+      "titulo": "Conejo Esquizoide - Andrómeda (Video Oficial)",
+      "credito": "Conejo Esquizoide",
+      "url": "https://www.youtube.com/watch?v=Nsx9hEgAf_U"
+    },
+    {
+      "titulo": "¡Escucha a Sabales! en CircuitoNacional | Sesión en Vivo",
+      "credito": "Circuito Nacional",
+      "url": "https://www.youtube.com/watch?v=_CSIwpmsNnE"
+    },
+    {
+      "titulo": "Siniestra Pandora - \"Todos Tan Felices\" (Sesión en vivo)",
+      "credito": "Hotel Records",
+      "url": "https://www.youtube.com/watch?v=vUZJD4EACXw"
+    },
+    {
+      "titulo": "Floresalegría - Un día",
+      "credito": "Floresalegría",
+      "url": "https://www.youtube.com/watch?v=GgL2T4Stzuc"
+    },
+    {
+      "titulo": "Refugio Ambulante - Festival COBAV 2021 [Día 1]",
+      "credito": "Sello Leviatán",
+      "url": "https://www.youtube.com/watch?v=ywuWCgHimGY"
+    },
+    {
+      "titulo": "Seba Encina - Verte Bailar (VIDEOCLIP OFICIAL)",
+      "credito": "Seba Encina",
+      "url": "https://www.youtube.com/watch?v=0RhThISfU-8"
+    },
+    {
+      "titulo": "LCP SESSIONS #02 - La Divina Visitante (La Calera)",
+      "credito": "La Caliya Project",
+      "url": "https://www.youtube.com/watch?v=Tw_DHgZOHQ0"
+    },
+    {
+      "titulo": "Travis Moreno - La Flecha",
+      "credito": "Travis Moreno",
+      "url": "https://www.youtube.com/watch?v=7kjvjpJZyJI"
+    },
+    {
+      "titulo": "LÉGAMO | Sesiones Toma Directa Vol. 1 – Un Buitre Amable Me Picó / Poincaré",
+      "credito": "Quintacosta Música y Radio Valentín Letelier",
+      "url": "https://www.youtube.com/watch?v=K3No9Pik1VE"
+    },
+    {
+      "titulo": "Chico Eléctrico - Shalala (Video improvisado)",
+      "credito": "Camilo Astorga Gatica",
+      "url": "https://www.youtube.com/watch?v=KGBI_bH_IVM"
+    },
+    {
+      "titulo": "Cauce x Nico Hard - Sedante (Prod. Límite 40) (Videoclip x Subiendocerro)",
+      "credito": "Cauce",
+      "url": "https://www.youtube.com/watch?v=on4BYG1MOHM"
+    },
+    {
+      "titulo": "Rosita Pelua - Laberinto (Video Oficial)",
+      "credito": "Rosita Pelua",
+      "url": "https://www.youtube.com/watch?v=mjcnBhqey-A"
+    },
+    {
+      "titulo": "Gemeleste - Pucha la Lesera (Videoclip oficial)",
+      "credito": "",
+      "url": "https://www.youtube.com/watch?v=KLohDtMQajM"
     }
   ],
   "transmisiones": [],
@@ -322,16 +392,19 @@
     "nombre": "DJ Toloza Homo Chan",
     "voz": "",
     "porDefecto": [
-      "¡WARÉN FM, TUS CANCIONES MENOS PREFERIDAS EN UN SOLO LUGAR!!",
-      "¡66.6 WARÉN FM, DONDE SE JUNTAN LOS OLVIDADOS POR DIOS!!",
+      "¡WARÉN FM, TUS CANCIONES MENOS PREFERIDAS EN UN SOLO LUGAR!!!",
+      "¡66.6 WARÉN FM, DONDE SE JUNTAN LOS OLVIDADOS POR DIOS!!!",
       "AHORA VAMOS CON UNA TRANSMISIÓN MUY ESPECIAL...",
       "EN CONTRA DE TODO PRONÓSTICO... ¡ESTAMOS AL AIRE!!!",
       "¡LA SCD NUNCA NOS PODRÁ DETENER!!! ¡A MENOS QUE LO INTENTEN!!!",
-      "¡TRANSMISIONES DE LA MÁS ALTA CALIDAD DEL POZO DONDE NOS ENCONTRAMOS!!!",
+      "¡TRANSMISIONES DE LA MÁS ALTA CALIDAD DESDE EL POZO DONDE NOS ENCONTRAMOS!!!",
       "¡QUE NO TE LO CUENTEN!!! ¡WARÉN FM EN VIVO TODAS LAS SEMANAS!!!",
       "¡AGRADECEMOS A NUESTROS OYENTES REGULARES POR SU LEALTAD!!! ¡LES DEBEMOS TODO!!!",
       "¡LES HABLA DJ T.H.C EN EL MICRÓFONO, DIRECTO DESDE BASURISTÁN!!!",
-      "¡TU PROGRAMA FAVORITO EN VIVO SEMANA A SEMANA!!! ¡WARÉN FM!!!"
+      "¡TU PROGRAMA FAVORITO EN VIVO SEMANA A SEMANA!!! ¡WARÉN FM!!!",
+      "¡TRANSMISIONES OFICIALES DESDE EL SUBSUELO, WARÉN FM!!!",
+      "¡TE HABLA DJ T.H.C!!! AHORA VAMOS CON EL SIGUIENTE BLOQUE...",
+      "AHORA, QUERIDOS AUDITORES, ¡PASAMOS A LA SIGUIENTE SECCIÓN!!!"
     ],
     "saludos": [
       "AQUÍ DJ T.H.C, EN VIVO DESDE LAS CAÑERÍAS CON MEJOR ACÚSTICA DE LA 66.6... ¡AHORA VAMOS CON LA LLAMADA DE UN OYENTE!!!",
@@ -339,7 +412,14 @@
       "¡AHORA VAMOS CON UNA LLAMADA EN VIVO DE UN QUERIDO AUDITOR!!!",
       "WARÉN FM PRESENTA... ¡«ROEDORES EN VIVO»!!!",
       "¡BIENVENIDO A LA 66.6!!! ¡TE HABLA DJ T.H.C!!!",
-      "¡CON USTEDES «ROEDORES EN VIVO», DONDE HABLAMOS CON NUESTRA QUERIDA COMUNIDAD!!!"
+      "¡CON USTEDES, «ROEDORES EN VIVO», DONDE HABLAMOS CON NUESTRA QUERIDA COMUNIDAD!!!",
+      "¡ATENCIÓN, ATENCIÓN!!! ¡SUENA EL TELÉFONO DE LA CABINA!!!",
+      "¡SE PRENDIÓ LA LUCECITA ROJA!!! ¡TENEMOS A ALGUIEN EN LA LÍNEA!!!",
+      "¡RING, RING!!! ¿QUIÉN SERÁ A ESTA HORA??? ¡ADELANTE, ESTÁS AL AIRE!!!",
+      "INTERRUMPIMOS NUESTRA PROGRAMACIÓN HABITUAL... ¡PORQUE NOS ESTÁN LLAMANDO!!!",
+      "¡LA CENTRALITA ESTÁ QUE ARDE!!! ¡PASEMOS A LA PRIMERA LLAMADA!!!",
+      "DESDE LO MÁS PROFUNDO DEL ALCANTARILLADO, ¡TE SALUDA DJ T.H.C!!!",
+      "¡OTRA LLAMADA EN LA 66.6!!! ¡ESTO ES UN RÉCORD DE SINTONÍA!!!"
     ],
     "conversacion": [
       "¿CÓMO TE PODEMOS AYUDAR, QUERIDO AUDITOR?",
@@ -347,7 +427,14 @@
       "¿NOS ESCUCHAS? ¡NOSOTROS SÍ TE ESCUCHAMOS A TI!!!",
       "UN HONOR TENERTE CON NOSOTROS EL DÍA DE HOY, QUERIDA AUDITORA.",
       "¡CUÉNTANOS, QUERIDO AUDITOR, SOMOS TODO OÍDOS!!!",
-      "¡QUERIDA AUDITORA, EL MICRÓFONO ES TODO TUYO!!!"
+      "¡QUERIDA AUDITORA, EL MICRÓFONO ES TODO TUYO!!!",
+      "¡ADELANTE, QUERIDO AUDITOR, ESTÁS EN VIVO PARA TODO BASURISTÁN!!!",
+      "¿EN QUÉ TE PUEDE SERVIR TU LOCUTOR FAVORITO EL DÍA DE HOY?",
+      "HABLA SIN MIEDO, QUERIDA AUDITORA, ¡ACÁ NADIE JUZGA A NADIE!!!",
+      "¿DESDE DÓNDE NOS SINTONIZAS? NO, MEJOR NO ME DIGAS... ¡CUÉNTAME QUÉ NECESITAS!!!",
+      "TIENES TODA LA ATENCIÓN DE LA CABINA, QUERIDO AUDITOR. ¿QUÉ SE TE OFRECE?",
+      "¡QUÉ ALEGRÍA ESCUCHARTE!!! DIME, ¿QUÉ TE TRAE POR LA 66.6?",
+      "LA LÍNEA ESTÁ ABIERTA, QUERIDA AUDITORA. ¡DISPARA!!!"
     ],
     "pistaInicio": [
       "¿UNA PISTA??? ¡MIRA, ES TU DÍA DE SUERTE!!!",
@@ -355,7 +442,14 @@
       "¡MIRA QUÉ CASUALIDAD!!! ¡TENGO JUSTO LO QUE NECESITAS!!!",
       "DAMAS Y CABALLEROS... ¡PREPÁRENSE!!! ¡PORQUE ESTÁN A PUNTO DE ESCUCHAR UNA PISTA EN VIVO Y EN DIRECTO!!!",
       "¡NUESTRO OYENTE NOS ESTÁ PIDIENDO UNA PISTA!!! ASÍ QUE, SIN MÁS DILACIÓN...",
-      "CRIPTÓGRAFOS DE LA QUINTA, ¡BIENVENIDOS A SU SUBSECCIÓN FAVORITA DE «ROEDORES EN VIVO», TITULADA «PISTAS EN VIVO»!!!"
+      "CRIPTÓGRAFOS DE LA QUINTA, ¡BIENVENIDOS A SU SUBSECCIÓN FAVORITA DE «ROEDORES EN VIVO», TITULADA «PISTAS EN VIVO»!!!",
+      "¿UNA PISTA??? ¡AY, QUERIDO AUDITOR, ME CONOCES DEMASIADO BIEN!!!",
+      "¡SE VIENE UNA PISTA!!! ¡SUBAN EL VOLUMEN!!!",
+      "¡ATENCIÓN, CAZADORES DE MEDALLAS!!! ¡ESTO ES PARA USTEDES!!!",
+      "UNA PISTA, DICES... DÉJAME REVISAR MIS APUNTES...",
+      "¡NADA ME GUSTA MÁS QUE AYUDAR A UN OYENTE PERDIDO!!!",
+      "¡PISTAS FRESCAS, RECIÉN SACADAS DEL BASURERO!!!",
+      "SILENCIO EN LA CABINA... ¡QUE ESTO ES SERIO!!!"
     ],
     "pistaFuente": [
       "RESULTA QUE TENGO AQUÍ UN PAPELITO QUE ME PASARON EN LA MAÑANA, DICE ASÍ...",
@@ -364,19 +458,73 @@
       "ESCUCHÉ UN RUMOR... NO SÉ SI SERÁ CIERTO, ERA ALGO ASÍ COMO...",
       "ANTEAYER VI UNAS PALABRAS ESCRITAS CON TIZA EN LA PARED, DECÍAN...",
       "ESTABA YO VIENDO LA TELE TRANQUILAMENTE, CUANDO DE REPENTE VEO UN CANAL DE ESTÁTICA CON UNA FRASE AL MEDIO, DECÍA...",
-      "ANOCHE ESTABA YO DURMIENDO PLÁCIDAMENTE, ¡CUANDO DE REPENTE SE ME APARECE UNA FRASE EN MI SUEÑO!!! SI NO MAL RECUERDO, ERA ALGO COMO..."
+      "ANOCHE ESTABA YO DURMIENDO PLÁCIDAMENTE, ¡CUANDO DE REPENTE SE ME APARECE UNA FRASE EN MI SUEÑO!!! SI NO MAL RECUERDO, ERA ALGO COMO...",
+      "ME LLEGÓ UNA CARTA SIN REMITENTE, CON UNA SOLA FRASE...",
+      "EN EL BAÑO DE UN LOCAL, ALGUIEN ESCRIBIÓ CON PLUMÓN...",
+      "UNA RATA ME LO SUSURRÓ AL OÍDO ANTES DE SALIR CORRIENDO...",
+      "ENCONTRÉ UN AFICHE VIEJO PEGADO EN UN POSTE Y, ABAJO, CON LETRA CHIQUITITA, DECÍA...",
+      "UN OYENTE DEJÓ UN MENSAJE EN LA CONTESTADORA, PERO SOLO SE ENTENDÍA ESTO...",
+      "ESTABA LIMPIANDO LA CABINA Y DETRÁS DE UN PARLANTE APARECIÓ UN PAPEL QUE DECÍA..."
     ],
     "pistaPlatino": [
-      "¿UNA PISTA PARA UNA BASURA DE PLATINO??? ¡UN VERDADERO DESAFÍO!!! SIN EMBARGO, ¡NO HAY TAREA IMPOSIBLE PARA DJ T.H.C!!!"
+      "¿UNA PISTA PARA UNA BASURA DE PLATINO??? ¡UN VERDADERO DESAFÍO!!! SIN EMBARGO, ¡NO HAY TAREA IMPOSIBLE PARA DJ T.H.C!!!",
+      "¡UNA BASURA DE PLATINO EN LA LÍNEA!!! ¡DAMAS Y CABALLEROS, DE PIE!!!",
+      "¿TÚ??? ¿PIDIENDO UNA PISTA??? ¡PERO SI YA TIENES TODAS LAS MEDALLAS!!!",
+      "¡QUÉ HONOR!!! ¡UNA LEYENDA VIVIENTE LLAMA A LA CABINA!!!",
+      "¡SIRENAS, LUCES Y CONFETI!!! ¡NOS LLAMA UNA BASURA DE PLATINO!!!",
+      "QUERIDO AUDITOR... ¿TODAVÍA QUIERES MÁS??? ¡ESA ES LA ACTITUD!!!",
+      "¡EL OYENTE MÁS DEDICADO DE LA 66.6 PIDE UNA PISTA!!! ¡A VER QUÉ ENCONTRAMOS!!!",
+      "¿UNA PISTA DESPUÉS DEL PLATINO??? ¡ESO NO ESTABA EN EL GUION!!!",
+      "¡NI LOS DE LA SCD HAN LLEGADO TAN LEJOS!!! ¡BIENVENIDA A LA LIGA MAYOR, QUERIDA AUDITORA!!!",
+      "¡CON PLATINO Y TODO, SIGUE PREGUNTANDO!!! ¡ASÍ SE HACE!!!",
+      "¡MANTÉNGANSE EN SINTONÍA, PORQUE ESTO SE PONE RARO!!!",
+      "¡PARA LA BASURA MÁS BRILLANTE DE TODAS, UNA PISTA DE LUJO!!!",
+      "¡LA MESA SE ENCIENDE SOLA CUANDO LLAMA UNA BASURA DE PLATINO!!!"
     ],
     "pistaPlatinoFuente": [
-      "EJEM... mira, te seré sincero, en todo esto hay algunas cosas... que se escapan de nuestra comprensión, cosas un poco raras..."
+      "EJEM... mira, te seré sincero: en todo esto hay algunas cosas... que se escapan de nuestra comprensión, cosas un poco raras...",
+      "EJEM... bueno... la verdad es que ya no me quedan pistas normales para ti...",
+      "mira... esto no lo hablo al aire, pero hay cosas en este sitio que ni yo entiendo...",
+      "...a ver, cómo te explico... hay medallas que no salen en ninguna lista...",
+      "te seré honesto: desde que llegaste al platino, la radio hace ruidos raros en la noche...",
+      "...bajemos un poco la voz. Hay cosas que pasan aquí abajo y que nadie anota...",
+      "EJEM... la programación oficial termina aquí. Lo que sigue es... otra cosa...",
+      "mira, entre nosotros... el archivo tiene rincones que no aparecen en el mapa...",
+      "...no sé si debería, pero ya que llegaste tan lejos...",
+      "esto queda entre tú y la cabina... hay cosas que ni la memory card sabe que existen...",
+      "...sabes, a veces la estática dice cosas. Y yo, a veces, la escucho...",
+      "EJEM... cortemos la música un segundo... hay algo que te tengo que contar...",
+      "hay secretos en la 66.6 que ni siquiera yo programé..."
     ],
     "pistaPlatinoRaro": [
-      "...no debería estar contándote estas cosas, pero entre tú y yo, ayer me topé con un roedor muy extraño, era... distinto, no sabría explicarlo. El punto es que me dijo algo que no entendí y... bueno, quizás a ti sí te haga algo de sentido..."
+      "...no debería estar contándote estas cosas, pero entre tú y yo, ayer me topé con un roedor muy extraño, era... distinto, no sabría explicarlo. El punto es que me dijo algo que no entendí y... bueno, quizás a ti sí te haga algo de sentido...",
+      "...anoche, cerrando la cabina, vi una rata con los ojos morados. Me miró fijo y dijo algo, muy despacio...",
+      "...hay un roedor que vive dentro de la estática. No sé cómo, pero me habló. Dijo...",
+      "...en el fondo de la cañería hay una rata que nunca duerme. La última vez que la vi, repetía...",
+      "...me encontré con un ratón que hablaba al revés. Tardé tres días en entenderlo. Creo que decía...",
+      "...una rata morada se coló en la cabina y escribió algo en la consola antes de desaparecer...",
+      "...soñé con un roedor de amatista. No sé si fue un sueño. Me dejó esto...",
+      "...hay una rata que solo aparece cuando se cae la señal. Me dijo, muy seria...",
+      "...ayer el tocadiscos giró solo y, en vez de música, sonó una voz chiquitita. Decía...",
+      "...un roedor muy viejo, con la cola en espiral, me pasó un papel arrugado. Lo leí en voz baja...",
+      "...una rata sin sombra me esperaba en la puerta de la cabina. Antes de irse, me susurró...",
+      "...el otro día una rata me habló en código morse con la cola. Lo traduje y salió esto...",
+      "...no se lo digas a nadie, pero hay un roedor que me llama a mí. Anoche me dijo..."
     ],
     "pistaNadaMas": [
-      "...aunque, pensándolo bien, ese roedor no me dijo nada que tú no sepas ya. Quizás deberías estar tú en esta cabina."
+      "...aunque, pensándolo bien, ese roedor no me dijo nada que tú no sepas ya. Quizás deberías estar tú en esta cabina.",
+      "...pero esa rata ya no tiene nada que decirte. Lo descubriste todo.",
+      "...aunque, ahora que lo pienso, ese secreto ya es tuyo. Y todos los demás también.",
+      "...pero la estática se quedó muda. Ya no queda nada escondido para ti.",
+      "...bah, ya lo sabes todo. A estas alturas, el roedor extraño eres tú.",
+      "...aunque no sé para qué te lo cuento. Tú ya fuiste más profundo que nadie.",
+      "...pero no hay nada más, querido auditor. Este basural ya no tiene secretos para ti.",
+      "...espera. Ese roedor me dijo que tú ya habías pasado por ahí. Varias veces.",
+      "...pero la rata se fue sin decir nada. Creo que te tiene miedo.",
+      "...aunque, sinceramente, deberías ser tú quien me dé pistas a mí.",
+      "...y ahí se cortó la señal. Creo que ya no queda nada que no sepas.",
+      "...nada. Silencio total. Felicidades: el sitio ya no te esconde nada.",
+      "...pero el roedor solo se rió. Dice que ya lo encontraste todo."
     ],
     "recomendacionInicio": [
       "¡UNA RECOMENDACIÓN!!! ¡NUESTRA ESPECIALIDAD!!!",
@@ -384,15 +532,29 @@
       "DAMAS Y CABALLEROS, YO SÉ QUE ESTO LES INTERESA... ¡VAMOS CON UNA RECOMENDACIÓN!!!",
       "AFÍRMENSE DE SUS ASIENTOS, ¡SE VIENE UNA DE NUESTRAS RECOMENDACIONES MÁS ENCARECIDAS!!!",
       "¿UNA RECOMENDACIÓN??? ¡POR SUPUESTO!!!",
-      "¡NUESTRA OYENTE FAVORITA NOS PIDE UNA RECOMENDACIÓN!!! ¡Y NOSOTROS VAMOS DIRECTO A ELLO!!!"
+      "¡NUESTRA OYENTE FAVORITA NOS PIDE UNA RECOMENDACIÓN!!! ¡Y NOSOTROS VAMOS DIRECTO A ELLO!!!",
+      "¿MÚSICA NUEVA??? ¡ESTÁS EN LA FRECUENCIA CORRECTA!!!",
+      "¡SE VIENE LA SECCIÓN MÁS ESPERADA: «LO QUE SUENA EN LA CAÑERÍA»!!!",
+      "¿QUÉ ESCUCHAR ESTA SEMANA??? ¡DÉJALO EN MANOS DE DJ T.H.C!!!",
+      "QUERIDA AUDITORA, PREPARA LOS AUDÍFONOS... ¡QUE AQUÍ VA UNA BUENA!!!",
+      "¡ABRAN PASO, QUE VIENE UNA RECOMENDACIÓN DIRECTO DEL ARCHIVO!!!",
+      "¡NADA DE ALGORITMOS!!! ¡AQUÍ RECOMIENDA UNA RATA DE CARNE Y HUESO!!!",
+      "¿UNA RECOMENDACIÓN??? QUERIDO AUDITOR, ¡TENGO LA INDICADA!!!"
     ],
     "recomendacionPresenta": [
       "MIRA, YO PERSONALMENTE HE ESTADO ESCUCHANDO...",
-      "INIGUALABLE, INCOMPARABLE Y ASOMBROSO, SON PALABRAS QUE DESCRIBEN...",
+      "INIGUALABLE, INCOMPARABLE Y ASOMBROSO SON PALABRAS QUE DESCRIBEN A...",
       "DIRECTAMENTE DE NUESTRAS ENTRAÑAS, TE TRAEMOS A...",
       "ALGO QUE NO ME HE PODIDO QUITAR DE LA CABEZA, SE TRATA DE...",
-      "ENTRE TÚ Y YO, QUERIDO AUDITOR, ¡ESTO ES CALIDAD!!! TE PRESENTO...",
-      "QUE NO TE LO CUENTE NADIE MÁS: DIRECTO DESDE LA PLAYLIST OFICIAL, TE TRAIGO A..."
+      "ENTRE TÚ Y YO, QUERIDO AUDITOR, ¡ESTO ES CALIDAD!!! TE PRESENTO A...",
+      "QUE NO TE LO CUENTE NADIE MÁS: DIRECTO DESDE LA PLAYLIST OFICIAL, TE TRAIGO A...",
+      "SI NO LO HAS ESCUCHADO, NO SÉ QUÉ HAS ESTADO HACIENDO CON TU VIDA. TE HABLO DE...",
+      "LO VI EN VIVO Y TODAVÍA NO ME RECUPERO. ESTOY HABLANDO DE...",
+      "PARA LOS OÍDOS MÁS EXIGENTES DEL SUBSUELO, TENEMOS A...",
+      "SUENA FUERTE EN LA CABINA ESTOS DÍAS, Y SE LLAMA...",
+      "ME LO RECOMENDÓ UNA RATA DE MUY BUEN GUSTO, Y AHORA TE LO RECOMIENDO A TI...",
+      "PONLO A TODO VOLUMEN Y DESPUÉS ME AGRADECES. HABLO DE...",
+      "DIRECTO DESDE EL ARCHIVO DE BASURA MODERNA, CON USTEDES..."
     ],
     "personalInicio": [
       "¿QUIERES SABER MÁS SOBRE TU LOCUTOR FAVORITO??? ¡NO HAY PROBLEMA!!!",
@@ -400,41 +562,29 @@
       "DAMAS Y CABALLEROS, HOY DJ T.H.C ABRE SU CORAZÓN EN VIVO Y EN DIRECTO...",
       "¿QUE CÓMO ES LA VIDA DETRÁS DEL MICRÓFONO??? QUERIDO AUDITOR, TE VOY A CONTAR...",
       "¡ESTO NO SALE EN NINGUNA REVISTA!!! ¡EXCLUSIVA DE WARÉN FM!!!",
-      "BUENO, YA QUE PREGUNTAS... ¡SIÉNTATE, QUE ESTO VA PARA LARGO!!!"
+      "BUENO, YA QUE PREGUNTAS... ¡SIÉNTATE, QUE ESTO VA PARA LARGO!!!",
+      "¡CONFESIONES DE CABINA!!! ¡SOLO PARA OYENTES DE CONFIANZA!!!",
+      "¿YO??? ¿HABLAR DE MÍ??? BUENO, SI INSISTES...",
+      "QUERIDA AUDITORA, NUNCA HE CONTADO ESTO AL AIRE...",
+      "¡APAGUEN LAS LUCES, QUE DJ T.H.C SE PONE SENTIMENTAL!!!",
+      "¿LA VIDA PRIVADA DE UN LOCUTOR??? ¡NO HAY NADA QUE ESCONDER!!!",
+      "ESTO SE LO CUENTO SOLO A MIS OYENTES MÁS FIELES...",
+      "¡SECCIÓN «DETRÁS DE LA CAÑERÍA»!!! HOY: ¡YO MISMO!!!"
     ],
     "personal": [
       "LA CABINA DE WARÉN FM QUEDA EN UNA CAÑERÍA DEL CERRO. LA HUMEDAD ES TERRIBLE PARA LOS EQUIPOS, PERO LA ACÚSTICA... ¡INSUPERABLE!!!",
       "ANTES DE SER DJ YO TRABAJABA ORDENANDO BOLSAS DE BASURA POR COLOR. AHÍ APRENDÍ TODO LO QUE SÉ SOBRE MEZCLAR.",
       "LA 66.6 NO APARECE EN NINGÚN DIAL OFICIAL. SI NOS ESTÁS ESCUCHANDO, ES PORQUE EL DIAL TE ENCONTRÓ A TI.",
       "MI MICRÓFONO ES UNA LATA DE DURAZNOS CONECTADA A UN CABLE QUE ENCONTRÉ EN LA CALLE. ¡Y SUENA MEJOR QUE CUALQUIER RADIO COMERCIAL!!!",
-      "«ROEDORES EN VIVO» PARTIÓ COMO UN PROGRAMA DE CINCO MINUTOS. HOY DURA CINCO MINUTOS Y MEDIO. ¡CRECIMIENTO SOSTENIDO!!!",
-      "ME PREGUNTAN MUCHO POR QUÉ TRANSMITIMOS DESDE EL SUBSUELO. LA RESPUESTA ES SIMPLE: ¡ARRIBA NO NOS DEJAN!!!",
+      "«ROEDORES EN VIVO» PARTIÓ COMO UN PROGRAMA DE UN MINUTO. HOY DURA UN MINUTO Y MEDIO. ¡CRECIMIENTO SOSTENIDO!!!",
       "TODOS LOS DISCOS DE LA CABINA LOS RESCATÉ DE LA BASURA. ALGUNOS SUENAN RAYADOS... ¡PERO ESO ES PARTE DEL ENCANTO!!!",
-      "NO DUERMO MUCHO. LA SEÑAL NO SE MANTIENE SOLA, Y SI YO ME DUERMO... ¡LA 66.6 SE APAGA!!!"
-    ],
-    "consejoInicio": [
-      "¡UN CONSEJO!!! DJ T.H.C SIEMPRE TIENE UNO A MANO...",
-      "QUERIDO AUDITOR, ¿ANDAS PERDIDO EN LA PÁGINA??? ¡PARA ESO ESTAMOS!!!",
-      "¡SECCIÓN DE SERVICIO PÚBLICO DE WARÉN FM!!! HOY TE TRAEMOS...",
-      "ESTO NO LO SABE CASI NADIE, PERO TE LO VOY A CONTAR SOLO A TI...",
-      "¡ATENCIÓN, QUERIDOS AUDITORES, QUE ESTO LES VA A SERVIR!!!",
-      "UN CONSEJO DE AMIGO, DIRECTO DESDE LA CABINA..."
-    ],
-    "consejos": [
-      "EN EL ARCHIVO DE TOCATAS PUEDES BUSCAR POR BANDA Y FILTRAR POR CIUDAD Y POR AÑO. ¡AHÍ ESTÁ TODO LO QUE HEMOS HECHO!!!",
-      "SI HACES CLIC EN UN AFICHE, LO VES EN TAMAÑO COMPLETO. ¡APRECIA EL ARTE, QUERIDO AUDITOR!!!",
-      "AL FINAL DE CADA FICHA HAY UN BOTÓN DE «TOCATA ALEATORIA». ¡ZAPPING PURO!!!",
-      "LAS TOCATAS QUE VIENEN SE PUEDEN AGREGAR A TU CALENDARIO DESDE SU FICHA. ¡ASÍ NO TE LAS PIERDES!!!",
-      "EN EL MAPA DEL CIRCUITO ESTÁN TODOS LOS LOCALES DONDE HEMOS TOCADO. ¡RECÓRRELO DE M1 A M7!!!",
-      "TU MEMORY CARD SE PUEDE GUARDAR EN UN ARCHIVO .SAV. ¡ASÍ TE LA LLEVAS A OTRO NAVEGADOR!!!",
-      "EN EDITORIAL LAUCHA PUEDES ARMAR TU PROPIO FANZINE DE OCHO CARAS CON UNA SOLA HOJA. ¡IMPRIME, REPARTE Y REPITE!!!",
-      "CADA ARTISTA TIENE SU FICHA, CON SUS REDES, SUS DISCOS Y LAS TOCATAS DONDE ESTUVO. ¡APOYA A LA ESCENA!!!",
-      "EL BUSCADOR DE ARRIBA ENCUENTRA BANDAS, LOCALES Y CIUDADES. Y QUIZÁS... ALGUNA OTRA COSA.",
-      "CADA TOCATA SE PUEDE COMPARTIR DESDE SU FICHA. ¡QUE TU AMIGO QUE NO FUE SE ENTERE!!!",
-      "SI TE MAREA TANTO MOVIMIENTO, ABAJO DE LA PÁGINA HAY UN BOTÓN PARA APAGARLO. ¡SIN VERGÜENZA!!!",
-      "EN LA VIDEOTECA ESTÁN LOS VIDEOS DE NUESTRAS TOCATAS. ¡LA MEJOR TELE DEL CERRO!!!",
-      "SI ALGÚN DÍA SE TE CORTA EL INTERNET... NO CIERRES LA PÁGINA. CONFÍA EN MÍ.",
-      "LAS PÁGINAS ESCONDEN HUEVOS DE CROMO. NO TE DIGO DÓNDE, PERO MIRA BIEN LOS RINCONES."
+      "NO DUERMO MUCHO. LA SEÑAL NO SE MANTIENE SOLA, Y SI YO ME DUERMO... ¡LA 66.6 SE APAGA!!!",
+      "MI PRIMER PROGRAMA LO TRANSMITÍ CON UNA RADIO A PILAS Y UN EMBUDO. LO ESCUCHARON DOS PALOMAS. ¡Y VOLVIERON LA SEMANA SIGUIENTE!!!",
+      "MI COMIDA FAVORITA ES EL PAN QUE SOBRA DE LAS TOCATAS. TIENE SABOR A ESCENARIO.",
+      "TENGO UNA COLECCIÓN DE ENTRADAS USADAS. NO SIRVEN PARA NADA, PERO CADA UNA TIENE SU HISTORIA.",
+      "UNA VEZ ME OFRECIERON TRABAJAR EN UNA RADIO DE VERDAD. DIJE QUE NO: ALLÁ NO SE PUEDE GRITAR TANTO.",
+      "MI MAMÁ CREE QUE TRABAJO EN UNA OFICINA. SI ME ESTÁS ESCUCHANDO, MAMÁ... ¡ES UNA OFICINA MUY HÚMEDA!!!",
+      "CADA LUNES ARMO LA ROTACIÓN SEMANAL A MANO, DISCO POR DISCO. ¡AMOR AL ARTE, QUERIDO AUDITOR!!!"
     ],
     "anecdotaInicio": [
       "¡UNA ANÉCDOTA!!! ¡TENGO MILES!!!",
@@ -442,15 +592,29 @@
       "DAMAS Y CABALLEROS, ¡HORA DE LAS HISTORIAS DEL ARCHIVO!!!",
       "ME ACUERDO COMO SI FUERA AYER...",
       "¿UNA HISTORIA DE TOCATA??? ¡SIÉNTATE, QUE TE CUENTO!!!",
-      "SACAMOS DEL ARCHIVO UNA DE LAS BUENAS..."
+      "SACAMOS DEL ARCHIVO UNA DE LAS BUENAS...",
+      "¡ABRAMOS EL BAÚL DE LOS RECUERDOS!!!",
+      "DE LAS PROFUNDIDADES DEL ARCHIVO, ¡UNA HISTORIA VERÍDICA!!!",
+      "ESTO QUEDÓ ANOTADO PARA LA POSTERIDAD, QUERIDA AUDITORA...",
+      "¿QUIERES SABER CÓMO ERAN LAS TOCATAS DE ANTES??? ¡ESCUCHA ESTO!!!",
+      "SOPLEMOS EL POLVO DE UNA FICHA VIEJA...",
+      "¡HISTORIAS DE TOCATA, CONTADAS POR QUIENES ESTUVIERON AHÍ!!!",
+      "LA MEMORIA FALLA, PERO EL ARCHIVO NO. ¡AQUÍ VA UNA!!!"
     ],
     "anecdotaReaccion": [
       "¡QUÉ TIEMPOS AQUELLOS!!!",
       "¡ESO NO SE VE TODOS LOS DÍAS, QUERIDO AUDITOR!!!",
       "...SIN COMENTARIOS. ¡SIGAMOS!!!",
       "¡Y ASÍ SE ESCRIBE LA HISTORIA DE LA BASURA!!!",
-      "YO NO ESTUVE AHÍ, PERO ME LO CONTARON TRES VECES. ¡Y CADA VEZ MEJOR!!!",
-      "¡MOMENTOS QUE NO SE OLVIDAN!!!"
+      "YO NO ESTUVE AHÍ, PERO ME LO CONTARON TRES VECES. ¡Y CADA VEZ ERA MEJOR!!!",
+      "¡MOMENTOS QUE NO SE OLVIDAN!!!",
+      "¡Y DESPUÉS DICEN QUE EN ESTA REGIÓN NO PASA NADA!!!",
+      "...TODAVÍA ME DA RISA. ¡SIGAMOS!!!",
+      "¡ESAS SON LAS TOCATAS QUE HACEN ESCENA, QUERIDO AUDITOR!!!",
+      "¡QUÉ NOCHE, POR FAVOR, QUÉ NOCHE!!!",
+      "SI ESTUVISTE AHÍ, SALUDOS. SI NO... ¡NO TE PIERDAS LA PRÓXIMA!!!",
+      "¡HISTORIA PURA DE LA BASURA MODERNA!!!",
+      "Y PENSAR QUE TODO ESO CABE EN UNA SOLA FICHA..."
     ],
     "cierres": [
       "LAMENTABLEMENTE SE NOS ESTÁ ACABANDO EL TIEMPO, ¡GRACIAS POR LLAMARNOS, QUERIDO AUDITOR!!!",
@@ -458,15 +622,233 @@
       "¡ESO FUE TODO POR HOY!!! ¡SIGAN SINTONIZANDO PARA LA PRÓXIMA EDICIÓN DE «ROEDORES EN VIVO»!!!",
       "¡ESO FUE «ROEDORES EN VIVO»!!! ¡LA COMUNIDAD DE BASURA EN VIVO Y EN DIRECTO!!!",
       "LAMENTO INTERRUMPIR, PERO ME ESTÁN DICIENDO QUE ¡SE NOS ACABÓ EL TIEMPO!!! ¡MUCHAS GRACIAS POR TU LLAMADA!!!",
-      "DAMAS Y CABALLEROS, ¡ESO FUE TODO POR HOY!!! ¡ESTÉN ATENTOS, PORQUE ESTAREMOS RECIBIENDO MÁS LLAMADAS PRÓXIMAMENTE!!!"
+      "DAMAS Y CABALLEROS, ¡ESO FUE TODO POR HOY!!! ¡ESTÉN ATENTOS, PORQUE ESTAREMOS RECIBIENDO MÁS LLAMADAS PRÓXIMAMENTE!!!",
+      "DEBO IRME, ¡LA MESA ESTÁ ECHANDO HUMO, QUERIDOS AUDITORES!!!",
+      "¡COMO SIEMPRE, LES HABLA DJ T.H.C, A SU SERVICIO!!!",
+      "HASTA AQUÍ LLEGAMOS POR HOY. ¡CAMBIO Y FUERA!!!",
+      "¡SE NOS CORTA LA SEÑAL!!! ¡GRACIAS POR LLAMAR, QUERIDO AUDITOR!!!",
+      "ME HACEN SEÑAS DESDE EL CONTROL... ¡HAY QUE CORTAR!!! ¡HASTA LA PRÓXIMA!!!",
+      "Y CON ESTO NOS VAMOS A COMERCIALES... BUENO, NO TENEMOS COMERCIALES. ¡PERO NOS VAMOS IGUAL!!!",
+      "¡GRACIAS POR SINTONIZAR LA 66.6, QUERIDA AUDITORA!!! ¡NO APAGUES TU RADIO!!!"
     ],
-    "despedidas": [
-      "¡TRANSMISIONES OFICIALES DESDE EL SUBSUELO, WARÉN FM!!!",
-      "¡TE HABLA DJ T.H.C!!! AHORA VAMOS CON EL SIGUIENTE BLOQUE...",
-      "AHORA, QUERIDOS AUDITORES, ¡PASAMOS A LA SIGUIENTE SECCIÓN!!!",
-      "¡LA MESA ESTÁ ECHANDO HUMO, QUERIDOS AUDITORES!!!",
-      "¡CAMBIO Y FUERA!!!",
-      "¡COMO SIEMPRE, LES HABLA DJ T.H.C, A SU SERVICIO!!!"
+    "efemeridesInicio": [
+      "¡SECCIÓN EFEMÉRIDES!!! ¡LA HISTORIA SE REPITE, QUERIDO AUDITOR!!!",
+      "¿QUÉ PASÓ UN DÍA COMO HOY??? ¡DJ T.H.C REVISA EL CALENDARIO!!!",
+      "SOPLEMOS EL POLVO DEL CALENDARIO DE LA CABINA...",
+      "¡ATENCIÓN, HISTORIADORES DEL SUBSUELO!!!",
+      "EL CALENDARIO DE LA CABINA TIENE MANCHAS DE CAFÉ, PERO TODAVÍA SE LEE...",
+      "¡VIAJEMOS EN EL TIEMPO SIN SALIR DE LA CAÑERÍA!!!",
+      "DAMAS Y CABALLEROS, ¡LAS EFEMÉRIDES DE WARÉN FM!!!",
+      "HOY NO ES UN DÍA CUALQUIERA, QUERIDA AUDITORA...",
+      "¡ABRAN LOS ANUARIOS DE LA BASURA!!!",
+      "DÉJAME VER QUÉ DICE LA AGENDA DE AÑOS ANTERIORES...",
+      "¡LA MÁQUINA DEL TIEMPO DE LA 66.6 ESTÁ ENCENDIDA!!!",
+      "PARA LOS NOSTÁLGICOS DEL CIRCUITO, ¡AQUÍ VA UNA FECHA!!!",
+      "¿TE ACUERDAS DE ESTA FECHA? YO SÍ, Y TENGO PRUEBAS..."
+    ],
+    "efemeridesNada": [
+      "...NADA. NI UNA SOLA TOCATA POR ESTAS FECHAS. ¡QUÉ SEMANAS MÁS FOMES LAS DE ESOS AÑOS!!!",
+      "...HOJA EN BLANCO. ESTA FECHA TODAVÍA ESTÁ ESPERANDO SU TOCATA.",
+      "...PARECE QUE POR ESTAS FECHAS TODOS ESTÁBAMOS DURMIENDO. ¡HAY QUE ARREGLAR ESO!!!",
+      "...SEGÚN MIS REGISTROS, ESTA SEMANA NO PASÓ NADA. O PASÓ ALGO TAN GRANDE QUE NADIE LO ANOTÓ.",
+      "...EL CALENDARIO ESTÁ VACÍO. ¡ORGANIZADORES, ESTA FECHA LOS NECESITA!!!",
+      "...NI UNA TOCATA. SOLO UNA MANCHA DE CAFÉ CON FORMA DE AMPLIFICADOR.",
+      "...NADA POR AQUÍ. ESTA FECHA ESTÁ MÁS VACÍA QUE LA SALA A LAS NUEVE DE LA NOCHE.",
+      "...SILENCIO ABSOLUTO EN EL ARCHIVO. HISTÓRICAMENTE, ESTA SEMANA ES DE DESCANSO.",
+      "...NO HAY NADA ANOTADO. QUIZÁS ESTE AÑO TE TOCA A TI HACER HISTORIA.",
+      "...EL ARCHIVO NO DICE NADA DE ESTA FECHA. SOSPECHOSO, MUY SOSPECHOSO...",
+      "...CERO TOCATAS. LAS RATAS ESTÁBAMOS DE VACACIONES.",
+      "...ESTA FECHA ES TERRITORIO VIRGEN, QUERIDO AUDITOR. ¡NADIE HA TOCADO AQUÍ TODAVÍA!!!",
+      "...NADA DE NADA. PERO TRANQUILO, QUE EL AÑO QUE VIENE ESTO SE LLENA."
+    ],
+    "efemeridesReaccion": [
+      "¡CÓMO PASA EL TIEMPO!!!",
+      "¡QUÉ NOSTALGIA, QUERIDO AUDITOR!!!",
+      "¡Y PENSAR QUE PARECE QUE FUE AYER!!!",
+      "¿ESTUVISTE AHÍ? SI ESTUVISTE, ¡FELICIDADES POR SOBREVIVIR!!!",
+      "¡FELIZ ANIVERSARIO A TODOS LOS QUE ESTUVIERON!!!",
+      "ESA FECHA YA ES PATRIMONIO DEL SUBSUELO.",
+      "¡QUE ALGUIEN LE PRENDA UNA VELA A ESA TOCATA!!!",
+      "¡HAY QUE CELEBRARLO CON OTRA TOCATA!!!",
+      "LOS AÑOS PASAN, PERO EL PITO EN LOS OÍDOS QUEDA.",
+      "¡ESO ES HISTORIA, QUERIDA AUDITORA!!!",
+      "SI QUIERES REVIVIRLA, LA FICHA ESTÁ EN EL ARCHIVO. ¡ÁBRELA!!!",
+      "¡SALUDOS A LAS BANDAS, DONDE SEA QUE ESTÉN HOY!!!",
+      "¡ASÍ SE CONSTRUYE UNA ESCENA, UNA FECHA A LA VEZ!!!"
+    ],
+    "correoInicio": [
+      "¡LLEGÓ CORREO A LA CABINA!!!",
+      "¡SECCIÓN «CORREO DE LOS OYENTES»!!! VAMOS CON UNA CARTA...",
+      "EL CARTERO DEJÓ ESTO DEBAJO DE LA PUERTA DE LA CAÑERÍA...",
+      "¡TENEMOS CARTA, QUERIDOS AUDITORES!!! ¡Y HUELE A HUMEDAD!!!",
+      "ABRAMOS EL BUZÓN DE WARÉN FM, A VER QUÉ NOS ESCRIBIERON...",
+      "¡EL CONSULTORIO DE DJ T.H.C ESTÁ ABIERTO!!!",
+      "UNA OYENTE NOS ESCRIBE Y DICE ASÍ...",
+      "¡ESTA CARTA LLEGÓ CON UNA ESTAMPILLA DE RATA!!! LEAMOS...",
+      "ME PIDIERON QUE LEYERA ESTA CARTA AL AIRE. AQUÍ VA...",
+      "¡CORRESPONDENCIA DEL SUBSUELO!!!",
+      "ENTRE TANTAS CUENTAS IMPAGAS, ¡APARECIÓ UNA CARTA DE UN OYENTE!!!",
+      "¡LLEGÓ UNA PALOMA MENSAJERA A LA CABINA!!! TRAÍA ESTO...",
+      "QUERIDOS AUDITORES, HOY RESPONDEMOS SUS CARTAS..."
+    ],
+    "correo": [
+      {
+        "carta": "Querido DJ: mi banda ensaya en una bodega y los vecinos golpean la pared cada vez que tocamos. ¿Qué hago? —Batero desesperado, Quilpué",
+        "respuesta": "¡QUERIDO BATERO, ESO NO ES UNA QUEJA, ES UN APLAUSO!!! INVÍTALOS A LA PRÓXIMA TOCATA Y DE PASO TE CONSIGUES PÚBLICO."
+      },
+      {
+        "carta": "Querido DJ: fui a mi primera tocata y no conocía a nadie. ¿Es normal sentirse tan perdida? —Novata, Viña del Mar",
+        "respuesta": "¡TOTALMENTE NORMAL, QUERIDA AUDITORA!!! A LA TERCERA TOCATA YA VAS A SALUDAR A LA MITAD DEL PÚBLICO. A LA QUINTA, TE VAN A PEDIR QUE CUIDES LA PUERTA."
+      },
+      {
+        "carta": "Querido DJ: mi pololo dice que el post-rock es aburrido. ¿Debo terminar con él? —Dolida, Valparaíso",
+        "respuesta": "NO TERMINES CON ÉL... LLÉVALO A UNA TOCATA Y DEJA QUE LA CANCIÓN DE ONCE MINUTOS HAGA EL TRABAJO."
+      },
+      {
+        "carta": "Querido DJ: perdí mi encendedor en una tocata en 2023. ¿Alguien lo encontró? —Fumador nostálgico, La Calera",
+        "respuesta": "QUERIDO AUDITOR, LO TENEMOS NOSOTROS. Y NO, NO TE LO VAMOS A DEVOLVER: YA ES PATRIMONIO DE LA CABINA."
+      },
+      {
+        "carta": "Querido DJ: ¿por qué las tocatas siempre empiezan una hora tarde? —Puntual, Santiago",
+        "respuesta": "PORQUE LA PRIMERA HORA ES PARA QUE LA GENTE COMO TÚ LLEGUE Y SE DÉ CUENTA DE QUE NO HA LLEGADO NADIE. ¡ES UNA TRADICIÓN!!!"
+      },
+      {
+        "carta": "Querido DJ: quiero armar una banda, pero no sé tocar nada. —Con ganas, Villa Alemana",
+        "respuesta": "¡PERFECTO, YA TIENES LO MÁS IMPORTANTE!!! CONSIGUE UN NOMBRE RARO Y TRES AMIGOS. LO DEMÁS SE APRENDE EN EL CAMINO."
+      },
+      {
+        "carta": "Querido DJ: ¿es verdad que transmites desde una cañería? —Curioso, Concepción",
+        "respuesta": "¡CLARO QUE SÍ!!! Y SI PEGAS LA OREJA A CUALQUIER DESAGÜE, QUIZÁS NOS ESCUCHES SIN RADIO."
+      },
+      {
+        "carta": "Querido DJ: mi mamá encontró mis fanzines debajo del colchón. —Preocupado, Quillota",
+        "respuesta": "QUERIDO AUDITOR, ESO SE LLAMA DISTRIBUCIÓN. ¡YA TIENES UNA LECTORA MÁS!!!"
+      },
+      {
+        "carta": "Querido DJ: siempre me pongo adelante en las tocatas y termino con pito en los oídos. —Primera fila, Valparaíso",
+        "respuesta": "¡ESE PITO ES UNA MEDALLA, QUERIDA AUDITORA!!! PERO IGUAL CONSÍGUETE UNOS TAPONES, QUE LOS OÍDOS NO VIENEN DE REPUESTO."
+      },
+      {
+        "carta": "Querido DJ: llevo tres semanas sin poder sacarme de la cabeza una canción de la rotación semanal. —Pegado, Limache",
+        "respuesta": "ESO NO TIENE CURA, QUERIDO AUDITOR. LO ÚNICO QUE AYUDA ES ESPERAR AL LUNES, CUANDO LLEGA LA SIGUIENTE."
+      },
+      {
+        "carta": "Querido DJ: vi una rata en la sala y nadie me creyó. —Testigo, Valparaíso",
+        "respuesta": "¡TE CREEMOS!!! ERA UN OYENTE. LA PRÓXIMA VEZ, SALÚDALO."
+      },
+      {
+        "carta": "Querido DJ: ¿qué hago si se me corta una cuerda en plena tocata? —Guitarrista nervioso, Olmué",
+        "respuesta": "SIGUE TOCANDO CON LAS QUE TE QUEDAN Y PON CARA DE QUE FUE A PROPÓSITO. NADIE SE VA A DAR CUENTA... BUENO, EL BAJISTA SÍ."
+      },
+      {
+        "carta": "Querido DJ: mi gato se esconde cada vez que pongo Warén FM. ¿Le pasa algo? —Dueña preocupada, San Antonio",
+        "respuesta": "NO LE PASA NADA, QUERIDA AUDITORA. ES QUE LOS GATOS Y LAS RATAS TODAVÍA NO HACEMOS LAS PACES. DILE QUE LO ESTAMOS TRABAJANDO."
+      }
+    ],
+    "horoscopoInicio": [
+      "¡EL HORÓSCOPO DE LA CAÑERÍA!!! ¡LOS ASTROS HAN HABLADO!!!",
+      "¡MOMENTO DE MIRAR LAS ESTRELLAS... DESDE EL FONDO DEL DESAGÜE!!!",
+      "MADAME RATA ME DEJÓ LAS PREDICCIONES DE HOY. VEAMOS...",
+      "¡LA BOLA DE CRISTAL DE WARÉN FM ESTÁ ENCENDIDA!!!",
+      "DAMAS Y CABALLEROS, ¡EL ZODIACO DEL SUBSUELO!!!",
+      "LOS PLANETAS SE ALINEARON SOBRE LA CABINA. ESTO DICEN...",
+      "¡HORÓSCOPO EN VIVO Y EN DIRECTO!!! ¡CIENCIA EXACTA!!!",
+      "¿QUÉ TE DEPARA EL DÍA, QUERIDO AUDITOR? ¡PREGUNTÉMOSLE AL COSMOS!!!",
+      "LEÍ LAS MANCHAS DEL TECHO DE LA CABINA Y SALIÓ ESTO...",
+      "¡ATENCIÓN, QUE LLEGÓ EL HORÓSCOPO!!! ¡NO SE ACEPTAN RECLAMOS!!!",
+      "LAS CARTAS DEL TAROT ESTÁN UN POCO MOJADAS, PERO SE LEEN...",
+      "¡MERCURIO ESTÁ RETRÓGRADO Y LA SEÑAL TAMBIÉN!!! VAMOS CON EL HORÓSCOPO...",
+      "HOY LAS ESTRELLAS LE HABLAN A UN SOLO SIGNO..."
+    ],
+    "horoscopoA": [
+      "HOY UN AMPLI TE VA A FALLAR,",
+      "UNA BANDA QUE NO CONOCES TE VA A CAMBIAR LA SEMANA,",
+      "VAS A PERDER UNA ENTRADA,",
+      "ALGUIEN TE VA A PEDIR UN CABLE PRESTADO,",
+      "TU CANCIÓN FAVORITA VA A SONAR EN EL MOMENTO MENOS PENSADO,",
+      "UN AFICHE PEGADO EN UN POSTE TE VA A HABLAR DIRECTAMENTE,",
+      "VAS A LLEGAR TEMPRANO A UNA TOCATA,",
+      "SE TE VA A CORTAR UNA CUERDA,",
+      "UNA RATA TE VA A MIRAR CON RESPETO,",
+      "VAS A ENCONTRAR UN FANZINE EN UN LUGAR RARO,",
+      "LA MICRO VA A PASAR LLENA,",
+      "VAS A TARAREAR UNA CANCIÓN QUE NO EXISTE,",
+      "ALGUIEN DE TU PASADO VA A APARECER EN PRIMERA FILA,"
+    ],
+    "horoscopoB": [
+      "PERO NO TE PREOCUPES: TODO SE ARREGLA CON UNA TOCATA.",
+      "ASÍ QUE ANDA CON LAS OREJAS BIEN ABIERTAS.",
+      "Y ESO VA A SER EL INICIO DE UNA GRAN AMISTAD.",
+      "NO LO EVITES: BAILA.",
+      "HAZLE CASO AL UNIVERSO.",
+      "TÓMALO COMO UNA SEÑAL.",
+      "RESPIRA HONDO Y SUBE EL VOLUMEN.",
+      "ANÓTALO EN TU FANZINE PERSONAL.",
+      "Y NO, NO ES CASUALIDAD.",
+      "LOS ASTROS DICEN QUE LO APROVECHES.",
+      "CUÉNTASELO A TUS AMIGOS... O MEJOR NO.",
+      "AL FINAL DEL DÍA, VAS A TENER UNA BUENA HISTORIA.",
+      "PERO NADA QUE UN BUEN DISCO NO PUEDA ARREGLAR."
+    ],
+    "horoscopoCierre": [
+      "ESO DICEN LOS ASTROS... O LAS RATAS, NO ME ACUERDO.",
+      "¡WARÉN FM NO SE HACE RESPONSABLE DE LO QUE DIGAN LAS ESTRELLAS!!!",
+      "Y SI NO SE CUMPLE, RECLÁMALE A MERCURIO.",
+      "¡EL COSMOS HA HABLADO, QUERIDO AUDITOR!!!",
+      "MAÑANA HAY HORÓSCOPO NUEVO. HOY, ESTE ES EL QUE HAY.",
+      "¡CIENCIA PURA DESDE EL SUBSUELO!!!",
+      "SI NO ES TU SIGNO, LLAMA DE NUEVO. LAS ESTRELLAS TIENEN PACIENCIA.",
+      "¡PALABRA DE MADAME RATA!!!",
+      "ESTO NO LO DIGO YO, LO DICE EL UNIVERSO. YO SOLO LO LEO.",
+      "¡QUE TENGAS UN DÍA ASTRALMENTE RUIDOSO!!!",
+      "LAS ESTRELLAS NUNCA MIENTEN... CASI NUNCA.",
+      "¡Y ESE FUE EL HORÓSCOPO MÁS EXACTO DE TODA LA RADIO CHILENA!!!",
+      "GUARDA ESTA PREDICCIÓN. MAÑANA YA NO SIRVE."
+    ],
+    "boletinInicio": [
+      "¡INTERRUMPIMOS LA PROGRAMACIÓN CON UN BOLETÍN URGENTE!!!",
+      "¡NOTICIAS DEL SUBSUELO, EN VIVO Y EN DIRECTO!!!",
+      "¡ÚLTIMO MINUTO DESDE LAS CAÑERÍAS!!!",
+      "BOLETÍN INFORMATIVO DE WARÉN FM, EDICIÓN DE HOY...",
+      "¡ESTO RECIÉN LLEGA A LA CABINA, QUERIDOS AUDITORES!!!",
+      "¡ATENCIÓN, ATENCIÓN!!! ¡NOTICIA EN DESARROLLO!!!",
+      "NUESTRO CORRESPONSAL EN EL ALCANTARILLADO NOS INFORMA...",
+      "¡EL NOTICIERO MÁS HÚMEDO DE LA REGIÓN!!!",
+      "¡EXTRA, EXTRA!!! ¡LÉALO TODO... O MEJOR, ESCÚCHELO!!!",
+      "SEGÚN FUENTES QUE PREFIEREN MANTENERSE EN LA OSCURIDAD...",
+      "¡TITULARES DEL BASURAL!!!",
+      "¡ALERTA INFORMATIVA!!! ¡ESTO ACABA DE PASAR!!!",
+      "DESDE NUESTRA SALA DE PRENSA, QUE ES LA MISMA CABINA..."
+    ],
+    "boletin": [
+      "LA CAÑERÍA NORTE AMANECIÓ INUNDADA. LAS RATAS DEL SECTOR SE TRASLADARON A LA CAÑERÍA SUR, QUE TIENE MEJOR ACÚSTICA.",
+      "LA SCD OFRECE UNA RECOMPENSA POR LA UBICACIÓN DE LA 66.6. LA CABINA INFORMA QUE SIGUE EN EL MISMO LUGAR DE SIEMPRE.",
+      "UN RATÓN DE PLAYA ANCHA ASEGURA HABER VISTO UN OVNI SOBRE LA CABINA. LOS EXPERTOS DICEN QUE ERA UN CD COLGADO DE UNA ANTENA.",
+      "SE REPORTA UNA FILA DE TRES CUADRAS PARA ENTRAR AL BAÑO DE UN LOCAL. NO HAY HERIDOS, SOLO IMPACIENTES.",
+      "UN AMPLIFICADOR ABANDONADO EN UN CERRO EMPEZÓ A SONAR SOLO A LAS TRES DE LA MAÑANA. LOS VECINOS PIDEN QUE, AL MENOS, LO AFINEN.",
+      "SE ENCONTRÓ UNA PÚA EN EL ESTÓMAGO DE UNA GAVIOTA. LA GAVIOTA PIDE QUE SE LA DEVUELVAN.",
+      "LAS RATAS DEL PUERTO CONVOCARON A UNA ASAMBLEA PARA DECIDIR EL NOMBRE DE SU PRIMERA BANDA. LLEVAN SEIS HORAS Y NO HAY ACUERDO.",
+      "UN FANZINE FOTOCOPIADO CIEN VECES SEGUIDAS SE VOLVIÓ COMPLETAMENTE NEGRO. LOS CRÍTICOS LO LLAMAN «SU MEJOR NÚMERO».",
+      "SE ROMPIÓ EL RÉCORD DE PERSONAS ARRIBA DE UN ESCENARIO DE DOS POR DOS: DIECISIETE MÚSICOS Y UN PERRO.",
+      "LA CABINA RECIBIÓ UNA MULTA POR EXCESO DE DECIBELES. SE PAGARÁ CON ENTRADAS PARA LA PRÓXIMA TOCATA.",
+      "CIENTÍFICOS CONFIRMAN QUE EL PITO EN LOS OÍDOS DESPUÉS DE UNA TOCATA ES, EN REALIDAD, UNA CANCIÓN DEL PRÓXIMO DISCO.",
+      "SE ESCAPÓ UN SINTETIZADOR DE UNA SALA DE ENSAYO. SI LO VE, NO LO TOQUE: ESTÁ DESAFINADO.",
+      "LAS PALOMAS DE LA PLAZA ANUNCIARON UN PARO INDEFINIDO. EXIGEN QUE LAS TOCATAS EMPIECEN A LA HORA."
+    ],
+    "boletinRemate": [
+      "¡SEGUIREMOS INFORMANDO!!!",
+      "MÁS DETALLES EN NUESTRA PRÓXIMA EDICIÓN.",
+      "¡LES INFORMÓ DJ T.H.C DESDE EL LUGAR DE LOS HECHOS!!!",
+      "¡LA NOTICIA ESTÁ EN DESARROLLO, NO SE MUEVAN DE SU DIAL!!!",
+      "ESTA FUE UNA NOTICIA 100 % VERIFICADA POR NADIE.",
+      "¡INFORMACIÓN DE PRIMERA FUENTE... O DE SEGUNDA, DA LO MISMO!!!",
+      "VOLVEMOS A NUESTRA PROGRAMACIÓN HABITUAL... CUANDO SE PUEDA.",
+      "¡WARÉN FM, EL ÚNICO NOTICIERO QUE NO TE MIENTE A PROPÓSITO!!!",
+      "¡SI TIENES MÁS INFORMACIÓN, LLAMA A LA CABINA!!!",
+      "¡QUÉ TIEMPOS LOS QUE VIVIMOS, QUERIDOS AUDITORES!!!",
+      "ESTO Y MUCHO MÁS, SOLO EN LA 66.6.",
+      "¡CAMBIO Y FUERA... DE LA SALA DE PRENSA!!!",
+      "LA REDACCIÓN DE WARÉN FM LAMENTA LO OCURRIDO. O LO CELEBRA. TODAVÍA NO DECIDIMOS."
     ]
   }
 }

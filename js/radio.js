@@ -141,7 +141,7 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
   iniciarCodec(radio.codec || {}, datosRadio);
   iniciarRotacion(radio, datosRadio.artistas || []);
   const videoteca = document.getElementById("videoteca");
-  iniciarVideos(videoteca, radio.videos || [], { canal: radio.canal });
+  iniciarVideos(videoteca, radio.videos || [], { azar: true });
 }
 
 // Transmisiones oficiales: los programas completos, para descargar desde un sitio externo.
@@ -251,8 +251,9 @@ function canalDeEstatica(canal) {
 // al cambiar de canal hay un golpe de estática y el número de canal aparece en pantalla, como en una tele de verdad.
 // YouTube sigue sin cargarse hasta que alguien aprieta play.
 // Opciones: marca (nombre en el mueble), guia (lista de canales al lado), rota (pantalla trizada,
-// para Warén XM) y canal (enlace al canal de YouTube, como un botón más de la tele).
-function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = true, rota = false, canal = "" } = {}) {
+// para Warén XM), canal (enlace al canal de YouTube, como un botón más de la tele) y azar (9.10: botón
+// «CH ?» que salta a un canal al azar, con nieve y el número dando vueltas como en la tocata aleatoria).
+function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = true, rota = false, canal = "", azar = false } = {}) {
   if (!caja) return;
   const videos = lista.filter(v => v && (v.url || v.estatica));
   if (!videos.length) { caja.append(nodo("p", "transmisiones-vacio", "Sin señal por ahora.")); return; }
@@ -274,7 +275,13 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   const led = nodo("i", "tele-led");
   led.setAttribute("aria-hidden", "true");
   panelTele.append(nodo("span", "tele-marca", marca), led, anterior, siguiente);
-  if (urlExterna(canal)) {
+  if (azar && videos.length > 1) {
+    const dado = nodo("button", "boton-sistema tele-boton tele-azar", "CH ?");
+    dado.type = "button";
+    dado.setAttribute("aria-label", "Canal al azar");
+    dado.addEventListener("click", () => canalAlAzar());
+    panelTele.append(dado);
+  } else if (urlExterna(canal)) {
     const youtube = externo("▶ YouTube", canal, "boton-sistema tele-boton tele-youtube");
     youtube.setAttribute("aria-label", "Ir al canal de YouTube (se abre en otra pestaña)");
     panelTele.append(youtube);
@@ -323,6 +330,11 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
     pantalla.replaceChildren(nuevaPantalla, osd, nieve);
     if (trizadura) pantalla.append(trizadura);
     botones.forEach((b, n) => b.setAttribute("aria-pressed", String(n === actual)));
+    // La guía se desplaza sola (sin mover la página) hasta dejar el canal elegido a la vista
+    if (!primera && conGuia) {
+      const caja = canales.getBoundingClientRect(), fila = botones[actual].getBoundingClientRect();
+      if (fila.top < caja.top || fila.bottom > caja.bottom) canales.scrollBy({ top: fila.top - caja.top - (caja.height - fila.height) / 2, behavior: movimientoReducido.matches ? "auto" : "smooth" });
+    }
     ahora.replaceChildren(nodo("span", "tele-ahora-numero", "AHORA EN CH " + numero(actual)), nodo("strong", "", nombreDe(video)));
     if (video.credito) ahora.append(nodo("span", "", video.credito));
     osd.textContent = conGuia ? "CH " + numero(actual) : "CH " + numero(actual) + (video.titulo ? " · " + video.titulo : "");
@@ -333,6 +345,30 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
       tele.classList.add("cambiando");
       esperaNieve = setTimeout(() => tele.classList.remove("cambiando"), 380);
     }
+  }
+  // «CH ?»: nieve con el número girando hasta caer en un canal distinto del actual
+  const rotuloAzar = nodo("span", "tele-azar-rotulo");
+  rotuloAzar.setAttribute("aria-hidden", "true");
+  let girandoAzar = 0;
+  function canalAlAzar() {
+    const destino = (actual + 1 + Math.floor(Math.random() * (videos.length - 1))) % videos.length;
+    if (movimientoReducido.matches) { sintonizar(destino); return; }
+    clearInterval(girandoAzar);
+    alAire?.detener?.();
+    pantalla.querySelector("iframe")?.remove();  // que no siga sonando el video anterior bajo la nieve
+    pantalla.append(rotuloAzar);
+    tele.classList.add("cambiando", "al-azar");
+    const inicio = performance.now();
+    girandoAzar = setInterval(() => {
+      const fin = performance.now() - inicio > 650;
+      rotuloAzar.textContent = "CH " + numero(fin ? destino : Math.floor(Math.random() * videos.length));
+      if (!fin) return;
+      clearInterval(girandoAzar);
+      setTimeout(() => {
+        tele.classList.remove("al-azar");
+        sintonizar(destino);
+      }, 260);
+    }, 55);
   }
   anterior.addEventListener("click", () => sintonizar(actual - 1));
   siguiente.addEventListener("click", () => sintonizar(actual + 1));
@@ -398,6 +434,27 @@ function giroDeCd(cd) {
 // día dejan de sonar escondidos, se vuelve a mostrar en radio.css.)
 // 9.8: botones de casetera (play y pausa por separado, el que está apretado queda hundido),
 // barra de avance que se puede arrastrar y botones de las plataformas con pictogramas.
+// Volumen de la rotación (9.10): uno para todos los discos; se recuerda solo en este navegador
+const volumenRotacion = { nivel: 80, mudo: false, perillas: new Set(), controles: new Set() };
+try {
+  const guardado = JSON.parse(localStorage.getItem("bm-volumen-rotacion") || "null");
+  if (guardado && Number.isFinite(guardado.nivel)) Object.assign(volumenRotacion, { nivel: Math.min(100, Math.max(0, guardado.nivel)), mudo: !!guardado.mudo });
+} catch {}
+function pintarVolumen() {
+  const { nivel, mudo } = volumenRotacion;
+  for (const { perilla, silenciar, cifra } of volumenRotacion.perillas) {
+    perilla.value = nivel;
+    perilla.style.setProperty("--lleno", (mudo ? 0 : nivel) + "%");
+    silenciar.setAttribute("aria-pressed", String(mudo));
+    cifra.textContent = mudo ? "MUDO" : String(nivel).padStart(3, "0");
+  }
+}
+function fijarVolumen(nivel, mudo) {
+  Object.assign(volumenRotacion, { nivel, mudo });
+  pintarVolumen();
+  for (const control of volumenRotacion.controles) control.volumen();
+  try { localStorage.setItem("bm-volumen-rotacion", JSON.stringify({ nivel: volumenRotacion.nivel, mudo: volumenRotacion.mudo })); } catch {}
+}
 function discoDeRotacion(disco, artistas, eventos = {}) {
   const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
   const youtube = idDeYoutube(urlExterna(disco.youtube) || "");
@@ -422,12 +479,16 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
   // La pantalla negra: de dónde es (arriba, en color secundario), el tema y la banda, y los mandos.
   const pantalla = nodo("div", "disco-pantalla");
   if (disco.ciudad) pantalla.append(nodo("p", "meta", "Desde " + disco.ciudad));
-  // «de [[Banda]]» o «de [[A]] y [[B]]», con los corchetes a la vista; solo texto, sin enlaces
-  // (muchas bandas invitadas no tienen ficha: las fichas van en el botón de abajo)
+  // «de [[Banda]]» o «de [[A]] y [[B]]», con los corchetes a la vista (9.10): el nombre de quien tiene
+  // ficha en el sitio lleva a ella; las bandas invitadas sin ficha quedan como texto
+  const buscar = nombre => artistas.find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(nombre)));
   const autores = disco.artistas && disco.artistas.length ? disco.artistas : [disco.banda].filter(Boolean);
   const autoria = nodo("p", "rotacion-banda");
   autores.forEach((nombre, i) => {
-    autoria.append(i === 0 ? "de " : i === autores.length - 1 ? " y " : ", ", nodo("span", "corchetes", "[[" + nombre + "]]"));
+    const artista = buscar(nombre);
+    const marca = artista ? enlace("[[" + nombre + "]]", "artista.html?id=" + encodeURIComponent(artista.id), "corchetes") : nodo("span", "corchetes", "[[" + nombre + "]]");
+    if (artista) marca.title = "Ficha de " + artista.nombre;
+    autoria.append(i === 0 ? "de " : i === autores.length - 1 ? " y " : ", ", marca);
   });
   pantalla.append(nodo("h3", "", disco.tema), autoria);
   const mandos = nodo("div", "disco-mandos");
@@ -439,6 +500,29 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
   avance.setAttribute("aria-label", "Avance de " + titulo);
   const reloj = nodo("span", "disco-tiempo", "0:00 / --:--");
   progreso.append(avance, reloj);
+  // Volumen (9.10), donde antes iba «Ver ficha del artista». Es uno solo para toda la rotación:
+  // moverlo en un disco mueve los demás. YouTube lo obedece; el control remoto de Spotify no tiene
+  // volumen, así que en los discos que suenan desde Spotify queda apagado.
+  const volumen = nodo("div", "disco-volumen");
+  const silenciar = nodo("button", "disco-silenciar", "VOL");
+  silenciar.type = "button";
+  silenciar.setAttribute("aria-pressed", "false");
+  silenciar.setAttribute("aria-label", "Silenciar la rotación");
+  const perilla = Object.assign(nodo("input", "disco-nivel"), { type: "range", min: 0, max: 100, step: 1, value: volumenRotacion.nivel });
+  perilla.setAttribute("aria-label", "Volumen de la rotación");
+  const cifra = nodo("span", "disco-tiempo disco-cifra");
+  volumen.append(silenciar, perilla, cifra);
+  // En iPhone y iPad el volumen lo mandan solo los botones del teléfono (Safari no deja que una
+  // página lo cambie), así que ahí el control no aparece
+  if (esIOS) volumen.hidden = true;
+  else if (!conYoutube) {
+    perilla.disabled = silenciar.disabled = true;
+    volumen.title = "Spotify no deja cambiar el volumen desde aquí: usa el del equipo";
+  }
+  volumenRotacion.perillas.add({ perilla, silenciar, cifra });
+  pintarVolumen();
+  perilla.addEventListener("input", () => fijarVolumen(Number(perilla.value), false));
+  silenciar.addEventListener("click", () => fijarVolumen(volumenRotacion.nivel, !volumenRotacion.mudo));
   if (suena) {
     const play = nodo("button", "tecla-casetera tecla-play");
     const pausa = nodo("button", "tecla-casetera tecla-pausa");
@@ -476,8 +560,10 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
       disco, portada, segundo: 0, duracion: 0,
       reproducir: () => play.click(),
       pausar: () => { if (!cargado) return; if (conYoutube) mandar("pauseVideo"); else spot?.pause(); poner("pausado"); },
-      saltar: segundo => { if (!cargado) return; if (conYoutube) mandar("seekTo", [segundo, true]); else spot?.seek(segundo); }
+      saltar: segundo => { if (!cargado) return; if (conYoutube) mandar("seekTo", [segundo, true]); else spot?.seek(segundo); },
+      volumen: () => { if (!cargado || !conYoutube) return; mandar("setVolume", [volumenRotacion.mudo ? 0 : volumenRotacion.nivel]); }
     };
+    volumenRotacion.controles.add(control);
     ficha.control = control;
     // Terminó el tema: las teclas se levantan y la rotación pasa al siguiente disco
     const terminar = () => { poner("parado"); eventos.alTerminar?.(control); };
@@ -490,12 +576,15 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
         marco.allow = "autoplay; encrypted-media";
         marco.src = "https://www.youtube-nocookie.com/embed/" + youtube + "?autoplay=1&controls=0&disablekb=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
         // YouTube cuenta cómo va: estado, segundo actual y duración
-        marco.addEventListener("load", () => marco.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
+        marco.addEventListener("load", () => {
+          marco.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+          control.volumen();
+        });
         addEventListener("message", e => {
           if (e.source !== marco.contentWindow) return;
           try {
             const info = JSON.parse(e.data).info || {};
-            if (info.playerState === 1) poner("sonando");
+            if (info.playerState === 1) { if (!control.conVolumen) { control.conVolumen = true; control.volumen(); } poner("sonando"); }
             else if (info.playerState === 2) poner("pausado");
             else if (info.playerState === 0 && ficha.classList.contains("girando")) terminar();
             if (typeof info.currentTime === "number" || typeof info.duration === "number") mostrarTiempo(info.currentTime ?? 0, info.duration ?? 0);
@@ -561,19 +650,9 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
     }
     mandos.append(plataformas);
   }
-  // Un disco puede ser de varias bandas («[[A]] y [[B]]» en la planilla): una ficha por cada una
-  const buscar = nombre => artistas.find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(nombre)));
-  const nombres = disco.artistas && disco.artistas.length ? disco.artistas : [disco.banda].filter(Boolean);
-  const encontrados = nombres.map(buscar).filter((a, i, todos) => a && todos.indexOf(a) === i);
   const equipo = nodo("div", "disco-equipo");
   equipo.append(pantalla, progreso);
-  const fichasDeArtistas = encontrados.map(a => enlace(nombres.length > 1 ? "Ficha de " + a.nombre : "Ver ficha del artista",
-    "artista.html?id=" + encodeURIComponent(a.id), "boton boton-secundario disco-ficha"));
-  if (fichasDeArtistas.length > 1) {
-    const grupo = nodo("div", "disco-fichas");
-    grupo.append(...fichasDeArtistas);
-    equipo.append(grupo);
-  } else equipo.append(...fichasDeArtistas);
+  if (suena) equipo.append(volumen);
   const plato = nodo("div", "tocadiscos");
   plato.append(equipo, cd);
   ficha.append(plato, reproductor);
@@ -620,58 +699,108 @@ function posicionEnPantalla(control) {
   try { navigator.mediaSession.setPositionState({ duration: control.duracion, position: Math.min(control.segundo, control.duracion), playbackRate: 1 }); } catch {}
 }
 
-function iniciarRotacion(radio, artistas) {
-  const caja = document.getElementById("rotaciones");
-  if (!caja) return;
-  const semanas = semanasDeRotacion(radio);
-  if (!semanas.length) { caja.append(nodo("p", "transmisiones-vacio", "La selección de la semana se anunciará aquí.")); return; }
-  // Se ven la semana al aire y las anteriores (las que vienen son sorpresa)
-  const alAire = semanaAlAire(radio, semanas.length);
-  const visibles = semanas.slice(0, alAire);
-  let actual = visibles.length - 1;
-  const cabeza = nodo("div", "semana-cabeza");
-  const anterior = nodo("button", "boton-sistema", "◀");
-  const siguiente = nodo("button", "boton-sistema", "▶");
-  anterior.type = siguiente.type = "button";
-  anterior.setAttribute("aria-label", "Semana anterior");
-  siguiente.setAttribute("aria-label", "Semana siguiente");
-  const rotulo = nodo("p", "semana-rotulo");
-  rotulo.setAttribute("aria-live", "polite");
-  cabeza.append(anterior, rotulo, siguiente);
-  const lista = nodo("div", "discos-rotacion");
-  function mostrar(i) {
-    actual = Math.min(Math.max(i, 0), visibles.length - 1);
-    discoSonando?.pausar();
-    discoSonando = null;
-    const semana = visibles[actual];
-    rotulo.replaceChildren(nodo("span", "semana-numero", "SEMANA " + String(semana.semana).padStart(2, "0")),
-      nodo("span", "semana-estado", actual === visibles.length - 1 ? "AL AIRE" : "ARCHIVO"));
-    // 9.9: al terminar un tema suena solo el siguiente disco de la semana; el último deja todo quieto
-    let fichas = [];
-    const sonables = () => fichas.map(f => f.control).filter(Boolean);
-    const vecino = (control, paso) => { const l = sonables(); return l[l.indexOf(control) + paso]; };
-    const eventos = {
-      alTerminar: control => vecino(control, 1)?.reproducir(),
-      alAvanzar: posicionEnPantalla,
-      alCambiar: (control, estado) => anunciarEnPantalla(control, estado, {
+// Los eventos de una lista de discos que suenan en orden (la semana al aire o una semana archivada):
+// al terminar un tema suena el siguiente (9.9) y la pantalla bloqueada ofrece anterior y siguiente.
+function eventosDeLista(lista, extra = {}) {
+  const sonables = () => lista().filter(Boolean);
+  const vecino = (control, paso) => { const l = sonables(); return l[l.indexOf(control) + paso]; };
+  return {
+    alTerminar: control => vecino(control, 1)?.reproducir(),
+    alAvanzar: control => { posicionEnPantalla(control); extra.alAvanzar?.(control); },
+    alCambiar: (control, estado) => {
+      extra.alCambiar?.(control, estado);
+      anunciarEnPantalla(control, estado, {
         play: () => control.reproducir(),
         pause: () => control.pausar(),
         previoustrack: vecino(control, -1) ? () => vecino(control, -1).reproducir() : null,
         nexttrack: vecino(control, 1) ? () => vecino(control, 1).reproducir() : null,
         seekto: e => control.saltar(e.seekTime)
-      })
-    };
-    fichas = (semana.discos || []).filter(d => d && d.tema).map(d => discoDeRotacion(d, artistas, eventos));
-    lista.replaceChildren(...fichas);
-    anterior.disabled = actual === 0;
-    siguiente.disabled = actual === visibles.length - 1;
+      });
+    }
+  };
+}
+const autoriaEnTexto = disco => {
+  const autores = disco.artistas && disco.artistas.length ? disco.artistas : [disco.banda].filter(Boolean);
+  return autores.length > 1 ? autores.slice(0, -1).join(", ") + " y " + autores[autores.length - 1] : autores[0] || "";
+};
+function iniciarRotacion(radio, artistas) {
+  const caja = document.getElementById("rotaciones");
+  if (!caja) return;
+  const semanas = semanasDeRotacion(radio);
+  if (!semanas.length) { caja.append(nodo("p", "transmisiones-vacio", "La selección de la semana se anunciará aquí.")); return; }
+  // Arriba, solo la semana al aire (las que vienen son sorpresa); las anteriores bajan al archivo (9.10)
+  const alAire = semanaAlAire(radio, semanas.length);
+  const semana = semanas[alAire - 1];
+  const rotulo = nodo("p", "semana-rotulo");
+  rotulo.append(nodo("span", "semana-numero", "SEMANA " + String(semana.semana).padStart(2, "0")), nodo("span", "semana-estado", "AL AIRE"));
+  let fichas = [];
+  const eventos = eventosDeLista(() => fichas.map(f => f.control));
+  fichas = (semana.discos || []).filter(d => d && d.tema).map(d => discoDeRotacion(d, artistas, eventos));
+  const lista = nodo("div", "discos-rotacion");
+  lista.append(...fichas);
+  caja.append(rotulo, lista);
+  archivoSemanal(semanas.slice(0, alAire - 1), artistas);
+}
+// Archivo semanal (9.10): las semanas que ya pasaron, en formato simple. Cada tema es un botón del
+// color complementario a su portada, con autor y título; suena ahí mismo con el mismo motor de los
+// CD (el reproductor escondido va detrás del botón) y pasa solo al siguiente tema de esa semana.
+function archivoSemanal(pasadas, artistas) {
+  const caja = document.getElementById("archivo-semanal");
+  if (!caja) return;
+  caja.append(nodo("h3", "archivo-titulo", "ARCHIVO SEMANAL"));
+  if (!pasadas.length) {
+    caja.append(nodo("p", "archivo-vacio", "Todavía no hay semanas archivadas: cuando termine la semana al aire, sus temas quedarán aquí."));
+    return;
   }
-  anterior.addEventListener("click", () => mostrar(actual - 1));
-  siguiente.addEventListener("click", () => mostrar(actual + 1));
-  if (visibles.length > 1) caja.append(cabeza);
-  else caja.append(rotulo);
-  caja.append(lista);
-  mostrar(actual);
+  const colores = window.datosColores || {};
+  for (const semana of pasadas) {
+    const grupo = nodo("section", "archivo-semana");
+    const nombre = "Semana " + semana.semana;
+    grupo.setAttribute("aria-label", nombre);
+    grupo.append(nodo("h4", "archivo-rotulo", nombre.toUpperCase()));
+    const botones = nodo("div", "archivo-discos");
+    let controles = [];
+    const porControl = new Map();
+    const eventos = eventosDeLista(() => controles, {
+      alCambiar: (control, estado) => {
+        const boton = porControl.get(control);
+        if (!boton) return;
+        boton.setAttribute("aria-pressed", String(estado === "sonando"));
+        boton.classList.toggle("pausado", estado === "pausado");
+        boton.querySelector(".archivo-icono").textContent = estado === "sonando" ? "❚❚" : "▶";
+      },
+      alAvanzar: control => porControl.get(control)?.style.setProperty("--avance", (control.duracion ? 100 * control.segundo / control.duracion : 0) + "%")
+    });
+    for (const disco of (semana.discos || []).filter(d => d && d.tema)) {
+      const motor = discoDeRotacion(disco, artistas, eventos);
+      const autor = autoriaEnTexto(disco);
+      const item = nodo("div", "archivo-disco");
+      const boton = nodo("button", "archivo-boton");
+      boton.type = "button";
+      const clave = "disco:" + (urlExterna(disco.spotify) || urlExterna(disco.youtube) || urlExterna(disco.bandcamp) || "");
+      const color = colores[clave];
+      if (color) { boton.style.setProperty("--fondo-disco", color.fondo); boton.style.setProperty("--texto-disco", color.texto); }
+      boton.append(nodo("span", "archivo-icono", "▶"), nodo("span", "archivo-autor", autor), nodo("span", "archivo-tema", disco.tema));
+      boton.setAttribute("aria-label", "Reproducir " + disco.tema + ", de " + autor);
+      if (motor.control) {
+        controles.push(motor.control);
+        porControl.set(motor.control, boton);
+        boton.setAttribute("aria-pressed", "false");
+        boton.addEventListener("click", () => boton.getAttribute("aria-pressed") === "true" ? motor.control.pausar() : motor.control.reproducir());
+        item.append(motor.querySelector(".disco-video"));
+      } else {
+        // Sin YouTube ni Spotify no suena aquí: el botón lleva a donde esté (Bandcamp)
+        const destino = urlExterna(disco.bandcamp);
+        if (destino) boton.addEventListener("click", () => open(destino, "_blank", "noopener"));
+        else boton.disabled = true;
+        boton.querySelector(".archivo-icono").textContent = "↗";
+      }
+      item.append(boton);
+      botones.append(item);
+    }
+    grupo.append(botones);
+    caja.append(grupo);
+  }
 }
 
 
@@ -740,7 +869,10 @@ const ICONOS_CODEC = {
   pista: ["..ddd..", ".d...d.", ".....d.", "....d..", "...d...", ".......", "...d..."],
   recomendacion: ["..ddddd", "..d...d", "..d...d", "..d...d", "ddd.ddd", "ddd.ddd", "......."],
   personal: ["..ddd..", "..ddd..", "..ddd..", ".......", ".ddddd.", "ddddddd", "ddddddd"],
-  consejo: ["..ddd..", ".ddddd.", ".ddddd.", ".ddddd.", "..ddd..", "..ddd..", "...d..."],
+  efemerides: ["ddddddd", "d.....d", "ddddddd", "d.d.d.d", "ddddddd", "d.d.d.d", "ddddddd"],
+  correo: [".......", "ddddddd", "dd...dd", "d.d.d.d", "d..d..d", "d.....d", "ddddddd"],
+  horoscopo: ["..ddd..", ".dd....", "dd.....", "dd.....", "dd.....", ".dd....", "..ddd.."],
+  boletin: ["ddddddd", "d.....d", "d.ddd.d", "d.....d", "d.dd..d", "d.....d", "ddddddd"],
   anecdota: ["ddd.ddd", "d.ddd.d", "d..d..d", "d..d..d", "d..d..d", "ddddddd", "......."]
 };
 function iconoCodec(nombre) {
@@ -762,11 +894,21 @@ function retratoConectando() {
 // La cabina, paso a paso:
 //   1. Sin llamada, el DJ dice una frase de locutor (porDefecto).
 //   2. «Llamar»: un saludo y una frase para que hable quien llama (conversacion).
-//   3. Aparecen cinco temas: Pista, Recomendación, Personal, Consejo y Anécdota.
-//   4. Cada tema tiene su secuencia; todas terminan con un cierre (se acaba el tiempo) y una despedida.
+//   3. Aparecen los temas: Pista, Recomendación, Personal, Efemérides, Correo, Horóscopo, Boletín y Anécdota
+//      (9.10: Consejo se fue, porque repetía lo que ya dicen las pistas; los nuevos son cosas que solo da el DJ).
+//   4. Cada tema tiene su secuencia; todas terminan con un cierre (se acaba el tiempo) y después solo queda colgar (9.10: sin despedida aparte).
 // Todas las frases se editan en el panel (Radio → La cabina). Una línea puede llevar [[corchetes]]:
 // se ven como en el resto del sitio y, si se sabe adónde, son enlace.
-const TEMAS_CODEC = [["pista", "Pista"], ["recomendacion", "Recomendación"], ["personal", "Personal"], ["consejo", "Consejo"], ["anecdota", "Anécdota"]];
+const TEMAS_CODEC = [["pista", "Pista"], ["recomendacion", "Recomendación"], ["personal", "Personal"], ["efemerides", "Efemérides"],
+  ["correo", "Correo"], ["horoscopo", "Horóscopo"], ["boletin", "Boletín"], ["anecdota", "Anécdota"]];
+const SIGNOS = ["ARIES", "TAURO", "GÉMINIS", "CÁNCER", "LEO", "VIRGO", "LIBRA", "ESCORPIO", "SAGITARIO", "CAPRICORNIO", "ACUARIO", "PISCIS"];
+const COLORES_SUERTE = ["ROJO BRASA", "VERDE REACTOR", "AZUL PECERA", "GRIS CENICERO", "AMARILLO CINTA DE OBRA", "MORADO SECRETO", "NEGRO FOTOCOPIA", "CROMO"];
+// Un número fijo para un texto (el horóscopo de un signo es el mismo para todos durante el día)
+function semilla(texto) {
+  let h = 2166136261;
+  for (const c of texto) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+  return h;
+}
 
 function iniciarCodec(codec, datos = {}) {
   const caja = document.getElementById("codec-cabina");
@@ -864,10 +1006,11 @@ function iniciarCodec(codec, datos = {}) {
   botones.append(temas, llamar, seguir, colgar);
   caja.append(dj, centro, tu, dialogo, botones);
 
-  // Una línea es texto, o un objeto { texto, enlaces: { "Nombre": url }, secreto } para las que llevan formato.
+  // Una línea es texto, o un objeto { texto, enlaces: { "Nombre": url }, nivel } para las que llevan formato
+  // (nivel: la pista va del color del nivel de su logro).
   const textoDe = linea => typeof linea === "string" ? linea : linea.texto;
   function pintarLinea(linea) {
-    const destino = typeof linea === "string" ? pantalla : nodo("span", linea.secreto ? "codec-secreto" : "");
+    const destino = typeof linea === "string" ? pantalla : nodo("span", linea.nivel ? "codec-pista codec-nivel-" + linea.nivel : linea.secreto ? "codec-pista codec-nivel-5" : "");
     for (const parte of textoDe(linea).split(/(\[\[[^\]]+\]\])/)) {
       const nombre = /^\[\[([^\]]+)\]\]$/.exec(parte)?.[1];
       if (!nombre) { if (parte) destino.append(document.createTextNode(parte)); continue; }
@@ -966,14 +1109,15 @@ function iniciarCodec(codec, datos = {}) {
     });
   });
 
-  const cierre = () => [una("cierres", ["¡SE NOS ACABÓ EL TIEMPO!!!"]), una("despedidas", ["¡CAMBIO Y FUERA!!!"])];
+  const cierre = () => [una("cierres", ["¡SE NOS ACABÓ EL TIEMPO!!! ¡CAMBIO Y FUERA!!!"])];
   const TEMA = {
     pista() {
       const faltan = window.BM_LOGROS?.bloqueados() || [];
       if (faltan.length) {
         const logro = elegirUna(faltan);
         document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "pistas", valor: logro.id } }));
-        return [una("pistaInicio", ["¿UNA PISTA???"]), una("pistaFuente", ["ME DIJERON ALGO ASÍ COMO..."]), "«" + logro.pista + "»"];
+        // 9.10: la pista sale del color del nivel de su logro (verde, azul, rojo, amarillo o morado)
+        return [una("pistaInicio", ["¿UNA PISTA???"]), una("pistaFuente", ["ME DIJERON ALGO ASÍ COMO..."]), { texto: "«" + logro.pista + "»", nivel: logro.nivel }];
       }
       // Basura de platino: el DJ cuenta la pista de un secreto, en morado.
       const secretos = window.BM_LOGROS?.secretosBloqueados?.() || [];
@@ -981,7 +1125,7 @@ function iniciarCodec(codec, datos = {}) {
       if (!secretos.length) return [...inicio, una("pistaNadaMas", ["...aunque ya lo sabes todo."])];
       const secreto = elegirUna(secretos);
       document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "pistas", valor: secreto.id } }));
-      return [...inicio, { texto: "«" + secreto.pista + "»", secreto: true }];
+      return [...inicio, { texto: "«" + secreto.pista + "»", nivel: secreto.nivel || 5 }];
     },
     recomendacion() {
       const musicales = (datos.artistas || []).filter(a => (a.tipo || "musical") === "musical" && (a.tocatas || []).length);
@@ -1004,7 +1148,56 @@ function iniciarCodec(codec, datos = {}) {
       return [una("recomendacionInicio", ["¡UNA RECOMENDACIÓN!!!"]), una("recomendacionPresenta", ["TE PRESENTO A..."]), linea];
     },
     personal: () => [una("personalInicio", ["¡UNA PREGUNTA PERSONAL!!!"]), una("personal", ["TRANSMITO DESDE EL SUBSUELO."])],
-    consejo: () => [una("consejoInicio", ["¡UN CONSEJO!!!"]), una("consejos", ["MIRA BIEN LOS RINCONES DE LA PÁGINA."])],
+    // Efemérides (9.10): una tocata del archivo de un día como hoy (o de esa semana) en años anteriores
+    efemerides() {
+      const inicio = una("efemeridesInicio", ["¡EFEMÉRIDES!!!"]);
+      const hoy = hoyEnChile();
+      const anio = Number(hoy.slice(0, 4));
+      const alDia = f => new Date(anio + f.slice(4) + "T12:00");
+      const candidatas = (datos.tocatas || []).filter(t => !t.simulada && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || "") && Number(t.fecha.slice(0, 4)) < anio)
+        .map(t => ({ t, distancia: Math.round(Math.abs(alDia(t.fecha) - new Date(hoy + "T12:00")) / 864e5) }))
+        .filter(c => Number.isFinite(c.distancia) && c.distancia <= 7);
+      if (!candidatas.length) return [inicio, una("efemeridesNada", ["...NADA POR ESTAS FECHAS."])];
+      const exactas = candidatas.filter(c => c.distancia === 0);
+      const { t, distancia } = elegirUna(exactas.length ? exactas : candidatas);
+      const hace = anio - Number(t.fecha.slice(0, 4));
+      const titulo = t.titulo.toUpperCase();
+      const enlaces = { [titulo]: fichaURL(t.id) };
+      const bandas = (t.bandas || []).slice(0, 4).map(nombre => {
+        const artista = (datos.artistas || []).find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(nombre)));
+        const mayus = nombre.toUpperCase();
+        if (artista) enlaces[mayus] = "artista.html?id=" + encodeURIComponent(artista.id);
+        return "[[" + mayus + "]]";
+      });
+      const masBandas = (t.bandas || []).length > 4 ? " Y MÁS" : "";
+      const lista = bandas.length > 1 ? bandas.slice(0, -1).join(", ") + (masBandas ? ", " + bandas.at(-1) + masBandas : " Y " + bandas.at(-1)) : bandas[0] || "";
+      const lugar = [t.sala, t.ciudad].filter(Boolean).join(", ").toUpperCase();
+      const cuando = distancia === 0 ? "¡UN DÍA COMO HOY" : "¡POR ESTAS FECHAS (EL " + fechaCL(t.fecha, { day: "numeric", month: "long" }).toUpperCase() + ")";
+      const texto = cuando + ", HACE " + hace + (hace === 1 ? " AÑO" : " AÑOS") + ", [[" + titulo + "]] " + (lista ? "JUNTABA A " + lista : "ABRÍA SUS PUERTAS") + (lugar ? " EN " + lugar : "") + "!!!";
+      return [inicio, { texto, enlaces }, una("efemeridesReaccion", ["¡CÓMO PASA EL TIEMPO!!!"])];
+    },
+    // Correo de los oyentes (9.10): una carta inventada y la respuesta del DJ
+    correo() {
+      const cartas = (codec.correo || []).filter(c => c && c.carta && c.respuesta);
+      const inicio = una("correoInicio", ["¡LLEGÓ CORREO!!!"]);
+      if (!cartas.length) return [inicio, "...ESTÁ VACÍO. ¡ESCRÍBANNOS, QUERIDOS AUDITORES!!!"];
+      const { carta, respuesta } = elegirUna(cartas);
+      return [inicio, "«" + carta.trim() + "»", respuesta];
+    },
+    // Horóscopo de la cañería (9.10): cada llamada lee un signo; para cada signo, la predicción es la misma todo el día
+    horoscopo() {
+      const signo = elegirUna(SIGNOS);
+      const n = semilla(hoyEnChile() + signo);
+      const de = (clave, respaldo, salto) => { const l = lista(clave, respaldo); return l[(n >>> salto) % l.length]; };
+      return [
+        una("horoscopoInicio", ["¡EL HORÓSCOPO!!!"]),
+        "[[" + signo + "]]: " + de("horoscopoA", ["HOY VA A SONAR ALGO BUENO,"], 0) + " " + de("horoscopoB", ["ASÍ QUE SUBE EL VOLUMEN."], 7),
+        "COLOR DE LA SUERTE: [[" + COLORES_SUERTE[(n >>> 14) % COLORES_SUERTE.length] + "]]. NÚMERO DE LA SUERTE: [[" + ((n >>> 3) % 667) + "]].",
+        una("horoscopoCierre", ["ESO DICEN LOS ASTROS."])
+      ];
+    },
+    // Boletín del subsuelo (9.10): noticias absurdas del mundo rata
+    boletin: () => [una("boletinInicio", ["¡BOLETÍN URGENTE!!!"]), una("boletin", ["SIN NOVEDADES EN LA CAÑERÍA."]), una("boletinRemate", ["¡SEGUIREMOS INFORMANDO!!!"])],
     anecdota() {
       const conNota = (datos.tocatas || []).filter(t => t.nota);
       const inicio = una("anecdotaInicio", ["¡UNA ANÉCDOTA!!!"]);

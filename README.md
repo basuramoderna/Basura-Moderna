@@ -1,8 +1,27 @@
-# BASURAMODERNA.CL VERSIÓN 9.9
+# BASURAMODERNA.CL VERSIÓN 9.10
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.10
+
+- **Nombres que llevan a la ficha:** en la rotación semanal, el nombre de la banda (o de cada banda, si son varias) lleva a su ficha. Los que no tienen ficha en el sitio, como muchas bandas invitadas, quedan como texto. Los que llevan a ficha se distinguen por un subrayado punteado. La línea del autor va más chica, en letra monoespaciada.
+- **rotación.txt arriba y corregido:** la ventana pasa sobre «SEMANA 0X · AL AIRE», con la redacción y la ortografía revisadas («Curaduría semanal de [[WARÉN FM]] con artistas que alguna vez han apañado las tocatas de Basura Moderna. [[¡¡¡APOYA A TUS AMIGOS!!!]]»).
+- **Archivo semanal:** arriba queda solo la semana al aire (sin flechas) y debajo, bajo «ARCHIVO SEMANAL», las semanas que ya pasaron, rotuladas «SEMANA 1», «SEMANA 2»… Cada tema es un botón simple del color complementario a su portada, con el autor y el título: suena ahí mismo (con el mismo reproductor escondido y el mismo volumen), marca su avance en el borde de abajo y pasa solo al siguiente de esa semana. Mientras no haya semanas pasadas, dice que todavía no hay nada archivado.
+- **Volumen en vez del botón de ficha:** donde estaba «Ver ficha del artista» ahora hay un control de volumen: VOL silencia, la perilla sube y baja, y el visor muestra el nivel. Es uno solo para toda la rotación (moverlo en un disco mueve los demás) y se recuerda en ese navegador. Funciona con los discos que suenan desde YouTube; Spotify no deja cambiar el volumen desde la página, así que en esos discos queda apagado; en iPhone y iPad el control no aparece, porque ahí el volumen lo manejan solo los botones del teléfono.
+- **LA RATASEÑAL más paciente:** la pestaña empieza a llamar («Te fuiste?», «3... 2... 1... AHORA!») después de un minuto fuera, no apenas se cambia de pestaña. La ventana para volver se corre igual.
+- **Pistas de los logros reescritas para el DJ:** como DJ T.H.C las presenta como algo que leyó, escuchó o soñó («ME DIJERON ALGO ASÍ COMO...»), ahora suenan a rumor, papelito o rayado de pared en vez de instrucción. Cambiadas en `js/logros.js` y en la pestaña «Logros» de la planilla.
+- **Videoteca con 30 canales:** doce nuevos desde la planilla, con más variedad de bandas del archivo (Sabales, Siniestra Pandora, Floresalegría, Refugio Ambulante, Seba Encina, La Divina Visitante, Légamo, Chico Eléctrico, Cauce, Gemeleste, entre otros).
+- **«CH ?» en la tele de la Videoteca:** reemplaza al botón de YouTube. Salta a un canal al azar con nieve y el número dando vueltas en pantalla, como la tocata aleatoria. La guía de canales se desplaza sola hasta el canal elegido.
+- **Pistas del color de su logro:** en La cabina, la pista sale del color del nivel del logro al que apunta (verde, azul, rojo, amarillo; los secretos, en morado). Pistas corregidas en ortografía y puntuación.
+- **La cabina sin despedidas:** cada tema termina con un cierre y después solo queda colgar. Todas las secciones del DJ quedan con 13 frases (Consejos, con 14), en la planilla y en el sitio.
+- **La cabina con cosas que solo da el DJ:** se va Consejo (repetía lo que ya dicen las pistas) y llegan cuatro temas nuevos, cada uno con su pestaña en la planilla y 13 frases por columna:
+  - **Efemérides:** busca en el archivo una tocata de un día como hoy (o de esa semana) en años anteriores y la cuenta con sus bandas, que llevan a su ficha y a la de la tocata.
+  - **Correo:** el DJ lee la carta de un oyente inventado y le responde.
+  - **Horóscopo:** lee un signo al azar; para cada signo, la predicción, el color y el número de la suerte son los mismos todo el día.
+  - **Boletín:** noticias absurdas del subsuelo, con su remate.
+  Los ocho temas quedan en dos filas de cuatro (dos columnas en el celular).
 
 ### Versión 9.9
 
