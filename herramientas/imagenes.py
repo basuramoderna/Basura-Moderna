@@ -6,11 +6,18 @@
 2. Espejo: copia a assets/espejo/ las portadas externas de «En rotación» (Spotify) y las imágenes
    de los videos de YouTube, y anota el reemplazo en data/espejo.json. El sitio usa la copia local,
    así quien visita no le entrega su IP a esos servicios solo por abrir la página.
+   Desde la 9.1 también copia la portada de cada disco de la discografía de los artistas (Spotify,
+   SoundCloud y YouTube por oEmbed; Bandcamp y otras páginas por su og:image) y calcula un color
+   complementario a la portada para la tarjeta del disco («colores» en data/espejo.json).
 3. Leaflet: deja una copia de leaflet.js en vendor/leaflet/ (el CSS y las imágenes ya están ahí).
 """
+import colorsys
 import hashlib
 import io
+import json
+import re
 import urllib.request
+from urllib.parse import quote
 
 from PIL import Image
 
@@ -72,6 +79,54 @@ def id_youtube(url):
     return ""
 
 
+def portadas_de_disco(url):
+    """Lista de enlaces de imagen para probar como portada del disco que está en «url»."""
+    try:
+        if "open.spotify.com" in url:
+            datos = json.loads(descargar("https://open.spotify.com/oembed?url=" + quote(url, safe=""), 15))
+            return [datos["thumbnail_url"]] if datos.get("thumbnail_url") else []
+        if "soundcloud.com" in url:
+            datos = json.loads(descargar("https://soundcloud.com/oembed?format=json&url=" + quote(url, safe=""), 15))
+            miniatura = datos.get("thumbnail_url") or ""
+            return [miniatura.replace("-t300x300", "-t500x500"), miniatura] if miniatura else []
+        if "youtube.com" in url or "youtu.be" in url:
+            vid = id_youtube(url)
+            if vid:
+                return [f"https://i.ytimg.com/vi/{vid}/{t}.jpg" for t in ("hqdefault", "mqdefault")]
+            datos = json.loads(descargar("https://www.youtube.com/oembed?format=json&url=" + quote(url, safe=""), 15))
+            return [datos["thumbnail_url"]] if datos.get("thumbnail_url") else []
+        if url.startswith("http"):  # Bandcamp y el resto: la imagen que la página declara para compartir
+            html = descargar(url, 15)[:400000].decode("utf-8", "ignore")
+            m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html) \
+                or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', html)
+            return [m.group(1)] if m else []
+    except Exception as error:  # sin red, enlace roto o servicio caído: el disco queda sin portada
+        print(f"espejo: sin portada para {url} ({error})")
+    return []
+
+
+def color_complementario(ruta):
+    """Fondo y texto para la tarjeta de un disco: el tono opuesto al que domina en la portada."""
+    imagen = Image.open(ruta).convert("RGB").resize((40, 40))
+    cubetas = {}
+    for r, g, b in imagen.getdata():
+        h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        peso = s * v
+        if peso < .12:
+            continue
+        clave = int(h * 24) % 24
+        suma = cubetas.setdefault(clave, [0, 0, 0, 0])
+        suma[0] += h * peso; suma[1] += s * peso; suma[2] += v * peso; suma[3] += peso
+    if not cubetas or sum(c[3] for c in cubetas.values()) < 40:
+        return {"fondo": "#c6ff1a", "texto": "#050505"}  # portada casi sin color: el ácido del sitio
+    h, s, v, peso = max(cubetas.values(), key=lambda c: c[3])
+    h, s = (h / peso + .5) % 1, min(.85, max(.5, s / peso))
+    r, g, b = colorsys.hsv_to_rgb(h, s, .88)
+    luz = .2126 * r + .7152 * g + .0722 * b
+    fondo = "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255))
+    return {"fondo": fondo, "texto": "#050505" if luz > .45 else "#ffffff"}
+
+
 def espejo():
     radio = leer_json("data/radio.json")
     anterior = leer_json("data/espejo.json").get("imagenes", {})
@@ -90,8 +145,20 @@ def espejo():
             vid = id_youtube(video.get("url"))
             if vid:
                 pedidos["yt:" + vid] = [f"https://i.ytimg.com/vi/{vid}/{t}.jpg" for t in ("hqdefault", "mqdefault")]
+    # Portadas de la discografía de cada artista (la URL se resuelve solo si falta la copia).
+    discos = {}
+    for artista in leer_json("data/artistas.json").get("artistas", []):
+        for disco in artista.get("discografia") or []:
+            url = (disco or {}).get("url") or ""
+            if url.startswith("http"):
+                discos["disco:" + url] = url
     imagenes = {}
+    for clave, url in discos.items():
+        destino = carpeta / (hashlib.sha1(clave.encode()).hexdigest()[:16] + ".webp")
+        pedidos[clave] = [] if destino.is_file() else (lambda u=url: portadas_de_disco(u))
     for clave, urls in pedidos.items():
+        if callable(urls):
+            urls = urls()
         nombre = hashlib.sha1(clave.encode()).hexdigest()[:16] + ".webp"
         destino = carpeta / nombre
         if not destino.is_file():
@@ -111,7 +178,14 @@ def espejo():
     for archivo in carpeta.glob("*.webp"):
         if archivo.relative_to(RAIZ).as_posix() not in usados:
             archivo.unlink()
-    if escribir_json("data/espejo.json", {"imagenes": dict(sorted(imagenes.items()))}) or imagenes != anterior:
+    colores = {}
+    for clave, ruta in imagenes.items():
+        if clave.startswith("disco:"):
+            try:
+                colores[clave] = color_complementario(RAIZ / ruta)
+            except Exception as error:
+                print(f"espejo: sin color para {clave} ({error})")
+    if escribir_json("data/espejo.json", {"imagenes": dict(sorted(imagenes.items())), "colores": dict(sorted(colores.items()))}) or imagenes != anterior:
         print(f"espejo: {len(imagenes)} imágenes copiadas en assets/espejo/")
 
 
