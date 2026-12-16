@@ -201,6 +201,12 @@ function partesChile() {
   return { fecha: [valor("year"), valor("month"), valor("day")].join("-"), segundos: (+valor("hour")) * 3600 + (+valor("minute")) * 60 + (+valor("second")) };
 }
 
+// Rotación semanal: la semana al aire (la usan Warén FM y el buscador). si hay fecha de la semana 1, se cuenta sola de lunes a lunes; si no, la que diga el panel.
+function semanaAlAire(radio, total) {
+  const inicio = /^\d{4}-\d{2}-\d{2}$/.test(radio.rotacionInicio || "") ? radio.rotacionInicio : "";
+  const n = inicio ? Math.floor((new Date(hoyEnChile() + "T12:00") - new Date(inicio + "T12:00")) / 6048e5) + 1 : Number(radio.rotacionSemana) || 1;
+  return Math.min(Math.max(n, 1), total);
+}
 function hoyEnChile() {
   return partesChile().fecha;
 }

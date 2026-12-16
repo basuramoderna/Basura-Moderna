@@ -326,33 +326,36 @@ def guante():
 
 
 MANO_ROCK = leer("""
-....XXXX.............
-...XooooX............
-...XooooX.......XXX..
-...XooooX......XoooX.
-...XooooX......XoooX.
-...XooooX......XoooX.
-...XooooX......XoooX.
-...XooooX......XoooX.
-...XooooXXXX...XoooX.
-...XooooXoooXXXXoooX.
-...XooooXoooXooXoooX.
-...XooooXoooXooXoooX.
-...XooooXXXXXXXXoooX.
-..XooooooooooooXoooX.
-.XoooooooooooooXoooX.
-.XooooXXXXXXXXXXoooX.
-.XoooooooooooooooooX.
-.XoooooooooooooooooX.
-.XoooooooooooooooooX.
-.XoooooooooooooooooX.
-.XoooooooooooooooooX.
-..XoooooooooooooooX..
-...XoooooooooooooX...
-...XXXXXXXXXXXXXXX...
-...XrrrrrrrrrrrrrX...
-...XrrrrrrrrrrrrrX...
-...XXXXXXXXXXXXXXX...
+....XXXXX...............
+...XoooooX..............
+...XoooooX.........XXX..
+...XoooooX........XoooX.
+...XoooooX........XoooX.
+...XoooooX........XoooX.
+...XoooooX........XoooX.
+...XoooooX........XoooX.
+...XoooooX........XoooX.
+...XoooooXXXXX....XoooX.
+...XoooooXooooX...XoooX.
+...XoooooXooooXXXXXoooX.
+...XoooooXooooXoooXoooX.
+...XoooooXooooXoooXoooX.
+...XoooooXooooXoooXoooX.
+...XoooooXXXXXXXXXXoooX.
+..XoooooooooooooooXoooX.
+.XooooooooooooooooXoooX.
+.XooooooooooooooooXoooX.
+.XooooXXXXXXXXXXXXooooX.
+.XooooooooooooooooooooX.
+.XooooooooooooooooooooX.
+.XooooooooooooooooooooX.
+.XooooooooooooooooooooX.
+..XooooooooooooooooooX..
+...XooooooooooooooooX...
+...XXXXXXXXXXXXXXXXXX...
+...XrrrrrrrrrrrrrrrrX...
+...XrrrrrrrrrrrrrrrrX...
+...XXXXXXXXXXXXXXXXXX...
 """)
 
 
@@ -618,7 +621,7 @@ def hexa(c):
 JUEGOS = {
     "basura": {
         "nombre": "Mano de obra",
-        "dibujos": {"flecha": guante(), "mano": agrandar(MANO_ROCK), "texto": ibeam(), "espera": agrandar(reloj_arena()),
+        "dibujos": {"flecha": guante(), "mano": MANO_ROCK, "texto": ibeam(), "espera": agrandar(reloj_arena()),
                     "prohibido": prohibido(), "lupa-mas": lupa("+"), "lupa-menos": lupa("-"), "mira": mira(),
                     "mapa": alfiler("r", "o"), "arrastrar": cruz_mover()},
         "colores": {"X": "#0b0b0b", "o": "#f1f0e9", "r": "#ff372f", "w": "#f1f0e9", "s": "#ff372f", "k": "#bdb9ae",

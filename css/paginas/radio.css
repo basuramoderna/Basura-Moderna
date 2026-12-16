@@ -523,6 +523,9 @@
     color: #f4efe6;
     font: 16px/1.1 var(--letra-sistema);
   }
+  .disco-pantalla .rotacion-banda .corchetes {
+    font-size: 1em; /* la letra del sistema se queda en su grilla de 16 px */
+  }
   .disco-pantalla .meta {
     margin: 0;
     color: var(--acido);
@@ -698,6 +701,12 @@
   .disco-ficha.boton:is(:hover, :focus-visible) {
     background: var(--rojo);
     color: var(--tinta-fotocopia);
+  }
+  /* Disco de dos bandas (9.9): una ficha por banda, lado a lado */
+  .disco-fichas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .ventana-rotacion {
     margin-top: 48px;

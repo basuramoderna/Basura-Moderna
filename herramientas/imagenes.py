@@ -24,15 +24,17 @@ from PIL import Image
 from comun import RAIZ, escribir_json, leer_json
 
 TAMANOS = {"mini": 360, "medio": 1040}
+# Calidad WebP de cada versión (9.9): la miniatura se ve chica en el archivo y puede ir más liviana
+CALIDAD = {"mini": 70, "medio": 78}
 LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
 
 
-def reducir(origen, ancho, destino):
+def reducir(origen, ancho, destino, calidad=78):
     imagen = Image.open(origen)
     imagen = imagen.convert("RGBA" if imagen.mode in ("RGBA", "LA", "P") else "RGB")
     if imagen.width > ancho:
         imagen = imagen.resize((ancho, round(imagen.height * ancho / imagen.width)), Image.LANCZOS)
-    imagen.save(destino, "WEBP", quality=80, method=6)
+    imagen.save(destino, "WEBP", quality=calidad, method=6, alpha_quality=70)
 
 
 def afiches_livianos():
@@ -49,7 +51,7 @@ def afiches_livianos():
                 continue
             destino = origen.with_name(f"{origen.stem}-{campo}.webp")
             if not destino.is_file():
-                reducir(origen, ancho, destino)
+                reducir(origen, ancho, destino, CALIDAD[campo])
                 creadas += 1
             t[campo] = destino.relative_to(RAIZ).as_posix()
     if escribir_json("data/tocatas.json", datos) or creadas:
