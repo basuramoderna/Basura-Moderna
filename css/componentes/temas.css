@@ -66,18 +66,202 @@
     color: #0b0b0b;
   }
 
-  /* Mate: sin vidrio ni brillos, todo plano */
+  /* ---- Forma de las ventanas según la paleta (9.4) ---- */
+
+  /* Cenicero: negro mate y plano. Esquinas rectas, borde fino, título chico en mayúsculas, sin brillo ni sombra corrida */
+  :root[data-paleta="mate"] .ventana {
+    border-radius: 0;
+    padding: 0;
+    background: #1a1a19;
+    box-shadow: 0 0 0 1px #3a3a37, 0 18px 40px rgba(0, 0, 0, .55);
+  }
   :root[data-paleta="mate"] .ventana-barra {
-    background: linear-gradient(#2e2e2d, #1f1f1e);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    margin: 0;
+    min-height: 32px;
+    padding: 4px 6px 4px 14px;
+    border-radius: 0;
+    border-bottom: 1px solid #3a3a37;
+    background: #1f1f1e;
+    box-shadow: none;
+    color: #c9c6be;
     text-shadow: none;
+    font-size: 16px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
   }
   :root[data-paleta="mate"] .ventana-barra::after {
     content: none;
   }
+  :root[data-paleta="mate"] .ventana-cuerpo {
+    border: 0;
+    background: #111;
+  }
+  :root[data-paleta="mate"] .ventana.minimizada .ventana-barra {
+    border-bottom: 0;
+  }
   :root[data-paleta="mate"] .ventana-minimizar {
-    border-color: #6b6964;
-    background: #2a2a29;
+    width: 24px;
+    height: 22px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  :root[data-paleta="mate"] .ventana-minimizar::before {
+    width: 12px;
+    height: 1px;
+    background: #c9c6be;
+    box-shadow: none;
+  }
+  :root[data-paleta="mate"] .ventana.minimizada .ventana-minimizar::before {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #c9c6be;
+  }
+  :root[data-paleta="mate"] .ventana-minimizar:is(:hover, :focus-visible) {
+    background: #2c2c2b;
+  }
+
+  /* Pecera: vidrio Aero. Todo redondeado, marco translúcido que deja ver el fondo, brillo y halo celeste */
+  :root[data-paleta="aero"] .ventana {
+    border-radius: 12px;
+    padding: 0 6px 6px;
+    background: linear-gradient(rgba(170, 225, 255, .42), rgba(60, 160, 230, .32));
+    -webkit-backdrop-filter: blur(10px) saturate(1.4);
+    backdrop-filter: blur(10px) saturate(1.4);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 0 0 1px rgba(0, 40, 90, .7), 0 10px 30px rgba(0, 140, 255, .35);
+  }
+  :root[data-paleta="aero"] .ventana-barra {
+    margin: 0 -6px;
+    min-height: 36px;
+    padding: 5px 10px 4px 14px;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(rgba(235, 247, 255, .85), rgba(170, 220, 250, .7) 50%, rgba(110, 185, 240, .65));
+    box-shadow: inset 0 -1px 0 rgba(0, 60, 120, .35);
+    color: #04213f;
+    text-shadow: 0 0 6px #fff, 0 0 12px #fff;
+  }
+  :root[data-paleta="aero"] .ventana-barra::after {
+    inset: 1px 10px 55% 10px;
+    border-radius: 10px 10px 40px 40px / 10px 10px 12px 12px;
+    background: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, 0));
+  }
+  :root[data-paleta="aero"] .ventana-cuerpo {
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  :root[data-paleta="aero"] .ventana.minimizada .ventana-barra {
+    border-radius: 12px;
+  }
+  :root[data-paleta="aero"] .ventana-minimizar {
+    width: 30px;
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 6px;
+    background: linear-gradient(rgba(255, 255, 255, .7), rgba(120, 200, 255, .5) 50%, rgba(30, 130, 220, .6));
+    box-shadow: 0 0 0 1px rgba(0, 50, 110, .6);
+  }
+  :root[data-paleta="aero"] .ventana-minimizar::before {
+    background: #04213f;
+    box-shadow: 0 0 3px #fff;
+  }
+  :root[data-paleta="aero"] .ventana.minimizada .ventana-minimizar::before {
+    border-color: #04213f;
+    background: none;
+  }
+
+  /* Pradera: Luna de XP. Marco azul grueso, esquinas de arriba bien redondas y título en negrita con sombra */
+  :root[data-paleta="xp"] .ventana {
+    border-radius: 9px 9px 0 0;
+    padding: 0 4px 4px;
+    background: linear-gradient(90deg, #0831d9, #166aee 4%, #0a4ee0 50%, #166aee 96%, #0831d9);
+    box-shadow: inset 0 0 0 1px #001ea0, 7px 7px 0 rgba(0, 0, 0, .55);
+  }
+  :root[data-paleta="xp"] .ventana-barra {
+    min-height: 32px;
+    margin: 0 -4px;
+    padding: 4px 5px 3px 10px;
+    border-radius: 9px 9px 0 0;
+    background: linear-gradient(#3a8cff 0%, #0f63f2 8%, #0a58e6 40%, #0350d8 85%, #0638a8 100%);
+    box-shadow: inset 0 1px 0 #8cc1ff, inset 1px 0 0 #2d79f5, inset -1px 0 0 #0638a8;
+    font: 700 17px/1.2 "Trebuchet MS", Tahoma, sans-serif;
+    letter-spacing: 0;
+    text-shadow: 1px 1px 0 #0a1f6b;
+  }
+  :root[data-paleta="xp"] .ventana-barra::after {
+    content: none;
+  }
+  :root[data-paleta="xp"] .ventana-cuerpo {
+    border: 1px solid #001ea0;
+  }
+  :root[data-paleta="xp"] .ventana-minimizar {
+    width: 22px;
+    height: 22px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: radial-gradient(circle at 30% 25%, #9cc7ff, #3a85ff 45%, #1453d8);
+    box-shadow: none;
+  }
+  :root[data-paleta="xp"] .ventana-minimizar::before {
+    width: 8px;
+    height: 3px;
+    box-shadow: none;
+  }
+
+  /* Reactor: terminal de fósforo. Marco de doble línea verde, esquinas rectas, título en negro con [ ] y brillo */
+  :root[data-paleta="acido"] .ventana {
+    border-radius: 0;
+    padding: 4px;
+    background: #050805;
+    box-shadow: inset 0 0 0 1px #b4f01a, inset 0 0 0 3px #050805, inset 0 0 0 4px #5f9400, 0 0 18px rgba(180, 240, 26, .25), 6px 6px 0 rgba(0, 0, 0, .6);
+  }
+  :root[data-paleta="acido"] .ventana-barra {
+    margin: 0 0 4px;
+    min-height: 30px;
+    padding: 3px 4px 3px 10px;
+    border-radius: 0;
+    background: #b4f01a;
+    box-shadow: none;
+    color: #050805;
+    text-shadow: none;
+  }
+  :root[data-paleta="acido"] .ventana-barra span::before {
+    content: "> ";
+  }
+  :root[data-paleta="acido"] .ventana-barra::after {
+    content: none;
+  }
+  :root[data-paleta="acido"] .ventana-cuerpo {
+    border: 1px dashed #5f9400;
+    background: #050805;
+  }
+  :root[data-paleta="acido"] .ventana.minimizada .ventana-barra {
+    margin-bottom: 0;
+  }
+  :root[data-paleta="acido"] .ventana-minimizar {
+    width: auto;
+    height: 22px;
+    padding: 0 4px;
+    place-items: center;
+    border: 0;
+    border-radius: 0;
+    background: #050805;
+    box-shadow: none;
+  }
+  :root[data-paleta="acido"] .ventana-minimizar::before,
+  :root[data-paleta="acido"] .ventana.minimizada .ventana-minimizar::before {
+    content: "[_]";
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #b4f01a;
+    font: 16px/1 var(--letra-sistema);
+  }
+  :root[data-paleta="acido"] .ventana.minimizada .ventana-minimizar::before {
+    content: "[+]";
   }
 
   /* Windows 2000: marco gris seco con relieve, esquinas rectas y barra azul que se aclara */
