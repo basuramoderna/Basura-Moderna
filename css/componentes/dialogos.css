@@ -187,7 +187,7 @@
     background: #f1f0e9;
     image-rendering: pixelated;
     touch-action: none;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .sin-senal p {
     margin: 0;

@@ -1,8 +1,18 @@
-# BASURAMODERNA.CL VERSIÓN 9.1
+# BASURAMODERNA.CL VERSIÓN 9.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.2
+
+- **Cursores nuevos:** todo el mouse se redibujó en pixel art de verdad, un pixel del dibujo por pixel de la pantalla (antes cada pixel era un bloque de 2 × 2). La mano rockera sigue siendo el puntero de los enlaces, ahora con puño rojo, y hay cursor propio para texto, espera, prohibido, lupa (ampliar y achicar) y mira. Los dibuja `herramientas/cursores.py`.
+- **Propiedades de pantalla:** un clic en «BM//OS», en la barra de arriba, abre `propiedades_de_pantalla.exe` para elegir el mouse (Basura, Cromo o Ácido) y la paleta de la interfaz (Basura, Frutiger Aero, Mate, Windows 2000 o Windows XP), con botón Restablecer. La paleta cambia el rojo de ventanas, botones y barras; los afiches y dibujos no cambian. La elección queda solo en ese navegador.
+- **Medallas nuevas dibujadas:** FOMO, UN VERDADERO BASURA, LO VI ANTES DE QUE LO BORRARAN y PI-RATA ya tienen su dibujo y su silueta bloqueada.
+- **Medallas ampliables:** al hacer clic en cualquier medalla del panel de logros, la página se oscurece y la medalla crece suavemente desde su lugar, con el crédito «Diseño de logos por Vicente "Vroppet" Bravo» abajo. Un clic en cualquier parte (o Escape) la devuelve. En celular, la ficha del logro ya no tapa la medalla al tocarla.
+- **La rata de colores:** la rata del banner del inicio recorre 30 colores distintos a saturación máxima, saltando por el círculo cromático para que cada cambio sea notorio. Solo cambia el relleno; los negros y blancos del dibujo quedan intactos.
+- **Memory card:** el nombre de la partida y los botones Guardar, Cargar y Formatear se alinean a la derecha.
+- **Barra «Ir a:»:** el rótulo queda pegado a la izquierda de los botones de las secciones, para que no parezca otro buscador.
 
 ### Versión 9.1
 

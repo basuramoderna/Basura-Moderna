@@ -104,11 +104,11 @@
     font: 400 16px/1 var(--letra-sistema);
     text-decoration: none;
     white-space: nowrap;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 2px 2px 0 var(--rojo);
   }
   .boton-sistema:is(:hover, :focus-visible) {
-    background: linear-gradient(#ff8a80, #e02a22 55%, var(--rojo-profundo));
+    background: linear-gradient(var(--rojo-brillo), var(--rojo-medio) 55%, var(--rojo-profundo));
   }
   .boton-sistema:active {
     transform: translate(1px, 1px);
@@ -128,7 +128,7 @@
 
   /* ---- Deshabilitado ---- */
   .boton.deshabilitado {
-    cursor: not-allowed;
+    cursor: var(--cursor-prohibido);
     opacity: .55;
     filter: grayscale(.6);
   }
@@ -164,7 +164,7 @@
     padding: 0;
     border: 0;
     background: none;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   /* Sonido, movimiento y [[GAMER]]: dibujados en 88 × 31 como los demás (9.1) */
   .botones-88 svg {
@@ -228,7 +228,7 @@
     font: 700 .82rem var(--mono);
     letter-spacing: .04em;
     text-transform: uppercase;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .boton-ciudad .codigo-ciudad {
     color: var(--ceniza);
@@ -252,7 +252,7 @@
 
   /* ---- Cartelera: la fila completa de una próxima fecha lleva a las entradas ---- */
   .ticket-clic {
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .ticket-clic:hover {
     outline: 2px solid var(--rojo);

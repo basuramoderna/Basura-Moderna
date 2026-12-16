@@ -158,7 +158,7 @@
     color: #fff;
   }
   .tele-boton.tele-youtube:is(:hover, :focus-visible) {
-    background: linear-gradient(#ff8a80, #e02a22);
+    background: linear-gradient(var(--rojo-brillo), var(--rojo-medio));
   }
   /* Warén XM: la tele con la pantalla trizada y unos píxeles muertos */
   .tele-rota .tele-mueble {
@@ -290,7 +290,7 @@
     display: grid;
     gap: 4px;
     padding: 12px 14px;
-    background: linear-gradient(rgba(200, 30, 23, .88), rgba(200, 30, 23, .88)), url("../../assets/decoracion/fotocopia-oscura.webp") center / 300px, var(--rojo-profundo);
+    background: linear-gradient(color-mix(in srgb, var(--rojo-profundo) 88%, transparent), color-mix(in srgb, var(--rojo-profundo) 88%, transparent)), url("../../assets/decoracion/fotocopia-oscura.webp") center / 300px, var(--rojo-profundo);
     color: #fff;
     border-bottom: 2px solid var(--hueso);
   }
@@ -331,7 +331,7 @@
     background: none;
     color: var(--hueso);
     text-align: left;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .tele-canal-numero {
     grid-row: span 2;
@@ -516,7 +516,7 @@
     padding: 0;
     background: #000;
     display: block;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .tema-play img {
     transition: filter .15s;

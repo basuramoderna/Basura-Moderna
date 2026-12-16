@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Temas de BM//OS (9.2): clic en «BM//OS» abre propiedades_de_pantalla.exe.
+   La paleta solo cambia el rojo de la interfaz (ventanas, botones, barras);
+   los afiches, el logo y los dibujos siguen siendo los de siempre.
+   La elección vive solo en el navegador (localStorage «bm-tema») y se aplica
+   antes de pintar, desde la cabeza de cada página (data-paleta y data-cursor).
+   ========================================================================== */
+@layer sitio {
+  /* ---- Paletas ---- */
+  :root[data-paleta="aero"] {
+    --rojo: #2fb4ff;
+    --rojo-profundo: #0a84d6;
+    --rojo-sombra: #03396b;
+    --rojo-luz: #d4f4ff;
+    --rojo-brillo: #8fdcff;
+    --rojo-claro: #5cc8ff;
+    --rojo-medio: #1a9cf0;
+    --rojo-oscuro: #0664a8;
+  }
+  :root[data-paleta="mate"] {
+    --rojo: #a3a099;
+    --rojo-profundo: #242424;
+    --rojo-sombra: #050505;
+    --rojo-luz: #4a4a48;
+    --rojo-brillo: #5a5a57;
+    --rojo-claro: #3c3c3a;
+    --rojo-medio: #2c2c2b;
+    --rojo-oscuro: #191919;
+  }
+  :root[data-paleta="w2k"] {
+    --rojo: #5b8fd0;
+    --rojo-profundo: #0a246a;
+    --rojo-sombra: #04102e;
+    --rojo-luz: #a6caf0;
+    --rojo-brillo: #7fa8d8;
+    --rojo-claro: #3a6ea5;
+    --rojo-medio: #1d4a8a;
+    --rojo-oscuro: #0a246a;
+  }
+  :root[data-paleta="xp"] {
+    --rojo: #4a8bff;
+    --rojo-profundo: #0831d9;
+    --rojo-sombra: #001a7a;
+    --rojo-luz: #b9d6ff;
+    --rojo-brillo: #6aa5ff;
+    --rojo-claro: #3d8bff;
+    --rojo-medio: #0a5ef0;
+    --rojo-oscuro: #0636b8;
+  }
+
+  /* Mate: sin vidrio ni brillos, todo plano */
+  :root[data-paleta="mate"] .ventana-barra {
+    background: linear-gradient(#2e2e2d, #1f1f1e);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    text-shadow: none;
+  }
+  :root[data-paleta="mate"] .ventana-barra::after {
+    content: none;
+  }
+  :root[data-paleta="mate"] .ventana-minimizar {
+    border-color: #6b6964;
+    background: #2a2a29;
+  }
+
+  /* Windows 2000: marco gris seco con relieve, esquinas rectas y barra azul que se aclara */
+  :root[data-paleta="w2k"] .ventana {
+    border-radius: 0;
+    padding: 0 3px 3px;
+    background: #d4d0c8;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, inset 2px 2px 0 #dfdfdf, inset -2px -2px 0 #808080, 7px 7px 0 rgba(0, 0, 0, .55);
+  }
+  :root[data-paleta="w2k"] .ventana-barra {
+    margin: 3px 0 0;
+    min-height: 28px;
+    border-radius: 0;
+    background: linear-gradient(90deg, #0a246a, #a6caf0);
+    box-shadow: none;
+    text-shadow: none;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  :root[data-paleta="w2k"] .ventana-barra::after {
+    content: none;
+  }
+  :root[data-paleta="w2k"] .ventana-cuerpo {
+    border: 1px solid;
+    border-color: #808080 #fff #fff #808080;
+  }
+  :root[data-paleta="w2k"] .ventana-minimizar {
+    width: 20px;
+    height: 18px;
+    padding-bottom: 3px;
+    border: 0;
+    border-radius: 0;
+    background: #d4d0c8;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, inset -2px -2px 0 #808080;
+  }
+  :root[data-paleta="w2k"] .ventana-minimizar::before {
+    width: 7px;
+    height: 2px;
+    background: #000;
+    box-shadow: none;
+  }
+  :root[data-paleta="w2k"] .ventana.minimizada .ventana-minimizar::before {
+    width: 8px;
+    height: 7px;
+    background: none;
+    border: 1px solid #000;
+    border-top-width: 2px;
+  }
+
+  /* ---- El botón BM//OS de la barra de sistema ---- */
+  button.barra-sistema-os {
+    font: 16px/1 var(--letra-sistema);
+  }
+  button.barra-sistema-os:is(:hover, :focus-visible) {
+    background: var(--acido);
+    color: var(--tinta-fotocopia);
+    outline: none;
+  }
+
+  /* ---- propiedades_de_pantalla.exe ---- */
+  .dialogo-tema {
+    position: fixed;  /* .ventana la deja en relative: el diálogo modal tiene que flotar */
+    inset: 0;
+    width: min(560px, calc(100vw - 24px));
+    height: fit-content;
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    overflow: auto;
+    color: var(--hueso);
+  }
+  .dialogo-tema::backdrop {
+    background: rgba(0, 0, 0, .6);
+  }
+  .dialogo-tema .ventana-cuerpo {
+    display: grid;
+    gap: 18px;
+    padding: 18px 18px 16px;
+  }
+  .dialogo-tema fieldset {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .dialogo-tema legend {
+    margin-bottom: 10px;
+    padding: 0;
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
+  }
+  .tema-opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .tema-opcion {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #3a3a37;
+    background: #151515;
+    font: 16px/1.2 var(--letra-sistema);
+  }
+  .tema-opcion input {
+    position: absolute;
+    opacity: 0;
+  }
+  .tema-opcion:has(input:checked) {
+    border-color: var(--acido);
+    box-shadow: inset 0 0 0 1px var(--acido);
+  }
+  .tema-opcion:has(input:focus-visible) {
+    outline: 2px solid var(--acido);
+    outline-offset: 2px;
+  }
+  .tema-opcion small {
+    color: var(--ceniza);
+    font: .78rem/1.3 var(--texto);
+  }
+  /* Muestra de los cursores: a doble tamaño para verlos, sin suavizar */
+  .tema-cursores {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    height: 46px;
+    padding: 6px 8px;
+    background: #d9d6cc;
+  }
+  .tema-cursores img {
+    width: auto;
+    height: auto;
+    zoom: 1.5;
+    image-rendering: pixelated;
+  }
+  /* Muestra de la paleta: una barrita de ventana con su botón */
+  .tema-muestra {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 22px;
+    padding: 0 4px;
+    border-radius: 5px 5px 0 0;
+  }
+  .tema-muestra i {
+    width: 14px;
+    height: 12px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+  }
+  .tema-muestra[data-p="basura"] { background: linear-gradient(#ffb3aa, #ff6a5c 10%, #d8231b 55%, #a3150f); }
+  .tema-muestra[data-p="basura"] i { background: #ff6a5c; }
+  .tema-muestra[data-p="aero"] { background: linear-gradient(#d4f4ff, #5cc8ff 10%, #1a9cf0 55%, #0664a8); }
+  .tema-muestra[data-p="aero"] i { background: #5cc8ff; }
+  .tema-muestra[data-p="mate"] { background: linear-gradient(#2e2e2d, #1f1f1e); border: 1px solid #3a3a37; }
+  .tema-muestra[data-p="mate"] i { border-color: #6b6964; background: #2a2a29; }
+  .tema-muestra[data-p="w2k"] { border-radius: 0; background: linear-gradient(90deg, #0a246a, #a6caf0); box-shadow: 0 0 0 2px #d4d0c8; }
+  .tema-muestra[data-p="w2k"] i { border: 0; border-radius: 0; background: #d4d0c8; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040; }
+  .tema-muestra[data-p="xp"] { background: linear-gradient(#b9d6ff, #3d8bff 10%, #0a5ef0 55%, #0636b8); }
+  .tema-muestra[data-p="xp"] i { background: #3d8bff; }
+  .tema-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+}

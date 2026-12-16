@@ -236,7 +236,7 @@
     background: none;
     transform: translate(-50%, -50%) scaleX(-1);
     pointer-events: auto;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .estrella-contraria img {
     display: block;
@@ -249,7 +249,7 @@
   }
   /* BIPOLARIDAD: la rata del inicio cambia de color */
   .rata-tocable {
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   /* ÉSTER EX: huevos de cromo escondidos */
   .huevo-cromo {
@@ -260,7 +260,7 @@
     padding: 0;
     border: 0;
     background: none;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
     opacity: .78;
     transform: rotate(var(--giro, 0deg));
     transition: transform .15s, opacity .15s;
@@ -291,7 +291,7 @@
     padding: 0;
     border: 0;
     background: none;
-    cursor: crosshair;
+    cursor: var(--cursor-mira);
   }
   .ratita svg {
     display: block;
@@ -306,7 +306,7 @@
   }
   .ratita.aplastada {
     animation: none;
-    cursor: default;
+    cursor: var(--cursor-flecha);
   }
   .ratita.aplastada svg {
     transform: scaleY(.25) scaleX(1.25);

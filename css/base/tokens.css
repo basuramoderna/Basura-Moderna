@@ -19,6 +19,12 @@
     --rojo: #ff372f;
     --rojo-profundo: #c81e17;     /* ventanas XP y fondos con texto blanco */
     --rojo-sombra: #5a0d0a;       /* bordes y sombras de lo rojo */
+    /* Escala de la barra de las ventanas y los botones de vidrio (la cambian los temas de BM//OS) */
+    --rojo-luz: #ffb3aa;
+    --rojo-brillo: #ff8a80;
+    --rojo-claro: #ff6a5c;
+    --rojo-medio: #e02a22;
+    --rojo-oscuro: #a3150f;
 
     /* Borde de las medallas según su nivel (ver js/logros.js). No se nombra en el sitio. */
     --nivel-1: #35e05a;

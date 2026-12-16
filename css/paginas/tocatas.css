@@ -283,7 +283,7 @@
   .mapa-circuito {
     height: clamp(380px, 60vh, 620px);
     background: #6f6d68;
-    cursor: crosshair;
+    cursor: var(--cursor-mira);
   }
   .mapa-circuito.sin-mapa {
     display: grid;
@@ -356,7 +356,7 @@
     font: 400 16px/1 var(--letra-sistema);
     letter-spacing: .04em;
     box-shadow: -3px 0 0 var(--cian), 3px 0 0 var(--magenta), 4px 5px 0 var(--negro-profundo);
-    cursor: pointer;
+    cursor: var(--cursor-mano);
     transition: background .12s, transform .12s;
     white-space: nowrap;
   }

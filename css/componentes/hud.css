@@ -348,7 +348,7 @@
   /* OBEDIENCIA: la alerta que pide un clic */
   .hud-alerta.pidiendo {
     pointer-events: auto;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .hud-alerta.pidiendo:hover {
     background: var(--acido);

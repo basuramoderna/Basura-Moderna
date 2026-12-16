@@ -48,10 +48,10 @@
     { id: "ojo", nivel: 1, imagen: true, nombre: "LA IA NUNCA PODRÁ", como: "Abre un afiche en tamaño completo.", texto: "Pirateen todo lo de Adobe.", pista: "Aprecia el arte en tamaño completo.", forma: "ojo", color: "magenta", icono: "IA" },
     { id: "detective", nivel: 1, imagen: true, nombre: "FAN REAL", como: "Busca una banda en el archivo.", texto: "Y de antes de que fueran famosos.", pista: "Revisa si tus amigos nos han apañado.", forma: "lupa", color: "cian", icono: "?!" },
     { id: "primera", nivel: 2, nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente nos pusimos nombre.", pista: "Todo empezó en noviembre de 2022.", forma: "estrella5", color: "cromo", icono: "22" },
-    { id: "fomo", nivel: 1, nombre: "FOMO", como: "Revisa las tocatas pasadas.", texto: "La pasamos bien en esa.", pista: "Revisa las que ya fueron.", forma: "circulo", color: "magenta", icono: "<<" },
-    { id: "entrada", nivel: 1, nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", pista: "¡Nos vemos allá!", forma: "ticket", color: "rojo", icono: "$" },
-    { id: "sintonizadx", nivel: 2, nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales salen caro.", pista: "Ey, esa señal no debería estar ahí.", forma: "casete", color: "acido", icono: "FM" },
-    { id: "pirata", nivel: 1, nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", pista: "Contenido original de dudosa calidad.", forma: "pantalla", color: "rojo", icono: "XM" },
+    { id: "fomo", nivel: 1, imagen: true, nombre: "FOMO", como: "Revisa las tocatas pasadas.", texto: "La pasamos bien en esa.", pista: "Revisa las que ya fueron.", forma: "circulo", color: "magenta", icono: "<<" },
+    { id: "entrada", nivel: 1, imagen: true, nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", pista: "¡Nos vemos allá!", forma: "ticket", color: "rojo", icono: "$" },
+    { id: "sintonizadx", nivel: 2, imagen: true, nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales salen caro.", pista: "Ey, esa señal no debería estar ahí.", forma: "casete", color: "acido", icono: "FM" },
+    { id: "pirata", nivel: 1, imagen: true, nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", pista: "Contenido original de dudosa calidad.", forma: "pantalla", color: "rojo", icono: "XM" },
     { id: "escenero", nivel: 2, nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de buen gusto.", pista: "Muchos meses de trabajo en solo 3 clics.", forma: "pantalla", color: "magenta", icono: "x3" },
     { id: "sigilo", nivel: 1, nombre: "CÁLLATE", como: "Silencia el sitio.", texto: "Perdón.", pista: "¿No te gustan los soniditos?", forma: "parlante", color: "cromo", icono: "♪" },
     { id: "roguelike", nivel: 2, nombre: "ROGUELIKE", como: "Llega a la página de inicio de tres formas distintas.", texto: "Redundante pero funcional.", pista: "Al inicio se llega por más de un camino.", forma: "puerta", color: "oro", icono: "x3" },
@@ -380,6 +380,7 @@
       const hecho = estado.logros[logro.id];
       if (secreto(logro) && !hecho) return;
       const item = nodo("li", "logro nivel-" + logro.nivel + (hecho ? " hecho" : ""));
+      item.dataset.logro = logro.id;
       const boton = nodo("button", "logro-medalla");
       boton.type = "button";
       const info = nodo("div", "logro-info");
@@ -407,6 +408,66 @@
       lista.append(item);
     });
   }
+
+  // 9.2: clic en una medalla del panel → la página se oscurece y la medalla crece desde su lugar,
+  // con el crédito del dibujante abajo. Un clic en cualquier parte (o Escape) la devuelve.
+  // La medalla de platino ampliada sigue contando clics para ALQUIMIA RATÓNICA.
+  function ampliarMedalla(boton) {
+    if (document.querySelector(".medalla-ampliada")) return;
+    const item = boton.closest(".logro");
+    const origen = boton.querySelector("svg, img");
+    if (!item || !origen) return;
+    const nivel = [...item.classList].find(c => c.startsWith("nivel-"));
+    const capa = nodo("div", "medalla-ampliada");
+    capa.setAttribute("role", "dialog");
+    capa.setAttribute("aria-modal", "true");
+    capa.setAttribute("aria-label", (boton.getAttribute("aria-label") || "Logro") + ". Toca en cualquier parte para cerrar.");
+    capa.tabIndex = -1;
+    const figura = nodo("figure", "medalla-grande logro " + nivel + (item.classList.contains("hecho") ? " hecho" : ""));
+    const dibujo = nodo("div", "medalla-grande-dibujo");
+    dibujo.innerHTML = origen.outerHTML.replace(/id="(g[^"]+)"/, 'id="$1-grande"').replace(/url\(#(g[^)]+)\)/, "url(#$1-grande)");
+    const credito = nodo("figcaption", "medalla-credito", "Diseño de logos por Vicente \u201cVroppet\u201d Bravo");
+    figura.append(dibujo, credito);
+    capa.append(figura);
+    document.body.append(capa);
+    // FLIP: arranca con el tamaño y la posición de la medalla chica y crece hasta el centro.
+    const chica = origen.getBoundingClientRect(), grande = dibujo.getBoundingClientRect();
+    const desde = `translate(${chica.left + chica.width / 2 - (grande.left + grande.width / 2)}px, ${chica.top + chica.height / 2 - (grande.top + grande.height / 2)}px) scale(${chica.width / grande.width})`;
+    dibujo.style.transition = "none";  // sin esto, el salto a la posición chica también se animaría
+    dibujo.style.transform = desde;
+    void dibujo.offsetWidth;
+    dibujo.style.transition = "";
+    requestAnimationFrame(() => requestAnimationFrame(() => { capa.classList.add("abierta"); dibujo.style.transform = ""; }));
+    capa.focus({ preventScroll: true });
+    const esPlatino = item.dataset.logro === "platino" && item.classList.contains("hecho");
+    let cerrando = false;
+    const cerrar = () => {
+      if (cerrando) return;
+      cerrando = true;
+      document.removeEventListener("keydown", tecla, true);
+      capa.classList.remove("abierta");
+      dibujo.style.transform = desde;
+      const fin = () => { capa.remove(); boton.focus({ preventScroll: true }); };
+      if (quieto.matches || document.documentElement.classList.contains("quieto")) fin();
+      else { dibujo.addEventListener("transitionend", fin, { once: true }); setTimeout(fin, 500); }
+    };
+    const tecla = e => { if (e.key === "Escape" || e.key === "Enter" || e.key === " " || e.key === "Tab") { e.preventDefault(); cerrar(); } };
+    document.addEventListener("keydown", tecla, true);
+    capa.addEventListener("click", e => {
+      if (esPlatino && dibujo.contains(e.target)) {
+        estado.clicsPlatino = (estado.clicsPlatino || 0) + 1;
+        guardar();
+        dibujo.classList.remove("latido"); void dibujo.offsetWidth; dibujo.classList.add("latido");
+        if (estado.clicsPlatino >= 66) desbloquear("secreto9");
+        return;
+      }
+      cerrar();
+    });
+  }
+  document.addEventListener("click", e => {
+    const boton = e.target.closest?.("#lista-logros .logro-medalla");
+    if (boton) ampliarMedalla(boton);
+  });
 
   // Torres de memoria: una torre por sección, que crece con cada visita. No se explica.
   const TORRES = [["inicio", "#ff372f"], ["tocatas", "#c6ff1a"], ["fichas", "#9aa6b4"], ["artistas", "#2ff3ff"], ["editorial", "#ff2fd0"], ["radio", "#f5b821"]];
@@ -712,14 +773,32 @@
   }, 1200);
 
   // LA RATA ES UN REPTIL: la rata del inicio cambia de color con cada clic.
+  // 9.2: recorre 30 colores a saturación máxima. El relleno del dibujo es rojo puro y el resto es
+  // gris, así que un feColorMatrix cambia solo el rojo por el color nuevo (negros y blancos quedan igual).
+  // Cada clic salta 132° en el círculo cromático: nunca pasa de un verde a otro verde parecido.
   const rata = document.querySelector(".raton-portada > img:first-child");
   if (rata) {
-    let giro = 0;
+    const SVG = "http://www.w3.org/2000/svg";
+    const lienzo = document.createElementNS(SVG, "svg");
+    lienzo.setAttribute("aria-hidden", "true");
+    lienzo.setAttribute("width", "0");
+    lienzo.setAttribute("height", "0");
+    lienzo.style.position = "absolute";
+    lienzo.innerHTML = '<filter id="tinte-rata" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>';
+    document.body.append(lienzo);
+    const matriz = lienzo.querySelector("feColorMatrix");
+    // Tono h (0–359) a RGB con saturación 100 % y luz 50 %: colores puros.
+    const puro = h => [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return .5 - .5 * Math.max(-1, Math.min(k - 3, 9 - k, 1)); });
+    const COLORES_RATA = Array.from({ length: 30 }, (_, i) => puro((i * 132) % 360));  // 11 pasos de 12°: recorre los 30 sin repetir
+    let vuelta = 0;
     rata.classList.add("rata-tocable");
     rata.addEventListener("click", () => {
-      giro = (giro + 40 + Math.floor(Math.random() * 100)) % 360;
-      rata.parentElement.style.filter = `hue-rotate(${giro}deg) saturate(1.4)`;  // en el contenedor: la imagen ya anima su propio filtro
-      sonar([300 + giro, 500 + giro], "triangle", .05);
+      vuelta = (vuelta + 1) % COLORES_RATA.length;
+      const [r, g, b] = COLORES_RATA[vuelta];
+      // Salida = gris de entrada (canal G) + (R − G) × color: el rojo puro pasa a ser el color, los grises no cambian.
+      matriz.setAttribute("values", `${r} ${1 - r} 0 0 0  ${g} ${1 - g} 0 0 0  ${b} ${1 - b} 0 0 0  0 0 0 1 0`);
+      rata.parentElement.style.filter = vuelta ? "url(#tinte-rata)" : "";  // en el contenedor: la imagen ya anima su propio filtro
+      sonar([300 + vuelta * 12, 500 + vuelta * 12], "triangle", .05);
       estado.colores = (estado.colores || 0) + 1;
       guardar();
       if (estado.colores >= 20) desbloquear("bipolaridad");

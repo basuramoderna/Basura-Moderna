@@ -281,7 +281,7 @@
     background: #141413;
   }
   .escrito summary {
-    cursor: pointer;
+    cursor: var(--cursor-mano);
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
@@ -330,7 +330,7 @@
   .ranura-cara {
     position: relative;
     display: block;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .vista-cara {
     display: flex;
@@ -375,7 +375,7 @@
     background: transparent;
     color: var(--ceniza);
     font: .72rem var(--mono);
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .taller-mandos {
     display: flex;

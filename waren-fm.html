@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="9.1">
+<html lang="es-CL" data-version="9.2">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -37,19 +37,23 @@
           var recarga = nav && nav.type === "reload";
           var deFuera = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
           if (!quieto && (recarga || deFuera)) raiz.classList.add("arrancando");
+          // Tema elegido en BM//OS (paleta y juego de mouse): solo en este navegador.
+          var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
+          if (tema && tema.paleta && tema.paleta !== "basura") raiz.setAttribute("data-paleta", tema.paleta);
+          if (tema && tema.cursor && tema.cursor !== "basura") raiz.setAttribute("data-cursor", tema.cursor);
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=9.1">
+    <link rel="stylesheet" href="css/sitio.css?v=9.2">
     <!-- /comun -->
     <!-- comun:scripts radio -->
-    <script src="js/datos.js?v=9.1" defer></script>
-    <script src="js/comun.js?v=9.1" defer></script>
-    <script src="js/radio.js?v=9.1" defer></script>
-    <script src="js/y2k.js?v=9.1" defer></script>
-    <script src="js/ps2.js?v=9.1" defer></script>
-    <script src="js/logros.js?v=9.1" defer></script>
-    <script src="js/juegos.js?v=9.1" defer></script>
+    <script src="js/datos.js?v=9.2" defer></script>
+    <script src="js/comun.js?v=9.2" defer></script>
+    <script src="js/radio.js?v=9.2" defer></script>
+    <script src="js/y2k.js?v=9.2" defer></script>
+    <script src="js/ps2.js?v=9.2" defer></script>
+    <script src="js/logros.js?v=9.2" defer></script>
+    <script src="js/juegos.js?v=9.2" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-radio">
