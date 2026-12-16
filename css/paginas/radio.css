@@ -688,25 +688,52 @@
     height: 200px;
     border: 0;
   }
-  /* Botón a la ficha de la banda (9.7), dentro del equipo y bajo los controles */
-  .disco-ficha.boton {
-    align-self: flex-start;
-    min-height: 30px;
-    padding: 5px 10px;
-    border-color: var(--tinta-fotocopia);
-    background: var(--tinta-fotocopia);
-    color: #f4efe6;
-    font-size: .8125rem;
-  }
-  .disco-ficha.boton:is(:hover, :focus-visible) {
-    background: var(--rojo);
-    color: var(--tinta-fotocopia);
-  }
-  /* Disco de dos bandas (9.9): una ficha por banda, lado a lado */
-  .disco-fichas {
+  /* Volumen (9.10), donde antes iba el botón de la ficha: VOL silencia, la perilla es la misma
+     para toda la rotación y la cifra va en el mismo visor que el tiempo */
+  .disco-volumen {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
+    align-items: center;
+    gap: 8px;
+  }
+  .disco-silenciar {
+    flex: none;
+    min-width: 44px;
+    min-height: 28px;
+    padding: 2px 6px;
+    border: 2px outset #f4efe6;
+    background: linear-gradient(#f4efe6, #c9c2b4);
+    color: var(--tinta-fotocopia);
+    font: 16px/1 var(--letra-sistema);
+  }
+  .disco-silenciar[aria-pressed="true"] {
+    border-style: inset;
+    background: linear-gradient(#bdb6a8, #e2dccf);
+    color: var(--rojo-profundo);
+    text-decoration: line-through;
+  }
+  .disco-nivel {
+    flex: 1;
+    min-width: 0;
+  }
+  .disco-cifra {
+    min-width: 4ch;
+    text-align: center;
+  }
+  .disco-volumen[hidden] {
+    display: none;
+  }
+  .disco-volumen[title] {
+    opacity: .45;
+  }
+  /* El nombre de quien tiene ficha lleva a ella (9.10) */
+  .disco-pantalla a.corchetes {
+    color: var(--acido);
+    text-decoration: underline dotted 1px;
+    text-underline-offset: 3px;
+  }
+  .disco-pantalla a.corchetes:is(:hover, :focus-visible) {
+    color: var(--tinta-fotocopia);
+    background: var(--acido);
   }
   .ventana-rotacion {
     margin-top: 48px;
@@ -787,9 +814,7 @@
     .cortes button {
       min-height: 44px;
     }
-    .disco-ficha.boton {
-      display: inline-flex;
-      align-items: center;
+    .disco-silenciar {
       min-height: 40px;
     }
   }

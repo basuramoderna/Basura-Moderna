@@ -1,8 +1,13 @@
-# BASURAMODERNA.CL VERSIÓN 9.9
+# BASURAMODERNA.CL VERSIÓN 9.10
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.10
+
+- **Nombres que llevan a la ficha:** en la rotación semanal, el nombre de la banda (o de cada banda, si son varias) lleva a su ficha. Los que no tienen ficha en el sitio, como muchas bandas invitadas, quedan como texto. Los que llevan a ficha se distinguen por un subrayado punteado.
+- **Volumen en vez del botón de ficha:** donde estaba «Ver ficha del artista» ahora hay un control de volumen: VOL silencia, la perilla sube y baja, y el visor muestra el nivel. Es uno solo para toda la rotación (moverlo en un disco mueve los demás) y se recuerda en ese navegador. Funciona con los discos que suenan desde YouTube; Spotify no deja cambiar el volumen desde la página, así que en esos discos queda apagado; en iPhone y iPad el control no aparece, porque ahí el volumen lo manejan solo los botones del teléfono.
 
 ### Versión 9.9
 

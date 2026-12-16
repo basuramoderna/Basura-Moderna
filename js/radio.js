@@ -398,6 +398,27 @@ function giroDeCd(cd) {
 // día dejan de sonar escondidos, se vuelve a mostrar en radio.css.)
 // 9.8: botones de casetera (play y pausa por separado, el que está apretado queda hundido),
 // barra de avance que se puede arrastrar y botones de las plataformas con pictogramas.
+// Volumen de la rotación (9.10): uno para todos los discos; se recuerda solo en este navegador
+const volumenRotacion = { nivel: 80, mudo: false, perillas: new Set(), controles: new Set() };
+try {
+  const guardado = JSON.parse(localStorage.getItem("bm-volumen-rotacion") || "null");
+  if (guardado && Number.isFinite(guardado.nivel)) Object.assign(volumenRotacion, { nivel: Math.min(100, Math.max(0, guardado.nivel)), mudo: !!guardado.mudo });
+} catch {}
+function pintarVolumen() {
+  const { nivel, mudo } = volumenRotacion;
+  for (const { perilla, silenciar, cifra } of volumenRotacion.perillas) {
+    perilla.value = nivel;
+    perilla.style.setProperty("--lleno", (mudo ? 0 : nivel) + "%");
+    silenciar.setAttribute("aria-pressed", String(mudo));
+    cifra.textContent = mudo ? "MUDO" : String(nivel).padStart(3, "0");
+  }
+}
+function fijarVolumen(nivel, mudo) {
+  Object.assign(volumenRotacion, { nivel, mudo });
+  pintarVolumen();
+  for (const control of volumenRotacion.controles) control.volumen();
+  try { localStorage.setItem("bm-volumen-rotacion", JSON.stringify({ nivel: volumenRotacion.nivel, mudo: volumenRotacion.mudo })); } catch {}
+}
 function discoDeRotacion(disco, artistas, eventos = {}) {
   const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
   const youtube = idDeYoutube(urlExterna(disco.youtube) || "");
@@ -422,12 +443,16 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
   // La pantalla negra: de dónde es (arriba, en color secundario), el tema y la banda, y los mandos.
   const pantalla = nodo("div", "disco-pantalla");
   if (disco.ciudad) pantalla.append(nodo("p", "meta", "Desde " + disco.ciudad));
-  // «de [[Banda]]» o «de [[A]] y [[B]]», con los corchetes a la vista; solo texto, sin enlaces
-  // (muchas bandas invitadas no tienen ficha: las fichas van en el botón de abajo)
+  // «de [[Banda]]» o «de [[A]] y [[B]]», con los corchetes a la vista (9.10): el nombre de quien tiene
+  // ficha en el sitio lleva a ella; las bandas invitadas sin ficha quedan como texto
+  const buscar = nombre => artistas.find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(nombre)));
   const autores = disco.artistas && disco.artistas.length ? disco.artistas : [disco.banda].filter(Boolean);
   const autoria = nodo("p", "rotacion-banda");
   autores.forEach((nombre, i) => {
-    autoria.append(i === 0 ? "de " : i === autores.length - 1 ? " y " : ", ", nodo("span", "corchetes", "[[" + nombre + "]]"));
+    const artista = buscar(nombre);
+    const marca = artista ? enlace("[[" + nombre + "]]", "artista.html?id=" + encodeURIComponent(artista.id), "corchetes") : nodo("span", "corchetes", "[[" + nombre + "]]");
+    if (artista) marca.title = "Ficha de " + artista.nombre;
+    autoria.append(i === 0 ? "de " : i === autores.length - 1 ? " y " : ", ", marca);
   });
   pantalla.append(nodo("h3", "", disco.tema), autoria);
   const mandos = nodo("div", "disco-mandos");
@@ -439,6 +464,29 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
   avance.setAttribute("aria-label", "Avance de " + titulo);
   const reloj = nodo("span", "disco-tiempo", "0:00 / --:--");
   progreso.append(avance, reloj);
+  // Volumen (9.10), donde antes iba «Ver ficha del artista». Es uno solo para toda la rotación:
+  // moverlo en un disco mueve los demás. YouTube lo obedece; el control remoto de Spotify no tiene
+  // volumen, así que en los discos que suenan desde Spotify queda apagado.
+  const volumen = nodo("div", "disco-volumen");
+  const silenciar = nodo("button", "disco-silenciar", "VOL");
+  silenciar.type = "button";
+  silenciar.setAttribute("aria-pressed", "false");
+  silenciar.setAttribute("aria-label", "Silenciar la rotación");
+  const perilla = Object.assign(nodo("input", "disco-nivel"), { type: "range", min: 0, max: 100, step: 1, value: volumenRotacion.nivel });
+  perilla.setAttribute("aria-label", "Volumen de la rotación");
+  const cifra = nodo("span", "disco-tiempo disco-cifra");
+  volumen.append(silenciar, perilla, cifra);
+  // En iPhone y iPad el volumen lo mandan solo los botones del teléfono (Safari no deja que una
+  // página lo cambie), así que ahí el control no aparece
+  if (esIOS) volumen.hidden = true;
+  else if (!conYoutube) {
+    perilla.disabled = silenciar.disabled = true;
+    volumen.title = "Spotify no deja cambiar el volumen desde aquí: usa el del equipo";
+  }
+  volumenRotacion.perillas.add({ perilla, silenciar, cifra });
+  pintarVolumen();
+  perilla.addEventListener("input", () => fijarVolumen(Number(perilla.value), false));
+  silenciar.addEventListener("click", () => fijarVolumen(volumenRotacion.nivel, !volumenRotacion.mudo));
   if (suena) {
     const play = nodo("button", "tecla-casetera tecla-play");
     const pausa = nodo("button", "tecla-casetera tecla-pausa");
@@ -476,8 +524,10 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
       disco, portada, segundo: 0, duracion: 0,
       reproducir: () => play.click(),
       pausar: () => { if (!cargado) return; if (conYoutube) mandar("pauseVideo"); else spot?.pause(); poner("pausado"); },
-      saltar: segundo => { if (!cargado) return; if (conYoutube) mandar("seekTo", [segundo, true]); else spot?.seek(segundo); }
+      saltar: segundo => { if (!cargado) return; if (conYoutube) mandar("seekTo", [segundo, true]); else spot?.seek(segundo); },
+      volumen: () => { if (!cargado || !conYoutube) return; mandar("setVolume", [volumenRotacion.mudo ? 0 : volumenRotacion.nivel]); }
     };
+    volumenRotacion.controles.add(control);
     ficha.control = control;
     // Terminó el tema: las teclas se levantan y la rotación pasa al siguiente disco
     const terminar = () => { poner("parado"); eventos.alTerminar?.(control); };
@@ -490,12 +540,15 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
         marco.allow = "autoplay; encrypted-media";
         marco.src = "https://www.youtube-nocookie.com/embed/" + youtube + "?autoplay=1&controls=0&disablekb=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
         // YouTube cuenta cómo va: estado, segundo actual y duración
-        marco.addEventListener("load", () => marco.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
+        marco.addEventListener("load", () => {
+          marco.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
+          control.volumen();
+        });
         addEventListener("message", e => {
           if (e.source !== marco.contentWindow) return;
           try {
             const info = JSON.parse(e.data).info || {};
-            if (info.playerState === 1) poner("sonando");
+            if (info.playerState === 1) { if (!control.conVolumen) { control.conVolumen = true; control.volumen(); } poner("sonando"); }
             else if (info.playerState === 2) poner("pausado");
             else if (info.playerState === 0 && ficha.classList.contains("girando")) terminar();
             if (typeof info.currentTime === "number" || typeof info.duration === "number") mostrarTiempo(info.currentTime ?? 0, info.duration ?? 0);
@@ -561,19 +614,9 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
     }
     mandos.append(plataformas);
   }
-  // Un disco puede ser de varias bandas («[[A]] y [[B]]» en la planilla): una ficha por cada una
-  const buscar = nombre => artistas.find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(nombre)));
-  const nombres = disco.artistas && disco.artistas.length ? disco.artistas : [disco.banda].filter(Boolean);
-  const encontrados = nombres.map(buscar).filter((a, i, todos) => a && todos.indexOf(a) === i);
   const equipo = nodo("div", "disco-equipo");
   equipo.append(pantalla, progreso);
-  const fichasDeArtistas = encontrados.map(a => enlace(nombres.length > 1 ? "Ficha de " + a.nombre : "Ver ficha del artista",
-    "artista.html?id=" + encodeURIComponent(a.id), "boton boton-secundario disco-ficha"));
-  if (fichasDeArtistas.length > 1) {
-    const grupo = nodo("div", "disco-fichas");
-    grupo.append(...fichasDeArtistas);
-    equipo.append(grupo);
-  } else equipo.append(...fichasDeArtistas);
+  if (suena) equipo.append(volumen);
   const plato = nodo("div", "tocadiscos");
   plato.append(equipo, cd);
   ficha.append(plato, reproductor);
