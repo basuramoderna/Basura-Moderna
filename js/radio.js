@@ -92,9 +92,15 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
   iniciarTransmisiones(radio.transmisiones || []);
   // Warén XM siempre tiene un canal de pura estática, al final del dial.
   const estatica = { estatica: true, titulo: radio.estatica?.titulo || "Estática de protesta", texto: radio.estatica?.texto || "" };
-  iniciarVideos(document.getElementById("xm"), [...(radio.xm || []), estatica], { marca: "WARÉN XM", guia: false, rota: true });
+  const xm = document.getElementById("xm");
+  if (radio.xmProximamente) {
+    // Mientras no abre: la tele queda en estática fija y la cruzan las cintas (9.6)
+    iniciarVideos(xm, [{ ...estatica, titulo: "", texto: "" }], { marca: "WARÉN XM", guia: false, rota: true });
+    xm?.classList.add("xm-proximamente");
+    clausurar(xm);
+  } else iniciarVideos(xm, [...(radio.xm || []), estatica], { marca: "WARÉN XM", guia: false, rota: true });
   iniciarCodec(radio.codec || {}, datosRadio);
-  iniciarRotacion(radio.rotacion || [], tocatas);
+  iniciarRotacion(radio, tocatas);
   const videoteca = document.getElementById("videoteca");
   iniciarVideos(videoteca, radio.videos || [], { canal: radio.canal });
 }
@@ -176,10 +182,13 @@ function canalDeEstatica(canal) {
   const lienzo = nodo("canvas");
   lienzo.width = 320; lienzo.height = 180;
   lienzo.setAttribute("aria-hidden", "true");
-  const texto = nodo("p", "estatica-texto");
-  texto.append(nodo("strong", "", canal.titulo));
-  if (canal.texto) texto.append(nodo("span", "", canal.texto));
-  pantalla.append(lienzo, texto);
+  pantalla.append(lienzo);
+  if (canal.titulo || canal.texto) {
+    const texto = nodo("p", "estatica-texto");
+    if (canal.titulo) texto.append(nodo("strong", "", canal.titulo));
+    if (canal.texto) texto.append(nodo("span", "", canal.texto));
+    pantalla.append(texto);
+  }
   tarjeta.append(pantalla);
   const ctx = lienzo.getContext("2d", { alpha: false });
   const nieve = texturasDeRuido(5, 110, 60, 128).map(t => ctx.createPattern(t, "repeat"));
@@ -292,86 +301,157 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   guia.prepend(ahora);
 }
 
-// En rotación: la portada del tema es la imagen principal. Si hay video de YouTube,
-// la portada es un botón que carga el reproductor ahí mismo (YouTube no se carga si nadie lo pide).
-// Abajo van los enlaces a todas las plataformas donde está el tema.
-function enlacesDeTema(tema) {
-  const lista = (Array.isArray(tema.enlaces) ? tema.enlaces : [])
-    .filter(e => e && urlExterna(e.url))
-    .map(e => ({ plataforma: e.plataforma || "Escuchar", url: e.url }));
-  // Formato antiguo del panel: un solo enlace (url) o el perfil del artista.
-  if (!lista.length && urlExterna(tema.url)) lista.push({ plataforma: tema.plataforma || "Escuchar", url: tema.url });
-  if (!lista.length && urlExterna(tema.perfil)) lista.push({ plataforma: tema.plataforma || "Perfil", url: tema.perfil });
-  const yt = urlExterna(tema.youtube);
-  if (yt && !lista.some(e => idDeYoutube(e.url))) lista.push({ plataforma: "YouTube", url: yt });
-  return lista;
+// En rotación (9.6): la música de la semana, una semana por fila de la planilla («semanas»).
+// Cada disco es un vinilo con la portada impresa; al darle play gira y aparece el video de YouTube
+// chico al lado (YouTube pide que su reproductor se vea). Sin YouTube, suena el reproductor de Spotify.
+// Nada de eso se carga hasta que alguien aprieta play.
+const PLATAFORMAS_DISCO = [["spotify", "Spotify"], ["bandcamp", "Bandcamp"], ["youtube", "YouTube"]];
+function semanasDeRotacion(radio) {
+  if (Array.isArray(radio.semanas) && radio.semanas.length) return [...radio.semanas].sort((a, b) => a.semana - b.semana);
+  // Formato anterior a la 9.6: una sola lista de temas
+  const discos = (radio.rotacion || []).map(t => {
+    const de = nombre => (t.enlaces || []).find(e => (e.plataforma || "").toLowerCase() === nombre)?.url || "";
+    return { tema: t.tema, banda: t.banda, ciudad: t.ciudad, youtube: t.youtube, spotify: de("spotify"), bandcamp: de("bandcamp"), tocata: t.tocata };
+  });
+  return discos.length ? [{ semana: 1, discos }] : [];
 }
-function portadaDeTema(tema) {
-  const caja = nodo("div", "rotacion-portada");
-  const id = idDeYoutube(urlExterna(tema.youtube) || "");
-  const titulo = (tema.tema || "tema") + (tema.banda ? " de " + tema.banda : "");
-  // Sin portada propia, se usa la imagen del video de YouTube (así basta con pegar el link).
-  const valido = /^[\w-]{6,}$/.test(id);
-  const origen = tema.portada || (valido ? copiaLocal("yt:" + id, "https://i.ytimg.com/vi/" + id + "/hq720.jpg") : "");
-  const arte = origen ? imagen(origen, "Portada de " + titulo) : nodo("span", "portada-nota", "♪");
-  if (arte.tagName === "IMG") {
+// La semana al aire: si hay fecha de la semana 1, se cuenta sola de lunes a lunes; si no, la que diga el panel.
+function semanaAlAire(radio, total) {
+  const inicio = /^\d{4}-\d{2}-\d{2}$/.test(radio.rotacionInicio || "") ? radio.rotacionInicio : "";
+  const n = inicio ? Math.floor((new Date(hoyEnChile() + "T12:00") - new Date(inicio + "T12:00")) / 6048e5) + 1 : Number(radio.rotacionSemana) || 1;
+  return Math.min(Math.max(n, 1), total);
+}
+function idDeSpotify(url) {
+  const m = /open\.spotify\.com\/(?:intl-[\w-]+\/)?(track|album|playlist|episode)\/([A-Za-z0-9]+)/.exec(url || "");
+  return m ? m[1] + "/" + m[2] : "";
+}
+let discoSonando = null;  // solo un disco suena a la vez
+function discoDeRotacion(disco, tocatas) {
+  const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
+  const youtube = idDeYoutube(urlExterna(disco.youtube) || "");
+  const conYoutube = /^[\w-]{6,}$/.test(youtube);
+  const spotify = idDeSpotify(urlExterna(disco.spotify) || "");
+  const ficha = nodo("article", "disco-rotacion");
+  // Portada: la copia local que hace la construcción; si falta, la imagen del video de YouTube.
+  const clave = "disco:" + (urlExterna(disco.spotify) || urlExterna(disco.youtube) || urlExterna(disco.bandcamp) || "");
+  const portada = copiaLocal(clave, "") || (conYoutube ? copiaLocal("yt:" + youtube, "https://i.ytimg.com/vi/" + youtube + "/hqdefault.jpg") : "");
+  const plato = nodo("div", "tocadiscos");
+  const vinilo = nodo("div", "vinilo");
+  vinilo.setAttribute("aria-hidden", "true");
+  if (portada) {
+    const arte = imagen(portada, "");
     arte.loading = "lazy";
-    let intentos = 0;
-    arte.addEventListener("error", () => {
-      // La imagen grande de YouTube no siempre existe: se prueba la mediana antes de rendirse.
-      if (!tema.portada && valido && intentos++ === 0 && /ytimg/.test(arte.src)) { arte.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; return; }
-      // Si nada carga, queda la textura de fotocopia en vez de la imagen rota.
-      arte.remove(); caja.classList.add("portada-vacia");
-    });
-  } else caja.classList.add("portada-vacia");
-  if (!valido) {
-    caja.append(arte);
-    return caja;
-  }
-  const boton = nodo("button", "tema-play");
-  boton.type = "button";
-  boton.setAttribute("aria-label", "Reproducir " + titulo + " (carga YouTube)");
-  boton.append(arte, nodo("span", "video-play", "▶"));
-  boton.addEventListener("click", () => {
-    const marco = document.createElement("iframe");
-    marco.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-    marco.title = titulo + " en YouTube";
-    marco.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    marco.allowFullscreen = true;
-    caja.classList.add("sonando");
-    caja.replaceChildren(marco);
-  }, { once: true });
-  caja.append(boton);
-  return caja;
-}
-function iniciarRotacion(lista, tocatas) {
-  const caja = document.getElementById("rotaciones");
-  for (const tema of lista) {
-    if (!tema || !tema.tema) continue;
-    const ficha = nodo("article", "rotacion");
-    const detalle = nodo("div", "rotacion-texto");
-    if (tema.ciudad) detalle.append(nodo("p", "meta", "Desde " + tema.ciudad));
-    detalle.append(nodo("h3", "", tema.tema), nodo("p", "rotacion-banda", "de " + (tema.banda || "")));
-    const enlaces = enlacesDeTema(tema);
-    if (enlaces.length) {
-      const plataformas = nodo("ul", "plataformas");
-      plataformas.setAttribute("aria-label", "Escuchar " + tema.tema + " en");
-      for (const e of enlaces) {
-        const li = nodo("li");
-        li.append(externo(e.plataforma, e.url, "plataforma"));
-        plataformas.append(li);
+    arte.addEventListener("error", () => { arte.remove(); vinilo.classList.add("vinilo-liso"); });
+    vinilo.append(arte);
+  } else vinilo.classList.add("vinilo-liso");
+  vinilo.append(nodo("span", "vinilo-surcos"), nodo("span", "vinilo-hoyo"));
+  plato.append(vinilo);
+  const texto = nodo("div", "disco-texto");
+  if (disco.ciudad) texto.append(nodo("p", "meta", "Desde " + disco.ciudad));
+  texto.append(nodo("h3", "", disco.tema), nodo("p", "rotacion-banda", "de " + (disco.banda || "")));
+  const reproductor = nodo("div", "disco-video");
+  reproductor.hidden = true;
+  if (conYoutube || spotify) {
+    const play = nodo("button", "disco-play");
+    play.type = "button";
+    play.append(nodo("span", "disco-play-icono", "▶"));
+    play.setAttribute("aria-label", "Reproducir " + titulo + (conYoutube ? " (carga YouTube)" : " (carga Spotify)"));
+    let marco = null;
+    const mandar = orden => marco?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: orden, args: [] }), "*");
+    const girar = si => {
+      ficha.classList.toggle("girando", si);
+      play.firstChild.textContent = si ? "❚❚" : "▶";
+      play.setAttribute("aria-label", (si ? "Pausar " : "Reproducir ") + titulo);
+      if (si && discoSonando && discoSonando !== control) discoSonando.pausar();
+      if (si) discoSonando = control;
+    };
+    const control = { pausar: () => { if (conYoutube) mandar("pauseVideo"); girar(false); } };
+    play.addEventListener("click", () => {
+      if (!marco) {
+        marco = document.createElement("iframe");
+        marco.title = titulo + (conYoutube ? " en YouTube" : " en Spotify");
+        marco.allow = "autoplay; encrypted-media; picture-in-picture";
+        if (conYoutube) {
+          marco.src = "https://www.youtube-nocookie.com/embed/" + youtube + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+          // YouTube avisa cuando el video se pausa o termina: el disco se detiene con él
+          marco.addEventListener("load", () => marco.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
+          addEventListener("message", e => {
+            if (e.source !== marco.contentWindow) return;
+            try {
+              const dato = JSON.parse(e.data);
+              const estado = dato.info?.playerState;
+              if (estado === 1) girar(true);
+              else if (estado === 0 || estado === 2) girar(false);
+            } catch {}
+          });
+        } else {
+          marco.src = "https://open.spotify.com/embed/" + spotify + "?utm_source=generator";
+          reproductor.classList.add("disco-spotify");
+        }
+        reproductor.append(marco);
+        reproductor.hidden = false;
+        ficha.classList.add("con-video");
+        girar(true);
+        return;
       }
-      detalle.append(plataformas);
-    }
-    const tocata = tocatas.find(t => t.id === tema.tocata);
-    if (tocata) {
-      const acciones = nodo("div", "acciones");
-      acciones.append(enlace("Ver tocata", fichaURL(tocata.id), "enlace-linea"));
-      detalle.append(acciones);
-    }
-    ficha.append(portadaDeTema(tema), detalle);
-    caja.append(ficha);
+      const sonando = ficha.classList.contains("girando");
+      if (conYoutube) mandar(sonando ? "pauseVideo" : "playVideo");
+      girar(!sonando);
+    });
+    plato.append(play);
   }
+  const enlaces = PLATAFORMAS_DISCO.filter(([campo]) => urlExterna(disco[campo]));
+  if (enlaces.length) {
+    const plataformas = nodo("ul", "plataformas");
+    plataformas.setAttribute("aria-label", "Escuchar " + disco.tema + " en");
+    for (const [campo, nombre] of enlaces) {
+      const li = nodo("li");
+      li.append(externo(nombre, disco[campo], "plataforma"));
+      plataformas.append(li);
+    }
+    texto.append(plataformas);
+  }
+  const tocata = disco.tocata && tocatas.find(t => t.id === disco.tocata);
+  if (tocata) texto.append(enlace("Ver tocata", fichaURL(tocata.id), "enlace-linea"));
+  ficha.append(plato, texto, reproductor);
+  return ficha;
+}
+function iniciarRotacion(radio, tocatas) {
+  const caja = document.getElementById("rotaciones");
+  if (!caja) return;
+  const semanas = semanasDeRotacion(radio);
+  if (!semanas.length) { caja.append(nodo("p", "transmisiones-vacio", "La selección de la semana se anunciará aquí.")); return; }
+  // Se ven la semana al aire y las anteriores (las que vienen son sorpresa)
+  const alAire = semanaAlAire(radio, semanas.length);
+  const visibles = semanas.slice(0, alAire);
+  let actual = visibles.length - 1;
+  const cabeza = nodo("div", "semana-cabeza");
+  const anterior = nodo("button", "boton-sistema", "◀");
+  const siguiente = nodo("button", "boton-sistema", "▶");
+  anterior.type = siguiente.type = "button";
+  anterior.setAttribute("aria-label", "Semana anterior");
+  siguiente.setAttribute("aria-label", "Semana siguiente");
+  const rotulo = nodo("p", "semana-rotulo");
+  rotulo.setAttribute("aria-live", "polite");
+  cabeza.append(anterior, rotulo, siguiente);
+  const lista = nodo("div", "discos-rotacion");
+  function mostrar(i) {
+    actual = Math.min(Math.max(i, 0), visibles.length - 1);
+    discoSonando?.pausar();
+    discoSonando = null;
+    const semana = visibles[actual];
+    rotulo.replaceChildren(nodo("span", "semana-numero", "SEMANA " + String(semana.semana).padStart(2, "0")),
+      nodo("span", "semana-estado", actual === visibles.length - 1 ? "AL AIRE" : "ARCHIVO"));
+    lista.replaceChildren(...(semana.discos || []).filter(d => d && d.tema).map(d => discoDeRotacion(d, tocatas)));
+    anterior.disabled = actual === 0;
+    siguiente.disabled = actual === visibles.length - 1;
+  }
+  anterior.addEventListener("click", () => mostrar(actual - 1));
+  siguiente.addEventListener("click", () => mostrar(actual + 1));
+  if (visibles.length > 1) caja.append(cabeza);
+  else caja.append(rotulo);
+  caja.append(lista);
+  mostrar(actual);
 }
 
 

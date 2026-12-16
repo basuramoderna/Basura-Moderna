@@ -328,4 +328,55 @@
       transition: none;
     }
   }
+
+  /* ---- Cintas de escena del crimen: secciones que todavía no abren (9.6, js/comun.js → clausurar) ---- */
+  .clausurada {
+    position: relative;
+    isolation: isolate;
+  }
+  .cintas-policiales {
+    position: absolute;
+    inset: -14px -10px;
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .cinta-policial {
+    position: absolute;
+    left: -15%;
+    width: 130%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-block: 6px solid transparent;
+    background:
+      repeating-linear-gradient(-45deg, #0b0b0b 0 8px, #ffd400 8px 16px) top / 100% 6px no-repeat border-box,
+      repeating-linear-gradient(-45deg, #0b0b0b 0 8px, #ffd400 8px 16px) bottom / 100% 6px no-repeat border-box,
+      #ffd400;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .55);
+    color: #0b0b0b;
+    font: 24px/1 var(--letra-sistema);
+    white-space: nowrap;
+  }
+  .cinta-policial span {
+    animation: cinta-corre 40s linear infinite;
+  }
+  .cinta-1 { top: 22%; transform: rotate(-9deg); }
+  .cinta-2 { top: 50%; transform: rotate(7deg); }
+  .cinta-2 span { animation-direction: reverse; }
+  .cinta-3 { top: 76%; transform: rotate(-4deg); }
+  @keyframes cinta-corre {
+    to { transform: translateX(-50%); }
+  }
+  /* Warén XM mientras no abre: sin botones ni guía, solo la tele en estática */
+  .xm-proximamente .tele-panel .tele-boton {
+    visibility: hidden;
+  }
+  @media (max-width: 760px) {
+    .cinta-policial {
+      height: 32px;
+      font-size: 16px;
+    }
+  }
 }

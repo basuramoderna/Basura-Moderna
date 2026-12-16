@@ -567,6 +567,10 @@ content:
           - name: credito
             label: Crédito (opcional)
             type: string
+      - name: xmProximamente
+        label: Warén XM · mostrar como «Próximamente»
+        description: Encendido, la tele queda en estática fija cruzada por cintas de «PRÓXIMAMENTE». Apágalo cuando Warén XM abra.
+        type: boolean
       - name: estatica
         label: Warén XM · canal «Estática de protesta»
         description: Un canal de pura estática que siempre está al final de la tele de Warén XM.
@@ -578,58 +582,67 @@ content:
           - name: texto
             label: Texto que se ve sobre la estática
             type: text
-      - name: rotacion
-        label: En rotación (la música de la semana)
-        description: "Para cambiar la música de la semana basta con editar estos temas. Lo mínimo es canción, banda y un enlace (YouTube o, en «Dónde escucharlo», Spotify o Bandcamp)."
+      - name: rotacionSemana
+        label: En rotación · semana al aire
+        description: "El número de la semana que se ve ahora (cambia cada lunes). Las semanas anteriores quedan en el archivo; las que vienen no se muestran. Cuando se fije la fecha de la semana 1, el sitio contará las semanas solo."
+        type: number
+      - name: rotacionInicio
+        label: En rotación · lunes de la semana 1 (opcional)
+        description: "Déjalo vacío por ahora. Con fecha, la semana al aire avanza sola cada lunes y el número de arriba deja de usarse."
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: semanas
+        label: En rotación (una semana por elemento)
+        description: "Lo más cómodo es la pestaña «Rotación» de la planilla (python3 herramientas/importar_rotacion.py Rotacion.csv). Aquí también se puede: cada semana lleva sus discos; lo mínimo por disco es tema, banda y un enlace. La portada se copia sola desde Spotify o YouTube; con YouTube, el disco suena en la página."
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{fields.tema} · {fields.banda}"
+            summary: "Semana {fields.semana}"
         fields:
-          - name: tema
-            label: Canción
-            type: string
-          - name: banda
-            label: Banda o artista
-            type: string
-          - name: ciudad
-            label: Ciudad (sale como «Desde …»)
-            type: string
-          - name: youtube
-            label: Enlace de YouTube (opcional, se reproduce en la página)
-            type: string
-            pattern:
-              regex: '^$|^https?://(www\.|m\.)?(youtube\.com|youtu\.be)/.+'
-              message: Pega un enlace de YouTube (empieza con https://www.youtube.com o https://youtu.be).
-          - name: enlaces
-            label: Dónde escucharlo
-            description: Un botón por plataforma (Spotify, Bandcamp, SoundCloud…).
+          - name: semana
+            label: Número de semana
+            type: number
+          - name: discos
+            label: Discos
             type: object
             list:
               collapsible:
                 collapsed: true
-                summary: "{fields.plataforma}"
+                summary: "{fields.tema} · {fields.banda}"
             fields:
-              - name: plataforma
-                label: Plataforma (texto del botón)
+              - name: tema
+                label: Tema o disco
                 type: string
-              - name: url
-                label: Enlace
+              - name: banda
+                label: Banda o artista
+                type: string
+              - name: ciudad
+                label: Ciudad (sale como «Desde …»)
+                type: string
+              - name: youtube
+                label: Enlace de YouTube (con él, el disco suena en la página)
+                type: string
+                pattern:
+                  regex: '^$|^https?://(www\.|m\.)?(youtube\.com|youtu\.be)/.+'
+                  message: Pega un enlace de YouTube (empieza con https://www.youtube.com o https://youtu.be).
+              - name: spotify
+                label: Enlace de Spotify
                 type: string
                 pattern:
                   regex: '^$|^https?://.+'
                   message: El enlace debe empezar con https://
-          - name: portada
-            label: Portada del tema (opcional)
-            description: Imagen cuadrada (idealmente 600 × 600 px). Si la dejas vacía, se usa la imagen del video de YouTube.
-            type: image
-            options:
-              media: rotacion
-          - name: tocata
-            label: Tocata donde tocaron (opcional)
-            description: Abre la ficha de la tocata en el sitio, copia lo que sale después de «id=» en la barra de direcciones y pégalo aquí. Por ejemplo 2026-09-05-festival-basura.
-            type: string
+              - name: bandcamp
+                label: Enlace de Bandcamp
+                type: string
+                pattern:
+                  regex: '^$|^https?://.+'
+                  message: El enlace debe empezar con https://
+              - name: tocata
+                label: Tocata donde tocaron (opcional)
+                description: Lo que sale después de «id=» en la ficha de la tocata, por ejemplo 2026-09-05-festival-basura.
+                type: string
       - name: videos
         label: Videoteca (videos de amigxs)
         type: object
@@ -798,6 +811,10 @@ content:
         label: Habla Basura (textos de amigxs)
         type: object
         fields:
+          - name: proximamente
+            label: Mostrar como «Próximamente»
+            description: Encendido, la caja se ve con los textos en 0 y 1 y cruzada por cintas de «PRÓXIMAMENTE». Apágalo cuando Habla Basura abra.
+            type: boolean
           - name: intro
             label: Texto de presentación (un párrafo por casilla)
             type: text

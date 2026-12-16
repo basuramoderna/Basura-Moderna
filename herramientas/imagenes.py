@@ -152,6 +152,12 @@ def espejo():
             url = (disco or {}).get("url") or ""
             if url.startswith("http"):
                 discos["disco:" + url] = url
+    # Discos de En rotación (9.6): la portada sale del primer enlace que tengan (Spotify, YouTube o Bandcamp)
+    for semana in radio.get("semanas", []):
+        for disco in semana.get("discos") or []:
+            url = next((disco.get(c) for c in ("spotify", "youtube", "bandcamp") if (disco.get(c) or "").startswith("http")), "")
+            if url:
+                discos["disco:" + url] = url
     imagenes = {}
     for clave, url in discos.items():
         destino = carpeta / (hashlib.sha1(clave.encode()).hexdigest()[:16] + ".webp")

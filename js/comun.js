@@ -140,6 +140,34 @@ function dialogoNoEncontrado({ archivo, titulo, texto, acciones }) {
   return ventana;
 }
 
+// Cintas de escena del crimen (9.6): marcan una sección que todavía no abre. El contenido queda
+// detrás, sin poder tocarse, y quien usa lector de pantalla oye solo «Próximamente».
+function clausurar(caja, texto = "PRÓXIMAMENTE") {
+  if (!caja || caja.classList.contains("clausurada")) return;
+  caja.classList.add("clausurada");
+  for (const hijo of caja.children) {
+    hijo.inert = true;
+    hijo.setAttribute("aria-hidden", "true");
+  }
+  const cintas = nodo("div", "cintas-policiales");
+  cintas.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i++) {
+    const cinta = nodo("div", "cinta-policial cinta-" + (i + 1));
+    cinta.append(nodo("span", "", Array(14).fill(texto).join("   ✕   ")));
+    cintas.append(cinta);
+  }
+  caja.append(cintas, nodo("p", "solo-lector", texto.charAt(0) + texto.slice(1).toLowerCase() + "."));
+}
+
+// Texto «encriptado»: cada letra pasa a ser un 0 o un 1 (los espacios y saltos se mantienen).
+function aBinario(raiz) {
+  const recorrido = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT);
+  let semilla = 7;
+  for (let n = recorrido.nextNode(); n; n = recorrido.nextNode()) {
+    n.textContent = n.textContent.replace(/\S/g, () => ((semilla = (semilla * 16807) % 2147483647) & 1) ? "1" : "0");
+  }
+}
+
 // ---- 2. Fechas en hora de Chile ----
 function partesChile() {
   const partes = new Intl.DateTimeFormat("en-CA", {
