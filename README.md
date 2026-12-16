@@ -8,6 +8,7 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 
 - **Botones del pie:** sonido y movimiento ahora son botones de 88 × 31 como los demás. Sonido: una nota gris; al silenciar, queda dentro de un círculo tachado. Movimiento: un semáforo peatonal, verde con el monito caminando o rojo con el monito quieto.
 - **[[GAMER]]:** botón nuevo al final de la fila del pie que abre el minijuego Sin señal sin tener que cortar internet.
+- **Nombre de la partida:** sobre los botones de la memory card aparece [[Inserta tu nombre aquí]]. Al hacer clic se escribe un nombre y queda con Enter. El .sav se descarga con ese nombre (BASURA_MODERNA_NOMBRE.sav) y al cargarlo vuelve con él, junto con todos los contadores (ratitas, llamadas, fichas, huevos), que se guardan sin mostrarse.
 - **Arreglos de feedback:** el buscador ya no hace subir la página con cada tecla; al volver atrás después de «Tocata aleatoria» ya no queda pegada la estática; en tablet y celular el mapa muestra las coordenadas al moverlo o tocarlo y NOCLIP acepta un toque con más margen.
 - **Ícono nuevo:** la pestaña del navegador muestra al rajón rojo, sin el cuadrado de fondo (también como ícono al guardar el sitio en la pantalla de inicio del celular).
 

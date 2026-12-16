@@ -93,6 +93,31 @@
     margin-left: auto;
     align-self: flex-end;
   }
+  /* Nombre de la partida: se escribe al hacer clic y viaja en el .sav (9.1) */
+  .nombre-partida {
+    flex: 1 0 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: text;
+  }
+  .nombre-partida .corchetes {
+    font-size: 24px;
+  }
+  .nombre-partida:is(:hover, :focus-visible) .corchetes {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .campo-nombre-partida {
+    flex: 1 0 100%;
+    max-width: 420px;
+    padding: 4px 8px;
+    border: 2px solid var(--acido);
+    background: #050505;
+    color: var(--acido);
+    font: 24px/1.2 var(--letra-sistema);
+  }
   .tarjeta-acciones .borrar-logros:not(:hover, :focus-visible) {
     color: #c9c5bd;
   }
