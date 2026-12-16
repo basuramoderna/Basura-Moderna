@@ -6,6 +6,8 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 
 ### Versión 9.1
 
+- **Botones del pie:** sonido y movimiento ahora son botones de 88 × 31 como los demás. Sonido: una nota gris; al silenciar, queda dentro de un círculo tachado. Movimiento: un semáforo peatonal, verde con el monito caminando o rojo con el monito quieto.
+- **[[GAMER]]:** botón nuevo al final de la fila del pie que abre el minijuego Sin señal sin tener que cortar internet.
 - **Ícono nuevo:** la pestaña del navegador muestra al rajón rojo, sin el cuadrado de fondo (también como ícono al guardar el sitio en la pantalla de inicio del celular).
 
 ### Versión 8.7
