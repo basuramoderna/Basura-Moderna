@@ -6,8 +6,8 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 
 ### Versión 9.4
 
-- **Cada paleta con sus propias ventanas:** además del color, cada paleta cambia la forma de las ventanas. Cenicero: plano, esquinas rectas, borde fino y título chico en mayúsculas. Pecera: vidrio translúcido que deja ver el fondo, todo redondeado y con brillo. 2000: marco gris con relieve y barra azul. Pradera: marco azul grueso y título en negrita como en XP. Reactor: terminal con doble línea verde, título en barra verde con «>» y botón «[_]». Brasa sigue siendo la ventana roja de siempre.
-- **«Ministerio» pasa a llamarse «2000».**
+- **Cada paleta con sus propias ventanas:** además del color, cada paleta cambia la forma de las ventanas. Cenicero: plano, esquinas rectas, borde fino y título chico en mayúsculas. Pecera: vidrio translúcido que deja ver el fondo, todo redondeado y con brillo. 2000: marco gris con relieve y barra azul. Experiencia (antes Pradera): marco azul grueso y título en negrita como en XP. Reactor: terminal con doble línea verde, título en barra verde con «>» y botón «[_]». Brasa sigue siendo la ventana roja de siempre.
+- **«Ministerio» pasa a llamarse «2000» y «Pradera», «Experiencia».**
 - **Cursores al día:** las imágenes de los cursores llevan ahora la versión (?v=), para que el navegador no siga mostrando la imagen vieja después de una actualización.
 
 ### Versión 9.3

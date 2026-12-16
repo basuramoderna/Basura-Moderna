@@ -85,7 +85,7 @@
     ["aero", "Pecera", "Ventanas de vidrio celeste, todo redondeado."],
     ["mate", "Cenicero", "Negro plano y esquinas rectas, sin brillos."],
     ["w2k", "2000", "Gris seco con relieve y barra azul."],
-    ["xp", "Pradera", "Marco azul grueso y título en negrita."],
+    ["xp", "Experiencia", "Marco azul grueso y título en negrita."],
     ["acido", "Reactor", "Terminal verde que brilla en la oscuridad."]
   ];
   function leerTema() {
