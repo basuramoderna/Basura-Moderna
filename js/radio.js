@@ -663,58 +663,108 @@ function posicionEnPantalla(control) {
   try { navigator.mediaSession.setPositionState({ duration: control.duracion, position: Math.min(control.segundo, control.duracion), playbackRate: 1 }); } catch {}
 }
 
-function iniciarRotacion(radio, artistas) {
-  const caja = document.getElementById("rotaciones");
-  if (!caja) return;
-  const semanas = semanasDeRotacion(radio);
-  if (!semanas.length) { caja.append(nodo("p", "transmisiones-vacio", "La selección de la semana se anunciará aquí.")); return; }
-  // Se ven la semana al aire y las anteriores (las que vienen son sorpresa)
-  const alAire = semanaAlAire(radio, semanas.length);
-  const visibles = semanas.slice(0, alAire);
-  let actual = visibles.length - 1;
-  const cabeza = nodo("div", "semana-cabeza");
-  const anterior = nodo("button", "boton-sistema", "◀");
-  const siguiente = nodo("button", "boton-sistema", "▶");
-  anterior.type = siguiente.type = "button";
-  anterior.setAttribute("aria-label", "Semana anterior");
-  siguiente.setAttribute("aria-label", "Semana siguiente");
-  const rotulo = nodo("p", "semana-rotulo");
-  rotulo.setAttribute("aria-live", "polite");
-  cabeza.append(anterior, rotulo, siguiente);
-  const lista = nodo("div", "discos-rotacion");
-  function mostrar(i) {
-    actual = Math.min(Math.max(i, 0), visibles.length - 1);
-    discoSonando?.pausar();
-    discoSonando = null;
-    const semana = visibles[actual];
-    rotulo.replaceChildren(nodo("span", "semana-numero", "SEMANA " + String(semana.semana).padStart(2, "0")),
-      nodo("span", "semana-estado", actual === visibles.length - 1 ? "AL AIRE" : "ARCHIVO"));
-    // 9.9: al terminar un tema suena solo el siguiente disco de la semana; el último deja todo quieto
-    let fichas = [];
-    const sonables = () => fichas.map(f => f.control).filter(Boolean);
-    const vecino = (control, paso) => { const l = sonables(); return l[l.indexOf(control) + paso]; };
-    const eventos = {
-      alTerminar: control => vecino(control, 1)?.reproducir(),
-      alAvanzar: posicionEnPantalla,
-      alCambiar: (control, estado) => anunciarEnPantalla(control, estado, {
+// Los eventos de una lista de discos que suenan en orden (la semana al aire o una semana archivada):
+// al terminar un tema suena el siguiente (9.9) y la pantalla bloqueada ofrece anterior y siguiente.
+function eventosDeLista(lista, extra = {}) {
+  const sonables = () => lista().filter(Boolean);
+  const vecino = (control, paso) => { const l = sonables(); return l[l.indexOf(control) + paso]; };
+  return {
+    alTerminar: control => vecino(control, 1)?.reproducir(),
+    alAvanzar: control => { posicionEnPantalla(control); extra.alAvanzar?.(control); },
+    alCambiar: (control, estado) => {
+      extra.alCambiar?.(control, estado);
+      anunciarEnPantalla(control, estado, {
         play: () => control.reproducir(),
         pause: () => control.pausar(),
         previoustrack: vecino(control, -1) ? () => vecino(control, -1).reproducir() : null,
         nexttrack: vecino(control, 1) ? () => vecino(control, 1).reproducir() : null,
         seekto: e => control.saltar(e.seekTime)
-      })
-    };
-    fichas = (semana.discos || []).filter(d => d && d.tema).map(d => discoDeRotacion(d, artistas, eventos));
-    lista.replaceChildren(...fichas);
-    anterior.disabled = actual === 0;
-    siguiente.disabled = actual === visibles.length - 1;
+      });
+    }
+  };
+}
+const autoriaEnTexto = disco => {
+  const autores = disco.artistas && disco.artistas.length ? disco.artistas : [disco.banda].filter(Boolean);
+  return autores.length > 1 ? autores.slice(0, -1).join(", ") + " y " + autores[autores.length - 1] : autores[0] || "";
+};
+function iniciarRotacion(radio, artistas) {
+  const caja = document.getElementById("rotaciones");
+  if (!caja) return;
+  const semanas = semanasDeRotacion(radio);
+  if (!semanas.length) { caja.append(nodo("p", "transmisiones-vacio", "La selección de la semana se anunciará aquí.")); return; }
+  // Arriba, solo la semana al aire (las que vienen son sorpresa); las anteriores bajan al archivo (9.10)
+  const alAire = semanaAlAire(radio, semanas.length);
+  const semana = semanas[alAire - 1];
+  const rotulo = nodo("p", "semana-rotulo");
+  rotulo.append(nodo("span", "semana-numero", "SEMANA " + String(semana.semana).padStart(2, "0")), nodo("span", "semana-estado", "AL AIRE"));
+  let fichas = [];
+  const eventos = eventosDeLista(() => fichas.map(f => f.control));
+  fichas = (semana.discos || []).filter(d => d && d.tema).map(d => discoDeRotacion(d, artistas, eventos));
+  const lista = nodo("div", "discos-rotacion");
+  lista.append(...fichas);
+  caja.append(rotulo, lista);
+  archivoSemanal(semanas.slice(0, alAire - 1), artistas);
+}
+// Archivo semanal (9.10): las semanas que ya pasaron, en formato simple. Cada tema es un botón del
+// color complementario a su portada, con autor y título; suena ahí mismo con el mismo motor de los
+// CD (el reproductor escondido va detrás del botón) y pasa solo al siguiente tema de esa semana.
+function archivoSemanal(pasadas, artistas) {
+  const caja = document.getElementById("archivo-semanal");
+  if (!caja) return;
+  caja.append(nodo("h3", "archivo-titulo", "ARCHIVO SEMANAL"));
+  if (!pasadas.length) {
+    caja.append(nodo("p", "archivo-vacio", "Todavía no hay semanas archivadas: cuando termine la semana al aire, sus temas quedarán aquí."));
+    return;
   }
-  anterior.addEventListener("click", () => mostrar(actual - 1));
-  siguiente.addEventListener("click", () => mostrar(actual + 1));
-  if (visibles.length > 1) caja.append(cabeza);
-  else caja.append(rotulo);
-  caja.append(lista);
-  mostrar(actual);
+  const colores = window.datosColores || {};
+  for (const semana of pasadas) {
+    const grupo = nodo("section", "archivo-semana");
+    const nombre = "Semana " + semana.semana;
+    grupo.setAttribute("aria-label", nombre);
+    grupo.append(nodo("h4", "archivo-rotulo", nombre.toUpperCase()));
+    const botones = nodo("div", "archivo-discos");
+    let controles = [];
+    const porControl = new Map();
+    const eventos = eventosDeLista(() => controles, {
+      alCambiar: (control, estado) => {
+        const boton = porControl.get(control);
+        if (!boton) return;
+        boton.setAttribute("aria-pressed", String(estado === "sonando"));
+        boton.classList.toggle("pausado", estado === "pausado");
+        boton.querySelector(".archivo-icono").textContent = estado === "sonando" ? "❚❚" : "▶";
+      },
+      alAvanzar: control => porControl.get(control)?.style.setProperty("--avance", (control.duracion ? 100 * control.segundo / control.duracion : 0) + "%")
+    });
+    for (const disco of (semana.discos || []).filter(d => d && d.tema)) {
+      const motor = discoDeRotacion(disco, artistas, eventos);
+      const autor = autoriaEnTexto(disco);
+      const item = nodo("div", "archivo-disco");
+      const boton = nodo("button", "archivo-boton");
+      boton.type = "button";
+      const clave = "disco:" + (urlExterna(disco.spotify) || urlExterna(disco.youtube) || urlExterna(disco.bandcamp) || "");
+      const color = colores[clave];
+      if (color) { boton.style.setProperty("--fondo-disco", color.fondo); boton.style.setProperty("--texto-disco", color.texto); }
+      boton.append(nodo("span", "archivo-icono", "▶"), nodo("span", "archivo-autor", autor), nodo("span", "archivo-tema", disco.tema));
+      boton.setAttribute("aria-label", "Reproducir " + disco.tema + ", de " + autor);
+      if (motor.control) {
+        controles.push(motor.control);
+        porControl.set(motor.control, boton);
+        boton.setAttribute("aria-pressed", "false");
+        boton.addEventListener("click", () => boton.getAttribute("aria-pressed") === "true" ? motor.control.pausar() : motor.control.reproducir());
+        item.append(motor.querySelector(".disco-video"));
+      } else {
+        // Sin YouTube ni Spotify no suena aquí: el botón lleva a donde esté (Bandcamp)
+        const destino = urlExterna(disco.bandcamp);
+        if (destino) boton.addEventListener("click", () => open(destino, "_blank", "noopener"));
+        else boton.disabled = true;
+        boton.querySelector(".archivo-icono").textContent = "↗";
+      }
+      item.append(boton);
+      botones.append(item);
+    }
+    grupo.append(botones);
+    caja.append(grupo);
+  }
 }
 
 

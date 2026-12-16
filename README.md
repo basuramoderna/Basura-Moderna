@@ -6,7 +6,9 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 
 ### Versión 9.10
 
-- **Nombres que llevan a la ficha:** en la rotación semanal, el nombre de la banda (o de cada banda, si son varias) lleva a su ficha. Los que no tienen ficha en el sitio, como muchas bandas invitadas, quedan como texto. Los que llevan a ficha se distinguen por un subrayado punteado.
+- **Nombres que llevan a la ficha:** en la rotación semanal, el nombre de la banda (o de cada banda, si son varias) lleva a su ficha. Los que no tienen ficha en el sitio, como muchas bandas invitadas, quedan como texto. Los que llevan a ficha se distinguen por un subrayado punteado. La línea del autor va más chica, en letra monoespaciada.
+- **rotación.txt arriba y corregido:** la ventana pasa sobre «SEMANA 0X · AL AIRE», con la redacción y la ortografía revisadas («Curaduría semanal de [[WARÉN FM]] con artistas que alguna vez han apañado las tocatas de Basura Moderna. [[¡¡¡APOYA A TUS AMIGOS!!!]]»).
+- **Archivo semanal:** arriba queda solo la semana al aire (sin flechas) y debajo, bajo «ARCHIVO SEMANAL», las semanas que ya pasaron, rotuladas «SEMANA 1», «SEMANA 2»… Cada tema es un botón simple del color complementario a su portada, con el autor y el título: suena ahí mismo (con el mismo reproductor escondido y el mismo volumen), marca su avance en el borde de abajo y pasa solo al siguiente de esa semana. Mientras no haya semanas pasadas, dice que todavía no hay nada archivado.
 - **Volumen en vez del botón de ficha:** donde estaba «Ver ficha del artista» ahora hay un control de volumen: VOL silencia, la perilla sube y baja, y el visor muestra el nivel. Es uno solo para toda la rotación (moverlo en un disco mueve los demás) y se recuerda en ese navegador. Funciona con los discos que suenan desde YouTube; Spotify no deja cambiar el volumen desde la página, así que en esos discos queda apagado; en iPhone y iPad el control no aparece, porque ahí el volumen lo manejan solo los botones del teléfono.
 
 ### Versión 9.9
