@@ -190,6 +190,12 @@
       scroll-padding-top: 56px;
     }
   }
+  /* 9.1: con el margen de arriba, el navegador creía que el cursor del buscador (en la barra pegada
+     arriba) quedaba tapado y subía la página con cada tecla. Mientras se escribe ahí, sin margen. */
+  html:has(.buscador-campo:focus) {
+    scroll-padding-top: 0;
+    scroll-padding-bottom: 0;
+  }
 
   /* ---- Capa punk: contenido ---- */
   /* --------------------------------------------------------------------------
