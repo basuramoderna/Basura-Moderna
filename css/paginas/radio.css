@@ -245,6 +245,10 @@
     outline-offset: 2px;
   }
   .tele-guia {
+    /* 9.7: la guía llega hasta abajo, al mismo alto que la tele; la lista de canales llena lo que sobra */
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
     border: 2px solid var(--hueso);
     background: #0d0d0d;
     box-shadow: 6px 6px 0 var(--tinta-fotocopia);
@@ -275,10 +279,12 @@
     color: var(--acido);
   }
   .tele-canales {
+    flex: 1 1 0;
+    contain: size;  /* no estira la fila: toma el alto que deja la tele */
+    min-height: 120px;
     list-style: none;
     margin: 0;
     padding: 0 8px 10px;
-    max-height: 340px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: var(--rojo) #0d0d0d;
@@ -325,7 +331,8 @@
       grid-template-columns: 1fr;
     }
     .tele-canales {
-      max-height: 260px;
+      flex: none;
+      height: 260px;
     }
   }
   @media (max-width: 760px) {
