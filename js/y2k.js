@@ -228,7 +228,7 @@
     });
     const radio = datos.radio || {};
     // Rotación semanal (9.8): se busca en los discos de la semana al aire y las anteriores, no en las que vienen
-    const semanas = (radio.semanas || []).filter(s => s.semana <= (Number(radio.rotacionSemana) || 1));
+    const semanas = (radio.semanas || []).filter(s => s.semana <= semanaAlAire(radio, (radio.semanas || []).length || 1));
     const rotacion = semanas.flatMap(s => s.discos || []).filter(r => coincide([r.tema, r.banda]));
     if (rotacion.length) lista.push(rotacion.length === 1
       ? { nombre: rotacion[0].tema + " de " + rotacion[0].banda, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "waren-fm.html#rotacion" }
