@@ -144,6 +144,80 @@
           "bandcamp": ""
         }
       ]
+    },
+    {
+      "semana": 4,
+      "discos": [
+        {
+          "tema": "CD ROM (/:F)",
+          "banda": "itamaldita",
+          "ciudad": "Viña del Mar",
+          "youtube": "https://www.youtube.com/watch?v=9rfEWAGzc-c",
+          "spotify": "https://open.spotify.com/intl-es/track/7lnovuQjhJRvOIRCUEQRup",
+          "bandcamp": ""
+        },
+        {
+          "tema": "Fue Culpa De Mackenzie, Pt.2",
+          "banda": "Fue Culpa De Mackenzie",
+          "ciudad": "Valparaíso",
+          "youtube": "https://www.youtube.com/watch?v=GKvUDBQpAxA",
+          "spotify": "https://open.spotify.com/intl-es/track/7th7Jyt30gJwFMxVCxKyQy",
+          "bandcamp": ""
+        },
+        {
+          "tema": "Dispersión (o renacer)",
+          "banda": "Conejo Esquizoide",
+          "ciudad": "Villa Alemana",
+          "youtube": "https://www.youtube.com/watch?v=Ry0HlsZ47EI",
+          "spotify": "https://open.spotify.com/intl-es/track/5COzagKIIX6StjRzOwsnAw",
+          "bandcamp": ""
+        },
+        {
+          "tema": "Cebolla",
+          "banda": "Matar a GraX",
+          "ciudad": "Santiago",
+          "youtube": "https://www.youtube.com/watch?v=1-h8z15A73w",
+          "spotify": "https://open.spotify.com/intl-es/track/2mXz85H5AhiTbpGw38ORBV",
+          "bandcamp": ""
+        }
+      ]
+    },
+    {
+      "semana": 5,
+      "discos": [
+        {
+          "tema": "A.V.P.",
+          "banda": "El Mejor de los Camilos",
+          "ciudad": "Villa Alemana",
+          "youtube": "https://www.youtube.com/watch?v=j1L4u6kAjNU",
+          "spotify": "https://open.spotify.com/intl-es/track/3Wfk8EJVnDbvsJgTAckfyy",
+          "bandcamp": ""
+        },
+        {
+          "tema": "Susurrando (mi conflicto personal)",
+          "banda": "Catalina Almendra",
+          "ciudad": "Valparaíso",
+          "youtube": "https://www.youtube.com/watch?v=_v3H7MEEWSw",
+          "spotify": "https://open.spotify.com/intl-es/track/4vYpdGvdc5vBL8nSzBSPj0",
+          "bandcamp": ""
+        },
+        {
+          "tema": "Ramón Ramón",
+          "banda": "Dejenme Dormir",
+          "ciudad": "Santiago",
+          "youtube": "https://www.youtube.com/watch?v=SJ9UV3qpfkc",
+          "spotify": "https://open.spotify.com/intl-es/track/20zdpAL5z9Ta3cNGEc2Doq",
+          "bandcamp": ""
+        },
+        {
+          "tema": "Las ratas",
+          "banda": "Pato Patín",
+          "ciudad": "San Antonio",
+          "youtube": "https://www.youtube.com/watch?v=ZRUF88NrRQc",
+          "spotify": "https://open.spotify.com/intl-es/track/3Qdi5WceoVhbYSWZ6yzt3A",
+          "bandcamp": ""
+        }
+      ]
     }
   ],
   "videos": [
