@@ -141,7 +141,7 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
   iniciarCodec(radio.codec || {}, datosRadio);
   iniciarRotacion(radio, datosRadio.artistas || []);
   const videoteca = document.getElementById("videoteca");
-  iniciarVideos(videoteca, radio.videos || [], { canal: radio.canal });
+  iniciarVideos(videoteca, radio.videos || [], { azar: true });
 }
 
 // Transmisiones oficiales: los programas completos, para descargar desde un sitio externo.
@@ -251,8 +251,9 @@ function canalDeEstatica(canal) {
 // al cambiar de canal hay un golpe de estática y el número de canal aparece en pantalla, como en una tele de verdad.
 // YouTube sigue sin cargarse hasta que alguien aprieta play.
 // Opciones: marca (nombre en el mueble), guia (lista de canales al lado), rota (pantalla trizada,
-// para Warén XM) y canal (enlace al canal de YouTube, como un botón más de la tele).
-function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = true, rota = false, canal = "" } = {}) {
+// para Warén XM), canal (enlace al canal de YouTube, como un botón más de la tele) y azar (9.10: botón
+// «CH ?» que salta a un canal al azar, con nieve y el número dando vueltas como en la tocata aleatoria).
+function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = true, rota = false, canal = "", azar = false } = {}) {
   if (!caja) return;
   const videos = lista.filter(v => v && (v.url || v.estatica));
   if (!videos.length) { caja.append(nodo("p", "transmisiones-vacio", "Sin señal por ahora.")); return; }
@@ -274,7 +275,13 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   const led = nodo("i", "tele-led");
   led.setAttribute("aria-hidden", "true");
   panelTele.append(nodo("span", "tele-marca", marca), led, anterior, siguiente);
-  if (urlExterna(canal)) {
+  if (azar && videos.length > 1) {
+    const dado = nodo("button", "boton-sistema tele-boton tele-azar", "CH ?");
+    dado.type = "button";
+    dado.setAttribute("aria-label", "Canal al azar");
+    dado.addEventListener("click", () => canalAlAzar());
+    panelTele.append(dado);
+  } else if (urlExterna(canal)) {
     const youtube = externo("▶ YouTube", canal, "boton-sistema tele-boton tele-youtube");
     youtube.setAttribute("aria-label", "Ir al canal de YouTube (se abre en otra pestaña)");
     panelTele.append(youtube);
@@ -323,6 +330,11 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
     pantalla.replaceChildren(nuevaPantalla, osd, nieve);
     if (trizadura) pantalla.append(trizadura);
     botones.forEach((b, n) => b.setAttribute("aria-pressed", String(n === actual)));
+    // La guía se desplaza sola (sin mover la página) hasta dejar el canal elegido a la vista
+    if (!primera && conGuia) {
+      const caja = canales.getBoundingClientRect(), fila = botones[actual].getBoundingClientRect();
+      if (fila.top < caja.top || fila.bottom > caja.bottom) canales.scrollBy({ top: fila.top - caja.top - (caja.height - fila.height) / 2, behavior: movimientoReducido.matches ? "auto" : "smooth" });
+    }
     ahora.replaceChildren(nodo("span", "tele-ahora-numero", "AHORA EN CH " + numero(actual)), nodo("strong", "", nombreDe(video)));
     if (video.credito) ahora.append(nodo("span", "", video.credito));
     osd.textContent = conGuia ? "CH " + numero(actual) : "CH " + numero(actual) + (video.titulo ? " · " + video.titulo : "");
@@ -333,6 +345,30 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
       tele.classList.add("cambiando");
       esperaNieve = setTimeout(() => tele.classList.remove("cambiando"), 380);
     }
+  }
+  // «CH ?»: nieve con el número girando hasta caer en un canal distinto del actual
+  const rotuloAzar = nodo("span", "tele-azar-rotulo");
+  rotuloAzar.setAttribute("aria-hidden", "true");
+  let girandoAzar = 0;
+  function canalAlAzar() {
+    const destino = (actual + 1 + Math.floor(Math.random() * (videos.length - 1))) % videos.length;
+    if (movimientoReducido.matches) { sintonizar(destino); return; }
+    clearInterval(girandoAzar);
+    alAire?.detener?.();
+    pantalla.querySelector("iframe")?.remove();  // que no siga sonando el video anterior bajo la nieve
+    pantalla.append(rotuloAzar);
+    tele.classList.add("cambiando", "al-azar");
+    const inicio = performance.now();
+    girandoAzar = setInterval(() => {
+      const fin = performance.now() - inicio > 650;
+      rotuloAzar.textContent = "CH " + numero(fin ? destino : Math.floor(Math.random() * videos.length));
+      if (!fin) return;
+      clearInterval(girandoAzar);
+      setTimeout(() => {
+        tele.classList.remove("al-azar");
+        sintonizar(destino);
+      }, 260);
+    }, 55);
   }
   anterior.addEventListener("click", () => sintonizar(actual - 1));
   siguiente.addEventListener("click", () => sintonizar(actual + 1));

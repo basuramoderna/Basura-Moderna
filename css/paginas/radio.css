@@ -214,6 +214,28 @@
     opacity: 1;
     animation: tele-nieve .12s steps(2) infinite;
   }
+  /* «CH ?» (9.10): el número gira sobre la nieve, como en la tocata aleatoria */
+  .tele-azar-rotulo {
+    position: absolute;
+    z-index: 7;
+    inset: 0;
+    display: none;
+    place-self: center;
+    width: max-content;
+    height: max-content;
+    margin: auto;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, .7);
+    color: var(--acido);
+    font: 32px/1 var(--letra-sistema);
+    pointer-events: none;
+  }
+  .tele.al-azar .tele-azar-rotulo {
+    display: block;
+  }
+  .tele-boton.tele-azar {
+    min-width: 64px;
+  }
   .tele-panel {
     display: flex;
     align-items: center;
