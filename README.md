@@ -1,8 +1,21 @@
-# BASURAMODERNA.CL VERSIÓN 9.5
+# BASURAMODERNA.CL VERSIÓN 9.6
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.6
+
+- **En rotación por semanas:** la música se organiza en semanas numeradas (cambia cada lunes); se ve la semana al aire y se puede volver a las anteriores. Cada disco es un vinilo con su portada impresa que gira al darle play: con enlace de YouTube aparece el video chico al lado (YouTube exige que se vea) y, si no, el reproductor de Spotify. Cada disco dice «Desde» su ciudad. Nueva pestaña «Rotación» en la planilla (una fila por semana, cada casilla un disco: «Tema; Banda; Ciudad; YouTube; Spotify; Bandcamp») con una propuesta de 14 semanas, y `herramientas/importar_rotacion.py` para pasarla al sitio.
+- **Próximamente:** Habla Basura y Warén XM quedan cruzados por cintas de escena del crimen que dicen «PRÓXIMAMENTE». En Habla Basura los textos se ven en ceros y unos; la tele de Warén XM queda en estática fija. Se apagan desde el panel cuando abran.
+- **Artista anterior, aleatorio y siguiente:** al final de cada ficha de artista, en orden alfabético; el aleatorio cambia de canal con nieve, como la tocata aleatoria.
+- **La cabina:** cuando la única opción es terminar, solo aparece el botón «Colgar».
+- **Cursores:** un poco más grandes (sin agrandar los pixeles) y con dos nuevos en cada juego para el mapa: un alfiler para recorrerlo y una cruz para arrastrarlo.
+- **Mapa:** tocar un local también suena.
+- **Ratitas:** pasan menos seguido, a intervalos irregulares, a velocidades distintas y en los dos sentidos.
+- **Más cosas siguen a la paleta:** la barra de desplazamiento, los deslizadores, la pantalla y el medidor del reproductor de Warén FM y la selección de texto. El reproductor tiene ahora su propia barra al estilo de los 2000 (play, avance, tiempo y volumen) en vez de la del navegador.
+- **Celular:** los banners son más bajos y en el inicio el logo y la rata van lado a lado, como en el computador.
+- **Orden del código:** se quitaron estilos y piezas que ya no se usaban y el cambio de canal con nieve quedó en una sola función compartida.
 
 ### Versión 9.5
 
