@@ -72,9 +72,10 @@
   // Se aplica al tiro y se guarda solo en este navegador (localStorage «bm-tema»); la cabeza de
   // cada página lo vuelve a poner antes de pintar. «Restablecer» vuelve al rojo y al mouse de la casa.
   const CURSORES = [
-    ["basura", "Basura", "Hueso y negro, puño rojo. El de la casa."],
+    ["basura", "Basura", "Guante hueso con puño rojo. El de la casa."],
     ["cromo", "Cromo", "Plata de PS2 con franjas."],
-    ["acido", "Ácido", "Negro con contorno verde de fósforo."]
+    ["acido", "Ácido", "Negro con contorno verde de fósforo."],
+    ["radiactivo", "Radiactivo", "Verde ácido entero, puño magenta."]
   ];
   const PALETAS = [
     ["basura", "Basura", "El rojo de siempre."],
@@ -109,7 +110,7 @@
       const cuerpo = nodo("form", "ventana-cuerpo");
       cuerpo.method = "dialog";
       const grupo = (clave, leyenda, opciones, muestra) => {
-        const campo = nodo("fieldset");
+        const campo = nodo("fieldset", "tema-" + clave);
         campo.append(nodo("legend", "", leyenda));
         const lista = nodo("div", "tema-opciones");
         for (const [valor, nombre, detalle] of opciones) {
@@ -125,7 +126,7 @@
       const muestraCursor = valor => {
         const caja = nodo("span", "tema-cursores");
         caja.setAttribute("aria-hidden", "true");
-        for (const c of ["flecha", "mano", "texto", "espera"]) caja.append(Object.assign(nodo("img"), { src: `assets/cursores/${valor}/${c}.png`, alt: "" }));
+        for (const c of ["flecha", "mano", "espera"]) caja.append(Object.assign(nodo("img"), { src: `assets/cursores/${valor}/${c}.png`, alt: "" }));
         return caja;
       };
       const muestraPaleta = valor => {

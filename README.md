@@ -1,8 +1,14 @@
-# BASURAMODERNA.CL VERSIÓN 9.2
+# BASURAMODERNA.CL VERSIÓN 9.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.3
+
+- **Guante que apunta:** el cursor normal deja de ser una flecha y pasa a ser un guante que apunta en diagonal, como el de los juegos. La mano rockera sigue en los enlaces.
+- **Cursores más grandes:** todos crecieron (siguen siendo pixel art 1:1, sin pixeles gruesos). `herramientas/cursores.py` ahora también escribe `css/componentes/cursores.css` con los puntos calientes.
+- **Mouse Radiactivo:** cuarto juego de cursores en el selector de BM//OS, entero en verde ácido con puño magenta. En celular, la parte del mouse no aparece en el selector.
 
 ### Versión 9.2
 

@@ -123,12 +123,18 @@
   .dialogo-tema {
     position: fixed;  /* .ventana la deja en relative: el diálogo modal tiene que flotar */
     inset: 0;
-    width: min(560px, calc(100vw - 24px));
+    width: min(660px, calc(100vw - 24px));
     height: fit-content;
     max-height: calc(100dvh - 24px);
     margin: auto;
     overflow: auto;
     color: var(--hueso);
+  }
+  /* En pantallas táctiles no hay mouse que elegir */
+  @media (hover: none) and (pointer: coarse) {
+    .dialogo-tema .tema-cursor {
+      display: none;
+    }
   }
   .dialogo-tema::backdrop {
     background: rgba(0, 0, 0, .6);
@@ -153,7 +159,7 @@
   }
   .tema-opciones {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
     gap: 8px;
   }
   .tema-opcion {
@@ -185,15 +191,14 @@
   .tema-cursores {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    height: 46px;
+    gap: 8px;
+    min-height: 44px;
     padding: 6px 8px;
     background: #d9d6cc;
   }
   .tema-cursores img {
     width: auto;
     height: auto;
-    zoom: 1.5;
     image-rendering: pixelated;
   }
   /* Muestra de la paleta: una barrita de ventana con su botón */
