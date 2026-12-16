@@ -642,8 +642,19 @@
     height: 200px;
     border: 0;
   }
-  .disco-tocata {
+  /* Botón a la ficha de la banda (9.7), dentro del equipo y bajo los controles */
+  .disco-ficha.boton {
     align-self: flex-start;
+    min-height: 30px;
+    padding: 5px 10px;
+    border-color: var(--tinta-fotocopia);
+    background: var(--tinta-fotocopia);
+    color: #f4efe6;
+    font-size: .8125rem;
+  }
+  .disco-ficha.boton:is(:hover, :focus-visible) {
+    background: var(--rojo);
+    color: var(--tinta-fotocopia);
   }
   .rotacion-banda {
     color: #e8e5de;
@@ -753,7 +764,7 @@
     .cortes button {
       min-height: 44px;
     }
-    .disco-tocata {
+    .disco-ficha.boton {
       display: inline-flex;
       align-items: center;
       min-height: 40px;

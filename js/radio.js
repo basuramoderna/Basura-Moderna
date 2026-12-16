@@ -139,7 +139,7 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
     clausurar(xm);
   } else iniciarVideos(xm, [...(radio.xm || []), estatica], { marca: "WARÉN XM", guia: false, rota: true });
   iniciarCodec(radio.codec || {}, datosRadio);
-  iniciarRotacion(radio, tocatas);
+  iniciarRotacion(radio, datosRadio.artistas || []);
   const videoteca = document.getElementById("videoteca");
   iniciarVideos(videoteca, radio.videos || [], { canal: radio.canal });
 }
@@ -380,7 +380,7 @@ function cargarApiSpotify() {
 // 9.7: un solo botón manda. El reproductor de YouTube o Spotify queda escondido detrás del equipo
 // y solo se oye: play y pausa se aprietan en el disco. (Decisión del colectivo: YouTube y Spotify piden
 // que su reproductor se vea; si algún día dejan de sonar escondidos, se vuelve a mostrar en radio.css.)
-function discoDeRotacion(disco, tocatas) {
+function discoDeRotacion(disco, artistas) {
   const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
   const youtube = idDeYoutube(urlExterna(disco.youtube) || "");
   const conYoutube = /^[\w-]{6,}$/.test(youtube);
@@ -404,7 +404,7 @@ function discoDeRotacion(disco, tocatas) {
   pantalla.append(nodo("h3", "", disco.tema), nodo("p", "rotacion-banda", disco.banda || ""));
   const datos = nodo("p", "disco-datos");
   if (disco.ciudad) datos.append(nodo("span", "", "Desde " + disco.ciudad));
-  const fuente = nodo("span", "", conYoutube ? "Desde YouTube" : spotify ? "Avance de Spotify" : "Solo enlaces");
+  const fuente = nodo("span", "", conYoutube ? "Suena en YouTube" : spotify ? "Avance de Spotify" : "Solo enlaces");
   datos.append(fuente);
   pantalla.append(datos);
   const controles = nodo("div", "disco-controles");
@@ -476,16 +476,17 @@ function discoDeRotacion(disco, tocatas) {
     }
     controles.append(plataformas);
   }
-  const tocata = disco.tocata && tocatas.find(t => t.id === disco.tocata);
+  // 9.7: en vez de «Ver tocata», un botón a la ficha de la banda (por nombre u otro nombre)
+  const artista = disco.banda && artistas.find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(disco.banda)));
   const equipo = nodo("div", "disco-equipo");
   equipo.append(pantalla, controles);
   const plato = nodo("div", "tocadiscos");
   plato.append(equipo, cd);
   ficha.append(plato, reproductor);
-  if (tocata) ficha.append(enlace("Ver tocata", fichaURL(tocata.id), "enlace-linea disco-tocata"));
+  if (artista) equipo.append(enlace("Ver ficha del artista", "artista.html?id=" + encodeURIComponent(artista.id), "boton boton-secundario disco-ficha"));
   return ficha;
 }
-function iniciarRotacion(radio, tocatas) {
+function iniciarRotacion(radio, artistas) {
   const caja = document.getElementById("rotaciones");
   if (!caja) return;
   const semanas = semanasDeRotacion(radio);
@@ -511,7 +512,7 @@ function iniciarRotacion(radio, tocatas) {
     const semana = visibles[actual];
     rotulo.replaceChildren(nodo("span", "semana-numero", "SEMANA " + String(semana.semana).padStart(2, "0")),
       nodo("span", "semana-estado", actual === visibles.length - 1 ? "AL AIRE" : "ARCHIVO"));
-    lista.replaceChildren(...(semana.discos || []).filter(d => d && d.tema).map(d => discoDeRotacion(d, tocatas)));
+    lista.replaceChildren(...(semana.discos || []).filter(d => d && d.tema).map(d => discoDeRotacion(d, artistas)));
     anterior.disabled = actual === 0;
     siguiente.disabled = actual === visibles.length - 1;
   }
