@@ -78,7 +78,7 @@
     background: #222;
     display: block;
     width: 100%;
-    cursor: zoom-in;
+    cursor: var(--cursor-lupa-mas);
   }
   .ampliar img {
     width: 100%;
@@ -178,7 +178,7 @@
   /* ---- Capa Y2K: herramientas ---- */
   @media (pointer: fine) {
     .ampliar {
-      cursor: url("../../assets/decoracion/cursor-mano.png") 12 1, pointer;
+      cursor: var(--cursor-mano);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -270,7 +270,7 @@
     color: var(--acido);
     font: 700 .8rem/1.2 var(--mono);
     text-align: left;
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   .figura-afiche .barajar:hover,
   .figura-afiche .barajar:focus-visible {

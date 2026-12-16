@@ -482,10 +482,10 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 2px 2px 0 rgba(0, 0, 0, .3);
   }
   .barra-anclas-botones a:is(:hover, :focus-visible) {
-    background: linear-gradient(#ff8a80, #e02a22 55%, var(--rojo-profundo));
+    background: linear-gradient(var(--rojo-brillo), var(--rojo-medio) 55%, var(--rojo-profundo));
   }
   .barra-anclas-botones a.aqui {
-    background: linear-gradient(#ff6a5c, #d8231b 55%, #a3150f);
+    background: linear-gradient(var(--rojo-claro), var(--rojo-medio) 55%, var(--rojo-oscuro));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 2px 2px 0 rgba(0, 0, 0, .3);
   }
   /* Nombre corto de cada ancla: solo en celular */

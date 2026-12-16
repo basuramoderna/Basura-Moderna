@@ -26,10 +26,10 @@
     touch-action: manipulation;
   }
   button {
-    cursor: pointer;
+    cursor: var(--cursor-mano);
   }
   button:disabled {
-    cursor: default;
+    cursor: var(--cursor-flecha);
   }
   a:focus-visible,
   button:focus-visible,
@@ -114,7 +114,7 @@
   }
   details.eventos-pasados > summary {
     display:list-item;
-    cursor:pointer;
+    cursor: var(--cursor-mano);
   }
   h2 {
     letter-spacing: -.055em;
@@ -138,23 +138,7 @@
     background: var(--magenta);
     color: var(--tinta-fotocopia);
   }
-  @media (pointer: fine) {
-    html {
-      cursor: url("../../assets/decoracion/cursor-flecha.png") 0 0, auto;
-    }
-    a,
-    button,
-    summary,
-    select,
-    label,
-    [role="button"] {
-      cursor: url("../../assets/decoracion/cursor-mano.png") 12 1, pointer;
-    }
-    input[type="search"],
-    input[type="text"] {
-      cursor: text;
-    }
-  }
+  /* Los cursores viven en componentes/cursores.css (9.2) */
   /* Líneas de monitor CRT sobre todo el sitio, muy suaves */
   body::after {
     content: "";

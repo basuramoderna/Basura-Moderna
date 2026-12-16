@@ -16,6 +16,8 @@
 @import url("base/fuentes.css?v=9.2");
 @import url("base/animaciones.css?v=9.2");
 @import url("base/tokens.css?v=9.2");
+@import url("componentes/cursores.css?v=9.2");
+@import url("componentes/temas.css?v=9.2");
 @import url("base/base.css?v=9.2");
 @import url("base/utilidades.css?v=9.2");
 @import url("componentes/cabecera.css?v=9.2");

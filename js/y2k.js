@@ -38,10 +38,15 @@
     const interior = nodo("div", "ancho barra-sistema-interior");
     const izquierda = nodo("div", "barra-sistema-marca");
     const icono = nodo("img", "barra-sistema-icono");
-    Object.assign(icono, { src: "assets/marcas/icono.png", alt: "", width: 18, height: 18 });
+    Object.assign(icono, { src: "assets/marcas/icono-rajon.png", alt: "", width: 18, height: 18 });
     const nombre = nodo("span", "barra-sistema-nombre");
     nombre.append(nodo("span", "barra-sistema-colectivo", "Colectivo artístico "), nodo("strong", "", "Basura Moderna"));
-    izquierda.append(icono, nodo("span", "barra-sistema-os", "BM//OS"), nombre);
+    const os = nodo("button", "barra-sistema-os", "BM//OS");
+    os.type = "button";
+    os.setAttribute("aria-haspopup", "dialog");
+    os.title = "Propiedades de pantalla";
+    os.addEventListener("click", abrirTemas);
+    izquierda.append(icono, os, nombre);
     const derecha = nodo("div", "barra-sistema-estado");
     const reloj = nodo("span", "barra-sistema-reloj");
     const fecha = nodo("span", "barra-sistema-fecha"), hora = nodo("span", "barra-sistema-hora");
@@ -61,6 +66,95 @@
     franja.replaceChildren(interior);
     // En celular la barra se pega arriba: la barra de anclas necesita saber su alto.
     new ResizeObserver(() => raiz.style.setProperty("--alto-barra-sistema", franja.offsetHeight + "px")).observe(franja);
+  }
+
+  // Propiedades de pantalla (9.2): clic en «BM//OS» → elegir el mouse y la paleta de la interfaz.
+  // Se aplica al tiro y se guarda solo en este navegador (localStorage «bm-tema»); la cabeza de
+  // cada página lo vuelve a poner antes de pintar. «Restablecer» vuelve al rojo y al mouse de la casa.
+  const CURSORES = [
+    ["basura", "Basura", "Hueso y negro, puño rojo. El de la casa."],
+    ["cromo", "Cromo", "Plata de PS2 con franjas."],
+    ["acido", "Ácido", "Negro con contorno verde de fósforo."]
+  ];
+  const PALETAS = [
+    ["basura", "Basura", "El rojo de siempre."],
+    ["aero", "Frutiger Aero", "Celeste de vidrio."],
+    ["mate", "Mate", "Negro plano, sin brillos."],
+    ["w2k", "Windows 2000", "Gris seco y barra azul."],
+    ["xp", "Windows XP", "Azul Luna."]
+  ];
+  function leerTema() {
+    try { return { paleta: "basura", cursor: "basura", ...JSON.parse(localStorage.getItem("bm-tema") || "{}") }; } catch { return { paleta: "basura", cursor: "basura" }; }
+  }
+  function aplicarTema(tema) {
+    for (const clave of ["paleta", "cursor"]) {
+      if (tema[clave] && tema[clave] !== "basura") raiz.setAttribute("data-" + clave, tema[clave]);
+      else raiz.removeAttribute("data-" + clave);
+    }
+    try {
+      if (tema.paleta === "basura" && tema.cursor === "basura") localStorage.removeItem("bm-tema");
+      else localStorage.setItem("bm-tema", JSON.stringify({ paleta: tema.paleta, cursor: tema.cursor }));
+    } catch {}
+  }
+  let dialogoTema = null;
+  function abrirTemas() {
+    if (!dialogoTema) {
+      dialogoTema = nodo("dialog", "ventana dialogo-tema");
+      dialogoTema.setAttribute("aria-labelledby", "tema-titulo");
+      const barra = nodo("div", "ventana-barra");
+      const titulo = nodo("span", "", "propiedades_de_pantalla.exe");
+      titulo.id = "tema-titulo";
+      titulo.setAttribute("aria-label", "Propiedades de pantalla");
+      barra.append(titulo);
+      const cuerpo = nodo("form", "ventana-cuerpo");
+      cuerpo.method = "dialog";
+      const grupo = (clave, leyenda, opciones, muestra) => {
+        const campo = nodo("fieldset");
+        campo.append(nodo("legend", "", leyenda));
+        const lista = nodo("div", "tema-opciones");
+        for (const [valor, nombre, detalle] of opciones) {
+          const opcion = nodo("label", "tema-opcion");
+          const radio = Object.assign(nodo("input"), { type: "radio", name: clave, value: valor });
+          radio.addEventListener("change", () => { const tema = leerTema(); tema[clave] = valor; aplicarTema(tema); });
+          opcion.append(radio, muestra(valor), nodo("span", "", nombre), nodo("small", "", detalle));
+          lista.append(opcion);
+        }
+        campo.append(lista);
+        return campo;
+      };
+      const muestraCursor = valor => {
+        const caja = nodo("span", "tema-cursores");
+        caja.setAttribute("aria-hidden", "true");
+        for (const c of ["flecha", "mano", "texto", "espera"]) caja.append(Object.assign(nodo("img"), { src: `assets/cursores/${valor}/${c}.png`, alt: "" }));
+        return caja;
+      };
+      const muestraPaleta = valor => {
+        const barra = nodo("span", "tema-muestra");
+        barra.dataset.p = valor;
+        barra.setAttribute("aria-hidden", "true");
+        barra.append(nodo("i"));
+        return barra;
+      };
+      const acciones = nodo("div", "tema-acciones");
+      const restablecer = Object.assign(nodo("button", "boton-sistema", "Restablecer"), { type: "button" });
+      restablecer.addEventListener("click", () => { aplicarTema({ paleta: "basura", cursor: "basura" }); marcar(); });
+      const aceptar = Object.assign(nodo("button", "boton-sistema", "Aceptar"), { type: "submit" });
+      acciones.append(restablecer, aceptar);
+      cuerpo.append(grupo("cursor", "Mouse", CURSORES, muestraCursor), grupo("paleta", "Paleta de colores", PALETAS, muestraPaleta), acciones);
+      dialogoTema.append(barra, cuerpo);
+      // Clic fuera de la ventana (en el fondo oscuro) también la cierra
+      dialogoTema.addEventListener("click", e => { if (e.target === dialogoTema) dialogoTema.close(); });
+      document.body.append(dialogoTema);
+    }
+    function marcar() {
+      const tema = leerTema();
+      for (const clave of ["paleta", "cursor"]) {
+        const radio = dialogoTema.querySelector(`input[name="${clave}"][value="${tema[clave]}"]`);
+        if (radio) radio.checked = true;
+      }
+    }
+    marcar();
+    dialogoTema.showModal();
   }
   montarBarraSistema();
 

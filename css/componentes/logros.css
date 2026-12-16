@@ -107,7 +107,7 @@
     border: 0;
     background: none;
     text-align: right;
-    cursor: text;
+    cursor: var(--cursor-texto);
   }
   .nombre-partida .corchetes {
     font-size: 24px;
@@ -223,7 +223,7 @@
   }
   /* 9.2: toda medalla se puede ampliar con un clic */
   #lista-logros .logro-medalla {
-    cursor: zoom-in;
+    cursor: var(--cursor-lupa-mas);
   }
   #lista-logros .logro:not(.hecho) .logro-medalla:is(:hover, :focus-visible) {
     transform: scale(1.06);
@@ -237,7 +237,7 @@
     place-items: center;
     padding: 24px;
     background: rgba(0, 0, 0, 0);
-    cursor: zoom-out;
+    cursor: var(--cursor-lupa-menos);
     transition: background .35s ease;
   }
   .medalla-ampliada.abierta {

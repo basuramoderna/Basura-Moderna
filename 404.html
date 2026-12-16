@@ -35,6 +35,10 @@
           var recarga = nav && nav.type === "reload";
           var deFuera = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
           if (!quieto && (recarga || deFuera)) raiz.classList.add("arrancando");
+          // Tema elegido en BM//OS (paleta y juego de mouse): solo en este navegador.
+          var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
+          if (tema && tema.paleta && tema.paleta !== "basura") raiz.setAttribute("data-paleta", tema.paleta);
+          if (tema && tema.cursor && tema.cursor !== "basura") raiz.setAttribute("data-cursor", tema.cursor);
         } catch (e) {}
       })();
     </script>

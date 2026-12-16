@@ -116,7 +116,7 @@
     place-items: center;
     padding: 16px;
     background: linear-gradient(rgba(22, 22, 22, .9), rgba(22, 22, 22, .9)), url("../../assets/decoracion/fotocopia-oscura.webp") center / 420px, #161616;
-    cursor: wait;
+    cursor: var(--cursor-espera);
   }
   .arranque-rata {
     flex: none;
@@ -203,7 +203,7 @@
     padding: 4px 6px 3px 12px;
     border: 0;
     border-radius: 9px 9px 0 0;
-    background: linear-gradient(180deg, #ffb3aa 0%, #ff6a5c 6%, #e8392d 28%, #d8231b 50%, var(--rojo-profundo) 86%, #a3150f 100%);
+    background: linear-gradient(180deg, var(--rojo-luz) 0%, var(--rojo-claro) 6%, var(--rojo-medio) 28%, var(--rojo-medio) 50%, var(--rojo-profundo) 86%, var(--rojo-oscuro) 100%);
     color: #fff;
     font: 400 24px/1 var(--letra-sistema);
     letter-spacing: .02em;
@@ -254,9 +254,9 @@
     padding: 0 0 5px;
     border: 1px solid #fff;
     border-radius: 4px;
-    background: linear-gradient(180deg, #ff9d93 0%, #f0473c 45%, var(--rojo-profundo) 100%);
-    box-shadow: inset 0 0 0 1px rgba(90, 13, 10, .6), 0 1px 0 rgba(0, 0, 0, .35);
-    cursor: pointer;
+    background: linear-gradient(180deg, var(--rojo-brillo) 0%, var(--rojo-claro) 45%, var(--rojo-profundo) 100%);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rojo-sombra) 60%, transparent), 0 1px 0 rgba(0, 0, 0, .35);
+    cursor: var(--cursor-mano);
   }
   .ventana-minimizar::before {
     content: "";
@@ -277,7 +277,7 @@
     border-top-width: 3px;
   }
   .ventana-minimizar:is(:hover, :focus-visible) {
-    background: linear-gradient(180deg, #ffc4bd 0%, #ff6a5c 45%, #e02a22 100%);
+    background: linear-gradient(180deg, var(--rojo-luz) 0%, var(--rojo-claro) 45%, var(--rojo-medio) 100%);
     outline: none;
   }
   .ventana-minimizar:focus-visible {
@@ -312,7 +312,7 @@
     height: 24px;
     margin: 0;
     padding: 0 6px;
-    background: linear-gradient(90deg, var(--rojo-sombra) 0%, #a3150f 45%, #e8392d 100%);
+    background: linear-gradient(90deg, var(--rojo-sombra) 0%, var(--rojo-oscuro) 45%, var(--rojo-medio) 100%);
     border: 0;
   }
   .arranque-titulo::before {
@@ -394,7 +394,7 @@
     font: 400 1rem/1.5 var(--texto);
     font-weight: 700;
     line-height: 1.55;
-    background: linear-gradient(rgba(200, 30, 23, .84), rgba(200, 30, 23, .84)), url("../../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo-profundo);
+    background: linear-gradient(color-mix(in srgb, var(--rojo-profundo) 84%, transparent), color-mix(in srgb, var(--rojo-profundo) 84%, transparent)), url("../../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo-profundo);
     color: #fff;
     text-shadow: 1px 1px 0 rgba(0, 0, 0, .55);
   }
