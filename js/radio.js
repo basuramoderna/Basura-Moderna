@@ -856,7 +856,7 @@ function retratoConectando() {
 //   1. Sin llamada, el DJ dice una frase de locutor (porDefecto).
 //   2. «Llamar»: un saludo y una frase para que hable quien llama (conversacion).
 //   3. Aparecen cinco temas: Pista, Recomendación, Personal, Consejo y Anécdota.
-//   4. Cada tema tiene su secuencia; todas terminan con un cierre (se acaba el tiempo) y una despedida.
+//   4. Cada tema tiene su secuencia; todas terminan con un cierre (se acaba el tiempo) y después solo queda colgar (9.10: sin despedida aparte).
 // Todas las frases se editan en el panel (Radio → La cabina). Una línea puede llevar [[corchetes]]:
 // se ven como en el resto del sitio y, si se sabe adónde, son enlace.
 const TEMAS_CODEC = [["pista", "Pista"], ["recomendacion", "Recomendación"], ["personal", "Personal"], ["consejo", "Consejo"], ["anecdota", "Anécdota"]];
@@ -957,10 +957,11 @@ function iniciarCodec(codec, datos = {}) {
   botones.append(temas, llamar, seguir, colgar);
   caja.append(dj, centro, tu, dialogo, botones);
 
-  // Una línea es texto, o un objeto { texto, enlaces: { "Nombre": url }, secreto } para las que llevan formato.
+  // Una línea es texto, o un objeto { texto, enlaces: { "Nombre": url }, nivel } para las que llevan formato
+  // (nivel: la pista va del color del nivel de su logro).
   const textoDe = linea => typeof linea === "string" ? linea : linea.texto;
   function pintarLinea(linea) {
-    const destino = typeof linea === "string" ? pantalla : nodo("span", linea.secreto ? "codec-secreto" : "");
+    const destino = typeof linea === "string" ? pantalla : nodo("span", linea.nivel ? "codec-pista codec-nivel-" + linea.nivel : linea.secreto ? "codec-pista codec-nivel-5" : "");
     for (const parte of textoDe(linea).split(/(\[\[[^\]]+\]\])/)) {
       const nombre = /^\[\[([^\]]+)\]\]$/.exec(parte)?.[1];
       if (!nombre) { if (parte) destino.append(document.createTextNode(parte)); continue; }
@@ -1059,14 +1060,15 @@ function iniciarCodec(codec, datos = {}) {
     });
   });
 
-  const cierre = () => [una("cierres", ["¡SE NOS ACABÓ EL TIEMPO!!!"]), una("despedidas", ["¡CAMBIO Y FUERA!!!"])];
+  const cierre = () => [una("cierres", ["¡SE NOS ACABÓ EL TIEMPO!!! ¡CAMBIO Y FUERA!!!"])];
   const TEMA = {
     pista() {
       const faltan = window.BM_LOGROS?.bloqueados() || [];
       if (faltan.length) {
         const logro = elegirUna(faltan);
         document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "pistas", valor: logro.id } }));
-        return [una("pistaInicio", ["¿UNA PISTA???"]), una("pistaFuente", ["ME DIJERON ALGO ASÍ COMO..."]), "«" + logro.pista + "»"];
+        // 9.10: la pista sale del color del nivel de su logro (verde, azul, rojo, amarillo o morado)
+        return [una("pistaInicio", ["¿UNA PISTA???"]), una("pistaFuente", ["ME DIJERON ALGO ASÍ COMO..."]), { texto: "«" + logro.pista + "»", nivel: logro.nivel }];
       }
       // Basura de platino: el DJ cuenta la pista de un secreto, en morado.
       const secretos = window.BM_LOGROS?.secretosBloqueados?.() || [];
@@ -1074,7 +1076,7 @@ function iniciarCodec(codec, datos = {}) {
       if (!secretos.length) return [...inicio, una("pistaNadaMas", ["...aunque ya lo sabes todo."])];
       const secreto = elegirUna(secretos);
       document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "pistas", valor: secreto.id } }));
-      return [...inicio, { texto: "«" + secreto.pista + "»", secreto: true }];
+      return [...inicio, { texto: "«" + secreto.pista + "»", nivel: secreto.nivel || 5 }];
     },
     recomendacion() {
       const musicales = (datos.artistas || []).filter(a => (a.tipo || "musical") === "musical" && (a.tocatas || []).length);

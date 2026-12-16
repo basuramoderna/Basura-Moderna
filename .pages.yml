@@ -743,12 +743,7 @@ content:
             list: true
           - name: cierres
             label: "Cierres (se acabó el tiempo)"
-            description: "Van al final de cada tema."
-            type: string
-            list: true
-          - name: despedidas
-            label: "Despedidas"
-            description: "La última frase de cada llamada."
+            description: "La última frase de cada tema; después solo queda colgar (desde la 9.10 no hay despedidas aparte)."
             type: string
             list: true
           - name: voz

@@ -194,10 +194,16 @@
     text-underline-offset: 3px;
   }
   /* Pista de un secreto (solo para basuras de platino) */
-  .codec-texto .codec-secreto {
-    color: #c48bff;
-    text-shadow: 0 0 6px rgba(169, 68, 255, .6);
+  /* La pista va del color del nivel de su logro (9.10), un poco más clara para leerse en la pantalla negra */
+  .codec-texto .codec-pista {
+    color: color-mix(in srgb, var(--nivel-pista) 75%, #fff);
+    text-shadow: 0 0 6px color-mix(in srgb, var(--nivel-pista) 60%, transparent);
   }
+  .codec-nivel-1 { --nivel-pista: var(--nivel-1); }
+  .codec-nivel-2 { --nivel-pista: var(--nivel-2); }
+  .codec-nivel-3 { --nivel-pista: var(--nivel-3); }
+  .codec-nivel-4 { --nivel-pista: var(--nivel-4); }
+  .codec-nivel-5 { --nivel-pista: var(--nivel-5); }
   @keyframes codec-habla {
     50% { filter: brightness(1.35); }
   }

@@ -13,6 +13,8 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 - **LA RATASEÑAL más paciente:** la pestaña empieza a llamar («Te fuiste?», «3... 2... 1... AHORA!») después de un minuto fuera, no apenas se cambia de pestaña. La ventana para volver se corre igual.
 - **Pistas de los logros reescritas para el DJ:** como DJ T.H.C las presenta como algo que leyó, escuchó o soñó («ME DIJERON ALGO ASÍ COMO...»), ahora suenan a rumor, papelito o rayado de pared en vez de instrucción. Cambiadas en `js/logros.js` y en la pestaña «Logros» de la planilla.
 - **Videoteca con 18 canales:** dos nuevos desde la planilla (Rosa Moribunda en vivo en Thelonious y Conejo Esquizoide - Andrómeda).
+- **Pistas del color de su logro:** en La cabina, la pista sale del color del nivel del logro al que apunta (verde, azul, rojo, amarillo; los secretos, en morado). Pistas corregidas en ortografía y puntuación.
+- **La cabina sin despedidas:** cada tema termina con un cierre y después solo queda colgar. Todas las secciones del DJ quedan con 13 frases (Consejos, con 14), en la planilla y en el sitio.
 
 ### Versión 9.9
 
