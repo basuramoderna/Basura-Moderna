@@ -87,12 +87,12 @@
     // 8.5: logros nuevos de Noctan (planilla «Logros»)
     { id: "guardar", nivel: 2, nombre: "CTRL + S", como: "Guarda tu memory card en un archivo .sav.", texto: "En caso de accidentes.", pista: "Las memory cards se pierden. Por eso existe el .sav: guárdalo en un lugar seguro.", forma: "copia", color: "cromo", icono: "S" },
     { id: "bestia", nivel: 2, nombre: "LA MARCA DE LA BESTIA", como: "Busca 666 en el buscador y hazle clic.", texto: "La rata es un ángel caído.", pista: "El número de la bestia te revelará un nuevo camino.", forma: "diablo", color: "rojo", icono: "6" },
-    { id: "offline", nivel: 2, nombre: "NOOB", como: "Consigue 30 puntos o más en el minijuego.", texto: "Vibe-coded BasuraSlop.", pista: "Con treinta salas limpias, la cosa se empieza a poner seria.", forma: "pantalla", color: "acido", icono: "30" },
+    { id: "offline", nivel: 2, nombre: "NOOB", como: "Consigue 30 puntos o más en The Bolsing of Noisac.", texto: "Vibe-coded BasuraSlop.", pista: "Con treinta salas limpias, la cosa se empieza a poner seria.", forma: "pantalla", color: "acido", icono: "30" },
     { id: "konami", nivel: 2, nombre: "CÓDIGO RATAMI", como: "↑ ↑ ↓ ↓ ← → ← → B A", texto: "Por supuesto que sí.", pista: "Arriba, arriba, abajo, abajo, izquierda, derecha, izquierda, derecha, B, A.", forma: "estrella", color: "magenta", icono: "BA" },
     { id: "aplastar", nivel: 1, nombre: "NOOOOOO", como: "Aplasta una ratita.", texto: "¡LLAMEN A UNA AMBULANCIA!!!!!!", pista: "Pobrecitas... no las aplastes.", forma: "rata", color: "rojo", icono: "x1" },
     { id: "error", nivel: 3, nombre: "PARTIDA CORRUPTA", como: "Llega a una página rota.", texto: "01000011 01001000 01010101 01010000 01000001 01001100 01001111", pista: "Hay páginas que no existen, pero que igual se pueden alcanzar. Vete a saber tú cómo.", forma: "hex", color: "cromo", icono: "404" },
     { id: "pedido", nivel: 2, nombre: "LOGRO AL DENTE", como: "Pídele un logro al buscador.", texto: "¿Para servir o llevar?", pista: "Si te falta un logro, quizás solo tienes que pedirlo.", forma: "globo", color: "oro", icono: "?" },
-    { id: "offline2", nivel: 3, nombre: "PRO", como: "Consigue 100 puntos o más en el minijuego.", texto: "Official Basura Moment #37", pista: "Como mínimo cien salas, y ya estaremos hablando de un experto.", forma: "pantalla", color: "oro", icono: "100" },
+    { id: "offline2", nivel: 3, nombre: "PRO", como: "Consigue 60 puntos o más en The Bolsing of Noisac.", texto: "Official Basura Moment #37", pista: "Como mínimo sesenta salas, y ya estaremos hablando de un experto.", forma: "pantalla", color: "oro", icono: "60" },
     { id: "dj", nivel: 1, nombre: "DJ T.H.C", como: "Llama al DJ.", texto: "¡TOLOZA HOMO CHAN SINTONIZANDO EN VIVO!!!", pista: "DJ T.H.C atiende llamadas en La cabina de Warén FM. Llámalo, no muerde.", forma: "casete", color: "cian", icono: "DJ" },
     { id: "zapping", nivel: 1, nombre: "ZAPPING", como: "Haz clic en «Tocata aleatoria» 5 veces.", texto: "Podría hacer esto todo el día.", pista: "Cinco veces seguidas yendo hacia donde sea y ya estás haciendo zapping.", forma: "pantalla", color: "cian", icono: "CH" },
     { id: "impaciente", nivel: 1, nombre: "IMPACIENTE", como: "Sáltate la pantalla de arranque.", texto: "Ey, ey, más despacio, cerebrito.", pista: "La pantalla de arranque se puede saltar. Para los que no tienen tiempo que perder.", forma: "rayo", color: "acido", icono: ">>" },
@@ -102,7 +102,7 @@
     { id: "secreto2", nivel: 5, nombre: "TENEMOS QUE IR MÁS PROFUNDO", como: "Encuentra todos los códigos impresos.", texto: "CIGARRA6606", pista: "Seis frecuencias impresas... y ninguna repetida. Las ratas que las juntan todas bajan más profundo.", forma: "ojo", color: "cromo", icono: "x6" },
     { id: "secreto3", nivel: 5, nombre: "NEW GAME+", como: "Formatea la memory card después de conseguir el platino.", texto: "Un verdadero GAMER.", pista: "Para empezar de nuevo, primero hay que terminarlo todo. Después... formatear.", forma: "corona", color: "platino", icono: "+" },
     { id: "secreto5", nivel: 5, nombre: "CUARTA PARED", como: "Imprime la ficha de una tocata.", texto: "Interacciones ya consideradas.", pista: "Este archivo también existe en papel. Una ficha impresa nunca se pierde.", forma: "copia", color: "cromo", icono: "P" },
-    { id: "secreto6", nivel: 5, nombre: "HACKER", como: "Consigue 666 puntos o más en el minijuego.", texto: "giveitem c118\nrepeat 50", pista: "Seiscientas sesenta y seis salas. Ni una menos.", forma: "pantalla", color: "rojo", icono: "666" },
+    { id: "secreto6", nivel: 5, nombre: "HACKER", como: "Termina The Bolsing of Noisac en la pieza 666.", texto: "giveitem c118\nrepeat 50", pista: "Seiscientas sesenta y seis salas. Ni una menos.", forma: "pantalla", color: "rojo", icono: "666" },
     { id: "secreto7", nivel: 5, nombre: "RUTA RARA", como: "Aplasta 666 ratitas.", texto: "Ella se hizo más fuerte.", pista: "Seiscientas sesenta y seis vidas inocentes. Ella se acuerda de todas.", forma: "rata", color: "magenta", icono: "666" },
     { id: "secreto8", nivel: 5, nombre: "NOCLIP", como: "LAT 66 LNG 666", texto: "La ubicación del objeto.", pista: "Al norte del norte, donde el mapa da la vuelta: 66 y 666.", forma: "estrella", color: "cian", icono: "?" },
     { id: "secreto9", nivel: 5, nombre: "ALQUIMIA RATÓNICA", como: "Haz clic en el logro de platino desbloqueado 66 veces.", texto: "BASURA DE AMATISTA", pista: "El platino se transmuta a fuerza de insistir. Toca y toca y toca...", forma: "corona", color: "magenta", icono: "66" },
@@ -125,7 +125,7 @@
   // Una sola vez: se quitan si no se ganaron jugando las salas (y el platino, si dependía de PRO).
   if (!estado.revisionSinSenal) {
     const salas = Math.max(0, ...(estado.salasSinSenal || []).map(Number).filter(Number.isFinite));
-    for (const [id, meta] of [["offline", 30], ["offline2", 100], ["secreto6", 666]]) {
+    for (const [id, meta] of [["offline", 30], ["offline2", 60]]) {
       if (estado.logros[id] && salas < meta) {
         delete estado.logros[id];
         if (id === "offline2") delete estado.logros.platino;
@@ -318,6 +318,8 @@
     agregarA(e.detail.lista, e.detail.valor);
     if (e.detail.lista === "frecuencias") revisarFrecuencias();
     if (e.detail.lista === "salasSinSenal") revisarSinSenal();
+    // HACKER (9.11): salir de The Bolsing of Noisac con la partida corrupta de la pieza 666
+    if (e.detail.lista === "noisac" && e.detail.valor === "hackeado") desbloquear("secreto6");
   });
   // ARG / TENEMOS QUE IR MÁS PROFUNDO: frecuencias impresas encontradas (son 6, ver herramientas/frecuencias.mjs).
   function revisarFrecuencias() {
@@ -325,13 +327,12 @@
     if (encontradas >= 1) desbloquear("secreto1");
     if (encontradas >= 6) desbloquear("secreto2");
   }
-  // NOOB / PRO / HACKER: mejor puntaje de Sin señal en salas (js/juegos.js).
+  // NOOB / PRO: mejor puntaje de The Bolsing of Noisac en piezas (js/noisac.js; antes, Sin señal).
   // La lista «sinSenal» es del corredor de antes de la 8.5, con otros puntos: no cuenta.
   function revisarSinSenal() {
     const mejor = Math.max(0, ...(estado.salasSinSenal || []).map(Number).filter(Number.isFinite));
     if (mejor >= 30) desbloquear("offline");
-    if (mejor >= 100) desbloquear("offline2");
-    if (mejor >= 666) desbloquear("secreto6");
+    if (mejor >= 60) desbloquear("offline2");
   }
 
   // Lo que necesitan otras partes: la pantalla de arranque (contador) y el codec de Warén FM (pistas).
@@ -347,6 +348,8 @@
       const lista = [];
       // LA MARCA DE LA BESTIA: no lleva a ningún lado y desaparece una vez conseguido.
       if (t === "666" && !estado.logros.bestia) lista.push({ titulo: "666", detalle: "▒▒▒ ▒▒▒▒▒▒ ▒▒▒▒▒", accion: () => desbloquear("bestia") });
+      // The Bolsing of Noisac (9.11): escribiendo su nombre completo se abre el juego
+      if (t === "the bolsing of noisac") lista.push({ titulo: "The Bolsing of Noisac", detalle: "Jugar", accion: () => document.dispatchEvent(new CustomEvent("bm:noisac")) });
       // LOGRO AL DENTE: hay que escribir la frase completa.
       if (t === "quiero un logro") lista.push(estado.logros.pedido
         ? { titulo: "Lo siento, es solo uno por persona." }
