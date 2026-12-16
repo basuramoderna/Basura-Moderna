@@ -1,8 +1,12 @@
-# BASURAMODERNA.CL VERSIÓN 9.8
+# BASURAMODERNA.CL VERSIÓN 9.9
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.9
+
+- **Velocidad del CD como en Poolsuite:** el disco acelera parejo hasta unas 3 vueltas por segundo en 1,8 segundos y, al pausar, frena hasta detenerse en 1,4 segundos.
 
 ### Versión 9.8
 

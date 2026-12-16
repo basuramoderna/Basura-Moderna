@@ -377,19 +377,21 @@ function cargarApiSpotify() {
   });
   return apiSpotify;
 }
-// Giro del CD con algo de física (9.8): al dar play agarra velocidad altiro y gira rápido;
-// al pausar se va frenando de a poco, como un disco de verdad. Con movimiento apagado no gira.
+// Giro del CD con algo de física (9.8): medido en Poolsuite, el disco llega a su velocidad máxima,
+// unas 3 vueltas por segundo, en poco menos de 2 segundos, con aceleración pareja como un motor.
+// Al pausar se va frenando de a poco. Con movimiento apagado no gira.
 function giroDeCd(cd) {
-  const VELOCIDAD = 460;  // grados por segundo a toda marcha
+  const VELOCIDAD = 1080;            // grados por segundo a toda marcha (3 vueltas por segundo)
+  const ACELERACION = VELOCIDAD / 1.8;  // llega a toda marcha en 1,8 s
+  const FRENADO = VELOCIDAD / 1.4;      // se detiene en 1,4 s
   let angulo = 0, velocidad = 0, meta = 0, ultimo = 0, pedido = 0;
   const paso = t => {
     const dt = Math.min(.05, (t - (ultimo || t)) / 1000);
     ultimo = t;
-    // acelera fuerte (arranque) y frena suave (inercia)
-    velocidad += (meta - velocidad) * Math.min(1, dt * (meta > velocidad ? 9 : 1.6));
+    velocidad = meta > velocidad ? Math.min(meta, velocidad + ACELERACION * dt) : Math.max(meta, velocidad - FRENADO * dt);
     angulo = (angulo + velocidad * dt) % 360;
     cd.style.transform = `rotate(${angulo.toFixed(2)}deg)`;
-    if (meta === 0 && velocidad < 2) { velocidad = 0; pedido = 0; ultimo = 0; return; }
+    if (meta === 0 && velocidad === 0) { pedido = 0; ultimo = 0; return; }
     pedido = requestAnimationFrame(paso);
   };
   return si => {
