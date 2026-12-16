@@ -1,51 +1,71 @@
 /* ==========================================================================
-   Cursores (9.2, guante en 9.3): pixel art 1:1. ESTE ARCHIVO LO ESCRIBE herramientas/cursores.py:
+   Cursores: pixel art 1:1. ESTE ARCHIVO LO ESCRIBE herramientas/cursores.py:
    no lo editen a mano (cambien el dibujo allá y vuelvan a correrlo).
-   Juegos: basura, cromo, acido, radiactivo (se eligen en el selector de tema, clic en BM//OS).
-   Cada regla del sitio usa var(--cursor-…) en vez de pointer, text, wait, etc.
-   Las rutas parten de la raíz del dominio porque una variable con url() se
-   resuelve donde se usa, no donde se define.
+   Juegos: basura (Mano de obra), fosforo (Fósforo), plata (Plata quemada), plaga (Plaga), tinta (Tinta y aguja), oficina (Horario de oficina).
+   Se eligen en el selector de tema (clic en BM//OS). Cada regla del sitio usa
+   var(--cursor-…) en vez de pointer, text, wait, etc. Las rutas parten de la raíz
+   del dominio porque una variable con url() se resuelve donde se usa.
    ========================================================================== */
 @layer sitio {
   :root {
-    --cursor-flecha: url("/assets/cursores/basura/flecha.png") 3 0, default;
-    --cursor-mano: url("/assets/cursores/basura/mano.png") 4 0, pointer;
+    --cursor-flecha: url("/assets/cursores/basura/flecha.png") 1 0, default;
+    --cursor-mano: url("/assets/cursores/basura/mano.png") 6 0, pointer;
     --cursor-texto: url("/assets/cursores/basura/texto.png") 3 9, text;
     --cursor-espera: url("/assets/cursores/basura/espera.png") 7 10, wait;
     --cursor-prohibido: url("/assets/cursores/basura/prohibido.png") 10 10, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/basura/lupa-mas.png") 8 8, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/basura/lupa-menos.png") 8 8, zoom-out;
+    --cursor-lupa-mas: url("/assets/cursores/basura/lupa-mas.png") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/basura/lupa-menos.png") 9 9, zoom-out;
     --cursor-mira: url("/assets/cursores/basura/mira.png") 11 11, crosshair;
   }
-  :root[data-cursor="cromo"] {
-    --cursor-flecha: url("/assets/cursores/cromo/flecha.png") 3 0, default;
-    --cursor-mano: url("/assets/cursores/cromo/mano.png") 4 0, pointer;
-    --cursor-texto: url("/assets/cursores/cromo/texto.png") 3 9, text;
-    --cursor-espera: url("/assets/cursores/cromo/espera.png") 7 10, wait;
-    --cursor-prohibido: url("/assets/cursores/cromo/prohibido.png") 10 10, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/cromo/lupa-mas.png") 8 8, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/cromo/lupa-menos.png") 8 8, zoom-out;
-    --cursor-mira: url("/assets/cursores/cromo/mira.png") 11 11, crosshair;
+  :root[data-cursor="fosforo"] {
+    --cursor-flecha: url("/assets/cursores/fosforo/flecha.png") 1 0, default;
+    --cursor-mano: url("/assets/cursores/fosforo/mano.png") 10 10, pointer;
+    --cursor-texto: url("/assets/cursores/fosforo/texto.png") 4 9, text;
+    --cursor-espera: url("/assets/cursores/fosforo/espera.png") 10 10, wait;
+    --cursor-prohibido: url("/assets/cursores/fosforo/prohibido.png") 9 9, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/fosforo/lupa-mas.png") 10 10, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/fosforo/lupa-menos.png") 10 10, zoom-out;
+    --cursor-mira: url("/assets/cursores/fosforo/mira.png") 11 11, crosshair;
   }
-  :root[data-cursor="acido"] {
-    --cursor-flecha: url("/assets/cursores/acido/flecha.png") 3 0, default;
-    --cursor-mano: url("/assets/cursores/acido/mano.png") 4 0, pointer;
-    --cursor-texto: url("/assets/cursores/acido/texto.png") 3 9, text;
-    --cursor-espera: url("/assets/cursores/acido/espera.png") 7 10, wait;
-    --cursor-prohibido: url("/assets/cursores/acido/prohibido.png") 10 10, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/acido/lupa-mas.png") 8 8, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/acido/lupa-menos.png") 8 8, zoom-out;
-    --cursor-mira: url("/assets/cursores/acido/mira.png") 11 11, crosshair;
+  :root[data-cursor="plata"] {
+    --cursor-flecha: url("/assets/cursores/plata/flecha.png") 1 0, default;
+    --cursor-mano: url("/assets/cursores/plata/mano.png") 11 11, pointer;
+    --cursor-texto: url("/assets/cursores/plata/texto.png") 3 9, text;
+    --cursor-espera: url("/assets/cursores/plata/espera.png") 11 11, wait;
+    --cursor-prohibido: url("/assets/cursores/plata/prohibido.png") 10 10, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/plata/lupa-mas.png") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/plata/lupa-menos.png") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/plata/mira.png") 8 8, crosshair;
   }
-  :root[data-cursor="radiactivo"] {
-    --cursor-flecha: url("/assets/cursores/radiactivo/flecha.png") 3 0, default;
-    --cursor-mano: url("/assets/cursores/radiactivo/mano.png") 4 0, pointer;
-    --cursor-texto: url("/assets/cursores/radiactivo/texto.png") 3 9, text;
-    --cursor-espera: url("/assets/cursores/radiactivo/espera.png") 7 10, wait;
-    --cursor-prohibido: url("/assets/cursores/radiactivo/prohibido.png") 10 10, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/radiactivo/lupa-mas.png") 8 8, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/radiactivo/lupa-menos.png") 8 8, zoom-out;
-    --cursor-mira: url("/assets/cursores/radiactivo/mira.png") 11 11, crosshair;
+  :root[data-cursor="plaga"] {
+    --cursor-flecha: url("/assets/cursores/plaga/flecha.png") 1 0, default;
+    --cursor-mano: url("/assets/cursores/plaga/mano.png") 10 9, pointer;
+    --cursor-texto: url("/assets/cursores/plaga/texto.png") 3 9, text;
+    --cursor-espera: url("/assets/cursores/plaga/espera.png") 10 7, wait;
+    --cursor-prohibido: url("/assets/cursores/plaga/prohibido.png") 10 10, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/plaga/lupa-mas.png") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/plaga/lupa-menos.png") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/plaga/mira.png") 11 11, crosshair;
+  }
+  :root[data-cursor="tinta"] {
+    --cursor-flecha: url("/assets/cursores/tinta/flecha.png") 2 0, default;
+    --cursor-mano: url("/assets/cursores/tinta/mano.png") 10 10, pointer;
+    --cursor-texto: url("/assets/cursores/tinta/texto.png") 2 9, text;
+    --cursor-espera: url("/assets/cursores/tinta/espera.png") 9 9, wait;
+    --cursor-prohibido: url("/assets/cursores/tinta/prohibido.png") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/tinta/lupa-mas.png") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/tinta/lupa-menos.png") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/tinta/mira.png") 12 12, crosshair;
+  }
+  :root[data-cursor="oficina"] {
+    --cursor-flecha: url("/assets/cursores/oficina/flecha.png") 1 0, default;
+    --cursor-mano: url("/assets/cursores/oficina/mano.png") 4 0, pointer;
+    --cursor-texto: url("/assets/cursores/oficina/texto.png") 3 9, text;
+    --cursor-espera: url("/assets/cursores/oficina/espera.png") 7 10, wait;
+    --cursor-prohibido: url("/assets/cursores/oficina/prohibido.png") 10 10, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/oficina/lupa-mas.png") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/oficina/lupa-menos.png") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/oficina/mira.png") 10 10, crosshair;
   }
   @media (pointer: fine) {
     html {

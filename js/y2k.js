@@ -71,18 +71,22 @@
   // Propiedades de pantalla (9.2): clic en «BM//OS» → elegir el mouse y la paleta de la interfaz.
   // Se aplica al tiro y se guarda solo en este navegador (localStorage «bm-tema»); la cabeza de
   // cada página lo vuelve a poner antes de pintar. «Restablecer» vuelve al rojo y al mouse de la casa.
+  // Seis juegos de mouse (herramientas/cursores.py) y seis paletas (css/componentes/temas.css).
   const CURSORES = [
-    ["basura", "Basura", "Guante hueso con puño rojo. El de la casa."],
-    ["cromo", "Cromo", "Plata de PS2 con franjas."],
-    ["acido", "Ácido", "Negro con contorno verde de fósforo."],
-    ["radiactivo", "Radiactivo", "Verde ácido entero, puño magenta."]
+    ["basura", "Mano de obra", "Guante que apunta y mano rockera. El de la casa."],
+    ["fosforo", "Fósforo", "Monitor verde: todo de alambre."],
+    ["plata", "Plata quemada", "Cromo de PS2, destellos y un CD."],
+    ["plaga", "Plaga", "La rata: cola, hocico y queso."],
+    ["tinta", "Tinta y aguja", "Flash de tatuaje: daga, corazón y calavera."],
+    ["oficina", "Horario de oficina", "El escritorio de 1998."]
   ];
   const PALETAS = [
-    ["basura", "Basura", "El rojo de siempre."],
-    ["aero", "Frutiger Aero", "Celeste de vidrio."],
-    ["mate", "Mate", "Negro plano, sin brillos."],
-    ["w2k", "Windows 2000", "Gris seco y barra azul."],
-    ["xp", "Windows XP", "Azul Luna."]
+    ["basura", "Brasa", "El rojo de la casa."],
+    ["aero", "Pecera", "Celeste de vidrio y burbujas."],
+    ["mate", "Cenicero", "Negro plano, sin brillos."],
+    ["w2k", "Ministerio", "Gris de repartición pública, barra azul."],
+    ["xp", "Pradera", "El azul del cerro verde con nubes."],
+    ["acido", "Reactor", "Verde ácido que brilla en la oscuridad."]
   ];
   function leerTema() {
     try { return { paleta: "basura", cursor: "basura", ...JSON.parse(localStorage.getItem("bm-tema") || "{}") }; } catch { return { paleta: "basura", cursor: "basura" }; }
