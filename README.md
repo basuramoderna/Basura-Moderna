@@ -7,6 +7,10 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 ### Versión 9.9
 
 - **Velocidad del CD como en Poolsuite:** el disco acelera parejo hasta unas 3 vueltas por segundo en 1,8 segundos y, al pausar, frena hasta detenerse en 1,4 segundos.
+- **La rotación sigue sola:** cuando termina un tema, suena el siguiente disco de la semana; después del último, todo queda quieto.
+- **Pantalla bloqueada del celular:** mientras suena la rotación, el teléfono muestra el tema, la banda y la portada, con reproducir, pausar, anterior, siguiente y la barra de avance (en iPhone, los controles que pone YouTube).
+- **Mano rockera redibujada** a su tamaño nuevo, con la línea del pulgar nítida.
+- **Sitio más liviano:** videos de los banners recomprimidos (−27 %), logos, dibujos y medallas con la transparencia comprimida (−1 MB), fuentes en WOFF2 (−20 %) y miniaturas de afiches más livianas. En celular el inicio pasa de 2,2 MB a 1,7 MB y Warén FM de 2,9 MB a 2,3 MB. Se borraron stickers y texturas que ya no se usaban.
 
 ### Versión 9.8
 

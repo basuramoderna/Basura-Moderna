@@ -27,12 +27,6 @@ media:
     output: assets/fotos
     extensions: [webp, jpg, jpeg, png]
     rename: safe
-  - name: rotacion
-    label: Portadas de «Rotación semanal»
-    input: assets/rotacion
-    output: assets/rotacion
-    extensions: [webp, jpg, jpeg, png]
-    rename: safe
   - name: videos
     label: Videos de fondo de los banners
     input: assets/videos

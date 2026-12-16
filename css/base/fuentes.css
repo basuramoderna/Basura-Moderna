@@ -19,26 +19,26 @@
    Licencia SIL OFL (assets/fuentes/dotgothic16-OFL.txt). */
 @font-face {
   font-family: "BM Sistema";
-  src: url("../../assets/fuentes/dotgothic16-gruesa.woff") format("woff");
+  src: url("../../assets/fuentes/dotgothic16-gruesa.woff2") format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Basura Pixel";
-  src: url("../../assets/fuentes/basura-pixel.woff") format("woff");
+  src: url("../../assets/fuentes/basura-pixel.woff2") format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: "DejaVu Mono BM";
-  src: url("../../assets/fuentes/dejavu-mono.woff") format("woff");
+  src: url("../../assets/fuentes/dejavu-mono.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "DejaVu Mono BM";
-  src: url("../../assets/fuentes/dejavu-mono-negrita.woff") format("woff");
+  src: url("../../assets/fuentes/dejavu-mono-negrita.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
