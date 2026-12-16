@@ -428,7 +428,10 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
   // La pantalla negra: de dónde es (arriba, en color secundario), el tema y la banda, y los mandos.
   const pantalla = nodo("div", "disco-pantalla");
   if (disco.ciudad) pantalla.append(nodo("p", "meta", "Desde " + disco.ciudad));
-  pantalla.append(nodo("h3", "", disco.tema), nodo("p", "rotacion-banda", disco.banda || ""));
+  // «de Banda» o «de A y B»: solo texto, sin enlaces (las fichas van en el botón de abajo)
+  const autores = disco.artistas && disco.artistas.length ? disco.artistas : [disco.banda].filter(Boolean);
+  const autoria = autores.length > 1 ? autores.slice(0, -1).join(", ") + " y " + autores[autores.length - 1] : autores[0] || "";
+  pantalla.append(nodo("h3", "", disco.tema), nodo("p", "rotacion-banda", autoria ? "de " + autoria : ""));
   const mandos = nodo("div", "disco-mandos");
   pantalla.append(mandos);
   const reproductor = nodo("div", "disco-video");
