@@ -556,7 +556,6 @@ const ICONOS_CODEC = {
   llamar: ["dd.....", "ddd....", ".dd....", ".dd....", "..dd...", "...dddd", "....ddd"],
   colgar: [".......", ".......", ".ddddd.", "ddddddd", "dd...dd", "dd...dd", "......."],
   seguir: ["d......", "ddd....", "ddddd..", "ddddddd", "ddddd..", "ddd....", "d......"],
-  terminar: [".......", ".ddddd.", ".ddddd.", ".ddddd.", ".ddddd.", ".ddddd.", "......."],
   pista: ["..ddd..", ".d...d.", ".....d.", "....d..", "...d...", ".......", "...d..."],
   recomendacion: ["..ddddd", "..d...d", "..d...d", "..d...d", "ddd.ddd", "ddd.ddd", "......."],
   personal: ["..ddd..", "..ddd..", "..ddd..", ".......", ".ddddd.", "ddddddd", "ddddddd"],

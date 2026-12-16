@@ -3,7 +3,8 @@
 // Las usan todas las páginas. Los textos editables se insertan como texto, nunca como HTML.
 //
 // Índice
-//   1. Nodos, enlaces e imágenes
+//   1. Nodos, enlaces e imágenes (y los avisos: «no se puede encontrar», zapping a otra página,
+//      cintas de «PRÓXIMAMENTE» y texto en 0 y 1)
 //   2. Fechas en hora de Chile
 //   3. Movimiento (sí / no) y sonido
 //   4. Pantalla de tele: estática y zapping de los banners
