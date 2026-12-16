@@ -724,12 +724,62 @@ content:
             label: "Personal · 2. El DJ habla de sí mismo o del programa"
             type: string
             list: true
-          - name: consejoInicio
-            label: "Consejo · 1. Entrada"
+          - name: efemeridesInicio
+            label: "Efemérides · 1. Entrada"
+            description: "Después el DJ busca en el archivo una tocata de un día como hoy (o de esa semana) de años anteriores."
             type: string
             list: true
-          - name: consejos
-            label: "Consejo · 2. Algo del sitio para probar o explorar"
+          - name: efemeridesReaccion
+            label: "Efemérides · 2. Reacción (si encontró una tocata)"
+            type: string
+            list: true
+          - name: efemeridesNada
+            label: "Efemérides · Sin tocatas por estas fechas"
+            type: string
+            list: true
+          - name: correoInicio
+            label: "Correo · 1. Entrada"
+            type: string
+            list: true
+          - name: correo
+            label: "Correo · 2. Cartas de oyentes y respuestas del DJ"
+            description: "Sin comillas (el DJ las pone), con la firma al final; la respuesta, en la voz del DJ."
+            type: object
+            list: true
+            fields:
+              - name: carta
+                label: Carta
+                type: text
+              - name: respuesta
+                label: Respuesta del DJ
+                type: text
+          - name: horoscopoInicio
+            label: "Horóscopo · 1. Entrada"
+            type: string
+            list: true
+          - name: horoscopoA
+            label: "Horóscopo · 2. Primera parte (termina en coma)"
+            description: "Se arma con una primera parte y una segunda al azar; es la misma para cada signo durante todo el día."
+            type: string
+            list: true
+          - name: horoscopoB
+            label: "Horóscopo · 3. Segunda parte"
+            type: string
+            list: true
+          - name: horoscopoCierre
+            label: "Horóscopo · 4. Cierre"
+            type: string
+            list: true
+          - name: boletinInicio
+            label: "Boletín · 1. Entrada"
+            type: string
+            list: true
+          - name: boletin
+            label: "Boletín · 2. Noticia del subsuelo"
+            type: string
+            list: true
+          - name: boletinRemate
+            label: "Boletín · 3. Remate"
             type: string
             list: true
           - name: anecdotaInicio

@@ -833,7 +833,10 @@ const ICONOS_CODEC = {
   pista: ["..ddd..", ".d...d.", ".....d.", "....d..", "...d...", ".......", "...d..."],
   recomendacion: ["..ddddd", "..d...d", "..d...d", "..d...d", "ddd.ddd", "ddd.ddd", "......."],
   personal: ["..ddd..", "..ddd..", "..ddd..", ".......", ".ddddd.", "ddddddd", "ddddddd"],
-  consejo: ["..ddd..", ".ddddd.", ".ddddd.", ".ddddd.", "..ddd..", "..ddd..", "...d..."],
+  efemerides: ["ddddddd", "d.....d", "ddddddd", "d.d.d.d", "ddddddd", "d.d.d.d", "ddddddd"],
+  correo: [".......", "ddddddd", "dd...dd", "d.d.d.d", "d..d..d", "d.....d", "ddddddd"],
+  horoscopo: ["..ddd..", ".dd....", "dd.....", "dd.....", "dd.....", ".dd....", "..ddd.."],
+  boletin: ["ddddddd", "d.....d", "d.ddd.d", "d.....d", "d.dd..d", "d.....d", "ddddddd"],
   anecdota: ["ddd.ddd", "d.ddd.d", "d..d..d", "d..d..d", "d..d..d", "ddddddd", "......."]
 };
 function iconoCodec(nombre) {
@@ -855,11 +858,21 @@ function retratoConectando() {
 // La cabina, paso a paso:
 //   1. Sin llamada, el DJ dice una frase de locutor (porDefecto).
 //   2. «Llamar»: un saludo y una frase para que hable quien llama (conversacion).
-//   3. Aparecen cinco temas: Pista, Recomendación, Personal, Consejo y Anécdota.
+//   3. Aparecen los temas: Pista, Recomendación, Personal, Efemérides, Correo, Horóscopo, Boletín y Anécdota
+//      (9.10: Consejo se fue, porque repetía lo que ya dicen las pistas; los nuevos son cosas que solo da el DJ).
 //   4. Cada tema tiene su secuencia; todas terminan con un cierre (se acaba el tiempo) y después solo queda colgar (9.10: sin despedida aparte).
 // Todas las frases se editan en el panel (Radio → La cabina). Una línea puede llevar [[corchetes]]:
 // se ven como en el resto del sitio y, si se sabe adónde, son enlace.
-const TEMAS_CODEC = [["pista", "Pista"], ["recomendacion", "Recomendación"], ["personal", "Personal"], ["consejo", "Consejo"], ["anecdota", "Anécdota"]];
+const TEMAS_CODEC = [["pista", "Pista"], ["recomendacion", "Recomendación"], ["personal", "Personal"], ["efemerides", "Efemérides"],
+  ["correo", "Correo"], ["horoscopo", "Horóscopo"], ["boletin", "Boletín"], ["anecdota", "Anécdota"]];
+const SIGNOS = ["ARIES", "TAURO", "GÉMINIS", "CÁNCER", "LEO", "VIRGO", "LIBRA", "ESCORPIO", "SAGITARIO", "CAPRICORNIO", "ACUARIO", "PISCIS"];
+const COLORES_SUERTE = ["ROJO BRASA", "VERDE REACTOR", "AZUL PECERA", "GRIS CENICERO", "AMARILLO CINTA DE OBRA", "MORADO SECRETO", "NEGRO FOTOCOPIA", "CROMO"];
+// Un número fijo para un texto (el horóscopo de un signo es el mismo para todos durante el día)
+function semilla(texto) {
+  let h = 2166136261;
+  for (const c of texto) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+  return h;
+}
 
 function iniciarCodec(codec, datos = {}) {
   const caja = document.getElementById("codec-cabina");
@@ -1099,7 +1112,56 @@ function iniciarCodec(codec, datos = {}) {
       return [una("recomendacionInicio", ["¡UNA RECOMENDACIÓN!!!"]), una("recomendacionPresenta", ["TE PRESENTO A..."]), linea];
     },
     personal: () => [una("personalInicio", ["¡UNA PREGUNTA PERSONAL!!!"]), una("personal", ["TRANSMITO DESDE EL SUBSUELO."])],
-    consejo: () => [una("consejoInicio", ["¡UN CONSEJO!!!"]), una("consejos", ["MIRA BIEN LOS RINCONES DE LA PÁGINA."])],
+    // Efemérides (9.10): una tocata del archivo de un día como hoy (o de esa semana) en años anteriores
+    efemerides() {
+      const inicio = una("efemeridesInicio", ["¡EFEMÉRIDES!!!"]);
+      const hoy = hoyEnChile();
+      const anio = Number(hoy.slice(0, 4));
+      const alDia = f => new Date(anio + f.slice(4) + "T12:00");
+      const candidatas = (datos.tocatas || []).filter(t => !t.simulada && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || "") && Number(t.fecha.slice(0, 4)) < anio)
+        .map(t => ({ t, distancia: Math.round(Math.abs(alDia(t.fecha) - new Date(hoy + "T12:00")) / 864e5) }))
+        .filter(c => Number.isFinite(c.distancia) && c.distancia <= 7);
+      if (!candidatas.length) return [inicio, una("efemeridesNada", ["...NADA POR ESTAS FECHAS."])];
+      const exactas = candidatas.filter(c => c.distancia === 0);
+      const { t, distancia } = elegirUna(exactas.length ? exactas : candidatas);
+      const hace = anio - Number(t.fecha.slice(0, 4));
+      const titulo = t.titulo.toUpperCase();
+      const enlaces = { [titulo]: fichaURL(t.id) };
+      const bandas = (t.bandas || []).slice(0, 4).map(nombre => {
+        const artista = (datos.artistas || []).find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(nombre)));
+        const mayus = nombre.toUpperCase();
+        if (artista) enlaces[mayus] = "artista.html?id=" + encodeURIComponent(artista.id);
+        return "[[" + mayus + "]]";
+      });
+      const masBandas = (t.bandas || []).length > 4 ? " Y MÁS" : "";
+      const lista = bandas.length > 1 ? bandas.slice(0, -1).join(", ") + (masBandas ? ", " + bandas.at(-1) + masBandas : " Y " + bandas.at(-1)) : bandas[0] || "";
+      const lugar = [t.sala, t.ciudad].filter(Boolean).join(", ").toUpperCase();
+      const cuando = distancia === 0 ? "¡UN DÍA COMO HOY" : "¡POR ESTAS FECHAS (EL " + fechaCL(t.fecha, { day: "numeric", month: "long" }).toUpperCase() + ")";
+      const texto = cuando + ", HACE " + hace + (hace === 1 ? " AÑO" : " AÑOS") + ", [[" + titulo + "]] " + (lista ? "JUNTABA A " + lista : "ABRÍA SUS PUERTAS") + (lugar ? " EN " + lugar : "") + "!!!";
+      return [inicio, { texto, enlaces }, una("efemeridesReaccion", ["¡CÓMO PASA EL TIEMPO!!!"])];
+    },
+    // Correo de los oyentes (9.10): una carta inventada y la respuesta del DJ
+    correo() {
+      const cartas = (codec.correo || []).filter(c => c && c.carta && c.respuesta);
+      const inicio = una("correoInicio", ["¡LLEGÓ CORREO!!!"]);
+      if (!cartas.length) return [inicio, "...ESTÁ VACÍO. ¡ESCRÍBANNOS, QUERIDOS AUDITORES!!!"];
+      const { carta, respuesta } = elegirUna(cartas);
+      return [inicio, "«" + carta.trim() + "»", respuesta];
+    },
+    // Horóscopo de la cañería (9.10): cada llamada lee un signo; para cada signo, la predicción es la misma todo el día
+    horoscopo() {
+      const signo = elegirUna(SIGNOS);
+      const n = semilla(hoyEnChile() + signo);
+      const de = (clave, respaldo, salto) => { const l = lista(clave, respaldo); return l[(n >>> salto) % l.length]; };
+      return [
+        una("horoscopoInicio", ["¡EL HORÓSCOPO!!!"]),
+        "[[" + signo + "]]: " + de("horoscopoA", ["HOY VA A SONAR ALGO BUENO,"], 0) + " " + de("horoscopoB", ["ASÍ QUE SUBE EL VOLUMEN."], 7),
+        "COLOR DE LA SUERTE: [[" + COLORES_SUERTE[(n >>> 14) % COLORES_SUERTE.length] + "]]. NÚMERO DE LA SUERTE: [[" + ((n >>> 3) % 667) + "]].",
+        una("horoscopoCierre", ["ESO DICEN LOS ASTROS."])
+      ];
+    },
+    // Boletín del subsuelo (9.10): noticias absurdas del mundo rata
+    boletin: () => [una("boletinInicio", ["¡BOLETÍN URGENTE!!!"]), una("boletin", ["SIN NOVEDADES EN LA CAÑERÍA."]), una("boletinRemate", ["¡SEGUIREMOS INFORMANDO!!!"])],
     anecdota() {
       const conNota = (datos.tocatas || []).filter(t => t.nota);
       const inicio = una("anecdotaInicio", ["¡UNA ANÉCDOTA!!!"]);

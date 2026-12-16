@@ -15,6 +15,12 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 - **Videoteca con 18 canales:** dos nuevos desde la planilla (Rosa Moribunda en vivo en Thelonious y Conejo Esquizoide - Andrómeda).
 - **Pistas del color de su logro:** en La cabina, la pista sale del color del nivel del logro al que apunta (verde, azul, rojo, amarillo; los secretos, en morado). Pistas corregidas en ortografía y puntuación.
 - **La cabina sin despedidas:** cada tema termina con un cierre y después solo queda colgar. Todas las secciones del DJ quedan con 13 frases (Consejos, con 14), en la planilla y en el sitio.
+- **La cabina con cosas que solo da el DJ:** se va Consejo (repetía lo que ya dicen las pistas) y llegan cuatro temas nuevos, cada uno con su pestaña en la planilla y 13 frases por columna:
+  - **Efemérides:** busca en el archivo una tocata de un día como hoy (o de esa semana) en años anteriores y la cuenta con sus bandas, que llevan a su ficha y a la de la tocata.
+  - **Correo:** el DJ lee la carta de un oyente inventado y le responde.
+  - **Horóscopo:** lee un signo al azar; para cada signo, la predicción, el color y el número de la suerte son los mismos todo el día.
+  - **Boletín:** noticias absurdas del subsuelo, con su remate.
+  Los ocho temas quedan en dos filas de cuatro (dos columnas en el celular).
 
 ### Versión 9.9
 
