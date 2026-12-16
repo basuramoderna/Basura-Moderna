@@ -445,8 +445,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    justify-content: flex-end;  /* 9.2: «Ir a:» pegado a los botones, no confundirlo con otro buscador */
+    gap: 10px;
     min-height: 44px;
   }
   .barra-anclas-interior::before {

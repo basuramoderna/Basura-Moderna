@@ -95,6 +95,7 @@
   .tarjeta-acciones {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 10px;
     margin-left: auto;
     align-self: flex-end;
@@ -105,7 +106,7 @@
     padding: 0;
     border: 0;
     background: none;
-    text-align: left;
+    text-align: right;
     cursor: text;
   }
   .nombre-partida .corchetes {
@@ -118,6 +119,7 @@
   .campo-nombre-partida {
     flex: 1 0 100%;
     max-width: 420px;
+    margin-left: auto;
     padding: 4px 8px;
     border: 2px solid var(--acido);
     background: #050505;
@@ -202,7 +204,7 @@
   :is(.logro, .aviso-medalla).nivel-3 { --aro-color: var(--nivel-3); }
   :is(.logro, .aviso-medalla).nivel-4 { --aro-color: var(--nivel-4); }
   :is(.logro, .aviso-medalla).nivel-5 { --aro-color: var(--nivel-5); }
-  .logro-medalla text {
+  :is(.logro-medalla, .medalla-grande-dibujo) text {
     font: 26px "Basura Pixel", monospace;
     fill: var(--negro-profundo);
   }
@@ -219,6 +221,70 @@
   .logro.hecho .logro-medalla:is(:hover, :focus-visible) {
     transform: rotate(-8deg) scale(1.08);
   }
+  /* 9.2: toda medalla se puede ampliar con un clic */
+  #lista-logros .logro-medalla {
+    cursor: zoom-in;
+  }
+  #lista-logros .logro:not(.hecho) .logro-medalla:is(:hover, :focus-visible) {
+    transform: scale(1.06);
+  }
+  /* Medalla ampliada: la página se oscurece y la medalla crece desde su lugar */
+  .medalla-ampliada {
+    position: fixed;
+    inset: 0;
+    z-index: 9985;  /* sobre la ventana de cookies y el HUD */
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0);
+    cursor: zoom-out;
+    transition: background .35s ease;
+  }
+  .medalla-ampliada.abierta {
+    background: rgba(0, 0, 0, .82);
+  }
+  .medalla-ampliada:focus {
+    outline: none;
+  }
+  .medalla-grande {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    margin: 0;
+  }
+  .medalla-grande-dibujo {
+    width: min(64vmin, 420px);
+    aspect-ratio: 1;
+    transition: transform .42s cubic-bezier(.2, .8, .25, 1);
+    will-change: transform;
+  }
+  .medalla-grande .medalla-grande-dibujo :is(svg, img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    object-fit: contain;
+    --aro: drop-shadow(4px 0 0 var(--aro-color)) drop-shadow(-4px 0 0 var(--aro-color))
+      drop-shadow(0 4px 0 var(--aro-color)) drop-shadow(0 -4px 0 var(--aro-color));
+    filter: var(--aro) drop-shadow(8px 10px 0 #000);
+  }
+  .medalla-grande:not(.hecho) .medalla-grande-dibujo :is(svg, img) {
+    filter: var(--aro);
+  }
+  .medalla-ampliada .medalla-grande-dibujo.latido {
+    animation: medalla-latido .18s ease-out;
+  }
+  @keyframes medalla-latido { 50% { transform: scale(1.05); } }
+  .medalla-credito {
+    color: #e8e5de;
+    font: 16px/1.3 var(--letra-sistema);
+    text-align: center;
+    opacity: 0;
+    transition: opacity .3s .15s;
+  }
+  .medalla-ampliada.abierta .medalla-credito {
+    opacity: 1;
+  }
   .logro-info {
     position: absolute;
     z-index: 20;
@@ -233,6 +299,7 @@
     border: 2px solid var(--acido);
     box-shadow: 4px 4px 0 var(--rojo);
     text-align: left;
+    pointer-events: none;  /* 9.2: en celular aparece al tocar y no debe robarse el clic que amplía la medalla */
   }
   .logro:is(:hover, :focus-within) .logro-info {
     display: grid;
