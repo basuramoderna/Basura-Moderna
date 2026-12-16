@@ -33,7 +33,7 @@
           "tema": "Walve Cobra Su Parte",
           "banda": "Légamo",
           "ciudad": "Valparaíso",
-          "youtube": "",
+          "youtube": "https://www.youtube.com/watch?v=-cgv-H7ZxfQ",
           "spotify": "https://open.spotify.com/track/6pkpfitm4qQjUmlNV2kWqc",
           "bandcamp": "https://legamo.bandcamp.com/track/walve-cobra-su-parte",
           "tocata": "2026-09-05-festival-basura"
@@ -41,8 +41,8 @@
         {
           "tema": "EL GAVILÁN/GAVILÁN",
           "banda": "Phuyu y la Fantasma",
-          "ciudad": "",
-          "youtube": "",
+          "ciudad": "Concepción",
+          "youtube": "https://www.youtube.com/watch?v=avuTvlFxphM",
           "spotify": "https://open.spotify.com/track/5IMKRnYR9QnSQgZDesvMkh",
           "bandcamp": "",
           "tocata": "2026-08-01-phuyu-y-la-fantasma-en-valpo"
@@ -50,8 +50,8 @@
         {
           "tema": "Atrapa a Mendoza",
           "banda": "Respuestas Negativas",
-          "ciudad": "",
-          "youtube": "",
+          "ciudad": "Valparaíso",
+          "youtube": "https://www.youtube.com/watch?v=6ume-JsfrIQ",
           "spotify": "https://open.spotify.com/track/5RwWxuSuxirwFvU9RQAhqW",
           "bandcamp": "",
           "tocata": "2026-10-10-lala-fest"
@@ -59,8 +59,8 @@
         {
           "tema": "JAVULIGAN",
           "banda": "Narrativa",
-          "ciudad": "",
-          "youtube": "",
+          "ciudad": "Santiago",
+          "youtube": "https://www.youtube.com/watch?v=rtYxRQAS4Us",
           "spotify": "https://open.spotify.com/track/4aPom8g8h7TClfttG0GPrH",
           "bandcamp": "https://narrativa.bandcamp.com/",
           "tocata": "2026-11-13-valpo-is-yours"
@@ -551,64 +551,84 @@
   ],
   "videos": [
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "La Vaivén - D'Amateur (EP Film)",
+      "credito": "La Vaivén",
       "url": "https://www.youtube.com/watch?v=Z_LcN6Ni9Ec"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Flores - Mujeres y Dios (Video Oficial)",
+      "credito": "Sello Invisible",
       "url": "https://www.youtube.com/watch?v=CK9R1ceFY9o"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Travis Moreno - Astrovela",
+      "credito": "Travis Moreno",
       "url": "https://www.youtube.com/watch?v=kkiwjl_mvzE"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Javiera Electra - Ancla",
+      "credito": "Javiera Electra",
       "url": "https://www.youtube.com/watch?v=j8bQMKfZdOY"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "CircuitoNacional Presenta: Rosa Moribunda | Sesión en Vivo",
+      "credito": "Circuito Nacional",
       "url": "https://www.youtube.com/watch?v=xzDfmWkBqF0"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Phuyu y la fantasma - B| Décimas de Phuyu y la fantasma (Álbum completo y letras)",
+      "credito": "Phuyu y la fantasma",
       "url": "https://www.youtube.com/watch?v=4Os4f8DK8do"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Dadalú - Escapista",
+      "credito": "Dadalú",
       "url": "https://www.youtube.com/watch?v=8HMx5R3OZh0"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "A veces Millä | Ronin Sessions #3",
+      "credito": "Ronin Estudios",
       "url": "https://www.youtube.com/watch?v=8pjxpKx4eAg"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Solución Violeta - Dama Estela (video oficial)",
+      "credito": "Solución Violeta",
       "url": "https://www.youtube.com/watch?v=qvS-V32q1ek"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Rosita Pelua - ACAB (Video Oficial)",
+      "credito": "Rosita Pelua",
       "url": "https://www.youtube.com/watch?v=WSTor_PTH1E"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Respuestas Negativas en Miau Session (editado)",
+      "credito": "Respuestas Negativas",
       "url": "https://www.youtube.com/watch?v=XHAgVXsnG30"
     },
     {
-      "titulo": "",
-      "credito": "",
+      "titulo": "Sapos Sin Lengua - Festival COBAV 2021 [Día 2]",
+      "credito": "Sello Leviatán",
       "url": "https://www.youtube.com/watch?v=fSz3PwTgiYU"
+    },
+    {
+      "titulo": "Flores - Tu Corazón Perfecto (Video Oficial)",
+      "credito": "Sello Invisible",
+      "url": "https://www.youtube.com/watch?v=Jv1q9-Mi7FM"
+    },
+    {
+      "titulo": "A veces Millä Sesión en Vivo | Circuito Nacional",
+      "credito": "Circuito Nacional",
+      "url": "https://www.youtube.com/watch?v=TGzn-iyOmP0"
+    },
+    {
+      "titulo": "Phuyu y la Fantasma - En El Tercero",
+      "credito": "Sesiones En El Tercero",
+      "url": "https://www.youtube.com/watch?v=6DQjhBM5Ays"
+    },
+    {
+      "titulo": "el mejor de los camilos - amigos, vecinos, parientes (en vivo desde la pieza del hermano del mati)",
+      "credito": "Sello Invisible",
+      "url": "https://www.youtube.com/watch?v=vh3b2xGki_E"
     }
   ],
   "transmisiones": [],

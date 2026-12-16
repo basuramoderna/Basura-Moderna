@@ -645,6 +645,7 @@ content:
                 type: string
       - name: videos
         label: Videoteca (videos de amigxs)
+        description: "Lo más cómodo es la pestaña «Videoteca» de la planilla (python3 herramientas/importar_videoteca.py Videoteca.csv). El orden de la lista es el orden de los canales."
         type: object
         list:
           collapsible:
