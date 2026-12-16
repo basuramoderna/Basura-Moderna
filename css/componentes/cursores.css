@@ -8,7 +8,7 @@
    ========================================================================== */
 @layer sitio {
   :root {
-    --cursor-flecha: url("/assets/cursores/basura/flecha.png") 1 0, default;
+    --cursor-flecha: url("/assets/cursores/basura/flecha.png") 1 1, default;
     --cursor-mano: url("/assets/cursores/basura/mano.png") 6 0, pointer;
     --cursor-texto: url("/assets/cursores/basura/texto.png") 3 9, text;
     --cursor-espera: url("/assets/cursores/basura/espera.png") 7 10, wait;

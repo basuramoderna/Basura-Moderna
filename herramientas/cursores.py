@@ -4,7 +4,7 @@
 Seis juegos de mouse, cada uno con su propia idea (no son el mismo dibujo pintado de otro color).
 Todos tienen los 8 cursores: normal, enlace, texto, espera, prohibido, lupa +, lupa − y mira.
 
-  basura   Mano de obra        guante que apunta con los dedos doblados, mano rockera en los enlaces
+  basura   Mano de obra        guante que apunta con nudillos suaves, mano rockera en los enlaces
   fosforo  Fósforo             monitor de fósforo verde: flecha de alambre, corchetes de selección, giro
   plata    Plata quemada       cromo de PS2: flecha facetada, destello de cuatro puntas, CD de espera
   plaga    Plaga               la rata: flecha con cola, su cara en los enlaces, queso de espera
@@ -250,20 +250,21 @@ def mira(linea="r", centro="r", hueco=4):
 # 1. Mano de obra (por defecto)
 # ======================================================================
 def guante():
-    """Mano que apunta en diagonal, como el emoji ☝ girado: el índice estirado y los otros tres dedos
-    doblados, que se ven como tres rollitos acostados uno sobre otro (con los nudillos a la derecha).
-    El pulgar cruza por delante y abajo va la manga roja."""
+    """Mano que apunta en diagonal, vista por el dorso como el cursor de un videojuego: el índice estirado,
+    el puño liso con tres nudillos suaves y dos pliegues grises apenas marcados. Abajo, la manga roja."""
     partes = [
-        ("pulgar", "o", capsula((-3.4, 19.0), (1.2, 14.6), 1.7)),
-        ("indice", "o", capsula((0, 2.3), (0, 12.5), 2.3)),
-        ("dedo1", "o", capsula((1.4, 11.0), (8.0, 11.0), 1.6)),
-        ("dedo2", "o", capsula((1.4, 14.2), (8.4, 14.2), 1.6)),
-        ("dedo3", "o", capsula((1.8, 17.3), (7.8, 17.3), 1.5)),
-        ("palma", "o", caja(-3.4, 9.0, 10, 22, 3)),
-        ("manga", "r", caja(-3.6, 9.4, 22, 26.4, 0.6)),
+        ("indice", "o", capsula((0, 2.3), (0, 12), 2.4)),
+        ("valle1", "k", capsula((5.25, 12.9), (5.25, 14.2), .55)),
+        ("valle2", "k", capsula((8.0, 13.3), (8.0, 14.6), .55)),
+        ("nudillo1", "o", circulo(3.8, 11.9, 2.1)),
+        ("nudillo2", "o", circulo(6.7, 12.1, 2.1)),
+        ("nudillo3", "o", circulo(9.2, 12.7, 2.0)),
+        ("puno", "o", caja(-2.6, 10.8, 11.6, 21.6, 3.6)),
+        ("manga", "r", caja(-2.8, 11.2, 21.6, 26, 0.6)),
     ]
-    sin = {frozenset(("indice", "palma")), frozenset(("dedo1", "indice"))}
-    return armar(partes, 30, sin, [("manga", lambda u, v: 23.8 < v < 24.6)])
+    mano = ["indice", "valle1", "valle2", "nudillo1", "nudillo2", "nudillo3", "puno"]
+    sin = {frozenset((a, b)) for a in mano for b in mano if a != b}  # sin líneas por dentro: solo el contorno
+    return armar(partes, 35, sin)
 
 
 MANO_ROCK = leer("""
@@ -560,7 +561,7 @@ JUEGOS = {
         "nombre": "Mano de obra",
         "dibujos": {"flecha": guante(), "mano": MANO_ROCK, "texto": ibeam(), "espera": reloj_arena(),
                     "prohibido": prohibido(), "lupa-mas": lupa("+"), "lupa-menos": lupa("-"), "mira": mira()},
-        "colores": {"X": "#0b0b0b", "o": "#f1f0e9", "r": "#ff372f", "w": "#f1f0e9", "s": "#ff372f",
+        "colores": {"X": "#0b0b0b", "o": "#f1f0e9", "r": "#ff372f", "w": "#f1f0e9", "s": "#ff372f", "k": "#bdb9ae",
                     "g": ("#2ff3ff", 70)},
         "luz": "#ffffff", "sombra": "#aaa69c", "proyectada": 110,
     },
