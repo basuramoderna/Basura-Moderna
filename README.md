@@ -8,6 +8,7 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 
 - **Botones del pie:** sonido y movimiento ahora son botones de 88 × 31 como los demás. Sonido: una nota gris; al silenciar, queda dentro de un círculo tachado. Movimiento: un semáforo peatonal, verde con el monito caminando o rojo con el monito quieto.
 - **[[GAMER]]:** botón nuevo al final de la fila del pie que abre el minijuego Sin señal sin tener que cortar internet.
+- **Productoras enlazadas:** 33 sellos y productoras de «Organiza» y «Colabora» llevan ahora a su Instagram (59 apariciones en el archivo).
 - **Fichas de artista renovadas:** cabecera de fotocopia con el afiche más reciente de fondo, nombre en letras recortadas, procedencia en recorte, redes con íconos de cromo y un HUD con tocatas, afiches, registros y año de inicio (sin datos repetidos). La discografía va en tarjetas con la portada de cada disco y un fondo del color complementario a la portada (la construcción automática copia las portadas a `assets/espejo/` y calcula el color). Tocatas, afiches y fotos pasan en carruseles infinitos que se detienen al pasar el mouse o al tocarlos.
 - **Contacto del inicio:** cada enlace lleva su ícono de cromo (cámara, sobre, tele).
 - **Contador de logros:** los secretos conseguidos se suman aparte, en morado: «44+1 / 60». Siguen sin contar para el total ni para el platino.
