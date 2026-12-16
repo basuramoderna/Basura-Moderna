@@ -7,6 +7,7 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 ### Versión 9.7
 
 - **Videoteca en la planilla:** nueva pestaña «Videoteca» (una fila por canal, en orden: enlace de YouTube, título, crédito y comentarios que no se publican) y `herramientas/importar_videoteca.py` para pasarla al sitio. Ahora son 16 canales y todos muestran su título y su crédito en la guía de canales, en vez de «Canal 01».
+- **En rotación como Poolsuite:** cada disco es ahora un CD con la portada impresa en todo el disco, brillo tornasol en rayos y el centro de plástico punteado, que gira mientras suena y asoma por el costado de su equipo (panel claro con pantalla negra y los datos). Un solo botón manda: el ▶ del equipo reproduce y pausa. El video de YouTube (o el reproductor de Spotify) sigue viéndose chico debajo, porque sus reglas no permiten esconderlo, pero sin controles propios; Spotify se maneja con su control remoto oficial y ya no queda apagado al darle play.
 - **Guía de canales a toda altura:** la lista de canales de la Videoteca llega hasta abajo, al mismo alto que la tele.
 
 ### Versión 9.6
