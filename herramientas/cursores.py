@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Cursores del sitio (9.2): pixel art de verdad, un pixel del dibujo = un pixel de la pantalla.
+"""Cursores del sitio: pixel art de verdad, un pixel del dibujo = un pixel de la pantalla.
 
-Dibuja los 8 cursores en los 3 juegos de mouse que elige el selector de tema (BM//OS):
-  basura  · contorno negro, relleno hueso, bisel rojo (el por defecto)
-  cromo   · plata de PS2 con franjas, contorno negro
-  acido   · relleno negro, contorno verde ácido, como un monitor de fósforo
+Seis juegos de mouse, cada uno con su propia idea (no son el mismo dibujo pintado de otro color).
+Todos tienen los 8 cursores: normal, enlace, texto, espera, prohibido, lupa +, lupa − y mira.
 
-Uso:  python3 herramientas/cursores.py            → escribe assets/cursores/<juego>/<cursor>.png
-      python3 herramientas/cursores.py --muestra  → además, una lámina ampliada para revisar
+  basura   Mano de obra        guante que apunta con nudillos suaves, mano rockera en los enlaces
+  fosforo  Fósforo             monitor de fósforo verde: flecha de alambre, corchetes de selección, giro
+  plata    Plata quemada       cromo de PS2: flecha facetada, destello de cuatro puntas, CD de espera
+  plaga    Plaga               la rata: flecha con cola, su cara en los enlaces, queso de espera
+  tinta    Tinta y aguja       flash de tatuaje: daga, corazón, calavera, aguja
+  oficina  Horario de oficina  el escritorio del 98: flecha blanca, manito clásica, reloj de arena
 
-Letras de los dibujos:
-  X contorno · w relleno sin bisel · o relleno (con bisel automático: luz arriba/izquierda, sombra abajo/derecha)
-  r acento (puño, arena, aro de prohibido, mango) · g vidrio · . transparente
-Las figuras redondas (prohibido, lupa, mira) se calculan y su contorno se agrega solo.
-Los puntos calientes (dónde «hace clic» cada cursor) están en css/componentes/cursores.css.
+Uso:  python3 herramientas/cursores.py            → assets/cursores/<juego>/<cursor>.png
+                                                    y css/componentes/cursores.css (puntos calientes)
+      python3 herramientas/cursores.py --muestra ruta.png   → además, una lámina ampliada para revisar
+
+Los dibujos son matrices de letras. «X» es el contorno, «.» lo transparente y «o» el relleno
+principal, que recibe un bisel automático (luz arriba a la izquierda, sombra abajo a la derecha).
+Cada juego dice de qué color es cada letra. Las formas redondas o giradas se calculan.
 """
 import math
 import sys
@@ -23,195 +27,590 @@ from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "assets" / "cursores"
+CURSORES = ["flecha", "mano", "texto", "espera", "prohibido", "lupa-mas", "lupa-menos", "mira"]
+RESPALDO = {"flecha": "default", "mano": "pointer", "texto": "text", "espera": "wait", "prohibido": "not-allowed",
+            "lupa-mas": "zoom-in", "lupa-menos": "zoom-out", "mira": "crosshair"}
 
-FLECHA = """
-X...........
-XX..........
-XoX.........
-XooX........
-XoooX.......
-XooooX......
-XoooooX.....
-XooooooX....
-XoooooooX...
-XooooooooX..
-XoooooooooX.
-XooooooXXXXX
-XoooXooX....
-XooXXooX....
-XoX..XooX...
-XX...XooX...
-X.....XooX..
-......XooX..
-.......XX...
-"""
 
-# La mano rockera: índice y meñique arriba, el pulgar sujeta los otros dos.
-MANO = """
-...XXX.............
-..XoooX............
-..XoooX............
-..XoooX.......XX...
-..XoooX......XooX..
-..XoooX......XooX..
-..XoooX......XooX..
-..XoooX.XXX..XooX..
-..XoooXXoooX.XooX..
-..XoooXoooXXXXooX..
-..XoooXoooXooXooX..
-.XXoooXoooXooXooX..
-XoooooooooooXoooX..
-XoooooooooooXooooX.
-XoXXXXXXXXXXoooooX.
-XooooooooooooooooX.
-XooooooooooooooooX.
-XooooooooooooooooX.
-.XooooooooooooooX..
-..XrrrrrrrrrrrrX...
-..XrrrrrrrrrrrrX...
-...XXXXXXXXXXXX....
-"""
-
-TEXTO = """
-www.www
-wXXwXXw
-.wwXww.
-..wXw..
-..wXw..
-..wXw..
-..wXw..
-..wXw..
-..wXw..
-..wXw..
-..wXw..
-.wwXww.
-wXXwXXw
-www.www
-"""
-
-ESPERA = """
-XXXXXXXXXXX
-XrrrrrrrrrX
-XXXXXXXXXXX
-.XoooooooX.
-.XorrrrroX.
-..XorrroX..
-...XoroX...
-....XoX....
-....XoX....
-...XoooX...
-..XoorooX..
-.XoorrrooX.
-.XorrrrroX.
-XXXXXXXXXXX
-XrrrrrrrrrX
-XXXXXXXXXXX
-"""
+# ======================================================================
+# Herramientas de dibujo
+# ======================================================================
+def leer(texto):
+    filas = texto.strip("\n").split("\n")
+    ancho = max(len(f) for f in filas)
+    return [list(f.ljust(ancho, ".")) for f in filas]
 
 
 def lienzo(ancho, alto):
     return [["."] * ancho for _ in range(alto)]
 
 
-def contornear(m):
-    """Agrega contorno X a todo lo transparente que toca un relleno o acento."""
+def recortar(m):
+    """Quita filas y columnas vacías del borde."""
+    m = [f[:] for f in m]
+    while m and all(c == "." for c in m[0]):
+        m.pop(0)
+    while m and all(c == "." for c in m[-1]):
+        m.pop()
+    while all(f[0] == "." for f in m):
+        for f in m:
+            f.pop(0)
+    while all(f[-1] == "." for f in m):
+        for f in m:
+            f.pop()
+    return m
+
+
+def contornear(m, letra="X"):
+    """Pone «letra» en todo lo transparente que toca algo pintado."""
     alto, ancho = len(m), len(m[0])
-    nuevo = [fila[:] for fila in m]
-    for y in range(alto):
-        for x in range(ancho):
+    m = [["."] * (ancho + 2)] + [["."] + f + ["."] for f in m] + [["."] * (ancho + 2)]
+    nuevo = [f[:] for f in m]
+    for y in range(alto + 2):
+        for x in range(ancho + 2):
             if m[y][x] != ".":
                 continue
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 vx, vy = x + dx, y + dy
-                if 0 <= vx < ancho and 0 <= vy < alto and m[vy][vx] in "or":
-                    nuevo[y][x] = "X"
+                if 0 <= vx < ancho + 2 and 0 <= vy < alto + 2 and m[vy][vx] not in (".", letra):
+                    nuevo[y][x] = letra
                     break
-    return nuevo
+    return recortar(nuevo)
 
 
-def prohibido():
-    n, c = 17, 8
-    m = lienzo(n, n)
-    for y in range(1, n - 1):
-        for x in range(1, n - 1):
-            d = math.hypot(x - c, y - c)
-            if 4.4 <= d <= 6.6 or (d < 4.6 and abs((x - c) + (y - c)) <= 1):
-                m[y][x] = "r"
-    return contornear(m)
+def halo(m, letra="W"):
+    """Segundo contorno por fuera, para que se vea sobre fondo negro y sobre fondo claro."""
+    return contornear(m, letra)
 
 
-def lupa(signo):
-    n, c = 17, 6
-    m = lienzo(n, n)
-    for y in range(n):
-        for x in range(n):
-            d = math.hypot(x - c, y - c)
-            if 3.6 <= d <= 5.4:
-                m[y][x] = "o"
-            elif d < 3.6:
-                m[y][x] = "g"
-    for i in range(10, 15):  # mango en diagonal, dos pixeles de grueso
-        for dx in (0, 1):
-            if i + dx < n - 1:
-                m[i][i + dx] = "r"
-    m = contornear(m)
-    for i in range(c - 2, c + 3):
-        m[c][i] = "X"
-        if signo == "+":
-            m[i][c] = "X"
+def mascara(ancho, alto, dentro, letra="o"):
+    """Pinta cada pixel cuyo centro cumple dentro(x, y) (que puede devolver la letra a usar)."""
+    m = lienzo(ancho, alto)
+    for y in range(alto):
+        for x in range(ancho):
+            r = dentro(x + .5, y + .5)
+            if r:
+                m[y][x] = r if isinstance(r, str) else letra
     return m
 
 
-def mira():
-    n, c = 17, 8
+def poligono(puntos):
+    def dentro(x, y):
+        hay = False
+        for (x1, y1), (x2, y2) in zip(puntos, puntos[1:] + puntos[:1]):
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                hay = not hay
+        return hay
+    return dentro
+
+
+def capsula(a, b, r):
+    (ax, ay), (bx, by) = a, b
+    def f(u, v):
+        dx, dy = bx - ax, by - ay
+        largo = dx * dx + dy * dy
+        t = 0 if largo == 0 else max(0, min(1, ((u - ax) * dx + (v - ay) * dy) / largo))
+        return math.hypot(u - (ax + t * dx), v - (ay + t * dy)) <= r
+    return f
+
+
+def caja(u0, u1, v0, v1, radio=0):
+    def f(u, v):
+        if not (u0 <= u <= u1 and v0 <= v <= v1):
+            return False
+        cu, cv = min(max(u, u0 + radio), u1 - radio), min(max(v, v0 + radio), v1 - radio)
+        return math.hypot(u - cu, v - cv) <= radio + 1e-9
+    return f
+
+
+def circulo(cx, cy, r):
+    return lambda u, v: math.hypot(u - cx, v - cy) <= r
+
+
+def armar(partes, angulo=0, sin_linea=(), pliegues=()):
+    """Arma una figura con partes [(nombre, letra, forma(u, v))], de la de más adelante a la de más atrás.
+    Entre partes distintas dibuja una línea de contorno (salvo los pares de sin_linea); los pliegues son
+    líneas extra [(parte, forma)] dentro de una parte. Gira la figura «angulo» grados a la izquierda."""
+    a = math.radians(angulo)
+    c, s = math.cos(a), math.sin(a)
+    a_local = lambda x, y: (x * c - y * s, x * s + y * c)
+    def parte_en(x, y):
+        u, v = a_local(x, y)
+        for nombre, letra, forma in partes:
+            if forma(u, v):
+                return nombre, letra
+        return None, "."
+    n, off = 70, 35
+    g = [[parte_en(x - off + .5, y - off + .5) for x in range(n)] for y in range(n)]
+    m = [[letra for _, letra in fila] for fila in g]
+    orden = [p[0] for p in partes]
+    for y in range(n):
+        for x in range(n):
+            nombre = g[y][x][0]
+            if not nombre:
+                continue
+            for dx, dy in ((1, 0), (0, 1)):
+                if x + dx < n and y + dy < n:
+                    otro = g[y + dy][x + dx][0]
+                    if otro and otro != nombre and frozenset((nombre, otro)) not in sin_linea:
+                        if orden.index(nombre) > orden.index(otro):
+                            m[y][x] = "X"
+                        else:
+                            m[y + dy][x + dx] = "X"
+            for parte, forma in pliegues:
+                if nombre == parte and forma(*a_local(x - off + .5, y - off + .5)):
+                    m[y][x] = "X"
+    return contornear(recortar(m))
+
+
+# ======================================================================
+# Piezas comunes (cada juego las colorea a su modo)
+# ======================================================================
+FLECHA_PUNTOS = [(0, 0), (0, 21), (5, 16.5), (9, 24.5), (12.2, 23), (8.4, 15.2), (15, 15.2)]
+
+
+def flecha_base(letra="o"):
+    return contornear(mascara(16, 25, poligono(FLECHA_PUNTOS), letra))
+
+
+def ibeam(alto=19):
+    filas = ["www.www", "wXXwXXw", ".wwXww."] + ["..wXw.."] * (alto - 6) + [".wwXww.", "wXXwXXw", "www.www"]
+    return [list(f) for f in filas]
+
+
+def reloj_arena():
+    return leer("""
+XXXXXXXXXXXXXXX
+XrrrrrrrrrrrrrX
+XXXXXXXXXXXXXXX
+.XgggggggggggX.
+.XgsssssssssgX.
+..XgsssssssgX..
+...XgsssssgX...
+....XgsssgX....
+.....XgsgX.....
+......XgX......
+......XgX......
+.....XgggX.....
+....XgggsgX....
+...XggggsggX...
+..XgggggsgggX..
+.XggggssssssgX.
+.XgsssssssssgX.
+XXXXXXXXXXXXXXX
+XrrrrrrrrrrrrrX
+XXXXXXXXXXXXXXX
+""")
+
+
+def prohibido(aro="r", fondo=None):
+    n, c = 21, 10.5
+    def d(x, y):
+        r = math.hypot(x - c, y - c)
+        if 6.2 <= r <= 9.0 or (r < 6.4 and abs((x - c) - (y - c)) <= 1.2):
+            return aro
+        if fondo and r < 6.2:
+            return fondo
+        return None
+    return contornear(mascara(n, n, d))
+
+
+def lupa(signo, aro="o", vidrio="g", mango="r"):
+    n, c = 22, 8.5
+    def d(x, y):
+        r = math.hypot(x - c, y - c)
+        if 5.2 <= r <= 7.6:
+            return aro
+        if r < 5.2:
+            return vidrio
+        if capsula((13.6, 13.6), (19.5, 19.5), 1.6)(x, y):
+            return mango
+        return None
+    m = contornear(mascara(n, n, d))
+    centro = 9  # centro del vidrio, ya con el contorno
+    for i in range(centro - 3, centro + 4):
+        m[centro][i] = "X"
+        if signo == "+":
+            m[i][centro] = "X"
+    return m
+
+
+def mira(linea="r", centro="r", hueco=4):
+    n, c = 23, 11
     m = lienzo(n, n)
     for i in range(1, n - 1):
-        if abs(i - c) >= 3:
-            m[c][i] = "o"
-            m[i][c] = "o"
-    m[c][c] = "r"
+        if abs(i - c) >= hueco:
+            m[c][i] = linea
+            m[i][c] = linea
+    m[c][c] = centro
     return contornear(m)
 
 
-def leer(texto):
-    filas = [f for f in texto.strip("\n").split("\n")]
-    ancho = max(len(f) for f in filas)
-    return [list(f.ljust(ancho, ".")) for f in filas]
+# ======================================================================
+# 1. Mano de obra (por defecto)
+# ======================================================================
+def guante():
+    """Mano que apunta en diagonal, vista por el dorso como el cursor de un videojuego: el índice estirado,
+    el puño liso con tres nudillos suaves y dos pliegues grises apenas marcados. Abajo, la manga roja."""
+    partes = [
+        ("indice", "o", capsula((0, 2.3), (0, 12), 2.4)),
+        ("valle1", "k", capsula((5.25, 12.9), (5.25, 14.2), .55)),
+        ("valle2", "k", capsula((8.0, 13.3), (8.0, 14.6), .55)),
+        ("nudillo1", "o", circulo(3.8, 11.9, 2.1)),
+        ("nudillo2", "o", circulo(6.7, 12.1, 2.1)),
+        ("nudillo3", "o", circulo(9.2, 12.7, 2.0)),
+        ("puno", "o", caja(-2.6, 10.8, 11.6, 21.6, 3.6)),
+        ("manga", "r", caja(-2.8, 11.2, 21.6, 26, 0.6)),
+    ]
+    mano = ["indice", "valle1", "valle2", "nudillo1", "nudillo2", "nudillo3", "puno"]
+    sin = {frozenset((a, b)) for a in mano for b in mano if a != b}  # sin líneas por dentro: solo el contorno
+    return armar(partes, 35, sin)
 
 
-DIBUJOS = {
-    "flecha": leer(FLECHA),
-    "mano": leer(MANO),
-    "texto": leer(TEXTO),
-    "espera": leer(ESPERA),
-    "prohibido": prohibido(),
-    "lupa-mas": lupa("+"),
-    "lupa-menos": lupa("-"),
-    "mira": mira(),
-}
+MANO_ROCK = leer("""
+....XXXX.............
+...XooooX............
+...XooooX.......XXX..
+...XooooX......XoooX.
+...XooooX......XoooX.
+...XooooX......XoooX.
+...XooooX......XoooX.
+...XooooX......XoooX.
+...XooooXXXX...XoooX.
+...XooooXoooXXXXoooX.
+...XooooXoooXooXoooX.
+...XooooXoooXooXoooX.
+...XooooXXXXXXXXoooX.
+..XooooooooooooXoooX.
+.XoooooooooooooXoooX.
+.XooooXXXXXXXXXXoooX.
+.XoooooooooooooooooX.
+.XoooooooooooooooooX.
+.XoooooooooooooooooX.
+.XoooooooooooooooooX.
+.XoooooooooooooooooX.
+..XoooooooooooooooX..
+...XoooooooooooooX...
+...XXXXXXXXXXXXXXX...
+...XrrrrrrrrrrrrrX...
+...XrrrrrrrrrrrrrX...
+...XXXXXXXXXXXXXXX...
+""")
 
 
-def hexa(c, a=255):
+# ======================================================================
+# 2. Fósforo: monitor verde, todo de alambre
+# ======================================================================
+def alambre(m):
+    """Deja solo el borde de una figura (en «a») y el interior oscuro translúcido («n»), con halo negro."""
+    alto, ancho = len(m), len(m[0])
+    nuevo = lienzo(ancho, alto)
+    for y in range(alto):
+        for x in range(ancho):
+            if m[y][x] == ".":
+                continue
+            borde = any(not (0 <= x + dx < ancho and 0 <= y + dy < alto) or m[y + dy][x + dx] == "."
+                        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            nuevo[y][x] = "a" if borde else "n"
+    return contornear(nuevo)
+
+
+def fosforo_flecha():
+    m = alambre(mascara(16, 25, poligono(FLECHA_PUNTOS)))
+    for y in range(5, 10):  # el cursor de texto que parpadea, adentro de la flecha
+        m[y][3] = "a"
+    return m
+
+
+def corchetes(n=19, brazo=6, centro=True):
+    m = lienzo(n, n)
+    for i in range(brazo):
+        for g in (0, 1):
+            for x, y in ((i, g), (g, i), (n - 1 - i, g), (n - 1 - g, i), (i, n - 1 - g), (g, n - 1 - i),
+                         (n - 1 - i, n - 1 - g), (n - 1 - g, n - 1 - i)):
+                m[y][x] = "a"
+    if centro:
+        c = n // 2
+        for dx in (0, 1):
+            for dy in (0, 1):
+                m[c - 1 + dy][c - 1 + dx] = "a"
+    return contornear(m)
+
+
+def bloque_texto():
+    return contornear([["a"] * 6 for _ in range(16)])
+
+
+def giro():
+    """Ocho rayitas en círculo, de la más brillante a la más apagada: el «cargando» de una terminal."""
+    n, c = 21, 10.5
+    def d(x, y):
+        r = math.hypot(x - c, y - c)
+        if not 4.2 <= r <= 9.2:
+            return None
+        ang = (math.degrees(math.atan2(y - c, x - c)) + 360 + 22.5) % 360
+        sector, dentro = divmod(ang, 45)
+        if not 9 <= dentro <= 36:
+            return None
+        return "abcdeeee"[int(sector)]
+    return contornear(mascara(n, n, d))
+
+
+def caja_tachada():
+    n = 17
+    m = lienzo(n, n)
+    for i in range(n):
+        for g in (0, 1):
+            m[g][i] = m[n - 1 - g][i] = m[i][g] = m[i][n - 1 - g] = "a"
+    for i in range(3, n - 3):
+        m[i][i] = m[i][n - 1 - i] = "a"
+    return contornear(m)
+
+
+def lupa_alambre(signo):
+    """Corchetes de selección con un + o un − adentro."""
+    n = 19
+    m = lienzo(n, n)
+    for i in range(5):
+        for g in (0, 1):
+            for x, y in ((i, g), (g, i), (n - 1 - i, g), (n - 1 - g, i), (i, n - 1 - g), (g, n - 1 - i),
+                         (n - 1 - i, n - 1 - g), (n - 1 - g, n - 1 - i)):
+                m[y][x] = "a"
+    c = n // 2
+    for i in range(c - 3, c + 4):
+        m[c][i] = "a"
+        if signo == "+":
+            m[i][c] = "a"
+    return contornear(m)
+
+
+# ======================================================================
+# 3. Plata quemada: cromo de PS2
+# ======================================================================
+def plata_flecha():
+    """Flecha de cromo partida en dos caras: clara a un lado del eje, oscura al otro."""
+    ex, ey = 10.5, 19.5
+    dentro = poligono(FLECHA_PUNTOS)
+    return contornear(mascara(16, 25, lambda x, y: ("o" if x * ey - y * ex < 0 else "d") if dentro(x, y) else None))
+
+
+def destello(radio=10.5, n=23):
+    """Estrella de cromo de cuatro puntas, como las que flotan en los márgenes del sitio."""
+    c = n / 2
+    def d(x, y):
+        u, v = abs(x - c), abs(y - c)
+        if u ** (2 / 3) + v ** (2 / 3) > radio ** (2 / 3):
+            return None
+        r = math.hypot(u, v)
+        return "w" if r < 1.8 else "o" if (x - c) * (y - c) <= 0 or r < 3 else "d"
+    return contornear(mascara(n, n, d))
+
+
+def disco():
+    """Un CD con su brillo tornasol y el hoyo al medio."""
+    n, c = 23, 11.5
+    def d(x, y):
+        r = math.hypot(x - c, y - c)
+        if r > 10.4 or r < 1.8:
+            return None
+        if r < 3.6:
+            return "t"
+        ang = (math.degrees(math.atan2(y - c, x - c)) + 360) % 360
+        if abs(ang - 225) < 12 and r > 4.5:
+            return "w"
+        return "efgh"[int(ang // 30) % 4]
+    m = contornear(mascara(n, n, d))
+    for y in range(len(m)):  # contorno también alrededor del hoyo
+        for x in range(len(m[0])):
+            if m[y][x] == "t" and any(m[y + dy][x + dx] == "." for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                m[y][x] = "X"
+    return m
+
+
+# ======================================================================
+# 4. Plaga: la rata
+# ======================================================================
+def plaga_flecha():
+    """Flecha de pelaje gris con una cola rosada larga que sale de la base y ondea."""
+    base = mascara(32, 36, poligono(FLECHA_PUNTOS))
+    for i in range(300):
+        t = i / 299
+        x = 11 + 15 * t + 3.2 * math.sin(t * 7)
+        y = 23.5 + 9 * t * (1 - t) * 1.6 + 3.2 * (math.cos(t * 7) - 1) * t
+        if 0 <= int(x) < 32 and 0 <= int(y) < 36 and base[int(y)][int(x)] == ".":
+            base[int(y)][int(x)] = "p"
+    return contornear(recortar(base))
+
+
+def cara_rata():
+    """La cara de la rata de frente: orejas redondas rosadas por dentro, hocico en punta y nariz."""
+    partes = [
+        ("ojo1", "X", circulo(-2.6, 1.6, 1.15)), ("ojo2", "X", circulo(2.6, 1.6, 1.15)),
+        ("nariz", "q", circulo(0, 9.2, 1.3)),
+        ("int1", "p", circulo(-6, -3.4, 1.9)), ("int2", "p", circulo(6, -3.4, 1.9)),
+        ("oreja1", "o", circulo(-6, -3.4, 3.4)), ("oreja2", "o", circulo(6, -3.4, 3.4)),
+        ("cabeza", "o", lambda u, v: (u / 6.2) ** 2 + ((v - 1.5) / 5.6) ** 2 <= 1 or poligono([(-4.6, 4), (4.6, 4), (0, 10.4)])(u, v)),
+    ]
+    sin = {frozenset(p) for p in [("int1", "oreja1"), ("int2", "oreja2"), ("ojo1", "cabeza"), ("ojo2", "cabeza"), ("nariz", "cabeza")]}
+    return armar(partes, 0, sin)
+
+
+def queso():
+    """Un trozo de queso con hoyos, de lado."""
+    puntos = [(0, 9), (19, 2), (19, 15), (0, 15)]
+    hoyos = [(5, 12, 1.6), (11, 9.5, 1.9), (15.5, 12.5, 1.4), (8.5, 14.2, 1.0)]
+    def d(x, y):
+        if not poligono(puntos)(x, y):
+            return None
+        if any(math.hypot(x - hx, y - hy) <= hr for hx, hy, hr in hoyos):
+            return "z"
+        return "v" if y < 2 + 7 * (19 - x) / 19 + 1.4 else "y"
+    return contornear(mascara(20, 16, d))
+
+
+# ======================================================================
+# 5. Tinta y aguja: flash de tatuaje tradicional
+# ======================================================================
+def daga():
+    """La daga del flash de tatuaje, apuntando en diagonal: hoja de hueso, guarda y pomo rojos."""
+    hoja = poligono([(0, -0.5), (2.4, 4), (2.4, 13.2), (-2.4, 13.2), (-2.4, 4)])
+    partes = [
+        ("filo", "c", lambda u, v: -0.7 < u < 0.3 and 3 < v < 13),
+        ("hoja", "b", hoja),
+        ("guarda", "h", caja(-5.2, 5.2, 13.2, 15.4, 1)),
+        ("mango", "k", caja(-1.5, 1.5, 15.4, 21.5, 0)),
+        ("pomo", "h", circulo(0, 23, 2.1)),
+    ]
+    return halo(armar(partes, 45, {frozenset(("hoja", "filo"))}, [("mango", lambda u, v: abs((v - 15.4) % 2.2 - 1.1) < .35)]))
+
+
+def corazon():
+    n = 21
+    def d(x, y):
+        u, v = (x - 10.5) / 9.2, -(y - 9.0) / 9.2
+        if (u * u + v * v - .55) ** 3 - u * u * v ** 3 > 0:
+            return None
+        return "i" if math.hypot(x - 6.2, y - 6.2) < 2.0 else "h"
+    return halo(contornear(mascara(n, n, d)))
+
+
+CALAVERA = leer("""
+.....XXXXXXX.....
+...XXbbbbbbbXX...
+..XbbbbbbbbbbbX..
+.XbbbbbbbbbbbbbX.
+.XbbbbbbbbbbbbbX.
+XbbbbbbbbbbbbbbbX
+XbbXXXXbbbXXXXbbX
+XbXXXXXXbXXXXXXbX
+XbXXXrXXbXXXrXXbX
+XbbXXXXbbbXXXXbbX
+.XbbbbbbXbbbbbbX.
+..XbbbbXXXbbbbX..
+...XbbbbbbbbbX...
+...XbXbXbXbXbX...
+...XbXbXbXbXbX...
+....XXXXXXXXX....
+""")
+
+
+def aguja():
+    filas = ["W.W.W", "XWXWX", ".WXW."] + [".WXW."] * 12 + [".WrW.", "WrrrW", ".WrW.", "..W.."]
+    return [list(f) for f in filas]
+
+
+# ======================================================================
+# 6. Horario de oficina: el escritorio del 98
+# ======================================================================
+MANITO = leer("""
+....XX...........
+...XooX..........
+...XooX..........
+...XooX..........
+...XooX..........
+...XooXXX........
+...XooXooXXX.....
+...XooXooXooXX...
+XX.XooXooXooXoX..
+XoXXooXooXooXoX..
+XooXoooooooooooX.
+.XoooooooooooooX.
+..XooooooooooooX.
+..XooooooooooooX.
+...XooooooooooX..
+...XooooooooooX..
+...XXXXXXXXXXXX..
+""")
+
+
+# ======================================================================
+# Los juegos: dibujos y colores
+# ======================================================================
+def hexa(c):
+    if isinstance(c, tuple):
+        if len(c) == 4:
+            return c
+        base, a = c
+        return hexa(base)[:3] + (a,)
     c = c.lstrip("#")
-    return (int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16), a)
+    return (int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16), 255)
 
 
-# Cada juego: contorno, relleno (por fila, para el cromo), luz, sombra, acento, vidrio y sombra proyectada.
 JUEGOS = {
     "basura": {
-        "X": "#0b0b0b", "o": lambda t: "#f1f0e9", "luz": "#ffffff", "sombra": "#aaa69c",
-        "r": "#ff372f", "g": ("#2ff3ff", 70), "proyectada": 110,
+        "nombre": "Mano de obra",
+        "dibujos": {"flecha": guante(), "mano": MANO_ROCK, "texto": ibeam(), "espera": reloj_arena(),
+                    "prohibido": prohibido(), "lupa-mas": lupa("+"), "lupa-menos": lupa("-"), "mira": mira()},
+        "colores": {"X": "#0b0b0b", "o": "#f1f0e9", "r": "#ff372f", "w": "#f1f0e9", "s": "#ff372f", "k": "#bdb9ae",
+                    "g": ("#2ff3ff", 70)},
+        "luz": "#ffffff", "sombra": "#aaa69c", "proyectada": 110,
     },
-    "cromo": {
-        "X": "#0b0b0b",
-        # Franjas de cromo: blanco arriba, una banda oscura al medio y reflejo abajo
-        "o": lambda t: "#ffffff" if t < .22 else "#c9d3e6" if t < .45 else "#6f7c99" if t < .58 else "#aab6cf" if t < .8 else "#e6ecf7",
-        "luz": "#ffffff", "sombra": "#3f4860",
-        "r": "#8f9bb5", "g": ("#d9e6ff", 90), "proyectada": 110,
+    "fosforo": {
+        "nombre": "Fósforo",
+        "dibujos": {"flecha": fosforo_flecha(), "mano": corchetes(), "texto": bloque_texto(), "espera": giro(),
+                    "prohibido": caja_tachada(), "lupa-mas": lupa_alambre("+"), "lupa-menos": lupa_alambre("-"),
+                    "mira": mira("a", "a", 3)},
+        "colores": {"X": "#000000", "a": "#c6ff1a", "n": ("#000000", 150), "b": "#a6d816", "c": "#7fa812",
+                    "d": "#5a780d", "e": "#3d5209"},
+        "proyectada": 0,
     },
-    "acido": {
-        "X": "#c6ff1a", "o": lambda t: "#0b0b0b", "luz": "#3d5200", "sombra": "#000000",
-        "r": "#c6ff1a", "g": ("#c6ff1a", 45), "proyectada": 0,
+    "plata": {
+        "nombre": "Plata quemada",
+        "dibujos": {"flecha": plata_flecha(), "mano": destello(), "texto": ibeam(), "espera": disco(),
+                    "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
+                    "mira": destello(7.5, 17)},
+        "colores": {"X": "#0b0b0b", "o": "#d7deec", "d": "#6f7c99", "w": "#ffffff", "e": "#ffd6f5", "f": "#cfeeff",
+                    "g": ("#d9e6ff", 110), "h": "#fff1c2", "t": ("#ffffff", 60)},
+        "luz": "#ffffff", "sombra": "#4a5470", "proyectada": 110,
+        "relleno_por_fila": lambda t: "#ffffff" if t < .2 else "#d7deec" if t < .46 else "#8d98b3" if t < .58 else "#c3cce0",
+    },
+    "plaga": {
+        "nombre": "Plaga",
+        "dibujos": {"flecha": plaga_flecha(), "mano": cara_rata(), "texto": ibeam(), "espera": queso(),
+                    "prohibido": prohibido("p"), "lupa-mas": lupa("+", "o", "g", "p"), "lupa-menos": lupa("-", "o", "g", "p"),
+                    "mira": mira("p", "o")},
+        "colores": {"X": "#1b1716", "o": "#9b958c", "p": "#ff9ab8", "q": "#e0577f", "w": "#ff9ab8",
+                    "y": "#ffd23f", "v": "#fff09a", "z": "#c7951a", "g": ("#fff3d6", 90)},
+        "luz": "#c9c3b8", "sombra": "#5e5953", "proyectada": 110,
+    },
+    "tinta": {
+        "nombre": "Tinta y aguja",
+        "dibujos": {"flecha": daga(), "mano": corazon(), "texto": aguja(), "espera": halo(CALAVERA),
+                    "prohibido": halo(prohibido("o")), "lupa-mas": halo(lupa("+", "o", "g", "o")),
+                    "lupa-menos": halo(lupa("-", "o", "g", "o")), "mira": halo(mira("o", "o", 3))},
+        "colores": {"X": "#0b0b0b", "W": "#f4f2ea", "o": "#d4142e", "h": "#d4142e", "i": "#ffffff", "b": "#f4ecd6",
+                    "r": "#d4142e", "g": ("#2a9d5c", 140), "c": "#bdb39a", "k": "#0b0b0b"},
+        "luz": "#ff6b7d", "sombra": "#6e0614", "proyectada": 0,
+    },
+    "oficina": {
+        "nombre": "Horario de oficina",
+        "dibujos": {"flecha": flecha_base(), "mano": MANITO, "texto": ibeam(),
+                    "espera": [[{"r": "X"}.get(c, c) for c in f] for f in reloj_arena()],
+                    "prohibido": prohibido("r", "o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
+                    "mira": mira("X", "X")},
+        "colores": {"X": "#000000", "o": "#ffffff", "w": "#ffffff", "r": "#e01b1b", "s": "#e8c84a", "g": ("#a6caf0", 150),
+                    "d": "#808080"},
+        "proyectada": 0,
     },
 }
 
@@ -220,56 +619,118 @@ def pintar(m, juego):
     alto, ancho = len(m), len(m[0])
     img = Image.new("RGBA", (ancho + 1, alto + 1), (0, 0, 0, 0))
     px = img.load()
-    # Sombra proyectada de 1 pixel abajo a la derecha
-    if juego["proyectada"]:
+    colores = juego["colores"]
+    if juego["proyectada"]:  # sombra proyectada de 1 pixel abajo a la derecha
         for y in range(alto):
             for x in range(ancho):
                 if m[y][x] != ".":
                     px[x + 1, y + 1] = (0, 0, 0, juego["proyectada"])
+    vecino = lambda x, y: m[y][x] if 0 <= x < ancho and 0 <= y < alto else "."
     for y in range(alto):
         for x in range(ancho):
             letra = m[y][x]
             if letra == ".":
                 continue
-            if letra == "X":
-                color = hexa(juego["X"])
-            elif letra == "r":
-                color = hexa(juego["r"])
-            elif letra == "g":
-                color = hexa(*juego["g"])
-            elif letra == "w":
-                color = hexa(juego["o"](.1))
-            else:
-                vecino = lambda dx, dy: m[y + dy][x + dx] if 0 <= x + dx < ancho and 0 <= y + dy < alto else "."
-                if vecino(1, 0) == "X" or vecino(0, 1) == "X":
+            if letra == "o" and juego.get("luz"):
+                if vecino(x + 1, y) == "X" or vecino(x, y + 1) == "X":
                     color = hexa(juego["sombra"])
-                elif vecino(-1, 0) == "X" or vecino(0, -1) == "X":
+                elif vecino(x - 1, y) == "X" or vecino(x, y - 1) == "X":
                     color = hexa(juego["luz"])
+                elif "relleno_por_fila" in juego:
+                    color = hexa(juego["relleno_por_fila"](y / max(1, alto - 1)))
                 else:
-                    color = hexa(juego["o"](y / max(1, alto - 1)))
+                    color = hexa(colores["o"])
+            else:
+                color = hexa(colores.get(letra, colores.get("o", "#ff00ff")))
             px[x, y] = color
     return img
+
+
+def caliente(nombre, m, juego):
+    """Dónde «hace clic» cada cursor: la punta en las flechas y manos que apuntan, el centro en lo demás."""
+    pintados = [(x, y) for y, f in enumerate(m) for x, c in enumerate(f) if c != "."]
+    if nombre == "flecha":
+        return min(pintados, key=lambda p: (p[0] + p[1], p[1]))
+    if nombre == "mano" and juego in ("basura", "oficina"):
+        y = min(p[1] for p in pintados)
+        xs = [p[0] for p in pintados if p[1] == y]
+        return (round(sum(xs) / len(xs)), y)
+    if nombre.startswith("lupa") and juego != "fosforo":
+        return (9, 9)
+    return (len(m[0]) // 2, len(m) // 2)
+
+
+def escribir_css():
+    def bloque(juego):
+        filas = []
+        for n in CURSORES:
+            x, y = caliente(n, JUEGOS[juego]["dibujos"][n], juego)
+            filas.append(f'    --cursor-{n}: url("/assets/cursores/{juego}/{n}.png") {x} {y}, {RESPALDO[n]};')
+        return "\n".join(filas)
+    otros = "\n".join(f'  :root[data-cursor="{j}"] {{\n{bloque(j)}\n  }}' for j in JUEGOS if j != "basura")
+    nombres = ", ".join(f'{j} ({d["nombre"]})' for j, d in JUEGOS.items())
+    css = f"""/* ==========================================================================
+   Cursores: pixel art 1:1. ESTE ARCHIVO LO ESCRIBE herramientas/cursores.py:
+   no lo editen a mano (cambien el dibujo allá y vuelvan a correrlo).
+   Juegos: {nombres}.
+   Se eligen en el selector de tema (clic en BM//OS). Cada regla del sitio usa
+   var(--cursor-…) en vez de pointer, text, wait, etc. Las rutas parten de la raíz
+   del dominio porque una variable con url() se resuelve donde se usa.
+   ========================================================================== */
+@layer sitio {{
+  :root {{
+{bloque("basura")}
+  }}
+{otros}
+  @media (pointer: fine) {{
+    html {{
+      cursor: var(--cursor-flecha);
+    }}
+    a,
+    button,
+    summary,
+    select,
+    label,
+    [role="button"] {{
+      cursor: var(--cursor-mano);
+    }}
+    input:is([type="search"], [type="text"], :not([type])),
+    textarea,
+    [contenteditable] {{
+      cursor: var(--cursor-texto);
+    }}
+    :disabled {{
+      cursor: var(--cursor-prohibido);
+    }}
+  }}
+}}
+"""
+    (RAIZ / "css" / "componentes" / "cursores.css").write_text(css)
 
 
 def main():
     for nombre_juego, juego in JUEGOS.items():
         carpeta = DESTINO / nombre_juego
         carpeta.mkdir(parents=True, exist_ok=True)
-        for nombre, dibujo in DIBUJOS.items():
-            pintar(dibujo, juego).save(carpeta / f"{nombre}.png", optimize=True)
-    print(f"cursores: {len(JUEGOS)} juegos × {len(DIBUJOS)} cursores en assets/cursores/")
+        for viejo in carpeta.glob("*.png"):
+            viejo.unlink()
+        for nombre in CURSORES:
+            pintar(juego["dibujos"][nombre], juego).save(carpeta / f"{nombre}.png", optimize=True)
+    escribir_css()
+    print(f"cursores: {len(JUEGOS)} juegos × {len(CURSORES)} cursores en assets/cursores/ y css/componentes/cursores.css")
     if "--muestra" in sys.argv:
-        escala, celda = 8, 24
-        lamina = Image.new("RGBA", (celda * escala * len(DIBUJOS), celda * escala * len(JUEGOS) * 2), (0, 0, 0, 255))
-        for j, (nombre_juego, juego) in enumerate(JUEGOS.items()):
-            for fondo, color in enumerate(((128, 128, 128, 255), (242, 240, 233, 255))):
-                fila = j * 2 + fondo
-                for i, dibujo in enumerate(DIBUJOS.values()):
-                    img = pintar(dibujo, juego)
-                    caja = Image.new("RGBA", (celda, celda), color if fondo else (16, 16, 16, 255))
-                    caja.alpha_composite(img, (2, 2))
-                    lamina.paste(caja.resize((celda * escala, celda * escala), Image.NEAREST), (i * celda * escala, fila * celda * escala))
-        salida = Path(sys.argv[sys.argv.index("--muestra") + 1]) if len(sys.argv) > sys.argv.index("--muestra") + 1 else RAIZ / "muestra-cursores.png"
+        escala, celda = 5, 34
+        lamina = Image.new("RGBA", (celda * escala * len(CURSORES), celda * escala * len(JUEGOS) * 2), (0, 0, 0, 255))
+        for j, juego in enumerate(JUEGOS.values()):
+            for fondo in (0, 1):
+                for i, nombre in enumerate(CURSORES):
+                    img = pintar(juego["dibujos"][nombre], juego)
+                    cuadro = Image.new("RGBA", (celda, celda), (236, 234, 226, 255) if fondo else (16, 16, 16, 255))
+                    cuadro.alpha_composite(img, (2, 2))
+                    lamina.paste(cuadro.resize((celda * escala, celda * escala), Image.NEAREST),
+                                 (i * celda * escala, (j * 2 + fondo) * celda * escala))
+        i = sys.argv.index("--muestra")
+        salida = Path(sys.argv[i + 1]) if len(sys.argv) > i + 1 else RAIZ / "muestra-cursores.png"
         lamina.save(salida)
         print("lámina:", salida)
 

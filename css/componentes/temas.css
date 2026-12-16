@@ -48,6 +48,24 @@
     --rojo-oscuro: #0636b8;
   }
 
+  :root[data-paleta="acido"] {
+    --rojo: #b4f01a;
+    --rojo-profundo: #3d6100;
+    --rojo-sombra: #121d00;
+    --rojo-luz: #eaffb8;
+    --rojo-brillo: #d2ff4d;
+    --rojo-claro: #9fe01a;
+    --rojo-medio: #5f9400;
+    --rojo-oscuro: #2d4700;
+  }
+  /* Con un acento claro (Reactor y Cenicero), la franja de boletos cambia sus letras para leerse */
+  :root:is([data-paleta="acido"], [data-paleta="mate"]) .franja-boletos span:nth-child(odd) {
+    color: var(--rojo-profundo);
+  }
+  :root:is([data-paleta="acido"], [data-paleta="mate"]) .franja-boletos span:nth-child(even) {
+    color: #0b0b0b;
+  }
+
   /* Mate: sin vidrio ni brillos, todo plano */
   :root[data-paleta="mate"] .ventana-barra {
     background: linear-gradient(#2e2e2d, #1f1f1e);
@@ -123,12 +141,23 @@
   .dialogo-tema {
     position: fixed;  /* .ventana la deja en relative: el diálogo modal tiene que flotar */
     inset: 0;
-    width: min(560px, calc(100vw - 24px));
+    width: min(660px, calc(100vw - 24px));
     height: fit-content;
     max-height: calc(100dvh - 24px);
     margin: auto;
     overflow: auto;
     color: var(--hueso);
+  }
+  @media (max-width: 520px) {
+    .tema-opciones {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* En pantallas táctiles no hay mouse que elegir */
+  @media (hover: none) and (pointer: coarse) {
+    .dialogo-tema .tema-cursor {
+      display: none;
+    }
   }
   .dialogo-tema::backdrop {
     background: rgba(0, 0, 0, .6);
@@ -153,7 +182,7 @@
   }
   .tema-opciones {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
   }
   .tema-opcion {
@@ -185,15 +214,14 @@
   .tema-cursores {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    height: 46px;
+    gap: 8px;
+    min-height: 44px;
     padding: 6px 8px;
     background: #d9d6cc;
   }
   .tema-cursores img {
     width: auto;
     height: auto;
-    zoom: 1.5;
     image-rendering: pixelated;
   }
   /* Muestra de la paleta: una barrita de ventana con su botón */
@@ -221,6 +249,8 @@
   .tema-muestra[data-p="w2k"] i { border: 0; border-radius: 0; background: #d4d0c8; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040; }
   .tema-muestra[data-p="xp"] { background: linear-gradient(#b9d6ff, #3d8bff 10%, #0a5ef0 55%, #0636b8); }
   .tema-muestra[data-p="xp"] i { background: #3d8bff; }
+  .tema-muestra[data-p="acido"] { background: linear-gradient(#eaffb8, #9fe01a 10%, #5f9400 55%, #2d4700); }
+  .tema-muestra[data-p="acido"] i { background: #9fe01a; }
   .tema-acciones {
     display: flex;
     flex-wrap: wrap;

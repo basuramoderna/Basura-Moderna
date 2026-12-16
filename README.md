@@ -1,8 +1,14 @@
-# BASURAMODERNA.CL VERSIÓN 9.2
+# BASURAMODERNA.CL VERSIÓN 9.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.3
+
+- **Seis mouse distintos:** el selector de BM//OS ofrece seis juegos de cursores, cada uno con su propia idea y los 8 cursores (normal, enlace, texto, espera, prohibido, lupa +, lupa − y mira): **Mano de obra** (el de la casa: guante que apunta, con nudillos suaves; mano rockera en los enlaces; reloj de arena rojo), **Fósforo** (monitor verde de alambre: flecha hueca, corchetes de selección, giro de carga), **Plata quemada** (cromo de PS2: flecha facetada, destello de cuatro puntas, un CD de espera), **Plaga** (la rata: flecha con cola, cara de rata, queso), **Tinta y aguja** (flash de tatuaje: daga, corazón, calavera, aguja) y **Horario de oficina** (el escritorio de 1998). Todos son pixel art 1:1 y más grandes que antes.
+- **Seis paletas con nombre propio:** Brasa (el rojo), Pecera (Frutiger Aero), Cenicero (negro mate), Ministerio (gris Windows 2000), Pradera (azul Windows XP) y la nueva **Reactor**, en verde ácido.
+- `herramientas/cursores.py` dibuja los seis juegos y escribe `css/componentes/cursores.css` con los puntos calientes. En celular, el selector no muestra la parte del mouse.
 
 ### Versión 9.2
 
