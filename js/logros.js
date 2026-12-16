@@ -339,6 +339,7 @@
     total: CUENTAN.length,
     hechos: () => CUENTAN.filter(l => estado.logros[l.id]).length,
     bloqueados: () => CUENTAN.filter(l => !estado.logros[l.id] && l.id !== "platino").map(({ id, nombre, pista }) => ({ id, nombre, pista })),
+    nombre: () => estado.nombre || "",  // nombre de la partida (La cabina lo usa para quien llama)
     secretosBloqueados: () => LOGROS.filter(l => secreto(l) && !estado.logros[l.id] && l.pista).map(({ id, nombre, pista }) => ({ id, nombre, pista })),
     // Resultados especiales del buscador (js/y2k.js). Con «accion» se pueden elegir; sin ella son solo un aviso.
     buscador(texto) {

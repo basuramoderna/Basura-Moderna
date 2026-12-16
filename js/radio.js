@@ -432,6 +432,34 @@ function retratoCodec(mapa) {
 }
 const elegirUna = lista => lista[Math.floor(Math.random() * lista.length)];
 
+// Íconos de 7 × 7 para los botones de la cabina (toman el color del texto).
+const ICONOS_CODEC = {
+  llamar: ["dd.....", "ddd....", ".dd....", ".dd....", "..dd...", "...dddd", "....ddd"],
+  colgar: [".......", ".......", ".ddddd.", "ddddddd", "dd...dd", "dd...dd", "......."],
+  seguir: ["d......", "ddd....", "ddddd..", "ddddddd", "ddddd..", "ddd....", "d......"],
+  terminar: [".......", ".ddddd.", ".ddddd.", ".ddddd.", ".ddddd.", ".ddddd.", "......."],
+  pista: ["..ddd..", ".d...d.", ".....d.", "....d..", "...d...", ".......", "...d..."],
+  recomendacion: ["..ddddd", "..d...d", "..d...d", "..d...d", "ddd.ddd", "ddd.ddd", "......."],
+  personal: ["..ddd..", "..ddd..", "..ddd..", ".......", ".ddddd.", "ddddddd", "ddddddd"],
+  consejo: ["..ddd..", ".ddddd.", ".ddddd.", ".ddddd.", "..ddd..", "..ddd..", "...d..."],
+  anecdota: ["ddd.ddd", "d.ddd.d", "d..d..d", "d..d..d", "d..d..d", "ddddddd", "......."]
+};
+function iconoCodec(nombre) {
+  const rects = ICONOS_CODEC[nombre].flatMap((fila, y) => [...fila].map((c, x) => c === "d" ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : "")).join("");
+  return `<svg class="codec-icono" viewBox="0 0 7 7" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+function rotularBoton(boton, icono, texto) {
+  boton.innerHTML = iconoCodec(icono);
+  boton.append(nodo("span", "", texto));
+}
+// Quien llama mientras conecta: su silueta, un teléfono y tres puntos que van cargando.
+function retratoConectando() {
+  const silueta = RETRATO_TU.flatMap((fila, y) => [...fila].map((c, x) => c !== "." ? `<rect x="${x}" y="${y}" width="1" height="1" fill="#0d3a12"/>` : "")).join("");
+  const telefono = ICONOS_CODEC.llamar.flatMap((fila, y) => [...fila].map((c, x) => c === "d" ? `<rect x="${x + 12}" y="${y + 12}" width="1" height="1" fill="#c6ff1a"/>` : "")).join("");
+  const puntos = [11, 14, 17].map((x, i) => `<rect class="codec-punto p${i}" x="${x}" y="8" width="2" height="2" fill="#9dff8a"/>`).join("");
+  return `<svg viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">${silueta}${telefono}${puntos}</svg>`;
+}
+
 // La cabina, paso a paso:
 //   1. Sin llamada, el DJ dice una frase de locutor (porDefecto).
 //   2. «Llamar»: un saludo y una frase para que hable quien llama (conversacion).
@@ -464,7 +492,51 @@ function iniciarCodec(codec, datos = {}) {
   for (let i = 0; i < 9; i++) barras.append(nodo("i"));
   centro.append(nodo("span", "codec-ptt", "PTT"), frecuencia, barras, nodo("span", "codec-memoria", "MEMORY"));
   const dj = retrato("codec-dj", RETRATO_DJ, nombreDJ.toUpperCase());
-  const tu = retrato("codec-tu", RETRATO_TU, "TÚ");
+  const tu = retrato("codec-tu", RETRATO_TU, "[[tú]]");
+  // El cuadro de quien llama: estática verde sin llamada, «conectando...» y después la persona.
+  let pedidoEstatica = 0;
+  function estaticaVerde(lienzo) {
+    const ctx = lienzo.getContext("2d");
+    const img = ctx.createImageData(lienzo.width, lienzo.height);
+    const pintar = () => {
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = Math.random() * 255;
+        img.data[i] = v * .25; img.data[i + 1] = v * .9; img.data[i + 2] = v * .3; img.data[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+    };
+    pintar();
+    if (movimientoReducido.matches) return;
+    let ultimo = 0;
+    const cuadro = t => {
+      if (!lienzo.isConnected) return;
+      pedidoEstatica = requestAnimationFrame(cuadro);
+      if (t - ultimo > 80) { ultimo = t; pintar(); }
+    };
+    pedidoEstatica = requestAnimationFrame(cuadro);
+  }
+  function ponerTu(modo) {
+    cancelAnimationFrame(pedidoEstatica);
+    const pie = tu.querySelector("figcaption");
+    tu.classList.toggle("tu-sin-senal", modo === "libre");  // («sin-senal» ya es la ventana del minijuego)
+    tu.classList.toggle("conectando", modo === "conectando");
+    if (modo === "libre") {
+      const lienzo = nodo("canvas", "codec-estatica");
+      lienzo.width = 40; lienzo.height = 40;
+      lienzo.setAttribute("aria-hidden", "true");
+      tu.replaceChildren(lienzo, pie);
+      estaticaVerde(lienzo);
+      pie.textContent = "[[SIN SEÑAL]]";
+    } else if (modo === "conectando") {
+      tu.innerHTML = retratoConectando();
+      tu.append(pie);
+      pie.textContent = "[[conectando...]]";
+    } else {
+      tu.innerHTML = retratoCodec(RETRATO_TU);
+      tu.append(pie);
+      pie.textContent = "[[" + (window.BM_LOGROS?.nombre?.() || "tú") + "]]";
+    }
+  }
   const dialogo = nodo("div", "codec-dialogo");
   const cabeza = nodo("p", "codec-quien");
   const pantalla = nodo("p", "codec-texto");
@@ -473,14 +545,18 @@ function iniciarCodec(codec, datos = {}) {
   lector.setAttribute("aria-live", "polite");
   dialogo.append(cabeza, pantalla, lector);
   const botones = nodo("div", "codec-botones");
-  const llamar = nodo("button", "boton-sistema codec-llamar", "Llamar");
-  const seguir = nodo("button", "boton-sistema codec-seguir", "Siguiente ▶");
-  const colgar = nodo("button", "boton-sistema codec-colgar", "Colgar");
+  const llamar = nodo("button", "boton-sistema codec-llamar");
+  const seguir = nodo("button", "boton-sistema codec-seguir");
+  const colgar = nodo("button", "boton-sistema codec-colgar");
+  rotularBoton(llamar, "llamar", "Llamar");
+  rotularBoton(seguir, "seguir", "Siguiente");
+  rotularBoton(colgar, "colgar", "Colgar");
   const temas = nodo("div", "codec-temas");
   temas.setAttribute("role", "group");
   temas.setAttribute("aria-label", "¿De qué quieres hablar?");
   const botonesTema = TEMAS_CODEC.map(([clave, texto]) => {
-    const b = nodo("button", "boton-sistema codec-tema", texto);
+    const b = nodo("button", "boton-sistema codec-tema");
+    rotularBoton(b, clave, texto);
     b.addEventListener("click", () => conversar(clave));
     temas.append(b);
     return b;
@@ -527,22 +603,30 @@ function iniciarCodec(codec, datos = {}) {
       if (n >= texto.length) terminar();
     }, 28);
   }
+  let alMostrar = null;
   function mostrar() {
-    seguir.textContent = paso < lineas.length - 1 || alTerminar ? "Siguiente ▶" : "Terminar";
+    if (paso < lineas.length - 1 || alTerminar) rotularBoton(seguir, "seguir", "Siguiente");
+    else rotularBoton(seguir, "terminar", "Terminar");
     escribir(lineas[paso]);
+    alMostrar?.(paso);
   }
-  function hablar(nuevas, despues = null) {
+  function hablar(nuevas, despues = null, cadaLinea = null) {
     lineas = nuevas;
     paso = 0;
     alTerminar = despues;
+    alMostrar = cadaLinea;
     estado("hablando");
     mostrar();
     seguir.focus({ preventScroll: true });
   }
-  function abrir(quien, texto, frec = "66.6", despues = null) {
-    cabeza.textContent = quien;
+  // Arriba del texto siempre: DJ TOLOZA HOMO CHAN · AL AIRE (el «· AL AIRE» parpadea).
+  function rotularCabeza() {
+    cabeza.replaceChildren(nombreDJ.toUpperCase(), nodo("span", "codec-aire", " · AL AIRE"));
+  }
+  function abrir(texto, frec = "66.6", despues = null, cadaLinea = null) {
+    rotularCabeza();
     frecuencia.textContent = frec;
-    hablar(texto, despues);
+    hablar(texto, despues, cadaLinea);
     if (codec.voz) {
       try { voz = voz || new Audio(ruta(codec.voz)); voz.currentTime = 0; voz.play().catch(() => {}); } catch {}
     }
@@ -552,7 +636,8 @@ function iniciarCodec(codec, datos = {}) {
     clearInterval(escribiendo);
     voz?.pause();
     estado("libre");
-    cabeza.textContent = nombreDJ.toUpperCase() + " · AL AIRE";
+    ponerTu("libre");
+    rotularCabeza();
     frecuencia.textContent = "66.6";
     escribir(una("porDefecto", ["¡WARÉN FM, AL AIRE!!!"]));
     if (conFoco) llamar.focus({ preventScroll: true });
@@ -569,8 +654,12 @@ function iniciarCodec(codec, datos = {}) {
   colgar.addEventListener("click", () => cortar());
   llamar.addEventListener("click", () => {
     document.dispatchEvent(new CustomEvent("bm:llamada"));  // logros DJ T.H.C, OYENTE FRECUENTE y SPAM
-    abrir(nombreDJ, [una("saludos", ["¡LLEGÓ UNA LLAMADA A LA CABINA!!!"]), una("conversacion", ["¿CÓMO TE PODEMOS AYUDAR, QUERIDO AUDITOR?"])], "66.6", () => {
-      estado("temas");  // después de la conversación, quien llama elige el tema
+    ponerTu("conectando");
+    // Saludo mientras conecta; con la frase de conversación ya aparece quien llama y los temas.
+    abrir([una("saludos", ["¡LLEGÓ UNA LLAMADA A LA CABINA!!!"]), una("conversacion", ["¿CÓMO TE PODEMOS AYUDAR, QUERIDO AUDITOR?"])], "66.6", null, linea => {
+      if (linea !== 1) return;
+      ponerTu("conectado");
+      estado("temas");
       botonesTema[0].focus({ preventScroll: true });
     });
   });
@@ -639,7 +728,8 @@ function iniciarCodec(codec, datos = {}) {
     try { transmision = JSON.parse(sessionStorage.getItem("bm-transmision") || "null"); sessionStorage.removeItem("bm-transmision"); } catch {}
     if (!transmision?.lineas?.length) return;
     document.getElementById("codec")?.scrollIntoView({ block: "start" });
-    abrir(nombreDJ + " · " + (transmision.titulo || "Transmisión secreta"), transmision.lineas, "??.?");
+    ponerTu("conectado");
+    abrir(transmision.lineas, "??.?");
   }
   document.addEventListener("bm:transmision", transmisionPendiente);
   cortar(false);

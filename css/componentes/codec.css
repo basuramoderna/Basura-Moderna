@@ -46,6 +46,63 @@
   .codec-tu svg {
     opacity: .7;
   }
+  /* Quien llama (9.1): estática verde sin llamada, «conectando...» con puntos que cargan */
+  .codec-estatica {
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 1;
+    border: 2px solid #3fa64f;
+    box-shadow: 0 0 0 2px #041a06, 0 0 14px rgba(63, 166, 79, .45);
+    image-rendering: pixelated;
+    opacity: .85;
+  }
+  .codec-tu.conectando svg {
+    opacity: 1;
+  }
+  .codec-punto {
+    animation: codec-carga 1.2s steps(1) infinite;
+  }
+  .codec-punto.p1 { animation-delay: .2s; }
+  .codec-punto.p2 { animation-delay: .4s; }
+  @keyframes codec-carga {
+    0%, 30% { opacity: 0; }
+    31%, 100% { opacity: 1; }
+  }
+  /* «· AL AIRE» parpadea entre el verde y un blanco */
+  .codec-aire {
+    animation: codec-al-aire 1.4s steps(1) infinite;
+  }
+  @keyframes codec-al-aire {
+    0% { color: var(--acido); }
+    50% { color: #f4ffe8; }
+  }
+  /* Íconos chicos antes del texto de cada botón */
+  .codec-icono {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+  }
+  .codec-botones .boton-sistema {
+    display: inline-flex;
+    align-items: center;
+  }
+  .codec-botones .boton-sistema[hidden] {
+    display: none;
+  }
+  /* Colgar, en negativo: claro con letras negras */
+  .codec-botones .codec-colgar {
+    border-color: #050505;
+    background: #e8f5e4;
+    color: #050505;
+    text-shadow: none;
+  }
+  .codec-botones .codec-colgar:is(:hover, :focus-visible) {
+    background: #ffffff;
+    color: #050505;
+  }
   .en-llamada .codec-dj svg {
     animation: codec-habla .5s steps(2) infinite;
   }
