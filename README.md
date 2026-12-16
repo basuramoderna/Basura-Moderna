@@ -1,8 +1,12 @@
-# BASURAMODERNA.CL VERSIÓN 9.4
+# BASURAMODERNA.CL VERSIÓN 9.5
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 9.5
+
+- **Página 404 corregida:** ahora es un aviso con la misma forma que los «No se puede encontrar» del sitio: la memory card rota como ícono, el código de la ranura en letra del sistema, el título «No se puede leer esta página.», una frase con la causa en Tahoma y un solo botón, «Ir al inicio». Se quitó el eco de colores del título (que se veía corrido y, según las reglas, es solo para títulos de contenido) y el botón «Buscar en el archivo».
 
 ### Versión 9.4
 
