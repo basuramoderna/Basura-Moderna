@@ -523,6 +523,9 @@
     color: #f4efe6;
     font: 16px/1.1 var(--letra-sistema);
   }
+  .disco-pantalla .rotacion-banda .corchetes {
+    font-size: 1em; /* la letra del sistema se queda en su grilla de 16 px */
+  }
   .disco-pantalla .meta {
     margin: 0;
     color: var(--acido);
