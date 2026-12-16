@@ -45,6 +45,12 @@ def main(ruta):
             semanas.append({"semana": int(numero), "discos": discos})
     semanas.sort(key=lambda s: s["semana"])
     radio = leer_json("data/radio.json")
+    # La tocata de cada disco no está en la planilla: se conserva la que ya tenía (mismo tema y banda)
+    tocatas = {(d.get("tema"), d.get("banda")): d["tocata"] for s in radio.get("semanas", []) for d in s.get("discos", []) if d.get("tocata")}
+    for semana in semanas:
+        for d in semana["discos"]:
+            if (d["tema"], d["banda"]) in tocatas:
+                d["tocata"] = tocatas[(d["tema"], d["banda"])]
     radio["semanas"] = semanas
     escribir_json("data/radio.json", radio)
     print(f"rotación: {len(semanas)} semanas, {sum(len(s['discos']) for s in semanas)} discos en data/radio.json")

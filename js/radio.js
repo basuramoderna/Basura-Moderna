@@ -341,8 +341,8 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
 }
 
 // En rotación (9.6): la música de la semana, una semana por fila de la planilla («semanas»).
-// Cada disco es un CD con la portada impresa (como en Poolsuite); al darle play gira y aparece el video de YouTube
-// chico al lado (YouTube pide que su reproductor se vea). Sin YouTube, suena el reproductor de Spotify.
+// Cada disco es un CD con la portada impresa (como en Poolsuite); al darle play gira y suena el tema
+// desde YouTube, con el reproductor escondido. Sin YouTube, suena el de Spotify (también escondido).
 // Nada de eso se carga hasta que alguien aprieta play.
 const PLATAFORMAS_DISCO = [["spotify", "Spotify"], ["bandcamp", "Bandcamp"], ["youtube", "YouTube"]];
 function semanasDeRotacion(radio) {
@@ -377,8 +377,9 @@ function cargarApiSpotify() {
   });
   return apiSpotify;
 }
-// 9.7: un solo botón manda. El reproductor de YouTube o Spotify se ve (sus reglas lo piden),
-// pero sin controles propios: play y pausa se aprietan en el disco.
+// 9.7: un solo botón manda. El reproductor de YouTube o Spotify queda escondido detrás del equipo
+// y solo se oye: play y pausa se aprietan en el disco. (Decisión del colectivo: YouTube y Spotify piden
+// que su reproductor se vea; si algún día dejan de sonar escondidos, se vuelve a mostrar en radio.css.)
 function discoDeRotacion(disco, tocatas) {
   const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
   const youtube = idDeYoutube(urlExterna(disco.youtube) || "");
@@ -408,7 +409,7 @@ function discoDeRotacion(disco, tocatas) {
   pantalla.append(datos);
   const controles = nodo("div", "disco-controles");
   const reproductor = nodo("div", "disco-video");
-  reproductor.hidden = true;
+  reproductor.setAttribute("aria-hidden", "true");
   if (conYoutube || spotify) {
     const play = nodo("button", "disco-play");
     play.type = "button";
@@ -425,11 +426,10 @@ function discoDeRotacion(disco, tocatas) {
     };
     const control = { pausar: () => { if (conYoutube) mandar("pauseVideo"); else spot?.pause(); girar(false); } };
     const abrir = () => {
-      reproductor.hidden = false;
-      ficha.classList.add("con-video");
       if (conYoutube) {
         marco = document.createElement("iframe");
         marco.title = titulo + " en YouTube";
+        marco.tabIndex = -1;
         marco.allow = "autoplay; encrypted-media; picture-in-picture";
         marco.src = "https://www.youtube-nocookie.com/embed/" + youtube + "?autoplay=1&controls=0&disablekb=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
         // YouTube avisa cuando el video se pausa o termina: el disco se detiene con él
