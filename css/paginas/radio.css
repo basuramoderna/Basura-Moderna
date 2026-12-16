@@ -442,7 +442,7 @@
     color: #b9b5ac;
     font-size: .85rem;
   }
-  /* En rotación (9.6, CD en la 9.7): cada disco es un CD con la portada impresa, que gira mientras suena */
+  /* Rotación semanal (9.6; CD en la 9.7; casetera en la 9.8): cada disco es un CD con la portada impresa */
   .semana-cabeza {
     display: flex;
     align-items: center;
@@ -452,21 +452,22 @@
   }
   .semana-rotulo {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: center;
     gap: 12px;
-    margin: 0 0 18px;
-    font: 24px/1 var(--letra-sistema);
+    margin: 0 0 28px;
+    font: 48px/1 var(--letra-sistema);
   }
   .semana-cabeza .semana-rotulo {
     margin: 0;
     min-width: 13ch;
   }
   .semana-estado {
-    padding: 4px 6px;
+    padding: 6px 10px;
     background: var(--rojo);
     color: var(--tinta-fotocopia);
-    font-size: 16px;
+    font-size: 32px;
+    box-shadow: 3px 3px 0 var(--tinta-fotocopia);
   }
   .discos-rotacion {
     display: grid;
@@ -522,46 +523,94 @@
     color: #f4efe6;
     font: 16px/1.1 var(--letra-sistema);
   }
-  .disco-datos {
-    display: grid;
+  .disco-pantalla .meta {
     margin: 0;
-    color: #cfc8bc;
-    font: 16px/1.15 var(--letra-sistema);
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
   }
-  .disco-controles {
+  /* Mandos dentro de la pantalla: teclas de casetera y, al lado, las plataformas */
+  .disco-mandos {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    margin-top: 4px;
   }
-  .disco-controles .plataformas {
-    margin: 0;
-  }
-  .disco-play {
+  .tecla-casetera {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 30px;
-    border: 2px solid var(--tinta-fotocopia);
-    border-radius: 3px;
-    background: linear-gradient(#fff, #e6dfd3);
+    width: 46px;
+    height: 34px;
+    border: 2px solid #000;
+    border-radius: 3px 3px 5px 5px;
+    background: linear-gradient(#fbfaf6, #d9d3c7);
     color: var(--tinta-fotocopia);
     font: 16px/1 var(--letra-sistema);
-    box-shadow: inset -1px -1px 0 #b9b2a6, 2px 2px 0 var(--tinta-fotocopia);
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -2px 0 #a59e91, 0 4px 0 #6d675d, 0 5px 0 #000;
+    transition: transform .06s, box-shadow .06s;
   }
-  .girando .disco-play,
-  .disco-play:is(:hover, :focus-visible) {
-    background: linear-gradient(var(--rojo-luz), var(--rojo-claro));
+  /* Apretada: la tecla queda hundida hasta que se aprieta la otra, como en una casetera */
+  .tecla-casetera[aria-pressed="true"] {
+    background: linear-gradient(#cfc8bb, #e7e1d6);
+    box-shadow: inset 2px 2px 3px rgba(0, 0, 0, .45), 0 1px 0 #6d675d, 0 2px 0 #000;
+    transform: translateY(3px);
   }
-  .disco-play:active {
-    transform: translate(2px, 2px);
-    box-shadow: none;
+  .tecla-play[aria-pressed="true"] span {
+    color: var(--rojo-medio);
   }
-  .disco-controles .plataformas a.plataforma {
-    min-height: 30px;
-    border-color: var(--tinta-fotocopia);
-    background: #fff;
-    color: var(--tinta-fotocopia);
+  .tecla-casetera:is(:hover, :focus-visible):not([aria-pressed="true"]) {
+    background: linear-gradient(#fff, var(--rojo-luz));
+  }
+  .tecla-casetera:active {
+    transform: translateY(3px);
+  }
+  .plataformas-disco {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .plataforma-disco {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 34px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    box-shadow: 0 3px 0 #000;
+  }
+  .plataforma-disco .icono-cromo {
+    width: 22px;
+    height: 22px;
+  }
+  .plataforma-youtube { background: radial-gradient(circle at 35% 30%, #ff8a80, #d11a12 70%); }
+  .plataforma-spotify { background: radial-gradient(circle at 35% 30%, #9dffb7, #13a046 70%); }
+  .plataforma-bandcamp { background: radial-gradient(circle at 35% 30%, #a7eaff, #1a86a8 70%); }
+  .plataforma-disco:is(:hover, :focus-visible) {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+  }
+  /* Barra de avance, bajo la pantalla: se arrastra para saltar a otra parte del tema */
+  .disco-progreso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .disco-progreso[hidden] {
+    display: none;
+  }
+  .disco-avance {
+    flex: 1;
+    min-width: 0;
+  }
+  .disco-tiempo {
+    flex: none;
+    padding: 2px 5px;
+    border: 1px solid #000;
+    background: #111;
+    color: var(--acido);
+    font: 16px/1 var(--letra-sistema);
   }
   /* El CD: portada en todo el disco, brillo tornasol en rayos y centro de plástico punteado */
   .cd {
@@ -576,10 +625,7 @@
     border-radius: 50%;
     background: #6f9fc4;
     box-shadow: 4px 6px 12px rgba(0, 0, 0, .35);
-    animation: cd-gira 4.2s linear infinite paused;
-  }
-  .girando .cd {
-    animation-play-state: running;
+    will-change: transform;  /* el giro lo maneja js/radio.js (giroDeCd): arranca rápido y frena de a poco */
   }
   .cd img {
     position: absolute;
@@ -615,9 +661,6 @@
       radial-gradient(#9b9b9b 1px, transparent 1.3px) 0 0 / 4px 4px,
       #e9e9e9;
     box-shadow: inset 0 0 0 4px #f4f4f4, inset 0 0 0 5px #8a8a8a;
-  }
-  @keyframes cd-gira {
-    to { transform: rotate(1turn); }
   }
   /* El reproductor de YouTube o Spotify suena escondido detrás del equipo (9.7). Tiene su tamaño normal
      y queda en pantalla para que el navegador no lo pause; solo es invisible y no se puede tocar.
@@ -656,35 +699,8 @@
     background: var(--rojo);
     color: var(--tinta-fotocopia);
   }
-  .rotacion-banda {
-    color: #e8e5de;
-    font-weight: 700;
-  }
-  .plataformas {
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .plataformas a.plataforma {
-    display: inline-flex;
-    align-items: center;
-    min-height: 30px;
-    padding: 3px 9px;
-    border: 1px solid var(--hueso);
-    color: var(--hueso);
-    font: 700 .72rem/1 var(--mono, monospace);
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    text-decoration: none;
-    background: var(--tinta-fotocopia);
-  }
-  .plataformas a.plataforma:is(:hover, :focus-visible) {
-    background: var(--acido);
-    border-color: var(--acido);
-    color: #000;
+  .ventana-rotacion {
+    margin-top: 48px;
   }
   @media (max-width: 1000px) {
     .discos-rotacion {
@@ -698,10 +714,6 @@
       flex-direction: column;
       align-items: flex-start;
     }
-  }
-  /* Texto que hay que leer: nunca bajo 13 px */
-  .plataforma {
-    font-size: .8125rem !important;
   }
 
   /* ---- Capa PS2: juego ---- */
@@ -752,14 +764,16 @@
       width: 150px;
       margin: -14px -30px -14px 0;
     }
-    .disco-play {
-      width: 48px;
-      height: 40px;
+    .semana-rotulo {
+      font-size: 32px;
     }
-    .plataformas a.plataforma {
-      min-height: 36px;
-      padding: 4px 8px;
-      font-size: .68rem;
+    .semana-estado {
+      font-size: 24px;
+    }
+    .tecla-casetera,
+    .plataforma-disco {
+      width: 44px;
+      height: 40px;
     }
     .cortes button {
       min-height: 44px;
