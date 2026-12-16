@@ -28,6 +28,7 @@ from PIL import Image
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "assets" / "cursores"
 CURSORES = ["flecha", "mano", "texto", "espera", "prohibido", "lupa-mas", "lupa-menos", "mira"]
+VERSION = __import__("json").loads((RAIZ / "data" / "sitio.json").read_text(encoding="utf-8")).get("version", "1")
 RESPALDO = {"flecha": "default", "mano": "pointer", "texto": "text", "espera": "wait", "prohibido": "not-allowed",
             "lupa-mas": "zoom-in", "lupa-menos": "zoom-out", "mira": "crosshair"}
 
@@ -665,7 +666,7 @@ def escribir_css():
         filas = []
         for n in CURSORES:
             x, y = caliente(n, JUEGOS[juego]["dibujos"][n], juego)
-            filas.append(f'    --cursor-{n}: url("/assets/cursores/{juego}/{n}.png") {x} {y}, {RESPALDO[n]};')
+            filas.append(f'    --cursor-{n}: url("/assets/cursores/{juego}/{n}.png?v={VERSION}") {x} {y}, {RESPALDO[n]};')
         return "\n".join(filas)
     otros = "\n".join(f'  :root[data-cursor="{j}"] {{\n{bloque(j)}\n  }}' for j in JUEGOS if j != "basura")
     nombres = ", ".join(f'{j} ({d["nombre"]})' for j, d in JUEGOS.items())

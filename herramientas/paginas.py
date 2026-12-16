@@ -8,7 +8,7 @@ Cada HTML marca con comentarios dónde van las partes que se repiten en todas la
     <!-- comun:pie -->             … <!-- /comun -->   pie con los botones 88×31
 
 Este script reemplaza lo que hay entre cada marca por la plantilla de herramientas/plantillas/,
-y pone la versión de data/sitio.json («version») en todos los ?v= (HTML y css/sitio.css) para
+y pone la versión de data/sitio.json («version») en todos los ?v= (HTML, css/sitio.css y los cursores) para
 que los navegadores no se queden con archivos viejos. Para cambiar el menú o el pie, edita la
 plantilla y corre:  python3 herramientas/construir.py --sin-red
 """
@@ -72,6 +72,14 @@ def generar():
         if despues != antes:
             archivo.write_text(despues, encoding="utf-8")
             cambiadas.append(hoja)
+    # Los cursores también llevan ?v=: si no, el navegador sigue mostrando la imagen vieja un rato
+    hoja = RAIZ / "css" / "componentes" / "cursores.css"
+    if hoja.exists():
+        antes = hoja.read_text(encoding="utf-8")
+        despues = re.sub(r'(\.png)(\?v=[\w.-]+)?"', rf'\g<1>?v={version}"', antes)
+        if despues != antes:
+            hoja.write_text(despues, encoding="utf-8")
+            cambiadas.append("css/componentes/cursores.css")
     print(f"páginas: versión {version}" + (f", actualizadas: {', '.join(cambiadas)}" if cambiadas else ", sin cambios"))
 
 

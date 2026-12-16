@@ -82,11 +82,11 @@
   ];
   const PALETAS = [
     ["basura", "Brasa", "El rojo de la casa."],
-    ["aero", "Pecera", "Celeste de vidrio y burbujas."],
-    ["mate", "Cenicero", "Negro plano, sin brillos."],
-    ["w2k", "Ministerio", "Gris de repartición pública, barra azul."],
-    ["xp", "Pradera", "El azul del cerro verde con nubes."],
-    ["acido", "Reactor", "Verde ácido que brilla en la oscuridad."]
+    ["aero", "Pecera", "Ventanas de vidrio celeste, todo redondeado."],
+    ["mate", "Cenicero", "Negro plano y esquinas rectas, sin brillos."],
+    ["w2k", "2000", "Gris seco con relieve y barra azul."],
+    ["xp", "Experiencia", "Marco azul grueso y título en negrita."],
+    ["acido", "Reactor", "Terminal verde que brilla en la oscuridad."]
   ];
   function leerTema() {
     try { return { paleta: "basura", cursor: "basura", ...JSON.parse(localStorage.getItem("bm-tema") || "{}") }; } catch { return { paleta: "basura", cursor: "basura" }; }
