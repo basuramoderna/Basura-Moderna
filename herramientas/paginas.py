@@ -17,7 +17,7 @@ import re
 from comun import RAIZ, leer_json
 
 PLANTILLAS = RAIZ / "herramientas/plantillas"
-PAGINAS = ["index.html", "colectivo.html", "tocata.html", "artista.html", "editorial-laucha.html", "waren-fm.html", "404.html"]
+PAGINAS = ["index.html", "colectivo.html", "tocata.html", "artista.html", "editorial-laucha.html", "waren-fm.html", "404.html", "The_Bolsing_Of_Noisac.html"]
 SECCIONES = ["inicio", "tocatas", "editorial", "radio"]
 SCRIPTS_ANTES = ["datos", "comun"]
 SCRIPTS_DESPUES = ["y2k", "ps2", "logros", "juegos"]

@@ -349,7 +349,7 @@
     background: radial-gradient(ellipse at 80% 65%,#625d53,transparent 47%),#1a1919;
   }
   .editorial-nombre {
-    font: 700 .95rem/1 var(--mono);
+    font: 700 var(--cuerpo-texto)/1 var(--mono);
     text-transform: uppercase;
     letter-spacing: .25em;
     display: block;
@@ -373,7 +373,7 @@
     object-fit: contain;
     transform: rotate(-9deg);
   }
-  @media(min-width: 1550px) {
+  @media (min-width: 1550px) {
     .portada-interior {
       min-height: 515px;
     }
@@ -381,7 +381,7 @@
       max-width: 680px;
     }
   }
-  @media(max-width: 760px) {
+  @media (max-width: 760px) {
     .portada-interior {
       grid-template-columns: 1.07fr .93fr;
       gap: 0;
@@ -414,14 +414,14 @@
       gap: 6%;
     }
     .cab-seccion p:not(.rotulo) {
-      font-size: 1rem;
+      font-size: var(--cuerpo-base);
     }
     .grabado-radio,
     .sello-laucha {
       height: 190px;
     }
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .titulo-logo {
       max-width: 470px;
       margin: 16px 0 13px;
@@ -585,14 +585,14 @@
     border-block: 4px double #34312b;
     background: repeating-linear-gradient(-40deg,transparent 0 3px,#35322b 3px 4px);
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .portada-interior {
       grid-template-columns: 1fr;
       padding-block: 24px 12px;
       min-height: 310px;
     }
   }
-  @media(prefers-reduced-motion:reduce) {
+  @media (prefers-reduced-motion:reduce) {
     .video-fondo {
       display: none;
     }
@@ -667,7 +667,7 @@
     grid-area: descripcion;
     align-self: start;
     max-width: 56ch;
-    font-size: 1rem;
+    font-size: var(--cuerpo-base);
   }
   .banner-arte {
     grid-area: dibujo;
@@ -897,7 +897,7 @@
     align-items: center;
     gap: .9rem;
     margin: 1.1rem 0 .3rem;
-    font: 400 32px/1 var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
     letter-spacing: 0;
   }
   .banner-anio:first-child {

@@ -85,7 +85,7 @@
     box-shadow: none;
     color: #c9c6be;
     text-shadow: none;
-    font-size: 16px;
+    font-size: var(--cuerpo-sistema);
     letter-spacing: .12em;
     text-transform: uppercase;
   }
@@ -258,7 +258,7 @@
     background: none;
     box-shadow: none;
     color: #b4f01a;
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   :root[data-paleta="acido"] .ventana.minimizada .ventana-minimizar::before {
     content: "[+]";
@@ -278,7 +278,7 @@
     background: linear-gradient(90deg, #0a246a, #a6caf0);
     box-shadow: none;
     text-shadow: none;
-    font-size: 16px;
+    font-size: var(--cuerpo-sistema);
     font-weight: 400;
   }
   :root[data-paleta="w2k"] .ventana-barra::after {
@@ -313,7 +313,7 @@
 
   /* ---- El botón BM//OS de la barra de sistema ---- */
   button.barra-sistema-os {
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   button.barra-sistema-os:is(:hover, :focus-visible) {
     background: var(--acido);
@@ -362,7 +362,7 @@
     margin-bottom: 10px;
     padding: 0;
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   .tema-opciones {
     display: grid;
@@ -376,7 +376,7 @@
     padding: 10px;
     border: 1px solid #3a3a37;
     background: #151515;
-    font: 16px/1.2 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
   }
   .tema-opcion input {
     position: absolute;
@@ -392,7 +392,7 @@
   }
   .tema-opcion small {
     color: var(--ceniza);
-    font: .78rem/1.3 var(--texto);
+    font: var(--cuerpo-mini)/1.3 var(--letra-texto);
   }
   /* Muestra de los cursores: a doble tamaño para verlos, sin suavizar */
   .tema-cursores {

@@ -5,9 +5,9 @@
   .hud-mapa {
     position: absolute;
     inset: 0;
-    z-index: 800;
+    z-index: var(--capa-hud-mapa);
     pointer-events: none;
-    font: 400 16px/1 var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema)/1 var(--letra-sistema);
     color: var(--acido);
     text-shadow: 1px 1px 0 var(--negro-profundo), -1px -1px 0 var(--negro-profundo), 1px -1px 0 var(--negro-profundo), -1px 1px 0 var(--negro-profundo);
   }
@@ -103,7 +103,7 @@
     background: rgba(0, 0, 0, .62);
     border: 1px solid rgba(198, 255, 26, .7);
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     letter-spacing: .02em;
   }
   .hud-envivo {
@@ -172,7 +172,7 @@
     border: 3px solid transparent;
     border-image: repeating-linear-gradient(45deg, var(--amarillo) 0 7px, var(--tinta-fotocopia) 7px 14px) 3;
     color: var(--amarillo);
-    font: 16px/1.1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.1 var(--letra-sistema);
   }
   .hud-alerta-icono {
     flex: none;
@@ -183,7 +183,7 @@
     padding-bottom: 1px;
     background: var(--amarillo);
     color: var(--tinta-fotocopia);
-    font: 900 12px/1 Arial, sans-serif;
+    font: 900 var(--cuerpo-diminuto)/1 Arial, sans-serif;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
   .hud-alerta.parpadeo {
@@ -208,7 +208,7 @@
   .hud-radar-pie {
     display: block;
     padding: 3px 6px 2px;
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   .hud-radar-titulo {
     background: var(--acido);
@@ -230,7 +230,7 @@
     border-block: 2px solid var(--tinta-fotocopia);
     box-shadow: 0 4px 0 rgba(0, 0, 0, .55);
     color: var(--tinta-fotocopia);
-    font: italic 900 13px/1 var(--display);
+    font: italic 900 var(--cuerpo-dato)/1 var(--display);
     letter-spacing: .04em;
     text-align: center;
     white-space: nowrap;
@@ -272,7 +272,7 @@
     background: rgba(0, 0, 0, .78);
     border: 1px solid var(--acido);
     color: #fff;
-    font: 16px/1.15 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.15 var(--letra-sistema);
   }
   .anotacion-titulo {
     color: var(--acido);
@@ -301,7 +301,7 @@
   .vida-senal span {
     flex: none;
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   .vida-senal b {
     flex: 1;
@@ -330,7 +330,7 @@
       top: 8px;
       left: 8px;
       gap: 8px;
-      font-size: 12px;
+      font-size: var(--cuerpo-diminuto);
       padding: 4px 6px 3px;
     }
     .cd-ps2 {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="9.11">
+<html lang="es-CL" data-version="10.1">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,11 +10,164 @@
       // GitHub Pages muestra esta página para cualquier ruta rota (por ejemplo /Basura-Moderna/a/b/c).
       // La base hace que estilos, imágenes y enlaces carguen desde la raíz del sitio. Va antes que todo lo demás.
       (function () {
+        var prefijo = location.pathname.indexOf("/Basura-Moderna/") === 0 ? "/Basura-Moderna/" : "/";
         var base = document.createElement("base");
-        base.href = location.pathname.indexOf("/Basura-Moderna/") === 0 ? "/Basura-Moderna/" : "/";
+        base.href = prefijo;
         document.head.appendChild(base);
+        // Direcciones mal escritas (10.1): si lo que se escribió se parece a una página o sección del sitio
+        // («/tocatas», «/radi», «/the_bolsing_of_noisac», «/artsta.html?id=…»), se va ahí sin mostrar el error.
+        // Se compara sin mayúsculas, tildes, «.html» ni signos, y se aceptan 1 a 3 letras de diferencia
+        // según el largo. Si nada se parece lo suficiente, queda la memory card corrupta de siempre.
+        var RUTAS = [
+          ["index.html", ["index", "inicio", "home", "portada", "basuramoderna"]],
+          ["index.html#cartelera", ["cartelera", "eventos", "fechas", "proximas"]],
+          ["index.html#que-es-bm", ["queesbm", "quees", "manifiesto", "nosotros"]],
+          ["index.html#contacto-titulo", ["contacto", "contactanos"]],
+          ["index.html#logros", ["logros", "memorycard", "medallas"]],
+          ["colectivo.html", ["colectivo", "tocatas", "tocata"]],
+          ["colectivo.html#circuito", ["mapa", "circuito", "salas"]],
+          ["colectivo.html#archivo", ["archivo", "afiches"]],
+          ["colectivo.html#artistas", ["artistas", "artista", "bandas"]],
+          ["editorial-laucha.html", ["editoriallaucha", "editorial", "laucha"]],
+          ["editorial-laucha.html#habla-basura", ["hablabasura"]],
+          ["editorial-laucha.html#haz-tu-fanzine", ["haztufanzine", "fanzine", "fanzines"]],
+          ["waren-fm.html", ["warenfm", "waren", "radio", "fm"]],
+          ["waren-fm.html#waren-xm", ["warenxm", "xm"]],
+          ["waren-fm.html#rotacion", ["rotacion", "rotacionsemanal"]],
+          ["waren-fm.html#videoteca-seccion", ["videoteca", "videos"]],
+          ["waren-fm.html#codec", ["cabina", "lacabina", "codec", "dj"]],
+          ["The_Bolsing_Of_Noisac", ["thebolsingofnoisac", "bolsingofnoisac", "noisac", "bolsing", "gamer", "juego"]],
+          ["cartelera.ics", ["carteleraics", "calendario", "ics"]]
+        ];
+        // Fichas con «?id=»: un nombre de página mal escrito conserva la ficha pedida
+        var FICHAS = [["tocata.html", "tocata"], ["artista.html", "artista"]];
+        function limpiar(texto) {
+          try { texto = decodeURIComponent(texto); } catch (e) {}
+          texto = texto.toLowerCase().replace(/\.(html?|php)$/, "");
+          if (texto.normalize) texto = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          return texto.replace(/[^a-z0-9]/g, "");
+        }
+        function distancia(a, b) {
+          var fila = [], i, j, anterior, temporal;
+          for (j = 0; j <= b.length; j++) fila[j] = j;
+          for (i = 1; i <= a.length; i++) {
+            anterior = fila[0]; fila[0] = i;
+            for (j = 1; j <= b.length; j++) {
+              temporal = fila[j];
+              fila[j] = Math.min(fila[j] + 1, fila[j - 1] + 1, anterior + (a[i - 1] === b[j - 1] ? 0 : 1));
+              anterior = temporal;
+            }
+          }
+          return fila[b.length];
+        }
+        function tolerancia(n) { return n <= 3 ? 0 : n <= 5 ? 1 : n <= 10 ? 2 : 3; }
+        function parecido(escrito, nombres) {
+          var mejor = Infinity, k, d;
+          for (k = 0; k < nombres.length; k++) {
+            d = distancia(escrito, nombres[k]);
+            if (d <= tolerancia(Math.max(escrito.length, nombres[k].length)) && d < mejor) mejor = d;
+          }
+          return mejor;
+        }
+        var resto = location.pathname.slice(prefijo.length).replace(/^\/+|\/+$/g, "");
+        var primero = resto.split("/")[0];
+        var escrito = limpiar(primero);
+        var destino = null, menor = Infinity, k, d;
+        if (escrito && primero !== "t") {
+          if (/[?&]id=/.test(location.search)) {
+            for (k = 0; k < FICHAS.length; k++) {
+              d = parecido(escrito, [FICHAS[k][1]]);
+              if (d < menor) { menor = d; destino = FICHAS[k][0] + location.search; }
+            }
+          }
+          if (!destino) {
+            for (k = 0; k < RUTAS.length; k++) {
+              d = parecido(escrito, RUTAS[k][1]);
+              if (d < menor) { menor = d; destino = RUTAS[k][0]; }
+            }
+          }
+        }
+        function ir(destino) {
+          // La dirección exacta del juego sin «.html» no debería llegar aquí; si llega, se usa el archivo
+          if (destino === "The_Bolsing_Of_Noisac" && resto === "The_Bolsing_Of_Noisac") destino += ".html";
+          if (location.hash && destino.indexOf("#") < 0 && destino.indexOf("?") < 0) destino += location.hash;
+          if (destino === resto) return false;
+          document.documentElement.classList.add("redirigiendo");  // js/logros.js no la anota como página rota
+          location.replace(prefijo + destino);
+          return true;
+        }
+        if (destino && menor === 0) { ir(destino); return; }
+        if (!escrito || primero === "t" || /[?&]id=/.test(location.search)) { if (destino) ir(destino); return; }
+
+        // Nombres de artistas (10.1): basuramoderna.cl/Flores, /la_divina_visitante o /a-veces-milla llevan a
+        // su ficha. Se buscan en data/artistas.json (nombre, otros nombres e id) y en los carteles, afiches y
+        // fotos de data/tocatas.json, igual que js/datos.js arma las fichas. Mientras busca, la página no se
+        // muestra (como mucho 3 segundos). Gana el nombre exacto; si no hay, la página o sección parecida;
+        // si tampoco, el artista más parecido (solo si no hay dos igual de parecidos).
+        var raiz = document.documentElement;
+        raiz.classList.add("buscando-ficha");
+        var mostrar = function () {
+          if (!raiz.classList.contains("buscando-ficha")) return;
+          raiz.classList.remove("buscando-ficha");
+          document.dispatchEvent(new CustomEvent("bm:404-visible"));  // recién ahí cuenta como página rota
+        };
+        setTimeout(mostrar, 3000);
+        var clave = function (nombre) {
+          var t = String(nombre).trim().replace(/\s*\(dj set\)\s*$/i, "").toLowerCase();
+          if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+          return t.replace(/&/g, " y ").replace(/[^a-z0-9]/g, "");
+        };
+        var slug = function (nombre) {
+          var t = String(nombre).trim().replace(/\s*\(dj set\)\s*$/i, "").toLowerCase();
+          if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+          return t.replace(/&/g, "y").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        };
+        var decodificado = primero;
+        try { decodificado = decodeURIComponent(primero); } catch (e) {}
+        var buscado = clave(decodificado.replace(/\.(html?|php)$/i, "").replace(/[_+]/g, " "));
+        var leer = function (archivo) {
+          return fetch(prefijo + archivo, { cache: "force-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        };
+        Promise.all([leer("data/artistas.json"), leer("data/tocatas.json")]).then(function (datos) {
+          var fichas = datos[0] ? (datos[0].artistas || datos[0]) : [];
+          var tocatas = datos[1] ? (datos[1].tocatas || datos[1]) : [];
+          var porClave = {}, claves = [];
+          var anotar = function (nombre, id) {
+            var c = clave(nombre);
+            if (!c || c === "artistaslocales" || porClave[c]) return;
+            porClave[c] = id; claves.push(c);
+          };
+          var k, j, f, t;
+          for (k = 0; k < fichas.length; k++) {
+            f = fichas[k];
+            if (!f || !f.nombre) continue;
+            var id = f.id || slug(f.nombre);
+            anotar(f.nombre, id); anotar(id, id);
+            for (j = 0; j < (f.alias || []).length; j++) anotar(f.alias[j], id);
+          }
+          for (k = 0; k < tocatas.length; k++) {
+            t = tocatas[k];
+            var nombres = (t.bandas || []).slice();
+            String(t.afichista || "").split(/\s*,\s*|\s+y\s+/).forEach(function (n) { if (n.trim()) nombres.push(n.trim()); });
+            (t.fotos || []).forEach(function (foto) { if (foto && foto.autor) nombres.push(foto.autor); });
+            for (j = 0; j < nombres.length; j++) anotar(nombres[j], slug(nombres[j]));
+          }
+          if (buscado && porClave[buscado]) { ir("artista.html?id=" + encodeURIComponent(porClave[buscado])) || mostrar(); return; }
+          if (destino && ir(destino)) return;
+          var elegido = null, cerca = Infinity, empate = false, d;
+          for (k = 0; k < claves.length; k++) {
+            if (Math.abs(claves[k].length - buscado.length) > 3) continue;
+            d = distancia(buscado, claves[k]);
+            if (d > tolerancia(Math.max(buscado.length, claves[k].length))) continue;
+            if (d < cerca) { cerca = d; elegido = porClave[claves[k]]; empate = false; }
+            else if (d === cerca && porClave[claves[k]] !== elegido) empate = true;
+          }
+          if (elegido && !empate && ir("artista.html?id=" + encodeURIComponent(elegido))) return;
+          mostrar();
+        });
       })();
     </script>
+    <style>html.buscando-ficha body { visibility: hidden; }</style>
     <!-- comun:cabeza -->
     <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/marcas/icono-180.png">
@@ -42,15 +195,15 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=9.11">
+    <link rel="stylesheet" href="css/sitio.css?v=10.1">
     <!-- /comun -->
     <!-- comun:scripts -->
-    <script src="js/datos.js?v=9.11" defer></script>
-    <script src="js/comun.js?v=9.11" defer></script>
-    <script src="js/y2k.js?v=9.11" defer></script>
-    <script src="js/ps2.js?v=9.11" defer></script>
-    <script src="js/logros.js?v=9.11" defer></script>
-    <script src="js/juegos.js?v=9.11" defer></script>
+    <script src="js/datos.js?v=10.1" defer></script>
+    <script src="js/comun.js?v=10.1" defer></script>
+    <script src="js/y2k.js?v=10.1" defer></script>
+    <script src="js/ps2.js?v=10.1" defer></script>
+    <script src="js/logros.js?v=10.1" defer></script>
+    <script src="js/juegos.js?v=10.1" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-404">

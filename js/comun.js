@@ -283,6 +283,85 @@ const movimientoReducido = (() => {
   };
 })();
 
+// ---- 3b. Pantallas táctiles y lo que no se ve (10.1) ----
+// Celulares y tablets sin mouse reciben una versión más liviana de la decoración (menos trabajo
+// para el procesador y la batería). El diseño por ancho de pantalla sigue en los cortes del CSS.
+const TACTIL = "(hover: none) and (pointer: coarse)";
+const esTactil = () => matchMedia(TACTIL).matches;
+
+// Escena: las animaciones sin fin del CSS se pausan cuando salen de la pantalla y todas se detienen
+// mientras está abierto el juego Sin señal (js/juegos.js). Quien mira no nota nada: vuelven a moverse al aparecer.
+const escena = (() => {
+  const raiz = document.documentElement;
+  const oyentes = new Set();
+  const vigilados = new WeakSet();
+  const observador = new IntersectionObserver(entradas => {
+    for (const e of entradas) e.target.classList.toggle("fuera-de-vista", !e.isIntersecting);
+  }, { rootMargin: "64px" });
+  function revisar() {
+    for (const animacion of document.getAnimations()) {
+      const efecto = animacion.effect;
+      const blanco = efecto && efecto.target;
+      if (!blanco || vigilados.has(blanco) || efecto.getTiming().iterations !== Infinity) continue;
+      vigilados.add(blanco);
+      observador.observe(blanco);
+    }
+  }
+  let espera = 0;
+  const pedirRevision = () => { clearTimeout(espera); espera = setTimeout(revisar, 400); };
+  new MutationObserver(pedirRevision).observe(document.body, { childList: true, subtree: true });
+  addEventListener("load", pedirRevision);
+  pedirRevision();
+  return {
+    get detenida() { return raiz.classList.contains("jugando"); },
+    detener(si) {
+      if (si === this.detenida) return;
+      raiz.classList.toggle("jugando", Boolean(si));
+      oyentes.forEach(f => f());
+    },
+    alCambiar(f) { oyentes.add(f); },
+    olvidar(f) { oyentes.delete(f); }
+  };
+})();
+
+// Bucle para lienzos decorativos: dibuja unos N cuadros por segundo y solo pide cuadros cuando va a
+// dibujar (antes se pedían 60 por segundo y se descartaban casi todos). Se detiene con el lienzo fuera
+// de la pantalla, la pestaña escondida, el movimiento apagado o el juego abierto.
+function bucleVisible(elemento, cuadrosPorSegundo, dibujar) {
+  const paso = 1000 / cuadrosPorSegundo;
+  let visible = true, andando = false, reloj = 0, pedido = 0, soltado = false;
+  const pedir = () => { reloj = 0; pedido = requestAnimationFrame(cuadro); };
+  function cuadro(t) {
+    pedido = 0;
+    if (!andando) return;
+    dibujar(t);
+    reloj = setTimeout(pedir, Math.max(0, paso - 12));
+  }
+  function encender() {
+    const debe = !soltado && visible && !document.hidden && !movimientoReducido.matches && !escena.detenida;
+    if (debe === andando) return;
+    andando = debe;
+    clearTimeout(reloj); cancelAnimationFrame(pedido); reloj = pedido = 0;
+    if (debe) pedir();
+  }
+  const mirador = new IntersectionObserver(([e]) => { visible = e.isIntersecting; encender(); });
+  mirador.observe(elemento);
+  document.addEventListener("visibilitychange", encender);
+  movimientoReducido.addEventListener("change", encender);
+  escena.alCambiar(encender);
+  encender();
+  // Para lienzos que se van (tele que cambia de canal, códec que cuelga): deja de dibujar y de mirar.
+  return {
+    soltar() {
+      soltado = true;
+      encender();
+      mirador.disconnect();
+      document.removeEventListener("visibilitychange", encender);
+      escena.olvidar(encender);
+    }
+  };
+}
+
 // Botones del pie dibujados en 88 × 31, como los demás de la fila (se ven a 1,5 veces).
 // Relieve de botón de los 2000: luz arriba a la izquierda, sombra abajo a la derecha.
 function boton88(fondo, contenido) {
@@ -482,8 +561,6 @@ function iniciarPantalla(pantalla, canales) {
   let modo = "estatica";
   let visible = true;
   let cuadro = 0;
-  let ultimo = 0;
-  let pedido = 0;
 
   function medir() {
     lienzo.width = Math.max(1, pantalla.clientWidth);
@@ -530,23 +607,16 @@ function iniciarPantalla(pantalla, canales) {
       ctx.fillRect(0, Math.random() * alto, lienzo.width, alto * (.04 + Math.random() * .08));
     }
   }
-  function bucle(ahora) {
-    pedido = requestAnimationFrame(bucle);
-    if (ahora - ultimo < 50) return;  // unos 20 cuadros por segundo, como la estática de antes
-    ultimo = ahora;
-    dibujar(ahora);
-  }
-  function encender() {
-    cancelAnimationFrame(pedido);
-    if (movimientoReducido.matches) { dibujar(0); return; }
-    if (visible && !document.hidden) pedido = requestAnimationFrame(bucle);
-  }
   medir();
   dibujar(0);
   addEventListener("resize", () => { medir(); dibujar(0); });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; encender(); controlarZapping(); }).observe(pantalla);
-  document.addEventListener("visibilitychange", () => { encender(); controlarZapping(); });
-  movimientoReducido.addEventListener("change", () => { encender(); controlarZapping(); });
+  // Unos 20 cuadros por segundo, como la estática de antes (10.1: con bucleVisible).
+  bucleVisible(pantalla, 20, dibujar);
+  movimientoReducido.addEventListener("change", () => { if (movimientoReducido.matches) dibujar(0); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; controlarZapping(); }).observe(pantalla);
+  document.addEventListener("visibilitychange", controlarZapping);
+  movimientoReducido.addEventListener("change", controlarZapping);
+  escena.alCambiar(controlarZapping);
 
   // Zapping: dos reproductores que se turnan, para que el siguiente canal cargue durante la nieve.
   // Sin videos con «ahorro de datos» activado o con conexión lenta (2G/3G): queda solo la estática dibujada.
@@ -619,7 +689,7 @@ function iniciarPantalla(pantalla, canales) {
     if (!reproductores.length) return;
     clearTimeout(reloj);
     sesion++;
-    if (movimientoReducido.matches || !visible || document.hidden) {
+    if (movimientoReducido.matches || !visible || document.hidden || escena.detenida) {
       reproductores.forEach(v => v.pause());
       pantalla.classList.remove("en-video");
       modo = "estatica";
@@ -632,7 +702,6 @@ function iniciarPantalla(pantalla, canales) {
     }
     hacerNieve();
   }
-  encender();
 }
 
 function iniciarFondo(canales) {
@@ -664,7 +733,8 @@ function barajar(lista) {
 }
 function ordenDeFrases(frases, extra) {
   const orden = [];
-  const vueltas = frases.length > 1 ? 3 : 1;
+  // En pantallas táctiles una sola vuelta (10.1): la cinta pesa un tercio y se ve igual.
+  const vueltas = frases.length > 1 && !esTactil() ? 3 : 1;
   for (let v = 0; v < vueltas; v++) {
     const vuelta = barajar(frases);
     // Que la vuelta no empiece con la misma frase con que terminó la anterior.
@@ -934,7 +1004,8 @@ document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();
 sonido.iniciar();
 iniciarBotonMovimiento();
-window.datosListos.then(datos => {
+// (la página de The Bolsing of Noisac no carga js/datos.js: ahí no hay banner ni marquesina)
+window.datosListos?.then(datos => {
   iniciarFondo(datos.sitio.canales);
   setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página
   if (!document.body.classList.contains("pagina-inicio")) iniciarMarquesina(datos.sitio);

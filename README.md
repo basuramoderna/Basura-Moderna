@@ -1,8 +1,40 @@
-# BASURAMODERNA.CL VERSIÓN 9.11
+# BASURAMODERNA.CL VERSIÓN 10.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 10.1
+
+Primera versión del día 10: optimización para celulares y tablets según el «Diagnóstico 10.1». El computador se ve igual (comprobado con los estilos calculados de seis páginas antes y después).
+
+- **Lo que no se ve no se mueve:** las animaciones sin fin del CSS se pausan al salir de la pantalla y vuelven a moverse al aparecer (`escena` en `js/comun.js`, clase `fuera-de-vista`). Mientras está abierto el juego Sin señal, toda la página de atrás se detiene (clase `jugando`), incluidos los videos del banner.
+- **Lienzos que dibujan solo cuando hace falta:** la estática del banner, las figuras 3D de la capa PS2, la tele de la radio y la estática del códec usan `bucleVisible()`: piden cuadro solo cuando van a dibujar (antes pedían 60 por segundo y descartaban casi todos) y se detienen fuera de la pantalla.
+- **Pantallas táctiles, decoración liviana** (celulares y tablets sin mouse, sin importar el ancho; `css/movil.css`): los glitches de títulos, logos y el barrido del banner se mueven solo con `transform`, la marquesina da una vuelta de frases en vez de tres y las cintas amarillas de los títulos quedan quietas.
+- **The Bolsing of Noisac en su propia página:** `The_Bolsing_Of_Noisac.html` (basuramoderna.cl/The_Bolsing_Of_Noisac). El botón [[GAMER]] y el buscador la abren en una pestaña nueva, en computador y celular, y la pestaña del sitio queda abierta. El juego ocupa toda la pantalla, con el lienzo en una escala entera de píxeles cuando cabe sin achicarse más de 12 % y, en pantallas táctiles, las palancas abajo. «Volver al sitio» cierra la pestaña; Escape ya no la cierra, para no perder una run por un dedazo. Si se cierra la pestaña sin el botón, igual se guardan el puntaje y HACKER. La 404 manda a la página aunque se escriba con otras mayúsculas (ver «Direcciones mal escritas»).
+- **Sin señal, de vuelta:** el juego de cuando se corta internet vuelve a ser la rata que salta bolsas, como el dinosaurio de Chrome, y vive entero en `js/juegos.js` (menos de 7 KB comprimido) para funcionar sin conexión. También se abre buscando «sin señal». Corrige lo que fallaba en la versión de la 8.1:
+  - la velocidad dependía de la pantalla (a la mitad en una de 30 cuadros, al doble en una de 120): ahora avanza en pasos fijos de 1/60 s;
+  - los choques se medían con una caja más grande que la rata: ahora son cajas ajustadas al dibujo, que perdonan el roce;
+  - podían salir bolsas imposibles de saltar: la distancia mínima crece con la velocidad;
+  - un toque justo al morir empezaba otra partida sin querer: ahora espera medio segundo;
+  - solo se saltaba tocando el dibujo: ahora sirve toda la ventana, y mantener apretado salta más alto;
+  - seguía corriendo con la pestaña escondida: ahora se pausa.
+  - Además, como en Chrome: grupos de bolsas cuando sube la velocidad, palomas desde los 300 puntos (en pantallas táctiles solo las que se saltan o pasan por arriba), agacharse con flecha abajo, noche cada 700 puntos, marcador con HI y aviso cada 100. El mejor puntaje queda en este navegador y no da logros: NOOB, PRO y HACKER siguen siendo de The Bolsing of Noisac.
+- **Direcciones mal escritas:** la 404 compara lo que se escribió con las páginas y secciones del sitio (sin mayúsculas, tildes, «.html» ni signos, aceptando de 1 a 3 letras de diferencia según el largo) y, si algo se parece, va ahí sin mostrar el error: «/tocatas» y «/colectvo» a Tocatas, «/radi» y «/RADIO» a Warén FM, «/mapa» al mapa del circuito, «/cabina» a La cabina, «/noisac» y «/the_bolsing_of_noisac» al juego, «/artsta.html?id=…» a la ficha pedida. Además, un nombre de artista lleva a su ficha: «/Flores», «/la_divina_visitante», «/La Divina Visitante», «/a-veces-milla» o con una letra cambiada («/avecesmila»). Los nombres salen de data/artistas.json (nombre, otros nombres e id) y de los carteles, afiches y fotos de data/tocatas.json; gana el nombre exacto, después una página o sección parecida y al final el artista más parecido, si no hay empate. Mientras busca, la página queda en blanco (como mucho 3 segundos). Lo que no se parece a nada sigue siendo la memory card corrupta (y su logro). Una dirección que termina redirigida no se anota como página rota ni da ese logro: solo cuenta si la 404 se llega a ver.
+- **Memory card entre pestañas:** cada pestaña vuelve a leer la memory card cuando otra la cambia (evento `storage`), y actualiza el panel de logros. Antes, una pestaña abierta con una copia vieja podía borrar al guardar un logro ganado en otra.
+- **Celular, datos chicos legibles** (hasta 760 px): hora y lugar de las tocatas a 14 px (antes 12), mes y año del boleto y fecha de los afiches a 13 px (antes 11 y 12).
+- **Celular, accesibilidad:** los botones de la barra de anclas vuelven a tener nombre para el lector de pantalla; la franja de boletos usa el color de la paleta oscurecido y llega a 4,5:1 en todas las paletas (antes 2,3:1 en Pecera); los nombres de artistas de Tocatas miden 31 px de alto (antes 22).
+- **Celular, más pantalla:** el aviso cookies.txt pone texto y botón en una fila (la mitad de alto) y la barra de anclas se esconde al bajar y vuelve al subir. Si sus botones no caben, el borde derecho se desvanece y el botón de la sección actual se asoma solo.
+- **Pantallas táctiles, objetivos más grandes sin cambiar el dibujo:** el botón de minimizar se puede tocar 8 px más allá de su borde y los deslizadores de volumen y avance miden 32 px de alto, con perilla más grande.
+- **Tokens ordenados, sin cambiar ningún valor** (`css/base/tokens.css`; comprobado con los estilos calculados de seis páginas en computador y celular):
+  - Escala de cuerpos de letra `--cuerpo-*` (12, 13 y 16/24/32/48 px de la letra de sistema; .78, .86, .95 y 1rem de texto), usada en 155 declaraciones.
+  - Escala de capas `--capa-*` para los 18 z-index altos, de la lista del buscador (60) al juego a pantalla completa (10000).
+  - Colores por función (`--fondo`, `--texto-principal`, `--acento`…) para código nuevo, porque las paletas cambian el tono de los `--rojo-*`.
+  - `--texto` pasa a `--letra-texto` y `--sistema` a `--letra-ventana`, para que todas las letras empiecen con `--letra-`.
+  - Cortes de pantalla, variables que pone el JavaScript y nombres de paleta (aero = Pecera, etc.) documentados en el mismo archivo; `@media` escrito siempre igual.
+  - Pendiente con revisión visual: unos 40 cuerpos de letra sueltos (.8rem, .84rem, .87rem…) y unos 700 colores escritos a mano que no son exactamente un token.
+- **Resultado en un celular de gama media-baja simulado** (CPU 4 veces más lento, 10 s con la página quieta, medido lado a lado con la 9.11): Inicio usa 63 % menos procesador, Radio 51 %, Editorial 46 %, Tocatas 41 % y la ficha de tocata 89 %. El recálculo de estilos baja a la cuarta parte.
+- **Commits con el número de versión:** desde esta versión el título de cada commit es solo el número («10.1»), con el detalle en la descripción, para que GitHub muestre la versión junto a cada carpeta.
 
 ### Versión 9.11
 

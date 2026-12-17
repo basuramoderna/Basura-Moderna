@@ -15,7 +15,7 @@
   }
   .rotulo,
   .cuenta {
-    font: 700 .78rem/1.45 var(--mono);
+    font: 700 var(--cuerpo-mini)/1.45 var(--mono);
     letter-spacing: .065em;
     text-transform: uppercase;
   }
@@ -38,13 +38,13 @@
   .seccion.labor {
     padding-top: 35px;
   }
-  @media(max-width: 760px) {
+  @media (max-width: 760px) {
     .titular {
       gap: 16px;
       margin-bottom: 18px;
     }
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .bajada {
       max-width: 44ch;
     }
@@ -91,7 +91,7 @@
     flex: none;
   }
   .obra-contenido h2 {
-    font: 32px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
     color: var(--amarillo);
     letter-spacing: 0;
     margin-bottom: .6rem;
@@ -254,7 +254,7 @@
     border: 1px solid #2c2c2a;
     background: linear-gradient(rgba(241, 240, 233, .9), rgba(241, 240, 233, .9)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
     color: var(--tinta-fotocopia);
-    font: 700 1rem/1.5 var(--texto);
+    font: 700 var(--cuerpo-base)/1.5 var(--letra-texto);
     text-align: left;
     box-shadow: 4px 4px 0 var(--tinta-fotocopia);
     transform: rotate(-.4deg);
@@ -275,7 +275,7 @@
     background: var(--tinta-fotocopia);
   }
   .rotulo-artista {
-    font: .78rem var(--mono);
+    font: var(--cuerpo-mini) var(--mono);
     color: var(--acido);
     text-transform: uppercase;
     letter-spacing: .08em;
@@ -287,7 +287,7 @@
     padding: 2px 8px;
     border: 2px solid #b3241c;
     color: #b3241c;
-    font: 400 16px var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema) var(--letra-sistema);
     text-transform: uppercase;
     letter-spacing: .08em;
     transform: rotate(-3deg);
@@ -340,7 +340,7 @@
   /* Cromo líquido */
   .cuenta {
     margin: 20px 0 15px;
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     background: linear-gradient(180deg, #ffffff 0%, #c9d4df 36%, #7d8896 50%, #f1f5f9 58%, #8b95a1 100%);
     -webkit-background-clip: text;
     background-clip: text;

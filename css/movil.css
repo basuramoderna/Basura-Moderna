@@ -1,5 +1,7 @@
 /* ==========================================================================
    Celular: más aire (8.1). Solo pantallas de hasta 760 px; el computador no cambia.
+   Después: datos chicos legibles y aviso compacto (10.1, hasta 760 px) y, en pantallas táctiles sin importar
+   el ancho, objetivos más grandes y decoración liviana (10.1).
    Va al final de la capa «sitio» para ajustar espacios sin tocar cada componente.
    ========================================================================== */
 @layer sitio {
@@ -71,6 +73,112 @@
     /* Pie: aire sobre la barra de menú */
     .pie {
       padding-bottom: 12px;
+    }
+  }
+
+  /* ---- Celular: datos chicos legibles, contraste y aire (10.1) ---- */
+  @media (max-width: 760px) {
+    /* Hora, lugar y fechas: de 11-12 px a 13-14 px */
+    .ticket-info .meta,
+    .ticket-info .subdato,
+    .subdato {
+      font-size: 14px;
+    }
+    .fecha-boleto span {
+      font-size: var(--cuerpo-dato);
+      letter-spacing: .02em;
+    }
+    .afiche-fecha {
+      font-size: var(--cuerpo-dato);
+    }
+    /* Franja de boletos: el color de la paleta oscurecido, para llegar a 4,5:1 contra el blanco en todas */
+    .franja-boletos span {
+      font-size: var(--cuerpo-dato);
+    }
+    .franja-boletos span:nth-child(odd) {
+      color: color-mix(in srgb, var(--rojo) 65%, #000);
+    }
+    .franja-boletos span:nth-child(even) {
+      background: color-mix(in srgb, var(--rojo) 65%, #000);
+    }
+    /* Nombres de artistas: al menos 24 px de alto para el dedo */
+    .nombre-cartel {
+      padding-block: .14em;
+    }
+    /* Aviso de cookies compacto: texto y botón en una fila */
+    .galletas .ventana-cuerpo {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+    }
+    .galletas p {
+      font-size: 13.5px;
+      line-height: 1.35;
+    }
+  }
+
+  /* ---- Pantallas táctiles: objetivos más grandes sin cambiar el dibujo (10.1) ---- */
+  @media (hover: none) and (pointer: coarse) {
+    /* Minimizar: el botón se ve igual, pero se puede tocar 8 px más allá de su borde */
+    .ventana-minimizar::after {
+      content: "";
+      position: absolute;
+      inset: -8px -6px;
+    }
+    /* Deslizadores (volumen, avance): más alto para el dedo y perilla más grande */
+    input[type="range"] {
+      height: 32px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 20px;
+      height: 24px;
+      margin-top: -9px;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 24px;
+    }
+  }
+
+  /* ---- Pantallas táctiles: decoración liviana (10.1) ----
+     En celulares y tablets sin mouse, los glitches se mueven solo con transform, que lo hace la
+     tarjeta gráfica sin recalcular la página en cada cuadro. Se pierde el corrimiento de color y el
+     corte del logo; la sacudida queda igual. El computador no cambia. Movimiento apagado le gana (capa estados). */
+  @media (hover: none) and (pointer: coarse) {
+    @keyframes interferencia-tactil {
+      0%, 93%, 100% { transform: none; }
+      94% { transform: translateX(2px); }
+      96% { transform: skewX(-8deg); }
+      98% { transform: translateX(-1px); }
+    }
+    @keyframes corte-tactil {
+      0%, 88%, 100% { transform: none; }
+      89% { transform: translateX(-10px); }
+      90% { transform: translateX(8px) skewX(-10deg); }
+      91% { transform: translateX(-4px); }
+      92% { transform: translateX(3px); }
+    }
+    /* El barrido mide 16 % del banner y viaja de -20 % a 110 %: 130 % del banner son 8,125 veces su alto */
+    @keyframes barrido-tactil {
+      0% { transform: translateY(0); }
+      14%, 100% { transform: translateY(812.5%); }
+    }
+    .titular h2,
+    .desc-evento h1 {
+      animation-name: interferencia-tactil;
+    }
+    .raton-portada > img:first-child,
+    .logo-portada,
+    .cab-seccion .titulo-marca img {
+      animation-name: corte-tactil;
+      filter: drop-shadow(4px 6px 0 #090909);
+    }
+    .barrido-senal {
+      animation-name: barrido-tactil;
+    }
+    .cinta-titulo {
+      animation: none;
     }
   }
 }

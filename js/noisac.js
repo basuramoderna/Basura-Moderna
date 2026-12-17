@@ -1,11 +1,12 @@
 // ==========================================================================
-// THE BOLSING OF NOISAC — versión 9.11
-// El juego sin conexión del sitio: un roguelike de salas al estilo The Binding of Isaac,
+// THE BOLSING OF NOISAC — versión 10.1
+// El juego del sitio: un roguelike de salas al estilo The Binding of Isaac,
 // con Pequeño Noise (del futuro cómic de Laucha) limpiando piezas del basural.
 // Diseño: «TBON MASTERDOC» (Google Docs del colectivo).
 //
-// Este archivo no lo carga cada página de entrada: js/juegos.js (el lanzador) lo pide en
-// segundo plano cuando la página ya está quieta, para que esté listo si se cae internet.
+// 10.1: tiene su propia página, The_Bolsing_Of_Noisac.html (basuramoderna.cl/The_Bolsing_Of_Noisac),
+// que el botón [[GAMER]] y el buscador abren en una pestaña nueva. Ya no es el juego de cuando se
+// corta internet: ese volvió a ser la rata que salta (Sin señal, en js/juegos.js).
 // No descarga nada más: los dibujos, la música y los sonidos se hacen con código.
 // Los dibujos están en SPRITES (pixel art en texto, uno por letra de la paleta); cuando lleguen
 // los sprites dibujados a mano, basta con cambiar esas figuras o cargar una hoja PNG ahí mismo.
@@ -675,12 +676,12 @@
   // Opciones (además de porCorte) sirven para probar: pieza, jefe, elite, items, activo.
   function abrir(opciones = {}) {
     if (ventana) return;
-    const { porCorte = false } = opciones;
+    const { porCorte = false, pagina = false } = opciones;
     const anterior = document.activeElement;
     const tactil = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
 
     // --- Ventana ---
-    ventana = nodo("div", "ventana sin-senal noisac");
+    ventana = nodo("div", "ventana sin-senal noisac" + (pagina ? " en-pagina" : ""));
     ventana.setAttribute("role", "dialog");
     ventana.setAttribute("aria-label", "The Bolsing of Noisac");
     ventana.setAttribute("aria-modal", "true");
@@ -696,7 +697,7 @@
     const pie = nodo("div", "sin-senal-pie");
     const marcador = nodo("span", "", "PIEZA 0 · PUNTOS 0");
     const botonSonido = nodo("button", "boton-sistema", Sonido.activado ? "Sonido: sí" : "Sonido: no");
-    const cerrar = nodo("button", "boton-sistema", "Cerrar");
+    const cerrar = nodo("button", "boton-sistema", pagina ? "Volver al sitio" : "Cerrar");
     botonSonido.type = cerrar.type = "button";
     const botones = nodo("span", "noisac-botones");
     botones.append(botonSonido, cerrar);
@@ -717,6 +718,27 @@
     ventana.append(barra, cuerpo);
     document.body.append(ventana);
     lienzo.focus();
+    // En su página el juego ocupa toda la pantalla (css/componentes/dialogos.css). Si cabe sin
+    // achicarse mucho, el lienzo usa una escala entera de píxeles del dispositivo, así cada píxel del
+    // juego mide lo mismo; si no, usa todo el espacio.
+    function ajustarLienzo() {
+      if (!pagina) return;
+      lienzo.style.width = "";
+      const estilo = getComputedStyle(cuerpo);
+      const ancho = cuerpo.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight) - 2;
+      // Alto libre: la pantalla menos la barra de título, los márgenes y lo demás de la ventana
+      const otros = [...cuerpo.children].filter(c => c !== lienzo);
+      const separacion = parseFloat(estilo.rowGap) || 0;
+      const alto = innerHeight - barra.offsetHeight - parseFloat(estilo.paddingTop) - parseFloat(estilo.paddingBottom)
+        - otros.reduce((suma, c) => suma + c.offsetHeight, 0) - separacion * otros.length - 2;
+      const maximo = Math.max(W, Math.min(ancho, alto * W / H));
+      const dpr = devicePixelRatio || 1;
+      const exacta = maximo * dpr / W, entera = Math.floor(exacta);
+      lienzo.style.width = (entera >= 1 && (exacta - entera) / exacta <= .12 ? entera * W / dpr : maximo) + "px";
+      ventana.style.setProperty("--ancho-lienzo", lienzo.offsetWidth + "px");  // el texto y el pie, alineados al lienzo
+    }
+    ajustarLienzo();
+    addEventListener("resize", ajustarLienzo);
     const ctx = lienzo.getContext("2d");
     ctx.imageSmoothingEnabled = false;
 
@@ -1874,7 +1896,8 @@
     }
     const JUEGO = new Set(["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "e", "q", " ", "enter", "m"]);
     const bajar = e => {
-      if (e.key === "Escape") { e.preventDefault(); salir(); return; }
+      // En su página, Escape no hace nada: así no se pierde una run por un dedazo
+      if (e.key === "Escape") { e.preventDefault(); if (!pagina) salir(); return; }
       if (e.target === cerrar || e.target === botonSonido) return;
       if (e.key === "Tab") { e.preventDefault(); (document.activeElement === lienzo ? cerrar : lienzo).focus(); return; }
       const k = e.key.toLowerCase();
@@ -1933,11 +1956,25 @@
       }
       ventana.remove();
       ventana = null;
+      removeEventListener("resize", ajustarLienzo);
+      removeEventListener("pagehide", alIrse);
       removeEventListener("online", volvio);
       removeEventListener("blur", limpiarTeclas);
       anterior?.focus?.({ preventScroll: true });
+      // En su página: si la abrió el sitio en una pestaña nueva, se cierra y queda la del sitio; si no, va al inicio.
+      if (pagina) {
+        try { window.close(); } catch {}
+        setTimeout(() => { location.href = "index.html"; }, 200);
+      }
     }
     cerrar.addEventListener("click", salir);
+    // Si se cierra la pestaña sin pulsar el botón, igual se guardan el puntaje y HACKER.
+    function alIrse() {
+      if (!J) return;
+      if (fase !== "titulo") guardarPuntaje();
+      if (J.hackeado) anotar("noisac", "hackeado");
+    }
+    addEventListener("pagehide", alIrse);
     function volvio() { aviso.textContent = "Volvió la señal. Puedes cerrar la ventana o seguir jugando."; }
     addEventListener("online", volvio);
   }

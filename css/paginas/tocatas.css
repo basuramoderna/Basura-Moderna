@@ -83,17 +83,17 @@
     font: italic 900 clamp(1.8rem,4vw,4.5rem)/.94 var(--display);
     letter-spacing: -.06em;
   }
-  @media(max-width: 1000px) {
+  @media (max-width: 1000px) {
     .muro {
       gap: 16px;
     }
   }
-  @media(max-width: 760px) {
+  @media (max-width: 760px) {
     .muro {
       grid-template-columns: repeat(2,minmax(0,1fr));
     }
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .muro-historia {
       width: min(90%,330px);
       height: 174px;
@@ -352,7 +352,7 @@
     border: 3px solid var(--negro-profundo);
     background: var(--rojo);
     color: var(--negro-profundo);
-    font: 400 16px/1 var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema)/1 var(--letra-sistema);
     letter-spacing: .04em;
     box-shadow: -3px 0 0 var(--cian), 3px 0 0 var(--magenta), 4px 5px 0 var(--negro-profundo);
     cursor: var(--cursor-mano);
@@ -482,7 +482,7 @@
   }
   .panel-vacio {
     margin: auto;
-    font: 400 16px/1.3 var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema)/1.3 var(--letra-sistema);
     text-align: center;
     text-transform: uppercase;
   }
@@ -493,7 +493,7 @@
   }
   .panel-sigla {
     margin: 0;
-    font: 400 16px var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema) var(--letra-sistema);
   }
   .panel-cabeza h3 {
     margin: 0;
@@ -508,7 +508,7 @@
     text-transform: uppercase;
   }
   .panel-salas {
-    font: .78rem var(--mono);
+    font: var(--cuerpo-mini) var(--mono);
     text-transform: none;
   }
   .panel-descripcion {
@@ -528,7 +528,7 @@
   }
   .panel-coordenadas {
     margin: 0;
-    font: 700 .86rem var(--mono);
+    font: 700 var(--cuerpo-chico) var(--mono);
   }
   @media (max-width: 1000px) {
     .circuito-cuerpo {
@@ -612,7 +612,7 @@
     border-radius: 999px;
     background: var(--rojo);
     color: var(--negro-profundo);
-    font: 700 .78rem var(--mono);
+    font: 700 var(--cuerpo-mini) var(--mono);
     transform: rotate(8deg);
   }
   .sin-region .titulo-region > span {

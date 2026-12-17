@@ -52,7 +52,7 @@
   }
   .contador-etiqueta {
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   /* Cromo líquido */
   .contador-numero {
@@ -61,7 +61,7 @@
     background-clip: text;
     color: transparent;
     filter: drop-shadow(2px 2px 0 #000);
-    font: 48px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x3)/1 var(--letra-sistema);
   }
   .contador-secretos {
     background: none;
@@ -110,7 +110,7 @@
     cursor: var(--cursor-texto);
   }
   .nombre-partida .corchetes {
-    font-size: 24px;
+    font-size: var(--cuerpo-sistema-x15);
   }
   .nombre-partida:is(:hover, :focus-visible) .corchetes {
     text-decoration: underline;
@@ -122,9 +122,9 @@
     margin-left: auto;
     padding: 4px 8px;
     border: 2px solid var(--acido);
-    background: #050505;
+    background: var(--negro-profundo);
     color: var(--acido);
-    font: 24px/1.2 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x15)/1.2 var(--letra-sistema);
   }
   .tarjeta-acciones .borrar-logros:not(:hover, :focus-visible) {
     color: #c9c5bd;
@@ -133,7 +133,7 @@
     min-height: 1.2em;
     margin: -10px 0 16px;
     color: var(--acido);
-    font: 16px/1.2 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
   }
   .tarjeta-estado:empty {
     display: none;
@@ -232,7 +232,7 @@
   .medalla-ampliada {
     position: fixed;
     inset: 0;
-    z-index: 9985;  /* sobre la ventana de cookies y el HUD */
+    z-index: var(--capa-medalla);  /* sobre la ventana de cookies y el HUD */
     display: grid;
     place-items: center;
     padding: 24px;
@@ -277,7 +277,7 @@
   @keyframes medalla-latido { 50% { transform: scale(1.05); } }
   .medalla-credito {
     color: #e8e5de;
-    font: 16px/1.3 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.3 var(--letra-sistema);
     text-align: center;
     opacity: 0;
     transition: opacity .3s .15s;
@@ -306,7 +306,7 @@
     gap: 3px;
   }
   .logro-info strong {
-    font: 900 1rem/1.15 var(--display);
+    font: 900 var(--cuerpo-base)/1.15 var(--display);
   }
   .logro-info .logro-frase {
     white-space: pre-line;
@@ -320,7 +320,7 @@
   }
   .logro-info small {
     color: var(--acido);
-    font: 16px/1.2 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
   }
   .logro:not(.hecho) .logro-info strong {
     color: #9d9a92;
@@ -330,7 +330,7 @@
     position: fixed;
     right: 16px;
     top: 64px;
-    z-index: 95;
+    z-index: var(--capa-avisos-logro);
     display: grid;
     gap: 10px;
     pointer-events: none;
@@ -377,7 +377,7 @@
   }
   .aviso-etiqueta {
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   .aviso-texto strong {
     font: 900 1.05rem/1.1 var(--display);
@@ -385,7 +385,7 @@
   .aviso-texto small {
     white-space: pre-line;
     color: #c9c5bd;
-    font-size: .78rem;
+    font-size: var(--cuerpo-mini);
     line-height: 1.3;
   }
   @media (max-width: 760px) {
@@ -407,14 +407,14 @@
     position: fixed;
     left: 50%;
     top: 18px;
-    z-index: 96;
+    z-index: var(--capa-aviso-huevos);
     transform: translateX(-50%);
     padding: 6px 12px;
     background: var(--tinta-fotocopia);
     border: 2px solid #9aa6b4;
     box-shadow: 3px 3px 0 var(--rojo);
     color: #e8edf3;
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     pointer-events: none;
   }
 
@@ -444,7 +444,7 @@
       height: 42px;
     }
     .aviso-texto strong {
-      font-size: .95rem;
+      font-size: var(--cuerpo-texto);
     }
     /* ------------------------------------------------------------------------
        Logros: cabecera compacta; la pista aparece fija abajo al tocar una medalla
@@ -458,7 +458,7 @@
       height: 64px;
     }
     .contador-numero {
-      font-size: 32px;
+      font-size: var(--cuerpo-sistema-x2);
     }
     .torres-memoria {
       order: 3;
@@ -481,7 +481,7 @@
       width: auto;
       max-width: none;
       transform: none;
-      z-index: 85;
+      z-index: var(--capa-logro-info);
     }
   }
 }

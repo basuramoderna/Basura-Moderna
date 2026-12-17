@@ -7,7 +7,7 @@
     padding: 20px 21px 17px;
     /* la pantalla del equipo toma el color de la paleta de BM//OS (9.6) */
     border: 1px solid color-mix(in srgb, var(--rojo-oscuro) 70%, #000);
-    background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--rojo-oscuro) 19%, transparent) 3px 4px), color-mix(in srgb, var(--rojo-oscuro) 22%, #050505);
+    background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--rojo-oscuro) 19%, transparent) 3px 4px), color-mix(in srgb, var(--rojo-oscuro) 22%, var(--negro-profundo));
     color: var(--rojo-brillo);
   }
   .pantalla-fm .meta {
@@ -22,7 +22,7 @@
     margin: 13px 0;
   }
   .radio-lista>p {
-    font-size: 1rem;
+    font-size: var(--cuerpo-base);
     color: #d8d4cc;
   }
   .cortes {
@@ -62,13 +62,13 @@
     background: #131313;
     clip-path: polygon(0 0,100% 50%,0 100%);
   }
-  @media(max-width: 760px) {
+  @media (max-width: 760px) {
     .radio-lista {
       border-left: none;
       border-top: 1px solid var(--borde);
     }
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .video-simbolo {
       width: 46px;
     }
@@ -159,7 +159,7 @@
   }
   .tele-mueble {
     padding: 18px 18px 0;
-    background: linear-gradient(#444 0%, #262626 40%, #161616 100%);
+    background: linear-gradient(#444 0%, #262626 40%, var(--tinta) 100%);
     border: 2px solid var(--tinta-fotocopia);
     border-radius: 20px 20px 12px 12px;
     box-shadow: inset 0 2px 0 #6a6a6a, inset 0 -4px 0 var(--tinta-fotocopia), 8px 8px 0 var(--rojo);
@@ -194,7 +194,7 @@
     right: 18px;
     opacity: 0;
     pointer-events: none;
-    font: 24px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
     color: #4dff6a;
     text-shadow: 2px 2px 0 #000, -1px -1px 0 #000;
   }
@@ -227,7 +227,7 @@
     padding: 6px 12px;
     background: rgba(0, 0, 0, .7);
     color: var(--acido);
-    font: 32px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
     pointer-events: none;
   }
   .tele.al-azar .tele-azar-rotulo {
@@ -244,7 +244,7 @@
   }
   .tele-marca {
     margin-right: auto;
-    font: italic 900 .95rem/1 var(--display);
+    font: italic 900 var(--cuerpo-texto)/1 var(--display);
     letter-spacing: .08em;
     background: linear-gradient(180deg, #fff 0%, #c9d4df 40%, #7d8896 52%, #f1f5f9 62%, #8b95a1 100%);
     -webkit-background-clip: text;
@@ -284,7 +284,7 @@
     border-bottom: 2px solid var(--hueso);
   }
   .tele-ahora-numero {
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     color: #fff;
   }
   .tele-ahora strong {
@@ -292,12 +292,12 @@
     text-transform: uppercase;
   }
   .tele-ahora span:not(.tele-ahora-numero) {
-    font: .86rem var(--mono);
+    font: var(--cuerpo-chico) var(--mono);
   }
   .tele-guia-titulo {
     margin: 0;
     padding: 10px 14px 6px;
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     color: var(--acido);
   }
   .tele-canales {
@@ -327,11 +327,11 @@
   .tele-canal-numero {
     grid-row: span 2;
     align-self: center;
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     color: var(--acido);
   }
   .tele-canal-nombre {
-    font: 900 .95rem/1.25 var(--display);
+    font: 900 var(--cuerpo-texto)/1.25 var(--display);
   }
   .tele-canal small {
     grid-column: 2;
@@ -369,7 +369,7 @@
       right: 12px;
     }
     .tele-marca {
-      font-size: .78rem;
+      font-size: var(--cuerpo-mini);
     }
     .tele-boton {
       min-width: 54px;
@@ -451,7 +451,7 @@
     background: url("../../assets/decoracion/fotocopia.webp") center/260px, #111;
   }
   .video-vacio span {
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     color: var(--amarillo);
   }
   .video-pie {
@@ -471,13 +471,13 @@
     justify-content: center;
     gap: 12px;
     margin: 0 0 28px;
-    font: 48px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x3)/1 var(--letra-sistema);
   }
   .semana-estado {
     padding: 6px 10px;
     background: var(--rojo);
     color: var(--tinta-fotocopia);
-    font-size: 32px;
+    font-size: var(--cuerpo-sistema-x2);
     box-shadow: 3px 3px 0 var(--tinta-fotocopia);
   }
   .discos-rotacion {
@@ -524,7 +524,7 @@
   .disco-pantalla h3 {
     margin: 0;
     color: #fff;
-    font: 24px/1.05 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x15)/1.05 var(--letra-sistema);
     overflow-wrap: anywhere;
   }
   /* Autoría más chica que el título (9.10): va en monoespaciada, porque la letra del sistema
@@ -534,7 +534,7 @@
     padding-bottom: 6px;
     border-bottom: 1px solid #ffffff3a;
     color: #f4efe6;
-    font: 13px/1.3 var(--mono);
+    font: var(--cuerpo-dato)/1.3 var(--mono);
   }
   .disco-pantalla .rotacion-banda .corchetes {
     font: inherit;
@@ -542,7 +542,7 @@
   .disco-pantalla .meta {
     margin: 0;
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   /* Mandos dentro de la pantalla: teclas de casetera y, al lado, las plataformas */
   .disco-mandos {
@@ -561,7 +561,7 @@
     border-radius: 3px 3px 5px 5px;
     background: linear-gradient(#fbfaf6, #d9d3c7);
     color: var(--tinta-fotocopia);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     box-shadow: inset 1px 1px 0 #fff, inset -1px -2px 0 #a59e91, 0 4px 0 #6d675d, 0 5px 0 #000;
     transition: transform .06s, box-shadow .06s;
   }
@@ -626,7 +626,7 @@
     border: 1px solid #000;
     background: #111;
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   /* El CD: portada en todo el disco, brillo tornasol en rayos y centro de plástico punteado */
   .cd {
@@ -716,7 +716,7 @@
     border: 2px outset #f4efe6;
     background: linear-gradient(#f4efe6, #c9c2b4);
     color: var(--tinta-fotocopia);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   .disco-silenciar[aria-pressed="true"] {
     border-style: inset;
@@ -760,7 +760,7 @@
     margin: 0 0 20px;
     padding-bottom: 8px;
     border-bottom: 2px solid var(--rojo);
-    font: 32px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
     text-align: center;
   }
   .archivo-vacio {
@@ -774,7 +774,7 @@
   .archivo-rotulo {
     margin: 0 0 8px;
     color: var(--acido);
-    font: 24px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
   }
   .archivo-discos {
     display: grid;
@@ -831,14 +831,14 @@
   }
   .archivo-icono {
     grid-row: span 2;
-    font: 16px/1.2 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
   }
   .archivo-autor {
-    font: 700 .8125rem/1.25 var(--texto);
+    font: 700 .8125rem/1.25 var(--letra-texto);
     overflow-wrap: anywhere;
   }
   .archivo-tema {
-    font: .8125rem/1.25 var(--texto);
+    font: .8125rem/1.25 var(--letra-texto);
     overflow-wrap: anywhere;
   }
   @media (max-width: 1000px) {
@@ -897,17 +897,17 @@
       padding: 8px;
     }
     .disco-pantalla h3 {
-      font-size: 16px;
+      font-size: var(--cuerpo-sistema);
     }
     .cd {
       width: 150px;
       margin: -14px -30px -14px 0;
     }
     .semana-rotulo {
-      font-size: 32px;
+      font-size: var(--cuerpo-sistema-x2);
     }
     .semana-estado {
-      font-size: 24px;
+      font-size: var(--cuerpo-sistema-x15);
     }
     .archivo-discos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -947,7 +947,7 @@
     border-radius: 50%;
     background: radial-gradient(circle at 35% 28%, #fff, var(--rojo-claro) 40%, var(--rojo-profundo));
     color: var(--tinta-fotocopia);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     box-shadow: 0 2px 0 var(--tinta-fotocopia);
   }
   .barra-audio-play:active {
@@ -964,7 +964,7 @@
     border: 1px solid #000;
     background: #050805;
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
   .barra-audio-altavoz {
     flex: none;

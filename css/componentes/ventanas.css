@@ -32,7 +32,7 @@
     height: 20px;
     background: var(--hueso);
     color: var(--tinta-fotocopia);
-    font: 400 16px/1 var(--mono);
+    font: 400 var(--cuerpo-sistema)/1 var(--mono);
     border: 1px solid var(--tinta-fotocopia);
     box-shadow: inset -2px -2px 0 #8d8b84, inset 2px 2px 0 #fff;
   }
@@ -80,7 +80,7 @@
   .arranque {
     position: fixed;
     inset: 0;
-    z-index: 9998;
+    z-index: var(--capa-arranque);
     display: grid;
     place-items: center;
     padding: 16px;
@@ -103,13 +103,13 @@
   }
   .arranque-version {
     margin-top: 6px !important;
-    font: 12px var(--sistema);
+    font: var(--cuerpo-diminuto) var(--letra-ventana);
     color: #333;
   }
   .arranque-estado {
     margin-top: 14px !important;
     min-height: 1.2em;
-    font: 700 12px var(--sistema);
+    font: 700 var(--cuerpo-diminuto) var(--letra-ventana);
   }
   /* Barra de progreso en bloques, como la de Windows 95/98 */
   .arranque-barra {
@@ -174,7 +174,7 @@
     border-radius: 9px 9px 0 0;
     background: linear-gradient(180deg, var(--rojo-luz) 0%, var(--rojo-claro) 6%, var(--rojo-medio) 28%, var(--rojo-medio) 50%, var(--rojo-profundo) 86%, var(--rojo-oscuro) 100%);
     color: #fff;
-    font: 400 24px/1 var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
     letter-spacing: .02em;
     text-shadow: 1px 1px 0 var(--rojo-sombra);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 1px 0 0 rgba(255, 255, 255, .25), inset -1px 0 0 rgba(0, 0, 0, .25);
@@ -299,7 +299,7 @@
     padding: 0;
     background: none;
     color: #fff;
-    font: 700 13px/1 Tahoma, Verdana, var(--sistema);
+    font: 700 var(--cuerpo-dato)/1 Tahoma, Verdana, var(--letra-ventana);
     letter-spacing: .02em;
   }
   .arranque-cuerpo {
@@ -316,7 +316,7 @@
   }
   .arranque-version,
   .arranque-estado {
-    font-family: Tahoma, Verdana, var(--sistema);
+    font-family: Tahoma, Verdana, var(--letra-ventana);
   }
   .arranque-saltar {
     position: absolute;
@@ -324,7 +324,7 @@
     bottom: 16px;
     margin: 0;
     color: #9d9a92;
-    font: 12px Tahoma, Verdana, var(--sistema);
+    font: var(--cuerpo-diminuto) Tahoma, Verdana, var(--letra-ventana);
   }
 
   /* ---- Capa punk: contenido ---- */
@@ -360,7 +360,7 @@
     max-width: 55rem;
     padding: clamp(1.25rem, 3.75vw, 3.25rem);
     text-align: center;
-    font: 400 1rem/1.5 var(--texto);
+    font: 400 var(--cuerpo-base)/1.5 var(--letra-texto);
     font-weight: 700;
     line-height: 1.55;
     background: linear-gradient(color-mix(in srgb, var(--rojo-profundo) 84%, transparent), color-mix(in srgb, var(--rojo-profundo) 84%, transparent)), url("../../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo-profundo);

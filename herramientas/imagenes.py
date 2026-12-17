@@ -10,6 +10,9 @@
    SoundCloud y YouTube por oEmbed; Bandcamp y otras páginas por su og:image) y calcula un color
    complementario a la portada para la tarjeta del disco («colores» en data/espejo.json).
 3. Leaflet: deja una copia de leaflet.js en vendor/leaflet/ (el CSS y las imágenes ya están ahí).
+4. Planilla (10.1): una miniatura JPG de 120 px de cada afiche en assets/afiches/planilla/<id>.jpg,
+   para la columna «Afiche» de la pestaña Tocatas de la planilla (la función IMAGE de Google Sheets
+   no muestra WEBP). Se nombra por el id de la tocata, así la planilla la encuentra con la columna ID.
 """
 import colorsys
 import hashlib
@@ -208,8 +211,30 @@ def leaflet():
         print(f"leaflet: no se pudo descargar ({error}); el mapa la pide a cdnjs mientras tanto")
 
 
+def miniaturas_planilla():
+    carpeta = RAIZ / "assets/afiches/planilla"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    creadas = 0
+    for t in leer_json("data/tocatas.json").get("tocatas", []):
+        origen = RAIZ / (t.get("mini") or t.get("afiche") or "")
+        if not t.get("id") or not origen.is_file():
+            continue
+        destino = carpeta / f"{t['id']}.jpg"
+        if destino.is_file() and destino.stat().st_mtime >= origen.stat().st_mtime:
+            continue
+        imagen = Image.open(origen).convert("RGBA")
+        fondo = Image.new("RGB", imagen.size, (255, 255, 255))
+        fondo.paste(imagen, mask=imagen.getchannel("A"))
+        fondo.thumbnail((120, 170), Image.LANCZOS)
+        fondo.save(destino, "JPEG", quality=72, optimize=True)
+        creadas += 1
+    if creadas:
+        print(f"imágenes: {creadas} miniaturas para la planilla")
+
+
 def generar(con_red=True):
     afiches_livianos()
+    miniaturas_planilla()
     if con_red:
         espejo()
         leaflet()

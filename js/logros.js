@@ -121,6 +121,15 @@
   let estado = VACIO();
   try { estado = { ...estado, ...JSON.parse(localStorage.getItem(CLAVE) || "{}") }; } catch {}
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {} };
+  // 10.1: varias pestañas, una sola memory card. Cada pestaña guarda la memoria completa, así que si otra
+  // pestaña (por ejemplo The Bolsing of Noisac) la cambió, esta la vuelve a leer antes de seguir; si no,
+  // al guardar pisaría lo nuevo con su copia vieja. El navegador avisa con «storage» a las demás pestañas.
+  const alCambiarEnOtraPestana = new Set();
+  addEventListener("storage", e => {
+    if (e.key !== CLAVE) return;
+    try { estado = { ...VACIO(), ...JSON.parse(e.newValue || "{}") }; } catch { return; }
+    alCambiarEnOtraPestana.forEach(f => { try { f(); } catch {} });
+  });
   // 8.6: en la 8.5, NOOB, PRO y HACKER se daban con el puntaje del corredor viejo (otros puntos).
   // Una sola vez: se quitan si no se ganaron jugando las salas (y el platino, si dependía de PRO).
   if (!estado.revisionSinSenal) {
@@ -349,7 +358,9 @@
       // LA MARCA DE LA BESTIA: no lleva a ningún lado y desaparece una vez conseguido.
       if (t === "666" && !estado.logros.bestia) lista.push({ titulo: "666", detalle: "▒▒▒ ▒▒▒▒▒▒ ▒▒▒▒▒", accion: () => desbloquear("bestia") });
       // The Bolsing of Noisac (9.11): escribiendo su nombre completo se abre el juego
-      if (t === "the bolsing of noisac") lista.push({ titulo: "The Bolsing of Noisac", detalle: "Jugar", accion: () => document.dispatchEvent(new CustomEvent("bm:noisac")) });
+      if (t === "the bolsing of noisac") lista.push({ titulo: "The Bolsing of Noisac", detalle: "Jugar en otra pestaña", accion: () => document.dispatchEvent(new CustomEvent("bm:noisac")) });
+      // Sin señal (10.1): el juego de cuando se corta internet, también a pedido
+      if (t === "sin senal") lista.push({ titulo: "sin_señal.exe", detalle: "Jugar", accion: () => document.dispatchEvent(new CustomEvent("bm:sin-senal")) });
       // LOGRO AL DENTE: hay que escribir la frase completa.
       if (t === "quiero un logro") lista.push(estado.logros.pedido
         ? { titulo: "Lo siento, es solo uno por persona." }
@@ -581,6 +592,7 @@
       if (teniaPlatino) desbloquear("secreto3");
     });
     pintarPanel();
+    alCambiarEnOtraPestana.add(() => { pintarPanel(); pintarNombre(); });
   }
   montarPanel();
 
@@ -602,14 +614,25 @@
     estado.visitas = estado.visitas || {};
     estado.visitas[torre] = (estado.visitas[torre] || 0) + 1;
   }
-  if (pagina === "otra" && document.body.classList.contains("pagina-404")) agregarA("rotas", hoy);
+  // Página rota (10.1): solo cuenta si la 404 se llega a ver. Si la dirección era un nombre mal escrito y
+  // 404.html redirige a la página o ficha que correspondía, no se anota ni da el logro.
+  const raizHtml = document.documentElement;
+  const es404 = pagina === "otra" && document.body.classList.contains("pagina-404");
+  function paginaRota() {
+    if (raizHtml.classList.contains("redirigiendo")) return;
+    agregarA("rotas", hoy);
+    setTimeout(() => { if (!raizHtml.classList.contains("redirigiendo")) desbloquear("error"); }, 900);
+  }
+  if (es404) {
+    if (raizHtml.classList.contains("buscando-ficha")) document.addEventListener("bm:404-visible", paginaRota, { once: true });
+    else paginaRota();
+  }
   guardar();
   setTimeout(() => {
     desbloquear("bienvenida");
     if (estado.paginas.length >= MENU.length) desbloquear("turista");
     if (hora < 5) desbloquear("noctambulx");
     if (estado.dias.length >= 3) desbloquear("habitue");
-    if (pagina === "otra" && document.body.classList.contains("pagina-404")) desbloquear("error");
     revisarFrecuencias();
     revisarSinSenal();
   }, 900);

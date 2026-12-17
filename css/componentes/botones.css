@@ -61,7 +61,7 @@
   .accion-peq {
     min-height: 37px;
     padding: 7px 10px;
-    font-size: .86rem;
+    font-size: var(--cuerpo-chico);
   }
   :is(.boton.boton-secundario, .accion-peq, details.eventos-pasados > summary):is(:hover, :focus-visible) {
     border-color: var(--hueso);
@@ -101,7 +101,7 @@
     border: 1px solid #000;
     background: linear-gradient(#3a3a3a, var(--tinta-fotocopia) 55%, #000);
     color: #fff;
-    font: 400 16px/1 var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema)/1 var(--letra-sistema);
     text-decoration: none;
     white-space: nowrap;
     cursor: var(--cursor-mano);
@@ -192,9 +192,9 @@
     width: 132px;
     aspect-ratio: 88 / 31;
     border: 2px solid var(--acido);
-    background: #050505;
+    background: var(--negro-profundo);
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     letter-spacing: .04em;
     box-shadow: inset -3px -3px 0 rgba(198, 255, 26, .25), inset 3px 3px 0 rgba(255, 255, 255, .12);
   }
@@ -232,7 +232,7 @@
   }
   .boton-ciudad .codigo-ciudad {
     color: var(--ceniza);
-    font: 400 16px var(--letra-sistema);
+    font: 400 var(--cuerpo-sistema) var(--letra-sistema);
   }
   .boton-ciudad small {
     color: var(--acido);
@@ -274,7 +274,7 @@
     border: 1px solid var(--borde);
     background: #191919;
     color: var(--hueso);
-    font: 700 .78rem/1.4 var(--mono);
+    font: 700 var(--cuerpo-mini)/1.4 var(--mono);
   }
   .control-carrusel[hidden] {
     display: none;
@@ -290,7 +290,7 @@
     height: 29px;
     border: 1px solid #6a6862;
     color: var(--hueso);
-    font: 400 24px/1 var(--mono);
+    font: 400 var(--cuerpo-sistema-x15)/1 var(--mono);
   }
 
   /* ---- Celular ---- */
@@ -315,7 +315,7 @@
       position: fixed;
       right: 12px;
       bottom: calc(72px + env(safe-area-inset-bottom));
-      z-index: 79;
+      z-index: var(--capa-volver-arriba);
       display: grid;
       place-items: center;
       width: 46px;
@@ -323,7 +323,7 @@
       border: 2px solid var(--acido);
       background: var(--tinta-fotocopia);
       color: var(--acido);
-      font: 16px/1 var(--letra-sistema);
+      font: var(--cuerpo-sistema)/1 var(--letra-sistema);
       box-shadow: 3px 3px 0 var(--rojo);
     }
     .volver-arriba[hidden] {

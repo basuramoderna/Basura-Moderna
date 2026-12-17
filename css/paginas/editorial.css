@@ -3,7 +3,7 @@
   /* ---- Base ---- */
   .sello-info,
   .folio-info {
-    font: 700 .78rem/1.45 var(--mono);
+    font: 700 var(--cuerpo-mini)/1.45 var(--mono);
     letter-spacing: .065em;
     text-transform: uppercase;
   }
@@ -178,7 +178,7 @@
     width: 100%;
     margin-top: 15px;
   }
-  @media(max-width: 760px) {
+  @media (max-width: 760px) {
     .plancha {
       inset: 0 -6% 0 -2%;
     }
@@ -186,7 +186,7 @@
       grid-template-columns: 1fr;
     }
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .plancha {
       inset: -1% 0 -2%;
     }
@@ -291,7 +291,7 @@
     font: 900 1.2rem/1.2 var(--display);
   }
   .firma-escrito {
-    font: .78rem var(--mono);
+    font: var(--cuerpo-mini) var(--mono);
     color: var(--ceniza);
   }
   .cuerpo-escrito {
@@ -401,12 +401,12 @@
     background: var(--tinta);
     color: var(--hueso);
     border: 1px solid var(--borde);
-    font: .86rem var(--mono);
+    font: var(--cuerpo-chico) var(--mono);
     text-transform: none;
   }
   .taller-aviso {
     min-height: 1.4em;
-    font: .86rem var(--mono);
+    font: var(--cuerpo-chico) var(--mono);
     color: var(--acido);
     margin-top: .8rem;
   }

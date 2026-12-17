@@ -94,21 +94,21 @@
   }
   /* Colgar, en negativo: claro con letras negras */
   .codec-botones .codec-colgar {
-    border-color: #050505;
+    border-color: var(--negro-profundo);
     background: #e8f5e4;
-    color: #050505;
+    color: var(--negro-profundo);
     text-shadow: none;
   }
   .codec-botones .codec-colgar:is(:hover, :focus-visible) {
     background: #ffffff;
-    color: #050505;
+    color: var(--negro-profundo);
   }
   .en-llamada .codec-dj svg {
     animation: codec-habla .5s steps(2) infinite;
   }
   .codec-retrato figcaption {
     color: var(--acido);
-    font: 16px/1.2 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
     text-align: center;
   }
   .codec-centro {
@@ -123,11 +123,11 @@
   .codec-memoria {
     padding: 2px 8px;
     border: 1px solid #3fa64f;
-    font-size: 16px;
+    font-size: var(--cuerpo-sistema);
   }
   .codec-frecuencia {
     color: var(--acido);
-    font-size: 48px;
+    font-size: var(--cuerpo-sistema-x3);
     line-height: 1;
     text-shadow: 0 0 8px rgba(198, 255, 26, .6);
   }
@@ -161,12 +161,12 @@
   .codec-quien {
     margin: 0 0 .4rem;
     color: var(--acido);
-    font: 16px/1.2 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
   }
   .codec-texto {
     margin: 0;
     color: #d9ffd0;
-    font: 400 1.05rem/1.55 var(--texto);
+    font: 400 1.05rem/1.55 var(--letra-texto);
   }
   .codec-botones {
     grid-area: botones;
@@ -239,11 +239,11 @@
   }
   .estatica-texto strong {
     color: var(--rojo);
-    font: 24px/1.1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x15)/1.1 var(--letra-sistema);
     text-transform: uppercase;
   }
   .estatica-texto span {
-    font: 400 .95rem/1.4 var(--texto);
+    font: 400 var(--cuerpo-texto)/1.4 var(--letra-texto);
   }
 
   @media (max-width: 760px) {
@@ -261,7 +261,7 @@
       align-items: center;
     }
     .codec-frecuencia {
-      font-size: 32px;
+      font-size: var(--cuerpo-sistema-x2);
     }
     .codec-botones .boton-sistema,
     .codec-temas .boton-sistema {
@@ -272,7 +272,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .estatica-texto strong {
-      font-size: 16px;
+      font-size: var(--cuerpo-sistema);
     }
     .estatica-texto span {
       font-size: .85rem;
