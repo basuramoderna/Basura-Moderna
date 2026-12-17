@@ -664,6 +664,20 @@
       justify-content: center;
       padding: 0 8px;
     }
+    /* 10.1: la fila que no cabe se desvanece a la derecha; la barra se esconde al bajar y vuelve al subir */
+    .barra-anclas-botones.desborda:not(.al-final) {
+      -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+      mask-image: linear-gradient(to right, #000 82%, transparent);
+    }
+    .barra-anclas {
+      transition: max-height .24s steps(4), visibility 0s .24s, transform .2s steps(3);
+    }
+    .barra-anclas.visible {
+      transition: max-height .24s steps(4), visibility 0s, transform .2s steps(3);
+    }
+    .barra-anclas.visible.escondida {
+      transform: translateY(-100%);
+    }
   }
   @media (max-width: 360px) {
     .localidades .nav-icon {

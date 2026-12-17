@@ -428,7 +428,9 @@
     const enlaces = destinos.map(d => {
       const a = enlace("", "#" + d.id);
       const corto = CORTOS[d.nombre.toUpperCase()] || d.nombre;
-      a.append(nodo("span", "ancla-larga", d.nombre), Object.assign(nodo("span", "ancla-corta", corto), { ariaHidden: "true" }));
+      // 10.1: el nombre corto ya no va con aria-hidden. Cada nombre se esconde con display: none donde no
+      // corresponde, así el lector oye el que se ve (antes, en celular, el enlace se quedaba sin nombre).
+      a.append(nodo("span", "ancla-larga", d.nombre), nodo("span", "ancla-corta", corto));
       lista.append(a);
       return a;
     });
@@ -454,11 +456,42 @@
       const actual = destinos.find(d => visibles.get(d.seccion));
       enlaces.forEach((a, i) => {
         const es = actual && destinos[i] === actual;
+        const antes = a.classList.contains("aqui");
         a.classList.toggle("aqui", !!es);
         if (es) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+        // En celular, el botón de la sección actual se asoma si la fila no cabe entera (10.1)
+        if (es && !antes && celular.matches && lista.scrollWidth > lista.clientWidth) {
+          lista.scrollTo({ left: a.offsetLeft - (lista.clientWidth - a.offsetWidth) / 2, behavior: movimientoReducido.matches ? "auto" : "smooth" });
+        }
       });
     }, { rootMargin: "-140px 0px -55% 0px" });
     destinos.forEach(d => observador.observe(d.seccion));
+
+    // 10.1, celular: si los botones no caben, el borde derecho se desvanece para mostrar que la fila se
+    // desliza; y la barra se esconde al bajar y vuelve al subir, para dejar más pantalla al contenido.
+    const medirFila = () => {
+      const desborda = lista.scrollWidth > lista.clientWidth + 2;
+      lista.classList.toggle("desborda", desborda);
+      lista.classList.toggle("al-final", !desborda || lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 2);
+    };
+    lista.addEventListener("scroll", medirFila, { passive: true });
+    addEventListener("resize", medirFila);
+    celular.addEventListener("change", medirFila);
+    document.fonts?.ready.then(medirFila);
+    medirFila();
+    let ultimaY = scrollY, pendiente = false;
+    addEventListener("scroll", () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => {
+        pendiente = false;
+        const y = scrollY, delta = y - ultimaY;
+        if (Math.abs(delta) < 8) return;
+        ultimaY = y;
+        barra.classList.toggle("escondida", celular.matches && delta > 0 && y > 200);
+      });
+    }, { passive: true });
+    barra.addEventListener("focusin", () => barra.classList.remove("escondida"));
   }
   montarAnclas();
 
