@@ -23,7 +23,7 @@ Primera versión del día 10: optimización para celulares y tablets según el �
   - `--texto` pasa a `--letra-texto` y `--sistema` a `--letra-ventana`, para que todas las letras empiecen con `--letra-`.
   - Cortes de pantalla, variables que pone el JavaScript y nombres de paleta (aero = Pecera, etc.) documentados en el mismo archivo; `@media` escrito siempre igual.
   - Pendiente con revisión visual: unos 40 cuerpos de letra sueltos (.8rem, .84rem, .87rem…) y unos 700 colores escritos a mano que no son exactamente un token.
-- **Resultado en un celular de gama media-baja simulado** (CPU 4 veces más lento, 10 s con la página quieta): Inicio baja de 4,3 a 2,4 s de procesador, Radio de 4,6 a 2,9 s, Editorial de 3,7 a 2,3 s y Tocatas de 3,8 a 3,2 s.
+- **Resultado en un celular de gama media-baja simulado** (CPU 4 veces más lento, 10 s con la página quieta, medido lado a lado con la 9.11): Inicio usa 63 % menos procesador, Radio 51 %, Editorial 46 %, Tocatas 41 % y la ficha de tocata 89 %. El recálculo de estilos baja a la cuarta parte.
 - **Commits con el número de versión:** desde esta versión el título de cada commit es solo el número («10.1»), con el detalle en la descripción, para que GitHub muestre la versión junto a cada carpeta.
 
 ### Versión 9.11
