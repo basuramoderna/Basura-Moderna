@@ -87,14 +87,82 @@
             }
           }
         }
-        if (destino) {
+        function ir(destino) {
           // La dirección exacta del juego sin «.html» no debería llegar aquí; si llega, se usa el archivo
           if (destino === "The_Bolsing_Of_Noisac" && resto === "The_Bolsing_Of_Noisac") destino += ".html";
-          if (location.hash && destino.indexOf("#") < 0) destino += location.hash;
-          if (destino !== resto) location.replace(prefijo + destino);
+          if (location.hash && destino.indexOf("#") < 0 && destino.indexOf("?") < 0) destino += location.hash;
+          if (destino === resto) return false;
+          location.replace(prefijo + destino);
+          return true;
         }
+        if (destino && menor === 0) { ir(destino); return; }
+        if (!escrito || primero === "t" || /[?&]id=/.test(location.search)) { if (destino) ir(destino); return; }
+
+        // Nombres de artistas (10.1): basuramoderna.cl/Flores, /la_divina_visitante o /a-veces-milla llevan a
+        // su ficha. Se buscan en data/artistas.json (nombre, otros nombres e id) y en los carteles, afiches y
+        // fotos de data/tocatas.json, igual que js/datos.js arma las fichas. Mientras busca, la página no se
+        // muestra (como mucho 3 segundos). Gana el nombre exacto; si no hay, la página o sección parecida;
+        // si tampoco, el artista más parecido (solo si no hay dos igual de parecidos).
+        var raiz = document.documentElement;
+        raiz.classList.add("buscando-ficha");
+        var mostrar = function () { raiz.classList.remove("buscando-ficha"); };
+        setTimeout(mostrar, 3000);
+        var clave = function (nombre) {
+          var t = String(nombre).trim().replace(/\s*\(dj set\)\s*$/i, "").toLowerCase();
+          if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+          return t.replace(/&/g, " y ").replace(/[^a-z0-9]/g, "");
+        };
+        var slug = function (nombre) {
+          var t = String(nombre).trim().replace(/\s*\(dj set\)\s*$/i, "").toLowerCase();
+          if (t.normalize) t = t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+          return t.replace(/&/g, "y").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        };
+        var decodificado = primero;
+        try { decodificado = decodeURIComponent(primero); } catch (e) {}
+        var buscado = clave(decodificado.replace(/\.(html?|php)$/i, "").replace(/[_+]/g, " "));
+        var leer = function (archivo) {
+          return fetch(prefijo + archivo, { cache: "force-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        };
+        Promise.all([leer("data/artistas.json"), leer("data/tocatas.json")]).then(function (datos) {
+          var fichas = datos[0] ? (datos[0].artistas || datos[0]) : [];
+          var tocatas = datos[1] ? (datos[1].tocatas || datos[1]) : [];
+          var porClave = {}, claves = [];
+          var anotar = function (nombre, id) {
+            var c = clave(nombre);
+            if (!c || c === "artistaslocales" || porClave[c]) return;
+            porClave[c] = id; claves.push(c);
+          };
+          var k, j, f, t;
+          for (k = 0; k < fichas.length; k++) {
+            f = fichas[k];
+            if (!f || !f.nombre) continue;
+            var id = f.id || slug(f.nombre);
+            anotar(f.nombre, id); anotar(id, id);
+            for (j = 0; j < (f.alias || []).length; j++) anotar(f.alias[j], id);
+          }
+          for (k = 0; k < tocatas.length; k++) {
+            t = tocatas[k];
+            var nombres = (t.bandas || []).slice();
+            String(t.afichista || "").split(/\s*,\s*|\s+y\s+/).forEach(function (n) { if (n.trim()) nombres.push(n.trim()); });
+            (t.fotos || []).forEach(function (foto) { if (foto && foto.autor) nombres.push(foto.autor); });
+            for (j = 0; j < nombres.length; j++) anotar(nombres[j], slug(nombres[j]));
+          }
+          if (buscado && porClave[buscado]) { ir("artista.html?id=" + encodeURIComponent(porClave[buscado])) || mostrar(); return; }
+          if (destino && ir(destino)) return;
+          var elegido = null, cerca = Infinity, empate = false, d;
+          for (k = 0; k < claves.length; k++) {
+            if (Math.abs(claves[k].length - buscado.length) > 3) continue;
+            d = distancia(buscado, claves[k]);
+            if (d > tolerancia(Math.max(buscado.length, claves[k].length))) continue;
+            if (d < cerca) { cerca = d; elegido = porClave[claves[k]]; empate = false; }
+            else if (d === cerca && porClave[claves[k]] !== elegido) empate = true;
+          }
+          if (elegido && !empate && ir("artista.html?id=" + encodeURIComponent(elegido))) return;
+          mostrar();
+        });
       })();
     </script>
+    <style>html.buscando-ficha body { visibility: hidden; }</style>
     <!-- comun:cabeza -->
     <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
     <link rel="apple-touch-icon" href="assets/marcas/icono-180.png">
