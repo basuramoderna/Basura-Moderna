@@ -1,6 +1,8 @@
 /* ==========================================================================
-   Variables del sitio: colores, letras y medidas.
-   Si un color o una letra se repite, va aquí con nombre.
+   Variables del sitio: colores, letras, cuerpos de letra, capas y medidas.
+   Si un color, una letra o una medida se repite, va aquí con nombre.
+   10.1: se agregan nombres de función para los colores, la escala de cuerpos
+   de letra y la escala de capas (z-index), sin cambiar ningún valor.
    ========================================================================== */
 @layer sitio {
   :root {
@@ -44,12 +46,71 @@
     --mono: "DejaVu Mono BM", Consolas, "Liberation Mono", monospace;
     --letra-sistema: "BM Sistema", "Basura Pixel", "DejaVu Mono BM", monospace; /* DotGothic16 engrosada: menús, botones, ventanas */
     --letra-pixel: "Basura Pixel", var(--mono);                 /* fuente original del colectivo: marquesina y medallas */
-    --texto: Tahoma, Verdana, Arial, sans-serif;                /* textos largos: la letra de Windows en 2000 */
-    --sistema: "Charcoal", "Chicago", "Geneva", Tahoma, Verdana, sans-serif;
+    --letra-texto: Tahoma, Verdana, Arial, sans-serif;          /* textos largos: la letra de Windows en 2000 (antes --texto) */
+    --letra-ventana: "Charcoal", "Chicago", "Geneva", Tahoma, Verdana, sans-serif; /* detalles de ventanas viejas (antes --sistema) */
 
-    /* Medidas */
+    /* Colores por función (10.1). Las paletas de BM//OS cambian los --rojo-*, así que «acento» puede ser
+       celeste o gris según la paleta: en código nuevo, usar estos nombres en vez del tono. */
+    --fondo: var(--negro);
+    --fondo-tarjeta: var(--tinta);
+    --texto-principal: var(--hueso);
+    --texto-secundario: var(--ceniza);
+    --acento: var(--rojo);
+    --acento-fuerte: var(--rojo-profundo);
+    --acento-sombra: var(--rojo-sombra);
+
+    /* Cuerpos de letra (10.1). La letra de sistema (DotGothic16) se ve nítida en múltiplos de 16 px:
+       16, 24, 32 y 48. Los textos van en rem. Quedan unos 40 valores sueltos (.8rem, .82rem, .84rem,
+       .87rem…) que en una próxima versión deberían pasar al escalón más cercano, con revisión visual. */
+    --cuerpo-diminuto: 12px;      /* datos de ventana, franja de boletos */
+    --cuerpo-dato: 13px;          /* autoría de discos, fechas en celular */
+    --cuerpo-mini: .78rem;
+    --cuerpo-chico: .86rem;
+    --cuerpo-texto: .95rem;
+    --cuerpo-base: 1rem;
+    --cuerpo-sistema: 16px;
+    --cuerpo-sistema-x15: 24px;
+    --cuerpo-sistema-x2: 32px;
+    --cuerpo-sistema-x3: 48px;
+
+    /* Capas (z-index, 10.1), de abajo hacia arriba. Las capas internas de un componente (1 a 30)
+       quedan en su archivo. */
+    --capa-buscador: 60;          /* lista de resultados del buscador */
+    --capa-ratita: 60;            /* la rata que cruza la pantalla */
+    --capa-volver-arriba: 79;
+    --capa-menu-celular: 80;      /* menú inferior en celular */
+    --capa-anclas-celular: 83;
+    --capa-barra-sistema: 84;     /* barra BM//OS en celular */
+    --capa-logro-info: 85;
+    --capa-fotocopia: 90;         /* textura de fotocopia sobre toda la página */
+    --capa-galletas: 94;          /* aviso cookies.txt */
+    --capa-avisos-logro: 95;
+    --capa-aviso-huevos: 96;
+    --capa-hud-mapa: 800;
+    --capa-dialogo: 9980;         /* «Sin señal» y The Bolsing of Noisac */
+    --capa-medalla: 9985;         /* medalla ampliada */
+    --capa-zapping: 9990;         /* nieve entre páginas */
+    --capa-arranque: 9998;        /* pantalla BM//OS al entrar */
+    --capa-juego: 10000;          /* The Bolsing of Noisac a pantalla completa en pantallas táctiles */
+
+    /* Medidas. Cortes de pantalla (no caben en variables de CSS; ver css/sitio.css): 1000 px tablet,
+       760 px celular (CELULAR en js/y2k.js), 520 px y 365 px celulares chicos. Pantallas táctiles:
+       (hover: none) and (pointer: coarse), TACTIL en js/comun.js. */
     --ancho: 1320px;
     --margen: clamp(20px, 5vw, 80px);
     --alto-banner: clamp(22rem, 31vw, 26rem);
+
+    /* Variables que pone el JavaScript (no se definen aquí):
+       --alto-barra-sistema  alto real de la barra BM//OS (js/y2k.js)
+       --fondo-hero          afiche más reciente detrás de la ficha de artista (js/artistas.js)
+       --fondo-disco, --texto-disco  colores sacados de la portada de cada disco (js/radio.js, js/artistas.js)
+       --carrera             duración del cruce de la ratita (js/logros.js)
+       --duracion, --desplazar  velocidad y recorrido de los carruseles de fotos
+       --giro, --alto        inclinación y salto de cada letra recortada (js/comun.js)
+       --lleno               cuánto de un deslizador está lleno
+       (--borde-nav aparece en decoracion.css con 0px de respaldo, pero ningún JS la pone: sobra)
+
+       Paletas de BM//OS (atributo data-paleta en <html>, css/componentes/temas.css):
+       basura = Brasa · aero = Pecera · mate = Cenicero · w2k = 2000 · xp = Experiencia · acido = Reactor */
   }
 }

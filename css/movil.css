@@ -85,15 +85,15 @@
       font-size: 14px;
     }
     .fecha-boleto span {
-      font-size: 13px;
+      font-size: var(--cuerpo-dato);
       letter-spacing: .02em;
     }
     .afiche-fecha {
-      font-size: 13px;
+      font-size: var(--cuerpo-dato);
     }
     /* Franja de boletos: el color de la paleta oscurecido, para llegar a 4,5:1 contra el blanco en todas */
     .franja-boletos span {
-      font-size: 13px;
+      font-size: var(--cuerpo-dato);
     }
     .franja-boletos span:nth-child(odd) {
       color: color-mix(in srgb, var(--rojo) 65%, #000);

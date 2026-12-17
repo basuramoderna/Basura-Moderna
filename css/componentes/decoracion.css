@@ -48,7 +48,7 @@
   .laterales .siguiente {
     right: 0;
   }
-  @media(max-width: 1000px) {
+  @media (max-width: 1000px) {
     .laterales {
       position: static;
       display: flex;
@@ -72,7 +72,7 @@
       flex-direction: row-reverse;
     }
   }
-  @media(min-width: 1001px) {
+  @media (min-width: 1001px) {
     .laterales {
       top:max(52vh,var(--borde-nav,0px));
     }
@@ -118,7 +118,7 @@
     background: var(--acido);
     color: var(--tinta-fotocopia);
     border-block: 2px solid var(--tinta-fotocopia);
-    font: 16px/1 var(--letra-pixel);
+    font: var(--cuerpo-sistema)/1 var(--letra-pixel);
     /* 7.4: la cinta vuelve a Basura Pixel, más chica */
     height: 30px;
     display: flex;
@@ -285,7 +285,7 @@
     position: fixed;
     left: -80px;
     bottom: 10px;
-    z-index: 60;
+    z-index: var(--capa-ratita);
     width: 58px;
     height: 29px;
     padding: 0;
@@ -362,8 +362,8 @@
       repeating-linear-gradient(-45deg, #0b0b0b 0 8px, #ffd400 8px 16px) bottom / 100% 6px no-repeat border-box,
       #ffd400;
     box-shadow: 0 6px 14px rgba(0, 0, 0, .55);
-    color: #0b0b0b;
-    font: 24px/1 var(--letra-sistema);
+    color: var(--tinta-fotocopia);
+    font: var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
     white-space: nowrap;
   }
   .cinta-policial span {
@@ -383,7 +383,7 @@
   @media (max-width: 760px) {
     .cinta-policial {
       height: 32px;
-      font-size: 16px;
+      font-size: var(--cuerpo-sistema);
     }
   }
 }

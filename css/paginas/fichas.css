@@ -3,7 +3,7 @@
   /* ---- Base ---- */
   .meta,
   .datos dt {
-    font: 700 .78rem/1.45 var(--mono);
+    font: 700 var(--cuerpo-mini)/1.45 var(--mono);
     letter-spacing: .065em;
     text-transform: uppercase;
   }
@@ -66,7 +66,7 @@
     margin: 12px 0;
   }
   .bandas li {
-    font: 400 .86rem/1.4 var(--mono);
+    font: 400 var(--cuerpo-chico)/1.4 var(--mono);
     padding: 5px 8px;
     border: 1px solid #66635c;
   }
@@ -91,7 +91,7 @@
     color: #111;
     background: #f6f1e8;
     padding: 5px 9px;
-    font: 700 .78rem/1.4 var(--mono);
+    font: 700 var(--cuerpo-mini)/1.4 var(--mono);
   }
   .figura-afiche figcaption {
     margin-top: 8px;
@@ -109,7 +109,7 @@
     animation: pulso .85s ease-in-out infinite alternate;
     animation-delay: var(--fase);
   }
-  @media(max-width: 760px) {
+  @media (max-width: 760px) {
     .equipo {
       grid-template-columns: 1fr;
     }
@@ -118,7 +118,7 @@
       gap: 22px;
     }
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .labor,
     .detalle-evento {
       grid-template-columns: 1fr;
@@ -155,7 +155,7 @@
   .credito-afiche strong {
     margin-right: auto;
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .columna-afiche {
       max-width: 370px;
       margin: auto;
@@ -172,7 +172,7 @@
     padding: 0 14px 12px;
     background: var(--negro-profundo);
     color: #b9b5ac;
-    font: 700 .78rem/1.4 var(--mono);
+    font: 700 var(--cuerpo-mini)/1.4 var(--mono);
   }
 
   /* ---- Capa Y2K: herramientas ---- */
@@ -341,7 +341,7 @@
     padding: 3px 10px 2px;
     background: var(--amarillo);
     color: var(--tinta-fotocopia);
-    font: 700 .78rem/1.3 var(--mono);
+    font: 700 var(--cuerpo-mini)/1.3 var(--mono);
     letter-spacing: .06em;
     text-transform: uppercase;
     transform: rotate(-1.5deg);
@@ -365,7 +365,7 @@
     padding: .45rem .8rem;
     background: linear-gradient(rgba(241, 240, 233, .92), rgba(241, 240, 233, .92)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
     color: var(--tinta-fotocopia);
-    font: 700 .95rem/1.4 var(--texto);
+    font: 700 var(--cuerpo-texto)/1.4 var(--letra-texto);
     box-shadow: 3px 3px 0 var(--tinta-fotocopia);
     transform: rotate(-.6deg);
   }
@@ -385,7 +385,7 @@
     border: 1px solid #66635d;
     background: rgba(10, 10, 10, .75);
     color: var(--hueso);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     text-decoration: none;
     transition: transform .08s, box-shadow .08s;
   }
@@ -401,7 +401,7 @@
     filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, .8));
   }
   .icono-cromo .hueco {
-    fill: #101010;
+    fill: var(--negro);
   }
   .hero-artista .acciones-ficha {
     margin: 4px 0 0;
@@ -421,7 +421,7 @@
   .hud-artista dt {
     align-self: center;
     color: var(--acido);
-    font: 16px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
     text-transform: uppercase;
   }
   .hud-artista dd {
@@ -431,7 +431,7 @@
     background-clip: text;
     color: transparent;
     filter: drop-shadow(2px 2px 0 #000);
-    font: 32px/1 var(--letra-sistema);
+    font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
     text-align: right;
     text-transform: uppercase;
   }
@@ -442,7 +442,7 @@
     padding: .35em .9em .3em;
     background: rgba(255, 225, 74, .88);
     color: var(--tinta-fotocopia);
-    font: 700 1rem/1.2 var(--mono);
+    font: 700 var(--cuerpo-base)/1.2 var(--mono);
     letter-spacing: .06em;
     text-transform: uppercase;
     transform: rotate(-1deg);
@@ -466,7 +466,7 @@
     padding: 1.1rem 1.3rem;
     background: linear-gradient(rgba(241, 240, 233, .93), rgba(241, 240, 233, .93)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
     color: var(--tinta-fotocopia);
-    font: 1rem/1.6 var(--texto);
+    font: var(--cuerpo-base)/1.6 var(--letra-texto);
     box-shadow: 5px 5px 0 var(--tinta-fotocopia);
     transform: rotate(-.3deg);
   }
@@ -520,7 +520,7 @@
     padding: 12px;
     background: url("../../assets/decoracion/fotocopia-oscura.webp") center/220px, #111;
     color: var(--hueso);
-    font: 16px/1.2 var(--letra-sistema);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
     text-align: center;
     text-transform: uppercase;
   }
@@ -609,7 +609,7 @@
     gap: 3px;
   }
   .tarjeta-tocata-pie strong {
-    font: 900 1rem/1.2 var(--display);
+    font: 900 var(--cuerpo-base)/1.2 var(--display);
   }
   .tarjeta-tocata-pie :is(time, span, small) {
     color: var(--ceniza);
@@ -628,7 +628,7 @@
       grid-template-columns: repeat(4, auto);
     }
     .hud-artista dd {
-      font-size: 24px;
+      font-size: var(--cuerpo-sistema-x15);
     }
     .grilla-discos {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -655,7 +655,7 @@
     padding: 12px 14px;
     border: 1px dashed var(--borde);
     color: var(--ceniza);
-    font: .86rem/1.5 var(--mono);
+    font: var(--cuerpo-chico)/1.5 var(--mono);
   }
   .tocatas-artista {
     list-style: none;
@@ -702,11 +702,11 @@
     gap: 2px;
   }
   .texto-tocata strong {
-    font: 900 1rem/1.2 var(--display);
+    font: 900 var(--cuerpo-base)/1.2 var(--display);
   }
   .texto-tocata span,
   .texto-tocata small {
-    font: .78rem/1.35 var(--mono);
+    font: var(--cuerpo-mini)/1.35 var(--mono);
     color: var(--ceniza);
   }
   .bandas a,

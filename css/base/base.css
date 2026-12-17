@@ -77,7 +77,7 @@
     min-width: 0;
     padding: 10px 12px;
     min-height: 43px;
-    font: 400 1rem/1.3 var(--texto);
+    font: 400 var(--cuerpo-base)/1.3 var(--letra-texto);
     width: 100%;
   }
   input::placeholder {
@@ -100,7 +100,7 @@
     font: 700 .82rem/1.4 var(--mono);
     white-space: nowrap;
   }
-  @media(max-width: 760px) {
+  @media (max-width: 760px) {
     :root {
       --margen: clamp(18px,5vw,36px);
     }
@@ -144,7 +144,7 @@
     content: "";
     position: fixed;
     inset: 0;
-    z-index: 90;
+    z-index: var(--capa-fotocopia);
     pointer-events: none;
     background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .14) 0 1px, transparent 1px 3px);
     opacity: .55;
@@ -161,8 +161,8 @@
     content: "";
     position: fixed;
     inset: 0;
-    z-index: 9998;
-    background: #161616;
+    z-index: var(--capa-arranque);
+    background: var(--tinta);
     pointer-events: none;
     animation: arranque-respaldo 0s 3.5s forwards;
   }
@@ -224,7 +224,7 @@
   body {
     margin: 0;
     color: var(--hueso);
-    font: 17px/1.55 var(--texto);
+    font: 17px/1.55 var(--letra-texto);
     -webkit-font-smoothing: antialiased;
     position: relative;
     background: url("../../assets/decoracion/polvo-oscuro.png") repeat fixed, var(--negro);

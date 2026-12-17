@@ -15,12 +15,12 @@
     margin: 0 4px 7px;
     justify-self: start;
   }
-  @media(max-width: 760px) {
+  @media (max-width: 760px) {
     .filtros {
       grid-template-columns: 1fr 1fr;
     }
   }
-  @media(max-width: 520px) {
+  @media (max-width: 520px) {
     .filtros {
       padding: 13px;
       gap: 13px 10px;
@@ -60,7 +60,7 @@
   }
   /* Texto que hay que leer: nunca bajo 13 px */
   .filtros label {
-    font: 700 .78rem/1.45 var(--mono);
+    font: 700 var(--cuerpo-mini)/1.45 var(--mono);
     letter-spacing: .065em;
     text-transform: uppercase;
     color: #ccc7bf;
@@ -87,7 +87,7 @@
     .filtros select {
       width: 100%;
       min-height: 46px;
-      font-size: 16px;
+      font-size: var(--cuerpo-sistema);
     }
     .filtros .enlace-linea {
       justify-self: start;

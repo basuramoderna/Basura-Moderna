@@ -16,6 +16,13 @@ Primera versión del día 10: optimización para celulares y tablets según el �
 - **Celular, accesibilidad:** los botones de la barra de anclas vuelven a tener nombre para el lector de pantalla; la franja de boletos usa el color de la paleta oscurecido y llega a 4,5:1 en todas las paletas (antes 2,3:1 en Pecera); los nombres de artistas de Tocatas miden 31 px de alto (antes 22).
 - **Celular, más pantalla:** el aviso cookies.txt pone texto y botón en una fila (la mitad de alto) y la barra de anclas se esconde al bajar y vuelve al subir. Si sus botones no caben, el borde derecho se desvanece y el botón de la sección actual se asoma solo.
 - **Pantallas táctiles, objetivos más grandes sin cambiar el dibujo:** el botón de minimizar se puede tocar 8 px más allá de su borde y los deslizadores de volumen y avance miden 32 px de alto, con perilla más grande.
+- **Tokens ordenados, sin cambiar ningún valor** (`css/base/tokens.css`; comprobado con los estilos calculados de seis páginas en computador y celular):
+  - Escala de cuerpos de letra `--cuerpo-*` (12, 13 y 16/24/32/48 px de la letra de sistema; .78, .86, .95 y 1rem de texto), usada en 155 declaraciones.
+  - Escala de capas `--capa-*` para los 18 z-index altos, de la lista del buscador (60) al juego a pantalla completa (10000).
+  - Colores por función (`--fondo`, `--texto-principal`, `--acento`…) para código nuevo, porque las paletas cambian el tono de los `--rojo-*`.
+  - `--texto` pasa a `--letra-texto` y `--sistema` a `--letra-ventana`, para que todas las letras empiecen con `--letra-`.
+  - Cortes de pantalla, variables que pone el JavaScript y nombres de paleta (aero = Pecera, etc.) documentados en el mismo archivo; `@media` escrito siempre igual.
+  - Pendiente con revisión visual: unos 40 cuerpos de letra sueltos (.8rem, .84rem, .87rem…) y unos 700 colores escritos a mano que no son exactamente un token.
 - **Resultado en un celular de gama media-baja simulado** (CPU 4 veces más lento, 10 s con la página quieta): Inicio baja de 4,3 a 2,4 s de procesador, Radio de 4,6 a 2,9 s, Editorial de 3,7 a 2,3 s y Tocatas de 3,8 a 3,2 s.
 - **Commits con el número de versión:** desde esta versión el título de cada commit es solo el número («10.1»), con el detalle en la descripción, para que GitHub muestre la versión junto a cada carpeta.
 

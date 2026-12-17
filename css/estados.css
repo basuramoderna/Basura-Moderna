@@ -58,7 +58,7 @@
     }
     body {
       padding: 0;
-      font: 11pt/1.4 var(--texto);
+      font: 11pt/1.4 var(--letra-texto);
     }
     /* Fuera todo lo que es pantalla: barras, banner, adornos, pie, juegos */
     :is(.barra-sistema, .cabecera-identidad, .franja-localidades, .barra-anclas, .marquesina, .pie, .saltar,
