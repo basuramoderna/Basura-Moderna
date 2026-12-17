@@ -614,14 +614,25 @@
     estado.visitas = estado.visitas || {};
     estado.visitas[torre] = (estado.visitas[torre] || 0) + 1;
   }
-  if (pagina === "otra" && document.body.classList.contains("pagina-404")) agregarA("rotas", hoy);
+  // Página rota (10.1): solo cuenta si la 404 se llega a ver. Si la dirección era un nombre mal escrito y
+  // 404.html redirige a la página o ficha que correspondía, no se anota ni da el logro.
+  const raizHtml = document.documentElement;
+  const es404 = pagina === "otra" && document.body.classList.contains("pagina-404");
+  function paginaRota() {
+    if (raizHtml.classList.contains("redirigiendo")) return;
+    agregarA("rotas", hoy);
+    setTimeout(() => { if (!raizHtml.classList.contains("redirigiendo")) desbloquear("error"); }, 900);
+  }
+  if (es404) {
+    if (raizHtml.classList.contains("buscando-ficha")) document.addEventListener("bm:404-visible", paginaRota, { once: true });
+    else paginaRota();
+  }
   guardar();
   setTimeout(() => {
     desbloquear("bienvenida");
     if (estado.paginas.length >= MENU.length) desbloquear("turista");
     if (hora < 5) desbloquear("noctambulx");
     if (estado.dias.length >= 3) desbloquear("habitue");
-    if (pagina === "otra" && document.body.classList.contains("pagina-404")) desbloquear("error");
     revisarFrecuencias();
     revisarSinSenal();
   }, 900);
