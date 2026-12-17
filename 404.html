@@ -10,14 +10,88 @@
       // GitHub Pages muestra esta página para cualquier ruta rota (por ejemplo /Basura-Moderna/a/b/c).
       // La base hace que estilos, imágenes y enlaces carguen desde la raíz del sitio. Va antes que todo lo demás.
       (function () {
+        var prefijo = location.pathname.indexOf("/Basura-Moderna/") === 0 ? "/Basura-Moderna/" : "/";
         var base = document.createElement("base");
-        base.href = location.pathname.indexOf("/Basura-Moderna/") === 0 ? "/Basura-Moderna/" : "/";
+        base.href = prefijo;
         document.head.appendChild(base);
-        // The Bolsing of Noisac escrito con otras mayúsculas o con «/» al final: a su página (10.1)
-        // (si la dirección exacta sin «.html» llegara aquí, se usa el archivo con «.html», sin dar vueltas)
-        if (/^\/(basura-moderna\/)?the_bolsing_of_noisac(\.html)?\/?$/i.test(location.pathname)) {
-          var exacta = /The_Bolsing_Of_Noisac$/.test(location.pathname);
-          location.replace(base.href + "The_Bolsing_Of_Noisac" + (exacta ? ".html" : ""));
+        // Direcciones mal escritas (10.1): si lo que se escribió se parece a una página o sección del sitio
+        // («/tocatas», «/radi», «/the_bolsing_of_noisac», «/artsta.html?id=…»), se va ahí sin mostrar el error.
+        // Se compara sin mayúsculas, tildes, «.html» ni signos, y se aceptan 1 a 3 letras de diferencia
+        // según el largo. Si nada se parece lo suficiente, queda la memory card corrupta de siempre.
+        var RUTAS = [
+          ["index.html", ["index", "inicio", "home", "portada", "basuramoderna"]],
+          ["index.html#cartelera", ["cartelera", "eventos", "fechas", "proximas"]],
+          ["index.html#que-es-bm", ["queesbm", "quees", "manifiesto", "nosotros"]],
+          ["index.html#contacto-titulo", ["contacto", "contactanos"]],
+          ["index.html#logros", ["logros", "memorycard", "medallas"]],
+          ["colectivo.html", ["colectivo", "tocatas", "tocata"]],
+          ["colectivo.html#circuito", ["mapa", "circuito", "salas"]],
+          ["colectivo.html#archivo", ["archivo", "afiches"]],
+          ["colectivo.html#artistas", ["artistas", "artista", "bandas"]],
+          ["editorial-laucha.html", ["editoriallaucha", "editorial", "laucha"]],
+          ["editorial-laucha.html#habla-basura", ["hablabasura"]],
+          ["editorial-laucha.html#haz-tu-fanzine", ["haztufanzine", "fanzine", "fanzines"]],
+          ["waren-fm.html", ["warenfm", "waren", "radio", "fm"]],
+          ["waren-fm.html#waren-xm", ["warenxm", "xm"]],
+          ["waren-fm.html#rotacion", ["rotacion", "rotacionsemanal"]],
+          ["waren-fm.html#videoteca-seccion", ["videoteca", "videos"]],
+          ["waren-fm.html#codec", ["cabina", "lacabina", "codec", "dj"]],
+          ["The_Bolsing_Of_Noisac", ["thebolsingofnoisac", "bolsingofnoisac", "noisac", "bolsing", "gamer", "juego"]],
+          ["cartelera.ics", ["carteleraics", "calendario", "ics"]]
+        ];
+        // Fichas con «?id=»: un nombre de página mal escrito conserva la ficha pedida
+        var FICHAS = [["tocata.html", "tocata"], ["artista.html", "artista"]];
+        function limpiar(texto) {
+          try { texto = decodeURIComponent(texto); } catch (e) {}
+          texto = texto.toLowerCase().replace(/\.(html?|php)$/, "");
+          if (texto.normalize) texto = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+          return texto.replace(/[^a-z0-9]/g, "");
+        }
+        function distancia(a, b) {
+          var fila = [], i, j, anterior, temporal;
+          for (j = 0; j <= b.length; j++) fila[j] = j;
+          for (i = 1; i <= a.length; i++) {
+            anterior = fila[0]; fila[0] = i;
+            for (j = 1; j <= b.length; j++) {
+              temporal = fila[j];
+              fila[j] = Math.min(fila[j] + 1, fila[j - 1] + 1, anterior + (a[i - 1] === b[j - 1] ? 0 : 1));
+              anterior = temporal;
+            }
+          }
+          return fila[b.length];
+        }
+        function tolerancia(n) { return n <= 3 ? 0 : n <= 5 ? 1 : n <= 10 ? 2 : 3; }
+        function parecido(escrito, nombres) {
+          var mejor = Infinity, k, d;
+          for (k = 0; k < nombres.length; k++) {
+            d = distancia(escrito, nombres[k]);
+            if (d <= tolerancia(Math.max(escrito.length, nombres[k].length)) && d < mejor) mejor = d;
+          }
+          return mejor;
+        }
+        var resto = location.pathname.slice(prefijo.length).replace(/^\/+|\/+$/g, "");
+        var primero = resto.split("/")[0];
+        var escrito = limpiar(primero);
+        var destino = null, menor = Infinity, k, d;
+        if (escrito && primero !== "t") {
+          if (/[?&]id=/.test(location.search)) {
+            for (k = 0; k < FICHAS.length; k++) {
+              d = parecido(escrito, [FICHAS[k][1]]);
+              if (d < menor) { menor = d; destino = FICHAS[k][0] + location.search; }
+            }
+          }
+          if (!destino) {
+            for (k = 0; k < RUTAS.length; k++) {
+              d = parecido(escrito, RUTAS[k][1]);
+              if (d < menor) { menor = d; destino = RUTAS[k][0]; }
+            }
+          }
+        }
+        if (destino) {
+          // La dirección exacta del juego sin «.html» no debería llegar aquí; si llega, se usa el archivo
+          if (destino === "The_Bolsing_Of_Noisac" && resto === "The_Bolsing_Of_Noisac") destino += ".html";
+          if (location.hash && destino.indexOf("#") < 0) destino += location.hash;
+          if (destino !== resto) location.replace(prefijo + destino);
         }
       })();
     </script>
