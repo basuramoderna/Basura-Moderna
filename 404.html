@@ -13,6 +13,12 @@
         var base = document.createElement("base");
         base.href = location.pathname.indexOf("/Basura-Moderna/") === 0 ? "/Basura-Moderna/" : "/";
         document.head.appendChild(base);
+        // The Bolsing of Noisac escrito con otras mayúsculas o con «/» al final: a su página (10.1)
+        // (si la dirección exacta sin «.html» llegara aquí, se usa el archivo con «.html», sin dar vueltas)
+        if (/^\/(basura-moderna\/)?the_bolsing_of_noisac(\.html)?\/?$/i.test(location.pathname)) {
+          var exacta = /The_Bolsing_Of_Noisac$/.test(location.pathname);
+          location.replace(base.href + "The_Bolsing_Of_Noisac" + (exacta ? ".html" : ""));
+        }
       })();
     </script>
     <!-- comun:cabeza -->

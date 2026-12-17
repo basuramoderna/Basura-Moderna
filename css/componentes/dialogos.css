@@ -206,6 +206,16 @@
     font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
 
+  /* Sin señal (10.1): la rata que salta. Lienzo de 240 × 80 y toda la ventana sirve para saltar */
+  .sin-senal-rata canvas {
+    aspect-ratio: 3 / 1;
+  }
+  .sin-senal-rata .ventana-cuerpo {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
   /* The Bolsing of Noisac (9.11): la misma ventana, más grande, y con palancas en pantallas táctiles */
   .sin-senal.noisac {
     width: min(760px, calc(100vw - 16px));
@@ -268,9 +278,9 @@
     touch-action: none;
   }
 
-  /* 10.1: en pantallas táctiles, a pantalla completa y por encima de las barras del sitio.
+  /* 10.1: en su página (The_Bolsing_Of_Noisac.html), a pantalla completa en computador y celular.
      El ancho del lienzo lo calcula js/noisac.js (escala entera de píxeles cuando se puede). */
-  .sin-senal.noisac.en-tactil {
+  .sin-senal.noisac.en-pagina {
     inset: 0;
     z-index: var(--capa-juego);
     width: auto;
@@ -281,7 +291,7 @@
     display: flex;
     flex-direction: column;
   }
-  .noisac.en-tactil .ventana-cuerpo {
+  .noisac.en-pagina .ventana-cuerpo {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -289,16 +299,19 @@
     padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
     overflow: auto;
   }
-  .noisac.en-tactil canvas {
+  .noisac.en-pagina canvas {
     flex: none;
     border-width: 1px;
   }
   /* Las palancas abajo, donde caen los pulgares */
-  .noisac.en-tactil .noisac-mandos {
+  .noisac.en-pagina .noisac-mandos {
     margin-top: auto;
   }
-  .noisac.en-tactil :is(.noisac-aviso, .noisac-mandos, .sin-senal-pie) {
+  .noisac.en-pagina :is(.noisac-aviso, .noisac-mandos, .sin-senal-pie) {
     width: 100%;
+  }
+  .noisac.en-pagina :is(.noisac-aviso, .sin-senal-pie) {
+    max-width: var(--ancho-lienzo, none);
   }
 
   @media (max-width: 760px) {

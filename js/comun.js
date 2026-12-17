@@ -290,7 +290,7 @@ const TACTIL = "(hover: none) and (pointer: coarse)";
 const esTactil = () => matchMedia(TACTIL).matches;
 
 // Escena: las animaciones sin fin del CSS se pausan cuando salen de la pantalla y todas se detienen
-// mientras se juega The Bolsing of Noisac. Quien mira no nota nada: vuelven a moverse al aparecer.
+// mientras está abierto el juego Sin señal (js/juegos.js). Quien mira no nota nada: vuelven a moverse al aparecer.
 const escena = (() => {
   const raiz = document.documentElement;
   const oyentes = new Set();
@@ -1004,7 +1004,8 @@ document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();
 sonido.iniciar();
 iniciarBotonMovimiento();
-window.datosListos.then(datos => {
+// (la página de The Bolsing of Noisac no carga js/datos.js: ahí no hay banner ni marquesina)
+window.datosListos?.then(datos => {
   iniciarFondo(datos.sitio.canales);
   setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página
   if (!document.body.classList.contains("pagina-inicio")) iniciarMarquesina(datos.sitio);
