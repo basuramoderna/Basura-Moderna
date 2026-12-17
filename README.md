@@ -1,8 +1,19 @@
-# BASURAMODERNA.CL VERSIÓN 9.11
+# BASURAMODERNA.CL VERSIÓN 10.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 10.1
+
+Primera versión del día 10: optimización para celulares y tablets según el «Diagnóstico 10.1». El computador se ve igual (comprobado con los estilos calculados de seis páginas antes y después).
+
+- **Lo que no se ve no se mueve:** las animaciones sin fin del CSS se pausan al salir de la pantalla y vuelven a moverse al aparecer (`escena` en `js/comun.js`, clase `fuera-de-vista`). Mientras se juega The Bolsing of Noisac, toda la página de atrás se detiene (clase `jugando`), incluidos los videos del banner.
+- **Lienzos que dibujan solo cuando hace falta:** la estática del banner, las figuras 3D de la capa PS2, la tele de la radio y la estática del códec usan `bucleVisible()`: piden cuadro solo cuando van a dibujar (antes pedían 60 por segundo y descartaban casi todos) y se detienen fuera de la pantalla.
+- **Pantallas táctiles, decoración liviana** (celulares y tablets sin mouse, sin importar el ancho; `css/movil.css`): los glitches de títulos, logos y el barrido del banner se mueven solo con `transform`, la marquesina da una vuelta de frases en vez de tres y las cintas amarillas de los títulos quedan quietas.
+- **The Bolsing of Noisac en pantallas táctiles:** a pantalla completa, con las palancas abajo y el lienzo en una escala entera de píxeles cuando cabe sin achicarse más de 12 %.
+- **Resultado en un celular de gama media-baja simulado** (CPU 4 veces más lento, 10 s con la página quieta): Inicio baja de 4,3 a 2,4 s de procesador, Radio de 4,6 a 2,9 s, Editorial de 3,7 a 2,3 s y Tocatas de 3,8 a 3,2 s.
+- **Commits con el número de versión:** desde esta versión el título de cada commit es solo el número («10.1»), con el detalle en la descripción, para que GitHub muestre la versión junto a cada carpeta.
 
 ### Versión 9.11
 

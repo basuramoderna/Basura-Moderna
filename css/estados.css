@@ -2,6 +2,7 @@
    Capa «estados»: modos que le ganan a todo el diseño sin necesitar !important,
    porque la capa va después de «sitio» (ver css/sitio.css).
      1. Movimiento apagado (botón del pie) y «reducir movimiento» del sistema
+        1b. Lo que no se ve no se mueve (10.1)
      2. Hoja de impresión de la ficha de tocata (y de artista): blanco y negro, para pegar
    ========================================================================== */
 @layer estados {
@@ -31,6 +32,18 @@
     :is(.afiche-card, .contacto-enlace, .localidades a, .boton.rojo, .botones-88 a, .boton-88):is(:hover, :focus-visible) {
       transform: none;
     }
+  }
+
+  /* ---- 1b. Lo que no se ve no se mueve (10.1) ----
+     js/comun.js (escena) marca «fuera-de-vista» lo que tiene una animación sin fin y salió de la
+     pantalla, y pone «jugando» en <html> mientras está abierto The Bolsing of Noisac. */
+  .fuera-de-vista,
+  .fuera-de-vista::before,
+  .fuera-de-vista::after,
+  html.jugando body *:not(.noisac, .noisac *),
+  html.jugando body *:not(.noisac, .noisac *)::before,
+  html.jugando body *:not(.noisac, .noisac *)::after {
+    animation-play-state: paused;
   }
 
   /* ---- 2. Impresión ---- */

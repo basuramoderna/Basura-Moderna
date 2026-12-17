@@ -231,19 +231,16 @@ function canalDeEstatica(canal) {
   tarjeta.append(pantalla);
   const ctx = lienzo.getContext("2d", { alpha: false });
   const nieve = texturasDeRuido(5, 110, 60, 128).map(t => ctx.createPattern(t, "repeat"));
-  let cuadro = 0, pedido = 0, ultimo = 0;
+  let cuadro = 0;
   const dibujar = () => {
     ctx.setTransform(1, 0, 0, 1, -Math.random() * 128, -Math.random() * 128);
     ctx.fillStyle = nieve[cuadro++ % nieve.length];
     ctx.fillRect(0, 0, lienzo.width + 128, lienzo.height + 128);
   };
-  const bucle = t => {
-    pedido = requestAnimationFrame(bucle);
-    if (t - ultimo > 60) { ultimo = t; dibujar(); }
-  };
   dibujar();
-  if (!movimientoReducido.matches) pedido = requestAnimationFrame(bucle);
-  tarjeta.detener = () => cancelAnimationFrame(pedido);
+  // Unos 16 cuadros por segundo, solo con la tele a la vista (10.1: bucleVisible de js/comun.js).
+  const bucle = bucleVisible(lienzo, 16, dibujar);
+  tarjeta.detener = () => bucle.soltar();
   return tarjeta;
 }
 
@@ -935,7 +932,7 @@ function iniciarCodec(codec, datos = {}) {
   const dj = retrato("codec-dj", RETRATO_DJ, nombreDJ.toUpperCase());
   const tu = retrato("codec-tu", RETRATO_TU, "[[tú]]");
   // El cuadro de quien llama: estática verde sin llamada, «conectando...» y después la persona.
-  let pedidoEstatica = 0;
+  let bucleEstatica = null;
   function estaticaVerde(lienzo) {
     const ctx = lienzo.getContext("2d");
     const img = ctx.createImageData(lienzo.width, lienzo.height);
@@ -947,17 +944,11 @@ function iniciarCodec(codec, datos = {}) {
       ctx.putImageData(img, 0, 0);
     };
     pintar();
-    if (movimientoReducido.matches) return;
-    let ultimo = 0;
-    const cuadro = t => {
-      if (!lienzo.isConnected) return;
-      pedidoEstatica = requestAnimationFrame(cuadro);
-      if (t - ultimo > 80) { ultimo = t; pintar(); }
-    };
-    pedidoEstatica = requestAnimationFrame(cuadro);
+    // Unos 12 cuadros por segundo, solo con el códec a la vista (10.1: bucleVisible de js/comun.js).
+    bucleEstatica = bucleVisible(lienzo, 12, () => { if (lienzo.isConnected) pintar(); else bucleEstatica.soltar(); });
   }
   function ponerTu(modo) {
-    cancelAnimationFrame(pedidoEstatica);
+    if (bucleEstatica) bucleEstatica.soltar();
     const pie = tu.querySelector("figcaption");
     tu.classList.toggle("tu-sin-senal", modo === "libre");  // («sin-senal» ya es la ventana del minijuego)
     tu.classList.toggle("conectando", modo === "conectando");

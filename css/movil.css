@@ -1,5 +1,6 @@
 /* ==========================================================================
    Celular: más aire (8.1). Solo pantallas de hasta 760 px; el computador no cambia.
+   Al final, la decoración liviana de las pantallas táctiles (10.1), sin importar el ancho.
    Va al final de la capa «sitio» para ajustar espacios sin tocar cada componente.
    ========================================================================== */
 @layer sitio {
@@ -71,6 +72,47 @@
     /* Pie: aire sobre la barra de menú */
     .pie {
       padding-bottom: 12px;
+    }
+  }
+
+  /* ---- Pantallas táctiles: decoración liviana (10.1) ----
+     En celulares y tablets sin mouse, los glitches se mueven solo con transform, que lo hace la
+     tarjeta gráfica sin recalcular la página en cada cuadro. Se pierde el corrimiento de color y el
+     corte del logo; la sacudida queda igual. El computador no cambia. Movimiento apagado le gana (capa estados). */
+  @media (hover: none) and (pointer: coarse) {
+    @keyframes interferencia-tactil {
+      0%, 93%, 100% { transform: none; }
+      94% { transform: translateX(2px); }
+      96% { transform: skewX(-8deg); }
+      98% { transform: translateX(-1px); }
+    }
+    @keyframes corte-tactil {
+      0%, 88%, 100% { transform: none; }
+      89% { transform: translateX(-10px); }
+      90% { transform: translateX(8px) skewX(-10deg); }
+      91% { transform: translateX(-4px); }
+      92% { transform: translateX(3px); }
+    }
+    /* El barrido mide 16 % del banner y viaja de -20 % a 110 %: 130 % del banner son 8,125 veces su alto */
+    @keyframes barrido-tactil {
+      0% { transform: translateY(0); }
+      14%, 100% { transform: translateY(812.5%); }
+    }
+    .titular h2,
+    .desc-evento h1 {
+      animation-name: interferencia-tactil;
+    }
+    .raton-portada > img:first-child,
+    .logo-portada,
+    .cab-seccion .titulo-marca img {
+      animation-name: corte-tactil;
+      filter: drop-shadow(4px 6px 0 #090909);
+    }
+    .barrido-senal {
+      animation-name: barrido-tactil;
+    }
+    .cinta-titulo {
+      animation: none;
     }
   }
 }

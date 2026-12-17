@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 9.11
+// CAPA PS2 — versión 10.1
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -37,23 +37,10 @@
   function animar(lienzo, dibujar, cuadrosPorSegundo = 14) {
     const ctx = lienzo.getContext("2d");
     ctx.imageSmoothingEnabled = false;
-    let visible = true, ultimo = 0, pedido = 0;
-    const paso = 1000 / cuadrosPorSegundo;
-    function bucle(t) {
-      pedido = requestAnimationFrame(bucle);
-      if (t - ultimo < paso) return;
-      ultimo = t;
-      dibujar(ctx, t / 1000);
-    }
-    function encender() {
-      cancelAnimationFrame(pedido);
-      if (quieto.matches || !visible || document.hidden) { dibujar(ctx, 1.2); return; }
-      pedido = requestAnimationFrame(bucle);
-    }
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; encender(); }).observe(lienzo);
-    document.addEventListener("visibilitychange", encender);
-    quieto.addEventListener("change", encender);
-    encender();
+    // Quieto, fuera de la pantalla o con el juego abierto queda en la pose de 1,2 s (10.1: bucleVisible de js/comun.js).
+    dibujar(ctx, 1.2);
+    quieto.addEventListener("change", () => { if (quieto.matches) dibujar(ctx, 1.2); });
+    bucleVisible(lienzo, cuadrosPorSegundo, t => dibujar(ctx, t / 1000));
   }
   // Pinta caras planas ordenadas de atrás hacia adelante, con luz cuantizada en pocos tonos.
   function pintarMalla(ctx, vertices, caras, colorDe, opciones) {

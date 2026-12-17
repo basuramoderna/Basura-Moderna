@@ -680,7 +680,7 @@
     const tactil = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
 
     // --- Ventana ---
-    ventana = nodo("div", "ventana sin-senal noisac");
+    ventana = nodo("div", "ventana sin-senal noisac" + (tactil ? " en-tactil" : ""));
     ventana.setAttribute("role", "dialog");
     ventana.setAttribute("aria-label", "The Bolsing of Noisac");
     ventana.setAttribute("aria-modal", "true");
@@ -717,6 +717,24 @@
     ventana.append(barra, cuerpo);
     document.body.append(ventana);
     lienzo.focus();
+    // 10.1: mientras se juega, la página de atrás se queda quieta (escena de js/comun.js).
+    if (typeof escena !== "undefined") escena.detener(true);
+    // En pantallas táctiles el juego ocupa toda la pantalla (css/componentes/dialogos.css). Si cabe sin
+    // achicarse mucho, el lienzo usa una escala entera de píxeles del dispositivo, así cada píxel del
+    // juego mide lo mismo; si no, usa todo el ancho.
+    function ajustarLienzo() {
+      if (!tactil) return;
+      lienzo.style.width = "";
+      const estilo = getComputedStyle(cuerpo);
+      const ancho = cuerpo.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight) - 2;
+      const alto = innerHeight - (ventana.offsetHeight - lienzo.offsetHeight) - 2;
+      const maximo = Math.max(W, Math.min(ancho, alto * W / H));
+      const dpr = devicePixelRatio || 1;
+      const exacta = maximo * dpr / W, entera = Math.floor(exacta);
+      lienzo.style.width = (entera >= 1 && (exacta - entera) / exacta <= .12 ? entera * W / dpr : maximo) + "px";
+    }
+    ajustarLienzo();
+    addEventListener("resize", ajustarLienzo);
     const ctx = lienzo.getContext("2d");
     ctx.imageSmoothingEnabled = false;
 
@@ -1933,6 +1951,8 @@
       }
       ventana.remove();
       ventana = null;
+      if (typeof escena !== "undefined") escena.detener(false);
+      removeEventListener("resize", ajustarLienzo);
       removeEventListener("online", volvio);
       removeEventListener("blur", limpiarTeclas);
       anterior?.focus?.({ preventScroll: true });
