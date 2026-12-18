@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="10.2">
+<html lang="es-CL" data-version="10.3">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,7 +21,7 @@
         raiz.classList.add("js");
         try {
           var memoria = JSON.parse(localStorage.getItem("bm-logros") || "{}");
-          if (memoria.logros && memoria.logros.secreto4) { raiz.style.background = "#000"; location.replace("404.html"); return; }
+          if (memoria.logros && memoria.logros.secreto4) { raiz.style.background = "#000"; location.replace("404"); return; }
           var eleccion = localStorage.getItem("bm-movimiento");
           if (eleccion === "no") raiz.classList.add("quieto");
           if (eleccion === "si") raiz.classList.add("movimiento-elegido");
@@ -30,10 +30,10 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=10.2">
-    <script src="js/comun.js?v=10.2" defer></script>
-    <script src="js/logros.js?v=10.2" defer></script>
-    <script src="js/no_me_olvides.js?v=10.2" defer></script>
+    <link rel="stylesheet" href="css/sitio.css?v=10.3">
+    <script src="js/comun.js?v=10.3" defer></script>
+    <script src="js/logros.js?v=10.3" defer></script>
+    <script src="js/no_me_olvides.js?v=10.3" defer></script>
   </head>
   <body class="pagina-secreta">
     <h1 class="solo-lector">no me olvides</h1>

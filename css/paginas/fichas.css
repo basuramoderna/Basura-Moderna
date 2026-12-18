@@ -813,3 +813,17 @@
     }
   }
 }
+
+/* Código del archivo (10.3): «BMT#001» sobre el título de la tocata y «BMA#001» sobre el nombre del
+   artista. En la dirección va sin # (tocatas/BMT001/…, BMA001/…). */
+@layer sitio {
+  .codigo-ficha {
+    margin: 0 0 .35em;
+    color: var(--texto-secundario);
+    font: var(--cuerpo-chico)/1.2 var(--letra-pixel);
+    letter-spacing: .08em;
+  }
+  .hero-artista .codigo-ficha {
+    margin-bottom: .5em;
+  }
+}

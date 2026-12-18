@@ -1,4 +1,4 @@
-// Mapa del circuito (colectivo.html): los locales donde hubo tocatas, ciudad por ciudad.
+// Mapa del circuito (colectivo): los locales donde hubo tocatas, ciudad por ciudad.
 // Leaflet (copia local en vendor/leaflet/) + mapa estándar de OpenStreetMap, pasado a gris tóner con CSS.
 // Los mosaicos de OpenStreetMap son lo único que esta página pide a otro sitio. Los datos de cada local
 // (sigla, coordenadas, descripción, fotos) están en data/salas.json.

@@ -1,9 +1,9 @@
 // Lee los archivos de la carpeta data/. Se editan desde el panel (Pages CMS) o a mano,
 // salvo data/espejo.json, que escribe la construcción automática (herramientas/construir.py).
 // Los navegadores no permiten leerlos abriendo index.html con doble clic:
-// usa Live Server en VS Code o la versión publicada.
+// usa «python3 herramientas/servidor.py» (sirve las direcciones sin «.html», como GitHub Pages) o la versión publicada.
 window.datosListos = (async () => {
-  const archivos = ["tocatas", "artistas", "radio", "editorial", "sitio", "espejo"];
+  const archivos = ["tocatas", "artistas", "radio", "editorial", "sitio", "espejo", "codigos"];
   // Si un archivo secundario falla, el sitio sigue funcionando con lo demás; solo las tocatas son imprescindibles.
   const leidos = await Promise.all(archivos.map(async nombre => {
     try {
@@ -16,7 +16,9 @@ window.datosListos = (async () => {
       return {};
     }
   }));
-  const [tocatas, artistasJson, radio, editorial, sitio, espejo] = leidos;
+  const [tocatas, artistasJson, radio, editorial, sitio, espejo, codigos] = leidos;
+  // Códigos BMT#/BMA# y dirección propia de cada ficha (10.3, herramientas/codigos.py)
+  window.datosCodigos = { tocatas: codigos.tocatas || {}, artistas: codigos.artistas || {} };
   window.datosEspejo = espejo.imagenes || {};  // copias locales de imágenes externas (ver copiaLocal en js/comun.js)
   window.datosColores = espejo.colores || {};  // color complementario de cada portada de disco (9.1)
   const lista = (tocatas.tocatas || []).filter(t => t && t.titulo && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || ""));
@@ -86,7 +88,7 @@ window.datosListos.catch(error => {
   aviso.className = "aviso-datos";
   aviso.setAttribute("role", "alert");
   aviso.textContent = location.protocol === "file:"
-    ? "Los datos no cargan al abrir el archivo con doble clic. En VS Code, abre index.html con Live Server."
+    ? "Los datos no cargan al abrir el archivo con doble clic. En una terminal, en la carpeta del sitio: python3 herramientas/servidor.py"
     : "No se pudieron cargar los datos del sitio. Recarga la página en unos minutos.";
   document.addEventListener("DOMContentLoaded", () => document.querySelector("main")?.prepend(aviso));
   if (document.readyState !== "loading") document.querySelector("main")?.prepend(aviso);

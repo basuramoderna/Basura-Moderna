@@ -1,0 +1,1362 @@
+{
+  "nota": "Lo escribe herramientas/codigos.py. No se edita a mano: los números quedan fijos aunque se borre o renombre algo.",
+  "tocatas": {
+    "2022-11-19-festival-no-somos-indies": {
+      "numero": 1,
+      "codigo": "BMT001",
+      "ruta": "tocatas/BMT001/festival_no_somos_indies"
+    },
+    "2023-02-03-otro-dia-soleado": {
+      "numero": 2,
+      "codigo": "BMT002",
+      "ruta": "tocatas/BMT002/otro_dia_soleado"
+    },
+    "2023-02-10-donde-emana-la-basura-moderna": {
+      "numero": 3,
+      "codigo": "BMT003",
+      "ruta": "tocatas/BMT003/donde_emana_la_basura_moderna"
+    },
+    "2023-02-18-chirimoya-delirante": {
+      "numero": 4,
+      "codigo": "BMT004",
+      "ruta": "tocatas/BMT004/chirimoya_delirante"
+    },
+    "2023-03-03-rosa-morena": {
+      "numero": 5,
+      "codigo": "BMT005",
+      "ruta": "tocatas/BMT005/rosa_morena"
+    },
+    "2023-04-07-indie-resurreccion": {
+      "numero": 6,
+      "codigo": "BMT006",
+      "ruta": "tocatas/BMT006/indie_resurreccion"
+    },
+    "2023-04-14-festival-no-somos-indies-2": {
+      "numero": 7,
+      "codigo": "BMT007",
+      "ruta": "tocatas/BMT007/festival_no_somos_indies_2"
+    },
+    "2023-04-22-briceno-debuta-en-quillota": {
+      "numero": 8,
+      "codigo": "BMT008",
+      "ruta": "tocatas/BMT008/briceno_debuta_en_quillota"
+    },
+    "2023-06-03-basura-moderna-en-santiago": {
+      "numero": 9,
+      "codigo": "BMT009",
+      "ruta": "tocatas/BMT009/basura_moderna_en_santiago"
+    },
+    "2023-07-08-masacre-en-el-paraiso": {
+      "numero": 10,
+      "codigo": "BMT010",
+      "ruta": "tocatas/BMT010/masacre_en_el_paraiso"
+    },
+    "2023-07-15-el-frio-sismico-de-nuestra-costa": {
+      "numero": 11,
+      "codigo": "BMT011",
+      "ruta": "tocatas/BMT011/el_frio_sismico_de_nuestra_costa"
+    },
+    "2023-09-16-antifonda-basura-moderna": {
+      "numero": 12,
+      "codigo": "BMT012",
+      "ruta": "tocatas/BMT012/antifonda_basura_moderna"
+    },
+    "2023-10-14-tornasol": {
+      "numero": 13,
+      "codigo": "BMT013",
+      "ruta": "tocatas/BMT013/tornasol"
+    },
+    "2023-10-27-caleran-prog": {
+      "numero": 14,
+      "codigo": "BMT014",
+      "ruta": "tocatas/BMT014/caleran_prog"
+    },
+    "2023-10-31-terror-en-el-puerto": {
+      "numero": 15,
+      "codigo": "BMT015",
+      "ruta": "tocatas/BMT015/terror_en_el_puerto"
+    },
+    "2023-11-11-vagon-de-despedida": {
+      "numero": 16,
+      "codigo": "BMT016",
+      "ruta": "tocatas/BMT016/vagon_de_despedida"
+    },
+    "2024-02-24-tocata-a-beneficio": {
+      "numero": 17,
+      "codigo": "BMT017",
+      "ruta": "tocatas/BMT017/tocata_a_beneficio"
+    },
+    "2024-04-13-candelabro-debuta-en-valpo": {
+      "numero": 18,
+      "codigo": "BMT018",
+      "ruta": "tocatas/BMT018/candelabro_debuta_en_valpo"
+    },
+    "2024-05-11-odisea-otonal": {
+      "numero": 19,
+      "codigo": "BMT019",
+      "ruta": "tocatas/BMT019/odisea_otonal"
+    },
+    "2024-07-20-miaw-brat": {
+      "numero": 20,
+      "codigo": "BMT020",
+      "ruta": "tocatas/BMT020/miaw_brat"
+    },
+    "2024-08-10-flores-muckers": {
+      "numero": 21,
+      "codigo": "BMT021",
+      "ruta": "tocatas/BMT021/flores_muckers"
+    },
+    "2024-09-06-caza-en-el-husar": {
+      "numero": 22,
+      "codigo": "BMT022",
+      "ruta": "tocatas/BMT022/caza_en_el_husar"
+    },
+    "2024-09-07-compania-acustica": {
+      "numero": 23,
+      "codigo": "BMT023",
+      "ruta": "tocatas/BMT023/compania_acustica"
+    },
+    "2024-09-13-cuatro-actos-en-movimiento": {
+      "numero": 24,
+      "codigo": "BMT024",
+      "ruta": "tocatas/BMT024/cuatro_actos_en_movimiento"
+    },
+    "2024-11-01-festival-rizoma": {
+      "numero": 25,
+      "codigo": "BMT025",
+      "ruta": "tocatas/BMT025/festival_rizoma"
+    },
+    "2024-12-06-you-so-fly": {
+      "numero": 26,
+      "codigo": "BMT026",
+      "ruta": "tocatas/BMT026/you_so_fly"
+    },
+    "2025-01-11-vente-conmigo": {
+      "numero": 27,
+      "codigo": "BMT027",
+      "ruta": "tocatas/BMT027/vente_conmigo"
+    },
+    "2025-01-25-viscerap": {
+      "numero": 28,
+      "codigo": "BMT028",
+      "ruta": "tocatas/BMT028/viscerap"
+    },
+    "2025-02-08-aniversario-basura-moderna": {
+      "numero": 29,
+      "codigo": "BMT029",
+      "ruta": "tocatas/BMT029/aniversario_basura_moderna"
+    },
+    "2025-02-22-basura-atomika": {
+      "numero": 30,
+      "codigo": "BMT030",
+      "ruta": "tocatas/BMT030/basura_atomika"
+    },
+    "2025-02-22-valparaiso-broken-tour": {
+      "numero": 31,
+      "codigo": "BMT031",
+      "ruta": "tocatas/BMT031/valparaiso_broken_tour"
+    },
+    "2025-02-28-el-ultimo-atrape-del-verano": {
+      "numero": 32,
+      "codigo": "BMT032",
+      "ruta": "tocatas/BMT032/el_ultimo_atrape_del_verano"
+    },
+    "2025-03-08-flores-profondos": {
+      "numero": 33,
+      "codigo": "BMT033",
+      "ruta": "tocatas/BMT033/flores_profondos"
+    },
+    "2025-04-12-antropofagia-en-valparaiso": {
+      "numero": 34,
+      "codigo": "BMT034",
+      "ruta": "tocatas/BMT034/antropofagia_en_valparaiso"
+    },
+    "2025-05-03-basura-invisible": {
+      "numero": 35,
+      "codigo": "BMT035",
+      "ruta": "tocatas/BMT035/basura_invisible"
+    },
+    "2025-06-07-husar-de-los-monos": {
+      "numero": 36,
+      "codigo": "BMT036",
+      "ruta": "tocatas/BMT036/husar_de_los_monos"
+    },
+    "2025-07-12-crazy-diamond": {
+      "numero": 37,
+      "codigo": "BMT037",
+      "ruta": "tocatas/BMT037/crazy_diamond"
+    },
+    "2025-07-18-lanzamiento-hammuravi": {
+      "numero": 38,
+      "codigo": "BMT038",
+      "ruta": "tocatas/BMT038/lanzamiento_hammuravi"
+    },
+    "2025-08-16-morir-peleando": {
+      "numero": 39,
+      "codigo": "BMT039",
+      "ruta": "tocatas/BMT039/morir_peleando"
+    },
+    "2025-08-23-un-ano-de-wareba": {
+      "numero": 40,
+      "codigo": "BMT040",
+      "ruta": "tocatas/BMT040/un_ano_de_wareba"
+    },
+    "2025-08-30-dragon-occidental": {
+      "numero": 41,
+      "codigo": "BMT041",
+      "ruta": "tocatas/BMT041/dragon_occidental"
+    },
+    "2025-09-13-pergola-de-las-flores": {
+      "numero": 42,
+      "codigo": "BMT042",
+      "ruta": "tocatas/BMT042/pergola_de_las_flores"
+    },
+    "2025-09-26-llevame-contigo-san-pedro": {
+      "numero": 43,
+      "codigo": "BMT043",
+      "ruta": "tocatas/BMT043/llevame_contigo_san_pedro"
+    },
+    "2025-10-11-playa-gotica-en-vina": {
+      "numero": 44,
+      "codigo": "BMT044",
+      "ruta": "tocatas/BMT044/playa_gotica_en_vina"
+    },
+    "2025-11-08-cuatro-vitrales": {
+      "numero": 45,
+      "codigo": "BMT045",
+      "ruta": "tocatas/BMT045/cuatro_vitrales"
+    },
+    "2026-02-07-has-sonado-con-esta-tocata": {
+      "numero": 46,
+      "codigo": "BMT046",
+      "ruta": "tocatas/BMT046/has_sonado_con_esta_tocata"
+    },
+    "2026-03-06-ciudad-jardin": {
+      "numero": 47,
+      "codigo": "BMT047",
+      "ruta": "tocatas/BMT047/ciudad_jardin"
+    },
+    "2026-03-21-retrovision": {
+      "numero": 48,
+      "codigo": "BMT048",
+      "ruta": "tocatas/BMT048/retrovision"
+    },
+    "2026-04-11-ratpunk": {
+      "numero": 49,
+      "codigo": "BMT049",
+      "ruta": "tocatas/BMT049/ratpunk"
+    },
+    "2026-04-17-vina-del-math": {
+      "numero": 50,
+      "codigo": "BMT050",
+      "ruta": "tocatas/BMT050/vina_del_math"
+    },
+    "2026-05-23-ternura-en-journal": {
+      "numero": 51,
+      "codigo": "BMT051",
+      "ruta": "tocatas/BMT051/ternura_en_journal"
+    },
+    "2026-06-06-festival-la-colorina": {
+      "numero": 52,
+      "codigo": "BMT052",
+      "ruta": "tocatas/BMT052/festival_la_colorina"
+    },
+    "2026-06-26-udec-vs-wanderers-en-vienes": {
+      "numero": 53,
+      "codigo": "BMT053",
+      "ruta": "tocatas/BMT053/udec_vs_wanderers_en_vienes"
+    },
+    "2026-06-27-de-madres-hijas-y-otras-desobediencias": {
+      "numero": 54,
+      "codigo": "BMT054",
+      "ruta": "tocatas/BMT054/de_madres_hijas_y_otras_desobediencias"
+    },
+    "2026-07-04-martina-montaldo-en-valpo": {
+      "numero": 55,
+      "codigo": "BMT055",
+      "ruta": "tocatas/BMT055/martina_montaldo_en_valpo"
+    },
+    "2026-08-01-phuyu-y-la-fantasma-en-valpo": {
+      "numero": 56,
+      "codigo": "BMT056",
+      "ruta": "tocatas/BMT056/phuyu_y_la_fantasma_en_valpo"
+    },
+    "2026-08-15-gonzalo-yanez-en-vina-del-mar": {
+      "numero": 57,
+      "codigo": "BMT057",
+      "ruta": "tocatas/BMT057/gonzalo_yanez_en_vina_del_mar"
+    },
+    "2026-08-21-ignacio-redard-en-vina-del-mar": {
+      "numero": 58,
+      "codigo": "BMT058",
+      "ruta": "tocatas/BMT058/ignacio_redard_en_vina_del_mar"
+    },
+    "2026-08-22-2-anos-de-wareba": {
+      "numero": 59,
+      "codigo": "BMT059",
+      "ruta": "tocatas/BMT059/2_anos_de_wareba"
+    },
+    "2026-09-05-festival-basura": {
+      "numero": 60,
+      "codigo": "BMT060",
+      "ruta": "tocatas/BMT060/festival_basura"
+    },
+    "2026-09-09-tito-castro-en-journal": {
+      "numero": 61,
+      "codigo": "BMT061",
+      "ruta": "tocatas/BMT061/tito_castro_en_journal"
+    },
+    "2026-10-10-lala-fest": {
+      "numero": 62,
+      "codigo": "BMT062",
+      "ruta": "tocatas/BMT062/lala_fest"
+    },
+    "2026-11-07-gira-los-casi-algo": {
+      "numero": 63,
+      "codigo": "BMT063",
+      "ruta": "tocatas/BMT063/gira_los_casi_algo"
+    },
+    "2026-11-13-valpo-is-yours": {
+      "numero": 64,
+      "codigo": "BMT064",
+      "ruta": "tocatas/BMT064/valpo_is_yours"
+    },
+    "2026-11-27-fin-del-mundo-ql-en-cureptano": {
+      "numero": 65,
+      "codigo": "BMT065",
+      "ruta": "tocatas/BMT065/fin_del_mundo_ql_en_cureptano"
+    },
+    "2026-12-04-rockabilly-de-menor": {
+      "numero": 66,
+      "codigo": "BMT066",
+      "ruta": "tocatas/BMT066/rockabilly_de_menor"
+    },
+    "2026-12-05-hasta-nunca-flores": {
+      "numero": 67,
+      "codigo": "BMT067",
+      "ruta": "tocatas/BMT067/hasta_nunca_flores"
+    },
+    "2026-12-05-hola-soy-dadalu": {
+      "numero": 68,
+      "codigo": "BMT068",
+      "ruta": "tocatas/BMT068/hola_soy_dadalu"
+    }
+  },
+  "artistas": {
+    "floresalegria": {
+      "numero": 1,
+      "codigo": "BMA001",
+      "ruta": "BMA001/floresalegria"
+    },
+    "formula-rosa": {
+      "numero": 2,
+      "codigo": "BMA002",
+      "ruta": "BMA002/formula_rosa"
+    },
+    "koe": {
+      "numero": 3,
+      "codigo": "BMA003",
+      "ruta": "BMA003/koe"
+    },
+    "calcopiritas": {
+      "numero": 4,
+      "codigo": "BMA004",
+      "ruta": "BMA004/calcopiritas"
+    },
+    "flores": {
+      "numero": 5,
+      "codigo": "BMA005",
+      "ruta": "BMA005/flores"
+    },
+    "seba-encina": {
+      "numero": 6,
+      "codigo": "BMA006",
+      "ruta": "BMA006/seba_encina"
+    },
+    "kupula": {
+      "numero": 7,
+      "codigo": "BMA007",
+      "ruta": "BMA007/kupula"
+    },
+    "delirio-fugaz": {
+      "numero": 8,
+      "codigo": "BMA008",
+      "ruta": "BMA008/delirio_fugaz"
+    },
+    "templada": {
+      "numero": 9,
+      "codigo": "BMA009",
+      "ruta": "BMA009/templada"
+    },
+    "sebastian-mino": {
+      "numero": 10,
+      "codigo": "BMA010",
+      "ruta": "BMA010/sebastian_mino"
+    },
+    "rosa-moribunda": {
+      "numero": 11,
+      "codigo": "BMA011",
+      "ruta": "BMA011/rosa_moribunda"
+    },
+    "el-significado-de-las-flores": {
+      "numero": 12,
+      "codigo": "BMA012",
+      "ruta": "BMA012/el_significado_de_las_flores"
+    },
+    "ignacio-noctan-herrera": {
+      "numero": 13,
+      "codigo": "BMA013",
+      "ruta": "BMA013/ignacio_noctan_herrera"
+    },
+    "gaiane": {
+      "numero": 14,
+      "codigo": "BMA014",
+      "ruta": "BMA014/gaiane"
+    },
+    "conejo-esquizoide": {
+      "numero": 15,
+      "codigo": "BMA015",
+      "ruta": "BMA015/conejo_esquizoide"
+    },
+    "gran-nada": {
+      "numero": 16,
+      "codigo": "BMA016",
+      "ruta": "BMA016/gran_nada"
+    },
+    "ratarro-y-los-roedores": {
+      "numero": 17,
+      "codigo": "BMA017",
+      "ruta": "BMA017/ratarro_y_los_roedores"
+    },
+    "gomitas-acidas": {
+      "numero": 18,
+      "codigo": "BMA018",
+      "ruta": "BMA018/gomitas_acidas"
+    },
+    "hermano-deporte": {
+      "numero": 19,
+      "codigo": "BMA019",
+      "ruta": "BMA019/hermano_deporte"
+    },
+    "sabales": {
+      "numero": 20,
+      "codigo": "BMA020",
+      "ruta": "BMA020/sabales"
+    },
+    "a-veces-milla": {
+      "numero": 21,
+      "codigo": "BMA021",
+      "ruta": "BMA021/a_veces_milla"
+    },
+    "fabe": {
+      "numero": 22,
+      "codigo": "BMA022",
+      "ruta": "BMA022/fabe"
+    },
+    "bastian-faisan": {
+      "numero": 23,
+      "codigo": "BMA023",
+      "ruta": "BMA023/bastian_faisan"
+    },
+    "rosita-pelua": {
+      "numero": 24,
+      "codigo": "BMA024",
+      "ruta": "BMA024/rosita_pelua"
+    },
+    "histrionicos": {
+      "numero": 25,
+      "codigo": "BMA025",
+      "ruta": "BMA025/histrionicos"
+    },
+    "travis-moreno": {
+      "numero": 26,
+      "codigo": "BMA026",
+      "ruta": "BMA026/travis_moreno"
+    },
+    "la-divina-visitante": {
+      "numero": 27,
+      "codigo": "BMA027",
+      "ruta": "BMA027/la_divina_visitante"
+    },
+    "todo-al-mismo-tiempo": {
+      "numero": 28,
+      "codigo": "BMA028",
+      "ruta": "BMA028/todo_al_mismo_tiempo"
+    },
+    "abduccion": {
+      "numero": 29,
+      "codigo": "BMA029",
+      "ruta": "BMA029/abduccion"
+    },
+    "siniestra-pandora": {
+      "numero": 30,
+      "codigo": "BMA030",
+      "ruta": "BMA030/siniestra_pandora"
+    },
+    "seba-y-el-monstruo": {
+      "numero": 31,
+      "codigo": "BMA031",
+      "ruta": "BMA031/seba_y_el_monstruo"
+    },
+    "gonzalo-trasenalo": {
+      "numero": 32,
+      "codigo": "BMA032",
+      "ruta": "BMA032/gonzalo_trasenalo"
+    },
+    "la-casa-caida": {
+      "numero": 33,
+      "codigo": "BMA033",
+      "ruta": "BMA033/la_casa_caida"
+    },
+    "javiera-electra": {
+      "numero": 34,
+      "codigo": "BMA034",
+      "ruta": "BMA034/javiera_electra"
+    },
+    "tinta-china": {
+      "numero": 35,
+      "codigo": "BMA035",
+      "ruta": "BMA035/tinta_china"
+    },
+    "ninguna-forma": {
+      "numero": 36,
+      "codigo": "BMA036",
+      "ruta": "BMA036/ninguna_forma"
+    },
+    "dejenme-dormir": {
+      "numero": 37,
+      "codigo": "BMA037",
+      "ruta": "BMA037/dejenme_dormir"
+    },
+    "hammuravi": {
+      "numero": 38,
+      "codigo": "BMA038",
+      "ruta": "BMA038/hammuravi"
+    },
+    "donde-rompe-la-ola": {
+      "numero": 39,
+      "codigo": "BMA039",
+      "ruta": "BMA039/donde_rompe_la_ola"
+    },
+    "phuyu-y-la-fantasma": {
+      "numero": 40,
+      "codigo": "BMA040",
+      "ruta": "BMA040/phuyu_y_la_fantasma"
+    },
+    "cristobal-briceno": {
+      "numero": 41,
+      "codigo": "BMA041",
+      "ruta": "BMA041/cristobal_briceno"
+    },
+    "centella": {
+      "numero": 42,
+      "codigo": "BMA042",
+      "ruta": "BMA042/centella"
+    },
+    "monoazul": {
+      "numero": 43,
+      "codigo": "BMA043",
+      "ruta": "BMA043/monoazul"
+    },
+    "oficio": {
+      "numero": 44,
+      "codigo": "BMA044",
+      "ruta": "BMA044/oficio"
+    },
+    "diego-ranileo": {
+      "numero": 45,
+      "codigo": "BMA045",
+      "ruta": "BMA045/diego_ranileo"
+    },
+    "buena-memoria": {
+      "numero": 46,
+      "codigo": "BMA046",
+      "ruta": "BMA046/buena_memoria"
+    },
+    "quasarax": {
+      "numero": 47,
+      "codigo": "BMA047",
+      "ruta": "BMA047/quasarax"
+    },
+    "efira": {
+      "numero": 48,
+      "codigo": "BMA048",
+      "ruta": "BMA048/efira"
+    },
+    "inquietos-de-la-chingada": {
+      "numero": 49,
+      "codigo": "BMA049",
+      "ruta": "BMA049/inquietos_de_la_chingada"
+    },
+    "spectral": {
+      "numero": 50,
+      "codigo": "BMA050",
+      "ruta": "BMA050/spectral"
+    },
+    "transparente": {
+      "numero": 51,
+      "codigo": "BMA051",
+      "ruta": "BMA051/catalina_almendra"
+    },
+    "felipe-zepeda": {
+      "numero": 52,
+      "codigo": "BMA052",
+      "ruta": "BMA052/felipe_zepeda"
+    },
+    "bailar-en-lagrimas": {
+      "numero": 53,
+      "codigo": "BMA053",
+      "ruta": "BMA053/bailar_en_lagrimas"
+    },
+    "itamaldita": {
+      "numero": 54,
+      "codigo": "BMA054",
+      "ruta": "BMA054/itamaldita"
+    },
+    "la-ikari": {
+      "numero": 55,
+      "codigo": "BMA055",
+      "ruta": "BMA055/la_ikari"
+    },
+    "las-fuerzas-basicas": {
+      "numero": 56,
+      "codigo": "BMA056",
+      "ruta": "BMA056/las_fuerzas_basicas"
+    },
+    "gatajazz": {
+      "numero": 57,
+      "codigo": "BMA057",
+      "ruta": "BMA057/gatajazz"
+    },
+    "de-perder-sus-petalos": {
+      "numero": 58,
+      "codigo": "BMA058",
+      "ruta": "BMA058/de_perder_sus_petalos"
+    },
+    "raul-wtv-castro": {
+      "numero": 59,
+      "codigo": "BMA059",
+      "ruta": "BMA059/raul_wtv_castro"
+    },
+    "cholo-visceral": {
+      "numero": 60,
+      "codigo": "BMA060",
+      "ruta": "BMA060/cholo_visceral"
+    },
+    "tanque-rudy": {
+      "numero": 61,
+      "codigo": "BMA061",
+      "ruta": "BMA061/tanque_rudy"
+    },
+    "columpios-al-suelo": {
+      "numero": 62,
+      "codigo": "BMA062",
+      "ruta": "BMA062/columpios_al_suelo"
+    },
+    "respuestas-negativas": {
+      "numero": 63,
+      "codigo": "BMA063",
+      "ruta": "BMA063/respuestas_negativas"
+    },
+    "gothel": {
+      "numero": 64,
+      "codigo": "BMA064",
+      "ruta": "BMA064/gothel"
+    },
+    "protozoo": {
+      "numero": 65,
+      "codigo": "BMA065",
+      "ruta": "BMA065/protozoo"
+    },
+    "deidades": {
+      "numero": 66,
+      "codigo": "BMA066",
+      "ruta": "BMA066/deidades"
+    },
+    "agonia": {
+      "numero": 67,
+      "codigo": "BMA067",
+      "ruta": "BMA067/agonia"
+    },
+    "el-mejor-de-los-camilos": {
+      "numero": 68,
+      "codigo": "BMA068",
+      "ruta": "BMA068/el_mejor_de_los_camilos"
+    },
+    "el-ultimo-juan": {
+      "numero": 69,
+      "codigo": "BMA069",
+      "ruta": "BMA069/jota_ampuero"
+    },
+    "matias-avila": {
+      "numero": 70,
+      "codigo": "BMA070",
+      "ruta": "BMA070/matias_avila"
+    },
+    "candelabro": {
+      "numero": 71,
+      "codigo": "BMA071",
+      "ruta": "BMA071/candelabro"
+    },
+    "confio-en-tus-amigos": {
+      "numero": 72,
+      "codigo": "BMA072",
+      "ruta": "BMA072/confio_en_tus_amigos"
+    },
+    "frucola-frappe": {
+      "numero": 73,
+      "codigo": "BMA073",
+      "ruta": "BMA073/frucola_frappe"
+    },
+    "hojas-de-lirio": {
+      "numero": 74,
+      "codigo": "BMA074",
+      "ruta": "BMA074/hojas_de_lirio"
+    },
+    "posidonia-girl": {
+      "numero": 75,
+      "codigo": "BMA075",
+      "ruta": "BMA075/posidonia_girl"
+    },
+    "kietapina-y-los-ansioliticos": {
+      "numero": 76,
+      "codigo": "BMA076",
+      "ruta": "BMA076/kietapina_y_los_ansioliticos"
+    },
+    "rocky-rambo": {
+      "numero": 77,
+      "codigo": "BMA077",
+      "ruta": "BMA077/rocky_rambo"
+    },
+    "caos-en-el-plan": {
+      "numero": 78,
+      "codigo": "BMA078",
+      "ruta": "BMA078/caos_en_el_plan"
+    },
+    "alondra-noctvrna": {
+      "numero": 79,
+      "codigo": "BMA079",
+      "ruta": "BMA079/alondra_noctvrna"
+    },
+    "fother-muckers": {
+      "numero": 80,
+      "codigo": "BMA080",
+      "ruta": "BMA080/fother_muckers"
+    },
+    "sigma": {
+      "numero": 81,
+      "codigo": "BMA081",
+      "ruta": "BMA081/sigma"
+    },
+    "chico-electrico": {
+      "numero": 82,
+      "codigo": "BMA082",
+      "ruta": "BMA082/chico_electrico"
+    },
+    "monito-guitarra": {
+      "numero": 83,
+      "codigo": "BMA083",
+      "ruta": "BMA083/monito_guitarra"
+    },
+    "mai-maj7": {
+      "numero": 84,
+      "codigo": "BMA084",
+      "ruta": "BMA084/mai_maj7"
+    },
+    "yambo": {
+      "numero": 85,
+      "codigo": "BMA085",
+      "ruta": "BMA085/yambo"
+    },
+    "huellas-de-papel": {
+      "numero": 86,
+      "codigo": "BMA086",
+      "ruta": "BMA086/huellas_de_papel"
+    },
+    "legamo": {
+      "numero": 87,
+      "codigo": "BMA087",
+      "ruta": "BMA087/legamo"
+    },
+    "brillo-et": {
+      "numero": 88,
+      "codigo": "BMA088",
+      "ruta": "BMA088/brillo_et"
+    },
+    "hesse-kassel": {
+      "numero": 89,
+      "codigo": "BMA089",
+      "ruta": "BMA089/hesse_kassel"
+    },
+    "duerme-y-cae": {
+      "numero": 90,
+      "codigo": "BMA090",
+      "ruta": "BMA090/duerme_y_cae"
+    },
+    "girasole": {
+      "numero": 91,
+      "codigo": "BMA091",
+      "ruta": "BMA091/girasole"
+    },
+    "heartgaze": {
+      "numero": 92,
+      "codigo": "BMA092",
+      "ruta": "BMA092/heartgaze"
+    },
+    "fco-chandia": {
+      "numero": 93,
+      "codigo": "BMA093",
+      "ruta": "BMA093/fco_chandia"
+    },
+    "los-perros-de-pavlov": {
+      "numero": 94,
+      "codigo": "BMA094",
+      "ruta": "BMA094/los_perros_de_pavlov"
+    },
+    "minimo": {
+      "numero": 95,
+      "codigo": "BMA095",
+      "ruta": "BMA095/minimo"
+    },
+    "dadalu": {
+      "numero": 96,
+      "codigo": "BMA096",
+      "ruta": "BMA096/dadalu"
+    },
+    "cabro-yona": {
+      "numero": 97,
+      "codigo": "BMA097",
+      "ruta": "BMA097/cabro_yona"
+    },
+    "narrativa": {
+      "numero": 98,
+      "codigo": "BMA098",
+      "ruta": "BMA098/narrativa"
+    },
+    "aureola-incoherente": {
+      "numero": 99,
+      "codigo": "BMA099",
+      "ruta": "BMA099/aureola_incoherente"
+    },
+    "tito-castro": {
+      "numero": 100,
+      "codigo": "BMA100",
+      "ruta": "BMA100/tito_castro"
+    },
+    "maria-dinamita": {
+      "numero": 101,
+      "codigo": "BMA101",
+      "ruta": "BMA101/maria_dinamita"
+    },
+    "enero": {
+      "numero": 102,
+      "codigo": "BMA102",
+      "ruta": "BMA102/enero"
+    },
+    "de-alguna-manera": {
+      "numero": 103,
+      "codigo": "BMA103",
+      "ruta": "BMA103/de_alguna_manera"
+    },
+    "hunmungosaurios": {
+      "numero": 104,
+      "codigo": "BMA104",
+      "ruta": "BMA104/hunmungosaurios"
+    },
+    "estrella-de-miel": {
+      "numero": 105,
+      "codigo": "BMA105",
+      "ruta": "BMA105/estrella_de_miel"
+    },
+    "caleuches": {
+      "numero": 106,
+      "codigo": "BMA106",
+      "ruta": "BMA106/caleuches"
+    },
+    "supertriste": {
+      "numero": 107,
+      "codigo": "BMA107",
+      "ruta": "BMA107/supertriste"
+    },
+    "ishi": {
+      "numero": 108,
+      "codigo": "BMA108",
+      "ruta": "BMA108/ishi"
+    },
+    "bonsai-en-llamas": {
+      "numero": 109,
+      "codigo": "BMA109",
+      "ruta": "BMA109/bonsai_en_llamas"
+    },
+    "haenke": {
+      "numero": 110,
+      "codigo": "BMA110",
+      "ruta": "BMA110/haenke"
+    },
+    "pato-patin": {
+      "numero": 111,
+      "codigo": "BMA111",
+      "ruta": "BMA111/pato_patin"
+    },
+    "hvnvbi": {
+      "numero": 112,
+      "codigo": "BMA112",
+      "ruta": "BMA112/hvnvbi"
+    },
+    "gama4": {
+      "numero": 113,
+      "codigo": "BMA113",
+      "ruta": "BMA113/gama4"
+    },
+    "f-a-m-e-h": {
+      "numero": 114,
+      "codigo": "BMA114",
+      "ruta": "BMA114/f_a_m_e_h"
+    },
+    "flow-mila": {
+      "numero": 115,
+      "codigo": "BMA115",
+      "ruta": "BMA115/flow_mila"
+    },
+    "violenta-esperanza": {
+      "numero": 116,
+      "codigo": "BMA116",
+      "ruta": "BMA116/violenta_esperanza"
+    },
+    "crisalida": {
+      "numero": 117,
+      "codigo": "BMA117",
+      "ruta": "BMA117/crisalida"
+    },
+    "cauce": {
+      "numero": 118,
+      "codigo": "BMA118",
+      "ruta": "BMA118/cauce"
+    },
+    "vicente-vroppet-bravo": {
+      "numero": 119,
+      "codigo": "BMA119",
+      "ruta": "BMA119/vicente_vroppet_bravo"
+    },
+    "amoracrema": {
+      "numero": 120,
+      "codigo": "BMA120",
+      "ruta": "BMA120/amoracrema"
+    },
+    "la-bebe": {
+      "numero": 121,
+      "codigo": "BMA121",
+      "ruta": "BMA121/la_bebe"
+    },
+    "gemeleste": {
+      "numero": 122,
+      "codigo": "BMA122",
+      "ruta": "BMA122/gemeleste"
+    },
+    "lobotomia-dreams": {
+      "numero": 123,
+      "codigo": "BMA123",
+      "ruta": "BMA123/lobotomia_dreams"
+    },
+    "paula-malito-pena": {
+      "numero": 124,
+      "codigo": "BMA124",
+      "ruta": "BMA124/paula_malito_pena"
+    },
+    "trazo-elina": {
+      "numero": 125,
+      "codigo": "BMA125",
+      "ruta": "BMA125/trazo_elina"
+    },
+    "gabriela-arcos": {
+      "numero": 126,
+      "codigo": "BMA126",
+      "ruta": "BMA126/gabriela_arcos"
+    },
+    "costamora": {
+      "numero": 127,
+      "codigo": "BMA127",
+      "ruta": "BMA127/costamora"
+    },
+    "cuchitamon": {
+      "numero": 128,
+      "codigo": "BMA128",
+      "ruta": "BMA128/cuchitamon"
+    },
+    "los-mattas": {
+      "numero": 129,
+      "codigo": "BMA129",
+      "ruta": "BMA129/los_mattas"
+    },
+    "refugio-ambulante": {
+      "numero": 130,
+      "codigo": "BMA130",
+      "ruta": "BMA130/refugio_ambulante"
+    },
+    "ruido-de-rabia-sudaka": {
+      "numero": 131,
+      "codigo": "BMA131",
+      "ruta": "BMA131/ruido_de_rabia_sudaka"
+    },
+    "paila-submarina": {
+      "numero": 132,
+      "codigo": "BMA132",
+      "ruta": "BMA132/paila_submarina"
+    },
+    "los-refrescos": {
+      "numero": 133,
+      "codigo": "BMA133",
+      "ruta": "BMA133/los_refrescos"
+    },
+    "aqui-brillamos": {
+      "numero": 134,
+      "codigo": "BMA134",
+      "ruta": "BMA134/aqui_brillamos"
+    },
+    "ruth": {
+      "numero": 135,
+      "codigo": "BMA135",
+      "ruta": "BMA135/ruth"
+    },
+    "distancia-critica": {
+      "numero": 136,
+      "codigo": "BMA136",
+      "ruta": "BMA136/distancia_critica"
+    },
+    "victoria-tijerassssss-orrego": {
+      "numero": 137,
+      "codigo": "BMA137",
+      "ruta": "BMA137/victoria_tijerassssss_orrego"
+    },
+    "juana-acido": {
+      "numero": 138,
+      "codigo": "BMA138",
+      "ruta": "BMA138/juana_acido"
+    },
+    "florayfauna": {
+      "numero": 139,
+      "codigo": "BMA139",
+      "ruta": "BMA139/florayfauna"
+    },
+    "dalit-idratherbethinthanfamous-weiss": {
+      "numero": 140,
+      "codigo": "BMA140",
+      "ruta": "BMA140/dalit_idratherbethinthanfamous_weiss"
+    },
+    "playa-gotica": {
+      "numero": 141,
+      "codigo": "BMA141",
+      "ruta": "BMA141/playa_gotica"
+    },
+    "casas-viejas": {
+      "numero": 142,
+      "codigo": "BMA142",
+      "ruta": "BMA142/casas_viejas"
+    },
+    "las-flores-del-mal": {
+      "numero": 143,
+      "codigo": "BMA143",
+      "ruta": "BMA143/las_flores_del_mal"
+    },
+    "kutra": {
+      "numero": 144,
+      "codigo": "BMA144",
+      "ruta": "BMA144/kutra"
+    },
+    "vacaciones-en-kabul": {
+      "numero": 145,
+      "codigo": "BMA145",
+      "ruta": "BMA145/vacaciones_en_kabul"
+    },
+    "secuela": {
+      "numero": 146,
+      "codigo": "BMA146",
+      "ruta": "BMA146/secuela"
+    },
+    "los-sagrados": {
+      "numero": 147,
+      "codigo": "BMA147",
+      "ruta": "BMA147/los_sagrados"
+    },
+    "circodelik": {
+      "numero": 148,
+      "codigo": "BMA148",
+      "ruta": "BMA148/circodelik"
+    },
+    "los-casi-algo": {
+      "numero": 149,
+      "codigo": "BMA149",
+      "ruta": "BMA149/los_casi_algo"
+    },
+    "nanai": {
+      "numero": 150,
+      "codigo": "BMA150",
+      "ruta": "BMA150/nanai"
+    },
+    "av-matta": {
+      "numero": 151,
+      "codigo": "BMA151",
+      "ruta": "BMA151/av_matta"
+    },
+    "yerko-urra": {
+      "numero": 152,
+      "codigo": "BMA152",
+      "ruta": "BMA152/yerko_urra"
+    },
+    "hijo-fracaso": {
+      "numero": 153,
+      "codigo": "BMA153",
+      "ruta": "BMA153/hijo_fracaso"
+    },
+    "fonosida": {
+      "numero": 154,
+      "codigo": "BMA154",
+      "ruta": "BMA154/fonosida"
+    },
+    "paracaidistas": {
+      "numero": 155,
+      "codigo": "BMA155",
+      "ruta": "BMA155/paracaidistas"
+    },
+    "mora-lucay": {
+      "numero": 156,
+      "codigo": "BMA156",
+      "ruta": "BMA156/mora_lucay"
+    },
+    "ningun-paisaje": {
+      "numero": 157,
+      "codigo": "BMA157",
+      "ruta": "BMA157/ningun_paisaje"
+    },
+    "taller-de-suenos": {
+      "numero": 158,
+      "codigo": "BMA158",
+      "ruta": "BMA158/taller_de_suenos"
+    },
+    "narcoticos": {
+      "numero": 159,
+      "codigo": "BMA159",
+      "ruta": "BMA159/narcoticos"
+    },
+    "besar-la-herida": {
+      "numero": 160,
+      "codigo": "BMA160",
+      "ruta": "BMA160/besar_la_herida"
+    },
+    "frisbee": {
+      "numero": 161,
+      "codigo": "BMA161",
+      "ruta": "BMA161/frisbee"
+    },
+    "francis-love": {
+      "numero": 162,
+      "codigo": "BMA162",
+      "ruta": "BMA162/francis_love"
+    },
+    "francisca-reinadelcachureo-lombardo": {
+      "numero": 163,
+      "codigo": "BMA163",
+      "ruta": "BMA163/francisca_reinadelcachureo_lombardo"
+    },
+    "qaylla-citlali": {
+      "numero": 164,
+      "codigo": "BMA164",
+      "ruta": "BMA164/qaylla_citlali"
+    },
+    "martina-montaldo": {
+      "numero": 165,
+      "codigo": "BMA165",
+      "ruta": "BMA165/martina_montaldo"
+    },
+    "el-ultimo-animal": {
+      "numero": 166,
+      "codigo": "BMA166",
+      "ruta": "BMA166/el_ultimo_animal"
+    },
+    "emita-maria-y-satamaria": {
+      "numero": 167,
+      "codigo": "BMA167",
+      "ruta": "BMA167/emita_maria_y_satamaria"
+    },
+    "daniela-ceeridwen-velasquez": {
+      "numero": 168,
+      "codigo": "BMA168",
+      "ruta": "BMA168/daniela_ceeridwen_velasquez"
+    },
+    "gonzalo-yanez": {
+      "numero": 169,
+      "codigo": "BMA169",
+      "ruta": "BMA169/gonzalo_yanez"
+    },
+    "la-era-del-color": {
+      "numero": 170,
+      "codigo": "BMA170",
+      "ruta": "BMA170/la_era_del_color"
+    },
+    "luca-fabiano": {
+      "numero": 171,
+      "codigo": "BMA171",
+      "ruta": "BMA171/luca_fabiano"
+    },
+    "ignacio-redard": {
+      "numero": 172,
+      "codigo": "BMA172",
+      "ruta": "BMA172/ignacio_redard"
+    },
+    "cocoso": {
+      "numero": 173,
+      "codigo": "BMA173",
+      "ruta": "BMA173/cocoso"
+    },
+    "gaston-cereceda-y-los-almacigos": {
+      "numero": 174,
+      "codigo": "BMA174",
+      "ruta": "BMA174/gaston_cereceda_y_los_almacigos"
+    },
+    "matar-a-grax": {
+      "numero": 175,
+      "codigo": "BMA175",
+      "ruta": "BMA175/matar_a_grax"
+    },
+    "cuando-el-problema-no-existe": {
+      "numero": 176,
+      "codigo": "BMA176",
+      "ruta": "BMA176/cuando_el_problema_no_existe"
+    },
+    "blum": {
+      "numero": 177,
+      "codigo": "BMA177",
+      "ruta": "BMA177/blum"
+    },
+    "pareidolia": {
+      "numero": 178,
+      "codigo": "BMA178",
+      "ruta": "BMA178/pareidolia"
+    },
+    "fatiga-de-material": {
+      "numero": 179,
+      "codigo": "BMA179",
+      "ruta": "BMA179/fatiga_de_material"
+    },
+    "los-espectros": {
+      "numero": 180,
+      "codigo": "BMA180",
+      "ruta": "BMA180/los_espectros"
+    },
+    "trajin": {
+      "numero": 181,
+      "codigo": "BMA181",
+      "ruta": "BMA181/trajin"
+    },
+    "sangre-del-aconcagua": {
+      "numero": 182,
+      "codigo": "BMA182",
+      "ruta": "BMA182/sangre_del_aconcagua"
+    },
+    "playme": {
+      "numero": 183,
+      "codigo": "BMA183",
+      "ruta": "BMA183/playme"
+    },
+    "casa-defuncion": {
+      "numero": 184,
+      "codigo": "BMA184",
+      "ruta": "BMA184/casa_defuncion"
+    },
+    "rojo-coral": {
+      "numero": 185,
+      "codigo": "BMA185",
+      "ruta": "BMA185/rojo_coral"
+    },
+    "martin-alicate-ossandon": {
+      "numero": 186,
+      "codigo": "BMA186",
+      "ruta": "BMA186/martin_alicate_ossandon"
+    },
+    "aerodromo": {
+      "numero": 187,
+      "codigo": "BMA187",
+      "ruta": "BMA187/aerodromo"
+    },
+    "bastian-suazo": {
+      "numero": 188,
+      "codigo": "BMA188",
+      "ruta": "BMA188/bastian_suazo"
+    },
+    "manana-hay-ruido": {
+      "numero": 189,
+      "codigo": "BMA189",
+      "ruta": "BMA189/manana_hay_ruido"
+    },
+    "incendio-intencional": {
+      "numero": 190,
+      "codigo": "BMA190",
+      "ruta": "BMA190/incendio_intencional"
+    },
+    "distorsionados": {
+      "numero": 191,
+      "codigo": "BMA191",
+      "ruta": "BMA191/distorsionados"
+    },
+    "la-vaiven": {
+      "numero": 192,
+      "codigo": "BMA192",
+      "ruta": "BMA192/la_vaiven"
+    },
+    "tvlkmetra": {
+      "numero": 193,
+      "codigo": "BMA193",
+      "ruta": "BMA193/tvlkmetra"
+    },
+    "el-villano-de-la-era": {
+      "numero": 194,
+      "codigo": "BMA194",
+      "ruta": "BMA194/el_villano_de_la_era"
+    },
+    "debemos-salir": {
+      "numero": 195,
+      "codigo": "BMA195",
+      "ruta": "BMA195/debemos_salir"
+    },
+    "nos-kieren-muertxs": {
+      "numero": 196,
+      "codigo": "BMA196",
+      "ruta": "BMA196/nos_kieren_muertxs"
+    },
+    "shampv": {
+      "numero": 197,
+      "codigo": "BMA197",
+      "ruta": "BMA197/shampv"
+    },
+    "kortakarton": {
+      "numero": 198,
+      "codigo": "BMA198",
+      "ruta": "BMA198/kortakarton"
+    },
+    "los-mollys": {
+      "numero": 199,
+      "codigo": "BMA199",
+      "ruta": "BMA199/los_mollys"
+    },
+    "producto-chileno": {
+      "numero": 200,
+      "codigo": "BMA200",
+      "ruta": "BMA200/producto_chileno"
+    },
+    "fuera-de-toque": {
+      "numero": 201,
+      "codigo": "BMA201",
+      "ruta": "BMA201/fuera_de_toque"
+    },
+    "oso-el-roto": {
+      "numero": 202,
+      "codigo": "BMA202",
+      "ruta": "BMA202/oso_el_roto"
+    },
+    "valentina-wawaxica-diaz": {
+      "numero": 203,
+      "codigo": "BMA203",
+      "ruta": "BMA203/valentina_wawaxica_diaz"
+    }
+  }
+}

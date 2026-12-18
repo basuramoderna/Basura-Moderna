@@ -39,6 +39,8 @@ def generar():
               "METHOD:PUBLISH", "X-WR-CALNAME:Basura Moderna", "X-WR-TIMEZONE:America/Santiago",
               "X-WR-CALDESC:Próximas tocatas de Basura Moderna", "REFRESH-INTERVAL;VALUE=DURATION:PT12H"]
     cuenta = 0
+    codigos = leer_json("data/codigos.json") if (RAIZ / "data/codigos.json").is_file() else {}
+    rutas = {i: d["ruta"] for i, d in (codigos.get("tocatas") or {}).items() if d.get("ruta")}
     for t in leer_json("data/tocatas.json").get("tocatas", []):
         if t.get("simulada") or t.get("visibleCartelera") is False or not t.get("id"):
             continue
@@ -51,7 +53,7 @@ def generar():
             detalle = "\n".join(p for p in [
                 ev.get("bandas") and "Cartel: " + ", ".join(ev["bandas"]),
                 ev.get("entrada") and "Entradas: " + ev["entrada"],
-                "Ficha: " + SITIO + "tocata.html?id=" + t["id"]] if p)
+                "Ficha: " + SITIO + rutas.get(t["id"], "tocata?id=" + t["id"])] if p)
             lineas += ["BEGIN:VEVENT", f"UID:{t['id']}{'-' + str(n) if n else ''}@basuramoderna",
                        "DTSTAMP:" + ev["fecha"].replace("-", "") + "T000000Z",
                        "DTSTART;TZID=America/Santiago:" + fecha_hora(ev["fecha"], ev.get("hora")),
@@ -59,7 +61,7 @@ def generar():
                        "SUMMARY:" + texto(ev["titulo"])]
             if lugar:
                 lineas.append("LOCATION:" + texto(lugar))
-            lineas += ["DESCRIPTION:" + texto(detalle), "URL:" + SITIO + "tocata.html?id=" + t["id"], "END:VEVENT"]
+            lineas += ["DESCRIPTION:" + texto(detalle), "URL:" + SITIO + rutas.get(t["id"], "tocata?id=" + t["id"]), "END:VEVENT"]
             cuenta += 1
     lineas.append("END:VCALENDAR")
     contenido = "\r\n".join(plegar(l) for l in lineas) + "\r\n"

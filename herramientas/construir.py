@@ -9,12 +9,15 @@ En GitHub se corre sola cada vez que cambia algo en main, incluso desde el panel
 Pasos:
   paginas      partes compartidas de los HTML y versión del sitio (?v=)     paginas.py
   imagenes     miniaturas de afiches, copias locales de portadas, Leaflet   imagenes.py
-  compartir    t/<tocata>.html y t/artista-<id>.html con vista previa        compartir.py
+  codigos      BMT#… de cada tocata y BMA#… de cada artista (data/codigos.json) codigos.py
+  compartir    fichas con dirección propia (tocatas/BMT001/…, BMA001/…)      compartir.py
+               y las páginas viejas de t/, que mandan a la nueva
   calendario   cartelera.ics para suscribirse                               calendario.py
 """
 import sys
 
 import calendario
+import codigos
 import compartir
 import imagenes
 import paginas
@@ -24,6 +27,7 @@ def main():
     con_red = "--sin-red" not in sys.argv
     paginas.generar()
     imagenes.generar(con_red)
+    codigos.generar()
     compartir.generar()
     calendario.generar()
 

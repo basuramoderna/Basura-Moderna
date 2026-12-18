@@ -1,7 +1,6 @@
-// Artistas: cartel dentro de Tocatas (colectivo.html#artistas) y ficha de cada artista (artista.html).
+// Artistas: cartel dentro de Tocatas (colectivo#artistas) y ficha de cada artista (artista).
 // Todo nombre que aparece en el archivo tiene ficha; data/artistas.json suma ciudad, redes, discografía y descripción.
 
-const fichaArtistaURL = id => "artista.html?id=" + encodeURIComponent(id);
 const esMusical = a => a.tipo === "musical" || (a.tocatas.length > 0 && a.tipo !== "visual");
 const esVisual = a => a.tipo === "visual" || a.afiches.length > 0 || a.fotos.length > 0;
 
@@ -227,7 +226,8 @@ function navegacionArtistas(artistas, artista) {
 function iniciarFichaArtista(artistas) {
   const ficha = document.getElementById("ficha-artista");
   if (!ficha) return;
-  const id = new URLSearchParams(location.search).get("id");
+  const id = idDeFicha();
+  if (aDireccionPropia("artistas", id)) return;
   const artista = artistas.find(a => a.id === id);
   if (!artista) {
     document.getElementById("volver-artistas")?.remove();
@@ -236,7 +236,7 @@ function iniciarFichaArtista(artistas) {
       archivo: "artistas.exe",
       titulo: "No se puede encontrar esta ficha.",
       texto: "Puede que el enlace esté incompleto o que el nombre se escriba distinto en los carteles.",
-      acciones: [["Buscar en el cartel", "colectivo.html#artistas", "principal"], ["Cerrar", "index.html", "secundario"]]
+      acciones: [["Buscar en el cartel", "colectivo#artistas", "principal"], ["Cerrar", "./", "secundario"]]
     }));
     return;
   }
@@ -248,12 +248,14 @@ function iniciarFichaArtista(artistas) {
   const cabeza = nodo("header", "hero-artista");
   const reciente = [...todas].reverse().find(t => t.afiche);
   // URL completa: dentro de una variable CSS, una ruta relativa se leería desde la carpeta del CSS.
-  if (reciente) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(reciente.medio || reciente.mini || reciente.afiche), location.href).href}")`);
+  if (reciente) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(reciente.medio || reciente.mini || reciente.afiche), document.baseURI).href}")`);
   const texto = nodo("div", "hero-artista-texto");
   const etiquetas = nodo("p", "etiquetas-artista");
   if (musical) etiquetas.append(nodo("span", "etiqueta-artista", "Artista musical"));
   if (visual) etiquetas.append(nodo("span", "etiqueta-artista visual", "Artista visual"));
   const nombre = nodo("h1", "nombre-artista", artista.nombre);
+  const codigo = codigoFicha("artistas", artista.id);
+  if (codigo) texto.append(nodo("p", "codigo-ficha", codigo));
   texto.append(etiquetas, nombre);
   const procedencia = [artista.ciudad, artista.region].filter(Boolean).join(", ");
   const bajada = [procedencia, artista.alias.length && "También como " + artista.alias.join(", ")].filter(Boolean);
@@ -275,7 +277,7 @@ function iniciarFichaArtista(artistas) {
   }
   const acciones = nodo("div", "acciones-ficha");
   acciones.append(botonCompartir({ ...artista, titulo: artista.nombre }, {
-    url: new URL("t/artista-" + encodeURIComponent(artista.id) + ".html", location.href.replace(/[^/]*$/, "")).href,
+    url: new URL(fichaArtistaURL(artista.id), document.baseURI).href,
     texto: artista.nombre + " en el archivo de Basura Moderna"
   }));
   texto.append(acciones);

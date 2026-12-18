@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="10.2">
+<html lang="es-CL" data-version="10.3">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -19,28 +19,28 @@
         // Se compara sin mayúsculas, tildes, «.html» ni signos, y se aceptan 1 a 3 letras de diferencia
         // según el largo. Si nada se parece lo suficiente, queda la memory card corrupta de siempre.
         var RUTAS = [
-          ["index.html", ["index", "inicio", "home", "portada", "basuramoderna"]],
-          ["index.html#cartelera", ["cartelera", "eventos", "fechas", "proximas"]],
-          ["index.html#que-es-bm", ["queesbm", "quees", "manifiesto", "nosotros"]],
-          ["index.html#contacto-titulo", ["contacto", "contactanos"]],
-          ["index.html#logros", ["logros", "memorycard", "medallas"]],
-          ["colectivo.html", ["colectivo", "tocatas", "tocata"]],
-          ["colectivo.html#circuito", ["mapa", "circuito", "salas"]],
-          ["colectivo.html#archivo", ["archivo", "afiches"]],
-          ["colectivo.html#artistas", ["artistas", "artista", "bandas"]],
-          ["editorial-laucha.html", ["editoriallaucha", "editorial", "laucha"]],
-          ["editorial-laucha.html#habla-basura", ["hablabasura"]],
-          ["editorial-laucha.html#haz-tu-fanzine", ["haztufanzine", "fanzine", "fanzines"]],
-          ["waren-fm.html", ["warenfm", "waren", "radio", "fm"]],
-          ["waren-fm.html#waren-xm", ["warenxm", "xm"]],
-          ["waren-fm.html#rotacion", ["rotacion", "rotacionsemanal"]],
-          ["waren-fm.html#videoteca-seccion", ["videoteca", "videos"]],
-          ["waren-fm.html#codec", ["cabina", "lacabina", "codec", "dj"]],
+          ["./", ["index", "inicio", "home", "portada", "basuramoderna"]],
+          ["./#cartelera", ["cartelera", "eventos", "fechas", "proximas"]],
+          ["./#que-es-bm", ["queesbm", "quees", "manifiesto", "nosotros"]],
+          ["./#contacto-titulo", ["contacto", "contactanos"]],
+          ["./#logros", ["logros", "memorycard", "medallas"]],
+          ["colectivo", ["colectivo", "tocatas", "tocata"]],
+          ["colectivo#circuito", ["mapa", "circuito", "salas"]],
+          ["colectivo#archivo", ["archivo", "afiches"]],
+          ["colectivo#artistas", ["artistas", "artista", "bandas"]],
+          ["editorial-laucha", ["editoriallaucha", "editorial", "laucha"]],
+          ["editorial-laucha#habla-basura", ["hablabasura"]],
+          ["editorial-laucha#haz-tu-fanzine", ["haztufanzine", "fanzine", "fanzines"]],
+          ["waren-fm", ["warenfm", "waren", "radio", "fm"]],
+          ["waren-fm#waren-xm", ["warenxm", "xm"]],
+          ["waren-fm#rotacion", ["rotacion", "rotacionsemanal"]],
+          ["waren-fm#videoteca-seccion", ["videoteca", "videos"]],
+          ["waren-fm#codec", ["cabina", "lacabina", "codec", "dj"]],
           ["The_Bolsing_Of_Noisac", ["thebolsingofnoisac", "bolsingofnoisac", "noisac", "bolsing", "gamer", "juego"]],
           ["cartelera.ics", ["carteleraics", "calendario", "ics"]]
         ];
         // Fichas con «?id=»: un nombre de página mal escrito conserva la ficha pedida
-        var FICHAS = [["tocata.html", "tocata"], ["artista.html", "artista"]];
+        var FICHAS = [["tocata", "tocata"], ["artista", "artista"]];
         function limpiar(texto) {
           try { texto = decodeURIComponent(texto); } catch (e) {}
           texto = texto.toLowerCase().replace(/\.(html?|php)$/, "");
@@ -70,6 +70,27 @@
           return mejor;
         }
         var resto = location.pathname.slice(prefijo.length).replace(/^\/+|\/+$/g, "");
+        // Códigos del archivo (10.3): basuramoderna.cl/BMT001, /tocatas/bmt-1/titulo_viejo, /BMA12 o hasta
+        // «/tocatas/BMT#001/…» (el # corta la dirección: se mira también lo que viene después) llevan a la
+        // ficha con su dirección actual, aunque el resto esté mal escrito o sea de antes de un cambio de nombre.
+        var codigo = /bm\W?([ta])\W*0*(\d{1,4})(?!\d)/i.exec(resto + " " + decodeURIComponent(location.hash || ""));
+        if (codigo) {
+          document.documentElement.classList.add("buscando-ficha");
+          var tipo = codigo[1].toLowerCase() === "t" ? "tocatas" : "artistas", numero = parseInt(codigo[2], 10);
+          fetch(prefijo + "data/codigos.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) {
+            var lista = (c && c[tipo]) || {}, id;
+            for (id in lista) {
+              if (lista[id].numero === numero && lista[id].ruta && lista[id].ruta !== resto) {
+                document.documentElement.classList.add("redirigiendo");
+                location.replace(prefijo + lista[id].ruta + location.search);
+                return;
+              }
+            }
+            document.documentElement.classList.remove("buscando-ficha");
+            document.dispatchEvent(new CustomEvent("bm:404-visible"));
+          });
+          return;
+        }
         var primero = resto.split("/")[0];
         var escrito = limpiar(primero);
         var destino = null, menor = Infinity, k, d;
@@ -128,8 +149,10 @@
         var leer = function (archivo) {
           return fetch(prefijo + archivo, { cache: "force-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
         };
-        Promise.all([leer("data/artistas.json"), leer("data/tocatas.json")]).then(function (datos) {
+        Promise.all([leer("data/artistas.json"), leer("data/tocatas.json"), leer("data/codigos.json")]).then(function (datos) {
           var fichas = datos[0] ? (datos[0].artistas || datos[0]) : [];
+          var codigos = (datos[2] && datos[2].artistas) || {};
+          var fichaDe = function (id) { return (codigos[id] && codigos[id].ruta) || "artista?id=" + encodeURIComponent(id); };
           var tocatas = datos[1] ? (datos[1].tocatas || datos[1]) : [];
           var porClave = {}, claves = [];
           var anotar = function (nombre, id) {
@@ -152,7 +175,7 @@
             (t.fotos || []).forEach(function (foto) { if (foto && foto.autor) nombres.push(foto.autor); });
             for (j = 0; j < nombres.length; j++) anotar(nombres[j], slug(nombres[j]));
           }
-          if (buscado && porClave[buscado]) { ir("artista.html?id=" + encodeURIComponent(porClave[buscado])) || mostrar(); return; }
+          if (buscado && porClave[buscado]) { ir(fichaDe(porClave[buscado])) || mostrar(); return; }
           if (destino && ir(destino)) return;
           var elegido = null, cerca = Infinity, empate = false, d;
           for (k = 0; k < claves.length; k++) {
@@ -162,7 +185,7 @@
             if (d < cerca) { cerca = d; elegido = porClave[claves[k]]; empate = false; }
             else if (d === cerca && porClave[claves[k]] !== elegido) empate = true;
           }
-          if (elegido && !empate && ir("artista.html?id=" + encodeURIComponent(elegido))) return;
+          if (elegido && !empate && ir(fichaDe(elegido))) return;
           mostrar();
         });
       })();
@@ -195,15 +218,15 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=10.2">
+    <link rel="stylesheet" href="css/sitio.css?v=10.3">
     <!-- /comun -->
     <!-- comun:scripts -->
-    <script src="js/datos.js?v=10.2" defer></script>
-    <script src="js/comun.js?v=10.2" defer></script>
-    <script src="js/y2k.js?v=10.2" defer></script>
-    <script src="js/ps2.js?v=10.2" defer></script>
-    <script src="js/logros.js?v=10.2" defer></script>
-    <script src="js/juegos.js?v=10.2" defer></script>
+    <script src="js/datos.js?v=10.3" defer></script>
+    <script src="js/comun.js?v=10.3" defer></script>
+    <script src="js/y2k.js?v=10.3" defer></script>
+    <script src="js/ps2.js?v=10.3" defer></script>
+    <script src="js/logros.js?v=10.3" defer></script>
+    <script src="js/juegos.js?v=10.3" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-404">
@@ -212,13 +235,13 @@
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
-        <a href="index.html"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
+        <a href="./"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
         <i aria-hidden="true"></i>
-        <a href="colectivo.html"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
+        <a href="colectivo"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
         <i aria-hidden="true"></i>
-        <a href="editorial-laucha.html"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
+        <a href="editorial-laucha"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
-        <a href="waren-fm.html"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
+        <a href="waren-fm"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
       </nav>
     </header>
     <!-- /comun -->
@@ -234,7 +257,7 @@
             <p class="error-404-codigo">MEMORY CARD (BM1) · RANURA ??</p>
             <h1>No se puede leer esta página.</h1>
             <p>Los datos de esta dirección están dañados o nunca existieron: puede que el enlace esté mal escrito o que la página se haya movido.</p>
-            <p class="aviso-acciones"><a class="boton rojo" href="index.html">Ir al inicio</a></p>
+            <p class="aviso-acciones"><a class="boton rojo" href="./">Ir al inicio</a></p>
           </div>
         </div>
       </div>
@@ -243,16 +266,16 @@
     <footer class="pie">
       <div class="franja-boletos" aria-hidden="true"><span>COLECTIVO BASURA MODERNA</span><span>AUTOGESTIÓN DESDE 2022</span><span>COLECTIVO BASURA MODERNA</span><span>V REGIÓN</span><span>COLECTIVO BASURA MODERNA</span><span>NO AL CENTRALISMO</span><span>COLECTIVO BASURA MODERNA</span></div>
       <div class="ancho pie-interior">
-        <a href="index.html" class="pie-marca">
+        <a href="./" class="pie-marca">
           <img src="assets/marcas/bm-letras-blanco-pie.webp" alt="Basura Moderna" width="138" height="42" loading="lazy">
         </a>
         <p>Autogestión desde 2022<br>Región de Valparaíso, Chile</p>
         <img class="pie-gif" src="assets/decoracion/rata-baila.gif" alt="" width="75" height="75">
       </div>
       <div class="ancho botones-88">
-        <a href="index.html"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
-        <a href="editorial-laucha.html"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
-        <a href="waren-fm.html"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
+        <a href="./"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
+        <a href="editorial-laucha"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
+        <a href="waren-fm"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
         <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
         <button class="boton-88 boton-sin-rastreo" type="button"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31"></button>
         <img src="assets/decoracion/boton-diy.png" alt="D.I.Y., hazlo tú mismx" width="88" height="31">

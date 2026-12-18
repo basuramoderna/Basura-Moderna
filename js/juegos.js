@@ -24,9 +24,8 @@
   // ------------------------------------------------------------------
   // The Bolsing of Noisac: en otra pestaña
   // ------------------------------------------------------------------
-  const local = location.protocol === "file:" || /^(localhost|127\.|\[::1\])/.test(location.hostname);
-  // GitHub Pages sirve The_Bolsing_Of_Noisac.html también sin «.html»; el servidor de prueba local no.
-  const PAGINA_NOISAC = local ? "The_Bolsing_Of_Noisac.html" : "The_Bolsing_Of_Noisac";
+  // Sin «.html» (10.3): GitHub Pages y herramientas/servidor.py sirven igual The_Bolsing_Of_Noisac.html
+  const PAGINA_NOISAC = "The_Bolsing_Of_Noisac";
   function abrirNoisac() {
     const pestana = window.open(PAGINA_NOISAC, "_blank");
     if (!pestana) location.href = PAGINA_NOISAC;  // si el navegador bloquea pestañas nuevas, va en la misma

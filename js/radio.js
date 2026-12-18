@@ -1,4 +1,4 @@
-// Warén FM (waren-fm.html): el equipo con la demo, las transmisiones oficiales, la cabina del DJ
+// Warén FM (waren-fm): el equipo con la demo, las transmisiones oficiales, la cabina del DJ
 // (codec), Warén XM con su canal de estática, Rotación semanal y la Videoteca.
 // YouTube no se carga hasta que alguien aprieta play, y sus imágenes salen de la copia local
 // (assets/espejo/) cuando la construcción automática ya la hizo.
@@ -483,7 +483,7 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
   const autoria = nodo("p", "rotacion-banda");
   autores.forEach((nombre, i) => {
     const artista = buscar(nombre);
-    const marca = artista ? enlace("[[" + nombre + "]]", "artista.html?id=" + encodeURIComponent(artista.id), "corchetes") : nodo("span", "corchetes", "[[" + nombre + "]]");
+    const marca = artista ? enlace("[[" + nombre + "]]", fichaArtistaURL(artista.id), "corchetes") : nodo("span", "corchetes", "[[" + nombre + "]]");
     if (artista) marca.title = "Ficha de " + artista.nombre;
     autoria.append(i === 0 ? "de " : i === autores.length - 1 ? " y " : ", ", marca);
   });
@@ -1123,7 +1123,7 @@ function iniciarCodec(codec, datos = {}) {
       const conDiscos = musicales.filter(a => (a.discografia || []).some(d => d.titulo));
       const artista = conDiscos.length && Math.random() < .5 ? elegirUna(conDiscos) : elegirUna(musicales);
       if (!artista) return [una("recomendacionInicio", ["¡UNA RECOMENDACIÓN!!!"]), "...EL ARCHIVO ESTÁ VACÍO. ¡ANDA A UNA TOCATA Y DESPUÉS ME CUENTAS!!!"];
-      const fichaArtista = "artista.html?id=" + encodeURIComponent(artista.id);
+      const fichaArtista = fichaArtistaURL(artista.id);
       const nombre = artista.nombre.toUpperCase();
       const discos = (artista.discografia || []).filter(d => d.titulo);
       let linea;
@@ -1157,7 +1157,7 @@ function iniciarCodec(codec, datos = {}) {
       const bandas = (t.bandas || []).slice(0, 4).map(nombre => {
         const artista = (datos.artistas || []).find(a => [a.nombre, ...(a.alias || [])].some(n => claveArtista(n) === claveArtista(nombre)));
         const mayus = nombre.toUpperCase();
-        if (artista) enlaces[mayus] = "artista.html?id=" + encodeURIComponent(artista.id);
+        if (artista) enlaces[mayus] = fichaArtistaURL(artista.id);
         return "[[" + mayus + "]]";
       });
       const masBandas = (t.bandas || []).length > 4 ? " Y MÁS" : "";
