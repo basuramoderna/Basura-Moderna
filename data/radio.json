@@ -203,7 +203,7 @@
         },
         {
           "tema": "Ramón Ramón",
-          "banda": "Dejenme Dormir",
+          "banda": "Déjenme Dormir",
           "ciudad": "Santiago",
           "youtube": "https://www.youtube.com/watch?v=SJ9UV3qpfkc",
           "spotify": "https://open.spotify.com/intl-es/track/20zdpAL5z9Ta3cNGEc2Doq",
@@ -368,7 +368,7 @@
     },
     {
       "titulo": "Gemeleste - Pucha la Lesera (Videoclip oficial)",
-      "credito": "",
+      "credito": "Gemeleste",
       "url": "https://www.youtube.com/watch?v=KLohDtMQajM"
     }
   ],
@@ -483,33 +483,33 @@
     ],
     "pistaPlatinoFuente": [
       "EJEM... mira, te seré sincero: en todo esto hay algunas cosas... que se escapan de nuestra comprensión, cosas un poco raras...",
-      "EJEM... bueno... la verdad es que ya no me quedan pistas normales para ti...",
-      "mira... esto no lo hablo al aire, pero hay cosas en este sitio que ni yo entiendo...",
-      "...a ver, cómo te explico... hay medallas que no salen en ninguna lista...",
-      "te seré honesto: desde que llegaste al platino, la radio hace ruidos raros en la noche...",
-      "...bajemos un poco la voz. Hay cosas que pasan aquí abajo y que nadie anota...",
+      "LA SEÑAL SE ESTÁ CORTANDO, QUERIDOS AUDITORES... bueno... la verdad es que ya no me quedan pistas normales para ti...",
+      "PARECE QUE TENEMOS UN POCO DE INTERMITENCIA... mira... esto no lo hablo al aire, pero hay cosas en este sitio que ni yo entiendo...",
+      "MI MICRÓFONO PRESENTA UN PAR DE FALLAS... a ver, cómo te explico... hay medallas que no salen en ninguna lista...",
+      "PERMISO, QUERIDOS AUDITORES, TENDREMOS UNA PAUSA MOMENTÁNEA... te seré honesto: desde que llegaste al platino, la radio hace ruidos raros en la noche...",
+      "[[aleja el micrófono]]... bajemos un poco la voz. Hay cosas que pasan aquí abajo y que nadie anota...",
       "EJEM... la programación oficial termina aquí. Lo que sigue es... otra cosa...",
-      "mira, entre nosotros... el archivo tiene rincones que no aparecen en el mapa...",
-      "...no sé si debería, pero ya que llegaste tan lejos...",
+      "CON PERMISO, QUERIDOS AUDITORES... mira, entre nosotros... el archivo tiene rincones que no aparecen en el mapa...",
+      "[[corte de señal]]... no sé si debería, pero ya que llegaste tan lejos... a veces me llega información que es un poco... distinta...",
       "esto queda entre tú y la cabina... hay cosas que ni la memory card sabe que existen...",
-      "...sabes, a veces la estática dice cosas. Y yo, a veces, la escucho...",
-      "EJEM... cortemos la música un segundo... hay algo que te tengo que contar...",
-      "hay secretos en la 66.6 que ni siquiera yo programé..."
+      "QUERIDOS AUDITO-TO-TO-RES, LA SEÑAL PARECE TENER PRO-PRO-PROBLEMAS, DÉJENME VER SI LO PUEDO ARREGLAR... sabes, a veces la estática dice cosas. Y yo, a veces, la escucho...",
+      "LA 66.6 ESTÁ PRESENTANDO INTERMITENCIA... cortemos la música un segundo... hay algo que te tengo que contar...",
+      "QUERIDOS AUDITORES, PERMÍTANME UN MOMENTO DE PRIVACIDAD... hay secretos en la 66.6 que ni siquiera yo programé..."
     ],
     "pistaPlatinoRaro": [
-      "...no debería estar contándote estas cosas, pero entre tú y yo, ayer me topé con un roedor muy extraño, era... distinto, no sabría explicarlo. El punto es que me dijo algo que no entendí y... bueno, quizás a ti sí te haga algo de sentido...",
-      "...anoche, cerrando la cabina, vi una rata con los ojos morados. Me miró fijo y dijo algo, muy despacio...",
-      "...hay un roedor que vive dentro de la estática. No sé cómo, pero me habló. Dijo...",
-      "...en el fondo de la cañería hay una rata que nunca duerme. La última vez que la vi, repetía...",
-      "...me encontré con un ratón que hablaba al revés. Tardé tres días en entenderlo. Creo que decía...",
-      "...una rata morada se coló en la cabina y escribió algo en la consola antes de desaparecer...",
-      "...soñé con un roedor de amatista. No sé si fue un sueño. Me dejó esto...",
-      "...hay una rata que solo aparece cuando se cae la señal. Me dijo, muy seria...",
-      "...ayer el tocadiscos giró solo y, en vez de música, sonó una voz chiquitita. Decía...",
-      "...un roedor muy viejo, con la cola en espiral, me pasó un papel arrugado. Lo leí en voz baja...",
-      "...una rata sin sombra me esperaba en la puerta de la cabina. Antes de irse, me susurró...",
-      "...el otro día una rata me habló en código morse con la cola. Lo traduje y salió esto...",
-      "...no se lo digas a nadie, pero hay un roedor que me llama a mí. Anoche me dijo..."
+      "...Y no debería estar contándote estas cosas, pero entre tú y yo, ayer me topé con un roedor muy extraño, era... distinto, no sabría explicarlo. El punto es que me dijo algo que no entendí y... bueno, quizás a ti sí te haga algo de sentido...",
+      "...Y anoche, cerrando la cabina, vi una rata con los ojos morados. Me miró fijo y dijo algo, muy despacio...",
+      "...Y hay un roedor que vive dentro de la estática. No sé cómo, pero me habló. Dijo...",
+      "...Y en el fondo de la cañería hay una rata que nunca duerme. La última vez que la vi, repetía...",
+      "...Y me encontré con un ratón que hablaba al revés. Tardé tres días en entenderlo. Creo que decía...",
+      "...Y una rata morada se coló en la cabina y escribió algo en la consola antes de desaparecer...",
+      "...Y soñé con un roedor de amatista. No sé si fue un sueño. Me dejó esto...",
+      "...Y hay una rata que solo aparece cuando se cae la señal. Me dijo, muy seria...",
+      "...Y ayer el tocadiscos giró solo y, en vez de música, sonó una voz chiquitita. Decía...",
+      "...Y un roedor muy viejo, con la cola en espiral, me pasó un papel arrugado. Lo leí en voz baja...",
+      "...Y una rata sin sombra me esperaba en la puerta de la cabina. Antes de irse, me susurró...",
+      "...Y el otro día una rata me habló en código morse con la cola. Lo traduje y salió esto...",
+      "...Y no se lo digas a nadie, pero hay un roedor que me llama a mí. Anoche me dijo..."
     ],
     "pistaNadaMas": [
       "...aunque, pensándolo bien, ese roedor no me dijo nada que tú no sepas ya. Quizás deberías estar tú en esta cabina.",
@@ -849,6 +849,23 @@
       "ESTO Y MUCHO MÁS, SOLO EN LA 66.6.",
       "¡CAMBIO Y FUERA... DE LA SALA DE PRENSA!!!",
       "LA REDACCIÓN DE WARÉN FM LAMENTA LO OCURRIDO. O LO CELEBRA. TODAVÍA NO DECIDIMOS."
-    ]
+    ],
+    "secretoAparicion": "01001000 01010101 01000101 01010110 01001111",
+    "secretoDialogo": [
+      "...Hay un hombre aquí.",
+      "...El hombre te pregunta quién eres tú.",
+      "...Tú no eres la persona que él estaba esperando.",
+      "...",
+      "...Este no es el lugar que el hombre creía que era.",
+      "...Por lo tanto, al hombre no le haría diferencia que tú supieras lo que él tiene que decir.",
+      "...El hombre se acerca a ti y te empieza a hablar.",
+      "...Pero no logras entender nada de lo que dice; es como si hablara en otro idioma.",
+      "...A veces logras distinguir palabras que suenan familiares... algo sobre...",
+      "...Colores... Copias...",
+      "...Luego, el hombre saca algo de su bolsillo...",
+      "...Te está ofreciendo algo..."
+    ],
+    "secretoHuevo": "",
+    "secretoSinSenal": "...No hay un hombre aquí."
   }
 }

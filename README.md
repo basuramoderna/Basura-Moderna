@@ -1,8 +1,15 @@
-# BASURAMODERNA.CL VERSIÓN 10.1
+# BASURAMODERNA.CL VERSIÓN 10.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 10.2
+
+- **WINGDINGS (secreto 4):** una página secreta a la que solo se llega escribiendo su dirección (no tiene enlaces, no sale en el buscador ni en las sugerencias de la 404, y no se indexa). Todo negro, un árbol al medio con las hojas meneándose por separado a saltos de un píxel, y el pequeño Noise caminando (sin disparar). Detrás del árbol, con E, aparece abajo una cabina como la del DJ, con el marco morado y sin nombre, mientras suena un audio en bucle (respeta el silencio del sitio). Al final se puede aceptar un huevo de cromo morado: tocarlo da el logro. Con el logro, la cabina queda en [[SIN SEÑAL]] y, al salir, la página ya no se vuelve a abrir en esa memory card: lleva a la 404 (formatear con NEW GAME+ la reabre). En celular, una palanca y el botón E. Los textos están en la pestaña «Dialogo Secreto» de la planilla y en el panel (Radio → La cabina → Diálogo secreto). El pequeño Noise y su retrato siguen siendo provisorios hasta el sprite dibujado.
+- **Planilla al día:** ciudades de unos 30 artistas, ficha nueva de Valentina «wawaxica» Díaz, créditos de la Videoteca, pistas nuevas de TENEMOS QUE IR MÁS PROFUNDO, NEW GAME+ y HACKER, y las frases nuevas del DJ con platino («Cosas raras» y «El roedor extraño»). Se quitó la nota de archivo de Festival Rizoma y se corrigió la descripción de «Hola, soy Dadalú».
+- **Redacción de la planilla:** tildes, comas y espacios en el diálogo secreto, las frases del DJ, dos pistas de logros, un título de tocata, una descripción de artista, la Rotación (Catalina Almendra y Déjenme Dormir) y un Instagram que decía «n/a».
+- **Letras con tilde pegadas desde otros programas:** las herramientas guardan todo en forma compuesta (una «ó» que venía como «o» más tilde suelta se veía igual, pero el buscador no la encontraba).
 
 ### Versión 10.1
 
