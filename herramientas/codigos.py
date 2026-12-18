@@ -8,17 +8,18 @@ agregue después, aunque sea más antiguo, recibe el número siguiente. Así nin
 Los números viven en data/codigos.json (lo escribe este paso; no se edita a mano). Ahí también va la
 dirección de cada ficha, que sale del código y del nombre actual:
     basuramoderna.cl/tocatas/BMT001/festival_no_somos_indies
-    basuramoderna.cl/BMA001/flores
+    basuramoderna.cl/artistas/BMA001/floresalegria   (desde la 10.4, dentro de artistas/)
 Si cambia el título o el nombre cambia la última parte; el código no. La 404 reconoce el código
 aunque el resto de la dirección esté mal o vieja.
 
 Laucha (BML) y Warén (BMW) quedan para más adelante.
 """
+import json
 import re
 import unicodedata
 
 from artistas import clave, indice
-from comun import escribir_json, leer_json, RAIZ
+from comun import leer_json, nfc, RAIZ
 
 ARCHIVO = "data/codigos.json"
 
@@ -48,7 +49,10 @@ def generar():
     posicion = {t["id"]: i for i, t in enumerate(todas)}
     por_fecha = sorted(tocatas, key=lambda t: (t.get("fecha", ""), posicion[t["id"]]))
 
-    num_t = _numerar({i: d.get("numero") for i, d in (previo.get("tocatas") or {}).items()},
+    def numero(d):
+        return d[0] if isinstance(d, list) else d.get("numero")
+
+    num_t = _numerar({i: numero(d) for i, d in (previo.get("tocatas") or {}).items()},
                      [t["id"] for t in por_fecha])
 
     lista = indice(tocatas, leer_json("data/artistas.json").get("artistas", []))
@@ -78,7 +82,7 @@ def generar():
             primera.setdefault(a["id"], (n_t, lugar(a)))
     sin_tocatas = sorted((a for a in lista if a["id"] not in primera), key=lambda a: nombre_en_direccion(a["nombre"]))
     orden_a = [i for i, _ in sorted(primera.items(), key=lambda kv: kv[1])] + [a["id"] for a in sin_tocatas]
-    num_a = _numerar({i: d.get("numero") for i, d in (previo.get("artistas") or {}).items()}, orden_a)
+    num_a = _numerar({i: numero(d) for i, d in (previo.get("artistas") or {}).items()}, orden_a)
 
     vigentes_t = {t["id"]: t for t in tocatas}
     vigentes_a = {a["id"]: a for a in lista}
@@ -95,9 +99,15 @@ def generar():
     for i, n in sorted(num_a.items(), key=lambda kv: kv[1]):
         entrada = {"numero": n, "codigo": f"BMA{n:03d}"}
         if i in vigentes_a:
-            entrada["ruta"] = f"BMA{n:03d}/{nombre_en_direccion(vigentes_a[i]['nombre'])}"
+            entrada["ruta"] = f"artistas/BMA{n:03d}/{nombre_en_direccion(vigentes_a[i]['nombre'])}"
         datos["artistas"][i] = entrada
-    escribir_json(ARCHIVO, datos)
+    # Compacto (10.4): se lee en cada página, así que va sin espacios y sin lo que se puede deducir:
+    # {"tocatas": {"<id>": [numero, "ruta"]}, "artistas": {...}}. El código es BMT/BMA + número con tres cifras.
+    compacto = {tipo: {i: [d["numero"], d.get("ruta", "")] for i, d in datos[tipo].items()} for tipo in ("tocatas", "artistas")}
+    texto = json.dumps(nfc(compacto), ensure_ascii=False, separators=(",", ":")) + "\n"
+    destino = RAIZ / ARCHIVO
+    if not destino.is_file() or destino.read_text(encoding="utf-8") != texto:
+        destino.write_text(texto, encoding="utf-8")
     print(f"codigos: {len(num_t)} tocatas (BMT), {len(num_a)} artistas (BMA)")
     return datos
 

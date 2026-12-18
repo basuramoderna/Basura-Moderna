@@ -3,7 +3,7 @@
     python3 herramientas/servidor.py          → http://localhost:8000
     python3 herramientas/servidor.py 8792     → otro puerto
 
-Igual que basuramoderna.cl: sirve las páginas sin «.html» (/colectivo, /tocatas/BMT001/…, /BMA001/…)
+Igual que basuramoderna.cl: sirve las páginas sin «.html» (/radio, /tocatas/BMT001/…, /artistas/BMA001/…)
 y, si algo no existe, responde con 404.html (con su búsqueda de direcciones mal escritas).
 El servidor que trae Python (python3 -m http.server) no hace ninguna de las dos cosas.
 """

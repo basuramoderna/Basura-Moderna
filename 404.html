@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="10.3">
+<html lang="es-CL" data-version="10.4">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,18 +24,18 @@
           ["./#que-es-bm", ["queesbm", "quees", "manifiesto", "nosotros"]],
           ["./#contacto-titulo", ["contacto", "contactanos"]],
           ["./#logros", ["logros", "memorycard", "medallas"]],
-          ["colectivo", ["colectivo", "tocatas", "tocata"]],
-          ["colectivo#circuito", ["mapa", "circuito", "salas"]],
-          ["colectivo#archivo", ["archivo", "afiches"]],
-          ["colectivo#artistas", ["artistas", "artista", "bandas"]],
-          ["editorial-laucha", ["editoriallaucha", "editorial", "laucha"]],
-          ["editorial-laucha#habla-basura", ["hablabasura"]],
-          ["editorial-laucha#haz-tu-fanzine", ["haztufanzine", "fanzine", "fanzines"]],
-          ["waren-fm", ["warenfm", "waren", "radio", "fm"]],
-          ["waren-fm#waren-xm", ["warenxm", "xm"]],
-          ["waren-fm#rotacion", ["rotacion", "rotacionsemanal"]],
-          ["waren-fm#videoteca-seccion", ["videoteca", "videos"]],
-          ["waren-fm#codec", ["cabina", "lacabina", "codec", "dj"]],
+          ["tocatas/", ["colectivo", "tocatas", "tocata"]],
+          ["tocatas/#circuito", ["mapa", "circuito", "salas"]],
+          ["tocatas/#archivo", ["archivo", "afiches"]],
+          ["tocatas/#artistas", ["artistas", "artista", "bandas"]],
+          ["editorial", ["editoriallaucha", "editorial", "laucha"]],
+          ["editorial#habla-basura", ["hablabasura"]],
+          ["editorial#haz-tu-fanzine", ["haztufanzine", "fanzine", "fanzines"]],
+          ["radio", ["warenfm", "waren", "radio", "fm"]],
+          ["radio#waren-xm", ["warenxm", "xm"]],
+          ["radio#rotacion", ["rotacion", "rotacionsemanal"]],
+          ["radio#videoteca-seccion", ["videoteca", "videos"]],
+          ["radio#codec", ["cabina", "lacabina", "codec", "dj"]],
           ["The_Bolsing_Of_Noisac", ["thebolsingofnoisac", "bolsingofnoisac", "noisac", "bolsing", "gamer", "juego"]],
           ["cartelera.ics", ["carteleraics", "calendario", "ics"]]
         ];
@@ -74,15 +74,19 @@
         // «/tocatas/BMT#001/…» (el # corta la dirección: se mira también lo que viene después) llevan a la
         // ficha con su dirección actual, aunque el resto esté mal escrito o sea de antes de un cambio de nombre.
         var codigo = /bm\W?([ta])\W*0*(\d{1,4})(?!\d)/i.exec(resto + " " + decodeURIComponent(location.hash || ""));
-        if (codigo) {
+        // Enlaces compartidos antes de la 10.3 (t/<id>.html, t/artista-<id>.html): esas páginas ya no existen
+        var viejo = /^t\/(artista-)?([^/]+?)(\.html)?$/.exec(resto);
+        if (codigo || viejo) {
           document.documentElement.classList.add("buscando-ficha");
-          var tipo = codigo[1].toLowerCase() === "t" ? "tocatas" : "artistas", numero = parseInt(codigo[2], 10);
+          var tipo = (codigo ? codigo[1].toLowerCase() === "t" : !viejo[1]) ? "tocatas" : "artistas";
+          var numero = codigo ? parseInt(codigo[2], 10) : 0;
           fetch(prefijo + "data/codigos.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) {
+            // {"tocatas": {"<id>": [numero, "ruta"]}, "artistas": {...}}
             var lista = (c && c[tipo]) || {}, id;
             for (id in lista) {
-              if (lista[id].numero === numero && lista[id].ruta && lista[id].ruta !== resto) {
+              if ((codigo ? lista[id][0] === numero : id === viejo[2]) && lista[id][1] && lista[id][1] !== resto) {
                 document.documentElement.classList.add("redirigiendo");
-                location.replace(prefijo + lista[id].ruta + location.search);
+                location.replace(prefijo + lista[id][1] + location.search);
                 return;
               }
             }
@@ -152,7 +156,7 @@
         Promise.all([leer("data/artistas.json"), leer("data/tocatas.json"), leer("data/codigos.json")]).then(function (datos) {
           var fichas = datos[0] ? (datos[0].artistas || datos[0]) : [];
           var codigos = (datos[2] && datos[2].artistas) || {};
-          var fichaDe = function (id) { return (codigos[id] && codigos[id].ruta) || "artista?id=" + encodeURIComponent(id); };
+          var fichaDe = function (id) { return (codigos[id] && codigos[id][1]) || "artista?id=" + encodeURIComponent(id); };
           var tocatas = datos[1] ? (datos[1].tocatas || datos[1]) : [];
           var porClave = {}, claves = [];
           var anotar = function (nombre, id) {
@@ -218,15 +222,15 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=10.3">
+    <link rel="stylesheet" href="css/sitio.css?v=10.4">
     <!-- /comun -->
     <!-- comun:scripts -->
-    <script src="js/datos.js?v=10.3" defer></script>
-    <script src="js/comun.js?v=10.3" defer></script>
-    <script src="js/y2k.js?v=10.3" defer></script>
-    <script src="js/ps2.js?v=10.3" defer></script>
-    <script src="js/logros.js?v=10.3" defer></script>
-    <script src="js/juegos.js?v=10.3" defer></script>
+    <script src="js/datos.js?v=10.4" defer></script>
+    <script src="js/comun.js?v=10.4" defer></script>
+    <script src="js/y2k.js?v=10.4" defer></script>
+    <script src="js/ps2.js?v=10.4" defer></script>
+    <script src="js/logros.js?v=10.4" defer></script>
+    <script src="js/juegos.js?v=10.4" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-404">
@@ -237,11 +241,11 @@
       <nav class="localidades" aria-label="Principal">
         <a href="./"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
         <i aria-hidden="true"></i>
-        <a href="colectivo"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
+        <a href="tocatas/"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
         <i aria-hidden="true"></i>
-        <a href="editorial-laucha"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
+        <a href="editorial"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
-        <a href="waren-fm"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
+        <a href="radio"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
       </nav>
     </header>
     <!-- /comun -->
@@ -274,8 +278,8 @@
       </div>
       <div class="ancho botones-88">
         <a href="./"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
-        <a href="editorial-laucha"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
-        <a href="waren-fm"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
+        <a href="editorial"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
+        <a href="radio"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
         <img src="assets/decoracion/boton-hecho-en-la-v.png" alt="Hecho en la Quinta Región" width="88" height="31">
         <button class="boton-88 boton-sin-rastreo" type="button"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas" width="88" height="31"></button>
         <img src="assets/decoracion/boton-diy.png" alt="D.I.Y., hazlo tú mismx" width="88" height="31">

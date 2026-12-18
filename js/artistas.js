@@ -1,4 +1,4 @@
-// Artistas: cartel dentro de Tocatas (colectivo#artistas) y ficha de cada artista (artista).
+// Artistas: cartel dentro de Tocatas (tocatas/#artistas) y ficha de cada artista (artista).
 // Todo nombre que aparece en el archivo tiene ficha; data/artistas.json suma ciudad, redes, discografía y descripción.
 
 const esMusical = a => a.tipo === "musical" || (a.tocatas.length > 0 && a.tipo !== "visual");
@@ -236,7 +236,7 @@ function iniciarFichaArtista(artistas) {
       archivo: "artistas.exe",
       titulo: "No se puede encontrar esta ficha.",
       texto: "Puede que el enlace esté incompleto o que el nombre se escriba distinto en los carteles.",
-      acciones: [["Buscar en el cartel", "colectivo#artistas", "principal"], ["Cerrar", "./", "secundario"]]
+      acciones: [["Buscar en el cartel", "tocatas/#artistas", "principal"], ["Cerrar", "./", "secundario"]]
     }));
     return;
   }
