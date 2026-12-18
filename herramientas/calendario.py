@@ -40,7 +40,7 @@ def generar():
               "X-WR-CALDESC:Próximas tocatas de Basura Moderna", "REFRESH-INTERVAL;VALUE=DURATION:PT12H"]
     cuenta = 0
     codigos = leer_json("data/codigos.json") if (RAIZ / "data/codigos.json").is_file() else {}
-    rutas = {i: d["ruta"] for i, d in (codigos.get("tocatas") or {}).items() if d.get("ruta")}
+    rutas = {i: d[1] for i, d in (codigos.get("tocatas") or {}).items() if d[1]}
     for t in leer_json("data/tocatas.json").get("tocatas", []):
         if t.get("simulada") or t.get("visibleCartelera") is False or not t.get("id"):
             continue

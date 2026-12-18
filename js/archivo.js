@@ -216,7 +216,7 @@ function iniciarFicha(tocatas, buscarArtista) {
     if (params.has(clave)) vuelta.set(clave, params.get(clave));
   }
   const volver = document.getElementById("volver-archivo");
-  if (vuelta.size) volver.href = "colectivo?" + vuelta + "#archivo";
+  if (vuelta.size) volver.href = "tocatas/?" + vuelta + "#archivo";
   const evento = tocatas.find(t => t.id === id);
   ficha.replaceChildren();
   if (!evento) {
@@ -226,7 +226,7 @@ function iniciarFicha(tocatas, buscarArtista) {
       archivo: "archivo_de_tocatas.exe",
       titulo: "No se puede encontrar esta tocata.",
       texto: "Puede que el enlace esté incompleto o que la fecha haya cambiado de nombre.",
-      acciones: [["Buscar en el archivo", "colectivo#archivo", "principal"], ["Cerrar", "./", "secundario"]]
+      acciones: [["Buscar en el archivo", "tocatas/#archivo", "principal"], ["Cerrar", "./", "secundario"]]
     }));
     return;
   }

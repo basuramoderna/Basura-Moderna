@@ -18,7 +18,10 @@ window.datosListos = (async () => {
   }));
   const [tocatas, artistasJson, radio, editorial, sitio, espejo, codigos] = leidos;
   // Códigos BMT#/BMA# y dirección propia de cada ficha (10.3, herramientas/codigos.py)
-  window.datosCodigos = { tocatas: codigos.tocatas || {}, artistas: codigos.artistas || {} };
+  // data/codigos.json viene compacto: {"tocatas": {"<id>": [numero, "ruta"]}, "artistas": {...}}
+  const expandir = (lista, letras) => Object.fromEntries(Object.entries(lista || {}).map(([id, [numero, ruta]]) =>
+    [id, { numero, ruta, codigo: letras + String(numero).padStart(3, "0") }]));
+  window.datosCodigos = { tocatas: expandir(codigos.tocatas, "BMT"), artistas: expandir(codigos.artistas, "BMA") };
   window.datosEspejo = espejo.imagenes || {};  // copias locales de imágenes externas (ver copiaLocal en js/comun.js)
   window.datosColores = espejo.colores || {};  // color complementario de cada portada de disco (9.1)
   const lista = (tocatas.tocatas || []).filter(t => t && t.titulo && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || ""));

@@ -1,13 +1,14 @@
 """Una página por ficha, con su dirección propia (10.3):
     tocatas/BMT001/festival_no_somos_indies.html   →  basuramoderna.cl/tocatas/BMT001/festival_no_somos_indies
-    BMA001/floresalegria.html                      →  basuramoderna.cl/BMA001/floresalegria
+    artistas/BMA001/floresalegria.html             →  basuramoderna.cl/artistas/BMA001/floresalegria
 Son copias de tocata.html y artista.html con su propio título, descripción e imagen (WhatsApp,
 Instagram y compañía no ejecutan JavaScript: leen las etiquetas Open Graph del HTML), un <base> que
 apunta a la raíz y data-ficha con el id. Los códigos y direcciones salen de data/codigos.json.
 Las vistas previas quedan en assets/compartir/ (1200 × 630).
 
-Las páginas viejas t/<id>.html y t/artista-<id>.html (enlaces compartidos antes de la 10.3) siguen
-existiendo y mandan a la dirección nueva.
+Desde la 10.4 ya no existen las páginas t/<id>.html ni t/artista-<id>.html (enlaces compartidos antes
+de la 10.3): la 404 las reconoce por el id y manda a la dirección nueva. Las fichas de artista viven
+en artistas/BMA001/… (antes, sueltas en la raíz).
 """
 import html
 import json
@@ -93,46 +94,6 @@ def vista_artista(artista, destino):
     return True
 
 
-PLANTILLA = """<!doctype html>
-<html lang="es-CL">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex">
-    <title>{titulo} — Basura Moderna</title>
-    <meta name="description" content="{descripcion}">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="es_CL">
-    <meta property="og:site_name" content="Basura Moderna">
-    <meta property="og:title" content="{titulo}">
-    <meta property="og:description" content="{descripcion}">
-    <meta property="og:url" content="{url}">
-    <meta property="og:image" content="{imagen}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{alt}">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="{ficha}">
-    <link rel="icon" href="../assets/marcas/icono-rajon.png" type="image/png">
-    <script>location.replace("../{destino_js}");</script>
-    <style>body{{background:#101010;color:#f1f0e9;font:16px/1.5 Tahoma,Verdana,sans-serif;padding:2rem}}a{{color:#ff372f}}</style>
-  </head>
-  <body>
-    <p>Abriendo la ficha de <a href="../{destino}">{titulo}</a>…</p>
-  </body>
-</html>
-"""
-
-
-def pagina(archivo, titulo, descripcion, alt, imagen, destino):
-    """Página vieja de t/ (antes de la 10.3): conserva su vista previa y manda a la dirección nueva."""
-    e = lambda s: html.escape(s, quote=True)
-    (RAIZ / "t" / archivo).write_text(PLANTILLA.format(
-        titulo=e(titulo), descripcion=e(descripcion), alt=e(alt), imagen=e(imagen),
-        url=e(SITIO + "t/" + archivo), ficha=e(SITIO + destino), destino=e(destino),
-        destino_js=json.dumps(destino)[1:-1]), encoding="utf-8")
-
-
 def _reemplazar_meta(texto, nombre, valor, atributo="property"):
     patron = re.compile(r'(<meta ' + atributo + r'="' + re.escape(nombre) + r'" content=")[^"]*(">)')
     return patron.sub(lambda m: m.group(1) + valor + m.group(2), texto, count=1)
@@ -164,12 +125,10 @@ def generar():
     plantilla_t = (RAIZ / "tocata.html").read_text(encoding="utf-8")
     plantilla_a = (RAIZ / "artista.html").read_text(encoding="utf-8")
     # Las fichas se rehacen enteras: si cambia un título, la dirección vieja deja de existir (la 404 la reconoce por el código)
-    shutil.rmtree(RAIZ / "tocatas", ignore_errors=True)
-    for carpeta in RAIZ.glob("BMA[0-9][0-9][0-9]*"):
+    # (solo las carpetas de fichas: tocatas/index.html es la página de Tocatas y artistas/index.html manda ahí)
+    for carpeta in [*RAIZ.glob("tocatas/BMT[0-9]*"), *RAIZ.glob("artistas/BMA[0-9]*")]:
         if carpeta.is_dir():
             shutil.rmtree(carpeta)
-    (RAIZ / "t").mkdir(exist_ok=True)
-    vigentes = set()
     n_fichas = 0
     imagen_general = SITIO + "assets/compartir.jpg"
     for t in tocatas:
@@ -178,12 +137,10 @@ def generar():
         descripcion = f"{fecha} · {lugar}. {resumir(t.get('descripcion')) or 'Tocata del archivo de Basura Moderna.'}"
         jpg = RAIZ / "assets/compartir" / f"{t['id']}.jpg"
         imagen = SITIO + f"assets/compartir/{t['id']}.jpg" if vista_tocata(t, jpg) else imagen_general
-        archivo = f"{t['id']}.html"
-        datos = codigos["tocatas"][t["id"]]
+        numero, ruta = codigos["tocatas"][t["id"]]
+        datos = {"codigo": f"BMT{numero:03d}", "ruta": ruta}
         alt = t.get("alt") or "Afiche de " + t["titulo"]
-        pagina(archivo, t["titulo"], descripcion, alt, imagen, datos["ruta"])
         ficha(plantilla_t, datos["ruta"], t["id"], datos["codigo"], t["titulo"], descripcion, alt, imagen)
-        vigentes.add(archivo)
         n_fichas += 1
 
     for a in indice(tocatas, leer_json("data/artistas.json").get("artistas", [])):
@@ -197,20 +154,13 @@ def generar():
         descripcion = (datos_cortos + ". " if datos_cortos else "") + (resumir(a.get("descripcion")) or "Ficha del circuito de Basura Moderna.")
         jpg = RAIZ / "assets/compartir" / f"artista-{a['id']}.jpg"
         imagen = SITIO + f"assets/compartir/artista-{a['id']}.jpg" if vista_artista(a, jpg) else imagen_general
-        datos = codigos["artistas"][a["id"]]
+        numero, ruta = codigos["artistas"][a["id"]]
+        datos = {"codigo": f"BMA{numero:03d}", "ruta": ruta}
         alt = "Afiches de tocatas de " + a["nombre"]
         ficha(plantilla_a, datos["ruta"], a["id"], datos["codigo"], a["nombre"], descripcion, alt, imagen)
         n_fichas += 1
-        if not (a["tocatas"] or a["afiches"] or a["fotos"]):
-            continue
-        archivo = f"artista-{a['id']}.html"
-        pagina(archivo, a["nombre"], descripcion, alt, imagen, datos["ruta"])
-        vigentes.add(archivo)
 
-    for viejo in (RAIZ / "t").glob("*.html"):
-        if viejo.name not in vigentes:
-            viejo.unlink()
-    print(f"compartir: {n_fichas} fichas con dirección propia y {len(vigentes)} páginas viejas en t/")
+    print(f"compartir: {n_fichas} fichas con dirección propia")
 
 
 if __name__ == "__main__":
