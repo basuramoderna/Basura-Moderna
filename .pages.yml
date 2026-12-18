@@ -796,6 +796,23 @@ content:
             description: "La última frase de cada tema; después solo queda colgar (desde la 9.10 no hay despedidas aparte)."
             type: string
             list: true
+          - name: secretoAparicion
+            label: "Diálogo secreto · 1. Aparición"
+            description: "Página secreta /no_me_olvides (10.2): lo primero que se lee al apretar E detrás del árbol. Pestaña «Dialogo Secreto» de la planilla."
+            type: string
+          - name: secretoDialogo
+            label: "Diálogo secreto · 2 a 13. El hombre"
+            description: "Una línea por casilla, en orden. Solo se avanza con «Siguiente»."
+            type: string
+            list: true
+          - name: secretoHuevo
+            label: "Diálogo secreto · 14. El huevo"
+            description: "Va con las opciones «Sí» y «No». Vacío: el diálogo queda en blanco."
+            type: string
+          - name: secretoSinSenal
+            label: "Diálogo secreto · después del huevo"
+            description: "Si se vuelve detrás del árbol con el logro: la cabina del hombre dice [[SIN SEÑAL]] y solo queda «Colgar»."
+            type: string
           - name: voz
             label: Audio de la voz (opcional, MP3)
             description: Suena al empezar la llamada. Si queda vacío, la llamada es solo texto.

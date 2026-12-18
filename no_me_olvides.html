@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-CL" data-version="10.2">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="robots" content="noindex, nofollow">
+    <title>no me olvides</title>
+    <!--
+      Página secreta (10.2, logro WINGDINGS). Solo se llega escribiendo la dirección: no hay enlaces,
+      no está en el buscador ni en las sugerencias de la 404. Todo negro, un árbol y el pequeño Noise.
+      Quien ya tiene el logro no puede volver: la página lo manda a la 404 (y cuenta como página rota).
+      Formatear la memory card (NEW GAME+) la vuelve a abrir.
+    -->
+    <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
+    <link rel="preload" href="assets/fuentes/dotgothic16-gruesa.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      // Antes de pintar: ¿esta memory card ya tiene WINGDINGS? Entonces aquí ya no hay nada.
+      (function () {
+        var raiz = document.documentElement;
+        raiz.classList.add("js");
+        try {
+          var memoria = JSON.parse(localStorage.getItem("bm-logros") || "{}");
+          if (memoria.logros && memoria.logros.secreto4) { raiz.style.background = "#000"; location.replace("404.html"); return; }
+          var eleccion = localStorage.getItem("bm-movimiento");
+          if (eleccion === "no") raiz.classList.add("quieto");
+          if (eleccion === "si") raiz.classList.add("movimiento-elegido");
+          var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
+          if (tema && tema.cursor && tema.cursor !== "basura") raiz.setAttribute("data-cursor", tema.cursor);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/sitio.css?v=10.2">
+    <script src="js/comun.js?v=10.2" defer></script>
+    <script src="js/logros.js?v=10.2" defer></script>
+    <script src="js/no_me_olvides.js?v=10.2" defer></script>
+  </head>
+  <body class="pagina-secreta">
+    <h1 class="solo-lector">no me olvides</h1>
+    <main class="secreto-escena" id="secreto"></main>
+    <noscript><p>&nbsp;</p></noscript>
+  </body>
+</html>
