@@ -22,7 +22,7 @@
     try { return !!JSON.parse(localStorage.getItem("bm-logros") || "{}").logros?.secreto4; } catch { return false; }
   };
   // «Atrás» puede traer la página guardada sin volver a correr la cabeza
-  addEventListener("pageshow", e => { if (e.persisted && conLogro()) location.replace("404.html"); });
+  addEventListener("pageshow", e => { if (e.persisted && conLogro()) location.replace("404"); });
 
   // ------------------------------------------------------------------
   // 1. Textos (data/radio.json → codec). Si no cargan, estos.

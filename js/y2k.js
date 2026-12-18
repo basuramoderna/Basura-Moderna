@@ -169,24 +169,24 @@
   // navegador: no consulta ningún servicio.
   // ------------------------------------------------------------------
   const SUBTITULOS = [
-    ["Cartelera", "Inicio", "index.html#cartelera"],
-    ["Qué es Basura Moderna", "Inicio", "index.html#que-es-bm"],
-    ["Contáctanos", "Inicio", "index.html#contacto-titulo"],
-    ["Logros", "Inicio", "index.html#logros"],
-    ["Mapa del circuito", "Tocatas", "colectivo.html#circuito"],
-    ["Archivo de tocatas", "Tocatas", "colectivo.html#archivo"],
-    ["Artistas", "Tocatas", "colectivo.html#artistas"],
-    ["Editorial Laucha", "Editorial", "editorial-laucha.html"],
-    ["Lo más nuevo", "Editorial", "editorial-laucha.html#ejemplo"],
-    ["Habla Basura", "Editorial", "editorial-laucha.html#habla-basura"],
-    ["Muestrario virtual", "Editorial", "editorial-laucha.html#muestrario"],
-    ["Haz tu fanzine", "Editorial", "editorial-laucha.html#haz-tu-fanzine"],
-    ["Warén FM", "Radio", "waren-fm.html"],
-    ["Frecuencia modulada", "Radio", "waren-fm.html#reproductor"],
-    ["Warén XM", "Radio", "waren-fm.html#waren-xm"],
-    ["Rotación semanal", "Radio", "waren-fm.html#rotacion"],
-    ["Videoteca", "Radio", "waren-fm.html#videoteca-seccion"],
-    ["La cabina", "Radio", "waren-fm.html#codec"]
+    ["Cartelera", "Inicio", "./#cartelera"],
+    ["Qué es Basura Moderna", "Inicio", "./#que-es-bm"],
+    ["Contáctanos", "Inicio", "./#contacto-titulo"],
+    ["Logros", "Inicio", "./#logros"],
+    ["Mapa del circuito", "Tocatas", "colectivo#circuito"],
+    ["Archivo de tocatas", "Tocatas", "colectivo#archivo"],
+    ["Artistas", "Tocatas", "colectivo#artistas"],
+    ["Editorial Laucha", "Editorial", "editorial-laucha"],
+    ["Lo más nuevo", "Editorial", "editorial-laucha#ejemplo"],
+    ["Habla Basura", "Editorial", "editorial-laucha#habla-basura"],
+    ["Muestrario virtual", "Editorial", "editorial-laucha#muestrario"],
+    ["Haz tu fanzine", "Editorial", "editorial-laucha#haz-tu-fanzine"],
+    ["Warén FM", "Radio", "waren-fm"],
+    ["Frecuencia modulada", "Radio", "waren-fm#reproductor"],
+    ["Warén XM", "Radio", "waren-fm#waren-xm"],
+    ["Rotación semanal", "Radio", "waren-fm#rotacion"],
+    ["Videoteca", "Radio", "waren-fm#videoteca-seccion"],
+    ["La cabina", "Radio", "waren-fm#codec"]
   ];
   // Cómo se dice en la calle → cómo está escrito en el sitio (o la parte del sitio).
   const ALIAS = [
@@ -213,31 +213,39 @@
     const dicho = texto.trim().replace(/^["“«]+|["”»]+$/g, "");
     const lista = [];
     const { datos, salas } = indice;
+    // Códigos del archivo (10.3): «BMT#001», «bmt1», «BMA 12» van directo a la ficha
+    const codigo = /^bm\W?([ta])\W*0*(\d{1,4})$/i.exec(dicho);
+    if (codigo) {
+      const tipo = codigo[1].toLowerCase() === "t" ? "tocatas" : "artistas", numero = +codigo[2];
+      const [id] = Object.entries(window.datosCodigos?.[tipo] || {}).find(([, c]) => c.numero === numero && c.ruta) || [];
+      const ficha = id && (tipo === "tocatas" ? (datos.tocatas || []).find(t => t.id === id) : (datos.artistas || []).find(a => a.id === id));
+      if (ficha) lista.push({ nombre: codigoFicha(tipo, id) + " · " + (ficha.titulo || ficha.nombre), seccion: tipo === "tocatas" ? "Archivo de tocatas" : "Artistas", ruta: tipo === "tocatas" ? "Tocatas › Archivo › Ficha" : "Tocatas › Artistas › Ficha", href: tipo === "tocatas" ? fichaURL(id) : fichaArtistaURL(id) });
+    }
     const tocatas = (datos.tocatas || []).filter(t => coincide([t.titulo, t.sala, t.ciudad, ...(t.bandas || [])]));
-    if (tocatas.length) lista.push({ que: dicho, seccion: "Archivo de tocatas", ruta: "Tocatas › Archivo · " + plural(tocatas.length, "tocata", "tocatas"), href: "colectivo.html?q=" + encodeURIComponent(dicho) + "#archivo" });
+    if (tocatas.length) lista.push({ que: dicho, seccion: "Archivo de tocatas", ruta: "Tocatas › Archivo · " + plural(tocatas.length, "tocata", "tocatas"), href: "colectivo?q=" + encodeURIComponent(dicho) + "#archivo" });
     const artistas = (datos.artistas || []).filter(a => (a.tocatas.length || a.afiches.length || a.fotos.length) && coincide([a.nombre, ...(a.alias || [])]));
     const exacto = artistas.find(a => normalizar(a.nombre) === original) || (artistas.length === 1 ? artistas[0] : null);
-    if (exacto) lista.push({ nombre: exacto.nombre, seccion: "Artistas", ruta: "Tocatas › Artistas › Ficha", href: "artista.html?id=" + encodeURIComponent(exacto.id) });
-    if (artistas.length > 1) lista.push({ que: dicho, seccion: "Artistas", ruta: "Tocatas › Artistas · " + plural(artistas.length, "artista", "artistas"), href: "colectivo.html?artista=" + encodeURIComponent(dicho) + "#artistas" });
+    if (exacto) lista.push({ nombre: exacto.nombre, seccion: "Artistas", ruta: "Tocatas › Artistas › Ficha", href: fichaArtistaURL(exacto.id) });
+    if (artistas.length > 1) lista.push({ que: dicho, seccion: "Artistas", ruta: "Tocatas › Artistas · " + plural(artistas.length, "artista", "artistas"), href: "colectivo?artista=" + encodeURIComponent(dicho) + "#artistas" });
     const vistos = new Set();
     salas.filter(s => s.sigla && coincide([s.nombre, s.lugar, s.ciudad, s.sigla])).forEach(s => {
       const nombre = s.lugar || s.nombre;
       if (vistos.has(nombre) || vistos.size >= 3) return;
       vistos.add(nombre);
-      lista.push({ nombre, seccion: "Mapa del circuito", ruta: "Tocatas › Mapa · " + s.ciudad, href: "colectivo.html?local=" + encodeURIComponent(s.sigla) + "#circuito" });
+      lista.push({ nombre, seccion: "Mapa del circuito", ruta: "Tocatas › Mapa · " + s.ciudad, href: "colectivo?local=" + encodeURIComponent(s.sigla) + "#circuito" });
     });
     const radio = datos.radio || {};
     // Rotación semanal (9.8): se busca en los discos de la semana al aire y las anteriores, no en las que vienen
     const semanas = (radio.semanas || []).filter(s => s.semana <= semanaAlAire(radio, (radio.semanas || []).length || 1));
     const rotacion = semanas.flatMap(s => s.discos || []).filter(r => coincide([r.tema, r.banda]));
     if (rotacion.length) lista.push(rotacion.length === 1
-      ? { nombre: rotacion[0].tema + " de " + rotacion[0].banda, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "waren-fm.html#rotacion" }
-      : { que: dicho, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "waren-fm.html#rotacion" });
-    if ((radio.videos || []).some(v => coincide([v.titulo, v.credito]))) lista.push({ que: dicho, seccion: "Videoteca", ruta: "Radio › Videoteca", href: "waren-fm.html#videoteca-seccion" });
+      ? { nombre: rotacion[0].tema + " de " + rotacion[0].banda, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "waren-fm#rotacion" }
+      : { que: dicho, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "waren-fm#rotacion" });
+    if ((radio.videos || []).some(v => coincide([v.titulo, v.credito]))) lista.push({ que: dicho, seccion: "Videoteca", ruta: "Radio › Videoteca", href: "waren-fm#videoteca-seccion" });
     const escritos = ((datos.editorial || {}).hablaBasura?.textos || []).filter(e => coincide([e.titulo, e.autor]));
     if (escritos.length) lista.push(escritos.length === 1
-      ? { nombre: escritos[0].titulo, seccion: "Habla Basura", ruta: "Editorial › Habla Basura", href: "editorial-laucha.html#habla-basura" }
-      : { que: dicho, seccion: "Habla Basura", ruta: "Editorial › Habla Basura", href: "editorial-laucha.html#habla-basura" });
+      ? { nombre: escritos[0].titulo, seccion: "Habla Basura", ruta: "Editorial › Habla Basura", href: "editorial-laucha#habla-basura" }
+      : { que: dicho, seccion: "Habla Basura", ruta: "Editorial › Habla Basura", href: "editorial-laucha#habla-basura" });
     SUBTITULOS.filter(([titulo]) => { const t = normalizar(titulo); return t.includes(q) || t.includes(original); })
       .forEach(([titulo, pagina, href]) => lista.push({ ir: true, seccion: titulo, ruta: pagina, href }));
     // Resultados especiales de los logros (js/logros.js) que se pueden elegir: van primero.
@@ -253,7 +261,7 @@
     document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "frecuencias", valor: transmision.id } }));
     try { sessionStorage.setItem("bm-transmision", JSON.stringify(transmision)); } catch {}
     if (paginaActual() === "radio") document.dispatchEvent(new CustomEvent("bm:transmision"));
-    else location.href = "waren-fm.html#codec";
+    else location.href = "waren-fm#codec";
     return true;
   }
 

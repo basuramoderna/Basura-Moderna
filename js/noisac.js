@@ -1964,7 +1964,7 @@
       // En su página: si la abrió el sitio en una pestaña nueva, se cierra y queda la del sitio; si no, va al inicio.
       if (pagina) {
         try { window.close(); } catch {}
-        setTimeout(() => { location.href = "index.html"; }, 200);
+        setTimeout(() => { location.href = "./"; }, 200);
       }
     }
     cerrar.addEventListener("click", salir);

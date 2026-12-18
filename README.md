@@ -1,8 +1,15 @@
-# BASURAMODERNA.CL VERSIÓN 10.2
+# BASURAMODERNA.CL VERSIÓN 10.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 10.3
+
+- **Direcciones sin «.html»:** todos los enlaces del sitio van sin la terminación (basuramoderna.cl/colectivo, /waren-fm, /editorial-laucha). Las direcciones viejas con «.html» siguen funcionando.
+- **Códigos del archivo:** cada tocata tiene un código fijo BMT#001, BMT#002… por orden de fecha (BMT#001 es Festival No Somos Indies, del 19-11-2022) y cada artista uno BMA#001… por orden de primera aparición en el archivo. El número no cambia nunca: lo que se agregue después, aunque sea más antiguo, recibe el siguiente. Se ven sobre el título de cada ficha, y el buscador los entiende («BMT#003», «bmt3», «BMA 12»). Los guarda `data/codigos.json`, que escribe `herramientas/codigos.py` en cada construcción. Laucha (BML) y Warén (BMW) quedan para más adelante.
+- **Una dirección propia por ficha:** basuramoderna.cl/tocatas/BMT003/donde_emana_la_basura_moderna y basuramoderna.cl/BMA005/flores (en la dirección el código va sin #, porque el # corta todo lo que viene después). Son páginas reales con su vista previa para WhatsApp e Instagram, así que el botón Compartir ya no pasa por `t/`. Las direcciones de antes (`tocata?id=…`, `artista?id=…` y los enlaces compartidos de `t/`) llevan a la nueva. Si cambia el título, cambia la última parte de la dirección; la 404 reconoce el código aunque el resto esté mal o sea viejo (/BMT1, /tocatas/BMT002/titulo_viejo, /bma3).
+- **Servidor de prueba:** `python3 herramientas/servidor.py` sirve el sitio como GitHub Pages (sin «.html» y con la 404). `python3 -m http.server` ya no alcanza.
 
 ### Versión 10.2
 

@@ -234,8 +234,46 @@ function fechaCL(fecha, opciones = { day: "numeric", month: "long", year: "numer
   return new Intl.DateTimeFormat("es-CL", { ...opciones, timeZone: "UTC" }).format(new Date(fecha + "T12:00:00Z"));
 }
 
+// Direcciones de las fichas (10.3): basuramoderna.cl/tocatas/BMT001/titulo y basuramoderna.cl/BMA001/nombre,
+// sacadas de data/codigos.json. Si una ficha todavía no tiene código (recién agregada, antes de la
+// construcción automática), queda la dirección de siempre con «?id=».
 function fichaURL(id) {
-  return "tocata.html?id=" + encodeURIComponent(id);
+  return window.datosCodigos?.tocatas?.[id]?.ruta || "tocata?id=" + encodeURIComponent(id);
+}
+function fichaArtistaURL(id) {
+  return window.datosCodigos?.artistas?.[id]?.ruta || "artista?id=" + encodeURIComponent(id);
+}
+// «BMT#001» o «BMA#012» para mostrar (en la dirección va sin #, porque el # la cortaría)
+function codigoFicha(tipo, id) {
+  const c = window.datosCodigos?.[tipo]?.[id]?.codigo;
+  return c ? c.slice(0, 3) + "#" + c.slice(3) : "";
+}
+// Qué ficha muestra esta página: la de su dirección propia (data-ficha) o la de «?id=»
+function idDeFicha() {
+  return document.documentElement.dataset.ficha || new URLSearchParams(location.search).get("id");
+}
+// Las direcciones viejas (tocata?id=…, artista?id=…) pasan a la nueva sin dejar rastro en «Atrás»
+function aDireccionPropia(tipo, id) {
+  if (document.documentElement.dataset.ficha || !id) return false;
+  const ruta = window.datosCodigos?.[tipo]?.[id]?.ruta;
+  if (!ruta) return false;
+  const resto = new URLSearchParams(location.search);
+  resto.delete("id");
+  location.replace(new URL(ruta + (resto.size ? "?" + resto : "") + location.hash, document.baseURI).href);
+  return true;
+}
+// En las fichas con dirección propia hay un <base> que apunta a la raíz: un enlace «#algo» llevaría al
+// inicio. Se queda en la misma página.
+if (document.querySelector("base")) {
+  document.addEventListener("click", e => {
+    const a = e.target.closest?.('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const hash = a.getAttribute("href");
+    history.pushState(null, "", location.pathname + location.search + hash);
+    const destino = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+    if (destino) { destino.scrollIntoView(); if (!destino.hasAttribute("tabindex") && !/^(a|button|input|select|textarea)$/i.test(destino.tagName)) destino.setAttribute("tabindex", "-1"); destino.focus({ preventScroll: true }); }
+  });
 }
 
 // Las comunas de Santiago se agrupan como «Santiago» en el buscador del archivo y en el mapa.
@@ -771,10 +809,10 @@ function iniciarMarquesina(sitio, extra = []) {
 }
 
 // ---- 6. Compartir y calendario ----
-// Compartir una ficha: el enlace apunta a t/<id>.html (tocatas) o t/artista-<id>.html, que traen
-// la vista previa con el afiche (WhatsApp e Instagram la leen de ahí) y mandan a la ficha real.
+// Compartir una ficha: su dirección propia (10.3) ya trae la vista previa con el afiche
+// (WhatsApp e Instagram la leen de ahí; ver herramientas/compartir.py).
 function enlaceParaCompartir(evento) {
-  return new URL("t/" + encodeURIComponent(evento.id) + ".html", location.href.replace(/[^/]*$/, "")).href;
+  return new URL(fichaURL(evento.id), document.baseURI).href;
 }
 function botonCompartir(evento, { url = enlaceParaCompartir(evento), texto = evento.titulo + " · " + fechaCL(evento.fecha) } = {}) {
   const boton = nodo("button", "boton boton-secundario boton-compartir", "Compartir");

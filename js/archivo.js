@@ -1,4 +1,4 @@
-// Archivo de tocatas (colectivo.html) y ficha de cada tocata (tocata.html).
+// Archivo de tocatas (colectivo) y ficha de cada tocata (tocata).
 const ciudadesDe = evento => [evento.ciudad, ...(evento.otrasFechas || []).map(f => f && f.ciudad)].filter(Boolean);
 const zonasDe = evento => [...new Set(ciudadesDe(evento).map(zonaDeCiudad))];
 
@@ -71,7 +71,8 @@ function iniciarArchivo(tocatas) {
         muro.append(separador);
       }
       if (!filtrando && !abiertos.has(anioEvento)) continue;
-      const destino = fichaURL(evento.id) + (cambios.size ? "&" + cambios.toString() : "");
+      const ficha = fichaURL(evento.id);
+      const destino = ficha + (cambios.size ? (ficha.includes("?") ? "&" : "?") + cambios.toString() : "");
       const tarjeta = enlace("", destino, "afiche-card");
       if (evento.afiche) {
         const img = imagen(evento.mini || evento.afiche, "");
@@ -171,7 +172,7 @@ function creditoAfiche(evento, buscarArtista) {
   nombres.forEach((nombre, i) => {
     if (i) firma.append(i === nombres.length - 1 ? " y " : ", ");
     const ficha = buscarArtista(nombre);
-    firma.append(ficha ? enlace(nombre, "artista.html?id=" + encodeURIComponent(ficha.id), "enlace-artista") : nombre);
+    firma.append(ficha ? enlace(nombre, fichaArtistaURL(ficha.id), "enlace-artista") : nombre);
   });
   pie.append(firma);
   for (const nombre of nombres) {
@@ -208,13 +209,14 @@ function iniciarFicha(tocatas, buscarArtista) {
   const ficha = document.getElementById("ficha-tocata");
   if (!ficha) return;
   const params = new URLSearchParams(location.search);
-  const id = params.get("id");
+  const id = idDeFicha();
+  if (aDireccionPropia("tocatas", id)) return;
   const vuelta = new URLSearchParams();
   for (const clave of ["q", "ciudad", "anio"]) {
     if (params.has(clave)) vuelta.set(clave, params.get(clave));
   }
   const volver = document.getElementById("volver-archivo");
-  if (vuelta.size) volver.href = "colectivo.html?" + vuelta + "#archivo";
+  if (vuelta.size) volver.href = "colectivo?" + vuelta + "#archivo";
   const evento = tocatas.find(t => t.id === id);
   ficha.replaceChildren();
   if (!evento) {
@@ -224,7 +226,7 @@ function iniciarFicha(tocatas, buscarArtista) {
       archivo: "archivo_de_tocatas.exe",
       titulo: "No se puede encontrar esta tocata.",
       texto: "Puede que el enlace esté incompleto o que la fecha haya cambiado de nombre.",
-      acciones: [["Buscar en el archivo", "colectivo.html#archivo", "principal"], ["Cerrar", "index.html", "secundario"]]
+      acciones: [["Buscar en el archivo", "colectivo#archivo", "principal"], ["Cerrar", "./", "secundario"]]
     }));
     return;
   }
@@ -278,6 +280,8 @@ function iniciarFicha(tocatas, buscarArtista) {
     }
   } else figura.append(aficheTipografico(evento));
   const texto = nodo("div", "desc-evento");
+  const codigo = codigoFicha("tocatas", evento.id);
+  if (codigo) texto.append(nodo("p", "codigo-ficha", codigo));
   texto.append(nodo("h1", "", evento.titulo));
   const datos = nodo("dl", "datos");
   for (const [clave, valor] of [["Fecha", fechaCL(evento.fecha)], ["Hora", evento.hora && evento.hora + " h"], ["Lugar", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")], ["Organiza", listaConEnlaces(evento.organiza?.some(o => o && o.nombre) ? evento.organiza : ORGANIZA_POR_DEFECTO)], ["Colabora", listaConEnlaces(evento.colabora)]]) {
@@ -305,7 +309,7 @@ function iniciarFicha(tocatas, buscarArtista) {
     for (const banda of evento.bandas) {
       const item = nodo("li");
       const ficha = buscarArtista(banda);
-      item.append(ficha ? enlace(banda, "artista.html?id=" + encodeURIComponent(ficha.id)) : banda);
+      item.append(ficha ? enlace(banda, fichaArtistaURL(ficha.id)) : banda);
       bandas.append(item);
     }
     texto.append(nodo("h2", "", "En el cartel"), bandas);

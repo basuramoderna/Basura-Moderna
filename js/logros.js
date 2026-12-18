@@ -703,7 +703,7 @@
   });
 
   window.datosListos?.then(datos => {
-    const id = new URLSearchParams(location.search).get("id");
+    const id = idDeFicha();
     if (pagina === "ficha" && datos.tocatas.some(t => t.id === id)) {
       desbloquear("archivista");
       agregarA("fichas", id);
@@ -742,7 +742,7 @@
 
   // ROGUELIKE: llegar al inicio por tres caminos distintos (menú, logo del pie, botón 88×31, página 404...).
   document.addEventListener("click", e => {
-    const enlaceInicio = e.target.closest?.('a[href="index.html"], a[href="./"], a[href="/"]');
+    const enlaceInicio = e.target.closest?.('a[href="./"], a[href="./"], a[href="/"]');
     if (!enlaceInicio) return;
     const camino = enlaceInicio.closest("nav") ? "menu"
       : enlaceInicio.closest(".botones-88") ? "boton"
@@ -853,7 +853,7 @@
   };
   const TOTAL_HUEVOS = Object.keys(NIDOS).length;
   function esconderHuevo() {
-    const clave = pagina === "ficha" ? "ficha:" + new URLSearchParams(location.search).get("id") : pagina;
+    const clave = pagina === "ficha" ? "ficha:" + idDeFicha() : pagina;
     if (!NIDOS[clave] || (estado.huevos || []).includes(clave)) return;
     const [selector, lugarHuevo] = NIDOS[clave];
     const nido = document.querySelector(selector);
