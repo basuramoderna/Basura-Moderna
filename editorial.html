@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="11.2">
+<html lang="es-CL" data-version="11.3">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,17 +44,17 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=11.2">
+    <link rel="stylesheet" href="css/sitio.css?v=11.3">
     <!-- /comun -->
     <!-- comun:scripts editorial fanzine -->
-    <script src="js/datos.js?v=11.2" defer></script>
-    <script src="js/comun.js?v=11.2" defer></script>
-    <script src="js/editorial.js?v=11.2" defer></script>
-    <script src="js/fanzine.js?v=11.2" defer></script>
-    <script src="js/y2k.js?v=11.2" defer></script>
-    <script src="js/ps2.js?v=11.2" defer></script>
-    <script src="js/logros.js?v=11.2" defer></script>
-    <script src="js/juegos.js?v=11.2" defer></script>
+    <script src="js/datos.js?v=11.3" defer></script>
+    <script src="js/comun.js?v=11.3" defer></script>
+    <script src="js/editorial.js?v=11.3" defer></script>
+    <script src="js/fanzine.js?v=11.3" defer></script>
+    <script src="js/y2k.js?v=11.3" defer></script>
+    <script src="js/ps2.js?v=11.3" defer></script>
+    <script src="js/logros.js?v=11.3" defer></script>
+    <script src="js/juegos.js?v=11.3" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-editorial">
@@ -97,9 +97,9 @@
     <div class="marquesina" aria-hidden="true"></div>
     <main id="principal">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <section class="ancho seccion" id="ejemplo" aria-labelledby="titulo-ejemplo">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-ejemplo">LO MÁS NUEVO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div id="fanzine-ejemplo" class="publicaciones"></div>
+      <section class="ancho seccion" id="publicaciones" aria-labelledby="titulo-publicaciones">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-publicaciones">PUBLICACIONES</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div id="estante" class="estante-publicaciones"></div>
       </section>
       <section class="ancho seccion" id="habla-basura" aria-labelledby="titulo-habla">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-habla">HABLA BASURA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
@@ -108,16 +108,26 @@
           <div class="ventana-cuerpo" id="habla-contenido"></div>
         </div>
       </section>
-      <section class="ancho seccion" id="muestrario" aria-labelledby="titulo-muestrario">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-muestrario">MUESTRARIO VIRTUAL</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div id="publicaciones" class="publicaciones"></div>
-      </section>
       <section class="ancho seccion" id="haz-tu-fanzine" aria-labelledby="titulo-taller">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-taller">HAZ TU FANZINE</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div class="ventana ventana-taller">
           <div class="ventana-barra"><span>haz_tu_fanzine.exe</span></div>
           <div class="ventana-cuerpo">
             <div id="taller-fanzine" class="taller-fanzine"></div>
+          </div>
+        </div>
+      </section>
+      <section class="ancho seccion" id="tipografias" aria-labelledby="titulo-tipografias">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-tipografias">TIPOGRAFÍAS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="ventana ventana-tipografias">
+          <div class="ventana-barra"><span>tipografias.exe</span></div>
+          <div class="ventana-cuerpo">
+            <p class="tipos-intro">Letras hechas por el colectivo y por amigxs, para descargar gratis. Todas van bajo la licencia libre <span class="corchetes">[[SIL OPEN FONT LICENSE]]</span>: úsalas en lo que quieras, también en trabajos que vendas; lo único que no se puede es vender la fuente sola.</p>
+            <label class="probar-tipos">
+              <span>Escribe algo para probarlas</span>
+              <input id="probar-texto" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Escribe aquí…">
+            </label>
+            <ul id="lista-tipografias" class="lista-tipografias"></ul>
           </div>
         </div>
       </section>

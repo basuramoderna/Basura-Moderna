@@ -24,13 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow
+      - run: pip install pillow fonttools brotli
       - run: python3 herramientas/construir.py
       - name: Guardar cambios
         run: |
           git config user.name "Basura Moderna (automático)"
           git config user.email "basuramoderna.cl@gmail.com"
-          git add -A tocatas artistas data/codigos.json assets/compartir assets/espejo assets/afiches vendor data/tocatas.json data/espejo.json cartelera.ics ./*.html css/sitio.css css/mapa-vendor.css
+          git add -A tocatas artistas data/codigos.json assets/compartir assets/espejo assets/afiches vendor data/tocatas.json data/espejo.json data/editorial.json assets/tipografias cartelera.ics ./*.html css/sitio.css css/mapa-vendor.css
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Construcción automática"
           # Si entretanto llegó otro cambio (por ejemplo desde el panel), se suma encima antes de subir.

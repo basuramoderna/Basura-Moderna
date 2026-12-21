@@ -33,72 +33,206 @@
       }
     ]
   },
-  "ejemplo": {
-    "titulo": "Fanzine de ejemplo",
-    "tipo": "Muestrario",
-    "nota": "Un fanzine falso para que veas cómo se hojea una publicación de Laucha: portada, seis páginas y contraportada armadas con afiches del archivo. Es el mismo formato de ocho caras que puedes armar tú más abajo.",
-    "disponibilidad": "Ejemplar de muestra para hojear en pantalla. No está a la venta.",
-    "video": "",
-    "paginas": [
-      {
-        "portada": true,
-        "titulo": "Papel de tocata",
-        "imagen": "assets/marcas/laucha-negro.webp",
-        "alt": "Emblema de Editorial Laucha",
-        "pie": "Portada."
-      },
-      {
-        "portada": false,
-        "titulo": "Donde emana",
-        "imagen": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp",
-        "alt": "Afiche del debut de Basura Moderna",
-        "pie": "Página 1 · Casa Puerto Mayor, Valparaíso, 2023."
-      },
-      {
-        "portada": false,
-        "titulo": "Rizoma",
-        "imagen": "assets/afiches/2024-11-01-festival-rizoma.webp",
-        "alt": "Afiche del Festival Rizoma",
-        "pie": "Página 2 · Espacio La Compañía, Valparaíso, 2024."
-      },
-      {
-        "portada": false,
-        "titulo": "Antropofagia",
-        "imagen": "assets/afiches/2025-04-12-antropofagia-en-valparaiso.webp",
-        "alt": "Afiche de Antropofagia en Valparaíso",
-        "pie": "Página 3 · Espacio La Compañía, Valparaíso, 2025."
-      },
-      {
-        "portada": false,
-        "titulo": "Festival Basura",
-        "imagen": "assets/afiches/2026-09-05-festival-basura.webp",
-        "alt": "Afiche del Festival Basura en Quilpué",
-        "pie": "Página 4 · Ex-Fábrica El Sol, Quilpué, 2026."
-      },
-      {
-        "portada": false,
-        "titulo": "La cuenta",
-        "imagen": "assets/afiches/2026-09-09-tito-castro-en-journal.webp",
-        "alt": "Afiche con forma de boleta de café de Tito Castro en Journal",
-        "pie": "Página 5 · Café Journal, Viña del Mar, 2026."
-      },
-      {
-        "portada": false,
-        "titulo": "Hasta nunca",
-        "imagen": "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera.webp",
-        "alt": "Afiche de «¡Hasta nunca Flores!» en La Calera",
-        "pie": "Página 6 · Centro Cultural La Calera, 2026."
-      },
-      {
-        "portada": true,
-        "contraportada": true,
-        "titulo": "Basura Moderna",
-        "imagen": "assets/marcas/bm-letras-negro.webp",
-        "alt": "Logo de Basura Moderna",
-        "pie": "Contraportada."
-      }
-    ]
-  },
+  "ejemplos": [
+    {
+      "titulo": "Papel de tocata",
+      "tipo": "Fanzine de ejemplo",
+      "nota": "Un fanzine falso para que veas cómo se hojea una publicación de Laucha: portada, seis páginas y contraportada armadas con afiches del archivo. Es el mismo formato de ocho caras que puedes armar tú más abajo.",
+      "disponibilidad": "Ejemplar de muestra para hojear en pantalla. No está a la venta.",
+      "video": "",
+      "paginas": [
+        {
+          "portada": true,
+          "titulo": "Papel de tocata",
+          "imagen": "assets/marcas/laucha-negro.webp",
+          "alt": "Emblema de Editorial Laucha",
+          "pie": "Portada."
+        },
+        {
+          "portada": false,
+          "titulo": "Donde emana",
+          "imagen": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp",
+          "alt": "Afiche del debut de Basura Moderna",
+          "pie": "Página 1 · Casa Puerto Mayor, Valparaíso, 2023."
+        },
+        {
+          "portada": false,
+          "titulo": "Rizoma",
+          "imagen": "assets/afiches/2024-11-01-festival-rizoma.webp",
+          "alt": "Afiche del Festival Rizoma",
+          "pie": "Página 2 · Espacio La Compañía, Valparaíso, 2024."
+        },
+        {
+          "portada": false,
+          "titulo": "Antropofagia",
+          "imagen": "assets/afiches/2025-04-12-antropofagia-en-valparaiso.webp",
+          "alt": "Afiche de Antropofagia en Valparaíso",
+          "pie": "Página 3 · Espacio La Compañía, Valparaíso, 2025."
+        },
+        {
+          "portada": false,
+          "titulo": "Festival Basura",
+          "imagen": "assets/afiches/2026-09-05-festival-basura.webp",
+          "alt": "Afiche del Festival Basura en Quilpué",
+          "pie": "Página 4 · Ex-Fábrica El Sol, Quilpué, 2026."
+        },
+        {
+          "portada": false,
+          "titulo": "La cuenta",
+          "imagen": "assets/afiches/2026-09-09-tito-castro-en-journal.webp",
+          "alt": "Afiche con forma de boleta de café de Tito Castro en Journal",
+          "pie": "Página 5 · Café Journal, Viña del Mar, 2026."
+        },
+        {
+          "portada": false,
+          "titulo": "Hasta nunca",
+          "imagen": "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera.webp",
+          "alt": "Afiche de «¡Hasta nunca Flores!» en La Calera",
+          "pie": "Página 6 · Centro Cultural La Calera, 2026."
+        },
+        {
+          "portada": true,
+          "contraportada": true,
+          "titulo": "Basura Moderna",
+          "imagen": "assets/marcas/bm-letras-negro.webp",
+          "alt": "Logo de Basura Moderna",
+          "pie": "Contraportada."
+        }
+      ]
+    },
+    {
+      "titulo": "Noches de Valpo",
+      "tipo": "Fanzine de ejemplo",
+      "nota": "Otro fanzine falso para probar las flechas: seis afiches de tocatas en Valparaíso, del Ratpunk a Valpo Is Yours.",
+      "disponibilidad": "Ejemplar de muestra para hojear en pantalla. No está a la venta.",
+      "video": "",
+      "paginas": [
+        {
+          "portada": true,
+          "titulo": "Noches de Valpo",
+          "imagen": "assets/marcas/laucha-negro.webp",
+          "alt": "Emblema de Editorial Laucha",
+          "pie": "Portada."
+        },
+        {
+          "portada": false,
+          "titulo": "Ratpunk",
+          "imagen": "assets/afiches/2026-04-11-ratpunk-medio.webp",
+          "alt": "Afiche de Ratpunk",
+          "pie": "Página 1 · Valparaíso, 2026."
+        },
+        {
+          "portada": false,
+          "titulo": "Terror en el puerto",
+          "imagen": "assets/afiches/2023-10-31-terror-en-el-puerto-medio.webp",
+          "alt": "Afiche de Terror en el Puerto",
+          "pie": "Página 2 · Valparaíso, 2023."
+        },
+        {
+          "portada": false,
+          "titulo": "Masacre en el paraíso",
+          "imagen": "assets/afiches/2023-07-08-masacre-en-el-paraiso-medio.webp",
+          "alt": "Afiche de Masacre en el Paraíso",
+          "pie": "Página 3 · Valparaíso, 2023."
+        },
+        {
+          "portada": false,
+          "titulo": "Playa gótica",
+          "imagen": "assets/afiches/2025-10-11-playa-gotica-en-vina-medio.webp",
+          "alt": "Afiche de Playa Gótica en Viña",
+          "pie": "Página 4 · Viña del Mar, 2025."
+        },
+        {
+          "portada": false,
+          "titulo": "Cuatro vitrales",
+          "imagen": "assets/afiches/2025-11-08-cuatro-vitrales-medio.webp",
+          "alt": "Afiche de Cuatro Vitrales",
+          "pie": "Página 5 · Valparaíso, 2025."
+        },
+        {
+          "portada": false,
+          "titulo": "Valpo is yours",
+          "imagen": "assets/afiches/2026-11-13-valpo-is-yours-medio.webp",
+          "alt": "Afiche de Valpo Is Yours",
+          "pie": "Página 6 · Valparaíso, 2026."
+        },
+        {
+          "portada": true,
+          "contraportada": true,
+          "titulo": "Basura Moderna",
+          "imagen": "assets/marcas/bm-letras-negro.webp",
+          "alt": "Logo de Basura Moderna",
+          "pie": "Contraportada."
+        }
+      ]
+    },
+    {
+      "titulo": "Rata de archivo",
+      "tipo": "Fanzine de ejemplo",
+      "nota": "El tercer fanzine falso: los primeros años del colectivo, de No Somos Indies a Vagón de despedida.",
+      "disponibilidad": "Ejemplar de muestra para hojear en pantalla. No está a la venta.",
+      "video": "",
+      "paginas": [
+        {
+          "portada": true,
+          "titulo": "Rata de archivo",
+          "imagen": "assets/marcas/laucha-negro.webp",
+          "alt": "Emblema de Editorial Laucha",
+          "pie": "Portada."
+        },
+        {
+          "portada": false,
+          "titulo": "No somos indies",
+          "imagen": "assets/afiches/2022-11-19-festival-no-somos-indies-medio.webp",
+          "alt": "Afiche del Festival No Somos Indies",
+          "pie": "Página 1 · El Vagón, La Calera, 2022."
+        },
+        {
+          "portada": false,
+          "titulo": "Chirimoya delirante",
+          "imagen": "assets/afiches/2023-02-18-chirimoya-delirante-medio.webp",
+          "alt": "Afiche de Chirimoya Delirante",
+          "pie": "Página 2 · 2023."
+        },
+        {
+          "portada": false,
+          "titulo": "Rosa morena",
+          "imagen": "assets/afiches/2023-03-03-rosa-morena-medio.webp",
+          "alt": "Afiche de Rosa Morena",
+          "pie": "Página 3 · 2023."
+        },
+        {
+          "portada": false,
+          "titulo": "Indie resurrección",
+          "imagen": "assets/afiches/2023-04-07-indie-resurreccion-medio.webp",
+          "alt": "Afiche de Indie Resurrección",
+          "pie": "Página 4 · 2023."
+        },
+        {
+          "portada": false,
+          "titulo": "Tornasol",
+          "imagen": "assets/afiches/2023-10-14-tornasol-medio.webp",
+          "alt": "Afiche de Tornasol",
+          "pie": "Página 5 · 2023."
+        },
+        {
+          "portada": false,
+          "titulo": "Vagón de despedida",
+          "imagen": "assets/afiches/2023-11-11-vagon-de-despedida-medio.webp",
+          "alt": "Afiche de Vagón de despedida",
+          "pie": "Página 6 · El Vagón, La Calera, 2023."
+        },
+        {
+          "portada": true,
+          "contraportada": true,
+          "titulo": "Basura Moderna",
+          "imagen": "assets/marcas/bm-letras-negro.webp",
+          "alt": "Logo de Basura Moderna",
+          "pie": "Contraportada."
+        }
+      ]
+    }
+  ],
   "mostrar": false,
   "publicaciones": [],
   "hablaBasura": {
@@ -109,5 +243,37 @@
     "formulario": "https://docs.google.com/forms/d/1kuEHU9Nxbt_QkAfqAV1SCAIefEEwePQf78ZxzxFltds/viewform",
     "textos": [],
     "proximamente": true
-  }
+  },
+  "tipografias": [
+    {
+      "nombre": "Rata Recorta",
+      "autor": "Basura Moderna",
+      "archivo": "assets/tipografias/rata-recorta/RataRecorta-Regular.otf",
+      "nota": "Letras de carta de rescate, solo en negro, inspiradas en los títulos recortados del sitio. Cada carácter tiene cinco versiones que rotan solas al escribir (alternativas contextuales, encendidas en casi todos los programas).",
+      "web": "assets/tipografias/rata-recorta/RataRecorta-Regular.woff2",
+      "descarga": "assets/tipografias/rata-recorta/RataRecorta.zip",
+      "faltan": "",
+      "peso": 128
+    },
+    {
+      "nombre": "Basura Pixel",
+      "autor": "Basura Moderna",
+      "archivo": "assets/tipografias/basura-pixel/BasuraPixel-Regular.ttf",
+      "nota": "La letra de píxeles del sitio: la de la marquesina y las medallas.",
+      "web": "assets/tipografias/basura-pixel/BasuraPixel-Regular.woff2",
+      "descarga": "assets/tipografias/basura-pixel/BasuraPixel.zip",
+      "faltan": "",
+      "peso": 6
+    },
+    {
+      "nombre": "Bebida Mágica",
+      "autor": "Ignacio \"Noctan\" Herrera",
+      "archivo": "assets/tipografias/bebida-magica/BebidaMagica-Regular.otf",
+      "nota": "",
+      "web": "assets/tipografias/bebida-magica/BebidaMagica-Regular.woff2",
+      "descarga": "assets/tipografias/bebida-magica/BebidaMagica.zip",
+      "faltan": "abcdefghijklmnopqrstuvwxyzÜÑáéíóúüñ0123456789;:¡¿'\"()-–—/&@#%*+=«»…",
+      "peso": 29
+    }
+  ]
 }

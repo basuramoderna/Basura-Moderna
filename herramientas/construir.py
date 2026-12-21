@@ -13,6 +13,7 @@ Pasos:
   compartir    fichas con dirección propia (tocatas/BMT001/…, BMA001/…)      compartir.py
                y las páginas viejas de t/, que mandan a la nueva
   calendario   cartelera.ics para suscribirse                               calendario.py
+  tipografias  versión web, licencia OFL y .zip de cada tipografía de Laucha  tipografias.py
 """
 import sys
 
@@ -21,6 +22,7 @@ import codigos
 import compartir
 import imagenes
 import paginas
+import tipografias
 
 
 def main():
@@ -30,6 +32,7 @@ def main():
     codigos.generar()
     compartir.generar()
     calendario.generar()
+    tipografias.generar()
 
 
 if __name__ == "__main__":

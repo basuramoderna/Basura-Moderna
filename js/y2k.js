@@ -75,7 +75,7 @@
   const CURSORES = [
     ["basura", "Rolinga", "Ya llegó la vieja"],
     ["fosforo", "Computín", "%appdata%"],
-    ["plata", "Plata quemada", "%appdata%"],
+    ["plata", "Polnareff", "Carruaje plateado"],
     ["plaga", "Plaga", "La rata es un cursor"],
     ["tinta", "Amador", "A buen entendedor, pocas palabras"],
     ["rosita", "Rosita", "Todo va a estar bien"]
@@ -185,10 +185,10 @@
     ["Archivo de tocatas", "Tocatas", "tocatas/#archivo"],
     ["Artistas", "Tocatas", "tocatas/#artistas"],
     ["Editorial Laucha", "Editorial", "editorial"],
-    ["Lo más nuevo", "Editorial", "editorial#ejemplo"],
+    ["Publicaciones", "Editorial", "editorial#publicaciones"],
     ["Habla Basura", "Editorial", "editorial#habla-basura"],
-    ["Muestrario virtual", "Editorial", "editorial#muestrario"],
     ["Haz tu fanzine", "Editorial", "editorial#haz-tu-fanzine"],
+    ["Tipografías", "Editorial", "editorial#tipografias"],
     ["Warén FM", "Radio", "radio"],
     ["Frecuencia modulada", "Radio", "radio#reproductor"],
     ["Warén XM", "Radio", "radio#waren-xm"],
