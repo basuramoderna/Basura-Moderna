@@ -159,9 +159,10 @@
     color: #fff;
     min-width: 7ch;
   }
+  /* 11.4: la alerta va abajo a la derecha y el BM-SCAN abajo a la izquierda */
   .hud-alerta {
     position: absolute;
-    left: 14px;
+    right: 14px;
     bottom: 14px;
     display: flex;
     align-items: center;
@@ -191,7 +192,7 @@
   }
   .hud-radar {
     position: absolute;
-    right: 14px;
+    left: 14px;
     bottom: 14px;
     width: 168px;
     border: 2px solid var(--acido);
@@ -368,6 +369,15 @@
       width: 300px;
       font-size: 9px;
       padding: 3px 0 2px;
+    }
+  }
+}
+
+/* 11.4: con el BM-SCAN abajo a la izquierda, en el inicio el logo deja aire abajo para no taparse */
+@layer sitio {
+  @media (min-width: 1001px) {
+    .portada .portada-grid {
+      padding-bottom: clamp(96px, 9vw, 150px);
     }
   }
 }

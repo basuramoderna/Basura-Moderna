@@ -1056,7 +1056,7 @@ content:
           min: 1
           max: 5
       - name: marquesina
-        label: Frases de la cinta que corre bajo los banners (una por casilla)
+        label: Frases que corren en la cajita ácida de los banners (una por casilla)
         description: En el inicio se suma sola la próxima tocata. Escribe ~~así~~ para que una palabra salga tachada.
         type: string
         list: true
