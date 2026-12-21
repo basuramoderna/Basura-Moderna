@@ -236,9 +236,6 @@
     letter-spacing: .01em;
     text-shadow: 1px 1px 0 var(--rojo-oscuro), 0 0 6px rgba(255, 255, 255, .5);
   }
-  :root[data-paleta="calico"] .ventana-barra span::before {
-    content: "♡ ";
-  }
   :root[data-paleta="calico"] .ventana-barra::after {
     inset: 2px 14px 58% 14px;
     border-radius: 12px 12px 30px 30px / 12px 12px 10px 10px;
@@ -613,5 +610,300 @@
     border-radius: 0;
     border-color: #b4f01a;
     background: #050805;
+  }
+
+  /* ==========================================================================
+     Estilos agudizados (11.1): además de las ventanas, cada estilo viste los botones del sistema,
+     la franja de navegación, sus botones y la barra de anclas, para que se note su idea en todo.
+     Solo colores, bordes, fondos y letras: los tamaños son los de siempre (también en celular).
+     ========================================================================== */
+
+  /* ---- Noctan: Windows XP (Luna) en rojo ---- */
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .franja-localidades {
+    background: linear-gradient(var(--rojo-brillo) 0%, var(--rojo-claro) 6%, var(--rojo-medio) 45%, var(--rojo-profundo) 92%, var(--rojo-oscuro) 100%);
+    box-shadow: inset 0 1px 0 var(--rojo-luz), 0 2px 0 rgba(0, 0, 0, .35);
+  }
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) :is(.boton-sistema, .barra-anclas-botones a) {
+    border: 1px solid var(--rojo-sombra);
+    border-radius: 4px;
+    background: linear-gradient(#ffffff, #f6f3ea 55%, #e6dfca);
+    color: #1d0c0a;
+    font-family: Tahoma, "Trebuchet MS", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .08), 2px 2px 0 rgba(0, 0, 0, .35);
+  }
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) :is(.boton-sistema, .barra-anclas-botones a):is(:hover, :focus-visible) {
+    background: linear-gradient(#ffffff, #fbf6ee 55%, #efe6d2);
+    box-shadow: inset 0 0 0 2px #ffb347, inset 0 -2px 0 #f28c28, 2px 2px 0 rgba(0, 0, 0, .35);
+  }
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .barra-anclas-botones a.aqui {
+    background: linear-gradient(var(--rojo-claro), var(--rojo-medio) 55%, var(--rojo-profundo));
+    color: #fff;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
+  }
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .boton-sistema[aria-pressed="true"] {
+    color: #1e7d1e;
+  }
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .boton-sistema[aria-pressed="false"] {
+    color: #8a857a;
+  }
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .con-buscador .localidades a {
+    border-color: var(--rojo-sombra);
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .con-buscador .localidades a[aria-current] {
+    border-radius: 5px;
+    background: linear-gradient(var(--rojo-oscuro), var(--rojo-profundo) 30%, var(--rojo-medio));
+    color: #fff;
+    box-shadow: inset 1px 2px 3px rgba(0, 0, 0, .55);
+  }
+
+  /* ---- Frutiger: aero de los 2000, todo vidrio, brillo y burbujas ---- */
+  :root[data-paleta="aero"] .ventana {
+    border-radius: 18px;
+    padding: 0 8px 8px;
+    background:
+      radial-gradient(circle at 12% 88%, rgba(255, 255, 255, .55) 0 5px, transparent 6px),
+      radial-gradient(circle at 8% 70%, rgba(255, 255, 255, .35) 0 3px, transparent 4px),
+      radial-gradient(circle at 94% 82%, rgba(255, 255, 255, .45) 0 7px, transparent 8px),
+      radial-gradient(circle at 88% 60%, rgba(255, 255, 255, .3) 0 4px, transparent 5px),
+      linear-gradient(rgba(190, 240, 255, .5), rgba(40, 170, 240, .38));
+    -webkit-backdrop-filter: blur(14px) saturate(1.8);
+    backdrop-filter: blur(14px) saturate(1.8);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), inset 0 12px 24px rgba(255, 255, 255, .25), 0 0 0 1px rgba(0, 60, 120, .6), 0 12px 36px rgba(0, 160, 255, .45);
+  }
+  :root[data-paleta="aero"] .ventana-barra {
+    margin: 0 -8px;
+    border-radius: 18px 18px 0 0;
+    background:
+      radial-gradient(circle at 78% 30%, rgba(255, 255, 255, .9) 0 3px, transparent 4px),
+      radial-gradient(circle at 84% 62%, rgba(255, 255, 255, .7) 0 2px, transparent 3px),
+      radial-gradient(circle at 90% 38%, rgba(255, 255, 255, .8) 0 4px, transparent 5px),
+      linear-gradient(rgba(245, 253, 255, .95), rgba(170, 228, 255, .8) 48%, rgba(70, 190, 250, .75) 52%, rgba(120, 220, 255, .8));
+    font: 700 16px/1.2 "Segoe UI", "Trebuchet MS", Tahoma, sans-serif;
+    letter-spacing: .01em;
+  }
+  :root[data-paleta="aero"] .ventana-cuerpo {
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px rgba(0, 60, 120, .4);
+  }
+  :root[data-paleta="aero"] .ventana.minimizada .ventana-barra {
+    border-radius: 18px;
+  }
+  :root[data-paleta="aero"] .ventana-minimizar {
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+  }
+  :root[data-paleta="aero"] .franja-localidades {
+    background:
+      linear-gradient(rgba(255, 255, 255, .75), rgba(255, 255, 255, .15) 49%, rgba(0, 0, 0, 0) 51%),
+      linear-gradient(90deg, #36b7ff, #7fe0ff 50%, #36b7ff);
+    box-shadow: inset 0 1px 0 #fff, 0 3px 12px rgba(0, 140, 255, .45);
+  }
+  :root[data-paleta="aero"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a) {
+    border: 1px solid #1a7fc2;
+    border-radius: 999px;
+    background: linear-gradient(#f2fdff 0%, #b5ecff 48%, #48bdf5 52%, #9be8ff 100%);
+    color: #042a4f;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+    box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(0, 130, 230, .45);
+  }
+  :root[data-paleta="aero"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a):is(:hover, :focus-visible) {
+    background: linear-gradient(#ffffff 0%, #d4f6ff 48%, #6fd6ff 52%, #c6f3ff 100%);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 2px rgba(255, 255, 255, .7), 0 0 14px rgba(0, 190, 255, .75);
+  }
+  :root[data-paleta="aero"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: linear-gradient(#d9f7ff 0%, #5cc8ff 48%, #0d8fe0 52%, #3fb2f2 100%);
+    color: #fff;
+    text-shadow: 0 1px 2px #03396b;
+  }
+
+  /* ---- Consola: terminal de comandos ---- */
+  :root[data-paleta="mate"] .ventana {
+    background: #0c0c0c;
+    box-shadow: 0 0 0 1px #c0c0c0, 0 18px 40px rgba(0, 0, 0, .55);
+  }
+  :root[data-paleta="mate"] .ventana-barra {
+    border-bottom: 1px solid #c0c0c0;
+    background: #0c0c0c;
+    color: #c0c0c0;
+    font: 400 15px/1.2 var(--mono);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  :root[data-paleta="mate"] .ventana-barra span::before {
+    content: "C:\\BM> ";
+    color: #8a8a8a;
+  }
+  :root[data-paleta="mate"] .ventana-barra span::after {
+    content: "_";
+    animation: consola-cursor 1s steps(1) infinite;
+  }
+  @keyframes consola-cursor {
+    50% { opacity: 0; }
+  }
+  :root[data-paleta="mate"] .ventana-cuerpo {
+    background: #0c0c0c;
+    font-family: var(--mono);
+  }
+  :root[data-paleta="mate"] .franja-localidades {
+    border-block-color: #c0c0c0;
+    background: #0c0c0c;
+    box-shadow: none;
+  }
+  :root[data-paleta="mate"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a) {
+    border: 1px solid #c0c0c0;
+    border-radius: 0;
+    background: #0c0c0c;
+    color: #c0c0c0;
+    font-family: var(--mono);
+    text-shadow: none;
+    text-transform: none;
+    box-shadow: none;
+  }
+  :root[data-paleta="mate"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a):is(:hover, :focus-visible),
+  :root[data-paleta="mate"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: #c0c0c0;
+    color: #0c0c0c;
+  }
+  :root[data-paleta="mate"] .con-buscador .localidades a .nav-icon {
+    filter: grayscale(1) brightness(1.6);
+  }
+
+  /* ---- Ventanas: Windows de antaño, gris con relieve ---- */
+  :root[data-paleta="w2k"] .ventana-barra {
+    font: 700 14px/1.2 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    letter-spacing: 0;
+  }
+  :root[data-paleta="w2k"] .franja-localidades {
+    border-block: 0;
+    background: #d4d0c8;
+    color: #000;
+    box-shadow: inset 0 1px 0 #fff, inset 0 2px 0 #dfdfdf, inset 0 -1px 0 #404040, inset 0 -2px 0 #808080;
+  }
+  :root[data-paleta="w2k"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a) {
+    border: 0;
+    border-radius: 0;
+    background: #d4d0c8;
+    color: #000;
+    font: 400 13px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    letter-spacing: 0;
+    text-shadow: none;
+    text-transform: none;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, inset 2px 2px 0 #dfdfdf, inset -2px -2px 0 #808080;
+  }
+  :root[data-paleta="w2k"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a):is(:hover, :focus-visible) {
+    background: #d4d0c8;
+    outline: 1px dotted #000;
+    outline-offset: -5px;
+  }
+  :root[data-paleta="w2k"] :is(.boton-sistema:active, .barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: repeating-conic-gradient(#d4d0c8 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+    color: #000;
+    transform: none;
+    box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #fff, inset 2px 2px 0 #808080, inset -2px -2px 0 #dfdfdf;
+  }
+  :root[data-paleta="w2k"] .boton-sistema[aria-pressed="true"] {
+    color: #000080;
+  }
+  :root[data-paleta="w2k"] .boton-sistema[aria-pressed="false"] {
+    color: #808080;
+    text-shadow: 1px 1px 0 #fff;
+  }
+
+  /* ---- Calico: rosado girly, sakura japonés ---- */
+  :root[data-paleta="calico"] .ventana {
+    background:
+      radial-gradient(ellipse 4px 2.6px at 20% 30%, #fff 0 70%, transparent 72%) 0 0 / 46px 46px,
+      radial-gradient(ellipse 3px 2px at 70% 70%, #ffe3ef 0 70%, transparent 72%) 0 0 / 46px 46px,
+      repeating-linear-gradient(135deg, #ffc2df 0 6px, #ffb0d4 6px 12px);
+  }
+  :root[data-paleta="calico"] .ventana-barra span::before {
+    content: "❀ ";
+  }
+  :root[data-paleta="calico"] .ventana-barra span::after {
+    content: " ♡";
+    color: #ffe0f0;
+  }
+  :root[data-paleta="calico"] .ventana-cuerpo {
+    outline: 1px dashed rgba(255, 255, 255, .8);
+    outline-offset: -5px;
+  }
+  :root[data-paleta="calico"] .franja-localidades {
+    background:
+      radial-gradient(ellipse 4px 2.6px at 30% 40%, rgba(255, 255, 255, .9) 0 70%, transparent 72%) 0 0 / 38px 30px,
+      radial-gradient(ellipse 3px 2px at 75% 70%, rgba(255, 228, 240, .9) 0 70%, transparent 72%) 0 0 / 38px 30px,
+      linear-gradient(#ffd3e8, #ff8cc4 50%, #f0509b);
+    box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(90, 10, 51, .35);
+  }
+  :root[data-paleta="calico"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a) {
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: linear-gradient(#ffe6f2, #ffb7d9 55%, #ff8cc4);
+    color: #7a0f45;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
+    box-shadow: 0 0 0 1px #d2307f, 2px 3px 0 rgba(90, 10, 51, .35);
+  }
+  :root[data-paleta="calico"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a):is(:hover, :focus-visible),
+  :root[data-paleta="calico"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: linear-gradient(#ffb0d6, #f0509b 60%, #d2307f);
+    color: #fff;
+    text-shadow: 1px 1px 0 #9c1458;
+  }
+  :root[data-paleta="calico"] .con-buscador .localidades a {
+    border-radius: 18px;
+  }
+
+  /* ---- Reactor: ácido, verde, contrastado y digital ---- */
+  :root[data-paleta="acido"] .ventana {
+    box-shadow: inset 0 0 0 2px #b4f01a, inset 0 0 0 4px #050805, inset 0 0 0 5px #5f9400, 0 0 24px rgba(180, 240, 26, .45), 6px 6px 0 #000;
+  }
+  :root[data-paleta="acido"] .ventana-barra {
+    font: 400 16px/1.2 var(--letra-sistema);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: repeating-linear-gradient(90deg, #b4f01a 0 22px, #c8ff3a 22px 24px);
+  }
+  :root[data-paleta="acido"] .ventana-cuerpo {
+    background:
+      repeating-linear-gradient(rgba(180, 240, 26, .06) 0 1px, transparent 1px 3px),
+      linear-gradient(rgba(180, 240, 26, .05) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(180, 240, 26, .05) 1px, transparent 1px) 0 0 / 24px 24px,
+      #050805;
+  }
+  :root[data-paleta="acido"] .franja-localidades {
+    border-block: 2px solid #b4f01a;
+    background:
+      linear-gradient(rgba(180, 240, 26, .12) 1px, transparent 1px) 0 0 / 100% 4px,
+      #050805;
+    color: #b4f01a;
+    box-shadow: 0 0 18px rgba(180, 240, 26, .35);
+  }
+  :root[data-paleta="acido"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a) {
+    border: 2px solid #b4f01a;
+    border-radius: 0;
+    background: #050805;
+    color: #b4f01a;
+    text-shadow: 0 0 6px rgba(180, 240, 26, .8);
+    box-shadow: 3px 3px 0 #5f9400;
+  }
+  :root[data-paleta="acido"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a):is(:hover, :focus-visible),
+  :root[data-paleta="acido"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: #b4f01a;
+    color: #050805;
+    text-shadow: none;
+    box-shadow: 0 0 16px rgba(180, 240, 26, .8), 3px 3px 0 #5f9400;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-paleta="mate"] .ventana-barra span::after {
+      animation: none;
+    }
+  }
+  :root.quieto[data-paleta="mate"] .ventana-barra span::after {
+    animation: none;
   }
 }

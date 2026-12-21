@@ -910,7 +910,7 @@ function semilla(texto) {
 function iniciarCodec(codec, datos = {}) {
   const caja = document.getElementById("codec-cabina");
   if (!caja) return;
-  const nombreDJ = codec.nombre || "DJ Toloza Homo Chan";
+  const nombreDJ = codec.nombre || "DJ Toloza";
   const lista = (clave, porDefecto) => {
     const frases = (codec[clave] || []).filter(Boolean);
     return frases.length ? frases : porDefecto;
@@ -1055,7 +1055,7 @@ function iniciarCodec(codec, datos = {}) {
     mostrar();
     (seguir.hidden ? colgar : seguir).focus({ preventScroll: true });
   }
-  // Arriba del texto siempre: DJ TOLOZA HOMO CHAN · AL AIRE (el «· AL AIRE» parpadea).
+  // Arriba del texto siempre: DJ TOLOZA · AL AIRE (el «· AL AIRE» parpadea).
   function rotularCabeza() {
     cabeza.replaceChildren(nombreDJ.toUpperCase(), nodo("span", "codec-aire", " · AL AIRE"));
   }
@@ -1089,7 +1089,7 @@ function iniciarCodec(codec, datos = {}) {
   });
   colgar.addEventListener("click", () => cortar());
   llamar.addEventListener("click", () => {
-    document.dispatchEvent(new CustomEvent("bm:llamada"));  // logros DJ T.H.C, OYENTE FRECUENTE y SPAM
+    document.dispatchEvent(new CustomEvent("bm:llamada"));  // logros DJ TOLOZA, OYENTE FRECUENTE y SPAM
     ponerTu("conectando");
     // Saludo mientras conecta; con la frase de conversación ya aparece quien llama y los temas.
     abrir([una("saludos", ["¡LLEGÓ UNA LLAMADA A LA CABINA!!!"]), una("conversacion", ["¿CÓMO TE PODEMOS AYUDAR, QUERIDO AUDITOR?"])], "66.6", null, linea => {

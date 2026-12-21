@@ -659,7 +659,7 @@ content:
             label: Crédito (opcional)
             type: string
       - name: codec
-        label: La cabina (DJ T.H.C)
+        label: La cabina (DJ TOLOZA)
         description: "Una frase por casilla. El DJ elige una al azar de cada lista. Se puede escribir [[entre corchetes]], como en el resto del sitio."
         type: object
         fields:

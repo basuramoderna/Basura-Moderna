@@ -621,7 +621,7 @@
     mancha: { r: 4, vida: 4, vel: 0, quieto: true }
   };
   const JEFES = {
-    bolsamadre: "BOLSA MADRE", itamovil: "ITAMÓVIL", reyrata: "REY RATA", lardih: "LARDIH", buho: "BÚHO PARLANTE", djthc: "DJ T.H.C",
+    bolsamadre: "BOLSA MADRE", itamovil: "ITAMÓVIL", reyrata: "REY RATA", lardih: "LARDIH", buho: "BÚHO PARLANTE", djthc: "DJ TOLOZA",
     gaviotaplata: "GAVIOTA DE PLATA", supertoner: "SUPER TONER", hada: "HADA FANTASMA", portero: "EL PORTERO", micro: "LA 517", humedad: "LA MANCHA DE HUMEDAD"
   };
   // Jefes que no se pueden duplicar (élite gris): son de varias piezas
