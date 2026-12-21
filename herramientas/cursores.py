@@ -6,7 +6,7 @@ Todos tienen los 8 cursores: normal, enlace, texto, espera, prohibido, lupa +, l
 
   basura   Rolinga             guante que apunta con nudillos suaves, mano rockera en los enlaces
   fosforo  Computín            monitor de fósforo verde: flecha de alambre, corchetes de selección, giro
-  plata    Plata quemada       cromo de PS2: flecha facetada, destello de cuatro puntas, CD de espera
+  plata    Polnareff           cromo de PS2: flecha facetada, destello de cuatro puntas, CD de espera
   plaga    Plaga               la rata: flecha con cola, su cara en los enlaces, queso de espera
   tinta    Amador              flash de tatuaje: daga, corazón, calavera, aguja (antes «Tinta y aguja»)
   rosita   Rosita              vaporwave floral (11.1): flecha rosa pálido a celeste, una flor en los enlaces,
@@ -450,7 +450,7 @@ def lupa_alambre(signo):
 
 
 # ======================================================================
-# 3. Plata quemada: cromo de PS2
+# 3. Polnareff (antes Plata quemada): cromo de PS2
 # ======================================================================
 def plata_flecha():
     """Flecha de cromo partida en dos caras: clara a un lado del eje, oscura al otro."""
@@ -645,7 +645,7 @@ JUEGOS = {
         "proyectada": 0,
     },
     "plata": {
-        "nombre": "Plata quemada",
+        "nombre": "Polnareff",
         "dibujos": {"flecha": plata_flecha(), "mano": destello(), "texto": ibeam(), "espera": disco(),
                     "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
                     "mira": mira("o", "w", 4), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},

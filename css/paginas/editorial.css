@@ -238,9 +238,6 @@
     line-height: 1.6;
     margin: 0 0 1rem;
   }
-  #fanzine-ejemplo {
-    margin-top: 1.4rem;
-  }
   .folio.cubierta.contraportada {
     transform: rotate(2.5deg);
     justify-content: center;
@@ -436,5 +433,237 @@
   .taller-modo,
   .sello-info {
     font-size: .8125rem !important;
+  }
+}
+
+/* ---- Publicaciones y Tipografías (11.3) ---- */
+@layer sitio {
+  /* Un fanzine a la vez: lector arriba, información abajo, flechas a los lados */
+  .estante-publicaciones {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(10px, 2.5vw, 28px);
+    margin-top: 1.4rem;
+  }
+  .estante-publicaciones.una-sola {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .escenario-publicacion {
+    min-width: 0;
+  }
+  .estante-publicaciones .publicacion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .estante-publicaciones .publicacion-info {
+    max-width: 68ch;
+    margin: 0 auto;
+    text-align: center;
+    border-top: 1px solid var(--borde);
+  }
+  .flecha-publicacion {
+    display: grid;
+    place-items: center;
+    width: clamp(46px, 6vw, 72px);
+    aspect-ratio: 1;
+    border: 2px solid var(--hueso);
+    background: var(--tinta-fotocopia);
+    color: var(--hueso);
+    font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
+    box-shadow: 4px 4px 0 var(--rojo);
+    cursor: var(--cursor-mano);
+    transition: transform .08s, box-shadow .08s, background .08s;
+  }
+  .flecha-publicacion:is(:hover, :focus-visible) {
+    background: var(--rojo);
+    color: var(--tinta-fotocopia);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--hueso);
+  }
+  .flecha-publicacion:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--hueso);
+  }
+  .cuenta-publicaciones {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--ceniza);
+    font: var(--cuerpo-chico)/1 var(--letra-pixel);
+    letter-spacing: .1em;
+    text-align: center;
+  }
+  @media (max-width: 760px) {
+    /* En el celular las flechas van abajo, a los lados del contador */
+    .estante-publicaciones {
+      grid-template-columns: auto 1fr auto;
+    }
+    .escenario-publicacion {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    .flecha-anterior,
+    .flecha-siguiente,
+    .cuenta-publicaciones {
+      grid-row: 2;
+    }
+    .flecha-anterior {
+      grid-column: 1;
+    }
+    .cuenta-publicaciones {
+      grid-column: 2;
+    }
+    .flecha-siguiente {
+      grid-column: 3;
+    }
+  }
+
+  /* Tipografías: una caja de papel por fuente; la descarga a la izquierda */
+  .ventana-tipografias .ventana-cuerpo {
+    padding: clamp(16px, 2.4vw, 26px);
+  }
+  .tipos-intro {
+    max-width: 78ch;
+    margin: 0 0 1.2rem;
+    line-height: 1.6;
+  }
+  .probar-tipos {
+    display: grid;
+    gap: 6px;
+    margin: 0 0 1.4rem;
+  }
+  .probar-tipos span {
+    color: var(--acido);
+    font: var(--cuerpo-mini)/1 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .probar-tipos input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 2px solid var(--hueso);
+    background: var(--tinta-fotocopia);
+    color: var(--hueso);
+    font: var(--cuerpo-base)/1.2 var(--mono);
+    box-shadow: inset 3px 3px 0 rgba(255, 255, 255, .08);
+  }
+  .probar-tipos input:focus-visible {
+    outline: 3px solid var(--acido);
+    outline-offset: 2px;
+  }
+  .lista-tipografias {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .caja-tipografia {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    background: linear-gradient(rgba(241, 240, 233, .95), rgba(241, 240, 233, .95)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
+    color: var(--tinta-fotocopia);
+    box-shadow: 5px 5px 0 var(--rojo);
+  }
+  .caja-tipografia:nth-child(2n) {
+    box-shadow: 5px 5px 0 var(--acido);
+  }
+  .descargar-tipo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px 8px;
+    border-right: 3px dashed rgba(21, 20, 19, .4);
+    background: var(--tinta-fotocopia);
+    color: var(--hueso);
+    font: 700 var(--cuerpo-mini)/1.1 var(--mono);
+    letter-spacing: .06em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background .08s, color .08s;
+  }
+  .descargar-tipo small {
+    color: var(--ceniza);
+    font: inherit;
+    font-size: .85em;
+  }
+  .flecha-descarga {
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .descargar-tipo:is(:hover, :focus-visible) {
+    background: var(--rojo);
+    color: var(--tinta-fotocopia);
+  }
+  .descargar-tipo:is(:hover, :focus-visible) small {
+    color: var(--tinta-fotocopia);
+  }
+  .descargar-tipo:is(:hover, :focus-visible) .flecha-descarga {
+    animation: bajar-tipo .6s steps(3) infinite;
+  }
+  @keyframes bajar-tipo {
+    50% { transform: translateY(4px); }
+  }
+  .cuerpo-tipografia {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    padding: clamp(16px, 2.6vw, 28px);
+  }
+  .muestra-tipo {
+    margin: 0;
+    font-size: clamp(2.2rem, 5.6vw, 4.4rem);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    font-feature-settings: "calt" 1;
+  }
+  .muestra-tipo.solo-mayusculas {
+    text-transform: uppercase;
+  }
+  .pie-tipografia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0;
+    font: var(--cuerpo-mini)/1.4 var(--mono);
+  }
+  .pie-tipografia a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+  }
+  .licencia-tipo,
+  .en-obra-tipo {
+    padding: 2px 7px;
+    border: 1px solid currentColor;
+    letter-spacing: .06em;
+  }
+  .en-obra-tipo {
+    border-color: var(--tinta-fotocopia);
+    background: var(--amarillo);
+    cursor: help;
+  }
+  .nota-tipografia {
+    max-width: 70ch;
+    margin: 0;
+    color: #3d3b36;
+    font: var(--cuerpo-chico)/1.5 var(--letra-texto);
+  }
+  @media (max-width: 520px) {
+    .caja-tipografia {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .descargar-tipo {
+      flex-direction: row;
+      order: 2;
+      border-top: 3px dashed rgba(21, 20, 19, .4);
+      border-right: 0;
+    }
+    .flecha-descarga {
+      font-size: 1.4rem;
+    }
   }
 }

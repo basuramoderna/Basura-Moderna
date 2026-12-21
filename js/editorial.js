@@ -1,5 +1,6 @@
-// Editorial Laucha: sobre Laucha, fanzine de ejemplo, Habla Basura y (en js/fanzine.js) Haz tu fanzine.
-// El catálogo de publicaciones reales aparece cuando data/editorial.json tenga "mostrar": true.
+// Editorial Laucha (11.3): Publicaciones (un fanzine a la vez, con flechas), Habla Basura,
+// Haz tu fanzine (js/fanzine.js) y Tipografías. Las publicaciones reales aparecen cuando
+// data/editorial.json tenga "mostrar": true; mientras, rotan los fanzines de ejemplo.
 function montarPublicacion(obra) {
   const item = nodo("article", "publicacion");
   const lector = nodo("div", "lector");
@@ -122,16 +123,100 @@ function montarHablaBasura(habla) {
   }
 }
 
-window.datosListos.then(({ editorial }) => {
+// Publicaciones (11.3): el fanzine hojeable arriba, su información abajo y flechas a los lados
+// para pasar de una publicación a otra.
+function montarEstante(obras) {
+  const caja = document.getElementById("estante");
+  if (!caja || !obras.length) return;
+  const escenario = nodo("div", "escenario-publicacion");
+  escenario.setAttribute("aria-live", "polite");
+  let actual = 0;
+  const mostrar = indice => {
+    actual = (indice + obras.length) % obras.length;
+    escenario.replaceChildren(montarPublicacion(obras[actual]));
+    cuenta.textContent = (actual + 1) + " / " + obras.length;
+  };
+  const flecha = (paso, texto, simbolo) => {
+    const boton = nodo("button", "flecha-publicacion flecha-" + (paso < 0 ? "anterior" : "siguiente"));
+    boton.type = "button";
+    boton.setAttribute("aria-label", texto);
+    boton.innerHTML = '<span aria-hidden="true">' + simbolo + "</span>";
+    boton.addEventListener("click", () => mostrar(actual + paso));
+    return boton;
+  };
+  const cuenta = nodo("p", "cuenta-publicaciones");
+  if (obras.length > 1) caja.append(flecha(-1, "Publicación anterior", "◀"), escenario, flecha(1, "Publicación siguiente", "▶"), cuenta);
+  else caja.append(escenario);
+  caja.classList.toggle("una-sola", obras.length < 2);
+  mostrar(0);
+}
+
+// Tipografías (11.3): una caja por fuente, con su nombre escrito en ella y el botón de descarga a la
+// izquierda. Lo que se escribe en la barra de arriba reemplaza los nombres. Cada fuente se carga
+// recién cuando la sección está por verse.
+function montarTipografias(tipos, buscarArtista) {
+  const lista = document.getElementById("lista-tipografias");
+  const entrada = document.getElementById("probar-texto");
+  if (!lista) return;
+  const listos = (tipos || []).filter(t => t && t.nombre && t.web && t.descarga);
+  const muestras = [];
+  listos.forEach((tipo, i) => {
+    const familia = "Laucha Tipo " + (i + 1);
+    const item = nodo("li", "caja-tipografia");
+    const bajar = enlace("", ruta(tipo.descarga), "descargar-tipo");
+    bajar.download = "";
+    bajar.setAttribute("aria-label", "Descargar " + tipo.nombre + " (.zip" + (tipo.peso ? ", " + tipo.peso + " KB" : "") + ")");
+    bajar.innerHTML = '<span class="flecha-descarga" aria-hidden="true">⬇</span>';
+    bajar.append(nodo("span", "", "Descargar"), nodo("small", "", "ZIP" + (tipo.peso ? " · " + tipo.peso + " KB" : "")));
+    const cuerpo = nodo("div", "cuerpo-tipografia");
+    const muestra = nodo("p", "muestra-tipo", tipo.nombre);
+    muestra.style.fontFamily = `"${familia}", var(--letra-texto)`;
+    // Si le faltan las minúsculas, la muestra se escribe en mayúsculas
+    if (/[a-z]/.test(tipo.faltan || "")) muestra.classList.add("solo-mayusculas");
+    muestras.push({ muestra, tipo, familia });
+    const pie = nodo("p", "pie-tipografia");
+    const autor = tipo.autor ? buscarArtista(tipo.autor) : null;
+    pie.append(tipo.nombre + " · por ");
+    pie.append(autor ? enlace(tipo.autor, fichaArtistaURL(autor.id)) : (tipo.autor || "Basura Moderna"));
+    pie.append(nodo("span", "licencia-tipo", "OFL 1.1"));
+    if (tipo.faltan) {
+      const obra = nodo("span", "en-obra-tipo", "EN OBRA");
+      obra.title = "Todavía le faltan: " + [...tipo.faltan].join(" ");
+      pie.append(obra);
+    }
+    cuerpo.append(muestra, pie);
+    if (tipo.nota) cuerpo.append(nodo("p", "nota-tipografia", tipo.nota));
+    item.append(bajar, cuerpo);
+    lista.append(item);
+  });
+  entrada?.addEventListener("input", () => {
+    const texto = entrada.value.trim();
+    for (const { muestra, tipo } of muestras) muestra.textContent = texto || tipo.nombre;
+  });
+  let cargadas = false;
+  const cargar = () => {
+    if (cargadas) return;
+    cargadas = true;
+    for (const { tipo, familia } of muestras) {
+      new FontFace(familia, `url("${new URL(ruta(tipo.web), document.baseURI).href}")`).load()
+        .then(f => document.fonts.add(f)).catch(() => {});
+    }
+  };
+  if ("IntersectionObserver" in window) {
+    const ojo = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { cargar(); ojo.disconnect(); } }, { rootMargin: "600px" });
+    ojo.observe(lista);
+  } else cargar();
+}
+
+window.datosListos.then(({ editorial, artistaPorNombre }) => {
   montarSobre(editorial.sobre);
-  const muestra = document.getElementById("fanzine-ejemplo");
-  if (muestra && editorial.ejemplo) muestra.append(montarPublicacion(editorial.ejemplo));
+  const reales = editorial.mostrar && editorial.publicaciones?.length ? editorial.publicaciones : [];
+  montarEstante(reales.length ? reales : (editorial.ejemplos || []));
   montarHablaBasura(editorial.hablaBasura);
-  // Muestrario virtual (7.4): fanzines y libros. Mientras no haya publicaciones reales
-  // (data/editorial.json → "mostrar": true y "publicaciones"), se ve el fanzine de ejemplo.
-  const estante = document.getElementById("publicaciones");
-  if (estante) {
-    const obras = editorial.mostrar && editorial.publicaciones?.length ? editorial.publicaciones : (editorial.ejemplo ? [editorial.ejemplo] : []);
-    obras.forEach(obra => estante.append(montarPublicacion(obra)));
+  montarTipografias(editorial.tipografias, artistaPorNombre || (() => null));
+  // Anclas de antes de la 11.3: «Lo más nuevo» y «Muestrario virtual» ahora son Publicaciones
+  if (/^#(ejemplo|muestrario)$/.test(location.hash)) {
+    history.replaceState(null, "", "#publicaciones");
+    document.getElementById("publicaciones")?.scrollIntoView();
   }
 });

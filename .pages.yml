@@ -33,6 +33,12 @@ media:
     output: assets/videos
     extensions: [mp4, webm]
     rename: safe
+  - name: tipografias
+    label: Tipografías
+    input: assets/tipografias
+    output: assets/tipografias
+    extensions: [otf, ttf]
+    rename: safe
   - name: audio
     label: Audios (demos de Warén FM y voz del DJ)
     input: assets/audio
@@ -905,9 +911,13 @@ content:
                 label: Texto completo
                 description: Separa los párrafos con una línea en blanco.
                 type: text
-      - name: ejemplo
-        label: Fanzine de ejemplo (muestrario mientras no haya publicaciones reales)
+      - name: ejemplos
+        label: Fanzines de ejemplo (rotan en Publicaciones mientras no haya publicaciones reales)
         type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.titulo}"
         fields:
           - name: titulo
             label: Título
@@ -950,11 +960,11 @@ content:
                 label: Es la tapa de atrás (contraportada)
                 type: boolean
       - name: mostrar
-        label: Mostrar las publicaciones reales en el muestrario
-        description: Márcalo cuando haya al menos una publicación real abajo. Mientras esté desmarcado, el muestrario muestra el fanzine de ejemplo.
+        label: Mostrar las publicaciones reales en Publicaciones
+        description: Márcalo cuando haya al menos una publicación real abajo. Mientras esté desmarcado, Publicaciones rota entre los fanzines de ejemplo.
         type: boolean
       - name: publicaciones
-        label: Publicaciones reales (muestrario)
+        label: Publicaciones reales (se pasan con las flechas)
         type: object
         list:
           collapsible:
@@ -1005,6 +1015,29 @@ content:
             label: Video del ejemplar (opcional, para quien programa)
             description: Ruta de un MP4 propio dentro del sitio, por ejemplo assets/videos/fanzine.mp4.
             type: string
+      - name: tipografias
+        label: Tipografías para descargar
+        description: "Todas van bajo la licencia libre SIL Open Font License 1.1: subir una es aceptar esa licencia (pide permiso a quien la hizo). Al guardar, el sitio arma solo la versión web, el .zip con la licencia y revisa que tenga mayúsculas, minúsculas, Ñ, tildes, ¡¿, números y puntuación; si le falta algo, sale como EN OBRA."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.nombre}"
+        fields:
+          - name: nombre
+            label: Nombre de la tipografía
+            type: string
+          - name: autor
+            label: Quién la hizo (si tiene ficha de artista, se enlaza sola)
+            type: string
+          - name: archivo
+            label: Archivo de la fuente (.otf o .ttf)
+            type: file
+            options:
+              media: tipografias
+          - name: nota
+            label: Nota corta (opcional)
+            type: text
 
   # ------------------------------------------------------------------------
   # 6. AJUSTES: lo que se ve en todas las páginas

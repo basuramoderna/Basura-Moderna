@@ -1,8 +1,16 @@
-# BASURAMODERNA.CL VERSIÓN 11.2
+# BASURAMODERNA.CL VERSIÓN 11.3
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 11.3
+
+- **Editorial reordenada:** se fue el Muestrario virtual. Lo primero ahora es **Publicaciones** (antes «Lo más nuevo»): el fanzine hojeable arriba, su información abajo y flechas a los lados para pasar de una publicación a otra. Mientras no haya publicaciones reales («mostrar» en el panel), rotan tres fanzines de ejemplo armados con afiches del archivo (Papel de tocata, Noches de Valpo y Rata de archivo). Después vienen Habla Basura, Haz tu fanzine y Tipografías. Los enlaces viejos a #ejemplo y #muestrario llevan a #publicaciones.
+- **Tipografías:** una caja de papel por fuente, con su nombre escrito en ella y el botón de descarga (.zip) a la izquierda. La barra de arriba reemplaza los nombres por lo que se escriba. Cada fuente se carga recién cuando la sección está por verse. Todas van bajo la **SIL Open Font License 1.1**: subir una al panel es aceptarla. `herramientas/tipografias.py` (paso nuevo de la construcción) le escribe la licencia si no la trae, hace la versión web .woff2, arma el .zip (fuente, OFL.txt y LEEME.txt) y revisa que tenga mayúsculas, minúsculas, Ñ, tildes, ¡¿, números y puntuación; si le falta algo, la caja dice «EN OBRA». El flujo de GitHub ahora instala fonttools y brotli y guarda assets/tipografias y data/editorial.json.
+- **Rata Recorta:** tipografía nueva «inspirada en» los títulos recortados del sitio (que no cambian). Solo negro: cada carácter es un papel recortado y torcido, con la letra calada o la letra negra dentro de un marco. Cinco versiones por carácter que rotan solas al escribir (alternativas contextuales), con letras sacadas de cinco fuentes libres (Archivo Black, Playfair Display, DM Serif Display, Courier Prime y Alfa Slab One). La genera `herramientas/rata_recorta.py`.
+- **Basura Pixel** para descargar, ahora con puntos suspensivos (…). **Bebida Mágica**, de Ignacio "Noctan" Herrera, queda en obra: por ahora trae solo mayúsculas, tildes en mayúscula y . , ! ?
+- **Mouse:** Plata quemada pasa a llamarse **Polnareff** («Carruaje plateado»).
 
 ### Versión 11.2
 
