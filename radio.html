@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="11.4">
+<html lang="es-CL" data-version="11.5">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,16 +44,16 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=11.4">
+    <link rel="stylesheet" href="css/sitio.css?v=11.5">
     <!-- /comun -->
     <!-- comun:scripts radio -->
-    <script src="js/datos.js?v=11.4" defer></script>
-    <script src="js/comun.js?v=11.4" defer></script>
-    <script src="js/radio.js?v=11.4" defer></script>
-    <script src="js/y2k.js?v=11.4" defer></script>
-    <script src="js/ps2.js?v=11.4" defer></script>
-    <script src="js/logros.js?v=11.4" defer></script>
-    <script src="js/juegos.js?v=11.4" defer></script>
+    <script src="js/datos.js?v=11.5" defer></script>
+    <script src="js/comun.js?v=11.5" defer></script>
+    <script src="js/radio.js?v=11.5" defer></script>
+    <script src="js/y2k.js?v=11.5" defer></script>
+    <script src="js/ps2.js?v=11.5" defer></script>
+    <script src="js/logros.js?v=11.5" defer></script>
+    <script src="js/juegos.js?v=11.5" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-radio">
@@ -98,33 +98,45 @@
     <!-- /comun -->
     <main id="principal">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <section class="ancho seccion" id="reproductor">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">FRECUENCIA MODULADA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana ventana-radio">
-          <div class="ventana-barra"><span>warénfm_666_leak_2032_real_fitmouserepack.wav</span></div>
+      <section class="ancho seccion" id="en-vivo" aria-labelledby="titulo-en-vivo">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-en-vivo">66.6 EN VIVO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="ventana ventana-en-vivo">
+          <div class="ventana-barra"><span>666_en_vivo.exe</span></div>
           <div class="ventana-cuerpo">
-            <div class="equipo" id="radio-equipo"></div>
-          </div>
-        </div>
-        <div class="ventana ventana-transmisiones">
-          <div class="ventana-barra"><span>transmisiones_oficiales.zip</span></div>
-          <div class="ventana-cuerpo">
-            <div class="transmisiones" id="transmisiones"></div>
+            <div class="en-vivo" id="en-vivo-radio"></div>
           </div>
         </div>
       </section>
-      <section class="ancho seccion" id="waren-xm">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">WARÉN XM</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="tele-contenedor" id="xm"></div>
+      <section class="ancho seccion" id="reproductor" aria-labelledby="titulo-fm">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-fm">FRECUENCIA MODULADA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="fm-compacta">
+          <div class="ventana ventana-radio">
+            <div class="ventana-barra"><span>warénfm_666_leak_2032_real_fitmouserepack.wav</span></div>
+            <div class="ventana-cuerpo">
+              <div class="equipo" id="radio-equipo"></div>
+            </div>
+          </div>
+          <div class="ventana ventana-transmisiones">
+            <div class="ventana-barra"><span>transmisiones_oficiales.zip</span></div>
+            <div class="ventana-cuerpo">
+              <div class="transmisiones" id="transmisiones"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="ancho seccion" id="videoteca-seccion" aria-labelledby="titulo-videoteca">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-videoteca">VIDEOTECA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="selector-tele" role="group" aria-label="Canal de la tele">
+          <button type="button" class="selector-tele-boton" data-tele="videoteca" aria-pressed="true"><i aria-hidden="true"></i>VIDEOTECA BM</button>
+          <button type="button" class="selector-tele-boton" data-tele="xm" aria-pressed="false"><i aria-hidden="true"></i>WARÉN XM</button>
+        </div>
+        <div class="tele-contenedor" id="videoteca"></div>
+        <div class="tele-contenedor" id="xm" hidden></div>
       </section>
       <section class="ancho seccion" id="rotacion">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">ROTACIÓN SEMANAL</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <div class="rotaciones" id="rotaciones"></div>
         <div class="archivo-semanal" id="archivo-semanal"></div>
-      </section>
-      <section class="ancho seccion" id="videoteca-seccion">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">VIDEOTECA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="tele-contenedor" id="videoteca"></div>
       </section>
       <section class="ancho seccion" id="codec" aria-labelledby="titulo-codec">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-codec">LA CABINA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>

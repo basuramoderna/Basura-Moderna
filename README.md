@@ -1,8 +1,15 @@
-# BASURAMODERNA.CL VERSIÓN 11.4
+# BASURAMODERNA.CL VERSIÓN 11.5
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 11.5
+
+- **Radio reordenada:** 66.6 EN VIVO, Frecuencia modulada, Videoteca, Rotación semanal y La cabina.
+- **66.6 EN VIVO** (sección nueva, primera): por ahora es el aviso de la radio de Warén FM las 24 horas, con el letrero ON AIR apagado y las cintas de «PRÓXIMAMENTE». La idea para cuando esté la programación: una lista de videos de YouTube con su duración y una hora de partida; cada navegador calcula qué tema toca y en qué segundo, así todos oyen lo mismo al mismo tiempo, sin servidor. YouTube exige que su reproductor se vea (al menos 200 × 200 px) y que nada lo tape, así que irá a la vista.
+- **Frecuencia modulada compacta:** a la izquierda la demo, con su pantalla y el medidor que se mueve al sonar, dentro de un reproductor como los de la rotación semanal sin el CD (teclas de casetera, barra de avance y VOL). A la derecha, transmisiones_oficiales.zip. Se fueron la descripción y los cortes del programa.
+- **Videoteca con selector:** dos teclas arriba de la tele. VIDEOTECA BM es la videoteca de siempre, y arriba de la guía ahora dice «VIDEOTECA BM PRESENTA:». WARÉN XM (antes una sección aparte) deja la tele rota en pura estática y al lado una guía de 18 canales escritos en 0 y 1, como Habla Basura, bajo las cintas de «PRÓXIMAMENTE». Al cambiar de tecla se corta el video que estuviera sonando. Los enlaces viejos a #waren-xm abren la Videoteca en WARÉN XM.
 
 ### Versión 11.4
 

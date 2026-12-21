@@ -190,6 +190,7 @@
     ["Haz tu fanzine", "Editorial", "editorial#haz-tu-fanzine"],
     ["Tipografías", "Editorial", "editorial#tipografias"],
     ["Warén FM", "Radio", "radio"],
+    ["66.6 En vivo", "Radio", "radio#en-vivo"],
     ["Frecuencia modulada", "Radio", "radio#reproductor"],
     ["Warén XM", "Radio", "radio#waren-xm"],
     ["Rotación semanal", "Radio", "radio#rotacion"],
@@ -441,7 +442,7 @@
   const CORTOS = {
     "QUÉ $%&! ES BASURA MODERNA": "QUÉ ES", "CONTÁCTANOS": "CONTACTO", "MAPA DEL CIRCUITO": "MAPA",
     "ARCHIVO DE TOCATAS": "ARCHIVO", "PUBLICACIONES": "PUBLICADO", "HABLA BASURA": "HABLA", "TIPOGRAFÍAS": "TIPOS",
-    "HAZ TU FANZINE": "FANZINE", "FRECUENCIA MODULADA": "FM", "LA CABINA": "CABINA", "ROTACIÓN SEMANAL": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
+    "HAZ TU FANZINE": "FANZINE", "66.6 EN VIVO": "EN VIVO", "FRECUENCIA MODULADA": "FM", "LA CABINA": "CABINA", "ROTACIÓN SEMANAL": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
   };
   function montarAnclas() {
     const cabecera = document.querySelector(".franja-localidades.con-buscador");

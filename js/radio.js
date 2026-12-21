@@ -1,5 +1,5 @@
-// Warén FM (waren-fm): el equipo con la demo, las transmisiones oficiales, la cabina del DJ
-// (codec), Warén XM con su canal de estática, Rotación semanal y la Videoteca.
+// Warén FM (radio): 66.6 EN VIVO, la Frecuencia modulada (la demo y las transmisiones oficiales), la
+// Videoteca (con Warén XM y su canal de estática como segunda tele), Rotación semanal y la cabina del DJ.
 // YouTube no se carga hasta que alguien aprieta play, y sus imágenes salen de la copia local
 // (assets/espejo/) cuando la construcción automática ya la hizo.
 function minutos(segundos) {
@@ -7,9 +7,33 @@ function minutos(segundos) {
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 
+// 66.6 EN VIVO (11.5): la radio de Warén FM las 24 horas. Por ahora es solo el aviso, clausurado.
+// La idea para cuando esté la programación: una lista de videos de YouTube con su duración y una hora
+// de partida; cada navegador calcula qué tema toca y en qué segundo, así todos oyen lo mismo a la vez.
+// YouTube exige que su reproductor se vea (200 × 200 px como mínimo), así que irá a la vista.
+function iniciarEnVivo() {
+  const caja = document.getElementById("en-vivo-radio");
+  if (!caja) return;
+  const letrero = nodo("div", "en-vivo-letrero");
+  letrero.setAttribute("aria-hidden", "true");
+  letrero.append(nodo("span", "en-vivo-aire", "ON AIR"), nodo("span", "en-vivo-dial", "66.6"));
+  const texto = nodo("div", "en-vivo-texto");
+  texto.append(
+    nodo("p", "meta", "Señal continua · 24/7"),
+    nodo("h3", "", "Warén FM al aire, todo el día"),
+    nodo("p", "", "La misma selección sonando para todos al mismo tiempo, de día y de noche. Y cada tanto, en directo desde las tocatas.")
+  );
+  caja.append(letrero, texto);
+  clausurar(caja);
+}
+
 function iniciarRadio(radio, tocatas, datosRadio = {}) {
+  iniciarEnVivo();
+  // Frecuencia modulada (11.5, más compacta): la pantalla con el medidor y un reproductor como los de la
+  // rotación semanal, sin el CD. A la derecha quedan las transmisiones oficiales.
   const equipo = document.getElementById("radio-equipo");
-  const frente = nodo("div", "radio-frente");
+  const panel = nodo("div", "tocadiscos tocadiscos-fm");
+  const frente = nodo("div", "disco-equipo radio-frente");
   const pantalla = nodo("div", "pantalla-fm");
   const tipoPrograma = nodo("p", "meta");
   const tituloPrograma = nodo("h3");
@@ -21,95 +45,82 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
     barra.style.setProperty("--fase", (-i * .053) + "s");
     medidor.append(barra);
   }
-  pantalla.append(tipoPrograma, tituloPrograma, medidor);
+  const mandos = nodo("div", "disco-mandos");
+  const play = nodo("button", "tecla-casetera tecla-play");
+  const pausa = nodo("button", "tecla-casetera tecla-pausa");
+  play.type = pausa.type = "button";
+  play.innerHTML = '<span aria-hidden="true">▶</span>';
+  pausa.innerHTML = '<span aria-hidden="true">❚❚</span>';
+  play.setAttribute("aria-pressed", "false");
+  pausa.setAttribute("aria-pressed", "false");
+  mandos.append(play, pausa);
+  pantalla.append(tipoPrograma, tituloPrograma, medidor, mandos);
   const audio = nodo("audio");
   audio.preload = "metadata";
-  // Controles propios (9.6): una barra de reproductor de los 2000 que sigue a la paleta de BM//OS.
-  const barraAudio = nodo("div", "barra-audio");
-  const tocar = nodo("button", "barra-audio-play");
-  tocar.type = "button";
-  tocar.setAttribute("aria-label", "Reproducir");
-  tocar.append(nodo("span", "", "▶"));
-  const avance = Object.assign(nodo("input", "barra-audio-avance"), { type: "range", min: 0, max: 1000, value: 0, step: 1 });
-  avance.setAttribute("aria-label", "Posición en el programa");
-  const reloj = nodo("span", "barra-audio-tiempo", "0:00 / 0:00");
-  const volumen = Object.assign(nodo("input", "barra-audio-volumen"), { type: "range", min: 0, max: 100, value: 80, step: 1 });
-  volumen.setAttribute("aria-label", "Volumen");
-  const altavoz = nodo("span", "barra-audio-altavoz", "🔊");
-  altavoz.setAttribute("aria-hidden", "true");
-  barraAudio.append(tocar, avance, reloj, altavoz, volumen);
-  const llenar = rango => rango.style.setProperty("--lleno", (100 * (rango.value - rango.min) / (rango.max - rango.min)) + "%");
+  const progreso = nodo("div", "disco-progreso");
+  const avance = Object.assign(nodo("input", "disco-avance"), { type: "range", min: 0, max: 1000, value: 0, step: 1 });
+  const reloj = nodo("span", "disco-tiempo", "0:00 / --:--");
+  progreso.append(avance, reloj);
+  const volumen = nodo("div", "disco-volumen");
+  const silenciar = nodo("button", "disco-silenciar", "VOL");
+  silenciar.type = "button";
+  silenciar.setAttribute("aria-pressed", "false");
+  const perilla = Object.assign(nodo("input", "disco-nivel"), { type: "range", min: 0, max: 100, step: 1, value: 80 });
+  const cifra = nodo("span", "disco-tiempo disco-cifra");
+  volumen.append(silenciar, perilla, cifra);
+  if (esIOS) volumen.hidden = true;  // en iPhone el volumen lo mandan los botones del teléfono
+  const estadoAudio = nodo("p", "subdato estado-fm");
+  estadoAudio.setAttribute("role", "status");
+  frente.append(pantalla, audio, progreso, volumen, estadoAudio);
+  panel.append(frente);
+  equipo.append(panel);
+
+  let arrastrando = false;
   const pintarTiempo = () => {
     const total = isFinite(audio.duration) ? audio.duration : 0;
     if (!arrastrando) avance.value = total ? Math.round(1000 * audio.currentTime / total) : 0;
-    llenar(avance);
-    reloj.textContent = minutos(audio.currentTime || 0) + " / " + minutos(total);
+    avance.style.setProperty("--lleno", (avance.value / 10) + "%");
+    reloj.textContent = minutos(audio.currentTime || 0) + " / " + (total ? minutos(total) : "--:--");
   };
-  let arrastrando = false;
-  tocar.addEventListener("click", () => {
-    if (audio.paused) audio.play().catch(() => { estadoAudio.textContent = "No se pudo reproducir este audio."; });
-    else audio.pause();
-  });
-  avance.addEventListener("input", () => { arrastrando = true; llenar(avance); });
+  for (const evento of ["timeupdate", "loadedmetadata", "durationchange", "emptied"]) audio.addEventListener(evento, pintarTiempo);
+  avance.addEventListener("input", () => { arrastrando = true; avance.style.setProperty("--lleno", (avance.value / 10) + "%"); });
   avance.addEventListener("change", () => {
     arrastrando = false;
     if (isFinite(audio.duration)) audio.currentTime = audio.duration * avance.value / 1000;
   });
-  volumen.addEventListener("input", () => { audio.volume = volumen.value / 100; llenar(volumen); });
-  audio.volume = .8;
-  llenar(volumen);
-  for (const evento of ["timeupdate", "loadedmetadata", "durationchange", "emptied"]) audio.addEventListener(evento, pintarTiempo);
-  const pintarBoton = () => {
-    tocar.firstChild.textContent = audio.paused ? "▶" : "❚❚";
-    tocar.setAttribute("aria-label", audio.paused ? "Reproducir" : "Pausar");
+  const sonido = { nivel: 80, mudo: false };
+  const pintarVolumen = () => {
+    perilla.value = sonido.nivel;
+    perilla.style.setProperty("--lleno", (sonido.mudo ? 0 : sonido.nivel) + "%");
+    silenciar.setAttribute("aria-pressed", String(sonido.mudo));
+    cifra.textContent = sonido.mudo ? "MUDO" : String(sonido.nivel).padStart(3, "0");
+    audio.volume = sonido.nivel / 100;
+    audio.muted = sonido.mudo;
   };
-  for (const evento of ["play", "pause", "ended", "emptied"]) audio.addEventListener(evento, pintarBoton);
-  const informacion = nodo("div", "radio-lista");
-  const descripcion = nodo("p");
-  const tituloCortes = nodo("h3", "", "Cortes del programa");
-  const partes = nodo("ul", "cortes");
-  const descarga = nodo("div", "descarga-programa");
-  const estadoAudio = nodo("p", "subdato");
-  estadoAudio.setAttribute("role", "status");
-  informacion.append(descripcion, tituloCortes, partes, descarga);
-  frente.append(pantalla, audio, barraAudio, estadoAudio);
-  equipo.append(frente, informacion);
+  pintarVolumen();
+  perilla.addEventListener("input", () => { sonido.nivel = Number(perilla.value); sonido.mudo = false; pintarVolumen(); });
+  silenciar.addEventListener("click", () => { sonido.mudo = !sonido.mudo; pintarVolumen(); });
+  // Teclas de casetera: la que está sonando queda hundida
+  const pintarTeclas = () => {
+    const sonando = !audio.paused && !audio.ended;
+    play.setAttribute("aria-pressed", String(sonando));
+    pausa.setAttribute("aria-pressed", String(audio.paused && audio.currentTime > 0 && !audio.ended));
+  };
+  play.addEventListener("click", () => audio.play().catch(() => { estadoAudio.textContent = "No se pudo reproducir este audio."; }));
+  pausa.addEventListener("click", () => audio.pause());
+  for (const evento of ["play", "pause", "ended", "emptied"]) audio.addEventListener(evento, pintarTeclas);
 
   function cargarPrograma(programa) {
     audio.pause();
     audio.src = ruta(programa.audio);
-    audio.setAttribute("aria-label", "Escuchar " + programa.titulo);
     estadoAudio.textContent = "";
     tituloPrograma.textContent = programa.titulo;
     tipoPrograma.textContent = programa.tipo || "";
-    descripcion.textContent = programa.descripcion || "";
-    partes.replaceChildren();
-    tituloCortes.hidden = !programa.cortes?.length;
-    for (const corte of programa.cortes || []) {
-      const segundo = Number(String(corte.segundo ?? 0).replace(",", ".")) || 0;  // en el panel es texto (admite decimales)
-      const item = nodo("li");
-      const boton = nodo("button");
-      boton.type = "button";
-      boton.append(nodo("span", "", minutos(segundo)), document.createTextNode(corte.titulo || ""));
-      boton.addEventListener("click", () => {
-        function iniciarCorte() {
-          audio.currentTime = segundo;
-          audio.play().catch(() => { estadoAudio.textContent = "Pulsa ▶ en la barra del reproductor."; });
-        }
-        if (audio.readyState >= 1) iniciarCorte();
-        else {
-          audio.addEventListener("loadedmetadata", iniciarCorte, { once: true });
-          audio.load();
-        }
-      });
-      item.append(boton);
-      partes.append(item);
-    }
-    descarga.replaceChildren();
-    if (urlExterna(programa.descarga)) {
-      descarga.append(externo("Descargar el programa completo", programa.descarga, "boton rojo"),
-        nodo("p", "subdato", "Descarga gratuita desde un sitio externo."));
-    }
+    play.setAttribute("aria-label", "Reproducir " + programa.titulo);
+    pausa.setAttribute("aria-label", "Pausar " + programa.titulo);
+    avance.setAttribute("aria-label", "Avance de " + programa.titulo);
+    silenciar.setAttribute("aria-label", "Silenciar " + programa.titulo);
+    perilla.setAttribute("aria-label", "Volumen de " + programa.titulo);
   }
   audio.addEventListener("playing", () => { equipo.classList.add("suena"); estadoAudio.textContent = ""; });
   for (const evento of ["pause", "ended", "emptied", "error"]) {
@@ -119,29 +130,61 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
   const programas = radio.programas || [];
   if (programas.length) {
     if (programas.length > 1) {
-      const selector = nodo("select");
+      const selector = nodo("select", "selector-programa");
       selector.setAttribute("aria-label", "Elegir programa");
       programas.forEach((p, i) => selector.add(new Option(p.titulo, String(i))));
       selector.addEventListener("change", () => cargarPrograma(programas[Number(selector.value)]));
-      informacion.prepend(selector);
+      frente.prepend(selector);
     }
     cargarPrograma(programas[0]);
   } else equipo.replaceChildren(nodo("p", "ticket-vacio", "La próxima emisión se anunciará aquí."));
 
   iniciarTransmisiones(radio.transmisiones || []);
-  // Warén XM siempre tiene un canal de pura estática, al final del dial.
-  const estatica = { estatica: true, titulo: radio.estatica?.titulo || "Estática de protesta", texto: radio.estatica?.texto || "" };
-  const xm = document.getElementById("xm");
-  if (radio.xmProximamente) {
-    // Mientras no abre: la tele queda en estática fija y la cruzan las cintas (9.6)
-    iniciarVideos(xm, [{ ...estatica, titulo: "", texto: "" }], { marca: "WARÉN XM", guia: false, rota: true });
-    xm?.classList.add("xm-proximamente");
-    clausurar(xm);
-  } else iniciarVideos(xm, [...(radio.xm || []), estatica], { marca: "WARÉN XM", guia: false, rota: true });
   iniciarCodec(radio.codec || {}, datosRadio);
   iniciarRotacion(radio, datosRadio.artistas || []);
-  const videoteca = document.getElementById("videoteca");
-  iniciarVideos(videoteca, radio.videos || [], { azar: true });
+  iniciarVideoteca(radio);
+}
+
+// Videoteca (11.5): arriba de la tele, dos botones. VIDEOTECA BM es la videoteca de siempre; WARÉN XM
+// muestra la tele rota en estática y una guía de canales encriptados (0 y 1), clausurada mientras no abre.
+function iniciarVideoteca(radio) {
+  const bm = document.getElementById("videoteca");
+  const xm = document.getElementById("xm");
+  iniciarVideos(bm, radio.videos || [], { azar: true, presenta: "VIDEOTECA BM PRESENTA:" });
+  // Warén XM siempre tiene un canal de pura estática, al final del dial.
+  const estatica = { estatica: true, titulo: radio.estatica?.titulo || "Estática de protesta", texto: radio.estatica?.texto || "" };
+  let xmListo = false;
+  const montarXm = () => {
+    if (xmListo) return;
+    xmListo = true;
+    if (radio.xmProximamente || !(radio.xm || []).length) {
+      // Muchos canales sin sintonizar: el nombre de cada uno en 0 y 1, como Habla Basura
+      const canales = Array.from({ length: 18 }, (_, i) => ({
+        estatica: true, soloNieve: true, titulo: "Canal pirata " + (i + 1) + " sin sintonizar todavía", credito: "Señal de Warén XM"
+      }));
+      iniciarVideos(xm, canales, { marca: "WARÉN XM", rota: true, presenta: "WARÉN XM · SIN SEÑAL" });
+      xm.querySelector(".tele-osd")?.remove();  // sin número de canal encima: solo nieve
+      xm.classList.add("xm-proximamente");
+      const guia = xm.querySelector(".tele-guia");
+      if (guia) { aBinario(guia); clausurar(guia); }
+    } else iniciarVideos(xm, [...radio.xm, estatica], { marca: "WARÉN XM", rota: true, presenta: "EN WARÉN XM:" });
+  };
+  const botones = [...document.querySelectorAll(".selector-tele-boton")];
+  const elegir = cual => {
+    for (const b of botones) b.setAttribute("aria-pressed", String(b.dataset.tele === cual));
+    const mostrar = cual === "xm" ? xm : bm, ocultar = cual === "xm" ? bm : xm;
+    ocultar.querySelector(".tele")?.apagar?.();  // que no siga sonando lo que quedó en la otra tele
+    if (cual === "xm") montarXm();
+    ocultar.hidden = true;
+    mostrar.hidden = false;
+  };
+  botones.forEach(b => b.addEventListener("click", () => elegir(b.dataset.tele)));
+  // Enlaces de antes de la 11.5: Warén XM tenía su propia sección
+  if (/^#(waren-xm|xm)$/.test(location.hash)) {
+    elegir("xm");
+    history.replaceState(null, "", "#videoteca-seccion");
+    document.getElementById("videoteca-seccion")?.scrollIntoView();
+  }
 }
 
 // Transmisiones oficiales: los programas completos, para descargar desde un sitio externo.
@@ -250,7 +293,7 @@ function canalDeEstatica(canal) {
 // Opciones: marca (nombre en el mueble), guia (lista de canales al lado), rota (pantalla trizada,
 // para Warén XM), canal (enlace al canal de YouTube, como un botón más de la tele) y azar (9.10: botón
 // «CH ?» que salta a un canal al azar, con nieve y el número dando vueltas como en la tocata aleatoria).
-function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = true, rota = false, canal = "", azar = false } = {}) {
+function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = true, rota = false, canal = "", azar = false, presenta = "" } = {}) {
   if (!caja) return;
   const videos = lista.filter(v => v && (v.url || v.estatica));
   if (!videos.length) { caja.append(nodo("p", "transmisiones-vacio", "Sin señal por ahora.")); return; }
@@ -321,7 +364,8 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
     actual = (i + videos.length) % videos.length;
     const video = videos[actual];
     alAire?.detener?.();
-    const tarjeta = video.estatica ? canalDeEstatica(video) : videoYoutube({ ...video, titulo: video.titulo || "Canal " + numero(actual) });
+    // soloNieve (11.5): canal sin sintonizar, la tele muestra pura estática sin texto encima
+    const tarjeta = video.estatica ? canalDeEstatica(video.soloNieve ? {} : video) : videoYoutube({ ...video, titulo: video.titulo || "Canal " + numero(actual) });
     alAire = tarjeta;
     const nuevaPantalla = tarjeta.querySelector(".video-pantalla");
     pantalla.replaceChildren(nuevaPantalla, osd, nieve);
@@ -332,7 +376,7 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
       const caja = canales.getBoundingClientRect(), fila = botones[actual].getBoundingClientRect();
       if (fila.top < caja.top || fila.bottom > caja.bottom) canales.scrollBy({ top: fila.top - caja.top - (caja.height - fila.height) / 2, behavior: movimientoReducido.matches ? "auto" : "smooth" });
     }
-    ahora.replaceChildren(nodo("span", "tele-ahora-numero", "AHORA EN CH " + numero(actual)), nodo("strong", "", nombreDe(video)));
+    ahora.replaceChildren(nodo("span", "tele-ahora-numero", presenta || "AHORA EN CH " + numero(actual)), nodo("strong", "", nombreDe(video)));
     if (video.credito) ahora.append(nodo("span", "", video.credito));
     osd.textContent = conGuia ? "CH " + numero(actual) : "CH " + numero(actual) + (video.titulo ? " · " + video.titulo : "");
     clearTimeout(esperaOsd); clearTimeout(esperaNieve);
@@ -371,6 +415,8 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   siguiente.addEventListener("click", () => sintonizar(actual + 1));
   sintonizar(0, true);
   guia.prepend(ahora);
+  // Apagar (11.5): vuelve a poner la portada del canal actual, así se corta el video si estaba sonando
+  tele.apagar = () => { if (pantalla.querySelector("iframe")) sintonizar(actual, true); };
 }
 
 // Rotación semanal (9.6; antes «En rotación»): la música de la semana, una semana por fila de la planilla («semanas»).
