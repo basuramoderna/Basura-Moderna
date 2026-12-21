@@ -9,6 +9,8 @@
    Desde la 9.1 también copia la portada de cada disco de la discografía de los artistas (Spotify,
    SoundCloud y YouTube por oEmbed; Bandcamp y otras páginas por su og:image) y calcula un color
    complementario a la portada para la tarjeta del disco («colores» en data/espejo.json).
+   Desde la 11.2 calcula además los dos tonos que mandan en cada afiche («afiches» en
+   data/espejo.json), para que cada ficha de tocata tome los colores de su propio afiche.
 3. Leaflet: deja una copia de leaflet.js en vendor/leaflet/ (el CSS y las imágenes ya están ahí).
 4. Planilla (10.1): una miniatura JPG de 120 px de cada afiche en assets/afiches/planilla/<id>.jpg,
    para la columna «Afiche» de la pestaña Tocatas de la planilla (la función IMAGE de Google Sheets
@@ -132,6 +134,66 @@ def color_complementario(ruta):
     return {"fondo": fondo, "texto": "#050505" if luz > .45 else "#ffffff"}
 
 
+def luz_relativa(r, g, b):
+    lineal = [c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in (r, g, b)]
+    return .2126 * lineal[0] + .7152 * lineal[1] + .0722 * lineal[2]
+
+
+def hexa(h, s, v):
+    """Un tono que se lea como texto sobre el fondo negro del sitio: si es muy oscuro (morados,
+    azules), se aclara hacia el blanco hasta tener contraste."""
+    r, g, b = colorsys.hsv_to_rgb(h, s, v)
+    while luz_relativa(r, g, b) < .26 and s > .2:
+        s -= .04
+        r, g, b = colorsys.hsv_to_rgb(h, s, v)
+    luz = .2126 * r + .7152 * g + .0722 * b
+    return "#%02x%02x%02x" % (round(r * 255), round(g * 255), round(b * 255)), ("#050505" if luz > .45 else "#ffffff")
+
+
+def tonos_de_afiche(ruta):
+    """Los dos tonos vivos que más pesan en un afiche: acento (el que domina) y otro bien distinto.
+    Si el afiche casi no tiene color, quedan el rojo y el ácido del sitio."""
+    imagen = Image.open(ruta).convert("RGB").resize((48, 48))
+    cubetas = {}
+    for r, g, b in imagen.getdata():
+        h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        peso = s * s * v
+        if s < .3 or v < .25:
+            continue
+        clave = int(h * 24) % 24
+        suma = cubetas.setdefault(clave, [0, 0, 0, 0])
+        suma[0] += h * peso; suma[1] += s * peso; suma[2] += v * peso; suma[3] += peso
+    orden = sorted(cubetas.items(), key=lambda c: -c[1][3])
+    if not orden or orden[0][1][3] < 25:
+        return {"acento": "#ff372f", "tinta": "#050505", "otro": "#c6ff1a", "tintaOtro": "#050505"}
+    def tono(c):
+        h, s, v, peso = c
+        return h / peso, min(.95, max(.62, s / peso)), min(1, max(.9, v / peso))
+    primero = orden[0]
+    # el segundo tono: el más pesado que quede a 4 cubetas (60°) o más del primero; si no, el opuesto
+    lejos = [c for c in orden[1:] if min(abs(c[0] - primero[0]), 24 - abs(c[0] - primero[0])) >= 4 and c[1][3] > primero[1][3] * .12]
+    h1, s1, v1 = tono(primero[1])
+    h2, s2, v2 = tono(lejos[0][1]) if lejos else ((h1 + .5) % 1, s1, v1)
+    acento, tinta = hexa(h1, s1, v1)
+    otro, tinta_otro = hexa(h2, s2, v2)
+    return {"acento": acento, "tinta": tinta, "otro": otro, "tintaOtro": tinta_otro}
+
+
+def tonos_afiches():
+    datos = leer_json("data/tocatas.json")
+    actual = leer_json("data/espejo.json")
+    tonos = {}
+    for t in datos.get("tocatas", []):
+        afiche = t.get("medio") or t.get("afiche")
+        if afiche and (RAIZ / afiche).is_file() and t.get("afiche"):
+            try:
+                tonos[t["afiche"]] = tonos_de_afiche(RAIZ / afiche)
+            except Exception as error:
+                print(f"imágenes: sin tonos para {afiche} ({error})")
+    if escribir_json("data/espejo.json", {**actual, "afiches": dict(sorted(tonos.items()))}):
+        print(f"imágenes: tonos de {len(tonos)} afiches")
+
+
 def espejo():
     radio = leer_json("data/radio.json")
     anterior = leer_json("data/espejo.json").get("imagenes", {})
@@ -196,7 +258,8 @@ def espejo():
                 colores[clave] = color_complementario(RAIZ / ruta)
             except Exception as error:
                 print(f"espejo: sin color para {clave} ({error})")
-    if escribir_json("data/espejo.json", {"imagenes": dict(sorted(imagenes.items())), "colores": dict(sorted(colores.items()))}) or imagenes != anterior:
+    afiches = leer_json("data/espejo.json").get("afiches", {})
+    if escribir_json("data/espejo.json", {"imagenes": dict(sorted(imagenes.items())), "colores": dict(sorted(colores.items())), "afiches": afiches}) or imagenes != anterior:
         print(f"espejo: {len(imagenes)} imágenes copiadas en assets/espejo/")
 
 
@@ -238,6 +301,7 @@ def generar(con_red=True):
     if con_red:
         espejo()
         leaflet()
+    tonos_afiches()
 
 
 if __name__ == "__main__":

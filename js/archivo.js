@@ -235,8 +235,15 @@ function iniciarFicha(tocatas, buscarArtista) {
     return;
   }
   document.title = evento.titulo + " — Basura Moderna";
+  // 11.2: cada ficha toma los dos tonos de su propio afiche (herramientas/imagenes.py)
+  const tonos = (window.datosTonos || {})[evento.afiche] || {};
+  ficha.classList.add("ficha-tocata-112");
+  for (const [variable, valor] of [["--acento", tonos.acento], ["--tinta-acento", tonos.tinta], ["--otro", tonos.otro], ["--tinta-otro", tonos.tintaOtro]]) {
+    if (valor) ficha.style.setProperty(variable, valor);
+  }
   const detalle = nodo("div", "detalle-evento");
   const figura = nodo("figure", "figura-afiche");
+  let imagenes = 0;
   if (evento.afiche) {
     // Afiche principal + imágenes adicionales (afiche de la gira, alternativos):
     // se apilan como un mazo de cartas y el botón trae la siguiente al frente.
@@ -244,6 +251,7 @@ function iniciarFicha(tocatas, buscarArtista) {
       { src: evento.afiche, medio: evento.medio, alt: evento.alt || "Afiche de " + evento.titulo, titulo: "Afiche" },
       ...(evento.adicionales || []).filter(a => a && a.src)
     ];
+    imagenes = cartas.length;
     const mazo = nodo("div", "mazo-afiches");
     const nodos = cartas.map((carta, i) => {
       // Cada carta abre en una pestaña nueva, en su tamaño original.
@@ -283,53 +291,111 @@ function iniciarFicha(tocatas, buscarArtista) {
       figura.append(siguiente);
     }
   } else figura.append(aficheTipografico(evento));
-  const texto = nodo("div", "desc-evento");
+
+  // Cabecera (11.2), como la de los artistas: el afiche fotocopiado de fondo, sello de estado,
+  // título recortado, los datos en un boleto con íconos de cromo y un HUD con lo que hay.
+  const cabeza = nodo("header", "hero-artista hero-tocata");
+  if (evento.afiche) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(evento.medio || evento.mini || evento.afiche), document.baseURI).href}")`);
+  const texto = nodo("div", "hero-artista-texto");
   const codigo = codigoFicha("tocatas", evento.id);
   if (codigo) texto.append(nodo("p", "codigo-ficha", codigo));
-  texto.append(nodo("h1", "", evento.titulo));
+  const hoy = hoyEnChile();
+  const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);
+  const etiquetas = nodo("p", "etiquetas-artista");
+  etiquetas.append(nodo("span", "etiqueta-artista etiqueta-estado", evento.fecha > hoy ? "Próxima tocata" : evento.fecha === hoy ? "¡Es hoy!" : "Tocata archivada"));
+  if (evento.ciudad) etiquetas.append(nodo("span", "etiqueta-artista visual", evento.ciudad));
+  if (paradas.length) etiquetas.append(nodo("span", "etiqueta-artista etiqueta-gira", "Gira · " + (paradas.length + 1) + " fechas"));
+  const titulo = nodo("h1", "nombre-artista titulo-tocata", evento.titulo);
+  // La palabra más larga decide el tamaño en el celular, para que ninguna se salga de la cabecera
+  titulo.style.setProperty("--largo", Math.max(...evento.titulo.split(/\s+/).map(p => [...p].length)));
+  texto.append(etiquetas, titulo);
+  const boleto = nodo("div", "boleto-tocata");
   const datos = nodo("dl", "datos");
-  for (const [clave, valor] of [["Fecha", fechaCL(evento.fecha)], ["Hora", evento.hora && evento.hora + " h"], ["Lugar", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")], ["Organiza", listaConEnlaces(evento.organiza?.some(o => o && o.nombre) ? evento.organiza : ORGANIZA_POR_DEFECTO)], ["Colabora", listaConEnlaces(evento.colabora)]]) {
+  for (const [clave, icono, valor] of [
+    ["Fecha", "calendario", fechaCL(evento.fecha)],
+    ["Hora", "reloj", evento.hora && evento.hora + " h"],
+    ["Lugar", "pin", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")],
+    ["Organiza", "megafono", listaConEnlaces(evento.organiza?.some(o => o && o.nombre) ? evento.organiza : ORGANIZA_POR_DEFECTO)],
+    ["Colabora", "estrella", listaConEnlaces(evento.colabora)]
+  ]) {
     if (!valor) continue;
+    const fila = nodo("div", "dato-boleto");
+    const dt = nodo("dt");
+    dt.innerHTML = iconoCromo(icono);
+    dt.append(nodo("span", "", clave));
     const dd = nodo("dd");
     if (typeof valor === "string") dd.textContent = valor; else dd.append(valor);
-    datos.append(nodo("dt", "", clave), dd);
+    fila.append(dt, dd);
+    datos.append(fila);
   }
-  texto.append(datos);
+  const talon = nodo("div", "talon-boleto");
+  talon.setAttribute("aria-hidden", "true");
+  talon.append(nodo("span", "talon-marca", "BASURA MODERNA"), nodo("span", "talon-codigo", codigo || "BM"), nodo("span", "talon-fecha", evento.fecha.split("-").reverse().join("·")));
+  boleto.append(datos, talon);
+  texto.append(boleto);
   const acciones = nodo("div", "acciones-ficha");
   acciones.append(botonCompartir(evento));
-  if (evento.fecha >= hoyEnChile()) acciones.append(botonCalendario(evento));
+  if (evento.fecha >= hoy) acciones.append(botonCalendario(evento));
   texto.append(acciones);
-  if (evento.descripcion) texto.append(nodo("h2", "", "Descripción"), parrafoConCorchetes(evento.descripcion, "descripcion-tocata"));
-  const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);
-  if (paradas.length) {
-    const gira = nodo("ul", "fechas-gira");
-    for (const parada of [evento, ...paradas]) {
-      gira.append(nodo("li", "", [fechaCL(parada.fecha), parada.sala, parada.ciudad].filter(Boolean).join(" · ")));
-    }
-    texto.append(nodo("h2", "", "Fechas de la gira"), gira);
-  }
+  cabeza.append(texto);
+  // Sello de goma sobre la cabecera, del tono del afiche
+  const sello = nodo("span", "sello-tocata", evento.fecha > hoy ? "PRÓXIMA" : evento.fecha === hoy ? "¡HOY!" : "SE HIZO");
+  sello.setAttribute("aria-hidden", "true");
+  cabeza.append(sello);
+  const propias = (evento.fotos || []).filter(f => f && f.src);
+  const orden = tocatasEnOrden(tocatas);
+  const hud = nodo("dl", "hud-artista hud-tocata");
+  hud.setAttribute("aria-label", "En el archivo");
+  const dato = (rotulo, valor) => { if (valor) hud.append(nodo("dt", "", rotulo), nodo("dd", "", valor)); };
+  dato("Canal", canalDe(orden, evento).replace("CH", ""));
+  dato("Bandas", evento.bandas?.length && String(evento.bandas.length).padStart(2, "0"));
+  dato("Imágenes", imagenes > 1 && String(imagenes).padStart(2, "0"));
+  dato("Fotos", propias.length && String(propias.length).padStart(2, "0"));
+  if (hud.children.length) cabeza.append(hud);
+
+  // Cuerpo: el afiche a la izquierda y las secciones con título en cinta del color del afiche
+  const cuerpo = nodo("div", "desc-evento");
+  const seccion = (rotulo, ...contenido) => {
+    const caja = nodo("section", "seccion-tocata");
+    caja.append(nodo("h2", "titulo-cinta", rotulo), ...contenido);
+    cuerpo.append(caja);
+    return caja;
+  };
+  if (evento.descripcion) seccion("Descripción", parrafoConCorchetes(evento.descripcion, "descripcion-tocata papel-artista"));
   if (evento.bandas?.length) {
-    const bandas = nodo("ul", "bandas");
+    // «En el cartel» como la grilla de nombres de un afiche: grande, en mayúsculas, con estrellitas
+    const bandas = nodo("ul", "bandas cartel-lineup");
     for (const banda of evento.bandas) {
       const item = nodo("li");
       const ficha = buscarArtista(banda);
       item.append(ficha ? enlace(banda, fichaArtistaURL(ficha.id)) : banda);
       bandas.append(item);
     }
-    texto.append(nodo("h2", "", "En el cartel"), bandas);
+    seccion("En el cartel · " + evento.bandas.length, bandas);
+  }
+  if (paradas.length) {
+    const gira = nodo("ul", "fechas-gira");
+    for (const parada of [evento, ...paradas]) {
+      const li = nodo("li");
+      li.innerHTML = iconoCromo("boleto");
+      li.append(nodo("span", "", [fechaCL(parada.fecha), parada.sala, parada.ciudad].filter(Boolean).join(" · ")));
+      gira.append(li);
+    }
+    seccion("Fechas de la gira", gira);
   }
   const nota = nodo("div", "nota-archivo");
   if (evento.nota) nota.append(parrafoConCorchetes(evento.nota));
   else nota.append(nodo("p", "nota-vacia", "Aún no hay notas sobre esta fecha."));
-  texto.append(nodo("h2", "", "Nota de archivo"), nota);
+  seccion("Nota de archivo", nota);
   const columna = nodo("div", "columna-afiche");
-  columna.append(volver, figura);
-  detalle.append(columna, texto);
-  ficha.append(detalle);
+  columna.append(figura);
+  detalle.append(columna, cuerpo);
   const registro = registroFotografico(evento);
-  texto.append(nodo("h2", "", "Registro fotográfico"), registro);
+  const fotos = nodo("section", "seccion-tocata registro-tocata");
+  fotos.append(nodo("h2", "titulo-cinta", "Registro fotográfico" + (propias.length ? " · " + propias.length : "")), registro);
+  ficha.append(cabeza, detalle, fotos, navegacionTocatas(tocatas, evento));
+  recortar(titulo);
   iniciarCarrusel(registro);
-  texto.append(navegacionTocatas(tocatas, evento));
 }
 
 const ORGANIZA_POR_DEFECTO = [{ nombre: "Basura Moderna", url: "https://www.instagram.com/basuramoderna.cl/" }];

@@ -24,6 +24,7 @@ window.datosListos = (async () => {
   window.datosCodigos = { tocatas: expandir(codigos.tocatas, "BMT"), artistas: expandir(codigos.artistas, "BMA") };
   window.datosEspejo = espejo.imagenes || {};  // copias locales de imágenes externas (ver copiaLocal en js/comun.js)
   window.datosColores = espejo.colores || {};  // color complementario de cada portada de disco (9.1)
+  window.datosTonos = espejo.afiches || {};  // los dos tonos de cada afiche, para su ficha (11.2)
   const lista = (tocatas.tocatas || []).filter(t => t && t.titulo && /^\d{4}-\d{2}-\d{2}$/.test(t.fecha || ""));
   for (const t of lista) t.id = t.id || idDesde(t.fecha, t.titulo);
   const archivo = lista.filter(t => !t.simulada);

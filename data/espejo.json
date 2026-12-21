@@ -864,5 +864,421 @@
       "fondo": "#709de0",
       "texto": "#050505"
     }
+  },
+  "afiches": {
+    "assets/afiches/2022-11-19-festival-no-somos-indies.webp": {
+      "acento": "#f2cf45",
+      "tinta": "#050505",
+      "otro": "#b374e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-02-03-otro-dia-soleado.webp": {
+      "acento": "#e66a1e",
+      "tinta": "#050505",
+      "otro": "#2d9be6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp": {
+      "acento": "#e6940f",
+      "tinta": "#050505",
+      "otro": "#e64cd3",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-02-18-chirimoya-delirante.webp": {
+      "acento": "#eaaa44",
+      "tinta": "#050505",
+      "otro": "#2fa1e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-03-03-rosa-morena.webp": {
+      "acento": "#e65da8",
+      "tinta": "#050505",
+      "otro": "#51a4e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-04-07-indie-resurreccion.webp": {
+      "acento": "#e66274",
+      "tinta": "#050505",
+      "otro": "#47e6d0",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-04-14-festival-no-somos-indies-2.webp": {
+      "acento": "#e6cc19",
+      "tinta": "#050505",
+      "otro": "#34cee6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-04-22-briceno-debuta-en-quillota.webp": {
+      "acento": "#e66456",
+      "tinta": "#050505",
+      "otro": "#4dd7e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-06-03-basura-moderna-en-santiago.webp": {
+      "acento": "#e69824",
+      "tinta": "#050505",
+      "otro": "#5e8de6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-07-08-masacre-en-el-paraiso.webp": {
+      "acento": "#53b1e6",
+      "tinta": "#050505",
+      "otro": "#e6d248",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa.webp": {
+      "acento": "#57b2e6",
+      "tinta": "#050505",
+      "otro": "#e68a57",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-09-16-antifonda-basura-moderna.webp": {
+      "acento": "#e659b7",
+      "tinta": "#050505",
+      "otro": "#3ee6a0",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-10-14-tornasol.webp": {
+      "acento": "#2aa5e6",
+      "tinta": "#050505",
+      "otro": "#e66097",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-10-27-caleran-prog.webp": {
+      "acento": "#e6608a",
+      "tinta": "#050505",
+      "otro": "#17e6a5",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-10-31-terror-en-el-puerto.webp": {
+      "acento": "#e67328",
+      "tinta": "#050505",
+      "otro": "#289ae6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2023-11-11-vagon-de-despedida.webp": {
+      "acento": "#ff372f",
+      "tinta": "#050505",
+      "otro": "#c6ff1a",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-02-24-tocata-a-beneficio.webp": {
+      "acento": "#e658a8",
+      "tinta": "#050505",
+      "otro": "#33e680",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-04-13-candelabro-debuta-en-valpo.webp": {
+      "acento": "#58ade9",
+      "tinta": "#050505",
+      "otro": "#f55483",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-05-11-odisea-otonal.webp": {
+      "acento": "#eab448",
+      "tinta": "#050505",
+      "otro": "#e65c8d",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-07-20-miaw-brat.webp": {
+      "acento": "#9ce60b",
+      "tinta": "#050505",
+      "otro": "#9e7ae6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-08-10-flores-muckers.webp": {
+      "acento": "#e66962",
+      "tinta": "#050505",
+      "otro": "#57aee6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-09-06-caza-en-el-husar.webp": {
+      "acento": "#8ce657",
+      "tinta": "#050505",
+      "otro": "#b76ae6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-09-07-compania-acustica.webp": {
+      "acento": "#ff372f",
+      "tinta": "#050505",
+      "otro": "#c6ff1a",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-09-13-cuatro-actos-en-movimiento.webp": {
+      "acento": "#2fe69f",
+      "tinta": "#050505",
+      "otro": "#e66065",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-11-01-festival-rizoma.webp": {
+      "acento": "#b471e6",
+      "tinta": "#050505",
+      "otro": "#56e687",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2024-12-06-you-so-fly.webp": {
+      "acento": "#57cee6",
+      "tinta": "#050505",
+      "otro": "#ea5992",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-01-11-vente-conmigo.webp": {
+      "acento": "#57b7e6",
+      "tinta": "#050505",
+      "otro": "#e68657",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-01-25-viscerap.webp": {
+      "acento": "#e6a631",
+      "tinta": "#050505",
+      "otro": "#8b85e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-02-08-aniversario-basura-moderna.webp": {
+      "acento": "#4ee6b0",
+      "tinta": "#050505",
+      "otro": "#e66391",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-02-22-basura-atomika.webp": {
+      "acento": "#f2bd57",
+      "tinta": "#050505",
+      "otro": "#9283ed",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-02-22-valparaiso-broken-tour.webp": {
+      "acento": "#18bfe6",
+      "tinta": "#050505",
+      "otro": "#e66446",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano.webp": {
+      "acento": "#0bb6e6",
+      "tinta": "#050505",
+      "otro": "#e65c8b",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-03-08-flores-profondos.webp": {
+      "acento": "#e66657",
+      "tinta": "#050505",
+      "otro": "#29d2e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-04-12-antropofagia-en-valparaiso.webp": {
+      "acento": "#e6c546",
+      "tinta": "#050505",
+      "otro": "#e6638e",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-05-03-basura-invisible.webp": {
+      "acento": "#4ccbe6",
+      "tinta": "#050505",
+      "otro": "#57e670",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-06-07-husar-de-los-monos.webp": {
+      "acento": "#e6874a",
+      "tinta": "#050505",
+      "otro": "#4aa9e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-07-12-crazy-diamond.webp": {
+      "acento": "#57e6b8",
+      "tinta": "#050505",
+      "otro": "#a179e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-07-18-lanzamiento-hammuravi.webp": {
+      "acento": "#e66757",
+      "tinta": "#050505",
+      "otro": "#57d5e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-08-16-morir-peleando.webp": {
+      "acento": "#e66561",
+      "tinta": "#050505",
+      "otro": "#3ce6a0",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-08-23-un-ano-de-wareba.webp": {
+      "acento": "#5e8be6",
+      "tinta": "#050505",
+      "otro": "#e6635e",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-08-30-dragon-occidental.webp": {
+      "acento": "#e6626e",
+      "tinta": "#050505",
+      "otro": "#608ee6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-09-13-pergola-de-las-flores.webp": {
+      "acento": "#e66556",
+      "tinta": "#050505",
+      "otro": "#3bd4e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-09-26-llevame-contigo-san-pedro.webp": {
+      "acento": "#ff372f",
+      "tinta": "#050505",
+      "otro": "#c6ff1a",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-10-11-playa-gotica-en-vina.webp": {
+      "acento": "#e69a0b",
+      "tinta": "#050505",
+      "otro": "#0be659",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2025-11-08-cuatro-vitrales.webp": {
+      "acento": "#558ce6",
+      "tinta": "#050505",
+      "otro": "#e6a439",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-02-07-has-sonado-con-esta-tocata.webp": {
+      "acento": "#e66254",
+      "tinta": "#050505",
+      "otro": "#1dd2e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-03-06-ciudad-jardin.webp": {
+      "acento": "#e6685a",
+      "tinta": "#050505",
+      "otro": "#57bce6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-03-21-retrovision.webp": {
+      "acento": "#ff372f",
+      "tinta": "#050505",
+      "otro": "#c6ff1a",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-04-11-ratpunk.webp": {
+      "acento": "#e6d247",
+      "tinta": "#050505",
+      "otro": "#7a83e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-04-17-vina-del-math.webp": {
+      "acento": "#8de657",
+      "tinta": "#050505",
+      "otro": "#e6626e",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-05-23-ternura-en-journal.webp": {
+      "acento": "#ff372f",
+      "tinta": "#050505",
+      "otro": "#c6ff1a",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-06-06-festival-la-colorina.webp": {
+      "acento": "#f25a5a",
+      "tinta": "#050505",
+      "otro": "#33f1f2",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes.webp": {
+      "acento": "#e96364",
+      "tinta": "#050505",
+      "otro": "#7389e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-06-27-de-madres-hijas-y-otras-desobediencias.webp": {
+      "acento": "#e66274",
+      "tinta": "#050505",
+      "otro": "#47e6d0",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-07-04-martina-montaldo-en-valpo.webp": {
+      "acento": "#45e4e6",
+      "tinta": "#050505",
+      "otro": "#e66260",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo.webp": {
+      "acento": "#e97028",
+      "tinta": "#050505",
+      "otro": "#28a2e9",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-08-15-gonzalo-yanez-en-vina-del-mar.webp": {
+      "acento": "#e6654e",
+      "tinta": "#050505",
+      "otro": "#3ccbe6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-08-21-ignacio-redard-en-vina-del-mar.webp": {
+      "acento": "#ff372f",
+      "tinta": "#050505",
+      "otro": "#c6ff1a",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-08-22-2-anos-de-wareba.webp": {
+      "acento": "#e657b7",
+      "tinta": "#050505",
+      "otro": "#57e6b0",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-09-05-festival-basura.webp": {
+      "acento": "#6ae657",
+      "tinta": "#050505",
+      "otro": "#ab78e6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-09-09-tito-castro-en-journal.webp": {
+      "acento": "#ff372f",
+      "tinta": "#050505",
+      "otro": "#c6ff1a",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-10-10-lala-fest.webp": {
+      "acento": "#e6607c",
+      "tinta": "#050505",
+      "otro": "#738ce6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-11-07-gira-los-casi-algo.webp": {
+      "acento": "#46afe6",
+      "tinta": "#050505",
+      "otro": "#e6cf3f",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-11-13-valpo-is-yours.webp": {
+      "acento": "#53aee6",
+      "tinta": "#050505",
+      "otro": "#ade657",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-11-27-fin-del-mundo-ql-en-cureptano.webp": {
+      "acento": "#e66760",
+      "tinta": "#050505",
+      "otro": "#3bdce6",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-12-04-rockabilly-de-menor.webp": {
+      "acento": "#3aa8e6",
+      "tinta": "#050505",
+      "otro": "#e6783a",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-12-05-hasta-nunca-flores-la-calera.webp": {
+      "acento": "#e66393",
+      "tinta": "#050505",
+      "otro": "#e6ae57",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2026-12-05-hola-soy-dadalu.webp": {
+      "acento": "#7c85e6",
+      "tinta": "#050505",
+      "otro": "#e6a421",
+      "tintaOtro": "#050505"
+    },
+    "assets/afiches/2027-02-31-tocata-simulada.webp": {
+      "acento": "#ff372f",
+      "tinta": "#050505",
+      "otro": "#c6ff1a",
+      "tintaOtro": "#050505"
+    }
   }
 }

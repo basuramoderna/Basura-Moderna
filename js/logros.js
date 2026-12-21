@@ -849,7 +849,7 @@
     "ficha:2026-09-05-festival-basura": [".columna-afiche", "left:-8px;top:10px;--giro:-35deg"],
     "ficha:2023-09-16-antifonda-basura-moderna": [".nota-archivo", "left:2px;bottom:2px;--giro:200deg"],
     "ficha:2025-04-12-antropofagia-en-valparaiso": [".figura-afiche", "left:-8px;top:-8px;--giro:-150deg"],
-    "ficha:2026-08-01-phuyu-y-la-fantasma-en-valpo": [".desc-evento dl", "right:2px;bottom:-2px;--giro:95deg"]
+    "ficha:2026-08-01-phuyu-y-la-fantasma-en-valpo": [".boleto-tocata", "right:2px;bottom:-2px;--giro:95deg"]
   };
   const TOTAL_HUEVOS = Object.keys(NIDOS).length;
   function esconderHuevo() {

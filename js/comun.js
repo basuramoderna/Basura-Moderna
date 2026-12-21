@@ -101,6 +101,13 @@ const PICTOGRAMAS_RED = {
   nube: '<path d="M6.6 18.5a4.2 4.2 0 0 1-.7-8.36 5.7 5.7 0 0 1 10.9-1.7 4.9 4.9 0 1 1 .9 10.06z"/><path fill="none" d="M9 16v-3M12 16v-4.5M15 16v-3"/>',
   casete: '<rect x="2.5" y="5.5" width="19" height="13" rx="1.5"/><rect class="hueco" x="5.8" y="8.3" width="12.4" height="4.6" rx="2"/><circle cx="9" cy="10.6" r="1.5"/><circle cx="15" cy="10.6" r="1.5"/><path d="M7 18.5l1.5-3h7l1.5 3"/>',
   sobre: '<rect x="2.5" y="5.5" width="19" height="13" rx="1"/><path fill="none" d="M3 6.2l9 7 9-7"/>',
+  // Para los datos de la ficha de tocata (11.2)
+  calendario: '<rect x="2.5" y="4.5" width="19" height="16.5" rx="1.5"/><rect class="hueco" x="4.7" y="9.4" width="14.6" height="9.4"/><rect x="6.4" y="1.8" width="2.6" height="5" rx="1"/><rect x="15" y="1.8" width="2.6" height="5" rx="1"/><rect x="6.6" y="11.2" width="3" height="2.6"/><rect x="10.5" y="11.2" width="3" height="2.6"/><rect x="14.4" y="11.2" width="3" height="2.6"/><rect x="6.6" y="15" width="3" height="2.6"/><rect x="10.5" y="15" width="3" height="2.6"/>',
+  reloj: '<circle cx="12" cy="12" r="10"/><circle class="hueco" cx="12" cy="12" r="7.3"/><path d="M10.9 6.4h2.2v5.1l3.6 2.3-1.2 1.8-4.6-3z"/>',
+  pin: '<path d="M12 22.5S4.5 14.8 4.5 9.3a7.5 7.5 0 0 1 15 0c0 5.5-7.5 13.2-7.5 13.2z"/><circle class="hueco" cx="12" cy="9.3" r="3"/>',
+  megafono: '<path d="M2.5 9h4.2l9.8-5.5v17L6.7 15H2.5z"/><path d="M5.6 15.2h3.3l1.6 6H7.2z"/><rect x="18.2" y="10.2" width="3.6" height="3.6" rx="1"/>',
+  estrella: '<path d="M12 1.8l3.1 6.4 7 .9-5.1 4.9 1.3 7-6.3-3.4-6.3 3.4 1.3-7L1.9 9.1l7-.9z"/>',
+  boleto: '<path d="M2 6.5h20v3.3a2.2 2.2 0 0 0 0 4.4v3.3H2v-3.3a2.2 2.2 0 0 0 0-4.4z"/><path fill="none" stroke-dasharray="1.6 1.6" d="M15.5 7.5v9"/>',
   globo: '<circle cx="12" cy="12" r="9.5"/><path fill="none" d="M2.8 12h18.4M12 2.5c3.6 3.4 3.6 15.6 0 19M12 2.5c-3.6 3.4-3.6 15.6 0 19M4.5 7h15M4.5 17h15"/>'
 };
 // Qué red es, según el nombre que trae el dato o su dirección: [pictograma, nombre a mostrar].
