@@ -8,8 +8,12 @@ Todos tienen los 8 cursores: normal, enlace, texto, espera, prohibido, lupa +, l
   fosforo  Computín            monitor de fósforo verde: flecha de alambre, corchetes de selección, giro
   plata    Plata quemada       cromo de PS2: flecha facetada, destello de cuatro puntas, CD de espera
   plaga    Plaga               la rata: flecha con cola, su cara en los enlaces, queso de espera
-  tinta    Tinta y aguja       flash de tatuaje: daga, corazón, calavera, aguja
-  oficina  Horario de oficina  el escritorio del 98: flecha blanca, manito clásica, reloj de arena
+  tinta    Amador              flash de tatuaje: daga, corazón, calavera, aguja (antes «Tinta y aguja»)
+  rosita   Rosita              vaporwave floral (11.1): flecha rosa pálido a celeste, una flor en los enlaces,
+                               un sol de atardecer rayado de espera (reemplaza a «Horario de oficina»)
+
+Todos siguen la línea de los cursores de Windows 2000: pixel art sin suavizar, contorno oscuro de
+1 pixel, flecha de unos 25 a 29 pixeles de alto y el resto de 20 a 28 (revisado en la 11.1).
 
 Uso:  python3 herramientas/cursores.py            → assets/cursores/<juego>/<cursor>.png
                                                     y css/componentes/cursores.css (puntos calientes)
@@ -497,8 +501,8 @@ def plaga_flecha():
     alto, ancho = len(base), len(base[0])
     for i in range(400):
         t = i / 399
-        x = (11 + 12 * t + 2.8 * math.sin(t * 7)) * ESCALA
-        y = (23.5 + 9 * t * (1 - t) * 1.6 + 3.2 * (math.cos(t * 7) - 1) * t) * ESCALA
+        x = (10.5 + 11 * t) * ESCALA
+        y = (22.8 + 1.7 * math.sin(t * 10) * min(1, t * 3)) * ESCALA
         if 0 <= int(x) < ancho and 0 <= int(y) < alto and base[int(y)][int(x)] == ".":
             base[int(y)][int(x)] = "p"
     return contornear(recortar(base))
@@ -582,32 +586,34 @@ def aguja():
 
 
 # ======================================================================
-# 6. Horario de oficina: el escritorio del 98
+# 6. Rosita (11.1): vaporwave floral, rosa pálido y celeste
 # ======================================================================
-MANITO = leer("""
-....XX...........
-...XooX..........
-...XooX..........
-...XooX..........
-...XooX..........
-...XooXXX........
-...XooXooXXX.....
-...XooXooXooXX...
-XX.XooXooXooXoX..
-XoXXooXooXooXoX..
-XooXoooooooooooX.
-.XoooooooooooooX.
-..XooooooooooooX.
-..XooooooooooooX.
-...XooooooooooX..
-...XooooooooooX..
-...XXXXXXXXXXXX..
-""")
+def flor():
+    """Cinco pétalos rosados con una línea entre cada uno y el centro celeste."""
+    c = 10.5
+    partes = [("centro", "b", circulo(c, c, 2.9))]
+    for i in range(5):
+        a = math.radians(-90 + i * 72)
+        partes.append((f"petalo{i}", "p", circulo(c + 5.4 * math.cos(a), c + 5.4 * math.sin(a), 4.1)))
+    return armar([(n, l, (lambda f: (lambda u, v: f(u + c, v + c)))(f)) for n, l, f in partes])
 
 
-# ======================================================================
-# Los juegos: dibujos y colores
-# ======================================================================
+def sol_rayado():
+    """Sol de atardecer vaporwave: rosa arriba, celeste abajo, cortado por franjas que se ensanchan."""
+    c, r = 10.5, 9.6
+    franjas = [(11.4, 12.2), (13.6, 14.8), (16.0, 17.6), (18.4, 20.4)]
+    def d(x, y):
+        if math.hypot(x - c, y - c) > r or any(a <= y < b for a, b in franjas):
+            return None
+        return "p" if y < 7 else "l" if y < 11.4 else "b"
+    return contornear(mascara(21, 21, d))
+
+
+def rosita_flecha():
+    """La flecha clásica, con el relleno en degradé de atardecer (lo pinta relleno_por_fila)."""
+    return flecha_base()
+
+
 def hexa(c):
     if isinstance(c, tuple):
         if len(c) == 4:
@@ -642,7 +648,7 @@ JUEGOS = {
         "nombre": "Plata quemada",
         "dibujos": {"flecha": plata_flecha(), "mano": destello(), "texto": ibeam(), "espera": disco(),
                     "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
-                    "mira": destello(7.5, 17), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},
+                    "mira": mira("o", "w", 4), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},
         "colores": {"X": "#0b0b0b", "o": "#d7deec", "d": "#6f7c99", "w": "#ffffff", "e": "#ffd6f5", "f": "#cfeeff",
                     "g": ("#d9e6ff", 110), "h": "#fff1c2", "t": ("#ffffff", 60)},
         "luz": "#ffffff", "sombra": "#4a5470", "proyectada": 110,
@@ -658,7 +664,7 @@ JUEGOS = {
         "luz": "#c9c3b8", "sombra": "#5e5953", "proyectada": 110,
     },
     "tinta": {
-        "nombre": "Tinta y aguja",
+        "nombre": "Amador",
         "dibujos": {"flecha": daga(), "mano": corazon(), "texto": aguja(), "espera": halo(agrandar(CALAVERA)),
                     "prohibido": halo(prohibido("o")), "lupa-mas": halo(lupa("+", "o", "g", "o")),
                     "lupa-menos": halo(lupa("-", "o", "g", "o")), "mira": halo(mira("o", "o", 3)),
@@ -667,15 +673,15 @@ JUEGOS = {
                     "r": "#d4142e", "g": ("#2a9d5c", 140), "c": "#bdb39a", "k": "#0b0b0b"},
         "luz": "#ff6b7d", "sombra": "#6e0614", "proyectada": 0,
     },
-    "oficina": {
-        "nombre": "Horario de oficina",
-        "dibujos": {"flecha": flecha_base(), "mano": agrandar(MANITO), "texto": ibeam(),
-                    "espera": agrandar([[{"r": "X"}.get(c, c) for c in f] for f in reloj_arena()]),
-                    "prohibido": prohibido("r", "o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
-                    "mira": mira("X", "X"), "mapa": alfiler("o", "d"), "arrastrar": cruz_mover()},
-        "colores": {"X": "#000000", "o": "#ffffff", "w": "#ffffff", "r": "#e01b1b", "s": "#e8c84a", "g": ("#a6caf0", 150),
-                    "d": "#808080"},
-        "proyectada": 0,
+    "rosita": {
+        "nombre": "Rosita",
+        "dibujos": {"flecha": rosita_flecha(), "mano": flor(), "texto": ibeam(), "espera": sol_rayado(),
+                    "prohibido": prohibido("p"), "lupa-mas": lupa("+", "b", "g", "p"), "lupa-menos": lupa("-", "b", "g", "p"),
+                    "mira": mira("p", "b", 4), "mapa": alfiler("p", "b"), "arrastrar": cruz_mover("b")},
+        "colores": {"X": "#2b1a3d", "o": "#ffd3e4", "p": "#ffb7d2", "l": "#e2c4f2", "b": "#9fdcff", "w": "#ffe4ef",
+                    "g": ("#d8f3ff", 150)},
+        "luz": "#ffffff", "sombra": "#b98fc9", "proyectada": 110,
+        "relleno_por_fila": lambda t: "#ffd0e3" if t < .34 else "#f0cbec" if t < .55 else "#cfd8fb" if t < .72 else "#aee2ff",
     },
 }
 
@@ -716,7 +722,7 @@ def caliente(nombre, m, juego):
     pintados = [(x, y) for y, f in enumerate(m) for x, c in enumerate(f) if c != "."]
     if nombre == "flecha":
         return min(pintados, key=lambda p: (p[0] + p[1], p[1]))
-    if nombre == "mano" and juego in ("basura", "oficina"):
+    if nombre == "mano" and juego == "basura":
         y = min(p[1] for p in pintados)
         xs = [p[0] for p in pintados if p[1] == y]
         return (round(sum(xs) / len(xs)), y)

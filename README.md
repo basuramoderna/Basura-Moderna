@@ -8,7 +8,8 @@ Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio es
 
 - **Sin textos de entrada:** Tocatas, Editorial y Radio ya no abren con las ventanas basura_en_vivo.txt, editorial_laucha.txt y warén_fm_66-6.txt.
 - **Indicaciones al centro:** sobre el archivo dice «Haz clic en una tocata para ver su ficha» y sobre el cartel «Haz clic en un artista para ver su ficha». Al filtrar o buscar, vuelve a decir cuántas quedan.
-- **Mouse:** la vista previa de cada juego muestra los diez cursores (también el de escribir, el del mapa, el de arrastrar y las lupas). «Mano de obra» pasa a llamarse **Rolinga** («Ya llegó la vieja») y «Fósforo», **Computín** («%appdata%»).
+- **Mouse:** la vista previa de cada juego muestra los diez cursores (también el de escribir, el del mapa, el de arrastrar y las lupas). Nombres nuevos: **Rolinga** (antes Mano de obra), **Computín** (antes Fósforo), Plata quemada, Plaga, **Amador** (antes Tinta y aguja) y **Rosita**, un juego nuevo vaporwave floral en rosa pálido y celeste (flecha en degradé de atardecer, una flor en los enlaces, un sol rayado de espera) que reemplaza a Horario de oficina. Se emparejaron los tamaños: la flecha de Plaga ya no pasa de 32 px y la mira de Plata quemada es del tamaño de las demás.
+- **Estilos** (antes «Paleta de colores»): **Noctan** es el de la casa y ahora tiene la forma de ventana que tenía «Experiencia» (marco grueso, esquinas redondas arriba, título en negrita), en rojo. **Calico** es nuevo: rosado y fucsia, todo redondito, con un corazón en el título. Los demás cambian de nombre: Frutiger (Pecera), Consola (Cenicero), Ventanas (2000) y Reactor. Quien tenía elegido Experiencia u Horario de oficina vuelve a lo de la casa.
 
 ### Versión 10.4
 

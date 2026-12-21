@@ -71,25 +71,32 @@
   // Propiedades de pantalla (9.2): clic en «BM//OS» → elegir el mouse y la paleta de la interfaz.
   // Se aplica al tiro y se guarda solo en este navegador (localStorage «bm-tema»); la cabeza de
   // cada página lo vuelve a poner antes de pintar. «Restablecer» vuelve al rojo y al mouse de la casa.
-  // Seis juegos de mouse (herramientas/cursores.py) y seis paletas (css/componentes/temas.css).
+  // Seis juegos de mouse (herramientas/cursores.py) y seis estilos (css/componentes/temas.css).
   const CURSORES = [
     ["basura", "Rolinga", "Ya llegó la vieja"],
     ["fosforo", "Computín", "%appdata%"],
-    ["plata", "Plata quemada", "Cromo de PS2, destellos y un CD."],
-    ["plaga", "Plaga", "La rata: cola, hocico y queso."],
-    ["tinta", "Tinta y aguja", "Flash de tatuaje: daga, corazón y calavera."],
-    ["oficina", "Horario de oficina", "El escritorio de 1998."]
+    ["plata", "Plata quemada", "%appdata%"],
+    ["plaga", "Plaga", "La rata es un cursor"],
+    ["tinta", "Amador", "A buen entendedor, pocas palabras"],
+    ["rosita", "Rosita", "Todo va a estar bien"]
   ];
+  // Estilos (11.1): cada uno cambia el color y la forma de las ventanas. Noctan (el de la casa) es el de
+  // «Experiencia» pasado a rojo; Calico reemplaza a Experiencia.
   const PALETAS = [
-    ["basura", "Brasa", "El rojo de la casa."],
-    ["aero", "Pecera", "Ventanas de vidrio celeste, todo redondeado."],
-    ["mate", "Cenicero", "Negro plano y esquinas rectas, sin brillos."],
-    ["w2k", "2000", "Gris seco con relieve y barra azul."],
-    ["xp", "Experiencia", "Marco azul grueso y título en negrita."],
-    ["acido", "Reactor", "Terminal verde que brilla en la oscuridad."]
+    ["basura", "Noctan", "a no pueo?"],
+    ["aero", "Frutiger", "El futuro que nunca fue"],
+    ["mate", "Consola", "Se ve mejor después de borrar system32"],
+    ["w2k", "Ventanas", "De tiempos mejores"],
+    ["calico", "Calico", "Para gatos y hadas por igual"],
+    ["acido", "Reactor", "Hermanito que me diste ando fluorescente"]
   ];
   function leerTema() {
-    try { return { paleta: "basura", cursor: "basura", ...JSON.parse(localStorage.getItem("bm-tema") || "{}") }; } catch { return { paleta: "basura", cursor: "basura" }; }
+    let tema;
+    try { tema = { paleta: "basura", cursor: "basura", ...JSON.parse(localStorage.getItem("bm-tema") || "{}") }; } catch { tema = { paleta: "basura", cursor: "basura" }; }
+    // Lo que se guardó antes de la 11.1: «Experiencia» ahora es Noctan y «Horario de oficina» ya no existe
+    if (tema.paleta === "xp") tema.paleta = "basura";
+    if (tema.cursor === "oficina") tema.cursor = "basura";
+    return tema;
   }
   function aplicarTema(tema) {
     for (const clave of ["paleta", "cursor"]) {
@@ -146,7 +153,7 @@
       restablecer.addEventListener("click", () => { aplicarTema({ paleta: "basura", cursor: "basura" }); marcar(); });
       const aceptar = Object.assign(nodo("button", "boton-sistema", "Aceptar"), { type: "submit" });
       acciones.append(restablecer, aceptar);
-      cuerpo.append(grupo("cursor", "Mouse", CURSORES, muestraCursor), grupo("paleta", "Paleta de colores", PALETAS, muestraPaleta), acciones);
+      cuerpo.append(grupo("cursor", "Mouse", CURSORES, muestraCursor), grupo("paleta", "Estilos", PALETAS, muestraPaleta), acciones);
       dialogoTema.append(barra, cuerpo);
       // Clic fuera de la ventana (en el fondo oscuro) también la cierra
       dialogoTema.addEventListener("click", e => { if (e.target === dialogoTema) dialogoTema.close(); });

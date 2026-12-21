@@ -1,6 +1,8 @@
 /* ==========================================================================
    Temas de BM//OS (9.2): clic en «BM//OS» abre propiedades_de_pantalla.exe.
-   La paleta solo cambia el rojo de la interfaz (ventanas, botones, barras);
+   Estilos (11.1, antes «paletas»): basura = Noctan (el de la casa), aero = Frutiger, mate = Consola,
+   w2k = Ventanas, calico = Calico, acido = Reactor. Cada estilo cambia el rojo de la interfaz
+   (ventanas, botones, barras) y la forma de las ventanas;
    los afiches, el logo y los dibujos siguen siendo los de siempre.
    La elección vive solo en el navegador (localStorage «bm-tema») y se aplica
    antes de pintar, desde la cabeza de cada página (data-paleta y data-cursor).
@@ -37,15 +39,16 @@
     --rojo-medio: #1d4a8a;
     --rojo-oscuro: #0a246a;
   }
-  :root[data-paleta="xp"] {
-    --rojo: #4a8bff;
-    --rojo-profundo: #0831d9;
-    --rojo-sombra: #001a7a;
-    --rojo-luz: #b9d6ff;
-    --rojo-brillo: #6aa5ff;
-    --rojo-claro: #3d8bff;
-    --rojo-medio: #0a5ef0;
-    --rojo-oscuro: #0636b8;
+  /* Calico (11.1): rosado, fucsia y girly */
+  :root[data-paleta="calico"] {
+    --rojo: #ff4fa3;
+    --rojo-profundo: #c2186b;
+    --rojo-sombra: #5a0a33;
+    --rojo-luz: #ffe0f0;
+    --rojo-brillo: #ffa6d2;
+    --rojo-claro: #ff7ab8;
+    --rojo-medio: #e0388a;
+    --rojo-oscuro: #9c1458;
   }
 
   :root[data-paleta="acido"] {
@@ -171,42 +174,100 @@
     background: none;
   }
 
-  /* Experiencia: Luna de XP. Marco azul grueso, esquinas de arriba bien redondas y título en negrita con sombra */
-  :root[data-paleta="xp"] .ventana {
+  /* Noctan (11.1, el de la casa): la ventana Luna de XP que antes era «Experiencia», pasada a rojo.
+     Marco grueso, esquinas de arriba bien redondas y título en negrita con sombra. Va con los colores
+     de la paleta (--rojo-…), así una ventana que cambia sus colores (la morada de la página secreta)
+     conserva su color. [data-paleta="xp"] es quien eligió «Experiencia» antes de la 11.1. */
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .ventana {
     border-radius: 9px 9px 0 0;
     padding: 0 4px 4px;
-    background: linear-gradient(90deg, #0831d9, #166aee 4%, #0a4ee0 50%, #166aee 96%, #0831d9);
-    box-shadow: inset 0 0 0 1px #001ea0, 7px 7px 0 rgba(0, 0, 0, .55);
+    background: linear-gradient(90deg, var(--rojo-oscuro), var(--rojo-claro) 4%, var(--rojo-medio) 50%, var(--rojo-claro) 96%, var(--rojo-oscuro));
+    box-shadow: inset 0 0 0 1px var(--rojo-sombra), 7px 7px 0 rgba(0, 0, 0, .55);
   }
-  :root[data-paleta="xp"] .ventana-barra {
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .ventana-barra {
     min-height: 32px;
     margin: 0 -4px;
     padding: 4px 5px 3px 10px;
     border-radius: 9px 9px 0 0;
-    background: linear-gradient(#3a8cff 0%, #0f63f2 8%, #0a58e6 40%, #0350d8 85%, #0638a8 100%);
-    box-shadow: inset 0 1px 0 #8cc1ff, inset 1px 0 0 #2d79f5, inset -1px 0 0 #0638a8;
+    background: linear-gradient(var(--rojo-brillo) 0%, var(--rojo-claro) 8%, var(--rojo-medio) 40%, var(--rojo-profundo) 85%, var(--rojo-oscuro) 100%);
+    box-shadow: inset 0 1px 0 var(--rojo-luz), inset 1px 0 0 var(--rojo-claro), inset -1px 0 0 var(--rojo-oscuro);
+    color: #fff;
     font: 700 17px/1.2 "Trebuchet MS", Tahoma, sans-serif;
     letter-spacing: 0;
-    text-shadow: 1px 1px 0 #0a1f6b;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
   }
-  :root[data-paleta="xp"] .ventana-barra::after {
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .ventana-barra::after {
     content: none;
   }
-  :root[data-paleta="xp"] .ventana-cuerpo {
-    border: 1px solid #001ea0;
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .ventana-cuerpo {
+    border: 1px solid var(--rojo-sombra);
   }
-  :root[data-paleta="xp"] .ventana-minimizar {
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .ventana-minimizar {
     width: 22px;
     height: 22px;
     border: 1px solid #fff;
     border-radius: 3px;
-    background: radial-gradient(circle at 30% 25%, #9cc7ff, #3a85ff 45%, #1453d8);
+    background: radial-gradient(circle at 30% 25%, var(--rojo-luz), var(--rojo-claro) 45%, var(--rojo-profundo));
     box-shadow: none;
   }
-  :root[data-paleta="xp"] .ventana-minimizar::before {
+  :root:is(:not([data-paleta]), [data-paleta="xp"]) .ventana-minimizar::before {
     width: 8px;
     height: 3px;
     box-shadow: none;
+  }
+
+  /* Calico (11.1): rosado y fucsia, todo redondito. Marco de caramelo con borde blanco, barra con
+     brillo de esmalte, un corazón antes del título y el botón redondo. */
+  :root[data-paleta="calico"] .ventana {
+    border-radius: 16px;
+    padding: 0 5px 5px;
+    background: repeating-linear-gradient(135deg, #ffc2df 0 6px, #ffb0d4 6px 12px);
+    box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--rojo-profundo), 6px 6px 0 rgba(90, 10, 51, .55);
+  }
+  :root[data-paleta="calico"] .ventana-barra {
+    min-height: 34px;
+    margin: 0 -5px;
+    padding: 4px 6px 3px 12px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(#ffd9ec 0%, #ff8cc4 30%, #f0509b 70%, #d2307f 100%);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 var(--rojo-oscuro);
+    color: #fff;
+    font: 700 17px/1.2 "Trebuchet MS", Tahoma, sans-serif;
+    letter-spacing: .01em;
+    text-shadow: 1px 1px 0 var(--rojo-oscuro), 0 0 6px rgba(255, 255, 255, .5);
+  }
+  :root[data-paleta="calico"] .ventana-barra span::before {
+    content: "♡ ";
+  }
+  :root[data-paleta="calico"] .ventana-barra::after {
+    inset: 2px 14px 58% 14px;
+    border-radius: 12px 12px 30px 30px / 12px 12px 10px 10px;
+    background: linear-gradient(rgba(255, 255, 255, .6), rgba(255, 255, 255, 0));
+  }
+  :root[data-paleta="calico"] .ventana-cuerpo {
+    border: 2px solid #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--rojo-medio);
+  }
+  :root[data-paleta="calico"] .ventana.minimizada .ventana-barra {
+    border-radius: 16px;
+  }
+  :root[data-paleta="calico"] .ventana-minimizar {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #ffa6d2 40%, #e0388a);
+    box-shadow: 0 0 0 1px var(--rojo-oscuro);
+  }
+  :root[data-paleta="calico"] .ventana-minimizar::before {
+    background: var(--rojo-oscuro);
+    box-shadow: none;
+  }
+  :root[data-paleta="calico"] .ventana.minimizada .ventana-minimizar::before {
+    border-color: var(--rojo-oscuro);
+    background: none;
   }
 
   /* Reactor: terminal de fósforo. Marco de doble línea verde, esquinas rectas, título en negro con [ ] y brillo */
@@ -432,8 +493,8 @@
   .tema-muestra[data-p="mate"] i { border-color: #6b6964; background: #2a2a29; }
   .tema-muestra[data-p="w2k"] { border-radius: 0; background: linear-gradient(90deg, #0a246a, #a6caf0); box-shadow: 0 0 0 2px #d4d0c8; }
   .tema-muestra[data-p="w2k"] i { border: 0; border-radius: 0; background: #d4d0c8; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040; }
-  .tema-muestra[data-p="xp"] { background: linear-gradient(#b9d6ff, #3d8bff 10%, #0a5ef0 55%, #0636b8); }
-  .tema-muestra[data-p="xp"] i { background: #3d8bff; }
+  .tema-muestra[data-p="calico"] { border-radius: 9px 9px 0 0; background: linear-gradient(#ffd9ec, #ff8cc4 30%, #f0509b 70%, #d2307f); box-shadow: 0 0 0 2px #fff inset; }
+  .tema-muestra[data-p="calico"] i { width: 12px; border-width: 2px; border-radius: 50%; background: #ffa6d2; }
   .tema-muestra[data-p="acido"] { background: linear-gradient(#eaffb8, #9fe01a 10%, #5f9400 55%, #2d4700); }
   .tema-muestra[data-p="acido"] i { background: #9fe01a; }
   .tema-acciones {
@@ -471,6 +532,9 @@
     }
     :root:is([data-paleta="mate"], [data-paleta="w2k"], [data-paleta="acido"]) ::-webkit-scrollbar-thumb {
       border-radius: 0;
+    }
+    :root[data-paleta="calico"] ::-webkit-scrollbar-thumb {
+      border-radius: 8px;
     }
     :root[data-paleta="w2k"] ::-webkit-scrollbar-track {
       background: repeating-conic-gradient(#d4d0c8 0 25%, #fff 0 50%) 0 0 / 2px 2px;
