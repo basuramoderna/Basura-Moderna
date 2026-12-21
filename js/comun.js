@@ -765,7 +765,8 @@ function conTachados(frase) {
   return span;
 }
 
-// Marquesina con las frases de data/sitio.json y, en el inicio, la próxima fecha.
+// Frases de data/sitio.json y, en el inicio, la próxima fecha, corriendo como marquesina. Desde la 11.4
+// van en una cajita ácida dentro del banner, arriba del título (antes, en una cinta bajo el banner).
 // Las frases salen en orden al azar en cada visita, sin repetir la misma dos veces seguidas.
 // La próxima fecha (en el inicio) abre cada vuelta de frases.
 function barajar(lista) {
@@ -795,7 +796,7 @@ function ordenDeFrases(frases, extra) {
   return orden;
 }
 function iniciarMarquesina(sitio, extra = []) {
-  const caja = document.querySelector(".marquesina");
+  const caja = document.querySelector(".caja-frases");
   if (!caja) return;
   const frases = (sitio.marquesina || []).filter(Boolean);
   extra = extra.filter(Boolean);
@@ -810,9 +811,9 @@ function iniciarMarquesina(sitio, extra = []) {
     pista.append(grupo);
   }
   caja.replaceChildren(pista);
-  // Velocidad pareja aunque cambie el largo del texto: unos 60 píxeles por segundo.
+  // Velocidad pareja aunque cambie el largo del texto: unos 50 píxeles por segundo (la caja es chica)
   const ancho = pista.firstElementChild.getBoundingClientRect().width;
-  if (ancho) pista.style.animationDuration = Math.round(ancho / 60) + "s";
+  if (ancho) pista.style.animationDuration = Math.round(ancho / 50) + "s";
 }
 
 // ---- 6. Compartir y calendario ----
@@ -1049,7 +1050,7 @@ document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();
 sonido.iniciar();
 iniciarBotonMovimiento();
-// (la página de The Bolsing of Noisac no carga js/datos.js: ahí no hay banner ni marquesina)
+// (la página de The Bolsing of Noisac no carga js/datos.js: ahí no hay banner ni frases)
 window.datosListos?.then(datos => {
   iniciarFondo(datos.sitio.canales);
   setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página

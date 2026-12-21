@@ -1,7 +1,9 @@
 /* ==========================================================================
    Cabecera: barra de sistema (BM//OS), menú, buscador del sitio y barra de anclas.
-   Computador (más de 1000 px): barra de sistema arriba, menú rojo pegado con el buscador a la izquierda.
-   Tablet (761–1000 px): el buscador sube a una fila propia en la barra de sistema.
+   11.4, computador (más de 1000 px): barra de sistema arriba, más alta, con el buscador al centro;
+   el menú rojo va bajo el banner con los botones centrados y se pega arriba al llegar. Al bajar del
+   banner aparece la sub-barra: las partes de la página a la izquierda y el buscador a la derecha.
+   Tablet (761–1000 px): igual, pero arriba el buscador va en una fila propia de la barra de sistema.
    Celular (hasta 760 px): la barra de sistema queda pegada arriba (BM//OS, hora y lupa),
    el menú baja al borde inferior y la barra de anclas aparece bajo la barra de sistema.
    ========================================================================== */
@@ -171,6 +173,20 @@
     text-align: right;
     white-space: nowrap;
   }
+  /* 11.4: en computador la barra de sistema crece para que quepa el buscador, al centro */
+  @media (min-width: 1001px) {
+    .barra-sistema-interior {
+      min-height: 52px;
+    }
+    .barra-sistema-interior .buscador-sitio {
+      flex: 0 1 460px;
+      margin-inline: auto;
+    }
+    .barra-sistema-interior .buscador-lista {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
   /* Lupa de la barra de sistema: solo en celular, abre y cierra el buscador */
   .barra-sistema-lupa {
     display: none;
@@ -255,11 +271,14 @@
   .con-buscador .franja-interior::before {
     background-image: radial-gradient(circle, rgba(0, 0, 0, .55) 0 1px, transparent 1.2px);
   }
+  .con-buscador .franja-interior {
+    justify-content: center;
+  }
   .con-buscador .localidades {
-    justify-content: flex-end;
+    justify-content: center;
     width: auto;
     min-width: 0;
-    margin: 0;
+    margin: 0 auto;
     padding-inline: 0;
   }
   @media (min-width: 761px) {
@@ -426,28 +445,42 @@
     font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
 
-  /* ---- Barra de anclas (7.4): baja bajo el menú cuando el banner sale de la pantalla ---- */
+  /* ---- Barra de anclas (7.4): baja bajo el menú cuando el banner sale de la pantalla ----
+     11.4: se abre con un recorte por escalones (clip-path) en vez de max-height, para que la lista
+     de resultados del buscador pueda salir por debajo de la barra. */
   .barra-anclas {
     max-height: 0;
     overflow: hidden;
     visibility: hidden;
     background: linear-gradient(#ffffff 0%, #f1f1ef 50%, #e2e1dc 100%);
     box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #9a9890;
-    transition: max-height .24s steps(4), visibility 0s .24s;
   }
   .barra-anclas.visible {
-    max-height: 60px;
+    max-height: none;
+    overflow: visible;
     visibility: visible;
     border-block: 1px solid var(--tinta-fotocopia);
-    transition: max-height .24s steps(4), visibility 0s;
+    animation: anclas-baja .24s steps(4);
+  }
+  @keyframes anclas-baja {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
   }
   .barra-anclas-interior {
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: flex-end;  /* 9.2: «Ir a:» pegado a los botones, no confundirlo con otro buscador */
+    justify-content: flex-start;  /* 11.4: partes de la página a la izquierda, buscador a la derecha */
     gap: 10px;
-    min-height: 44px;
+    min-height: 46px;
+  }
+  .barra-anclas .buscador-sitio {
+    flex: 0 1 340px;
+    margin-left: auto;
+  }
+  .barra-anclas .buscador-lista {
+    left: auto;
+    right: 0;
   }
   .barra-anclas-interior::before {
     height: 60%;
@@ -460,7 +493,7 @@
   }
   .barra-anclas-botones {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 8px;
     min-width: 0;
     overflow-x: auto;
@@ -495,6 +528,17 @@
 
   /* ---- Tablet: el buscador sube a una fila propia en la barra de sistema ---- */
   @media (max-width: 1000px) {
+    /* En la sub-barra, nombres cortos para que quepa el buscador (11.4) */
+    .barra-anclas .ancla-larga {
+      display: none;
+    }
+    .barra-anclas .ancla-corta {
+      display: inline;
+    }
+    .barra-anclas .buscador-sitio {
+      flex: 0 1 260px;
+      min-width: 190px;
+    }
     .barra-sistema-nombre {
       display: none;
     }
@@ -633,6 +677,9 @@
       color: var(--rojo);
     }
 
+    .barra-anclas.sin-anclas {
+      display: none;
+    }
     /* Anclas: bajo la barra de sistema, con nombres cortos */
     .barra-anclas {
       position: fixed;

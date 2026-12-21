@@ -273,6 +273,7 @@
     return true;
   }
 
+  let reubicarBuscador = () => {};
   function montarBuscador() {
     const cabecera = document.querySelector(".franja-localidades");
     const menu = cabecera?.querySelector(".localidades");
@@ -298,10 +299,12 @@
     formulario.append(etiqueta, lupa, campo, lista);
     const interior = nodo("div", "ancho franja-interior");
     menu.replaceWith(interior);
-    interior.append(formulario, menu);
+    interior.append(menu);
     cabecera.classList.add("con-buscador");
 
-    // Hasta 1000 px el buscador sube a la barra de sistema; en celular se abre con la lupa.
+    // 11.4: el buscador vive en la barra de sistema (negra), al centro; en tablet, en una fila propia
+    // de esa barra. Cuando el banner sale de la pantalla baja a la sub-barra, a la derecha de las
+    // partes de la página (ver montarAnclas). En celular sigue en la barra de sistema, tras la lupa.
     const tablet = matchMedia(TABLET), celular = matchMedia(CELULAR);
     let botonLupa = null;
     if (barraSistema) {
@@ -318,13 +321,28 @@
         if (abrir) campo.focus();
       });
     }
+    let esperando = false;
     const ubicar = () => {
-      if (tablet.matches && barraSistema) barraSistema.append(formulario);
-      else interior.prepend(formulario);
+      // Mientras se escribe no se mueve (perdería el foco): se mueve un rato después de salir del campo,
+      // para no cortar el clic en un resultado.
+      if (document.activeElement === campo) {
+        if (!esperando) {
+          esperando = true;
+          campo.addEventListener("blur", () => setTimeout(() => { esperando = false; ubicar(); }, 250), { once: true });
+        }
+        return;
+      }
+      const subbarra = !celular.matches && document.querySelector(".barra-anclas.visible .barra-anclas-interior");
+      const filaSistema = barraSistema?.querySelector(".barra-sistema-interior");
+      if (subbarra) { if (formulario.parentNode !== subbarra) subbarra.append(formulario); }
+      else if (!barraSistema) { if (formulario.parentNode !== interior) interior.prepend(formulario); }
+      else if (tablet.matches) { if (formulario.parentNode !== barraSistema) barraSistema.append(formulario); }
+      else if (formulario.parentNode !== filaSistema) filaSistema.insertBefore(formulario, filaSistema.querySelector(".barra-sistema-estado"));
       const plegado = celular.matches && !campo.value;
       formulario.hidden = plegado;
       botonLupa?.setAttribute("aria-expanded", String(!plegado));
     };
+    reubicarBuscador = ubicar;
     ubicar();
     tablet.addEventListener("change", ubicar);
     celular.addEventListener("change", ubicar);
@@ -417,16 +435,19 @@
   // 3. Barra de anclas (7.4): cuando el banner sale de la pantalla aparece una barra
   // con un botón por cada subtítulo de la página. Marca la parte que se está viendo.
   // En celular usa nombres cortos y queda bajo la barra de sistema.
+  // 11.4: en computador y tablet la sub-barra lleva además el buscador, a la derecha. Las páginas sin
+  // banner (fichas, 404) la muestran cuando sale la barra de sistema, aunque sea solo con el buscador.
   // ------------------------------------------------------------------
   const CORTOS = {
     "QUÉ $%&! ES BASURA MODERNA": "QUÉ ES", "CONTÁCTANOS": "CONTACTO", "MAPA DEL CIRCUITO": "MAPA",
-    "ARCHIVO DE TOCATAS": "ARCHIVO", "LO MÁS NUEVO": "NUEVO", "HABLA BASURA": "HABLA", "MUESTRARIO VIRTUAL": "MUESTRARIO",
+    "ARCHIVO DE TOCATAS": "ARCHIVO", "PUBLICACIONES": "PUBLICADO", "HABLA BASURA": "HABLA", "TIPOGRAFÍAS": "TIPOS",
     "HAZ TU FANZINE": "FANZINE", "FRECUENCIA MODULADA": "FM", "LA CABINA": "CABINA", "ROTACIÓN SEMANAL": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
   };
   function montarAnclas() {
     const cabecera = document.querySelector(".franja-localidades.con-buscador");
     const banner = document.querySelector(".portada, .cab-seccion");
-    if (!cabecera || !banner || !("IntersectionObserver" in window)) return;
+    const vigia = banner || barraSistema;
+    if (!cabecera || !vigia || !("IntersectionObserver" in window)) return;
     const destinos = [...document.querySelectorAll("main .seccion .caja-titulo")].map(h2 => {
       const seccion = h2.closest(".seccion");
       if (!seccion || seccion.hidden) return null;
@@ -435,11 +456,11 @@
       const nombre = (h2.querySelector(".solo-lector")?.textContent || h2.textContent).trim();
       return { id, nombre, seccion };
     }).filter(Boolean);
-    if (destinos.length < 2) return;
+    const conAnclas = destinos.length >= 2;
     const barra = nodo("nav", "barra-anclas");
-    barra.setAttribute("aria-label", "Partes de esta página");
+    barra.setAttribute("aria-label", conAnclas ? "Partes de esta página" : "Buscar");
+    barra.classList.toggle("sin-anclas", !conAnclas);
     const interior = nodo("div", "ancho barra-anclas-interior");
-    interior.append(nodo("span", "barra-anclas-rotulo", "Ir a:"));
     const lista = nodo("div", "barra-anclas-botones");
     const enlaces = destinos.map(d => {
       const a = enlace("", "#" + d.id);
@@ -450,7 +471,7 @@
       lista.append(a);
       return a;
     });
-    interior.append(lista);
+    if (conAnclas) interior.append(nodo("span", "barra-anclas-rotulo", "Ir a:"), lista);
     barra.append(interior);
     cabecera.append(barra);
     barra.inert = true;
@@ -459,13 +480,16 @@
     const ubicar = () => (celular.matches ? document.body.append(barra) : cabecera.append(barra));
     ubicar();
     celular.addEventListener("change", ubicar);
+    // Con banner, la sub-barra sale cuando el banner pasa bajo la barra roja ya pegada arriba
     new IntersectionObserver(([e]) => {
       const mostrar = !e.isIntersecting;
       cabecera.classList.toggle("con-anclas", mostrar);
       barra.classList.toggle("visible", mostrar);
-      raiz.classList.toggle("anclas-visibles", mostrar);
+      raiz.classList.toggle("anclas-visibles", mostrar && conAnclas);
       barra.inert = !mostrar;
-    }, { rootMargin: "-60px 0px 0px 0px" }).observe(banner);
+      reubicarBuscador();
+    }, { rootMargin: banner ? "-52px 0px 0px 0px" : "0px" }).observe(vigia);
+    if (!conAnclas) return;
     const visibles = new Map();
     const observador = new IntersectionObserver(entradas => {
       entradas.forEach(e => visibles.set(e.target, e.isIntersecting));

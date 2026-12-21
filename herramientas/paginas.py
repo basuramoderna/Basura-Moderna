@@ -3,7 +3,9 @@
 Cada HTML marca con comentarios dónde van las partes que se repiten en todas las páginas:
 
     <!-- comun:cabeza -->          … <!-- /comun -->   ícono, precarga de letra, script previo y CSS
-    <!-- comun:cabecera tocatas --> … <!-- /comun -->   barra de sistema y menú (con la página actual marcada)
+    <!-- comun:cabecera -->        … <!-- /comun -->   saltar al contenido y barra de sistema (negra)
+    <!-- comun:menu tocatas -->    … <!-- /comun -->   menú rojo (con la página actual marcada). Desde la 11.4 va
+                                                        bajo el banner, donde antes iba la marquesina
     <!-- comun:scripts archivo mapa --> … <!-- /comun -->   scripts: los de la página van entre los comunes
     <!-- comun:pie -->             … <!-- /comun -->   pie con los botones 88×31
 
@@ -35,8 +37,10 @@ def bloque(nombre, args, version):
     if nombre == "cabeza":
         return plantilla("cabeza", version=version)
     if nombre == "cabecera":
+        return plantilla("cabecera")
+    if nombre == "menu":
         actual = args[0] if args else ""
-        return plantilla("cabecera", **{f"actual_{s}": ' aria-current="page"' if s == actual else "" for s in SECCIONES})
+        return plantilla("menu", **{f"actual_{s}": ' aria-current="page"' if s == actual else "" for s in SECCIONES})
     if nombre == "pie":
         return plantilla("pie")
     if nombre == "scripts":

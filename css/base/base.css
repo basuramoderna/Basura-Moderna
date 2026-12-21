@@ -167,7 +167,7 @@
     animation: arranque-respaldo 0s 3.5s forwards;
   }
   html.anclas-visibles {
-    scroll-padding-top: 100px;
+    scroll-padding-top: 110px;
   }
   @media (max-width: 760px) {
     html.anclas-visibles {

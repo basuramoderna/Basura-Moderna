@@ -1,8 +1,15 @@
-# BASURAMODERNA.CL VERSIÓN 11.3
+# BASURAMODERNA.CL VERSIÓN 11.4
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 11.4
+
+- **Cabecera nueva (computador y tablet):** el buscador sube a la barra negra de sistema, que crece para que quepa, al centro entre BM//OS y la hora (en tablet, en una fila propia de esa barra). El menú rojo va bajo el banner, donde estaba la cinta amarilla, con los botones centrados; sube con el banner y se pega arriba al llegar. Desde ahí aparece la sub-barra con las partes de la página a la izquierda y el buscador a la derecha; al volver al banner la sub-barra se va y quedan solo la barra negra arriba y la roja bajo el banner. En las páginas sin banner (fichas, 404) la sub-barra sale con solo el buscador cuando la barra negra se va. En tablet la sub-barra usa los nombres cortos. Mientras se escribe en el buscador no se mueve. El celular no cambia: menú abajo y buscador tras la lupa.
+- **Plantillas:** `comun:cabecera` trae ahora solo la barra negra y el menú rojo es un bloque aparte, `comun:menu`, que en las páginas con banner va después del banner.
+- **Frases en el banner:** la cinta amarilla se fue; sus frases corren como marquesina en una cajita ácida dentro del banner, arriba del título, en Inicio, Tocatas, Editorial y Radio (las fichas, sin banner, no la llevan). En el inicio sigue abriendo con la próxima fecha.
+- **HUD del banner:** el BM-SCAN pasa abajo a la izquierda y la alerta abajo a la derecha. En el inicio el logo deja aire abajo para que el radar no lo tape.
 
 ### Versión 11.3
 

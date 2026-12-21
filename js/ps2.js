@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 11.3
+// CAPA PS2 — versión 11.4
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -303,7 +303,7 @@
   // más o menos una cada pantalla y media de alto, alternando lados.
   function cromoEnCostados() {
     document.querySelector(".cromo-costados")?.remove();
-    const banner = document.querySelector(".portada, .cab-seccion, .marquesina");
+    const banner = document.querySelector(".portada, .cab-seccion, .franja-localidades");
     const pie = document.querySelector("footer");
     if (!pie) return;
     const desde = banner ? banner.getBoundingClientRect().bottom + scrollY + 80 : 300;
