@@ -375,10 +375,6 @@
   .manifiesto-texto {
     text-align: left;
   }
-  .ventana-intro {
-    max-width: 55rem;
-    margin-inline: auto;
-  }
 
   /* ---- Pantallas angostas ---- */
   @media (max-width: 760px) {

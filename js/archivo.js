@@ -38,7 +38,11 @@ function iniciarArchivo(tocatas) {
       }
       history.replaceState(null, "", location.pathname + (enLaDireccion.size ? "?" + enLaDireccion : "") + location.hash);
     }
-    document.getElementById("cuenta-archivo").textContent = seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas");
+    // Sin filtros, una indicación; filtrando, cuántas quedan (11.1)
+    const conFiltro = Boolean(normalizar(consulta.value) || ciudad.value || anio.value);
+    document.getElementById("cuenta-archivo").textContent = conFiltro
+      ? seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas")
+      : "Haz clic en una tocata para ver su ficha";
     muro.replaceChildren();
     if (!seleccion.length) muro.append(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra banda, ciudad o año."));
     const filtrando = Boolean(texto || ciudad.value || anio.value);

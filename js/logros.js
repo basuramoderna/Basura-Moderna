@@ -27,7 +27,7 @@
   // ------------------------------------------------------------------
   // 1. Catálogo
   // nombre · como: cómo se consigue (se ve al desbloquear) · texto: la frase (se ve al desbloquear)
-  // pista: la da DJ T.H.C en La cabina de Warén FM (js/radio.js); el panel ya no la muestra.
+  // pista: la da DJ TOLOZA en La cabina de Warén FM (js/radio.js); el panel ya no la muestra.
   //   Las pistas de los secretos solo las da a quien ya tiene el platino, en morado.
   // nivel: el color del borde de la medalla, y el orden en el panel. En el sitio no se nombra nunca:
   //   1 verde · 2 azul · 3 rojo · 4 amarillo (solo el platino) · 5 morado (secretos)
@@ -93,10 +93,10 @@
     { id: "error", nivel: 3, nombre: "PARTIDA CORRUPTA", como: "Llega a una página rota.", texto: "01000011 01001000 01010101 01010000 01000001 01001100 01001111", pista: "Hay páginas que no existen, pero que igual se pueden alcanzar. Vete a saber tú cómo.", forma: "hex", color: "cromo", icono: "404" },
     { id: "pedido", nivel: 2, nombre: "LOGRO AL DENTE", como: "Pídele un logro al buscador.", texto: "¿Para servir o llevar?", pista: "Si te falta un logro, quizás solo tienes que pedirlo.", forma: "globo", color: "oro", icono: "?" },
     { id: "offline2", nivel: 3, nombre: "PRO", como: "Consigue 60 puntos o más en The Bolsing of Noisac.", texto: "Official Basura Moment #37", pista: "Como mínimo sesenta salas, y ya estaremos hablando de un experto.", forma: "pantalla", color: "oro", icono: "60" },
-    { id: "dj", nivel: 1, nombre: "DJ T.H.C", como: "Llama al DJ.", texto: "¡TOLOZA HOMO CHAN SINTONIZANDO EN VIVO!!!", pista: "DJ T.H.C atiende llamadas en La cabina de Warén FM. Llámalo, no muerde.", forma: "casete", color: "cian", icono: "DJ" },
+    { id: "dj", nivel: 1, nombre: "DJ TOLOZA", como: "Llama al DJ.", texto: "¡DJ TOLOZA SINTONIZANDO EN VIVO!!!", pista: "DJ TOLOZA atiende llamadas en La cabina de Warén FM. Llámalo, no muerde.", forma: "casete", color: "cian", icono: "DJ" },
     { id: "zapping", nivel: 1, nombre: "ZAPPING", como: "Haz clic en «Tocata aleatoria» 5 veces.", texto: "Podría hacer esto todo el día.", pista: "Cinco veces seguidas yendo hacia donde sea y ya estás haciendo zapping.", forma: "pantalla", color: "cian", icono: "CH" },
     { id: "impaciente", nivel: 1, nombre: "IMPACIENTE", como: "Sáltate la pantalla de arranque.", texto: "Ey, ey, más despacio, cerebrito.", pista: "La pantalla de arranque se puede saltar. Para los que no tienen tiempo que perder.", forma: "rayo", color: "acido", icono: ">>" },
-    { id: "dj2", nivel: 3, nombre: "OYENTE FRECUENTE", como: "Llama al DJ 16 veces.", texto: "¡QUERIDO AUDITOR, LA PROGRAMACIÓN DE HOY ESTÁ DEDICADA A TI!!!", pista: "Los oyentes más fieles llaman a la cabina bien seguido. DJ T.H.C los anota a todos.", forma: "casete", color: "magenta", icono: "x16" },
+    { id: "dj2", nivel: 3, nombre: "OYENTE FRECUENTE", como: "Llama al DJ 16 veces.", texto: "¡QUERIDO AUDITOR, LA PROGRAMACIÓN DE HOY ESTÁ DEDICADA A TI!!!", pista: "Los oyentes más fieles llaman a la cabina bien seguido. DJ TOLOZA los anota a todos.", forma: "casete", color: "magenta", icono: "x16" },
     // Secretos (nivel 5): no se ven hasta conseguirlos y no cuentan para el total ni para el platino.
     { id: "secreto1", nivel: 5, nombre: "ARG", como: "Encuentra un código impreso.", texto: "El DJ quiere hablar contigo...", pista: "Hay frecuencias que solo existen en papel. Se escriben donde se busca.", forma: "casete", color: "magenta", icono: "#" },
     { id: "secreto2", nivel: 5, nombre: "TENEMOS QUE IR MÁS PROFUNDO", como: "Encuentra todos los códigos impresos.", texto: "CIGARRA6606", pista: "Seis frecuencias impresas... y ninguna repetida. Las ratas que las juntan todas acceden a algo aún más profundo.", forma: "ojo", color: "cromo", icono: "x6" },
@@ -408,7 +408,7 @@
         info.append(nodo("strong", "", logro.nombre), nodo("em", "logro-frase", logro.texto), nodo("span", "logro-como", logro.como),
           nodo("small", "", "Desbloqueado el " + hecho.split("-").reverse().join("/")));
       } else {
-        // Silueta sin pista: las pistas las da DJ T.H.C en La cabina de Warén FM.
+        // Silueta sin pista: las pistas las da DJ TOLOZA en La cabina de Warén FM.
         boton.setAttribute("aria-label", "Logro bloqueado");
         info.append(nodo("strong", "", "???"), nodo("small", "logro-ayuda", "Bloqueado"));
       }
@@ -672,7 +672,7 @@
   document.addEventListener("bm:fanzine", () => desbloquear("fanzine"));
   document.addEventListener("bm:hojeado", () => desbloquear("sacrilegio"));
   document.addEventListener("bm:quieto", e => { if (e.detail.quieto) desbloquear("quietos"); });
-  // DJ T.H.C / OYENTE FRECUENTE / SPAM: llamadas a la cabina, sumadas entre visitas (js/radio.js).
+  // DJ TOLOZA / OYENTE FRECUENTE / SPAM: llamadas a la cabina, sumadas entre visitas (js/radio.js).
   document.addEventListener("bm:llamada", () => {
     estado.llamadas = (estado.llamadas || 0) + 1;
     guardar();
