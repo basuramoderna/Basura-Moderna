@@ -1,8 +1,14 @@
-# BASURAMODERNA.CL VERSIÓN 11.1
+# BASURAMODERNA.CL VERSIÓN 11.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 11.2
+
+- **Rotación semanal:** se fue la ventana rotación.txt. Lo primero es «SEMANA 01 · AL AIRE» y debajo una sola línea: «Sintoniza todos los lunes para enterarte de la nueva selección semanal, en exclusiva y en [[¡¡¡PRIMERA FILA!!!]]».
+- **Un volumen por disco:** cada disco de la rotación y del archivo semanal tiene su propio volumen; mover uno ya no mueve los demás. Empieza en 80 y no se guarda entre visitas. Los que suenan desde Spotify siguen sin volumen propio (Spotify no lo permite) y en iPhone mandan los botones del teléfono.
+- **Fichas de tocata con personalidad:** cada ficha se viste con los dos tonos de su propio afiche, que `herramientas/imagenes.py` calcula al construir el sitio («afiches» en `data/espejo.json`; si un tono es muy oscuro se aclara para que se lea sobre negro). Arriba, una cabecera como la de los artistas: el afiche fotocopiado de fondo, un sello de goma («SE HIZO», «PRÓXIMA» o «¡HOY!»), etiquetas de estado, ciudad y gira, el título en letras recortadas, los datos en un boleto con íconos de cromo nuevos (calendario, reloj, pin, megáfono y estrella) y talón perforado con el código, y un HUD con canal, bandas, imágenes y fotos. Abajo, el afiche con sombra de su color y las secciones con título en cinta adhesiva; «En el cartel» se lee como la grilla de nombres de un afiche. En el celular el talón del boleto pasa abajo.
 
 ### Versión 11.1
 

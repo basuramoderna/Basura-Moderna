@@ -748,8 +748,12 @@
     color: var(--tinta-fotocopia);
     background: var(--acido);
   }
-  .ventana-rotacion {
-    margin-bottom: 36px;
+  /* 11.2: una línea suelta bajo «SEMANA 01 · AL AIRE», en vez de la ventana rotación.txt */
+  .semana-invitacion {
+    margin: -14px auto 30px;
+    font: var(--cuerpo-base)/1.5 var(--letra-texto);
+    text-align: center;
+    text-wrap: balance;
   }
   /* Archivo semanal (9.10): las semanas pasadas como botones simples, del color complementario
      a la portada de cada tema, con una barra de avance en el borde de abajo mientras suena */

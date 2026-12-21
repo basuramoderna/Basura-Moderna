@@ -431,27 +431,8 @@ function giroDeCd(cd) {
 // día dejan de sonar escondidos, se vuelve a mostrar en radio.css.)
 // 9.8: botones de casetera (play y pausa por separado, el que está apretado queda hundido),
 // barra de avance que se puede arrastrar y botones de las plataformas con pictogramas.
-// Volumen de la rotación (9.10): uno para todos los discos; se recuerda solo en este navegador
-const volumenRotacion = { nivel: 80, mudo: false, perillas: new Set(), controles: new Set() };
-try {
-  const guardado = JSON.parse(localStorage.getItem("bm-volumen-rotacion") || "null");
-  if (guardado && Number.isFinite(guardado.nivel)) Object.assign(volumenRotacion, { nivel: Math.min(100, Math.max(0, guardado.nivel)), mudo: !!guardado.mudo });
-} catch {}
-function pintarVolumen() {
-  const { nivel, mudo } = volumenRotacion;
-  for (const { perilla, silenciar, cifra } of volumenRotacion.perillas) {
-    perilla.value = nivel;
-    perilla.style.setProperty("--lleno", (mudo ? 0 : nivel) + "%");
-    silenciar.setAttribute("aria-pressed", String(mudo));
-    cifra.textContent = mudo ? "MUDO" : String(nivel).padStart(3, "0");
-  }
-}
-function fijarVolumen(nivel, mudo) {
-  Object.assign(volumenRotacion, { nivel, mudo });
-  pintarVolumen();
-  for (const control of volumenRotacion.controles) control.volumen();
-  try { localStorage.setItem("bm-volumen-rotacion", JSON.stringify({ nivel: volumenRotacion.nivel, mudo: volumenRotacion.mudo })); } catch {}
-}
+// Volumen (11.2): cada disco tiene el suyo. Empieza en 80 y no se guarda entre visitas.
+const VOLUMEN_INICIAL = 80;
 function discoDeRotacion(disco, artistas, eventos = {}) {
   const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
   const youtube = idDeYoutube(urlExterna(disco.youtube) || "");
@@ -497,16 +478,17 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
   avance.setAttribute("aria-label", "Avance de " + titulo);
   const reloj = nodo("span", "disco-tiempo", "0:00 / --:--");
   progreso.append(avance, reloj);
-  // Volumen (9.10), donde antes iba «Ver ficha del artista». Es uno solo para toda la rotación:
-  // moverlo en un disco mueve los demás. YouTube lo obedece; el control remoto de Spotify no tiene
-  // volumen, así que en los discos que suenan desde Spotify queda apagado.
+  // Volumen (9.10), donde antes iba «Ver ficha del artista». Desde la 11.2 cada disco manda solo el
+  // suyo. YouTube lo obedece; el control remoto de Spotify no tiene volumen, así que en los discos
+  // que suenan desde Spotify queda apagado.
+  const sonido = { nivel: VOLUMEN_INICIAL, mudo: false };
   const volumen = nodo("div", "disco-volumen");
   const silenciar = nodo("button", "disco-silenciar", "VOL");
   silenciar.type = "button";
   silenciar.setAttribute("aria-pressed", "false");
-  silenciar.setAttribute("aria-label", "Silenciar la rotación");
-  const perilla = Object.assign(nodo("input", "disco-nivel"), { type: "range", min: 0, max: 100, step: 1, value: volumenRotacion.nivel });
-  perilla.setAttribute("aria-label", "Volumen de la rotación");
+  silenciar.setAttribute("aria-label", "Silenciar " + titulo);
+  const perilla = Object.assign(nodo("input", "disco-nivel"), { type: "range", min: 0, max: 100, step: 1, value: sonido.nivel });
+  perilla.setAttribute("aria-label", "Volumen de " + titulo);
   const cifra = nodo("span", "disco-tiempo disco-cifra");
   volumen.append(silenciar, perilla, cifra);
   // En iPhone y iPad el volumen lo mandan solo los botones del teléfono (Safari no deja que una
@@ -516,10 +498,17 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
     perilla.disabled = silenciar.disabled = true;
     volumen.title = "Spotify no deja cambiar el volumen desde aquí: usa el del equipo";
   }
-  volumenRotacion.perillas.add({ perilla, silenciar, cifra });
+  let aplicarVolumen = () => {};
+  const pintarVolumen = () => {
+    perilla.value = sonido.nivel;
+    perilla.style.setProperty("--lleno", (sonido.mudo ? 0 : sonido.nivel) + "%");
+    silenciar.setAttribute("aria-pressed", String(sonido.mudo));
+    cifra.textContent = sonido.mudo ? "MUDO" : String(sonido.nivel).padStart(3, "0");
+  };
+  const fijarVolumen = (nivel, mudo) => { Object.assign(sonido, { nivel, mudo }); pintarVolumen(); aplicarVolumen(); };
   pintarVolumen();
   perilla.addEventListener("input", () => fijarVolumen(Number(perilla.value), false));
-  silenciar.addEventListener("click", () => fijarVolumen(volumenRotacion.nivel, !volumenRotacion.mudo));
+  silenciar.addEventListener("click", () => fijarVolumen(sonido.nivel, !sonido.mudo));
   if (suena) {
     const play = nodo("button", "tecla-casetera tecla-play");
     const pausa = nodo("button", "tecla-casetera tecla-pausa");
@@ -558,9 +547,9 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
       reproducir: () => play.click(),
       pausar: () => { if (!cargado) return; if (conYoutube) mandar("pauseVideo"); else spot?.pause(); poner("pausado"); },
       saltar: segundo => { if (!cargado) return; if (conYoutube) mandar("seekTo", [segundo, true]); else spot?.seek(segundo); },
-      volumen: () => { if (!cargado || !conYoutube) return; mandar("setVolume", [volumenRotacion.mudo ? 0 : volumenRotacion.nivel]); }
+      volumen: () => { if (!cargado || !conYoutube) return; mandar("setVolume", [sonido.mudo ? 0 : sonido.nivel]); }
     };
-    volumenRotacion.controles.add(control);
+    aplicarVolumen = control.volumen;
     ficha.control = control;
     // Terminó el tema: las teclas se levantan y la rotación pasa al siguiente disco
     const terminar = () => { poner("parado"); eventos.alTerminar?.(control); };
@@ -735,7 +724,10 @@ function iniciarRotacion(radio, artistas) {
   fichas = (semana.discos || []).filter(d => d && d.tema).map(d => discoDeRotacion(d, artistas, eventos));
   const lista = nodo("div", "discos-rotacion");
   lista.append(...fichas);
-  caja.append(rotulo, lista);
+  // Bajo el rótulo, una sola línea suelta (11.2: reemplaza la ventana rotación.txt)
+  const invitacion = nodo("p", "semana-invitacion", "Sintoniza todos los lunes para enterarte de la nueva selección semanal, en exclusiva y en ");
+  invitacion.append(nodo("span", "corchetes", "[[¡¡¡PRIMERA FILA!!!]]"));
+  caja.append(rotulo, invitacion, lista);
   archivoSemanal(semanas.slice(0, alAire - 1), artistas);
 }
 // Archivo semanal (9.10): las semanas que ya pasaron, en formato simple. Cada tema es un botón del
