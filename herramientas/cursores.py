@@ -4,8 +4,8 @@
 Seis juegos de mouse, cada uno con su propia idea (no son el mismo dibujo pintado de otro color).
 Todos tienen los 8 cursores: normal, enlace, texto, espera, prohibido, lupa +, lupa − y mira.
 
-  basura   Mano de obra        guante que apunta con nudillos suaves, mano rockera en los enlaces
-  fosforo  Fósforo             monitor de fósforo verde: flecha de alambre, corchetes de selección, giro
+  basura   Rolinga             guante que apunta con nudillos suaves, mano rockera en los enlaces
+  fosforo  Computín            monitor de fósforo verde: flecha de alambre, corchetes de selección, giro
   plata    Plata quemada       cromo de PS2: flecha facetada, destello de cuatro puntas, CD de espera
   plaga    Plaga               la rata: flecha con cola, su cara en los enlaces, queso de espera
   tinta    Tinta y aguja       flash de tatuaje: daga, corazón, calavera, aguja
@@ -305,7 +305,7 @@ def cruz_mover(letra="o"):
 
 
 # ======================================================================
-# 1. Mano de obra (por defecto)
+# 1. Rolinga (por defecto; antes «Mano de obra»)
 # ======================================================================
 def guante():
     """Mano que apunta en diagonal, vista por el dorso como el cursor de un videojuego: el índice estirado,
@@ -360,7 +360,7 @@ MANO_ROCK = leer("""
 
 
 # ======================================================================
-# 2. Fósforo: monitor verde, todo de alambre
+# 2. Computín (antes «Fósforo»): monitor verde, todo de alambre
 # ======================================================================
 def alambre(m):
     """Deja solo el borde de una figura (en «a») y el interior oscuro translúcido («n»), con halo negro."""
@@ -620,7 +620,7 @@ def hexa(c):
 
 JUEGOS = {
     "basura": {
-        "nombre": "Mano de obra",
+        "nombre": "Rolinga",
         "dibujos": {"flecha": guante(), "mano": MANO_ROCK, "texto": ibeam(), "espera": agrandar(reloj_arena()),
                     "prohibido": prohibido(), "lupa-mas": lupa("+"), "lupa-menos": lupa("-"), "mira": mira(),
                     "mapa": alfiler("r", "o"), "arrastrar": cruz_mover()},
@@ -629,7 +629,7 @@ JUEGOS = {
         "luz": "#ffffff", "sombra": "#aaa69c", "proyectada": 110,
     },
     "fosforo": {
-        "nombre": "Fósforo",
+        "nombre": "Computín",
         "dibujos": {"flecha": fosforo_flecha(), "mano": corchetes(), "texto": bloque_texto(), "espera": giro(),
                     "prohibido": caja_tachada(), "lupa-mas": lupa_alambre("+"), "lupa-menos": lupa_alambre("-"),
                     "mira": mira("a", "a", 3), "mapa": alambre(mascara(15, 21, lambda x, y: math.hypot(x - 7.5, y - 7.5) <= 6.6 or poligono([(1.6, 9.6), (13.4, 9.6), (7.5, 20.5)])(x, y))),

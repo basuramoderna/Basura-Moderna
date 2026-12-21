@@ -397,8 +397,9 @@
   /* Muestra de los cursores: a doble tamaño para verlos, sin suavizar */
   .tema-cursores {
     display: flex;
-    align-items: flex-start;
-    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
     min-height: 44px;
     padding: 6px 8px;
     background: #d9d6cc;

@@ -537,6 +537,7 @@
   }
   .cuenta-cartel {
     margin: 0 0 1.6rem;
+    text-align: center;
   }
   .cartel-festival {
     position: relative;
@@ -743,12 +744,31 @@
 /* ---- 8.1 ---- */
 @layer sitio {
   /* Cuenta del archivo con el atajo a Artistas al lado */
+  /* La indicación al centro y «Ver artistas» a la derecha (11.1); en pantallas angostas, uno bajo el otro */
   .cuenta-fila {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: baseline;
-    justify-content: space-between;
     gap: 8px 18px;
+  }
+  .cuenta-fila > .cuenta {
+    grid-column: 2;
+    text-align: center;
+  }
+  .cuenta-fila > .enlace-linea {
+    grid-column: 3;
+    justify-self: end;
+  }
+  @media (max-width: 760px) {
+    .cuenta-fila {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+    .cuenta-fila > .cuenta,
+    .cuenta-fila > .enlace-linea {
+      grid-column: 1;
+      justify-self: center;
+    }
   }
   /* Sin JavaScript no hay mapa ni panel: se esconden en vez de quedar vacíos */
   html:not(.js) :is(.circuito-cuerpo, .ciudades-circuito, .ventana-filtros, .cuenta-fila) {

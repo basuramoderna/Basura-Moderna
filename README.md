@@ -1,8 +1,14 @@
-# BASURAMODERNA.CL VERSIÓN 10.4
+# BASURAMODERNA.CL VERSIÓN 11.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso. Sitio estático hecho con HTML, CSS y JavaScript, sin cuentas, sin ventas y sin rastreo de visitas.
 
 ## Historial de versiones
+
+### Versión 11.1
+
+- **Sin textos de entrada:** Tocatas, Editorial y Radio ya no abren con las ventanas basura_en_vivo.txt, editorial_laucha.txt y warén_fm_66-6.txt.
+- **Indicaciones al centro:** sobre el archivo dice «Haz clic en una tocata para ver su ficha» y sobre el cartel «Haz clic en un artista para ver su ficha». Al filtrar o buscar, vuelve a decir cuántas quedan.
+- **Mouse:** la vista previa de cada juego muestra los diez cursores (también el de escribir, el del mapa, el de arrastrar y las lupas). «Mano de obra» pasa a llamarse **Rolinga** («Ya llegó la vieja») y «Fósforo», **Computín** («%appdata%»).
 
 ### Versión 10.4
 

@@ -73,8 +73,8 @@
   // cada página lo vuelve a poner antes de pintar. «Restablecer» vuelve al rojo y al mouse de la casa.
   // Seis juegos de mouse (herramientas/cursores.py) y seis paletas (css/componentes/temas.css).
   const CURSORES = [
-    ["basura", "Mano de obra", "Guante que apunta y mano rockera. El de la casa."],
-    ["fosforo", "Fósforo", "Monitor verde: todo de alambre."],
+    ["basura", "Rolinga", "Ya llegó la vieja"],
+    ["fosforo", "Computín", "%appdata%"],
     ["plata", "Plata quemada", "Cromo de PS2, destellos y un CD."],
     ["plaga", "Plaga", "La rata: cola, hocico y queso."],
     ["tinta", "Tinta y aguja", "Flash de tatuaje: daga, corazón y calavera."],
@@ -130,7 +130,8 @@
       const muestraCursor = valor => {
         const caja = nodo("span", "tema-cursores");
         caja.setAttribute("aria-hidden", "true");
-        for (const c of ["flecha", "mano", "espera"]) caja.append(Object.assign(nodo("img"), { src: `assets/cursores/${valor}/${c}.png`, alt: "" }));
+        // Los diez del juego (11.1): también el de escribir, el del mapa y los de la galería
+        for (const c of ["flecha", "mano", "texto", "espera", "prohibido", "mira", "mapa", "arrastrar", "lupa-mas", "lupa-menos"]) caja.append(Object.assign(nodo("img"), { src: `assets/cursores/${valor}/${c}.png`, alt: "" }));
         return caja;
       };
       const muestraPaleta = valor => {

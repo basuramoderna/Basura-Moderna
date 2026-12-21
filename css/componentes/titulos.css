@@ -297,10 +297,6 @@
   .rotulo-artista {
     font-size: .8125rem !important;
   }
-  /* El texto que antes iba bajo el título del banner ahora es una ventana, antes del primer subtítulo */
-  .intro-pagina {
-    padding-bottom: 0;
-  }
   /* Con la barra de anclas visible, los saltos dejan espacio para las dos barras */
   main .seccion {
     scroll-margin-top: 104px;
