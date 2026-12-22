@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-CL" data-version="12.4">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Puerta</title>
+    <!--
+      Validador de entradas para la puerta (12.4). Solo se llega escribiendo la dirección: sin enlaces,
+      fuera del buscador y del README. La contraseña es solo una cortina (en un sitio estático no hay
+      cómo esconder una página de verdad); lo que protege es la firma de cada entrada: sin la llave
+      privada, que nunca está en este repositorio, nadie puede fabricar una entrada que pase.
+    -->
+    <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
+    <script>document.documentElement.classList.add("js");</script>
+    <link rel="stylesheet" href="css/sitio.css?v=12.4">
+    <script src="js/datos.js?v=12.4" defer></script>
+    <script src="js/comun.js?v=12.4" defer></script>
+    <script src="js/portero.js?v=12.4" defer></script>
+  </head>
+  <body class="pagina-portero">
+    <main class="portero">
+      <h1 class="portero-titulo">PUERTA <span>BASURA MODERNA</span></h1>
+
+      <form id="portero-clave" class="portero-caja" autocomplete="off">
+        <label for="clave">Contraseña de la puerta</label>
+        <input id="clave" type="password" autocomplete="current-password" required>
+        <button type="submit" class="boton rojo">Abrir lector</button>
+        <p class="portero-aviso" id="clave-aviso" role="alert"></p>
+      </form>
+
+      <section id="portero-lector" class="portero-lector" hidden>
+        <div class="portero-camara">
+          <video id="camara" playsinline muted></video>
+          <span class="portero-mira" aria-hidden="true"></span>
+        </div>
+        <div id="resultado" class="portero-resultado" role="status" aria-live="assertive">Apunta al QR de la entrada</div>
+        <form id="portero-manual" class="portero-manual">
+          <label for="codigo-manual">¿No lee? Pega o escribe el código</label>
+          <input id="codigo-manual" type="text" autocomplete="off" spellcheck="false">
+          <button type="submit" class="boton boton-secundario">Revisar</button>
+        </form>
+        <p class="portero-cuenta" id="cuenta"></p>
+        <button type="button" class="boton boton-secundario" id="borrar-registro">Borrar el registro de esta puerta</button>
+      </section>
+    </main>
+  </body>
+</html>

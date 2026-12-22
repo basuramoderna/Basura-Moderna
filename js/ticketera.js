@@ -76,21 +76,68 @@ function boletoDeVenta(evento) {
   return tarjeta;
 }
 
-// Un «QR» de muestra: tres esquinas de QR y cuadritos sacados del código. No se puede escanear.
-function qrDeMuestra(lienzo, texto) {
-  const n = 25, px = lienzo.width / n, g = lienzo.getContext("2d");
-  let semilla = [...texto].reduce((s, c) => (s * 31 + c.charCodeAt(0)) >>> 0, 7);
-  const azar = () => ((semilla = (semilla * 1103515245 + 12345) >>> 0) >>> 16) & 1;
-  g.fillStyle = "#fff";
-  g.fillRect(0, 0, lienzo.width, lienzo.height);
-  g.fillStyle = "#111";
-  const esquina = (x, y) => (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!esquina(x, y) && azar()) g.fillRect(x * px, y * px, px, px);
-  for (const [ox, oy] of [[0, 0], [n - 7, 0], [0, n - 7]]) {
-    g.fillRect(ox * px, oy * px, 7 * px, 7 * px);
-    g.fillStyle = "#fff"; g.fillRect((ox + 1) * px, (oy + 1) * px, 5 * px, 5 * px);
-    g.fillStyle = "#111"; g.fillRect((ox + 2) * px, (oy + 2) * px, 3 * px, 3 * px);
+// ---- Código de la entrada ----
+// Lo que lleva el QR: «BM1.BMT069.0007.2.<firma>» = versión, tocata, número de entrada, tipo de entrada
+// y una firma Ed25519 de todo lo anterior. Solo quien tiene la llave privada puede firmar; la puerta
+// (el lector de la puerta) comprueba con la llave pública, sin internet. No lleva nombre ni correo.
+// «BM0» es la llave de MUESTRA: su parte privada está aquí a la vista a propósito, para que esta página
+// pueda armar entradas de prueba. La puerta las reconoce como muestra y nunca como entradas reales.
+// La llave real (BM1) vivirá solo en el servidor de venta, nunca en este repositorio.
+const LLAVE_MUESTRA = { kty: "OKP", crv: "Ed25519", x: "N7H20RniJZ1mDOzvi2U4BKSl4O27RXgqp5gWrMMc3uo", d: "VcjgvoBEy3cetCVmC7UzqETcKMsvVcJYruv85RDo0Rc" };
+const base64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function firmarMuestra(texto) {
+  const llave = await crypto.subtle.importKey("jwk", LLAVE_MUESTRA, { name: "Ed25519" }, false, ["sign"]);
+  return texto + "." + base64url(await crypto.subtle.sign("Ed25519", llave, new TextEncoder().encode(texto)));
+}
+
+// La entrada impresa, a la antigua: papel con esquinas recortadas, doble filete, número de serie en rojo,
+// la tira con el color del afiche y los datos de archivo (como el boleto de la ficha) y el talón
+// perforado con el QR. Es la misma que llegaría por correo.
+function entradaAntigua({ evento, tramo, serie, nombre, qr, muestra }) {
+  const codigo = codigoFicha("tocatas", evento.id) || "BM";
+  const tonos = (window.datosTonos || {})[evento.afiche] || {};
+  const entrada = nodo("article", "entrada-antigua" + (muestra ? " es-muestra" : ""));
+  entrada.setAttribute("aria-label", "Entrada para " + evento.titulo + ", número " + serie);
+  for (const [variable, valor] of [["--acento", tonos.acento], ["--tinta-acento", tonos.tinta]]) {
+    if (valor) entrada.style.setProperty(variable, valor);
   }
+  const cuerpo = nodo("div", "ea-cuerpo");
+  const cabeza = nodo("div", "ea-cabeza");
+  cabeza.append(nodo("span", "", "Basura Moderna presenta"), nodo("span", "ea-serie", "Nº " + serie));
+  const nombres = lista => (lista || []).map(o => o?.nombre).filter(Boolean).join(", ");
+  const tira = nodo("dl", "ea-tira");
+  for (const [clave, icono, valor] of [
+    ["Fecha", "calendario", fechaCL(evento.fecha)],
+    ["Hora", "reloj", evento.hora ? evento.hora + " h" : "Por anunciar"],
+    ["Lugar", "pin", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")],
+    ["Organiza", "megafono", nombres(evento.organiza) || "Basura Moderna"],
+    ["Colabora", "estrella", nombres(evento.colabora)]
+  ]) {
+    if (!valor) continue;
+    const fila = nodo("div", "ea-dato");
+    const dt = nodo("dt");
+    dt.innerHTML = iconoCromo(icono);
+    dt.append(nodo("span", "", clave));
+    fila.append(dt, nodo("dd", "", valor));
+    tira.append(fila);
+  }
+  cuerpo.append(cabeza, nodo("h3", "ea-titulo", evento.titulo), nodo("p", "ea-admite", "Admite uno"),
+    nodo("p", "ea-tramo", tramo ? tramo.nombre + " · " + pesos(tramo.precio) : "Tipo de entrada por anunciar"),
+    nodo("p", "ea-nombre", "A nombre de: " + (nombre || "—")), tira);
+  const talon = nodo("div", "ea-talon");
+  const cuadro = nodo("div", "ea-qr");
+  if (qr && window.qrcode) {
+    const q = qrcode(0, "M");
+    q.addData(qr);
+    q.make();
+    cuadro.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    cuadro.firstElementChild.setAttribute("role", "img");
+    cuadro.firstElementChild.setAttribute("aria-label", "Código QR de la entrada" + (muestra ? " (muestra)" : ""));
+  }
+  talon.append(cuadro, nodo("p", "ea-codigo", codigo), nodo("p", "ea-conserve", "Conserva este talón"));
+  entrada.append(cuerpo, talon);
+  if (muestra) entrada.append(nodo("p", "ea-sello", "Muestra · no válida"));
+  return entrada;
 }
 
 function montarCompra(proximas) {
@@ -121,32 +168,20 @@ function montarCompra(proximas) {
     if (!tipo.options.length) tipo.add(new Option("Por anunciar", ""));
     tipo.selectedIndex = Math.max(0, [...tipo.options].findIndex(o => !o.disabled));
   };
+  let pintadas = 0;
   const pintar = () => {
     const t = proximas.find(x => x.id === selector.value) || proximas[0];
     const n = Math.min(6, Math.max(1, parseInt(cantidad.value, 10) || 1));
     const tramo = t.tramos?.[tipo.value];
     total.textContent = tramo && !tramo.agotado ? "Total: " + pesos(tramo.precio * n) : "Total: precio por anunciar";
-    const codigo = (codigoFicha("tocatas", t.id) || "BM").replace("#", "") + "-0001-" +
-      Math.abs([...(correo.value + nombre.value + t.id)].reduce((s, c) => (s * 33 + c.charCodeAt(0)) | 0, 5381)).toString(36).slice(0, 4).toUpperCase().padStart(4, "0");
-    const entrada = nodo("article", "entrada-papel");
-    const cabeza = nodo("div", "entrada-cabeza");
-    cabeza.append(nodo("span", "", "BASURA MODERNA"), nodo("span", "", "ENTRADA" + (n > 1 ? " 1 DE " + n : "")));
-    const lienzo = document.createElement("canvas");
-    lienzo.width = lienzo.height = 200;
-    lienzo.setAttribute("role", "img");
-    lienzo.setAttribute("aria-label", "Código QR de muestra, no válido");
-    qrDeMuestra(lienzo, codigo);
-    const datos = nodo("div", "entrada-datos");
-    datos.append(
-      nodo("h3", "", t.titulo),
-      nodo("p", "", fechaCL(t.fecha) + (t.hora ? " · " + t.hora + " h" : "")),
-      nodo("p", "", [t.sala, t.direccion, t.ciudad].filter(Boolean).join(" · ")),
-      nodo("p", "", tramo ? tramo.nombre + " · " + pesos(tramo.precio) : "Tipo de entrada por anunciar"),
-      nodo("p", "entrada-nombre", "A nombre de: " + (nombre.value.trim() || "—")),
-      nodo("p", "entrada-codigo", codigo)
-    );
-    entrada.append(cabeza, lienzo, datos, nodo("p", "entrada-sello", "MUESTRA · NO VÁLIDA"));
-    muestra.replaceChildren(nodo("p", "entrada-rotulo", "Así se verá tu entrada:"), entrada);
+    const serie = String(Math.abs([...(correo.value + nombre.value + t.id)].reduce((s, c) => (s * 33 + c.charCodeAt(0)) | 0, 5381)) % 9999 + 1).padStart(4, "0");
+    const crudo = (window.datosCodigos?.tocatas?.[t.id]?.codigo || "BMT000") + "." + serie + "." + (tramo ? tipo.value : 0);
+    const turno = ++pintadas;  // si se escribe rápido, solo dibuja la última
+    firmarMuestra("BM0." + crudo).catch(() => "").then(qr => {
+      if (turno !== pintadas) return;
+      const entrada = entradaAntigua({ evento: t, tramo, serie, nombre: nombre.value.trim(), qr, muestra: true });
+      muestra.replaceChildren(nodo("p", "entrada-rotulo", "Así se verá tu entrada" + (n > 1 ? " (y " + (n - 1) + " más, cada una con su número)" : "") + ":"), entrada);
+    });
   };
   for (const campo of [cantidad, nombre, correo]) campo.addEventListener("input", pintar);
   tipo.addEventListener("change", pintar);

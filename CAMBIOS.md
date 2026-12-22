@@ -2,6 +2,14 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 12.4
+- **Entrada nueva**, a la antigua: esquinas recortadas, doble filete, número de serie en rojo, «Admite uno», la tira con el color del afiche y los datos de archivo (como el boleto de la ficha) y el talón perforado con el QR. La Ticketera la arma de muestra con lo que escribes.
+- **Código firmado**: el QR lleva tocata, número y tipo de entrada, firmados con Ed25519. No lleva nombre ni correo. Las de la Ticketera usan una llave de muestra («BM0»); la llave real vivirá solo en el servidor de venta.
+- **Puerta**: lector de entradas con contraseña, solo por dirección directa (sin enlaces ni buscador). Lee el QR con la cámara (jsQR, cargado recién al abrir), revisa la firma sin internet y anota cada entrada usada en ese celular. Si no lee, se puede pegar el código.
+- Privacidad: se agregó el registro de la puerta (código de tocata y número de entrada, sin nombres).
+- Periodo Estival Vol. 3: afiche de Ignacio «Noctan» Herrera.
+- Librerías nuevas en vendor/qr: qrcode-generator (MIT) y jsQR (Apache 2.0).
+
 ### Versión 12.3
 - Nueva página **Ticketera** (/ticketera), quinta sección del menú después de Radio: tocatas a la venta en boletos con los tonos de su afiche, compra de muestra (sin cobro, no envía ni guarda nada) con la entrada y su QR de muestra al lado, y «Cómo funciona». Si una tocata vende en otra boletería (campo `ventaEntradas`), el botón lo dice y lleva allá.
 - Primera tocata de 2027: **Periodo Estival Vol. 3** (9 de enero, Espacio Underground, Valparaíso), organiza Blum; colaboran Basura Moderna, Flotante Networks, Genérico Producciones, Wareba Records y JoyBoy Records. 17:00 h, con afiche, enlace de compra en Portaltickets y precios (Preventa 1 $5.000 agotada, Preventa 2 $6.000, general $8.000). Se fue la tocata simulada.

@@ -151,7 +151,7 @@
   /* ---- Comprar (muestra) ---- */
   .compra-y-entrada {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(18px, 3vw, 36px);
     align-items: start;
   }
@@ -199,66 +199,167 @@
     font: var(--cuerpo-sistema-x15)/1.1 var(--letra-sistema);
   }
 
-  /* La entrada impresa de muestra */
+  /* La entrada impresa, a la antigua (12.4): cuerpo y talón con esquinas recortadas, doble filete,
+     serie en rojo, la tira con el tono del afiche y el talón perforado con el QR. */
   .entrada-rotulo {
     margin: 0 0 10px;
     font: var(--cuerpo-chico)/1 var(--letra-pixel);
   }
-  .entrada-papel {
+  .entrada-antigua {
+    --papel: #efe5cc;
+    --tinta: #1b1712;
+    --muesca: radial-gradient(circle 13px at 0 0, #0000 96%, #000) top left / 51% 51% no-repeat,
+      radial-gradient(circle 13px at 100% 0, #0000 96%, #000) top right / 51% 51% no-repeat,
+      radial-gradient(circle 13px at 0 100%, #0000 96%, #000) bottom left / 51% 51% no-repeat,
+      radial-gradient(circle 13px at 100% 100%, #0000 96%, #000) bottom right / 51% 51% no-repeat;
     position: relative;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "cabeza cabeza" "qr datos";
-    gap: 14px;
-    padding: 16px 16px 48px;  /* abajo, lugar para el sello de muestra */
-    background: linear-gradient(rgba(241, 240, 233, .94), rgba(241, 240, 233, .94)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
-    color: #050505;
-    box-shadow: 6px 6px 0 var(--rojo), 9px 9px 0 #050505;
-    transform: rotate(1deg);
+    grid-template-columns: minmax(0, 1fr) 150px;
+    color: var(--tinta);
+    filter: drop-shadow(5px 5px 0 #050505) drop-shadow(2px 2px 0 var(--acento));
+    transform: rotate(-1deg);
   }
-  .entrada-cabeza {
-    grid-area: cabeza;
+  .ea-cuerpo,
+  .ea-talon {
+    position: relative;
+    background: linear-gradient(rgba(239, 229, 204, .9), rgba(239, 229, 204, .9)), url("../../assets/decoracion/fotocopia.webp") center/280px, var(--papel);
+    -webkit-mask: var(--muesca);
+    mask: var(--muesca);
+  }
+  /* doble filete por dentro, como los boletos impresos de antes */
+  .ea-cuerpo::before,
+  .ea-talon::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 4px double var(--tinta);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  .ea-cuerpo {
+    padding: 22px 26px 20px;
+  }
+  .ea-cabeza {
     display: flex;
     justify-content: space-between;
-    padding-bottom: 8px;
-    border-bottom: 3px dashed #050505;
+    gap: 10px;
+    font: 700 var(--cuerpo-mini)/1 var(--mono);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .ea-serie {
+    color: #b3120f;
+    font: 700 1.05rem/1 var(--mono);
+    letter-spacing: .1em;
+  }
+  .ea-titulo {
+    margin: 10px 0 2px;
+    font: 900 clamp(1.5rem, 3vw, 2.1rem)/1 var(--display);
+    text-transform: uppercase;
+  }
+  .ea-admite {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0;
+    font: 900 1rem/1 var(--display);
+    letter-spacing: .32em;
+    text-transform: uppercase;
+  }
+  .ea-admite::before,
+  .ea-admite::after {
+    content: "";
+    flex: 1;
+    height: 6px;
+    border-block: 1px solid var(--tinta);
+  }
+  .ea-tramo,
+  .ea-nombre {
+    margin: 0;
+    font: var(--cuerpo-chico)/1.4 var(--letra-texto);
+  }
+  .ea-tramo {
+    font-weight: 700;
+  }
+  /* la tira: el color del afiche con los datos de archivo, como el boleto de la ficha */
+  .ea-tira {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+    margin: 12px -26px 0;
+    padding: 8px 26px;
+    background: var(--acento);
+    color: var(--tinta-acento);
+    box-shadow: inset 0 3px 0 rgba(0, 0, 0, .25), inset 0 -3px 0 rgba(0, 0, 0, .25);
+  }
+  .ea-dato {
+    display: grid;
+    gap: 2px;
+    padding: 5px 0;
+    border-bottom: 1px dashed color-mix(in srgb, var(--tinta-acento) 40%, transparent);
+  }
+  .ea-dato:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  .ea-tira dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 700 var(--cuerpo-mini)/1 var(--mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .ea-tira dt .icono-cromo {
+    width: 18px;
+    height: 18px;
+  }
+  .ea-tira dd {
+    margin: 0;
+    font: 700 var(--cuerpo-chico)/1.25 var(--letra-texto);
+  }
+  /* el talón, separado por la línea perforada */
+  .ea-talon {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    padding: 22px 16px;
+    border-left: 3px dotted var(--tinta);
+    text-align: center;
+  }
+  .ea-qr {
+    width: 104px;
+    padding: 5px;
+    background: #fff;
+  }
+  .ea-qr svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ea-codigo {
+    margin: 0;
     font: var(--cuerpo-chico)/1 var(--letra-pixel);
   }
-  .entrada-papel canvas {
-    grid-area: qr;
-    width: 132px;
-    height: 132px;
-    image-rendering: pixelated;
-    border: 3px solid #050505;
+  .ea-conserve {
+    margin: 0;
+    font: 700 .62rem/1.2 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
   }
-  .entrada-datos {
-    grid-area: datos;
-  }
-  .entrada-datos h3 {
-    margin: 0 0 6px;
-    font: 900 1.4rem/1.05 var(--display);
-  }
-  .entrada-datos p {
-    margin: 0 0 4px;
-    font: var(--cuerpo-chico)/1.35 var(--letra-texto);
-  }
-  .entrada-codigo {
-    margin-top: 8px !important;
-    font-family: var(--mono) !important;
-    letter-spacing: .08em;
-  }
-  .entrada-sello {
+  .ea-sello {
     position: absolute;
-    right: 12px;
-    bottom: 10px;
+    right: 180px;
+    top: 128px;
     margin: 0;
     padding: 2px 8px;
-    border: 3px solid var(--rojo);
-    color: var(--rojo);
-    font: 900 1rem/1 var(--display);
+    border: 3px solid #b3120f;
+    color: #b3120f;
+    font: 900 .9rem/1 var(--display);
     letter-spacing: .1em;
+    text-transform: uppercase;
     transform: rotate(-8deg);
-    opacity: .85;
+    opacity: .8;
   }
 
   /* ---- Cómo funciona ---- */
@@ -299,7 +400,14 @@
     .venta-tocata,
     .compra-y-entrada { grid-template-columns: minmax(0, 1fr); }
     .venta-afiche { width: min(60%, 220px); }
-    .entrada-papel canvas { width: 104px; height: 104px; }
+    .entrada-antigua { grid-template-columns: minmax(0, 1fr); }
+    .ea-cuerpo { padding-inline: 20px; }
+    .ea-tira { margin-inline: -20px; padding-inline: 20px; grid-template-columns: minmax(0, 1fr); }
+    .ea-dato:nth-last-child(-n + 2) { border-bottom: 1px dashed color-mix(in srgb, var(--tinta-acento) 40%, transparent); }
+    .ea-dato:last-child { border-bottom: 0; }
+    .ea-talon { border-left: 0; border-top: 3px dotted var(--tinta); grid-template-columns: auto auto; column-gap: 16px; }
+    .ea-qr { grid-row: span 2; }
+    .ea-sello { right: 14px; top: 132px; }
     .pasos-ticketera { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
 }
