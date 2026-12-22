@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Feedback (/feedback, 12.6): formulario para reportar errores y mandar sugerencias.
+   ========================================================================== */
+@layer sitio {
+  .ventana-feedback {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .ventana-feedback .ventana-cuerpo {
+    padding: clamp(16px, 3vw, 30px);
+  }
+  .feedback-bajada {
+    margin: 0 0 18px;
+    font: 700 var(--cuerpo-base)/1.4 var(--letra-texto);
+  }
+  .form-feedback {
+    display: grid;
+    gap: 16px;
+  }
+  .form-feedback > label,
+  .feedback-tipo legend {
+    display: grid;
+    gap: 6px;
+    font: 700 var(--cuerpo-chico)/1.2 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .form-feedback small {
+    font-weight: 400;
+    text-transform: none;
+  }
+  .form-feedback :is(input[type="text"], input[type="email"], textarea) {
+    min-height: 46px;
+    padding: 8px 10px;
+    border: 2px solid #050505;
+    background: var(--hueso);
+    color: #050505;
+    font: var(--cuerpo-texto)/1.4 var(--letra-texto);
+  }
+  .form-feedback :is(input, textarea):user-invalid {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 2px var(--rojo);
+  }
+  .feedback-tipo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .feedback-tipo legend {
+    margin-bottom: 6px;
+  }
+  .feedback-tipo label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 2px solid var(--hueso);
+    font: var(--cuerpo-chico)/1 var(--letra-pixel);
+    cursor: var(--cursor-mano);
+  }
+  .feedback-tipo label:has(:checked) {
+    background: var(--acido);
+    border-color: var(--acido);
+    color: #050505;
+  }
+  .form-feedback :is(input[type="radio"], input[type="checkbox"]) {
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+    flex: none;
+    accent-color: var(--rojo);
+  }
+  .form-feedback .feedback-tecnico input {
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: -3px;
+  }
+  .feedback-miniaturas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: -6px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .feedback-miniaturas:empty {
+    display: none;
+  }
+  .feedback-miniaturas li {
+    display: grid;
+    gap: 4px;
+    width: 120px;
+    font: var(--cuerpo-mini)/1.2 var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .feedback-miniaturas img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+    border: 2px solid var(--hueso);
+  }
+  .form-feedback .feedback-tecnico {
+    display: block;
+    font: var(--cuerpo-mini)/1.4 var(--mono);
+    letter-spacing: 0;
+    text-transform: none;
+    opacity: .85;
+  }
+  .feedback-trampa {
+    position: absolute;
+    left: -9999px;
+  }
+  .feedback-estado {
+    min-height: 1.4em;
+    margin: 0;
+    color: var(--acido);
+    font: var(--cuerpo-chico)/1.4 var(--letra-pixel);
+  }
+}

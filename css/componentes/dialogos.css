@@ -336,4 +336,45 @@
   .ventana-taller > .ventana-cuerpo {
     padding: 18px clamp(14px, 2vw, 22px) 20px;
   }
+
+  /* ---- Ventanas de texto del pie (12.6): como el visor de fotos, pero con un .txt ---- */
+  .visor-texto {
+    position: fixed;  /* .ventana trae position: relative, que sacaría al diálogo del centro */
+    inset: 0;
+    height: fit-content;
+    width: min(92vw, 560px);
+    max-height: 80dvh;
+    margin: auto;
+    color: var(--hueso);
+  }
+  .visor-texto::backdrop {
+    background: #000d;
+  }
+  .visor-texto .ventana-barra span {
+    font: var(--cuerpo-chico)/1.2 var(--mono);
+  }
+  .visor-texto .ventana-cerrar {
+    min-width: 32px;
+    min-height: 28px;
+    border: 2px solid currentColor;
+    background: none;
+    color: inherit;
+    font: 700 1.1rem/1 var(--mono);
+    cursor: var(--cursor-mano);
+  }
+  .visor-texto .ventana-cuerpo {
+    padding: clamp(16px, 3vw, 28px);
+    background: #0b0b0b;
+    font: var(--cuerpo-texto)/1.6 var(--mono);
+    overflow: auto;
+  }
+  .visor-texto .ventana-cuerpo p {
+    margin: 0;
+  }
+  .visor-texto-firma {
+    margin-top: 1.2em !important;
+    color: var(--acido);
+    text-align: right;
+  }
 }
+

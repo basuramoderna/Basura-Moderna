@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 12.5
+// CAPA PS2 — versión 12.6
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -329,6 +329,63 @@
     document.body.append(capa);
   }
   setTimeout(cromoEnCostados, 900);
+
+  // ------------------------------------------------------------------
+  // Piezas PS2 (12.6): cromo e interfaz de juego repartidos por la página, sin tapar contenido.
+  // En los márgenes (si hay espacio) y sobre las cintas amarillas de los titulares.
+  // ------------------------------------------------------------------
+  const PIEZAS = {
+    botones: () => { const e = crear("div", "pz pz-botones"); e.innerHTML = "<i>△</i><i>○</i><i>✕</i><i>□</i>"; return e; },
+    barras: () => { const e = crear("div", "pz pz-barras"); e.innerHTML = "<span>HP<i style='--v:78%'></i></span><span>MP<i style='--v:41%'></i></span>"; return e; },
+    codigo: () => crear("div", "pz pz-codigo", "BM-VLP-" + (2022 + Math.floor(azarPieza() * 5)) + "-" + String(Math.floor(azarPieza() * 900) + 100)),
+    regla: () => { const e = crear("div", "pz pz-regla"); for (let i = 0; i <= 40; i += 10) e.append(crear("b", "", String(i))); return e; },
+    tribal: () => crear("div", "pz pz-tribal"),
+    mira: () => crear("div", "pz pz-mira", "LOCK"),
+    memoria: () => { const e = crear("div", "pz pz-memoria"); e.innerHTML = "<b>MEMORY<br>CARD</b><i>8MB</i>"; return e; },
+    disco: () => crear("div", "pz pz-disco", "DISC 1"),
+    nivel: () => crear("div", "pz pz-nivel", "LV." + (Math.floor(azarPieza() * 90) + 10)),
+    start: () => crear("div", "pz pz-start", "PRESS START"),
+    cromo: () => crear("div", "pz pz-cromo-texto", ["BM", "666", "VLP", "DIY", "XXX"][Math.floor(azarPieza() * 5)])
+  };
+  let semillaPieza = [...location.pathname].reduce((s, c) => s * 31 + c.charCodeAt(0) >>> 0, 1234567);
+  function azarPieza() { return (semillaPieza = (semillaPieza * 1103515245 + 12345) >>> 0) / 4294967296; }
+  const elegir = lista => lista[Math.floor(azarPieza() * lista.length)];
+
+  // Sobre las cintas de los titulares: una pieza chica, a un lado u otro
+  document.querySelectorAll("main .titular").forEach((titular, i) => {
+    if (!titular.querySelector(".cinta-titulo")) return;
+    const pieza = decorativo(PIEZAS[elegir(["start", "nivel", "botones", "tribal", "cromo", "disco"])]());
+    pieza.classList.add("pz-cinta", i % 2 ? "pz-derecha" : "pz-izquierda");
+    pieza.style.setProperty("--giro", (azarPieza() * 16 - 8).toFixed(1) + "deg");
+    titular.append(pieza);
+  });
+
+  // En los márgenes, entre el banner y el pie: una pieza cada ~650 px, alternando lados.
+  function piezasEnCostados() {
+    document.querySelector(".piezas-costados")?.remove();
+    const contenido = document.querySelector("main .ancho, main .seccion");
+    const pie = document.querySelector("footer");
+    if (!contenido || !pie) return;
+    const margen = contenido.getBoundingClientRect().left;
+    if (margen < 64) return;
+    const banner = document.querySelector(".portada, .cab-seccion, .franja-localidades");
+    const desde = (banner ? banner.getBoundingClientRect().bottom + scrollY : 300) + 140;
+    const hasta = pie.getBoundingClientRect().top + scrollY - 140;
+    const capa = decorativo(crear("div", "piezas-costados"));
+    const tipos = ["barras", "codigo", "regla", "tribal", "mira", "memoria", "disco", "botones"];
+    semillaPieza = [...location.pathname].reduce((s, c) => s * 31 + c.charCodeAt(0) >>> 0, 7654321);
+    let lado = 0;
+    for (let y = desde; y < hasta; y += 560 + azarPieza() * 260) {
+      const pieza = PIEZAS[elegir(tipos)]();
+      const izquierda = lado++ % 2 === 0;
+      pieza.style.cssText = `top:${Math.round(y)}px;${izquierda ? "left" : "right"}:${Math.round(margen / 2)}px;--giro:${(azarPieza() * 10 - 5).toFixed(1)}deg;--escala:${(Math.min(1.3, margen / 90)).toFixed(2)}`;
+      capa.append(pieza);
+    }
+    document.body.append(capa);
+  }
+  setTimeout(piezasEnCostados, 1000);
+  let esperaPiezas;
+  addEventListener("resize", () => { clearTimeout(esperaPiezas); esperaPiezas = setTimeout(piezasEnCostados, 300); });
   let esperaCromo;
   addEventListener("resize", () => { clearTimeout(esperaCromo); esperaCromo = setTimeout(cromoEnCostados, 300); });
 
@@ -340,8 +397,9 @@
     }), { threshold: .6 })
     : null;
   document.querySelectorAll("main .titular").forEach((titular, i) => {
-    const h2 = titular.querySelector("h2");
-    const nombre = (h2?.querySelector(".solo-lector")?.textContent || h2?.textContent || "")  // el recorte duplica las letras.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    const h2 = titular.querySelector("h1, h2");
+    // el recorte de letras duplica el texto: se lee la copia para lectores de pantalla
+    const nombre = (h2?.querySelector(".solo-lector")?.textContent || h2?.textContent || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 20).toUpperCase();
     const etiqueta = decorativo(crear("div", "hud-seccion"));
     const barra = crear("span", "hud-seccion-barra");
@@ -352,9 +410,31 @@
   });
 
   // Esquinas de visor en la pantalla (12.5): como la mira de una cámara, fijas y casi transparentes.
+  // 12.6: más notorio, con REC y contador, y siempre debajo de la barra roja cuando queda pegada arriba.
   const visor = decorativo(crear("div", "visor-esquinas"));
+  const contador = crear("b", "visor-tiempo", "00:00:00");
   visor.innerHTML = "<i></i><i></i><i></i><i></i>";
+  visor.append(crear("b", "visor-rec", "● REC"), contador, crear("b", "visor-iso", "ISO 800 · F2.8"), crear("b", "visor-bat", "▮▮▮▯"));
   document.body.append(visor);
+  const franja = document.querySelector(".franja-localidades");
+  let pendiente = false;
+  const ubicarVisor = () => {
+    pendiente = false;
+    // debajo de lo que esté pegado arriba: la barra roja si quedó fija, o la barra negra del sistema
+    const r = franja?.getBoundingClientRect();
+    const sistema = document.querySelector(".barra-sistema")?.getBoundingClientRect();
+    const tapa = Math.max(r && r.top <= 1 ? r.bottom : 0, sistema ? sistema.bottom : 0);
+    visor.style.top = Math.round(Math.max(0, tapa)) + 8 + "px";
+  };
+  addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(ubicarVisor); } }, { passive: true });
+  addEventListener("resize", ubicarVisor);
+  ubicarVisor();
+  const inicio = Date.now();
+  setInterval(() => {
+    if (document.hidden) return;
+    const t = Math.floor((Date.now() - inicio) / 1000);
+    contador.textContent = [t / 3600, t / 60 % 60, t % 60].map(n => String(Math.floor(n)).padStart(2, "0")).join(":");
+  }, 1000);
 
   // Títulos repetidos con contorno (eco)
   function eco(elemento) {
