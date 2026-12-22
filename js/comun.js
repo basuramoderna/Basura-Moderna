@@ -602,8 +602,6 @@ const sonido = (() => {
     osc.connect(g).connect(c.destination);
     osc.start(t); osc.stop(t + .21);
   }
-  // Al pasar el mouse: estática o el «tic» del cursor de un menú de consola
-  const tic = () => tono("sine", [[1760, 0]], .018, .05, .05);
 
   // Cada clic elige un sonido: 8-bit, scratch, bajo, menú de consola, moneda, cristal o láser.
   const repertorio = [blip, blip, scratch, bajo, confirmar, confirmar, moneda, cristal, laser];
@@ -645,7 +643,7 @@ const sonido = (() => {
       const ahora = performance.now();
       if (ahora - ultimoRoce < 70) return;
       ultimoRoce = ahora;
-      if (Math.random() < .5) estatica(); else tic();
+      estatica();
     });
   }
   return { iniciar };

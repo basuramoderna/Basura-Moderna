@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 12.6
+// CAPA PS2 — versión 12.7
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -331,61 +331,39 @@
   setTimeout(cromoEnCostados, 900);
 
   // ------------------------------------------------------------------
-  // Piezas PS2 (12.6): cromo e interfaz de juego repartidos por la página, sin tapar contenido.
-  // En los márgenes (si hay espacio) y sobre las cintas amarillas de los titulares.
+  // Piezas PS2 (12.6, con sentido en 12.7): una sola pieza sobre la cinta de los titulares donde
+  // cuenta algo verdadero de esa sección (cuántas tocatas, cuántos logros llevas, la próxima fecha…).
+  // Son etiquetas: no se ven como botones ni se pueden apretar.
   // ------------------------------------------------------------------
-  const PIEZAS = {
-    botones: () => { const e = crear("div", "pz pz-botones"); e.innerHTML = "<i>△</i><i>○</i><i>✕</i><i>□</i>"; return e; },
-    barras: () => { const e = crear("div", "pz pz-barras"); e.innerHTML = "<span>HP<i style='--v:78%'></i></span><span>MP<i style='--v:41%'></i></span>"; return e; },
-    codigo: () => crear("div", "pz pz-codigo", "BM-VLP-" + (2022 + Math.floor(azarPieza() * 5)) + "-" + String(Math.floor(azarPieza() * 900) + 100)),
-    regla: () => { const e = crear("div", "pz pz-regla"); for (let i = 0; i <= 40; i += 10) e.append(crear("b", "", String(i))); return e; },
-    tribal: () => crear("div", "pz pz-tribal"),
-    mira: () => crear("div", "pz pz-mira", "LOCK"),
-    memoria: () => { const e = crear("div", "pz pz-memoria"); e.innerHTML = "<b>MEMORY<br>CARD</b><i>8MB</i>"; return e; },
-    disco: () => crear("div", "pz pz-disco", "DISC 1"),
-    nivel: () => crear("div", "pz pz-nivel", "LV." + (Math.floor(azarPieza() * 90) + 10)),
-    start: () => crear("div", "pz pz-start", "PRESS START"),
-    cromo: () => crear("div", "pz pz-cromo-texto", ["BM", "666", "VLP", "DIY", "XXX"][Math.floor(azarPieza() * 5)])
-  };
-  let semillaPieza = [...location.pathname].reduce((s, c) => s * 31 + c.charCodeAt(0) >>> 0, 1234567);
-  function azarPieza() { return (semillaPieza = (semillaPieza * 1103515245 + 12345) >>> 0) / 4294967296; }
-  const elegir = lista => lista[Math.floor(azarPieza() * lista.length)];
-
-  // Sobre las cintas de los titulares: una pieza chica, a un lado u otro
-  document.querySelectorAll("main .titular").forEach((titular, i) => {
-    if (!titular.querySelector(".cinta-titulo")) return;
-    const pieza = decorativo(PIEZAS[elegir(["start", "nivel", "botones", "tribal", "cromo", "disco"])]());
-    pieza.classList.add("pz-cinta", i % 2 ? "pz-derecha" : "pz-izquierda");
-    pieza.style.setProperty("--giro", (azarPieza() * 16 - 8).toFixed(1) + "deg");
-    titular.append(pieza);
-  });
-
-  // En los márgenes, entre el banner y el pie: una pieza cada ~650 px, alternando lados.
-  function piezasEnCostados() {
-    document.querySelector(".piezas-costados")?.remove();
-    const contenido = document.querySelector("main .ancho, main .seccion");
-    const pie = document.querySelector("footer");
-    if (!contenido || !pie) return;
-    const margen = contenido.getBoundingClientRect().left;
-    if (margen < 64) return;
-    const banner = document.querySelector(".portada, .cab-seccion, .franja-localidades");
-    const desde = (banner ? banner.getBoundingClientRect().bottom + scrollY : 300) + 140;
-    const hasta = pie.getBoundingClientRect().top + scrollY - 140;
-    const capa = decorativo(crear("div", "piezas-costados"));
-    const tipos = ["barras", "codigo", "regla", "tribal", "mira", "memoria", "disco", "botones"];
-    semillaPieza = [...location.pathname].reduce((s, c) => s * 31 + c.charCodeAt(0) >>> 0, 7654321);
-    let lado = 0;
-    for (let y = desde; y < hasta; y += 560 + azarPieza() * 260) {
-      const pieza = PIEZAS[elegir(tipos)]();
-      const izquierda = lado++ % 2 === 0;
-      pieza.style.cssText = `top:${Math.round(y)}px;${izquierda ? "left" : "right"}:${Math.round(margen / 2)}px;--giro:${(azarPieza() * 10 - 5).toFixed(1)}deg;--escala:${(Math.min(1.3, margen / 90)).toFixed(2)}`;
-      capa.append(pieza);
-    }
-    document.body.append(capa);
+  const pieza = (clase, texto) => decorativo(crear("div", "pz pz-cinta " + clase, texto));
+  function enCinta(idTitulo, elemento) {
+    const titular = document.getElementById(idTitulo)?.closest(".titular");
+    if (!titular || !titular.querySelector(".cinta-titulo")) return;
+    titular.append(elemento);
   }
-  setTimeout(piezasEnCostados, 1000);
-  let esperaPiezas;
-  addEventListener("resize", () => { clearTimeout(esperaPiezas); esperaPiezas = setTimeout(piezasEnCostados, 300); });
+  const aDosDigitos = n => String(n).padStart(2, "0");
+  window.datosListos?.then(datos => setTimeout(() => {
+    const tocatas = datos.tocatas || [];
+    const anios = tocatas.map(t => Number(t.fecha.slice(0, 4))).filter(Boolean);
+    if (tocatas.length) enCinta("titulo-archivo", pieza("pz-cromo-texto", tocatas.length + " TOCATAS · " + Math.min(...anios) + "–" + Math.max(...anios)));
+    const locales = new Set(tocatas.map(t => t.sala).filter(Boolean)).size;
+    if (locales) enCinta("titulo-circuito", pieza("pz-mira", String(locales)));
+    if (datos.artistas?.length) enCinta("titulo-artistas", pieza("pz-cromo-texto", datos.artistas.length + " ARTISTAS"));
+    const hoy = hoyEnChile();
+    const proxima = (datos.cartelera || []).filter(t => t.fecha >= hoy && t.visibleCartelera !== false).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+    if (proxima) enCinta("cartelera-titulo", pieza("pz-start", "PRÓXIMA ▸ " + proxima.fecha.slice(8) + "." + proxima.fecha.slice(5, 7)));
+    const conCodigo = proxima && window.datosCodigos?.tocatas?.[proxima.id]?.codigo;
+    if (conCodigo) enCinta("titulo-venta", pieza("pz-codigo", conCodigo));
+    enCinta("titulo-fm", pieza("pz-disco", "66.6"));
+    // Logros: el nivel es cuántos llevas; la memory card, cuántos de cuántos
+    const logros = window.BM_LOGROS;
+    if (logros) {
+      enCinta("logros-titulo", pieza("pz-nivel", "LV." + aDosDigitos(logros.hechos())));
+      const tarjeta = pieza("pz-memoria pz-derecha");
+      tarjeta.innerHTML = "<b>MEMORY<br>CARD</b><i>" + logros.hechos() + "/" + logros.total + "</i>";
+      enCinta("logros-titulo", tarjeta);
+    }
+  }));
   let esperaCromo;
   addEventListener("resize", () => { clearTimeout(esperaCromo); esperaCromo = setTimeout(cromoEnCostados, 300); });
 

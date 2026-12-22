@@ -107,9 +107,20 @@
       if (tema.paleta === "basura" && tema.cursor === "basura") localStorage.removeItem("bm-tema");
       else localStorage.setItem("bm-tema", JSON.stringify({ paleta: tema.paleta, cursor: tema.cursor }));
     } catch {}
+    if (dialogoTema) precargarCursores();
+  }
+  // 12.7: los mouses del juego elegido se piden de antemano. Si no, al pasar por algo que cambia el
+  // mouse (como las opciones de esta ventana) el navegador muestra el suyo mientras baja la imagen.
+  function precargarCursores() {
+    const juego = raiz.getAttribute("data-cursor") || "basura";
+    const v = raiz.dataset.version || "";
+    for (const n of ["flecha", "mano", "texto", "espera", "prohibido", "mira", "mapa", "arrastrar", "lupa-mas", "lupa-menos"]) {
+      new Image().src = `/assets/cursores/${juego}/${n}.png?v=${v}`;
+    }
   }
   let dialogoTema = null;
   function abrirTemas() {
+    precargarCursores();
     if (!dialogoTema) {
       dialogoTema = nodo("dialog", "ventana dialogo-tema");
       dialogoTema.setAttribute("aria-labelledby", "tema-titulo");

@@ -485,152 +485,50 @@
     .hud-seccion { display: none; }
   }
 
-  /* ---- Piezas PS2 (12.6): cromo e interfaz de juego, ver js/ps2.js ---- */
-  .piezas-costados {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .piezas-costados .pz {
-    position: absolute;
-    translate: -50% 0;
-    transform: rotate(var(--giro, 0deg)) scale(var(--escala, 1));
-  }
-  .piezas-costados .pz[style*="right"] {
-    translate: 50% 0;
-  }
+  /* ---- Piezas PS2 (12.6; con datos reales en 12.7): etiquetas sobre la cinta de los titulares,
+     ver js/ps2.js. Son solo para mirar: ni cursor de mano ni nada que parezca botón. ---- */
   .pz {
     --cromo: linear-gradient(180deg, #ffffff 0%, #c9cdd3 20%, #5b626d 44%, #f5f7f9 52%, #8b929c 70%, #e2e6ea 100%);
     pointer-events: none;
     filter: drop-shadow(3px 3px 0 #000);
     font-family: var(--letra-pixel);
   }
-  /* Botones de control: △ ○ ✕ □ en rombo */
-  .pz-botones {
-    display: grid;
-    grid-template: ". a ." 18px "b . c" 18px ". d ." 18px / 18px 18px 18px;
-    padding: 6px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #4a4f57, #16181b 70%);
-    border: 2px solid #9aa1ab;
-  }
-  .pz-botones i {
-    display: grid;
-    place-items: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff, #b9bec6 60%, #6b717b);
-    font: 900 11px/1 sans-serif;
-    font-style: normal;
-  }
-  .pz-botones i:nth-child(1) { grid-area: a; color: #19a974; }
-  .pz-botones i:nth-child(2) { grid-area: c; color: #e8333b; }
-  .pz-botones i:nth-child(3) { grid-area: d; color: #3d7be0; }
-  .pz-botones i:nth-child(4) { grid-area: b; color: #e05ac2; }
-  /* Barras de vida y magia, verticales */
-  .pz-barras {
-    display: flex;
-    gap: 6px;
-  }
-  .pz-barras span {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: center;
-    gap: 4px;
-    color: var(--hueso);
-    font-size: 10px;
-  }
-  .pz-barras i {
-    position: relative;
-    width: 12px;
-    height: 120px;
-    border: 2px solid #c9cdd3;
-    background: #0b0b0b;
-  }
-  .pz-barras i::after {
-    content: "";
+  .pz-cinta {
     position: absolute;
-    inset: auto 1px 1px;
-    height: var(--v);
-    background: repeating-linear-gradient(0deg, var(--rojo) 0 6px, transparent 6px 8px);
+    top: 50%;
+    right: 9%;
+    z-index: 1;
+    translate: 0 -50%;
+    transform: rotate(var(--giro, -3deg));
   }
-  .pz-barras span + span i::after {
-    background: repeating-linear-gradient(0deg, #2fb4ff 0 6px, transparent 6px 8px);
-  }
-  /* Código de barras vertical con su número */
-  .pz-codigo {
-    width: 30px;
-    padding: 6px 4px 4px;
-    background: var(--hueso);
-    color: #111;
-    font: 9px/1 var(--mono);
-    writing-mode: vertical-rl;
-    text-align: right;
-  }
-  .pz-codigo::before {
-    content: "";
-    display: block;
-    width: 18px;
-    height: 110px;
-    margin-bottom: 4px;
-    background: repeating-linear-gradient(0deg, #111 0 2px, transparent 2px 3px, #111 3px 4px, transparent 4px 7px, #111 7px 10px, transparent 10px 11px);
-  }
-  /* Regla con marcas */
-  .pz-regla {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 26px;
-    height: 200px;
-    padding: 2px 3px;
-    border-left: 3px solid var(--acido);
-    background: repeating-linear-gradient(180deg, var(--acido) 0 1px, transparent 1px 10px) left / 8px 100% no-repeat;
-    color: var(--acido);
-    font-size: 9px;
-    text-align: right;
-  }
-  .pz-regla b { font-weight: 400; }
-  /* Tribal de cromo (la forma del separador rosado, pero en metal) */
-  .pz-tribal {
-    width: 240px;
-    height: 28px;
-    background: var(--cromo);
-    -webkit-mask: url("../../assets/decoracion/tribal.svg") center / contain no-repeat;
-    mask: url("../../assets/decoracion/tribal.svg") center / contain no-repeat;
-  }
-  .piezas-costados .pz-tribal {
-    transform: rotate(calc(90deg + var(--giro, 0deg))) scale(var(--escala, 1));
-  }
-  /* Mira que gira */
+  .pz-cinta.pz-nivel { right: auto; left: 9%; --giro: 3deg; }
+  /* Mira con un número dentro (cuántos locales hay en el mapa) */
   .pz-mira {
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
-    color: var(--rojo);
-    font-size: 9px;
+    width: 52px;
+    height: 52px;
+    color: var(--hueso);
+    font-size: 14px;
   }
   .pz-mira::before {
     content: "";
     position: absolute;
     inset: 0;
-    border: 3px dashed currentColor;
+    border: 3px dashed var(--rojo);
     border-radius: 50%;
     animation: girar-cromo 6s linear infinite;
   }
   .pz-mira::after {
     content: "";
     position: absolute;
-    inset: 22px;
-    border: 2px solid var(--hueso);
+    inset: 50% -10px auto;
+    height: 2px;
+    background: var(--rojo);
   }
-  /* Memory card */
+  /* Memory card (logros) */
   .pz-memoria {
-    position: relative;
-    width: 44px;
+    width: 46px;
     height: 58px;
     padding: 6px 4px;
     border-radius: 3px 3px 6px 6px;
@@ -650,27 +548,42 @@
     color: var(--acido);
     font-style: normal;
   }
-  /* Disco de cromo girando */
+  /* Disco de cromo girando (la radio) */
   .pz-disco {
     display: grid;
     place-items: center;
-    width: 64px;
-    height: 64px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background: radial-gradient(circle, #0b0b0b 0 7px, #c9cdd3 7px 9px, transparent 9px), conic-gradient(#fff, #9be7ff, #c9cdd3, #ffb3f0, #fff, #8b929c, #d4ffb0, #fff);
+    background: radial-gradient(circle, #0b0b0b 0 6px, #c9cdd3 6px 8px, transparent 8px), conic-gradient(#fff, #9be7ff, #c9cdd3, #ffb3f0, #fff, #8b929c, #d4ffb0, #fff);
     color: #111;
-    font-size: 8px;
+    font-size: 7px;
     animation: girar-cromo 4s linear infinite;
   }
-  /* Insignias para las cintas */
+  /* Código de barras con el código de la próxima tocata (la Ticketera) */
+  .pz-codigo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background: var(--hueso);
+    color: #111;
+    font: 11px/1 var(--mono);
+  }
+  .pz-codigo::before {
+    content: "";
+    width: 70px;
+    height: 22px;
+    background: repeating-linear-gradient(90deg, #111 0 2px, transparent 2px 3px, #111 3px 4px, transparent 4px 7px, #111 7px 10px, transparent 10px 11px);
+  }
+  /* Insignias de cromo y el «PRESS START» de la próxima fecha */
   .pz-nivel,
   .pz-cromo-texto {
     padding: 2px 10px;
     background: var(--cromo);
     color: #111;
-    font: 900 18px/1.1 var(--display);
-    letter-spacing: .06em;
-    -webkit-text-stroke: .5px #fff;
+    font: 900 16px/1.1 var(--display);
+    letter-spacing: .04em;
   }
   .pz-start {
     padding: 4px 10px;
@@ -678,27 +591,10 @@
     background: #0b0b0b;
     color: var(--hueso);
     font-size: 12px;
-    letter-spacing: .14em;
-    animation: visor-parpadeo 1.6s steps(2) infinite;
+    letter-spacing: .12em;
   }
-  /* En las cintas: centrada en la cinta amarilla de un lado */
-  .pz-cinta {
-    position: absolute;
-    top: 50%;
-    z-index: 1;
-    translate: 0 -50%;
-    transform: rotate(var(--giro, 0deg));
-  }
-  .pz-cinta.pz-izquierda { left: 9%; }
-  .pz-cinta.pz-derecha { right: 9%; }
-  .pz-cinta.pz-tribal { width: 160px; height: 22px; }
-  .pz-cinta.pz-disco { width: 46px; height: 46px; font-size: 6px; }
-  .pz-cinta.pz-botones { scale: .8; }
   @media (max-width: 1100px) {
     .pz-cinta { display: none; }
-  }
-  @media (max-width: 760px) {
-    .piezas-costados { display: none; }
   }
 }
 

@@ -50,20 +50,36 @@
     box-shadow: 6px 6px 0 var(--tinta-fotocopia);
   }
 
-  /* ---- Secundario ---- */
-  .boton.boton-secundario,
-  .accion-peq,
-  details.eventos-pasados > summary {
+  /* ---- Secundario ----
+     12.7: los botones secundarios se ven como los del menú del banner y siguen el estilo elegido
+     (Frutiger, Consola, Ventanas… los redibujan en temas.css junto a los del menú). */
+  .accion-peq {
     border: 1px solid #8b877c;
     background: transparent;
     color: var(--hueso);
+  }
+  .boton.boton-secundario,
+  details.eventos-pasados > summary {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--rojo-sombra);
+    border-radius: 5px;
+    background: linear-gradient(#ffffff 0%, #f3f3f1 55%, #dcdcd6 100%);
+    color: var(--tinta-fotocopia);
+    font: 700 var(--cuerpo-sistema)/1 var(--letra-sistema);
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 3px 3px 0 rgba(0, 0, 0, .55);
+  }
+  :is(.boton.boton-secundario, details.eventos-pasados > summary):is(:hover, :focus-visible) {
+    background: linear-gradient(#ffffff, #fff2b8);
+    color: var(--tinta-fotocopia);
+    transform: translate(-1px, -1px);
   }
   .accion-peq {
     min-height: 37px;
     padding: 7px 10px;
     font-size: var(--cuerpo-chico);
   }
-  :is(.boton.boton-secundario, .accion-peq, details.eventos-pasados > summary):is(:hover, :focus-visible) {
+  .accion-peq:is(:hover, :focus-visible) {
     border-color: var(--hueso);
     background: var(--hueso);
     color: #121212;

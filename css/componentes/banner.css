@@ -379,6 +379,11 @@
   .cab-seccion .titulo-marca {
     margin: .7rem 0 0;
   }
+  /* 12.7: el desfase del color del estilo por detrás, como el logo del inicio. Va en el título y no
+     en la imagen, porque la animación de corte digital de la imagen pisa su «filter». */
+  .cab-seccion .titulo-marca:has(img) {
+    filter: drop-shadow(4px 4px 0 var(--rojo)) drop-shadow(3px 5px 0 #090909);
+  }
 
   .banner-arte {
     grid-area: dibujo;
@@ -618,8 +623,6 @@
     animation-delay: -3.6s;
   }
   .cab-seccion .titulo-marca img {
-    /* 12.6: la misma sombra del logo del inicio, con el color del estilo elegido */
-    filter: drop-shadow(4px 4px 0 var(--rojo)) drop-shadow(3px 5px 0 #090909);
     width: min(100%, 22rem);
     max-width: 100%;
     max-height: 6rem;

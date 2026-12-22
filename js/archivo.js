@@ -156,23 +156,28 @@ function creditoAfiche(evento, buscarArtista) {
   return pie;
 }
 
+// 12.7: tres carruseles, uno sobre otro, con las fotos repartidas por turno (1, 2, 3, 1, 2, 3…).
 function registroFotografico(evento) {
   const propias = (evento.fotos || []).filter(f => f && f.src);
-  const fotos = propias.length ? propias : Array.from({ length: 5 }, () => ({
+  const fotos = propias.length ? propias : Array.from({ length: 6 }, () => ({
     src: "assets/fotos/placeholder-1a1.webp",
     alt: "Imagen de muestra de la galería",
     autor: 'NOMBRE "ALIAS" APELLIDO'
   }));
-  const marco = nodo("div", "carrusel-fotos");
-  const pista = nodo("div", "pista-fotos");
-  const grupo = nodo("div", "grupo-fotos");
-  fotos.forEach((foto, i) => {
-    const pie = foto.autor ? "Fotografía por " + foto.autor : "Fotografía del archivo";
-    grupo.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar fotografía " + (i + 1), pie, foto.mini));
+  const filas = Math.min(3, fotos.length);
+  return Array.from({ length: filas }, (_, fila) => {
+    const marco = nodo("div", "carrusel-fotos");
+    const pista = nodo("div", "pista-fotos");
+    const grupo = nodo("div", "grupo-fotos");
+    fotos.forEach((foto, i) => {
+      if (i % filas !== fila) return;
+      const pie = foto.autor ? "Fotografía por " + foto.autor : "Fotografía del archivo";
+      grupo.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar fotografía " + (i + 1), pie, foto.mini));
+    });
+    pista.append(grupo);
+    marco.append(pista);
+    return marco;
   });
-  pista.append(grupo);
-  marco.append(pista);
-  return marco;
 }
 
 function iniciarFicha(tocatas, buscarArtista) {
@@ -209,7 +214,6 @@ function iniciarFicha(tocatas, buscarArtista) {
   }
   const detalle = nodo("div", "detalle-evento");
   const figura = nodo("figure", "figura-afiche");
-  let imagenes = 0;
   if (evento.afiche) {
     // Afiche principal + imágenes adicionales (afiche de la gira, alternativos):
     // se apilan como un mazo de cartas y el botón trae la siguiente al frente.
@@ -217,7 +221,6 @@ function iniciarFicha(tocatas, buscarArtista) {
       { src: evento.afiche, medio: evento.medio, alt: evento.alt || "Afiche de " + evento.titulo, titulo: "Afiche" },
       ...(evento.adicionales || []).filter(a => a && a.src)
     ];
-    imagenes = cartas.length;
     const mazo = nodo("div", "mazo-afiches");
     const nodos = cartas.map((carta, i) => {
       // Cada carta abre en una pestaña nueva, en su tamaño original.
@@ -302,42 +305,35 @@ function iniciarFicha(tocatas, buscarArtista) {
   acciones.append(botonCompartir(evento));
   if (evento.fecha >= hoy) acciones.append(botonCalendario(evento));
   texto.append(acciones);
-  cabeza.append(texto);
+  // 12.7: el afiche va en la misma cabecera, a la izquierda de los datos
+  cabeza.append(figura, texto);
   // Sello de goma sobre la cabecera, del tono del afiche
   const sello = nodo("span", "sello-tocata", evento.fecha > hoy ? "PRÓXIMA" : evento.fecha === hoy ? "¡HOY!" : "SE HIZO");
   sello.setAttribute("aria-hidden", "true");
   cabeza.append(sello);
   const propias = (evento.fotos || []).filter(f => f && f.src);
-  const orden = tocatasEnOrden(tocatas);
-  const hud = nodo("dl", "hud-artista hud-tocata");
-  hud.setAttribute("aria-label", "En el archivo");
-  const dato = (rotulo, valor) => { if (valor) hud.append(nodo("dt", "", rotulo), nodo("dd", "", valor)); };
-  dato("Canal", canalDe(orden, evento).replace("CH", ""));
-  dato("Bandas", evento.bandas?.length && String(evento.bandas.length).padStart(2, "0"));
-  dato("Imágenes", imagenes > 1 && String(imagenes).padStart(2, "0"));
-  dato("Fotos", propias.length && String(propias.length).padStart(2, "0"));
-  if (hud.children.length) cabeza.append(hud);
 
-  // Cuerpo: el afiche a la izquierda y las secciones con título en cinta del color del afiche
-  const cuerpo = nodo("div", "desc-evento");
-  const seccion = (rotulo, ...contenido) => {
+  // Debajo (12.7): «En el cartel» centrado a todo el ancho; luego descripción y nota de archivo a la
+  // izquierda y el registro fotográfico (tres carruseles) a la derecha.
+  const seccion = (padre, rotulo, ...contenido) => {
     const caja = nodo("section", "seccion-tocata");
     caja.append(nodo("h2", "titulo-cinta", rotulo), ...contenido);
-    cuerpo.append(caja);
+    padre.append(caja);
     return caja;
   };
-  if (evento.descripcion) seccion("Descripción", parrafoConCorchetes(evento.descripcion, "descripcion-tocata papel-artista"));
+  const cartel = nodo("div", "cartel-ficha");
   if (evento.bandas?.length) {
-    // «En el cartel» como la grilla de nombres de un afiche: grande, en mayúsculas, con estrellitas
     const bandas = nodo("ul", "bandas cartel-lineup");
     for (const banda of evento.bandas) {
       const item = nodo("li");
       const ficha = buscarArtista(banda);
-      item.append(ficha ? enlace(banda, fichaArtistaURL(ficha.id)) : banda);
+      item.append("[[", ficha ? enlace(banda, fichaArtistaURL(ficha.id)) : banda, "]]");
       bandas.append(item);
     }
-    seccion("En el cartel · " + evento.bandas.length, bandas);
+    seccion(cartel, "En el cartel · " + evento.bandas.length, bandas);
   }
+  const izquierda = nodo("div", "desc-evento");
+  if (evento.descripcion) seccion(izquierda, "Descripción", parrafoConCorchetes(evento.descripcion, "descripcion-tocata papel-artista"));
   if (paradas.length) {
     const gira = nodo("ul", "fechas-gira");
     for (const parada of [evento, ...paradas]) {
@@ -346,21 +342,19 @@ function iniciarFicha(tocatas, buscarArtista) {
       li.append(nodo("span", "", [fechaCL(parada.fecha), parada.sala, parada.ciudad].filter(Boolean).join(" · ")));
       gira.append(li);
     }
-    seccion("Fechas de la gira", gira);
+    seccion(izquierda, "Fechas de la gira", gira);
   }
   const nota = nodo("div", "nota-archivo");
   if (evento.nota) nota.append(parrafoConCorchetes(evento.nota));
   else nota.append(nodo("p", "nota-vacia", "Aún no hay notas sobre esta fecha."));
-  seccion("Nota de archivo", nota);
-  const columna = nodo("div", "columna-afiche");
-  columna.append(figura);
-  detalle.append(columna, cuerpo);
-  const registro = registroFotografico(evento);
+  seccion(izquierda, "Nota de archivo", nota);
+  const registros = registroFotografico(evento);
   const fotos = nodo("section", "seccion-tocata registro-tocata");
-  fotos.append(nodo("h2", "titulo-cinta", "Registro fotográfico" + (propias.length ? " · " + propias.length : "")), registro);
-  ficha.append(cabeza, detalle, fotos, navegacionTocatas(tocatas, evento));
+  fotos.append(nodo("h2", "titulo-cinta", "Registro fotográfico" + (propias.length ? " · " + propias.length : "")), ...registros);
+  detalle.append(izquierda, fotos);
+  ficha.append(cabeza, cartel, detalle, navegacionTocatas(tocatas, evento));
   recortar(titulo);
-  iniciarCarrusel(registro);
+  registros.forEach(iniciarCarrusel);
 }
 
 const ORGANIZA_POR_DEFECTO = [{ nombre: "Basura Moderna", url: "https://www.instagram.com/basuramoderna.cl/" }];
