@@ -156,13 +156,6 @@
   .fechas-gira li {
     margin: .3rem 0;
   }
-  .pista-afiche {
-    margin: 0;
-    padding: 0 14px 12px;
-    background: var(--negro-profundo);
-    color: #b9b5ac;
-    font: 700 var(--cuerpo-mini)/1.4 var(--mono);
-  }
 
   /* ---- Capa Y2K: herramientas ---- */
   @media (pointer: fine) {
@@ -682,7 +675,6 @@
     }
   }
   /* Texto que hay que leer: nunca bajo 13 px */
-  .pista-afiche,
   .datos dt,
   .equipo .meta {
     font-size: .8125rem !important;

@@ -61,6 +61,35 @@
     --rojo-medio: #5f9400;
     --rojo-oscuro: #2d4700;
   }
+  /* ---- Fondo de la página según el estilo (12.5): tramas apenas visibles detrás de todo ---- */
+  /* Noctan: líneas de escáner rojas, muy tenues */
+  :root {
+    --fondo-paleta: repeating-linear-gradient(0deg, rgba(255, 55, 47, .035) 0 1px, transparent 1px 4px);
+  }
+  /* Frutiger: cuadrícula celeste de pantalla táctil */
+  :root[data-paleta="aero"] {
+    --fondo-paleta: linear-gradient(rgba(47, 180, 255, .05) 1px, transparent 1px) 0 0 / 32px 32px,
+      linear-gradient(90deg, rgba(47, 180, 255, .05) 1px, transparent 1px) 0 0 / 32px 32px;
+  }
+  /* Consola: líneas de CRT gris */
+  :root[data-paleta="mate"] {
+    --fondo-paleta: repeating-linear-gradient(0deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px);
+  }
+  /* Ventanas: tramado de puntos azules, como un fondo de escritorio de 16 colores */
+  :root[data-paleta="w2k"] {
+    --fondo-paleta: radial-gradient(rgba(91, 143, 208, .09) 1px, transparent 1.4px) 0 0 / 6px 6px;
+  }
+  /* Calico: diagonales rosadas */
+  :root[data-paleta="calico"] {
+    --fondo-paleta: repeating-linear-gradient(45deg, rgba(255, 79, 163, .045) 0 2px, transparent 2px 14px);
+  }
+  /* Reactor: retícula de radar verde */
+  :root[data-paleta="acido"] {
+    --fondo-paleta: linear-gradient(rgba(180, 240, 26, .045) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgba(180, 240, 26, .045) 1px, transparent 1px) 0 0 / 48px 48px,
+      radial-gradient(rgba(180, 240, 26, .08) 1px, transparent 1.5px) 0 0 / 12px 12px;
+  }
+
   /* Con un acento claro (Reactor y Cenicero), la franja de boletos cambia sus letras para leerse */
   :root:is([data-paleta="acido"], [data-paleta="mate"]) .franja-boletos span:nth-child(odd) {
     color: var(--rojo-profundo);

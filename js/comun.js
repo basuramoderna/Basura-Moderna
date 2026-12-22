@@ -41,6 +41,7 @@ function paginaActual() {
   if (c.contains("pagina-colectivo")) return "tocatas";
   if (c.contains("pagina-editorial")) return "editorial";
   if (c.contains("pagina-radio")) return "radio";
+  if (c.contains("pagina-ticketera")) return "ticketera";
   return "otra";
 }
 
@@ -235,6 +236,39 @@ function alCambiarElDia(accion) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) revisar(); });
   addEventListener("pageshow", revisar);
   programar();
+}
+
+// Una foto que se amplía en un visor (archivo e inicio). «pie» va solo en la foto ampliada.
+function visorDeImagen(origen, alt, rotulo, pie = "", miniatura = "") {
+  const boton = nodo("button", "ampliar");
+  boton.type = "button";
+  boton.setAttribute("aria-label", rotulo);
+  const vista = imagen(miniatura || origen, alt);
+  vista.loading = "lazy";
+  boton.append(vista);
+  if (!pie) boton.append(nodo("span", "", rotulo));
+  boton.addEventListener("click", () => {
+    const visor = nodo("dialog", "visor");
+    visor.setAttribute("aria-label", rotulo);
+    const cerrar = nodo("button", "boton", "Cerrar");
+    const foto = imagen(origen, alt);
+    cerrar.type = "button";
+    visor.append(cerrar);
+    if (pie) {
+      const figura = nodo("figure", "foto-ampliada");
+      const leyenda = nodo("figcaption");
+      leyenda.append(pie);  // texto o nodos (el inicio pasa el crédito con su enlace)
+      figura.append(foto, leyenda);
+      visor.append(figura);
+    } else visor.append(foto);
+    document.body.append(visor);
+    cerrar.addEventListener("click", () => visor.close());
+    visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
+    visor.addEventListener("close", () => { visor.remove(); boton.focus({ preventScroll: true }); }, { once: true });
+    visor.showModal();
+    cerrar.focus();
+  });
+  return boton;
 }
 
 function fechaCL(fecha, opciones = { day: "numeric", month: "long", year: "numeric" }) {

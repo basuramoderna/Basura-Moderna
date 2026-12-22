@@ -141,6 +141,45 @@ function llenarCarrusel(carrusel) {
   carrusel.classList.add("en-loop");
 }
 
+// El mapa del sitio: OpenStreetMap en gris tóner, con HUD de juego y el secreto NOCLIP. Lo usan el
+// circuito (archivo) y la Ticketera. Leaflet ya tiene que estar cargado (cargarLeaflet).
+function mapaToner(contenedor, rotulo, escala) {
+  const mapa = L.map(contenedor, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, zoomSnap: .5 });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(mapa);
+  // Textura de fotocopia sobre el mapa (no atrapa clics) y un HUD de juego alrededor.
+  const toner = nodo("div", "capa-toner");
+  toner.setAttribute("aria-hidden", "true");
+  contenedor.append(toner);
+  const hud = nodo("div", "hud-mapa");
+  hud.setAttribute("aria-hidden", "true");
+  const coordenadas = nodo("span", "hud-mapa-coord", "LAT --.---- LNG --.----");
+  const zonaHud = nodo("span", "hud-mapa-escala", escala);
+  hud.append(nodo("i", "esquina e1"), nodo("i", "esquina e2"), nodo("i", "esquina e3"), nodo("i", "esquina e4"),
+    nodo("span", "hud-mapa-zona", rotulo), nodo("span", "hud-mapa-rec", "● REC  SEÑAL ▮▮▮▯"), coordenadas, zonaHud);
+  contenedor.parentElement.append(hud);
+  const mostrarCoordenadas = ll => { coordenadas.textContent = "LAT " + ll.lat.toFixed(4) + "  LNG " + ll.lng.toFixed(4); };
+  mapa.on("mousemove", e => mostrarCoordenadas(e.latlng));
+  // En pantallas táctiles no hay mouse: el HUD muestra el centro del mapa al moverlo y el punto que se toca.
+  mapa.on("move", () => { if (!matchMedia("(hover: hover)").matches) mostrarCoordenadas(mapa.getCenter()); });
+  mapa.on("click", e => mostrarCoordenadas(e.latlng));
+  mapa.on("click", () => mapa.scrollWheelZoom.enable());
+  // NOCLIP (secreto): un clic en LAT 66 LNG 666, que da la vuelta al mundo y cae en Groenlandia.
+  // Sin marcador ni nada. Vale en cualquier copia del mapa, con un margen de 12 px (24 px con el dedo).
+  mapa.on("click", e => {
+    const vuelta = ((e.latlng.lng + 180) % 360 + 360) % 360 - 180;
+    const objetivo = L.latLng(66, e.latlng.lng + ((-54 - vuelta + 540) % 360 - 180));
+    const margen = matchMedia("(hover: hover)").matches ? 12 : 24;
+    if (mapa.latLngToContainerPoint(objetivo).distanceTo(e.containerPoint) <= margen) {
+      document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "secreto8" } }));
+    }
+  });
+  contenedor.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());
+  return { mapa, zonaHud };
+}
+
 async function iniciarMapaCircuito(tocatas) {
   const contenedor = document.getElementById("mapa-circuito");
   if (!contenedor) return;
@@ -164,39 +203,7 @@ async function iniciarMapaCircuito(tocatas) {
   let zonaHud = null;
   const marcas = [];
   if (await cargarLeaflet()) {
-    mapa = L.map(contenedor, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, zoomSnap: .5 });
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(mapa);
-    // Textura de fotocopia sobre el mapa (no atrapa clics) y un HUD de juego alrededor.
-    const toner = nodo("div", "capa-toner");
-    toner.setAttribute("aria-hidden", "true");
-    contenedor.append(toner);
-    const hud = nodo("div", "hud-mapa");
-    hud.setAttribute("aria-hidden", "true");
-    const coordenadas = nodo("span", "hud-mapa-coord", "LAT --.---- LNG --.----");
-    zonaHud = nodo("span", "hud-mapa-escala", "TOCATAS_BM: M1");
-    hud.append(nodo("i", "esquina e1"), nodo("i", "esquina e2"), nodo("i", "esquina e3"), nodo("i", "esquina e4"),
-      nodo("span", "hud-mapa-zona", "CIRCUITO.MAP"), nodo("span", "hud-mapa-rec", "● REC  SEÑAL ▮▮▮▯"), coordenadas, zonaHud);
-    contenedor.parentElement.append(hud);
-    const mostrarCoordenadas = ll => { coordenadas.textContent = "LAT " + ll.lat.toFixed(4) + "  LNG " + ll.lng.toFixed(4); };
-    mapa.on("mousemove", e => mostrarCoordenadas(e.latlng));
-    // En pantallas táctiles no hay mouse: el HUD muestra el centro del mapa al moverlo y el punto que se toca.
-    mapa.on("move", () => { if (!matchMedia("(hover: hover)").matches) mostrarCoordenadas(mapa.getCenter()); });
-    mapa.on("click", e => mostrarCoordenadas(e.latlng));
-    mapa.on("click", () => mapa.scrollWheelZoom.enable());
-    // NOCLIP (secreto): un clic en LAT 66 LNG 666, que da la vuelta al mundo y cae en Groenlandia.
-    // Sin marcador ni nada. Vale en cualquier copia del mapa, con un margen de 12 px (24 px con el dedo).
-    mapa.on("click", e => {
-      const vuelta = ((e.latlng.lng + 180) % 360 + 360) % 360 - 180;
-      const objetivo = L.latLng(66, e.latlng.lng + ((-54 - vuelta + 540) % 360 - 180));
-      const margen = matchMedia("(hover: hover)").matches ? 12 : 24;
-      if (mapa.latLngToContainerPoint(objetivo).distanceTo(e.containerPoint) <= margen) {
-        document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "secreto8" } }));
-      }
-    });
-    contenedor.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());
+    ({ mapa, zonaHud } = mapaToner(contenedor, "CIRCUITO.MAP", "TOCATAS_BM: M1"));
 
     for (const local of locales) {
       const marca = L.marker([local.lat, local.lng], {

@@ -194,7 +194,7 @@ function iniciarTransmisiones(lista) {
   if (!caja) return;
   const validas = lista.filter(t => t && t.titulo);
   if (!validas.length) {
-    caja.append(nodo("p", "transmisiones-vacio", "Sin transmisiones todavía. Cuando salgan, se descargan gratis desde aquí."));
+    caja.append(nodo("p", "transmisiones-vacio", "Sin transmisiones todavía."));
     return;
   }
   const ul = nodo("ul", "transmisiones-lista");
@@ -785,7 +785,7 @@ function archivoSemanal(pasadas, artistas) {
   if (!caja) return;
   caja.append(nodo("h3", "archivo-titulo", "ARCHIVO SEMANAL"));
   if (!pasadas.length) {
-    caja.append(nodo("p", "archivo-vacio", "Todavía no hay semanas archivadas: cuando termine la semana al aire, sus temas quedarán aquí."));
+    caja.append(nodo("p", "archivo-vacio", "Archivo vacío por ahora."));
     return;
   }
   const colores = window.datosColores || {};
