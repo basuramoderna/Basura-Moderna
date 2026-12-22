@@ -7,4 +7,16 @@ X-WR-CALNAME:Basura Moderna
 X-WR-TIMEZONE:America/Santiago
 X-WR-CALDESC:Próximas tocatas de Basura Moderna
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
+BEGIN:VEVENT
+UID:2027-01-09-periodo-estival-vol-3@basuramoderna
+DTSTAMP:20270109T000000Z
+DTSTART;TZID=America/Santiago:20270109T200000
+DTEND;TZID=America/Santiago:20270110T000000
+SUMMARY:Periodo Estival Vol. 3
+LOCATION:Espacio Underground\, Av. Errázuriz 1024\, Valparaíso
+DESCRIPTION:Cartel: Blum\, Tchang!\, Av. Matta\, Destruyendo Autos\, Honey
+  Pot!\nFicha: https://basuramoderna.cl/tocatas/BMT069/periodo_estival_vol
+ _3
+URL:https://basuramoderna.cl/tocatas/BMT069/periodo_estival_vol_3
+END:VEVENT
 END:VCALENDAR

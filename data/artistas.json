@@ -218,7 +218,10 @@
           "url": "https://www.youtube.com/@avenidamattabanda"
         }
       ],
-      "id": "av-matta"
+      "id": "av-matta",
+      "alias": [
+        "Avenida Mata"
+      ]
     },
     {
       "nombre": "Bailar en Lágrimas",
@@ -3328,6 +3331,30 @@
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
       "id": "valentina-wawaxica-diaz"
+    },
+    {
+      "nombre": "Tchang!",
+      "tipo": "musical",
+      "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "redes": [],
+      "id": "tchang"
+    },
+    {
+      "nombre": "Destruyendo Autos",
+      "tipo": "musical",
+      "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "redes": [],
+      "id": "destruyendo-autos"
+    },
+    {
+      "nombre": "Honey Pot!",
+      "tipo": "musical",
+      "region": "México",
+      "ciudad": "",
+      "redes": [],
+      "id": "honey-pot"
     }
   ]
 }

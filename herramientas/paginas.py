@@ -19,8 +19,8 @@ import re
 from comun import RAIZ, leer_json
 
 PLANTILLAS = RAIZ / "herramientas/plantillas"
-PAGINAS = ["index.html", "tocatas/index.html", "tocata.html", "artista.html", "editorial.html", "radio.html", "privacidad.html", "404.html", "The_Bolsing_Of_Noisac.html", "no_me_olvides.html"]
-SECCIONES = ["inicio", "tocatas", "editorial", "radio"]
+PAGINAS = ["index.html", "tocatas/index.html", "tocata.html", "artista.html", "editorial.html", "radio.html", "ticketera.html", "privacidad.html", "404.html", "The_Bolsing_Of_Noisac.html", "no_me_olvides.html"]
+SECCIONES = ["inicio", "tocatas", "editorial", "radio", "ticketera"]
 SCRIPTS_ANTES = ["datos", "comun"]
 SCRIPTS_DESPUES = ["y2k", "ps2", "logros", "juegos"]
 MARCA = re.compile(r"(?P<sangria>[ \t]*)<!-- comun:(?P<nombre>\w+)(?P<args>[^>]*?) -->\n.*?(?P=sangria)<!-- /comun -->", re.S)

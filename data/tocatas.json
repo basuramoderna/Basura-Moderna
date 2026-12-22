@@ -1,33 +1,2545 @@
 {
   "tocatas": [
     {
-      "id": "2027-02-31-tocata-simulada",
-      "titulo": "Tocata Simulada",
-      "fecha": "2027-02-31",
-      "hora": "29:00",
-      "sala": "Bar Pablo Rebolledo",
-      "direccion": "",
-      "ciudad": "Valparaíso",
-      "organiza": [],
+      "id": "2022-11-19-festival-no-somos-indies",
+      "titulo": "Festival No Somos Indies",
+      "fecha": "2022-11-19",
+      "hora": "12:00",
+      "sala": "El Vagón Multiespacio",
+      "direccion": "Iriarte 71",
+      "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Flores",
+          "url": ""
+        }
+      ],
       "colabora": [],
-      "descripcion": "",
+      "descripcion": "Festival de bandas independientes realizado en La Calera, con proyectos de la zona junto a bandas de Santiago, Valparaíso y otras ciudades. Fue la primera tocata organizada por los fundadores del colectivo, antes de que este existiera como tal.",
       "bandas": [
+        "Floresalegría",
+        "Fórmula Rosa",
+        "Koe",
+        "Calcopiritas",
         "Flores",
-        "Sapos sin Lengua",
-        "Niños del Cerro",
-        "Geordie Greep"
+        "Seba Encina",
+        "Kúpula",
+        "Delirio Fugaz",
+        "Templada",
+        "Sebastián Miño",
+        "Rosa Moribunda",
+        "El Significado de las Flores"
       ],
       "otrasFechas": [],
-      "entrada": "https://www.portaldisc.com/evento/festivalrizoma",
-      "afiche": "assets/afiches/2027-02-31-tocata-simulada.webp",
-      "mini": "assets/afiches/2027-02-31-tocata-simulada-mini.webp",
-      "medio": "assets/afiches/2027-02-31-tocata-simulada-medio.webp",
-      "alt": "Afiche simulado: un gato blanco sacando la lengua frente a la cámara.",
+      "entrada": "",
+      "afiche": "assets/afiches/2022-11-19-festival-no-somos-indies.webp",
+      "mini": "assets/afiches/2022-11-19-festival-no-somos-indies-mini.webp",
+      "medio": "assets/afiches/2022-11-19-festival-no-somos-indies-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "Benja: Que bueno que fui de publico y no de organizador.",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-02-03-otro-dia-soleado",
+      "titulo": "Otro día soleado",
+      "fecha": "2023-02-03",
+      "hora": "19:00",
+      "sala": "Estudio Mirador",
+      "direccion": "Millaray 200",
+      "ciudad": "La Florida",
+      "organiza": [
+        {
+          "nombre": "Fórmula Rosa",
+          "url": ""
+        },
+        {
+          "nombre": "Flores",
+          "url": ""
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Tocata organizada en conjunto por las bandas [[Flores]] y [[Fórmula Rosa]] y anunciada por las redes del colectivo, de forma inédita, antes de su debut oficial.",
+      "bandas": [
+        "Flores",
+        "Fórmula Rosa",
+        "Gaiane",
+        "Conejo Esquizoide",
+        "Gran(nada)"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-02-03-otro-dia-soleado.webp",
+      "mini": "assets/afiches/2023-02-03-otro-dia-soleado-mini.webp",
+      "medio": "assets/afiches/2023-02-03-otro-dia-soleado-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-02-10-donde-emana-la-basura-moderna",
+      "titulo": "Donde emana la Basura Moderna",
+      "fecha": "2023-02-10",
+      "hora": "18:00",
+      "sala": "Casa Puerto Mayor",
+      "direccion": "Cochrane 579",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Tocata que celebra el debut formal del [[Colectivo Basura Moderna]], ya nombrado y constituido como tal. La organizaron sus fundadores con ayuda de amigos de la escena local.",
+      "bandas": [
+        "Flores",
+        "Ratarro y los Roedores",
+        "Gomitas Ácidas",
+        "Artistas Locales",
+        "Hermano Deporte",
+        "Sabales"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp",
+      "mini": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna-mini.webp",
+      "medio": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna-medio.webp",
+      "alt": "Afiche del debut del colectivo con letras onduladas fucsias, naranjas y violetas.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-02-18-chirimoya-delirante",
+      "titulo": "Chirimoya delirante",
+      "fecha": "2023-02-18",
+      "hora": "20:00",
+      "sala": "Bar Del Puente a La Alameda",
+      "direccion": "Av. 21 de Mayo 83",
+      "ciudad": "Quillota",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Primera tocata del colectivo en Quillota y también la primera con entrada liberada, con bandas de Valparaíso y de Quillota en partes iguales.",
+      "bandas": [
+        "A Veces Millä",
+        "Fabe",
+        "Bastián Faisán",
+        "Rosita Pelua",
+        "Seba Encina",
+        "Histriónicos"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-02-18-chirimoya-delirante.webp",
+      "mini": "assets/afiches/2023-02-18-chirimoya-delirante-mini.webp",
+      "medio": "assets/afiches/2023-02-18-chirimoya-delirante-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-03-03-rosa-morena",
+      "titulo": "Rosa Morena",
+      "fecha": "2023-03-03",
+      "hora": "19:00",
+      "sala": "Casa Puerto Mayor",
+      "direccion": "Cochrane 579",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Vincularte",
+          "url": "https://www.instagram.com/colectivovincularte/"
+        }
+      ],
+      "descripcion": "Tocata de alto impacto con bandas legendarias del rock progresivo independiente de la región, organizada junto al ya desaparecido colectivo calerano [[Vincularte]].",
+      "bandas": [
+        "Rosa Moribunda",
+        "Travis Moreno",
+        "La Divina Visitante",
+        "Todo al Mismo Tiempo"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-03-03-rosa-morena.webp",
+      "mini": "assets/afiches/2023-03-03-rosa-morena-mini.webp",
+      "medio": "assets/afiches/2023-03-03-rosa-morena-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-04-07-indie-resurreccion",
+      "titulo": "Indie Resurrección",
+      "fecha": "2023-04-07",
+      "hora": "17:00",
+      "sala": "Casa de la Cultura (ex Piedra Feliz)",
+      "direccion": "Av. Errázuriz 1054",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Sello Leviatán",
+          "url": "https://www.instagram.com/selloleviatan/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Volcano Audio",
+          "url": "https://www.instagram.com/volcano.audio/"
+        }
+      ],
+      "descripcion": "Festival regional realizado durante la Pascua de Resurrección y organizado en conjunto por [[Basura Moderna]] y [[Sello Leviatán]], con bandas de Valparaíso, Santiago y Concepción.",
+      "bandas": [
+        "Abducción",
+        "El Significado de las Flores",
+        "Siniestra Pandora",
+        "Gomitas Ácidas",
+        "Seba & el Monstruo",
+        "Gonzalo Traseñalo",
+        "Fórmula Rosa",
+        "La Casa Caída"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-04-07-indie-resurreccion.webp",
+      "mini": "assets/afiches/2023-04-07-indie-resurreccion-mini.webp",
+      "medio": "assets/afiches/2023-04-07-indie-resurreccion-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "Nos peleamos con Sello Leviatán por mil y una razones en prácticamente todas las etapas de organización de esta tocata: no aprobaban nuestras decisiones de añadir artistas con pocos seguidores al cartel, movían de horario todo el rato a nuestros artistas, no incluyeron nuestro logo en el proyector, entre otras cosas... En un momento nos picamos y nos fuimos de la tocata a comer papas fritas al patio de comidas de Estación Puerto. Al final del día nos arreglamos, pero vaya que la sufrimos ese día, jajajaja.",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-04-14-festival-no-somos-indies-2",
+      "titulo": "Festival No Somos Indies 2",
+      "fecha": "2023-04-14",
+      "hora": "12:00",
+      "sala": "Balmaceda Arte Joven Concepción",
+      "direccion": "Colo Colo 1855",
+      "ciudad": "Concepción",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Segunda versión del festival [[No Somos Indies]], esta vez en Concepción, con proyectos legendarios de la zona y acogido por [[Balmaceda Arte Joven]].",
+      "bandas": [
+        "Javiera Electra",
+        "Tinta China",
+        "Ninguna Forma",
+        "Abducción",
+        "Déjenme Dormir",
+        "Hammuravi",
+        "Donde Rompe la Ola",
+        "Phuyu y la Fantasma"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-04-14-festival-no-somos-indies-2.webp",
+      "mini": "assets/afiches/2023-04-14-festival-no-somos-indies-2-mini.webp",
+      "medio": "assets/afiches/2023-04-14-festival-no-somos-indies-2-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-04-22-briceno-debuta-en-quillota",
+      "titulo": "Briceño debuta en Quillota",
+      "fecha": "2023-04-22",
+      "hora": "20:00",
+      "sala": "Bar Del Puente a La Alameda",
+      "direccion": "Av. 21 de Mayo 83",
+      "ciudad": "Quillota",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Tocata que marca la primera colaboración entre el cantautor [[Cristóbal Briceño]] y el colectivo, y su debut en Quillota, junto a proyectos locales.",
+      "bandas": [
+        "Cristóbal Briceño",
+        "Flores",
+        "Seba Encina"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-04-22-briceno-debuta-en-quillota.webp",
+      "mini": "assets/afiches/2023-04-22-briceno-debuta-en-quillota-mini.webp",
+      "medio": "assets/afiches/2023-04-22-briceno-debuta-en-quillota-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-06-03-basura-moderna-en-santiago",
+      "titulo": "Basura Moderna en Santiago",
+      "fecha": "2023-06-03",
+      "hora": "16:30",
+      "sala": "Manduca",
+      "direccion": "Roberto Espinoza 1906",
+      "ciudad": "Santiago",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "El colectivo cruza a la capital por primera vez de forma oficial para lanzarse con un Manducazo lleno de proyectos de punta de lanza.",
+      "bandas": [
+        "Flores",
+        "Centella",
+        "Monoazul",
+        "Oficio",
+        "Diego Rañileo",
+        "Buena Memoria"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-06-03-basura-moderna-en-santiago.webp",
+      "mini": "assets/afiches/2023-06-03-basura-moderna-en-santiago-mini.webp",
+      "medio": "assets/afiches/2023-06-03-basura-moderna-en-santiago-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-07-08-masacre-en-el-paraiso",
+      "titulo": "Masacre en el Paraíso",
+      "fecha": "2023-07-08",
+      "hora": "16:00",
+      "sala": "El Vagón Multiespacio",
+      "direccion": "Iriarte s/n, ex estación de trenes",
+      "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Vincularte",
+          "url": "https://www.instagram.com/colectivovincularte/"
+        }
+      ],
+      "descripcion": "Vuelta a La Calera con ocho proyectos que de día nos iluminaron con soft rock y blues, y de noche nos sumaron en las tinieblas del metal, prog y cumbia, en lo que fue una jornada larga gestada junto a nuestros amigos de [[Vincularte]].",
+      "bandas": [
+        "Quasarax",
+        "La Divina Visitante",
+        "Éfira",
+        "Bastián Faisán",
+        "Inquietos de la Chingada",
+        "Kúpula",
+        "Seba Encina",
+        "Spectral"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-07-08-masacre-en-el-paraiso.webp",
+      "mini": "assets/afiches/2023-07-08-masacre-en-el-paraiso-mini.webp",
+      "medio": "assets/afiches/2023-07-08-masacre-en-el-paraiso-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-07-15-el-frio-sismico-de-nuestra-costa",
+      "titulo": "El frío sísmico de nuestra costa",
+      "fecha": "2023-07-15",
+      "hora": "16:00",
+      "sala": "Casa de la Cultura (ex Piedra Feliz)",
+      "direccion": "Av. Errázuriz 1054",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Una tarde inolvidable en Valparaíso, con seis bandas para entrar en calor frente al frío de la costa en pleno invierno porteño, se bailó a más no poder junto a la vaguada costera.",
+      "bandas": [
+        "Transparente",
+        "Sabales",
+        "Felipe Zepeda",
+        "Bailar en Lágrimas",
+        "Gomitas Ácidas",
+        "Ratarro y los Roedores"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa.webp",
+      "mini": "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa-mini.webp",
+      "medio": "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-09-16-antifonda-basura-moderna",
+      "titulo": "Antifonda Basura Moderna",
+      "fecha": "2023-09-16",
+      "hora": "16:00",
+      "sala": "Casa de la Cultura (ex Piedra Feliz)",
+      "direccion": "Blanco 1063",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Mientras el resto del país se iba a las fondas, armamos nuestra propia celebración dieciochera: sin cueca obligatoria, sin chicha de dudosa procedencia y con el volumen al máximo.",
+      "bandas": [
+        "itamaldita",
+        "Transparente",
+        "La Ikari",
+        "Rosita Pelua",
+        "Phuyu y la Fantasma",
+        "Javiera Electra"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-09-16-antifonda-basura-moderna.webp",
+      "mini": "assets/afiches/2023-09-16-antifonda-basura-moderna-mini.webp",
+      "medio": "assets/afiches/2023-09-16-antifonda-basura-moderna-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-10-14-tornasol",
+      "titulo": "Tornasol",
+      "fecha": "2023-10-14",
+      "hora": "16:00",
+      "sala": "Casa de la Cultura (ex Piedra Feliz)",
+      "direccion": "Errázuriz 1054",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Sello Invisible",
+          "url": "https://www.instagram.com/selloinvisible.cl/"
+        }
+      ],
+      "descripcion": "Como la luz que cambia según desde dónde se mire, una tarde que fue mudando de color con cada banda que subía al escenario, armada junto al apañe de [[Sello Invisible]].",
+      "bandas": [
+        "Diego Rañileo",
+        "Las Fuerzas Básicas",
+        "Seba & el Monstruo",
+        "Flores",
+        "Gatajazz",
+        "De Perder Sus Pétalos"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-10-14-tornasol.webp",
+      "mini": "assets/afiches/2023-10-14-tornasol-mini.webp",
+      "medio": "assets/afiches/2023-10-14-tornasol-medio.webp",
+      "alt": "",
+      "afichista": "Raúl \"Wtv\" Castro",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-10-27-caleran-prog",
+      "titulo": "Caleran Prog",
+      "fecha": "2023-10-27",
+      "hora": "19:30",
+      "sala": "El Vagón Multiespacio",
+      "direccion": "",
+      "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Una noche dedicada al rock progresivo en El Vagón, con la participación de [[Cholo Visceral]] desde Perú.",
+      "bandas": [
+        "La Divina Visitante",
+        "Travis Moreno",
+        "Cholo Visceral",
+        "Tanque Rudy"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-10-27-caleran-prog.webp",
+      "mini": "assets/afiches/2023-10-27-caleran-prog-mini.webp",
+      "medio": "assets/afiches/2023-10-27-caleran-prog-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-10-31-terror-en-el-puerto",
+      "titulo": "Terror en el puerto",
+      "fecha": "2023-10-31",
+      "hora": "18:00",
+      "sala": "Casa Puerto Mayor",
+      "direccion": "Cochrane 579",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Sello Invisible",
+          "url": "https://www.instagram.com/selloinvisible.cl/"
+        }
+      ],
+      "descripcion": "Noche de Halloween junto a [[Sello Invisible]], con seis bandas para asustar al puerto y un concurso de disfrazes con cassettes, comics y merch de premio al más terrorifico de los asistentes.",
+      "bandas": [
+        "Columpios al Suelo",
+        "El Significado de las Flores",
+        "Respuestas Negativas",
+        "Gothel",
+        "Protozoo",
+        "Deidades"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-10-31-terror-en-el-puerto.webp",
+      "mini": "assets/afiches/2023-10-31-terror-en-el-puerto-mini.webp",
+      "medio": "assets/afiches/2023-10-31-terror-en-el-puerto-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2023-11-11-vagon-de-despedida",
+      "titulo": "Vagón de despedida",
+      "fecha": "2023-11-11",
+      "hora": "18:00",
+      "sala": "El Vagón Multiespacio",
+      "direccion": "Iriarte 71",
+      "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Despedimos el 2023 en [[El Vagón Multiespacio]], el lugar que vio nacer al colectivo, con seis bandas de la casa.",
+      "bandas": [
+        "Agonía",
+        "Bastián Faisán",
+        "Flores",
+        "La Casa Caída",
+        "La Divina Visitante",
+        "Fabe"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2023-11-11-vagon-de-despedida.webp",
+      "mini": "assets/afiches/2023-11-11-vagon-de-despedida-mini.webp",
+      "medio": "assets/afiches/2023-11-11-vagon-de-despedida-medio.webp",
+      "alt": "",
+      "afichista": "Raúl \"Wtv\" Castro",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-02-24-tocata-a-beneficio",
+      "titulo": "Tocata a beneficio",
+      "fecha": "2024-02-24",
+      "hora": "18:00",
+      "sala": "Bar La Morada",
+      "direccion": "Cumming 68",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Sello Invisible",
+          "url": "https://www.instagram.com/selloinvisible.cl/"
+        },
+        {
+          "nombre": "Acid Labs",
+          "url": "https://www.instagram.com/acidlab.studio/"
+        }
+      ],
+      "descripcion": "Tocata solidaria en Bar La Morada que reunió a [[Cristóbal Briceño]] con proyectos de la región, donde se recaudaron más de 300 mil pesos que fueron donados a distintas causas benéficas en función del incendio ocurrido hace poco en nuestra región.",
+      "bandas": [
+        "Cristóbal Briceño",
+        "El Mejor de los Camilos",
+        "Seba & el Monstruo",
+        "El Último Juan",
+        "Rosita Pelua",
+        "Matías Ávila",
+        "itamaldita"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-02-24-tocata-a-beneficio.webp",
+      "mini": "assets/afiches/2024-02-24-tocata-a-beneficio-mini.webp",
+      "medio": "assets/afiches/2024-02-24-tocata-a-beneficio-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-04-13-candelabro-debuta-en-valpo",
+      "titulo": "Candelabro debuta en Valpo",
+      "fecha": "2024-04-13",
+      "hora": "16:00",
+      "sala": "Espacio La Compañía",
+      "direccion": "Eusebio Lillo 409",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Sonidos Disconformes",
+          "url": "https://www.instagram.com/sonidosdisconformes/"
+        }
+      ],
+      "descripcion": "Tocata que celebra la primera vez que la banda [[Candelabro]] visitó nuestra región, acompañada de otras tres bandas locales en lo que fue un amplio abanico de estilos y musicalidades. Lágrimas, saltos y golpes de principio a fin.",
+      "bandas": [
+        "Candelabro",
+        "Confío en tus Amigos",
+        "Transparente",
+        "Protozoo"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-04-13-candelabro-debuta-en-valpo.webp",
+      "mini": "assets/afiches/2024-04-13-candelabro-debuta-en-valpo-mini.webp",
+      "medio": "assets/afiches/2024-04-13-candelabro-debuta-en-valpo-medio.webp",
+      "alt": "Un jinete grabado entre figuras curvas en turquesa y rosado.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-05-11-odisea-otonal",
+      "titulo": "Odisea Otoñal",
+      "fecha": "2024-05-11",
+      "hora": "16:00",
+      "sala": "Bar La Morada",
+      "direccion": "Cumming 65",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Seis bandas para recibir el otoño en [[La Morada]], en un viaje por sonidos bien distintos entre sí.",
+      "bandas": [
+        "Frucola Frappé",
+        "Fórmula Rosa",
+        "Hojas de Lirio",
+        "Posidonia Girl",
+        "Kietapina y los Ansiolíticos",
+        "Felipe Zepeda"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-05-11-odisea-otonal.webp",
+      "mini": "assets/afiches/2024-05-11-odisea-otonal-mini.webp",
+      "medio": "assets/afiches/2024-05-11-odisea-otonal-medio.webp",
+      "alt": "",
+      "afichista": "Raúl \"Wtv\" Castro",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-07-20-miaw-brat",
+      "titulo": "Miaw Brat",
+      "fecha": "2024-07-20",
+      "hora": "",
+      "sala": "Terraza Miaw",
+      "direccion": "",
+      "ciudad": "",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Un verano brat en pleno invierno: bandas en vivo y un cierre con DJ set para bailar hasta que la terraza dijera basta.",
+      "bandas": [
+        "Rocky Rambo",
+        "Rosita Pelua",
+        "Fabe",
+        "Caos en el Plan",
+        "Alondra Noctvrna (DJ set)"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-07-20-miaw-brat.webp",
+      "mini": "assets/afiches/2024-07-20-miaw-brat-mini.webp",
+      "medio": "assets/afiches/2024-07-20-miaw-brat-medio.webp",
+      "alt": "",
       "afichista": "",
       "nota": "",
       "fotos": [],
-      "visibleCartelera": true,
-      "simulada": true
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-08-10-flores-muckers",
+      "titulo": "Flores Muckers",
+      "fecha": "2024-08-10",
+      "hora": "21:00",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Maldito Sello",
+          "url": "https://www.instagram.com/malditosello/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "[[Flores]] acompaña a la legendaria banda [[Fother Muckers]] en el escenario en una fecha organizada junto a [[Maldito Sello]].",
+      "bandas": [
+        "Fother Muckers",
+        "Flores"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-08-10-flores-muckers.webp",
+      "mini": "assets/afiches/2024-08-10-flores-muckers-mini.webp",
+      "medio": "assets/afiches/2024-08-10-flores-muckers-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-09-06-caza-en-el-husar",
+      "titulo": "Caza en el Húsar",
+      "fecha": "2024-09-06",
+      "hora": "19:00",
+      "sala": "Cervecería Húsar",
+      "direccion": "Vivanco 1530",
+      "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        }
+      ],
+      "descripcion": "Cuatro proyectos se toman la Cervecería Húsar de La Calera, en una noche de cerveza artesanal y rock hasta horas indecentes.",
+      "bandas": [
+        "Éfira",
+        "Seba & el Monstruo",
+        "Bastián Faisán",
+        "Sigma"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-09-06-caza-en-el-husar.webp",
+      "mini": "assets/afiches/2024-09-06-caza-en-el-husar-mini.webp",
+      "medio": "assets/afiches/2024-09-06-caza-en-el-husar-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-09-07-compania-acustica",
+      "titulo": "Compañía Acústica",
+      "fecha": "2024-09-07",
+      "hora": "16:00",
+      "sala": "Espacio La Compañía",
+      "direccion": "Eusebio Lillo 409",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Desenchufamos todo por una tarde: seis proyectos en su versión más íntima, a guitarra y voz, para escuchar las canciones desde adentro.",
+      "bandas": [
+        "itamaldita",
+        "Chico Eléctrico",
+        "A Veces Millä",
+        "El Último Juan",
+        "Monito Guitarra",
+        "Mai Maj7"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-09-07-compania-acustica.webp",
+      "mini": "assets/afiches/2024-09-07-compania-acustica-mini.webp",
+      "medio": "assets/afiches/2024-09-07-compania-acustica-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-09-13-cuatro-actos-en-movimiento",
+      "titulo": "Cuatro actos en movimiento",
+      "fecha": "2024-09-13",
+      "hora": "16:30",
+      "sala": "Centro de Extensión Quinta Normal (CENTEX)",
+      "direccion": "",
+      "ciudad": "Quinta Normal",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": "https://www.instagram.com/unisono.records/"
+        },
+        {
+          "nombre": "Sello Cototo",
+          "url": "https://www.instagram.com/sellocototo/"
+        },
+        {
+          "nombre": "Nací Perdiendo",
+          "url": "https://www.instagram.com/sellolardiza/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Una fecha que reunió a 4 sellos y colectivos del under nacional para un encuentro de música, cada entidad llevo a una banda representativa suya para musicalizar una jornada acompañada por un showcase acústico en un escenario exterior.",
+      "bandas": [
+        "Yambo",
+        "Rosa Moribunda",
+        "Huellas de Papel",
+        "Protozoo"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-09-13-cuatro-actos-en-movimiento.webp",
+      "mini": "assets/afiches/2024-09-13-cuatro-actos-en-movimiento-mini.webp",
+      "medio": "assets/afiches/2024-09-13-cuatro-actos-en-movimiento-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-11-01-festival-rizoma",
+      "titulo": "Festival Rizoma",
+      "fecha": "2024-11-01",
+      "hora": "17:00",
+      "sala": "Espacio La Compañía",
+      "direccion": "Eusebio Lillo 409",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": "https://www.instagram.com/unisono.records/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Quinta Pared",
+          "url": "https://www.instagram.com/quintaparedcl/"
+        },
+        {
+          "nombre": "Expectador",
+          "url": "https://www.instagram.com/expectadorcl/"
+        },
+        {
+          "nombre": "La Rata",
+          "url": "https://www.instagram.com/ratacl/"
+        }
+      ],
+      "descripcion": "Primera versión de este festival que busca ser un espacio de encuentro para los proyectos menos mentalmente estables que podemos encontrar, en un cruce experimental de Prog, Rock, Punk y Math que supuso un hito en la trayectoria del colectivo.",
+      "bandas": [
+        "Légamo",
+        "Rosa Moribunda",
+        "Brillo ET",
+        "Respuestas Negativas",
+        "La Divina Visitante",
+        "Hesse Kassel"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-11-01-festival-rizoma.webp",
+      "mini": "assets/afiches/2024-11-01-festival-rizoma-mini.webp",
+      "medio": "assets/afiches/2024-11-01-festival-rizoma-medio.webp",
+      "alt": "Composición simétrica de flores, esqueletos y espirales sobre violetas y verdes.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2024-12-06-you-so-fly",
+      "titulo": "You So Fly",
+      "fecha": "2024-12-06",
+      "hora": "20:00",
+      "sala": "Von Concert",
+      "direccion": "",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "La última fecha del 2024: una noche para despedir el año arriba del escenario y abajo, en el mosh.",
+      "bandas": [
+        "Flores",
+        "Calcopiritas",
+        "La Casa Caída",
+        "Duerme & Cae",
+        "Girasole"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2024-12-06-you-so-fly.webp",
+      "mini": "assets/afiches/2024-12-06-you-so-fly-mini.webp",
+      "medio": "assets/afiches/2024-12-06-you-so-fly-medio.webp",
+      "alt": "",
+      "afichista": "",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-01-11-vente-conmigo",
+      "titulo": "Vente conmigo",
+      "fecha": "2025-01-11",
+      "hora": "17:00",
+      "sala": "Espacio La Compañía",
+      "direccion": "",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        }
+      ],
+      "descripcion": "Primera fecha del 2025, en donde junto a [[Genérico Producciones]] recibimos a [[Heartgaze]] desde santiago y a [[Fco. Chandía]] desde Estados Unidos.",
+      "bandas": [
+        "Heartgaze",
+        "Fco. Chandía",
+        "Los Perros de Pavlov",
+        "Minimo",
+        "itamaldita"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-01-11-vente-conmigo.webp",
+      "mini": "assets/afiches/2025-01-11-vente-conmigo-mini.webp",
+      "medio": "assets/afiches/2025-01-11-vente-conmigo-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-01-25-viscerap",
+      "titulo": "Viscerap",
+      "fecha": "2025-01-25",
+      "hora": "20:00",
+      "sala": "Teatro Journal",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        }
+      ],
+      "descripcion": "Basura Moderna se alía con [[Dadalú]] para demostrar que en el Rap existen varios caminos, por mucho que los canutos del rap se opongan.",
+      "bandas": [
+        "Dadalú",
+        "Rosita Pelua",
+        "Cabro Yona",
+        "Narrativa"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-01-25-viscerap.webp",
+      "mini": "assets/afiches/2025-01-25-viscerap-mini.webp",
+      "medio": "assets/afiches/2025-01-25-viscerap-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-02-08-aniversario-basura-moderna",
+      "titulo": "Aniversario Basura Moderna",
+      "fecha": "2025-02-08",
+      "hora": "15:00",
+      "sala": "El Vagón Multiespacio",
+      "direccion": "",
+      "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Cervecería Húsar",
+          "url": "https://www.instagram.com/cerveceriahusar/"
+        },
+        {
+          "nombre": "Kokponek",
+          "url": "https://www.instagram.com/kokponek_estudio/"
+        },
+        {
+          "nombre": "La Caliya Records",
+          "url": "https://www.instagram.com/lacaliya.records/"
+        }
+      ],
+      "descripcion": "Nos vestimos de traje y sacamos el cotillón para celebrar, en una extensa jornada, el gran ascenso a la locura que significan dos años de entrega colectiva a la cultura.",
+      "bandas": [
+        "La Divina Visitante",
+        "Flores",
+        "Rosa Moribunda",
+        "Aureola Incoherente",
+        "Éfira",
+        "Tito Castro",
+        "Inquietos de la Chingada",
+        "Artistas Locales",
+        "María Dinamita"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-02-08-aniversario-basura-moderna.webp",
+      "mini": "assets/afiches/2025-02-08-aniversario-basura-moderna-mini.webp",
+      "medio": "assets/afiches/2025-02-08-aniversario-basura-moderna-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-02-22-basura-atomika",
+      "titulo": "Basura Atómika",
+      "fecha": "2025-02-22",
+      "hora": "17:00",
+      "sala": "Espacio La Compañía",
+      "direccion": "",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Atómiko",
+          "url": ""
+        }
+      ],
+      "colabora": [],
+      "descripcion": "[[Basura Moderna]] y [[Colectivo Atómiko]] se juntan en Valparaíso para una tarde larga con siete proyectos en vivo dandole el microfono a las nuevas generaciones.",
+      "bandas": [
+        "Enero",
+        "El Mejor de los Camilos",
+        "De Alguna Manera",
+        "Chico Eléctrico",
+        "Hunmungosaurios",
+        "Estrella de Miel",
+        "Caleuches"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-02-22-basura-atomika.webp",
+      "mini": "assets/afiches/2025-02-22-basura-atomika-mini.webp",
+      "medio": "assets/afiches/2025-02-22-basura-atomika-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-02-22-valparaiso-broken-tour",
+      "titulo": "Valparaíso Broken Tour",
+      "fecha": "2025-02-22",
+      "hora": "16:00",
+      "sala": "Sala Barcelona",
+      "direccion": "",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Broken Records",
+          "url": ""
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Wareba Records",
+          "url": "https://www.instagram.com/warebarecords/"
+        },
+        {
+          "nombre": "130DB",
+          "url": "https://www.instagram.com/130decibeles/"
+        }
+      ],
+      "descripcion": "Recibimos en Valparaíso la fuerza de [[Bonsái en Llamas]], [[Ishi]] y [[Haenke]], desde Tarapacá en su gira por Chile, y lo potenciamos con la crudeza de [[Pato Patín]] y [[F.A.M.E.H]] jugando de local para representar a la región.",
+      "bandas": [
+        "Supertriste",
+        "Ishi",
+        "Bonsái en Llamas",
+        "Haenke",
+        "Pato Patín",
+        "Hvnvbi",
+        "Gama4",
+        "F.A.M.E.H"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-02-22-valparaiso-broken-tour.webp",
+      "mini": "assets/afiches/2025-02-22-valparaiso-broken-tour-mini.webp",
+      "medio": "assets/afiches/2025-02-22-valparaiso-broken-tour-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-02-28-el-ultimo-atrape-del-verano",
+      "titulo": "El último atrape del verano",
+      "fecha": "2025-02-28",
+      "hora": "20:00",
+      "sala": "Teatro Journal",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        }
+      ],
+      "descripcion": "Despedimos el verano en el Teatro Journal con una jornada para el urbano, entre versos dentro de todo el espectro rítmico.",
+      "bandas": [
+        "Flow Mila",
+        "Violenta Esperanza",
+        "Crisálida",
+        "Cauce",
+        "Caos en el Plan"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano.webp",
+      "mini": "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano-mini.webp",
+      "medio": "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano-medio.webp",
+      "alt": "",
+      "afichista": "Vicente \"Vroppet\" Bravo",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-03-08-flores-profondos",
+      "titulo": "Flores: Profondos",
+      "fecha": "2025-03-08",
+      "hora": "20:00",
+      "sala": "Teatro Journal",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Sello Kafkiano",
+          "url": "https://www.instagram.com/sellokafkiano/"
+        },
+        {
+          "nombre": "Genérico Producciones",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        }
+      ],
+      "descripcion": "Una noche alrededor de [[Flores]] en el Teatro Journal, con el objetivo de recaudar fondos para su videoclip junto a seis proyectos en vivo y [[Lobotomia Dreams]] cerrando con un DJ set electrónico inolvidable.",
+      "bandas": [
+        "Flores",
+        "Alondra Noctvrna",
+        "Dadalú",
+        "Amoracrema",
+        "La Bebé",
+        "Gemeleste",
+        "Lobotomia Dreams (DJ set)"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-03-08-flores-profondos.webp",
+      "mini": "assets/afiches/2025-03-08-flores-profondos-mini.webp",
+      "medio": "assets/afiches/2025-03-08-flores-profondos-medio.webp",
+      "alt": "",
+      "afichista": "Paula \"Malito\" Peña",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-04-12-antropofagia-en-valparaiso",
+      "titulo": "Antropofagia en Valparaíso",
+      "fecha": "2025-04-12",
+      "hora": "17:00",
+      "sala": "Espacio La Compañía",
+      "direccion": "Eusebio Lillo 409",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "[[Phuyu y la Fantasma]] arremete contra las costas de nuestra ciudad desde el sur del país, presentando en vivo la totalidad de su disco [[B| Décimas de Phuyu y la Fantasma]] y lanzando por primera vez las copias físicas de su disco doble completo [[La Antropofágia Nos Une]], acompañados de una parrilla de proyectos de alto calibre provenientes de Valparaíso y Santiago.",
+      "bandas": [
+        "Phuyu y la Fantasma",
+        "Légamo",
+        "Pato Patín",
+        "Trazo Elina"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-04-12-antropofagia-en-valparaiso.webp",
+      "mini": "assets/afiches/2025-04-12-antropofagia-en-valparaiso-mini.webp",
+      "medio": "assets/afiches/2025-04-12-antropofagia-en-valparaiso-medio.webp",
+      "alt": "Un paisaje de colinas magenta y casas amarillas rodea una antena azul.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-05-03-basura-invisible",
+      "titulo": "Basura Invisible",
+      "fecha": "2025-05-03",
+      "hora": "16:00",
+      "sala": "Espacio Cultural Allende 1001",
+      "direccion": "",
+      "ciudad": "San Miguel",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Sello Invisible",
+          "url": "https://www.instagram.com/selloinvisible.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "[[Basura Moderna]] y [[Sello Invisible]] cruzan a San Miguel para una tarde en el Espacio Cultural Allende 1001, recibiendo a [[Gabriela Arcos]] desde santiago.",
+      "bandas": [
+        "Gabriela Arcos",
+        "Costamora",
+        "Felipe Zepeda",
+        "Cuchitamon"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-05-03-basura-invisible.webp",
+      "mini": "assets/afiches/2025-05-03-basura-invisible-mini.webp",
+      "medio": "assets/afiches/2025-05-03-basura-invisible-medio.webp",
+      "alt": "",
+      "afichista": "",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-06-07-husar-de-los-monos",
+      "titulo": "Húsar de los Monos",
+      "fecha": "2025-06-07",
+      "hora": "",
+      "sala": "Cervecería Húsar",
+      "direccion": "",
+      "ciudad": "La Calera",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Volvimos a la Cervecería Húsar a monear como corresponde: una noche calerana de cerveza, ruido y amigos de la casa.",
+      "bandas": [
+        "Tito Castro",
+        "Seba Encina y los Perros de la Calle",
+        "Los Mattas"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-06-07-husar-de-los-monos.webp",
+      "mini": "assets/afiches/2025-06-07-husar-de-los-monos-mini.webp",
+      "medio": "assets/afiches/2025-06-07-husar-de-los-monos-medio.webp",
+      "alt": "",
+      "afichista": "",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-07-12-crazy-diamond",
+      "titulo": "Crazy Diamond",
+      "fecha": "2025-07-12",
+      "hora": "18:00",
+      "sala": "Von Bar",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Tres proyectos de la región hacen tronar el suelo de Von Bar hasta cambiarle el color al cielo.",
+      "bandas": [
+        "Seba & el Monstruo",
+        "La Divina Visitante",
+        "Refugio Ambulante"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-07-12-crazy-diamond.webp",
+      "mini": "assets/afiches/2025-07-12-crazy-diamond-mini.webp",
+      "medio": "assets/afiches/2025-07-12-crazy-diamond-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-07-18-lanzamiento-hammuravi",
+      "titulo": "Lanzamiento Hammuravi",
+      "fecha": "2025-07-18",
+      "hora": "21:00",
+      "sala": "Teatro Journal",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Hammuravi",
+          "url": ""
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "descripcion": "Noche de lanzamiento de [[Hammuravi]], que presentó su nuevo material en vivo con [[Flores]] como banda invitada y el colectivo poniendo el apañe.",
+      "bandas": [
+        "Hammuravi",
+        "Flores"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-07-18-lanzamiento-hammuravi.webp",
+      "mini": "assets/afiches/2025-07-18-lanzamiento-hammuravi-mini.webp",
+      "medio": "assets/afiches/2025-07-18-lanzamiento-hammuravi-medio.webp",
+      "alt": "",
+      "afichista": "",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-08-16-morir-peleando",
+      "titulo": "Morir peleando",
+      "fecha": "2025-08-16",
+      "hora": "18:00",
+      "sala": "Von Bar",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Nos sacamos de la manga una hereje combinación de géneros musicales: [[Ruido de Rabia Sudaka]] nos dio un puñetazo de hardcore metalizado, [[Paila Submarina]] nos acarició con su Rap jazzero y para cerrar [[Rosa Moribunda]] nos hizo tocar el cielo en clave hardblues.",
+      "bandas": [
+        "Ruido de Rabia Sudaka",
+        "Paila Submarina",
+        "Rosa Moribunda"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-08-16-morir-peleando.webp",
+      "mini": "assets/afiches/2025-08-16-morir-peleando-mini.webp",
+      "medio": "assets/afiches/2025-08-16-morir-peleando-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-08-23-un-ano-de-wareba",
+      "titulo": "Un año de Wareba",
+      "fecha": "2025-08-23",
+      "hora": "16:00",
+      "sala": "Sala Barcelona",
+      "direccion": "",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Wareba Records",
+          "url": "https://www.instagram.com/warebarecords/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "JoyBoy Records",
+          "url": "https://www.instagram.com/joyboyrecords/"
+        },
+        {
+          "nombre": "Genérico Producciones",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": "https://www.instagram.com/unisono.records/"
+        },
+        {
+          "nombre": "Wakala Music",
+          "url": "https://www.instagram.com/wakala.music/"
+        }
+      ],
+      "descripcion": "Si hay algo que [[Basura Moderna]] no hace es perderse un carrete, más aún si la cita es para conmemorar un año del gran [[Wareba Records]].",
+      "bandas": [
+        "Los Refrescos",
+        "Aquí Brillamos",
+        "El Mejor de los Camilos",
+        "Ruth",
+        "Enero",
+        "Distancia Crítica"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-08-23-un-ano-de-wareba.webp",
+      "mini": "assets/afiches/2025-08-23-un-ano-de-wareba-mini.webp",
+      "medio": "assets/afiches/2025-08-23-un-ano-de-wareba-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-08-30-dragon-occidental",
+      "titulo": "Dragón occidental",
+      "fecha": "2025-08-30",
+      "hora": "20:00",
+      "sala": "Bar San Pedro",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "130DB",
+          "url": "https://www.instagram.com/130decibeles/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "descripcion": "Una fecha armada por los amigos de [[130DB]], a la que el colectivo se sumó como colaborador para una noche de ruido viñamarino.",
+      "bandas": [
+        "Distancia Crítica",
+        "Amoracrema",
+        "F.A.M.E.H"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-08-30-dragon-occidental.webp",
+      "mini": "assets/afiches/2025-08-30-dragon-occidental-mini.webp",
+      "medio": "assets/afiches/2025-08-30-dragon-occidental-medio.webp",
+      "alt": "",
+      "afichista": "Victoria \"Tijerassssss\" Orrego",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-09-13-pergola-de-las-flores",
+      "titulo": "Pérgola de las flores",
+      "fecha": "2025-09-13",
+      "hora": "18:00",
+      "sala": "Von Bar",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Un cartel que parecía hecho a propósito: flores por todos lados, la primavera a la vuelta de la esquina y canciones para regar el corazón.",
+      "bandas": [
+        "Floresalegría",
+        "Juana Ácido",
+        "Florayfauna",
+        "A Veces Millä",
+        "Flores"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-09-13-pergola-de-las-flores.webp",
+      "mini": "assets/afiches/2025-09-13-pergola-de-las-flores-mini.webp",
+      "medio": "assets/afiches/2025-09-13-pergola-de-las-flores-medio.webp",
+      "alt": "",
+      "afichista": "Dalit \"Idratherbethinthanfamous\" Weiss",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-09-26-llevame-contigo-san-pedro",
+      "titulo": "Llévame contigo San Pedro",
+      "fecha": "2025-09-26",
+      "hora": "20:00",
+      "sala": "Bar San Pedro",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Una noche íntima de tres bandas, de esas que después se cuentan como «tenías que haber estado».",
+      "bandas": [
+        "Respuestas Negativas",
+        "Columpios al Suelo",
+        "Amoracrema"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-09-26-llevame-contigo-san-pedro.webp",
+      "mini": "assets/afiches/2025-09-26-llevame-contigo-san-pedro-mini.webp",
+      "medio": "assets/afiches/2025-09-26-llevame-contigo-san-pedro-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-10-11-playa-gotica-en-vina",
+      "titulo": "Playa Gótica en Viña",
+      "fecha": "2025-10-11",
+      "hora": "21:00",
+      "sala": "Teatro Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "La emblemática banda santiaguina [[Playa Gótica]] nos hace bailar y saltar en partes iguales con su proeza popera, iracunda y disco, junto a [[itamaldita]] y [[Alondra Noctvrna]] haciendo el apañe local.",
+      "bandas": [
+        "Playa Gótica",
+        "itamaldita",
+        "Alondra Noctvrna"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-10-11-playa-gotica-en-vina.webp",
+      "mini": "assets/afiches/2025-10-11-playa-gotica-en-vina-mini.webp",
+      "medio": "assets/afiches/2025-10-11-playa-gotica-en-vina-medio.webp",
+      "alt": "Reptil rojo bajo una luna verde y una corona de púas sobre fondo naranjo.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2025-11-08-cuatro-vitrales",
+      "titulo": "Cuatro vitrales",
+      "fecha": "2025-11-08",
+      "hora": "21:00",
+      "sala": "Teatro Journal",
+      "direccion": "",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Sello Invisible",
+          "url": "https://www.instagram.com/selloinvisible.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Manantial",
+          "url": "https://www.instagram.com/colectivomanantial/"
+        }
+      ],
+      "descripcion": "Fecha organizada por [[Sello Invisible]] en la que cuatro proyectos armaron, cada uno con su propio color, un vitral sonoro completo. El colectivo se sumó como colaborador junto a [[Manantial]].",
+      "bandas": [
+        "Casas Viejas",
+        "Calcopiritas",
+        "Felipe Zepeda",
+        "El Mejor de los Camilos"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2025-11-08-cuatro-vitrales.webp",
+      "mini": "assets/afiches/2025-11-08-cuatro-vitrales-mini.webp",
+      "medio": "assets/afiches/2025-11-08-cuatro-vitrales-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-02-07-has-sonado-con-esta-tocata",
+      "titulo": "¿Has soñado con esta tocata?",
+      "fecha": "2026-02-07",
+      "hora": "17:00",
+      "sala": "Espacio La Compañía",
+      "direccion": "Eusebio Lillo 409",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Genérico Producciones",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        },
+        {
+          "nombre": "Tengounaespina",
+          "url": "https://www.instagram.com/tengounaespina/"
+        }
+      ],
+      "descripcion": "La primera fecha del colectivo en 2026: una jornada de rock pesado que además celebra el lanzamiento del primer [[fanzine oficial del colectivo]], un compilado de escritos que se vendió en la feria gráfica de la tocata.",
+      "bandas": [
+        "Las Flores del Mal",
+        "Distancia Crítica",
+        "Kutra",
+        "Vacaciones en Kabul",
+        "Secuela",
+        "Los Sagrados"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-02-07-has-sonado-con-esta-tocata.webp",
+      "mini": "assets/afiches/2026-02-07-has-sonado-con-esta-tocata-mini.webp",
+      "medio": "assets/afiches/2026-02-07-has-sonado-con-esta-tocata-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-03-06-ciudad-jardin",
+      "titulo": "Ciudad Jardín",
+      "fecha": "2026-03-06",
+      "hora": "",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Una noche para honrar a la ciudad jardín, en la que cuatro bandas hicieron florecer la escena viñamarina.",
+      "bandas": [
+        "Seba Encina y los Perros de la Calle",
+        "Circodelik",
+        "Los Casi Algo",
+        "Aureola Incoherente"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-03-06-ciudad-jardin.webp",
+      "mini": "assets/afiches/2026-03-06-ciudad-jardin-mini.webp",
+      "medio": "assets/afiches/2026-03-06-ciudad-jardin-medio.webp",
+      "alt": "",
+      "afichista": "Vicente \"Vroppet\" Bravo",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-03-21-retrovision",
+      "titulo": "Retrovisión",
+      "fecha": "2026-03-21",
+      "hora": "",
+      "sala": "Bar Vienés",
+      "direccion": "Viana 5",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Una noche de mirada al pasado en Bar Vienés.",
+      "bandas": [
+        "La Bebé",
+        "Floresalegría",
+        "La Casa Caída",
+        "Nanai"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-03-21-retrovision.webp",
+      "mini": "assets/afiches/2026-03-21-retrovision-mini.webp",
+      "medio": "assets/afiches/2026-03-21-retrovision-medio.webp",
+      "alt": "",
+      "afichista": "Paula \"Malito\" Peña",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-04-11-ratpunk",
+      "titulo": "Ratpunk",
+      "fecha": "2026-04-11",
+      "hora": "21:00",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Una explosión de post-hardcore en cuatro colores y sabores distintos, en un mosh viñamarino difícil de olvidar para sus asistentes.",
+      "bandas": [
+        "Av. Matta",
+        "La Divina Visitante",
+        "Légamo",
+        "Ruido de Rabia Sudaka"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-04-11-ratpunk.webp",
+      "mini": "assets/afiches/2026-04-11-ratpunk-mini.webp",
+      "medio": "assets/afiches/2026-04-11-ratpunk-medio.webp",
+      "alt": "Rata de malla tridimensional sobre píxeles azules y amarillos.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-04-17-vina-del-math",
+      "titulo": "Viña del Math",
+      "fecha": "2026-04-17",
+      "hora": "21:00",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Con la banda [[Yerko Urra]] desde Santiago acompañando a diversos proyectos de la región, esta fecha supuso una jornada alucinante de rock matemático y experimental.",
+      "bandas": [
+        "Conejo Esquizoide",
+        "Yerko Urra",
+        "Hijo Fracaso",
+        "Rosa Moribunda"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-04-17-vina-del-math.webp",
+      "mini": "assets/afiches/2026-04-17-vina-del-math-mini.webp",
+      "medio": "assets/afiches/2026-04-17-vina-del-math-medio.webp",
+      "alt": "Una fuente con un caballo alado en un jardín verde, enmarcada en rojo oscuro.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-05-23-ternura-en-journal",
+      "titulo": "Ternura en Journal",
+      "fecha": "2026-05-23",
+      "hora": "21:00",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Esta fecha reunió a [[Fonosida]] y [[Paracaidistas]] desde Santiago junto a proyectos locales en una noche dedicada a los corazones nostálgicos.",
+      "bandas": [
+        "Fonosida",
+        "Seba & el Monstruo",
+        "Paracaidistas",
+        "El Mejor de los Camilos"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-05-23-ternura-en-journal.webp",
+      "mini": "assets/afiches/2026-05-23-ternura-en-journal-mini.webp",
+      "medio": "assets/afiches/2026-05-23-ternura-en-journal-medio.webp",
+      "alt": "Afiche pastel dibujado a mano con nubes, un lazo y los nombres de cuatro bandas.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-06-06-festival-la-colorina",
+      "titulo": "Festival La Colorina",
+      "fecha": "2026-06-06",
+      "hora": "16:00",
+      "sala": "Centro Cultural Casa Polanco",
+      "direccion": "Cicarelli 41, cerro Polanco",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Festival de mujeres y disidencias que juntó la música de talentosísimas cantautoras nacionales con poesía, obras de teatro, artes gráficas y tatuaje en el corazón de nuestra ciudad portuaria.",
+      "bandas": [
+        "Javiera Electra",
+        "Dadalú",
+        "Mora Lucay",
+        "Juana Ácido",
+        "Ningún Paisaje",
+        "Taller de Sueños",
+        "Gemeleste"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-06-06-festival-la-colorina.webp",
+      "mini": "assets/afiches/2026-06-06-festival-la-colorina-mini.webp",
+      "medio": "assets/afiches/2026-06-06-festival-la-colorina-medio.webp",
+      "alt": "",
+      "afichista": "Paula \"Malito\" Peña",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-06-26-udec-vs-wanderers-en-vienes",
+      "titulo": "UdeC vs. Wanderers en Vienés",
+      "fecha": "2026-06-26",
+      "hora": "21:00",
+      "sala": "Bar Vienés",
+      "direccion": "Viana 5",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Wareba Records",
+          "url": "https://www.instagram.com/warebarecords/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Desde Concepción nos visitan [[Narcóticos]] y [[Frisbee]] para una pichanga rockera junto al desquicie local de [[Besar la Herida]] y [[Kutra]], con [[Wareba Records]] de DT y [[Basura Moderna]] de aguatero.",
+      "bandas": [
+        "Narcóticos",
+        "Besar la Herida",
+        "Kutra",
+        "Frisbee"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes.webp",
+      "mini": "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes-mini.webp",
+      "medio": "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-06-27-de-madres-hijas-y-otras-desobediencias",
+      "titulo": "De madres, hijas y otras desobediencias",
+      "fecha": "2026-06-27",
+      "hora": "21:00",
+      "sala": "Verde Absenta",
+      "direccion": "Av. Brasil 1830",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Cachurera Films",
+          "url": "https://www.instagram.com/cachurerafilms/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "descripcion": "Función especial del documental independiente [[De madres, hijas y otras desobediencias]], que volvió a casa tras recorrer varios festivales de cine para celebrarse en una noche desobediente: proyección, performance en vivo, conversatorio y fiesta con DJs para cerrar.",
+      "bandas": [
+        "Francis Love (DJ set)",
+        "itamaldita (DJ set)"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-06-27-de-madres-hijas-y-otras-desobediencias.webp",
+      "mini": "assets/afiches/2026-06-27-de-madres-hijas-y-otras-desobediencias-mini.webp",
+      "medio": "assets/afiches/2026-06-27-de-madres-hijas-y-otras-desobediencias-medio.webp",
+      "alt": "Afiche rojo y negro del documental «De madres, hijas y otras desobediencias», con rostros en semitono de fondo y tres fotogramas de la película abajo.",
+      "afichista": "Francisca \"Reinadelcachureo\" Lombardo y Qaylla Citlali",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-07-04-martina-montaldo-en-valpo",
+      "titulo": "Martina Montaldo en Valpo",
+      "fecha": "2026-07-04",
+      "hora": "19:00",
+      "sala": "Cassot Bar",
+      "direccion": "Av. Ecuador 110",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Sello Chiquero",
+          "url": "https://www.instagram.com/sello.chiquero/"
+        },
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "[[Martina Montaldo]] llega a Valparaíso en una fecha organizada junto a [[Sello Chiquero]], con un cartel de amigas y amigos de la escena porteña para recibirla.",
+      "bandas": [
+        "Martina Montaldo",
+        "Fórmula Rosa",
+        "El Último Animal",
+        "La Bebé",
+        "Emita, María y Satamaría"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-07-04-martina-montaldo-en-valpo.webp",
+      "mini": "assets/afiches/2026-07-04-martina-montaldo-en-valpo-mini.webp",
+      "medio": "assets/afiches/2026-07-04-martina-montaldo-en-valpo-medio.webp",
+      "alt": "",
+      "afichista": "Daniela \"Ceeridwen\" Velasquez",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-08-01-phuyu-y-la-fantasma-en-valpo",
+      "titulo": "Phuyu y la Fantasma en Valpo",
+      "fecha": "2026-08-01",
+      "hora": "16:00",
+      "sala": "Espacio La Compañía",
+      "direccion": "Eusebio Lillo 409",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "Desde el cono sur del país nos visita la legendaria banda [[Phuyu y la Fantasma]] con su recién estrenado EP [[Cantata del Desierto Verde]], para presentarlo en vivo junto a sus grandes éxitos y la compañía de tres proyectos locales.",
+      "bandas": [
+        "Phuyu y la Fantasma",
+        "A Veces Millä",
+        "Respuestas Negativas",
+        "Monito Guitarra"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo.webp",
+      "mini": "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo-mini.webp",
+      "medio": "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-08-15-gonzalo-yanez-en-vina-del-mar",
+      "titulo": "Gonzalo Yáñez en Viña del Mar",
+      "fecha": "2026-08-15",
+      "hora": "21:00",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Sumando Records",
+          "url": "https://www.instagram.com/sumandorecords/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "descripcion": "[[Gonzalo Yáñez]] llegó con banda completa a celebrar más de 25 años de canciones, entre clásicos de su carrera solista y de su paso por la banda de Jorge González. El aporte del colectivo fue sumar a [[A Veces Millä]] al cartel.",
+      "bandas": [
+        "Gonzalo Yáñez",
+        "A Veces Millä",
+        "La Era del Color"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-08-15-gonzalo-yanez-en-vina-del-mar.webp",
+      "mini": "assets/afiches/2026-08-15-gonzalo-yanez-en-vina-del-mar-mini.webp",
+      "medio": "assets/afiches/2026-08-15-gonzalo-yanez-en-vina-del-mar-medio.webp",
+      "alt": "Afiche fotográfico en tonos rojos: Gonzalo Yáñez con chaqueta de cuero posa junto a una guitarra eléctrica blanca y un osciloscopio.",
+      "afichista": "Luca Fabiano",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-08-21-ignacio-redard-en-vina-del-mar",
+      "titulo": "Ignacio Redard en Viña del Mar",
+      "fecha": "2026-08-21",
+      "hora": "21:00",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Pasaporte Mundano",
+          "url": "https://www.instagram.com/pasaporte.mundano/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "descripcion": "Parada de [[Ignacio Redard]] en su Gira 2026 por el centro y sur del país: una jornada diversa para cantar, charlar y bailar, con proyectos de la región como compañía y un DJ set para cerrar la noche.",
+      "bandas": [
+        "Ignacio Redard",
+        "Cocoso",
+        "Gastón Cereceda y los Almácigos",
+        "itamaldita (DJ set)"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-08-21-ignacio-redard-en-vina-del-mar.webp",
+      "mini": "assets/afiches/2026-08-21-ignacio-redard-en-vina-del-mar-mini.webp",
+      "medio": "assets/afiches/2026-08-21-ignacio-redard-en-vina-del-mar-medio.webp",
+      "alt": "Afiche fotográfico sobre fondo blanco: Ignacio Redard con lentes de sol y chaqueta de cuero, con los brazos cruzados en movimiento.",
+      "afichista": "",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-08-22-2-anos-de-wareba",
+      "titulo": "2 años de Wareba",
+      "fecha": "2026-08-22",
+      "hora": "15:00",
+      "sala": "Sala Barcelona",
+      "direccion": "General Cruz 357",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Wareba Records",
+          "url": "https://www.instagram.com/warebarecords/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "JoyBoy Records",
+          "url": "https://www.instagram.com/joyboyrecords/"
+        },
+        {
+          "nombre": "130DB",
+          "url": "https://www.instagram.com/130decibeles/"
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": "https://www.instagram.com/unisono.records/"
+        },
+        {
+          "nombre": "Nueva Escena",
+          "url": ""
+        },
+        {
+          "nombre": "Tengounaespina",
+          "url": "https://www.instagram.com/tengounaespina/"
+        }
+      ],
+      "descripcion": "Segundo aniversario de la emblemática productora de eventos del under porteño e iquiqueño, en el que el colectivo tuvo el placer de colaborar junto a otras entidades de las artes independientes.",
+      "bandas": [
+        "Matar a Grax",
+        "Aquí Brillamos",
+        "Cuando el Problema No Existe",
+        "El Mejor de los Camilos",
+        "Blum",
+        "Distancia Crítica",
+        "F.A.M.E.H"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-08-22-2-anos-de-wareba.webp",
+      "mini": "assets/afiches/2026-08-22-2-anos-de-wareba-mini.webp",
+      "medio": "assets/afiches/2026-08-22-2-anos-de-wareba-medio.webp",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-09-05-festival-basura",
+      "titulo": "Festival Basura",
+      "fecha": "2026-09-05",
+      "hora": "14:00",
+      "sala": "Ex-Fábrica El Sol",
+      "direccion": "",
+      "ciudad": "Quilpué",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "A Pulso Records",
+          "url": "https://www.instagram.com/apulso_records/"
+        },
+        {
+          "nombre": "Unísono Records",
+          "url": "https://www.instagram.com/unisono.records/"
+        },
+        {
+          "nombre": "Sello Escalera al Suelo",
+          "url": "https://www.instagram.com/selloescaleraalsuelo/"
+        },
+        {
+          "nombre": "Genérico Producciones",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        }
+      ],
+      "descripcion": "Primera edición de un festival tan chacotero como el colectivo mismo, donde 10 bombas nucleares disfrazadas de bandas musicalizaron una increíble jornada completa con feria abierta al público. Comida, música en vivo, ropa, fanzines, bebestibles, mosheo intenso, sustancias... ¿Qué más se puede pedir?",
+      "bandas": [
+        "Légamo",
+        "Refugio Ambulante",
+        "Pareidolia",
+        "Fatiga de Material",
+        "Los Espectros",
+        "Trajín",
+        "Sangre del Aconcagua",
+        "Siniestra Pandora",
+        "Playme",
+        "El Mejor de los Camilos"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-09-05-festival-basura.webp",
+      "mini": "assets/afiches/2026-09-05-festival-basura-mini.webp",
+      "medio": "assets/afiches/2026-09-05-festival-basura-medio.webp",
+      "alt": "Afiche verde ácido y magenta con una rata de pelo en llamas y lentes oscuros.",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-09-09-tito-castro-en-journal",
+      "titulo": "Tito Castro en Journal",
+      "fecha": "2026-09-09",
+      "hora": "18:00",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Tito Castro",
+          "url": ""
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Sumando Records",
+          "url": "https://www.instagram.com/sumandorecords/"
+        }
+      ],
+      "descripcion": "Miércoles de tocata en el mítico café viñamarino, organizada por [[Tito Castro]] desde temprano y a precio de amigo: mil pesos la entrada, con la cuenta de la noche impresa como afiche.",
+      "bandas": [
+        "Tito Castro",
+        "Casa Defunción",
+        "Rojo Coral"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-09-09-tito-castro-en-journal.webp",
+      "mini": "assets/afiches/2026-09-09-tito-castro-en-journal-mini.webp",
+      "medio": "assets/afiches/2026-09-09-tito-castro-en-journal-medio.webp",
+      "alt": "Afiche con forma de boleta de café: cada banda aparece como un pedido, con entradas a mil pesos, schops y sopaipillas en la cuenta.",
+      "afichista": "Martín \"Alicate\" Ossandón",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-10-10-lala-fest",
+      "titulo": "Lala Fest",
+      "fecha": "2026-10-10",
+      "hora": "17:00",
+      "sala": "Cassot Bar",
+      "direccion": "Av. Ecuador 110",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Wareba Records",
+          "url": "https://www.instagram.com/warebarecords/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "descripcion": "Festival que recibe desde el sur a [[Aeródromo]] junto a proyectos locales, organizado por el maestro [[Wareba Records]] con nuestro apañe y presencia.",
+      "bandas": [
+        "Respuestas Negativas",
+        "Blum",
+        "Besar la Herida",
+        "Aeródromo"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-10-10-lala-fest.webp",
+      "mini": "assets/afiches/2026-10-10-lala-fest-mini.webp",
+      "medio": "assets/afiches/2026-10-10-lala-fest-medio.webp",
+      "alt": "",
+      "afichista": "Bastián Suazo",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-11-07-gira-los-casi-algo",
+      "titulo": "Gira Los Casi Algo",
+      "fecha": "2026-11-07",
+      "hora": "17:00",
+      "sala": "Cassot Bar",
+      "direccion": "Av. Ecuador 110",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Wareba Records",
+          "url": "https://www.instagram.com/warebarecords/"
+        },
+        {
+          "nombre": "Wakala Music",
+          "url": "https://www.instagram.com/wakala.music/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "[[Los Casi Algo]]",
+      "bandas": [
+        "Los Casi Algo",
+        "Mañana Hay Ruido",
+        "Incendio Intencional",
+        "Distorsionados",
+        "Paila Submarina"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-11-07-gira-los-casi-algo.webp",
+      "mini": "assets/afiches/2026-11-07-gira-los-casi-algo-mini.webp",
+      "medio": "assets/afiches/2026-11-07-gira-los-casi-algo-medio.webp",
+      "alt": "",
+      "afichista": "Vicente \"Vroppet\" Bravo",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-11-13-valpo-is-yours",
+      "titulo": "Valpo Is Yours",
+      "fecha": "2026-11-13",
+      "hora": "17:00",
+      "sala": "Cassot Bar",
+      "direccion": "Av. Ecuador 110",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "El rap avanzado se toma nuestras calles para absorbernos junto a otras propuestas que tuercen a su gusto y voluntad cada preconcepción que tengas de lo que es el género.",
+      "bandas": [
+        "Narrativa",
+        "Cabro Yona",
+        "La Vaivén",
+        "Tvlkmetra",
+        "Caleuches"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-11-13-valpo-is-yours.webp",
+      "mini": "assets/afiches/2026-11-13-valpo-is-yours-mini.webp",
+      "medio": "assets/afiches/2026-11-13-valpo-is-yours-medio.webp",
+      "alt": "",
+      "afichista": "Vicente \"Vroppet\" Bravo",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-11-27-fin-del-mundo-ql-en-cureptano",
+      "titulo": "Fin del mundo QL en Cureptano",
+      "fecha": "2026-11-27",
+      "hora": "21:00",
+      "sala": "Bar Cureptano",
+      "direccion": "Sub Ecuador 88",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Errante Imaginario",
+          "url": "https://www.instagram.com/erranteimaginario/"
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        },
+        {
+          "nombre": "Rizoma Producciones",
+          "url": "https://www.instagram.com/rizoma.producciones/"
+        },
+        {
+          "nombre": "Al Búho con el Parlante",
+          "url": ""
+        }
+      ],
+      "descripcion": "Fin del mundo en el Cureptano: [[Óliver Colores]] presenta en vivo su nuevo proyecto, [[El Villano de la Era]], en una noche apocalíptica para despedir el mundo como corresponde: con ruido.",
+      "bandas": [
+        "El Villano de la Era",
+        "Debemos Salir",
+        "Nos Kieren Muertxs",
+        "Shampv",
+        "Kortakartón"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2026-11-27-fin-del-mundo-ql-en-cureptano.webp",
+      "mini": "assets/afiches/2026-11-27-fin-del-mundo-ql-en-cureptano-mini.webp",
+      "medio": "assets/afiches/2026-11-27-fin-del-mundo-ql-en-cureptano-medio.webp",
+      "alt": "Afiche ilustrado sobre fondo rojo: un demonio azul con cresta verde rompe una cadena, con letras góticas que dicen «Fin del mundo QL».",
+      "afichista": "",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
+      "id": "2026-12-04-rockabilly-de-menor",
+      "titulo": "Rockabilly de Menor",
+      "fecha": "2026-12-04",
+      "hora": "21:00",
+      "sala": "Café Journal",
+      "direccion": "Agua Santa 4",
+      "ciudad": "Viña del Mar",
+      "organiza": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "colabora": [],
+      "descripcion": "[[Los Mollys]] llegan desde Melipilla para compartir cartel con diversas caras regionales en esta nueva jornada viñamarina de rock y pasión.",
+      "bandas": [
+        "Los Mollys",
+        "Producto Chileno",
+        "Distorsionados",
+        "Fuera de Toque"
+      ],
+      "otrasFechas": [],
+      "entrada": "https://www.portaldisc.com/evento/basuramodernaenjournal",
+      "afiche": "assets/afiches/2026-12-04-rockabilly-de-menor.webp",
+      "mini": "assets/afiches/2026-12-04-rockabilly-de-menor-mini.webp",
+      "medio": "assets/afiches/2026-12-04-rockabilly-de-menor-medio.webp",
+      "alt": "",
+      "afichista": "Vicente \"Vroppet\" Bravo",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
     },
     {
       "id": "2026-12-05-hasta-nunca-flores",
@@ -229,50 +2741,17 @@
       "visibleCartelera": true
     },
     {
-      "id": "2026-12-04-rockabilly-de-menor",
-      "titulo": "Rockabilly de Menor",
-      "fecha": "2026-12-04",
-      "hora": "21:00",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "[[Los Mollys]] llegan desde Melipilla para compartir cartel con diversas caras regionales en esta nueva jornada viñamarina de rock y pasión.",
-      "bandas": [
-        "Los Mollys",
-        "Producto Chileno",
-        "Distorsionados",
-        "Fuera de Toque"
-      ],
-      "otrasFechas": [],
-      "entrada": "https://www.portaldisc.com/evento/basuramodernaenjournal",
-      "afiche": "assets/afiches/2026-12-04-rockabilly-de-menor.webp",
-      "mini": "assets/afiches/2026-12-04-rockabilly-de-menor-mini.webp",
-      "medio": "assets/afiches/2026-12-04-rockabilly-de-menor-medio.webp",
-      "alt": "",
-      "afichista": "Vicente \"Vroppet\" Bravo",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-11-27-fin-del-mundo-ql-en-cureptano",
-      "titulo": "Fin del mundo QL en Cureptano",
-      "fecha": "2026-11-27",
-      "hora": "21:00",
-      "sala": "Bar Cureptano",
-      "direccion": "Sub Ecuador 88",
+      "id": "2027-01-09-periodo-estival-vol-3",
+      "titulo": "Periodo Estival Vol. 3",
+      "fecha": "2027-01-09",
+      "hora": "",
+      "sala": "Espacio Underground",
+      "direccion": "Av. Errázuriz 1024",
       "ciudad": "Valparaíso",
       "organiza": [
         {
-          "nombre": "Errante Imaginario",
-          "url": "https://www.instagram.com/erranteimaginario/"
+          "nombre": "Blum",
+          "url": "https://www.instagram.com/nosomosblum_pt2/"
         }
       ],
       "colabora": [
@@ -281,2493 +2760,39 @@
           "url": "https://www.instagram.com/basuramoderna.cl/"
         },
         {
-          "nombre": "Rizoma Producciones",
-          "url": "https://www.instagram.com/rizoma.producciones/"
-        },
-        {
-          "nombre": "Al Búho con el Parlante",
-          "url": ""
-        }
-      ],
-      "descripcion": "Fin del mundo en el Cureptano: [[Óliver Colores]] presenta en vivo su nuevo proyecto, [[El Villano de la Era]], en una noche apocalíptica para despedir el mundo como corresponde: con ruido.",
-      "bandas": [
-        "El Villano de la Era",
-        "Debemos Salir",
-        "Nos Kieren Muertxs",
-        "Shampv",
-        "Kortakartón"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-11-27-fin-del-mundo-ql-en-cureptano.webp",
-      "mini": "assets/afiches/2026-11-27-fin-del-mundo-ql-en-cureptano-mini.webp",
-      "medio": "assets/afiches/2026-11-27-fin-del-mundo-ql-en-cureptano-medio.webp",
-      "alt": "Afiche ilustrado sobre fondo rojo: un demonio azul con cresta verde rompe una cadena, con letras góticas que dicen «Fin del mundo QL».",
-      "afichista": "",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-11-13-valpo-is-yours",
-      "titulo": "Valpo Is Yours",
-      "fecha": "2026-11-13",
-      "hora": "17:00",
-      "sala": "Cassot Bar",
-      "direccion": "Av. Ecuador 110",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "El rap avanzado se toma nuestras calles para absorbernos junto a otras propuestas que tuercen a su gusto y voluntad cada preconcepción que tengas de lo que es el género.",
-      "bandas": [
-        "Narrativa",
-        "Cabro Yona",
-        "La Vaivén",
-        "Tvlkmetra",
-        "Caleuches"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-11-13-valpo-is-yours.webp",
-      "mini": "assets/afiches/2026-11-13-valpo-is-yours-mini.webp",
-      "medio": "assets/afiches/2026-11-13-valpo-is-yours-medio.webp",
-      "alt": "",
-      "afichista": "Vicente \"Vroppet\" Bravo",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-11-07-gira-los-casi-algo",
-      "titulo": "Gira Los Casi Algo",
-      "fecha": "2026-11-07",
-      "hora": "17:00",
-      "sala": "Cassot Bar",
-      "direccion": "Av. Ecuador 110",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Wareba Records",
-          "url": "https://www.instagram.com/warebarecords/"
-        },
-        {
-          "nombre": "Wakala Music",
-          "url": "https://www.instagram.com/wakala.music/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "[[Los Casi Algo]]",
-      "bandas": [
-        "Los Casi Algo",
-        "Mañana Hay Ruido",
-        "Incendio Intencional",
-        "Distorsionados",
-        "Paila Submarina"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-11-07-gira-los-casi-algo.webp",
-      "mini": "assets/afiches/2026-11-07-gira-los-casi-algo-mini.webp",
-      "medio": "assets/afiches/2026-11-07-gira-los-casi-algo-medio.webp",
-      "alt": "",
-      "afichista": "Vicente \"Vroppet\" Bravo",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-10-10-lala-fest",
-      "titulo": "Lala Fest",
-      "fecha": "2026-10-10",
-      "hora": "17:00",
-      "sala": "Cassot Bar",
-      "direccion": "Av. Ecuador 110",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Wareba Records",
-          "url": "https://www.instagram.com/warebarecords/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "descripcion": "Festival que recibe desde el sur a [[Aeródromo]] junto a proyectos locales, organizado por el maestro [[Wareba Records]] con nuestro apañe y presencia.",
-      "bandas": [
-        "Respuestas Negativas",
-        "Blum",
-        "Besar la Herida",
-        "Aeródromo"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-10-10-lala-fest.webp",
-      "mini": "assets/afiches/2026-10-10-lala-fest-mini.webp",
-      "medio": "assets/afiches/2026-10-10-lala-fest-medio.webp",
-      "alt": "",
-      "afichista": "Bastián Suazo",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-09-09-tito-castro-en-journal",
-      "titulo": "Tito Castro en Journal",
-      "fecha": "2026-09-09",
-      "hora": "18:00",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Tito Castro",
-          "url": ""
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Sumando Records",
-          "url": "https://www.instagram.com/sumandorecords/"
-        }
-      ],
-      "descripcion": "Miércoles de tocata en el mítico café viñamarino, organizada por [[Tito Castro]] desde temprano y a precio de amigo: mil pesos la entrada, con la cuenta de la noche impresa como afiche.",
-      "bandas": [
-        "Tito Castro",
-        "Casa Defunción",
-        "Rojo Coral"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-09-09-tito-castro-en-journal.webp",
-      "mini": "assets/afiches/2026-09-09-tito-castro-en-journal-mini.webp",
-      "medio": "assets/afiches/2026-09-09-tito-castro-en-journal-medio.webp",
-      "alt": "Afiche con forma de boleta de café: cada banda aparece como un pedido, con entradas a mil pesos, schops y sopaipillas en la cuenta.",
-      "afichista": "Martín \"Alicate\" Ossandón",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-09-05-festival-basura",
-      "titulo": "Festival Basura",
-      "fecha": "2026-09-05",
-      "hora": "14:00",
-      "sala": "Ex-Fábrica El Sol",
-      "direccion": "",
-      "ciudad": "Quilpué",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "A Pulso Records",
-          "url": "https://www.instagram.com/apulso_records/"
-        },
-        {
-          "nombre": "Unísono Records",
-          "url": "https://www.instagram.com/unisono.records/"
-        },
-        {
-          "nombre": "Sello Escalera al Suelo",
-          "url": "https://www.instagram.com/selloescaleraalsuelo/"
+          "nombre": "Flotante Networks",
+          "url": "https://www.instagram.com/flotante.networks/"
         },
         {
           "nombre": "Genérico Producciones",
           "url": "https://www.instagram.com/genericoproducciones/"
-        }
-      ],
-      "descripcion": "Primera edición de un festival tan chacotero como el colectivo mismo, donde 10 bombas nucleares disfrazadas de bandas musicalizaron una increíble jornada completa con feria abierta al público. Comida, música en vivo, ropa, fanzines, bebestibles, mosheo intenso, sustancias... ¿Qué más se puede pedir?",
-      "bandas": [
-        "Légamo",
-        "Refugio Ambulante",
-        "Pareidolia",
-        "Fatiga de Material",
-        "Los Espectros",
-        "Trajín",
-        "Sangre del Aconcagua",
-        "Siniestra Pandora",
-        "Playme",
-        "El Mejor de los Camilos"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-09-05-festival-basura.webp",
-      "mini": "assets/afiches/2026-09-05-festival-basura-mini.webp",
-      "medio": "assets/afiches/2026-09-05-festival-basura-medio.webp",
-      "alt": "Afiche verde ácido y magenta con una rata de pelo en llamas y lentes oscuros.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-08-22-2-anos-de-wareba",
-      "titulo": "2 años de Wareba",
-      "fecha": "2026-08-22",
-      "hora": "15:00",
-      "sala": "Sala Barcelona",
-      "direccion": "General Cruz 357",
-      "ciudad": "Valparaíso",
-      "organiza": [
+        },
         {
           "nombre": "Wareba Records",
           "url": "https://www.instagram.com/warebarecords/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
         },
         {
           "nombre": "JoyBoy Records",
           "url": "https://www.instagram.com/joyboyrecords/"
-        },
-        {
-          "nombre": "130DB",
-          "url": "https://www.instagram.com/130decibeles/"
-        },
-        {
-          "nombre": "Unísono Records",
-          "url": "https://www.instagram.com/unisono.records/"
-        },
-        {
-          "nombre": "Nueva Escena",
-          "url": ""
-        },
-        {
-          "nombre": "Tengounaespina",
-          "url": "https://www.instagram.com/tengounaespina/"
         }
       ],
-      "descripcion": "Segundo aniversario de la emblemática productora de eventos del under porteño e iquiqueño, en el que el colectivo tuvo el placer de colaborar junto a otras entidades de las artes independientes.",
+      "descripcion": "Tercera edición de Periodo Estival, organizada por Blum: dos bandas más de Valparaíso, una de Santiago y Honey Pot! desde México. Entradas vía Portaltickets.",
       "bandas": [
-        "Matar a Grax",
-        "Aquí Brillamos",
-        "Cuando el Problema No Existe",
-        "El Mejor de los Camilos",
         "Blum",
-        "Distancia Crítica",
-        "F.A.M.E.H"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-08-22-2-anos-de-wareba.webp",
-      "mini": "assets/afiches/2026-08-22-2-anos-de-wareba-mini.webp",
-      "medio": "assets/afiches/2026-08-22-2-anos-de-wareba-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-08-21-ignacio-redard-en-vina-del-mar",
-      "titulo": "Ignacio Redard en Viña del Mar",
-      "fecha": "2026-08-21",
-      "hora": "21:00",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Pasaporte Mundano",
-          "url": "https://www.instagram.com/pasaporte.mundano/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "descripcion": "Parada de [[Ignacio Redard]] en su Gira 2026 por el centro y sur del país: una jornada diversa para cantar, charlar y bailar, con proyectos de la región como compañía y un DJ set para cerrar la noche.",
-      "bandas": [
-        "Ignacio Redard",
-        "Cocoso",
-        "Gastón Cereceda y los Almácigos",
-        "itamaldita (DJ set)"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-08-21-ignacio-redard-en-vina-del-mar.webp",
-      "mini": "assets/afiches/2026-08-21-ignacio-redard-en-vina-del-mar-mini.webp",
-      "medio": "assets/afiches/2026-08-21-ignacio-redard-en-vina-del-mar-medio.webp",
-      "alt": "Afiche fotográfico sobre fondo blanco: Ignacio Redard con lentes de sol y chaqueta de cuero, con los brazos cruzados en movimiento.",
-      "afichista": "",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-08-15-gonzalo-yanez-en-vina-del-mar",
-      "titulo": "Gonzalo Yáñez en Viña del Mar",
-      "fecha": "2026-08-15",
-      "hora": "21:00",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Sumando Records",
-          "url": "https://www.instagram.com/sumandorecords/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "descripcion": "[[Gonzalo Yáñez]] llegó con banda completa a celebrar más de 25 años de canciones, entre clásicos de su carrera solista y de su paso por la banda de Jorge González. El aporte del colectivo fue sumar a [[A Veces Millä]] al cartel.",
-      "bandas": [
-        "Gonzalo Yáñez",
-        "A Veces Millä",
-        "La Era del Color"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-08-15-gonzalo-yanez-en-vina-del-mar.webp",
-      "mini": "assets/afiches/2026-08-15-gonzalo-yanez-en-vina-del-mar-mini.webp",
-      "medio": "assets/afiches/2026-08-15-gonzalo-yanez-en-vina-del-mar-medio.webp",
-      "alt": "Afiche fotográfico en tonos rojos: Gonzalo Yáñez con chaqueta de cuero posa junto a una guitarra eléctrica blanca y un osciloscopio.",
-      "afichista": "Luca Fabiano",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-08-01-phuyu-y-la-fantasma-en-valpo",
-      "titulo": "Phuyu y la Fantasma en Valpo",
-      "fecha": "2026-08-01",
-      "hora": "16:00",
-      "sala": "Espacio La Compañía",
-      "direccion": "Eusebio Lillo 409",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Desde el cono sur del país nos visita la legendaria banda [[Phuyu y la Fantasma]] con su recién estrenado EP [[Cantata del Desierto Verde]], para presentarlo en vivo junto a sus grandes éxitos y la compañía de tres proyectos locales.",
-      "bandas": [
-        "Phuyu y la Fantasma",
-        "A Veces Millä",
-        "Respuestas Negativas",
-        "Monito Guitarra"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo.webp",
-      "mini": "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo-mini.webp",
-      "medio": "assets/afiches/2026-08-01-phuyu-y-la-fantasma-en-valpo-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-07-04-martina-montaldo-en-valpo",
-      "titulo": "Martina Montaldo en Valpo",
-      "fecha": "2026-07-04",
-      "hora": "19:00",
-      "sala": "Cassot Bar",
-      "direccion": "Av. Ecuador 110",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Sello Chiquero",
-          "url": "https://www.instagram.com/sello.chiquero/"
-        },
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "[[Martina Montaldo]] llega a Valparaíso en una fecha organizada junto a [[Sello Chiquero]], con un cartel de amigas y amigos de la escena porteña para recibirla.",
-      "bandas": [
-        "Martina Montaldo",
-        "Fórmula Rosa",
-        "El Último Animal",
-        "La Bebé",
-        "Emita, María y Satamaría"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-07-04-martina-montaldo-en-valpo.webp",
-      "mini": "assets/afiches/2026-07-04-martina-montaldo-en-valpo-mini.webp",
-      "medio": "assets/afiches/2026-07-04-martina-montaldo-en-valpo-medio.webp",
-      "alt": "",
-      "afichista": "Daniela \"Ceeridwen\" Velasquez",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-06-27-de-madres-hijas-y-otras-desobediencias",
-      "titulo": "De madres, hijas y otras desobediencias",
-      "fecha": "2026-06-27",
-      "hora": "21:00",
-      "sala": "Verde Absenta",
-      "direccion": "Av. Brasil 1830",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Cachurera Films",
-          "url": "https://www.instagram.com/cachurerafilms/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "descripcion": "Función especial del documental independiente [[De madres, hijas y otras desobediencias]], que volvió a casa tras recorrer varios festivales de cine para celebrarse en una noche desobediente: proyección, performance en vivo, conversatorio y fiesta con DJs para cerrar.",
-      "bandas": [
-        "Francis Love (DJ set)",
-        "itamaldita (DJ set)"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-06-27-de-madres-hijas-y-otras-desobediencias.webp",
-      "mini": "assets/afiches/2026-06-27-de-madres-hijas-y-otras-desobediencias-mini.webp",
-      "medio": "assets/afiches/2026-06-27-de-madres-hijas-y-otras-desobediencias-medio.webp",
-      "alt": "Afiche rojo y negro del documental «De madres, hijas y otras desobediencias», con rostros en semitono de fondo y tres fotogramas de la película abajo.",
-      "afichista": "Francisca \"Reinadelcachureo\" Lombardo y Qaylla Citlali",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-06-26-udec-vs-wanderers-en-vienes",
-      "titulo": "UdeC vs. Wanderers en Vienés",
-      "fecha": "2026-06-26",
-      "hora": "21:00",
-      "sala": "Bar Vienés",
-      "direccion": "Viana 5",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Wareba Records",
-          "url": "https://www.instagram.com/warebarecords/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Desde Concepción nos visitan [[Narcóticos]] y [[Frisbee]] para una pichanga rockera junto al desquicie local de [[Besar la Herida]] y [[Kutra]], con [[Wareba Records]] de DT y [[Basura Moderna]] de aguatero.",
-      "bandas": [
-        "Narcóticos",
-        "Besar la Herida",
-        "Kutra",
-        "Frisbee"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes.webp",
-      "mini": "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes-mini.webp",
-      "medio": "assets/afiches/2026-06-26-udec-vs-wanderers-en-vienes-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-06-06-festival-la-colorina",
-      "titulo": "Festival La Colorina",
-      "fecha": "2026-06-06",
-      "hora": "16:00",
-      "sala": "Centro Cultural Casa Polanco",
-      "direccion": "Cicarelli 41, cerro Polanco",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Festival de mujeres y disidencias que juntó la música de talentosísimas cantautoras nacionales con poesía, obras de teatro, artes gráficas y tatuaje en el corazón de nuestra ciudad portuaria.",
-      "bandas": [
-        "Javiera Electra",
-        "Dadalú",
-        "Mora Lucay",
-        "Juana Ácido",
-        "Ningún Paisaje",
-        "Taller de Sueños",
-        "Gemeleste"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-06-06-festival-la-colorina.webp",
-      "mini": "assets/afiches/2026-06-06-festival-la-colorina-mini.webp",
-      "medio": "assets/afiches/2026-06-06-festival-la-colorina-medio.webp",
-      "alt": "",
-      "afichista": "Paula \"Malito\" Peña",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-05-23-ternura-en-journal",
-      "titulo": "Ternura en Journal",
-      "fecha": "2026-05-23",
-      "hora": "21:00",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Esta fecha reunió a [[Fonosida]] y [[Paracaidistas]] desde Santiago junto a proyectos locales en una noche dedicada a los corazones nostálgicos.",
-      "bandas": [
-        "Fonosida",
-        "Seba & el Monstruo",
-        "Paracaidistas",
-        "El Mejor de los Camilos"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-05-23-ternura-en-journal.webp",
-      "mini": "assets/afiches/2026-05-23-ternura-en-journal-mini.webp",
-      "medio": "assets/afiches/2026-05-23-ternura-en-journal-medio.webp",
-      "alt": "Afiche pastel dibujado a mano con nubes, un lazo y los nombres de cuatro bandas.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-04-17-vina-del-math",
-      "titulo": "Viña del Math",
-      "fecha": "2026-04-17",
-      "hora": "21:00",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Con la banda [[Yerko Urra]] desde Santiago acompañando a diversos proyectos de la región, esta fecha supuso una jornada alucinante de rock matemático y experimental.",
-      "bandas": [
-        "Conejo Esquizoide",
-        "Yerko Urra",
-        "Hijo Fracaso",
-        "Rosa Moribunda"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-04-17-vina-del-math.webp",
-      "mini": "assets/afiches/2026-04-17-vina-del-math-mini.webp",
-      "medio": "assets/afiches/2026-04-17-vina-del-math-medio.webp",
-      "alt": "Una fuente con un caballo alado en un jardín verde, enmarcada en rojo oscuro.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-04-11-ratpunk",
-      "titulo": "Ratpunk",
-      "fecha": "2026-04-11",
-      "hora": "21:00",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Una explosión de post-hardcore en cuatro colores y sabores distintos, en un mosh viñamarino difícil de olvidar para sus asistentes.",
-      "bandas": [
+        "Tchang!",
         "Av. Matta",
-        "La Divina Visitante",
-        "Légamo",
-        "Ruido de Rabia Sudaka"
+        "Destruyendo Autos",
+        "Honey Pot!"
       ],
       "otrasFechas": [],
       "entrada": "",
-      "afiche": "assets/afiches/2026-04-11-ratpunk.webp",
-      "mini": "assets/afiches/2026-04-11-ratpunk-mini.webp",
-      "medio": "assets/afiches/2026-04-11-ratpunk-medio.webp",
-      "alt": "Rata de malla tridimensional sobre píxeles azules y amarillos.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-03-21-retrovision",
-      "titulo": "Retrovisión",
-      "fecha": "2026-03-21",
-      "hora": "",
-      "sala": "Bar Vienés",
-      "direccion": "Viana 5",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Una noche de mirada al pasado en Bar Vienés.",
-      "bandas": [
-        "La Bebé",
-        "Floresalegría",
-        "La Casa Caída",
-        "Nanai"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-03-21-retrovision.webp",
-      "mini": "assets/afiches/2026-03-21-retrovision-mini.webp",
-      "medio": "assets/afiches/2026-03-21-retrovision-medio.webp",
-      "alt": "",
-      "afichista": "Paula \"Malito\" Peña",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-03-06-ciudad-jardin",
-      "titulo": "Ciudad Jardín",
-      "fecha": "2026-03-06",
-      "hora": "",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Una noche para honrar a la ciudad jardín, en la que cuatro bandas hicieron florecer la escena viñamarina.",
-      "bandas": [
-        "Seba Encina y los Perros de la Calle",
-        "Circodelik",
-        "Los Casi Algo",
-        "Aureola Incoherente"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-03-06-ciudad-jardin.webp",
-      "mini": "assets/afiches/2026-03-06-ciudad-jardin-mini.webp",
-      "medio": "assets/afiches/2026-03-06-ciudad-jardin-medio.webp",
-      "alt": "",
-      "afichista": "Vicente \"Vroppet\" Bravo",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2026-02-07-has-sonado-con-esta-tocata",
-      "titulo": "¿Has soñado con esta tocata?",
-      "fecha": "2026-02-07",
-      "hora": "17:00",
-      "sala": "Espacio La Compañía",
-      "direccion": "Eusebio Lillo 409",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Genérico Producciones",
-          "url": "https://www.instagram.com/genericoproducciones/"
-        },
-        {
-          "nombre": "Tengounaespina",
-          "url": "https://www.instagram.com/tengounaespina/"
-        }
-      ],
-      "descripcion": "La primera fecha del colectivo en 2026: una jornada de rock pesado que además celebra el lanzamiento del primer [[fanzine oficial del colectivo]], un compilado de escritos que se vendió en la feria gráfica de la tocata.",
-      "bandas": [
-        "Las Flores del Mal",
-        "Distancia Crítica",
-        "Kutra",
-        "Vacaciones en Kabul",
-        "Secuela",
-        "Los Sagrados"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2026-02-07-has-sonado-con-esta-tocata.webp",
-      "mini": "assets/afiches/2026-02-07-has-sonado-con-esta-tocata-mini.webp",
-      "medio": "assets/afiches/2026-02-07-has-sonado-con-esta-tocata-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-11-08-cuatro-vitrales",
-      "titulo": "Cuatro vitrales",
-      "fecha": "2025-11-08",
-      "hora": "21:00",
-      "sala": "Teatro Journal",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Sello Invisible",
-          "url": "https://www.instagram.com/selloinvisible.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Manantial",
-          "url": "https://www.instagram.com/colectivomanantial/"
-        }
-      ],
-      "descripcion": "Fecha organizada por [[Sello Invisible]] en la que cuatro proyectos armaron, cada uno con su propio color, un vitral sonoro completo. El colectivo se sumó como colaborador junto a [[Manantial]].",
-      "bandas": [
-        "Casas Viejas",
-        "Calcopiritas",
-        "Felipe Zepeda",
-        "El Mejor de los Camilos"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-11-08-cuatro-vitrales.webp",
-      "mini": "assets/afiches/2025-11-08-cuatro-vitrales-mini.webp",
-      "medio": "assets/afiches/2025-11-08-cuatro-vitrales-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-10-11-playa-gotica-en-vina",
-      "titulo": "Playa Gótica en Viña",
-      "fecha": "2025-10-11",
-      "hora": "21:00",
-      "sala": "Teatro Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "La emblemática banda santiaguina [[Playa Gótica]] nos hace bailar y saltar en partes iguales con su proeza popera, iracunda y disco, junto a [[itamaldita]] y [[Alondra Noctvrna]] haciendo el apañe local.",
-      "bandas": [
-        "Playa Gótica",
-        "itamaldita",
-        "Alondra Noctvrna"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-10-11-playa-gotica-en-vina.webp",
-      "mini": "assets/afiches/2025-10-11-playa-gotica-en-vina-mini.webp",
-      "medio": "assets/afiches/2025-10-11-playa-gotica-en-vina-medio.webp",
-      "alt": "Reptil rojo bajo una luna verde y una corona de púas sobre fondo naranjo.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-09-26-llevame-contigo-san-pedro",
-      "titulo": "Llévame contigo San Pedro",
-      "fecha": "2025-09-26",
-      "hora": "20:00",
-      "sala": "Bar San Pedro",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Una noche íntima de tres bandas, de esas que después se cuentan como «tenías que haber estado».",
-      "bandas": [
-        "Respuestas Negativas",
-        "Columpios al Suelo",
-        "Amoracrema"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-09-26-llevame-contigo-san-pedro.webp",
-      "mini": "assets/afiches/2025-09-26-llevame-contigo-san-pedro-mini.webp",
-      "medio": "assets/afiches/2025-09-26-llevame-contigo-san-pedro-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-09-13-pergola-de-las-flores",
-      "titulo": "Pérgola de las flores",
-      "fecha": "2025-09-13",
-      "hora": "18:00",
-      "sala": "Von Bar",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Un cartel que parecía hecho a propósito: flores por todos lados, la primavera a la vuelta de la esquina y canciones para regar el corazón.",
-      "bandas": [
-        "Floresalegría",
-        "Juana Ácido",
-        "Florayfauna",
-        "A Veces Millä",
-        "Flores"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-09-13-pergola-de-las-flores.webp",
-      "mini": "assets/afiches/2025-09-13-pergola-de-las-flores-mini.webp",
-      "medio": "assets/afiches/2025-09-13-pergola-de-las-flores-medio.webp",
-      "alt": "",
-      "afichista": "Dalit \"Idratherbethinthanfamous\" Weiss",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-08-30-dragon-occidental",
-      "titulo": "Dragón occidental",
-      "fecha": "2025-08-30",
-      "hora": "20:00",
-      "sala": "Bar San Pedro",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "130DB",
-          "url": "https://www.instagram.com/130decibeles/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "descripcion": "Una fecha armada por los amigos de [[130DB]], a la que el colectivo se sumó como colaborador para una noche de ruido viñamarino.",
-      "bandas": [
-        "Distancia Crítica",
-        "Amoracrema",
-        "F.A.M.E.H"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-08-30-dragon-occidental.webp",
-      "mini": "assets/afiches/2025-08-30-dragon-occidental-mini.webp",
-      "medio": "assets/afiches/2025-08-30-dragon-occidental-medio.webp",
-      "alt": "",
-      "afichista": "Victoria \"Tijerassssss\" Orrego",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-08-23-un-ano-de-wareba",
-      "titulo": "Un año de Wareba",
-      "fecha": "2025-08-23",
-      "hora": "16:00",
-      "sala": "Sala Barcelona",
-      "direccion": "",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Wareba Records",
-          "url": "https://www.instagram.com/warebarecords/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "JoyBoy Records",
-          "url": "https://www.instagram.com/joyboyrecords/"
-        },
-        {
-          "nombre": "Genérico Producciones",
-          "url": "https://www.instagram.com/genericoproducciones/"
-        },
-        {
-          "nombre": "Unísono Records",
-          "url": "https://www.instagram.com/unisono.records/"
-        },
-        {
-          "nombre": "Wakala Music",
-          "url": "https://www.instagram.com/wakala.music/"
-        }
-      ],
-      "descripcion": "Si hay algo que [[Basura Moderna]] no hace es perderse un carrete, más aún si la cita es para conmemorar un año del gran [[Wareba Records]].",
-      "bandas": [
-        "Los Refrescos",
-        "Aquí Brillamos",
-        "El Mejor de los Camilos",
-        "Ruth",
-        "Enero",
-        "Distancia Crítica"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-08-23-un-ano-de-wareba.webp",
-      "mini": "assets/afiches/2025-08-23-un-ano-de-wareba-mini.webp",
-      "medio": "assets/afiches/2025-08-23-un-ano-de-wareba-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-08-16-morir-peleando",
-      "titulo": "Morir peleando",
-      "fecha": "2025-08-16",
-      "hora": "18:00",
-      "sala": "Von Bar",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Nos sacamos de la manga una hereje combinación de géneros musicales: [[Ruido de Rabia Sudaka]] nos dio un puñetazo de hardcore metalizado, [[Paila Submarina]] nos acarició con su Rap jazzero y para cerrar [[Rosa Moribunda]] nos hizo tocar el cielo en clave hardblues.",
-      "bandas": [
-        "Ruido de Rabia Sudaka",
-        "Paila Submarina",
-        "Rosa Moribunda"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-08-16-morir-peleando.webp",
-      "mini": "assets/afiches/2025-08-16-morir-peleando-mini.webp",
-      "medio": "assets/afiches/2025-08-16-morir-peleando-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-07-18-lanzamiento-hammuravi",
-      "titulo": "Lanzamiento Hammuravi",
-      "fecha": "2025-07-18",
-      "hora": "21:00",
-      "sala": "Teatro Journal",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Hammuravi",
-          "url": ""
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "descripcion": "Noche de lanzamiento de [[Hammuravi]], que presentó su nuevo material en vivo con [[Flores]] como banda invitada y el colectivo poniendo el apañe.",
-      "bandas": [
-        "Hammuravi",
-        "Flores"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-07-18-lanzamiento-hammuravi.webp",
-      "mini": "assets/afiches/2025-07-18-lanzamiento-hammuravi-mini.webp",
-      "medio": "assets/afiches/2025-07-18-lanzamiento-hammuravi-medio.webp",
+      "afiche": "",
       "alt": "",
       "afichista": "",
       "nota": "",
       "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-07-12-crazy-diamond",
-      "titulo": "Crazy Diamond",
-      "fecha": "2025-07-12",
-      "hora": "18:00",
-      "sala": "Von Bar",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Tres proyectos de la región hacen tronar el suelo de Von Bar hasta cambiarle el color al cielo.",
-      "bandas": [
-        "Seba & el Monstruo",
-        "La Divina Visitante",
-        "Refugio Ambulante"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-07-12-crazy-diamond.webp",
-      "mini": "assets/afiches/2025-07-12-crazy-diamond-mini.webp",
-      "medio": "assets/afiches/2025-07-12-crazy-diamond-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-06-07-husar-de-los-monos",
-      "titulo": "Húsar de los Monos",
-      "fecha": "2025-06-07",
-      "hora": "",
-      "sala": "Cervecería Húsar",
-      "direccion": "",
-      "ciudad": "La Calera",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Volvimos a la Cervecería Húsar a monear como corresponde: una noche calerana de cerveza, ruido y amigos de la casa.",
-      "bandas": [
-        "Tito Castro",
-        "Seba Encina y los Perros de la Calle",
-        "Los Mattas"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-06-07-husar-de-los-monos.webp",
-      "mini": "assets/afiches/2025-06-07-husar-de-los-monos-mini.webp",
-      "medio": "assets/afiches/2025-06-07-husar-de-los-monos-medio.webp",
-      "alt": "",
-      "afichista": "",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-05-03-basura-invisible",
-      "titulo": "Basura Invisible",
-      "fecha": "2025-05-03",
-      "hora": "16:00",
-      "sala": "Espacio Cultural Allende 1001",
-      "direccion": "",
-      "ciudad": "San Miguel",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Sello Invisible",
-          "url": "https://www.instagram.com/selloinvisible.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "[[Basura Moderna]] y [[Sello Invisible]] cruzan a San Miguel para una tarde en el Espacio Cultural Allende 1001, recibiendo a [[Gabriela Arcos]] desde santiago.",
-      "bandas": [
-        "Gabriela Arcos",
-        "Costamora",
-        "Felipe Zepeda",
-        "Cuchitamon"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-05-03-basura-invisible.webp",
-      "mini": "assets/afiches/2025-05-03-basura-invisible-mini.webp",
-      "medio": "assets/afiches/2025-05-03-basura-invisible-medio.webp",
-      "alt": "",
-      "afichista": "",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-04-12-antropofagia-en-valparaiso",
-      "titulo": "Antropofagia en Valparaíso",
-      "fecha": "2025-04-12",
-      "hora": "17:00",
-      "sala": "Espacio La Compañía",
-      "direccion": "Eusebio Lillo 409",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "[[Phuyu y la Fantasma]] arremete contra las costas de nuestra ciudad desde el sur del país, presentando en vivo la totalidad de su disco [[B| Décimas de Phuyu y la Fantasma]] y lanzando por primera vez las copias físicas de su disco doble completo [[La Antropofágia Nos Une]], acompañados de una parrilla de proyectos de alto calibre provenientes de Valparaíso y Santiago.",
-      "bandas": [
-        "Phuyu y la Fantasma",
-        "Légamo",
-        "Pato Patín",
-        "Trazo Elina"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-04-12-antropofagia-en-valparaiso.webp",
-      "mini": "assets/afiches/2025-04-12-antropofagia-en-valparaiso-mini.webp",
-      "medio": "assets/afiches/2025-04-12-antropofagia-en-valparaiso-medio.webp",
-      "alt": "Un paisaje de colinas magenta y casas amarillas rodea una antena azul.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-03-08-flores-profondos",
-      "titulo": "Flores: Profondos",
-      "fecha": "2025-03-08",
-      "hora": "20:00",
-      "sala": "Teatro Journal",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Sello Kafkiano",
-          "url": "https://www.instagram.com/sellokafkiano/"
-        },
-        {
-          "nombre": "Genérico Producciones",
-          "url": "https://www.instagram.com/genericoproducciones/"
-        }
-      ],
-      "descripcion": "Una noche alrededor de [[Flores]] en el Teatro Journal, con el objetivo de recaudar fondos para su videoclip junto a seis proyectos en vivo y [[Lobotomia Dreams]] cerrando con un DJ set electrónico inolvidable.",
-      "bandas": [
-        "Flores",
-        "Alondra Noctvrna",
-        "Dadalú",
-        "Amoracrema",
-        "La Bebé",
-        "Gemeleste",
-        "Lobotomia Dreams (DJ set)"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-03-08-flores-profondos.webp",
-      "mini": "assets/afiches/2025-03-08-flores-profondos-mini.webp",
-      "medio": "assets/afiches/2025-03-08-flores-profondos-medio.webp",
-      "alt": "",
-      "afichista": "Paula \"Malito\" Peña",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-02-28-el-ultimo-atrape-del-verano",
-      "titulo": "El último atrape del verano",
-      "fecha": "2025-02-28",
-      "hora": "20:00",
-      "sala": "Teatro Journal",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Genérico Producciones",
-          "url": "https://www.instagram.com/genericoproducciones/"
-        }
-      ],
-      "descripcion": "Despedimos el verano en el Teatro Journal con una jornada para el urbano, entre versos dentro de todo el espectro rítmico.",
-      "bandas": [
-        "Flow Mila",
-        "Violenta Esperanza",
-        "Crisálida",
-        "Cauce",
-        "Caos en el Plan"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano.webp",
-      "mini": "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano-mini.webp",
-      "medio": "assets/afiches/2025-02-28-el-ultimo-atrape-del-verano-medio.webp",
-      "alt": "",
-      "afichista": "Vicente \"Vroppet\" Bravo",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-02-22-basura-atomika",
-      "titulo": "Basura Atómika",
-      "fecha": "2025-02-22",
-      "hora": "17:00",
-      "sala": "Espacio La Compañía",
-      "direccion": "",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Atómiko",
-          "url": ""
-        }
-      ],
-      "colabora": [],
-      "descripcion": "[[Basura Moderna]] y [[Colectivo Atómiko]] se juntan en Valparaíso para una tarde larga con siete proyectos en vivo dandole el microfono a las nuevas generaciones.",
-      "bandas": [
-        "Enero",
-        "El Mejor de los Camilos",
-        "De Alguna Manera",
-        "Chico Eléctrico",
-        "Hunmungosaurios",
-        "Estrella de Miel",
-        "Caleuches"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-02-22-basura-atomika.webp",
-      "mini": "assets/afiches/2025-02-22-basura-atomika-mini.webp",
-      "medio": "assets/afiches/2025-02-22-basura-atomika-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-02-22-valparaiso-broken-tour",
-      "titulo": "Valparaíso Broken Tour",
-      "fecha": "2025-02-22",
-      "hora": "16:00",
-      "sala": "Sala Barcelona",
-      "direccion": "",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Broken Records",
-          "url": ""
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Wareba Records",
-          "url": "https://www.instagram.com/warebarecords/"
-        },
-        {
-          "nombre": "130DB",
-          "url": "https://www.instagram.com/130decibeles/"
-        }
-      ],
-      "descripcion": "Recibimos en Valparaíso la fuerza de [[Bonsái en Llamas]], [[Ishi]] y [[Haenke]], desde Tarapacá en su gira por Chile, y lo potenciamos con la crudeza de [[Pato Patín]] y [[F.A.M.E.H]] jugando de local para representar a la región.",
-      "bandas": [
-        "Supertriste",
-        "Ishi",
-        "Bonsái en Llamas",
-        "Haenke",
-        "Pato Patín",
-        "Hvnvbi",
-        "Gama4",
-        "F.A.M.E.H"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-02-22-valparaiso-broken-tour.webp",
-      "mini": "assets/afiches/2025-02-22-valparaiso-broken-tour-mini.webp",
-      "medio": "assets/afiches/2025-02-22-valparaiso-broken-tour-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-02-08-aniversario-basura-moderna",
-      "titulo": "Aniversario Basura Moderna",
-      "fecha": "2025-02-08",
-      "hora": "15:00",
-      "sala": "El Vagón Multiespacio",
-      "direccion": "",
-      "ciudad": "La Calera",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Cervecería Húsar",
-          "url": "https://www.instagram.com/cerveceriahusar/"
-        },
-        {
-          "nombre": "Kokponek",
-          "url": "https://www.instagram.com/kokponek_estudio/"
-        },
-        {
-          "nombre": "La Caliya Records",
-          "url": "https://www.instagram.com/lacaliya.records/"
-        }
-      ],
-      "descripcion": "Nos vestimos de traje y sacamos el cotillón para celebrar, en una extensa jornada, el gran ascenso a la locura que significan dos años de entrega colectiva a la cultura.",
-      "bandas": [
-        "La Divina Visitante",
-        "Flores",
-        "Rosa Moribunda",
-        "Aureola Incoherente",
-        "Éfira",
-        "Tito Castro",
-        "Inquietos de la Chingada",
-        "Artistas Locales",
-        "María Dinamita"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-02-08-aniversario-basura-moderna.webp",
-      "mini": "assets/afiches/2025-02-08-aniversario-basura-moderna-mini.webp",
-      "medio": "assets/afiches/2025-02-08-aniversario-basura-moderna-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-01-25-viscerap",
-      "titulo": "Viscerap",
-      "fecha": "2025-01-25",
-      "hora": "20:00",
-      "sala": "Teatro Journal",
-      "direccion": "",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Genérico Producciones",
-          "url": "https://www.instagram.com/genericoproducciones/"
-        }
-      ],
-      "descripcion": "Basura Moderna se alía con [[Dadalú]] para demostrar que en el Rap existen varios caminos, por mucho que los canutos del rap se opongan.",
-      "bandas": [
-        "Dadalú",
-        "Rosita Pelua",
-        "Cabro Yona",
-        "Narrativa"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-01-25-viscerap.webp",
-      "mini": "assets/afiches/2025-01-25-viscerap-mini.webp",
-      "medio": "assets/afiches/2025-01-25-viscerap-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2025-01-11-vente-conmigo",
-      "titulo": "Vente conmigo",
-      "fecha": "2025-01-11",
-      "hora": "17:00",
-      "sala": "Espacio La Compañía",
-      "direccion": "",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Genérico Producciones",
-          "url": "https://www.instagram.com/genericoproducciones/"
-        }
-      ],
-      "descripcion": "Primera fecha del 2025, en donde junto a [[Genérico Producciones]] recibimos a [[Heartgaze]] desde santiago y a [[Fco. Chandía]] desde Estados Unidos.",
-      "bandas": [
-        "Heartgaze",
-        "Fco. Chandía",
-        "Los Perros de Pavlov",
-        "Minimo",
-        "itamaldita"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2025-01-11-vente-conmigo.webp",
-      "mini": "assets/afiches/2025-01-11-vente-conmigo-mini.webp",
-      "medio": "assets/afiches/2025-01-11-vente-conmigo-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-12-06-you-so-fly",
-      "titulo": "You So Fly",
-      "fecha": "2024-12-06",
-      "hora": "20:00",
-      "sala": "Von Concert",
-      "direccion": "",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "La última fecha del 2024: una noche para despedir el año arriba del escenario y abajo, en el mosh.",
-      "bandas": [
-        "Flores",
-        "Calcopiritas",
-        "La Casa Caída",
-        "Duerme & Cae",
-        "Girasole"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-12-06-you-so-fly.webp",
-      "mini": "assets/afiches/2024-12-06-you-so-fly-mini.webp",
-      "medio": "assets/afiches/2024-12-06-you-so-fly-medio.webp",
-      "alt": "",
-      "afichista": "",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-11-01-festival-rizoma",
-      "titulo": "Festival Rizoma",
-      "fecha": "2024-11-01",
-      "hora": "17:00",
-      "sala": "Espacio La Compañía",
-      "direccion": "Eusebio Lillo 409",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Unísono Records",
-          "url": "https://www.instagram.com/unisono.records/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Quinta Pared",
-          "url": "https://www.instagram.com/quintaparedcl/"
-        },
-        {
-          "nombre": "Expectador",
-          "url": "https://www.instagram.com/expectadorcl/"
-        },
-        {
-          "nombre": "La Rata",
-          "url": "https://www.instagram.com/ratacl/"
-        }
-      ],
-      "descripcion": "Primera versión de este festival que busca ser un espacio de encuentro para los proyectos menos mentalmente estables que podemos encontrar, en un cruce experimental de Prog, Rock, Punk y Math que supuso un hito en la trayectoria del colectivo.",
-      "bandas": [
-        "Légamo",
-        "Rosa Moribunda",
-        "Brillo ET",
-        "Respuestas Negativas",
-        "La Divina Visitante",
-        "Hesse Kassel"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-11-01-festival-rizoma.webp",
-      "mini": "assets/afiches/2024-11-01-festival-rizoma-mini.webp",
-      "medio": "assets/afiches/2024-11-01-festival-rizoma-medio.webp",
-      "alt": "Composición simétrica de flores, esqueletos y espirales sobre violetas y verdes.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-09-13-cuatro-actos-en-movimiento",
-      "titulo": "Cuatro actos en movimiento",
-      "fecha": "2024-09-13",
-      "hora": "16:30",
-      "sala": "Centro de Extensión Quinta Normal (CENTEX)",
-      "direccion": "",
-      "ciudad": "Quinta Normal",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Unísono Records",
-          "url": "https://www.instagram.com/unisono.records/"
-        },
-        {
-          "nombre": "Sello Cototo",
-          "url": "https://www.instagram.com/sellocototo/"
-        },
-        {
-          "nombre": "Nací Perdiendo",
-          "url": "https://www.instagram.com/sellolardiza/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Una fecha que reunió a 4 sellos y colectivos del under nacional para un encuentro de música, cada entidad llevo a una banda representativa suya para musicalizar una jornada acompañada por un showcase acústico en un escenario exterior.",
-      "bandas": [
-        "Yambo",
-        "Rosa Moribunda",
-        "Huellas de Papel",
-        "Protozoo"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-09-13-cuatro-actos-en-movimiento.webp",
-      "mini": "assets/afiches/2024-09-13-cuatro-actos-en-movimiento-mini.webp",
-      "medio": "assets/afiches/2024-09-13-cuatro-actos-en-movimiento-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-09-07-compania-acustica",
-      "titulo": "Compañía Acústica",
-      "fecha": "2024-09-07",
-      "hora": "16:00",
-      "sala": "Espacio La Compañía",
-      "direccion": "Eusebio Lillo 409",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Desenchufamos todo por una tarde: seis proyectos en su versión más íntima, a guitarra y voz, para escuchar las canciones desde adentro.",
-      "bandas": [
-        "itamaldita",
-        "Chico Eléctrico",
-        "A Veces Millä",
-        "El Último Juan",
-        "Monito Guitarra",
-        "Mai Maj7"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-09-07-compania-acustica.webp",
-      "mini": "assets/afiches/2024-09-07-compania-acustica-mini.webp",
-      "medio": "assets/afiches/2024-09-07-compania-acustica-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-09-06-caza-en-el-husar",
-      "titulo": "Caza en el Húsar",
-      "fecha": "2024-09-06",
-      "hora": "19:00",
-      "sala": "Cervecería Húsar",
-      "direccion": "Vivanco 1530",
-      "ciudad": "La Calera",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Genérico Producciones",
-          "url": "https://www.instagram.com/genericoproducciones/"
-        }
-      ],
-      "descripcion": "Cuatro proyectos se toman la Cervecería Húsar de La Calera, en una noche de cerveza artesanal y rock hasta horas indecentes.",
-      "bandas": [
-        "Éfira",
-        "Seba & el Monstruo",
-        "Bastián Faisán",
-        "Sigma"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-09-06-caza-en-el-husar.webp",
-      "mini": "assets/afiches/2024-09-06-caza-en-el-husar-mini.webp",
-      "medio": "assets/afiches/2024-09-06-caza-en-el-husar-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-08-10-flores-muckers",
-      "titulo": "Flores Muckers",
-      "fecha": "2024-08-10",
-      "hora": "21:00",
-      "sala": "Café Journal",
-      "direccion": "Agua Santa 4",
-      "ciudad": "Viña del Mar",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Maldito Sello",
-          "url": "https://www.instagram.com/malditosello/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "[[Flores]] acompaña a la legendaria banda [[Fother Muckers]] en el escenario en una fecha organizada junto a [[Maldito Sello]].",
-      "bandas": [
-        "Fother Muckers",
-        "Flores"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-08-10-flores-muckers.webp",
-      "mini": "assets/afiches/2024-08-10-flores-muckers-mini.webp",
-      "medio": "assets/afiches/2024-08-10-flores-muckers-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-07-20-miaw-brat",
-      "titulo": "Miaw Brat",
-      "fecha": "2024-07-20",
-      "hora": "",
-      "sala": "Terraza Miaw",
-      "direccion": "",
-      "ciudad": "",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Un verano brat en pleno invierno: bandas en vivo y un cierre con DJ set para bailar hasta que la terraza dijera basta.",
-      "bandas": [
-        "Rocky Rambo",
-        "Rosita Pelua",
-        "Fabe",
-        "Caos en el Plan",
-        "Alondra Noctvrna (DJ set)"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-07-20-miaw-brat.webp",
-      "mini": "assets/afiches/2024-07-20-miaw-brat-mini.webp",
-      "medio": "assets/afiches/2024-07-20-miaw-brat-medio.webp",
-      "alt": "",
-      "afichista": "",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-05-11-odisea-otonal",
-      "titulo": "Odisea Otoñal",
-      "fecha": "2024-05-11",
-      "hora": "16:00",
-      "sala": "Bar La Morada",
-      "direccion": "Cumming 65",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Seis bandas para recibir el otoño en [[La Morada]], en un viaje por sonidos bien distintos entre sí.",
-      "bandas": [
-        "Frucola Frappé",
-        "Fórmula Rosa",
-        "Hojas de Lirio",
-        "Posidonia Girl",
-        "Kietapina y los Ansiolíticos",
-        "Felipe Zepeda"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-05-11-odisea-otonal.webp",
-      "mini": "assets/afiches/2024-05-11-odisea-otonal-mini.webp",
-      "medio": "assets/afiches/2024-05-11-odisea-otonal-medio.webp",
-      "alt": "",
-      "afichista": "Raúl \"Wtv\" Castro",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-04-13-candelabro-debuta-en-valpo",
-      "titulo": "Candelabro debuta en Valpo",
-      "fecha": "2024-04-13",
-      "hora": "16:00",
-      "sala": "Espacio La Compañía",
-      "direccion": "Eusebio Lillo 409",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Sonidos Disconformes",
-          "url": "https://www.instagram.com/sonidosdisconformes/"
-        }
-      ],
-      "descripcion": "Tocata que celebra la primera vez que la banda [[Candelabro]] visitó nuestra región, acompañada de otras tres bandas locales en lo que fue un amplio abanico de estilos y musicalidades. Lágrimas, saltos y golpes de principio a fin.",
-      "bandas": [
-        "Candelabro",
-        "Confío en tus Amigos",
-        "Transparente",
-        "Protozoo"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-04-13-candelabro-debuta-en-valpo.webp",
-      "mini": "assets/afiches/2024-04-13-candelabro-debuta-en-valpo-mini.webp",
-      "medio": "assets/afiches/2024-04-13-candelabro-debuta-en-valpo-medio.webp",
-      "alt": "Un jinete grabado entre figuras curvas en turquesa y rosado.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2024-02-24-tocata-a-beneficio",
-      "titulo": "Tocata a beneficio",
-      "fecha": "2024-02-24",
-      "hora": "18:00",
-      "sala": "Bar La Morada",
-      "direccion": "Cumming 68",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Sello Invisible",
-          "url": "https://www.instagram.com/selloinvisible.cl/"
-        },
-        {
-          "nombre": "Acid Labs",
-          "url": "https://www.instagram.com/acidlab.studio/"
-        }
-      ],
-      "descripcion": "Tocata solidaria en Bar La Morada que reunió a [[Cristóbal Briceño]] con proyectos de la región, donde se recaudaron más de 300 mil pesos que fueron donados a distintas causas benéficas en función del incendio ocurrido hace poco en nuestra región.",
-      "bandas": [
-        "Cristóbal Briceño",
-        "El Mejor de los Camilos",
-        "Seba & el Monstruo",
-        "El Último Juan",
-        "Rosita Pelua",
-        "Matías Ávila",
-        "itamaldita"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2024-02-24-tocata-a-beneficio.webp",
-      "mini": "assets/afiches/2024-02-24-tocata-a-beneficio-mini.webp",
-      "medio": "assets/afiches/2024-02-24-tocata-a-beneficio-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-11-11-vagon-de-despedida",
-      "titulo": "Vagón de despedida",
-      "fecha": "2023-11-11",
-      "hora": "18:00",
-      "sala": "El Vagón Multiespacio",
-      "direccion": "Iriarte 71",
-      "ciudad": "La Calera",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Despedimos el 2023 en [[El Vagón Multiespacio]], el lugar que vio nacer al colectivo, con seis bandas de la casa.",
-      "bandas": [
-        "Agonía",
-        "Bastián Faisán",
-        "Flores",
-        "La Casa Caída",
-        "La Divina Visitante",
-        "Fabe"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-11-11-vagon-de-despedida.webp",
-      "mini": "assets/afiches/2023-11-11-vagon-de-despedida-mini.webp",
-      "medio": "assets/afiches/2023-11-11-vagon-de-despedida-medio.webp",
-      "alt": "",
-      "afichista": "Raúl \"Wtv\" Castro",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-10-31-terror-en-el-puerto",
-      "titulo": "Terror en el puerto",
-      "fecha": "2023-10-31",
-      "hora": "18:00",
-      "sala": "Casa Puerto Mayor",
-      "direccion": "Cochrane 579",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Sello Invisible",
-          "url": "https://www.instagram.com/selloinvisible.cl/"
-        }
-      ],
-      "descripcion": "Noche de Halloween junto a [[Sello Invisible]], con seis bandas para asustar al puerto y un concurso de disfrazes con cassettes, comics y merch de premio al más terrorifico de los asistentes.",
-      "bandas": [
-        "Columpios al Suelo",
-        "El Significado de las Flores",
-        "Respuestas Negativas",
-        "Gothel",
-        "Protozoo",
-        "Deidades"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-10-31-terror-en-el-puerto.webp",
-      "mini": "assets/afiches/2023-10-31-terror-en-el-puerto-mini.webp",
-      "medio": "assets/afiches/2023-10-31-terror-en-el-puerto-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-10-27-caleran-prog",
-      "titulo": "Caleran Prog",
-      "fecha": "2023-10-27",
-      "hora": "19:30",
-      "sala": "El Vagón Multiespacio",
-      "direccion": "",
-      "ciudad": "La Calera",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Una noche dedicada al rock progresivo en El Vagón, con la participación de [[Cholo Visceral]] desde Perú.",
-      "bandas": [
-        "La Divina Visitante",
-        "Travis Moreno",
-        "Cholo Visceral",
-        "Tanque Rudy"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-10-27-caleran-prog.webp",
-      "mini": "assets/afiches/2023-10-27-caleran-prog-mini.webp",
-      "medio": "assets/afiches/2023-10-27-caleran-prog-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-10-14-tornasol",
-      "titulo": "Tornasol",
-      "fecha": "2023-10-14",
-      "hora": "16:00",
-      "sala": "Casa de la Cultura (ex Piedra Feliz)",
-      "direccion": "Errázuriz 1054",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Sello Invisible",
-          "url": "https://www.instagram.com/selloinvisible.cl/"
-        }
-      ],
-      "descripcion": "Como la luz que cambia según desde dónde se mire, una tarde que fue mudando de color con cada banda que subía al escenario, armada junto al apañe de [[Sello Invisible]].",
-      "bandas": [
-        "Diego Rañileo",
-        "Las Fuerzas Básicas",
-        "Seba & el Monstruo",
-        "Flores",
-        "Gatajazz",
-        "De Perder Sus Pétalos"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-10-14-tornasol.webp",
-      "mini": "assets/afiches/2023-10-14-tornasol-mini.webp",
-      "medio": "assets/afiches/2023-10-14-tornasol-medio.webp",
-      "alt": "",
-      "afichista": "Raúl \"Wtv\" Castro",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-09-16-antifonda-basura-moderna",
-      "titulo": "Antifonda Basura Moderna",
-      "fecha": "2023-09-16",
-      "hora": "16:00",
-      "sala": "Casa de la Cultura (ex Piedra Feliz)",
-      "direccion": "Blanco 1063",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Mientras el resto del país se iba a las fondas, armamos nuestra propia celebración dieciochera: sin cueca obligatoria, sin chicha de dudosa procedencia y con el volumen al máximo.",
-      "bandas": [
-        "itamaldita",
-        "Transparente",
-        "La Ikari",
-        "Rosita Pelua",
-        "Phuyu y la Fantasma",
-        "Javiera Electra"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-09-16-antifonda-basura-moderna.webp",
-      "mini": "assets/afiches/2023-09-16-antifonda-basura-moderna-mini.webp",
-      "medio": "assets/afiches/2023-09-16-antifonda-basura-moderna-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-07-15-el-frio-sismico-de-nuestra-costa",
-      "titulo": "El frío sísmico de nuestra costa",
-      "fecha": "2023-07-15",
-      "hora": "16:00",
-      "sala": "Casa de la Cultura (ex Piedra Feliz)",
-      "direccion": "Av. Errázuriz 1054",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Una tarde inolvidable en Valparaíso, con seis bandas para entrar en calor frente al frío de la costa en pleno invierno porteño, se bailó a más no poder junto a la vaguada costera.",
-      "bandas": [
-        "Transparente",
-        "Sabales",
-        "Felipe Zepeda",
-        "Bailar en Lágrimas",
-        "Gomitas Ácidas",
-        "Ratarro y los Roedores"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa.webp",
-      "mini": "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa-mini.webp",
-      "medio": "assets/afiches/2023-07-15-el-frio-sismico-de-nuestra-costa-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-07-08-masacre-en-el-paraiso",
-      "titulo": "Masacre en el Paraíso",
-      "fecha": "2023-07-08",
-      "hora": "16:00",
-      "sala": "El Vagón Multiespacio",
-      "direccion": "Iriarte s/n, ex estación de trenes",
-      "ciudad": "La Calera",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Vincularte",
-          "url": "https://www.instagram.com/colectivovincularte/"
-        }
-      ],
-      "descripcion": "Vuelta a La Calera con ocho proyectos que de día nos iluminaron con soft rock y blues, y de noche nos sumaron en las tinieblas del metal, prog y cumbia, en lo que fue una jornada larga gestada junto a nuestros amigos de [[Vincularte]].",
-      "bandas": [
-        "Quasarax",
-        "La Divina Visitante",
-        "Éfira",
-        "Bastián Faisán",
-        "Inquietos de la Chingada",
-        "Kúpula",
-        "Seba Encina",
-        "Spectral"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-07-08-masacre-en-el-paraiso.webp",
-      "mini": "assets/afiches/2023-07-08-masacre-en-el-paraiso-mini.webp",
-      "medio": "assets/afiches/2023-07-08-masacre-en-el-paraiso-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-06-03-basura-moderna-en-santiago",
-      "titulo": "Basura Moderna en Santiago",
-      "fecha": "2023-06-03",
-      "hora": "16:30",
-      "sala": "Manduca",
-      "direccion": "Roberto Espinoza 1906",
-      "ciudad": "Santiago",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "El colectivo cruza a la capital por primera vez de forma oficial para lanzarse con un Manducazo lleno de proyectos de punta de lanza.",
-      "bandas": [
-        "Flores",
-        "Centella",
-        "Monoazul",
-        "Oficio",
-        "Diego Rañileo",
-        "Buena Memoria"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-06-03-basura-moderna-en-santiago.webp",
-      "mini": "assets/afiches/2023-06-03-basura-moderna-en-santiago-mini.webp",
-      "medio": "assets/afiches/2023-06-03-basura-moderna-en-santiago-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-04-22-briceno-debuta-en-quillota",
-      "titulo": "Briceño debuta en Quillota",
-      "fecha": "2023-04-22",
-      "hora": "20:00",
-      "sala": "Bar Del Puente a La Alameda",
-      "direccion": "Av. 21 de Mayo 83",
-      "ciudad": "Quillota",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Tocata que marca la primera colaboración entre el cantautor [[Cristóbal Briceño]] y el colectivo, y su debut en Quillota, junto a proyectos locales.",
-      "bandas": [
-        "Cristóbal Briceño",
-        "Flores",
-        "Seba Encina"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-04-22-briceno-debuta-en-quillota.webp",
-      "mini": "assets/afiches/2023-04-22-briceno-debuta-en-quillota-mini.webp",
-      "medio": "assets/afiches/2023-04-22-briceno-debuta-en-quillota-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-04-14-festival-no-somos-indies-2",
-      "titulo": "Festival No Somos Indies 2",
-      "fecha": "2023-04-14",
-      "hora": "12:00",
-      "sala": "Balmaceda Arte Joven Concepción",
-      "direccion": "Colo Colo 1855",
-      "ciudad": "Concepción",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Segunda versión del festival [[No Somos Indies]], esta vez en Concepción, con proyectos legendarios de la zona y acogido por [[Balmaceda Arte Joven]].",
-      "bandas": [
-        "Javiera Electra",
-        "Tinta China",
-        "Ninguna Forma",
-        "Abducción",
-        "Déjenme Dormir",
-        "Hammuravi",
-        "Donde Rompe la Ola",
-        "Phuyu y la Fantasma"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-04-14-festival-no-somos-indies-2.webp",
-      "mini": "assets/afiches/2023-04-14-festival-no-somos-indies-2-mini.webp",
-      "medio": "assets/afiches/2023-04-14-festival-no-somos-indies-2-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-04-07-indie-resurreccion",
-      "titulo": "Indie Resurrección",
-      "fecha": "2023-04-07",
-      "hora": "17:00",
-      "sala": "Casa de la Cultura (ex Piedra Feliz)",
-      "direccion": "Av. Errázuriz 1054",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        },
-        {
-          "nombre": "Sello Leviatán",
-          "url": "https://www.instagram.com/selloleviatan/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Volcano Audio",
-          "url": "https://www.instagram.com/volcano.audio/"
-        }
-      ],
-      "descripcion": "Festival regional realizado durante la Pascua de Resurrección y organizado en conjunto por [[Basura Moderna]] y [[Sello Leviatán]], con bandas de Valparaíso, Santiago y Concepción.",
-      "bandas": [
-        "Abducción",
-        "El Significado de las Flores",
-        "Siniestra Pandora",
-        "Gomitas Ácidas",
-        "Seba & el Monstruo",
-        "Gonzalo Traseñalo",
-        "Fórmula Rosa",
-        "La Casa Caída"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-04-07-indie-resurreccion.webp",
-      "mini": "assets/afiches/2023-04-07-indie-resurreccion-mini.webp",
-      "medio": "assets/afiches/2023-04-07-indie-resurreccion-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Nos peleamos con Sello Leviatán por mil y una razones en prácticamente todas las etapas de organización de esta tocata: no aprobaban nuestras decisiones de añadir artistas con pocos seguidores al cartel, movían de horario todo el rato a nuestros artistas, no incluyeron nuestro logo en el proyector, entre otras cosas... En un momento nos picamos y nos fuimos de la tocata a comer papas fritas al patio de comidas de Estación Puerto. Al final del día nos arreglamos, pero vaya que la sufrimos ese día, jajajaja.",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-03-03-rosa-morena",
-      "titulo": "Rosa Morena",
-      "fecha": "2023-03-03",
-      "hora": "19:00",
-      "sala": "Casa Puerto Mayor",
-      "direccion": "Cochrane 579",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [
-        {
-          "nombre": "Vincularte",
-          "url": "https://www.instagram.com/colectivovincularte/"
-        }
-      ],
-      "descripcion": "Tocata de alto impacto con bandas legendarias del rock progresivo independiente de la región, organizada junto al ya desaparecido colectivo calerano [[Vincularte]].",
-      "bandas": [
-        "Rosa Moribunda",
-        "Travis Moreno",
-        "La Divina Visitante",
-        "Todo al Mismo Tiempo"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-03-03-rosa-morena.webp",
-      "mini": "assets/afiches/2023-03-03-rosa-morena-mini.webp",
-      "medio": "assets/afiches/2023-03-03-rosa-morena-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-02-18-chirimoya-delirante",
-      "titulo": "Chirimoya delirante",
-      "fecha": "2023-02-18",
-      "hora": "20:00",
-      "sala": "Bar Del Puente a La Alameda",
-      "direccion": "Av. 21 de Mayo 83",
-      "ciudad": "Quillota",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Primera tocata del colectivo en Quillota y también la primera con entrada liberada, con bandas de Valparaíso y de Quillota en partes iguales.",
-      "bandas": [
-        "A Veces Millä",
-        "Fabe",
-        "Bastián Faisán",
-        "Rosita Pelua",
-        "Seba Encina",
-        "Histriónicos"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-02-18-chirimoya-delirante.webp",
-      "mini": "assets/afiches/2023-02-18-chirimoya-delirante-mini.webp",
-      "medio": "assets/afiches/2023-02-18-chirimoya-delirante-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-02-10-donde-emana-la-basura-moderna",
-      "titulo": "Donde emana la Basura Moderna",
-      "fecha": "2023-02-10",
-      "hora": "18:00",
-      "sala": "Casa Puerto Mayor",
-      "direccion": "Cochrane 579",
-      "ciudad": "Valparaíso",
-      "organiza": [
-        {
-          "nombre": "Basura Moderna",
-          "url": "https://www.instagram.com/basuramoderna.cl/"
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Tocata que celebra el debut formal del [[Colectivo Basura Moderna]], ya nombrado y constituido como tal. La organizaron sus fundadores con ayuda de amigos de la escena local.",
-      "bandas": [
-        "Flores",
-        "Ratarro y los Roedores",
-        "Gomitas Ácidas",
-        "Artistas Locales",
-        "Hermano Deporte",
-        "Sabales"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna.webp",
-      "mini": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna-mini.webp",
-      "medio": "assets/afiches/2023-02-10-donde-emana-la-basura-moderna-medio.webp",
-      "alt": "Afiche del debut del colectivo con letras onduladas fucsias, naranjas y violetas.",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2023-02-03-otro-dia-soleado",
-      "titulo": "Otro día soleado",
-      "fecha": "2023-02-03",
-      "hora": "19:00",
-      "sala": "Estudio Mirador",
-      "direccion": "Millaray 200",
-      "ciudad": "La Florida",
-      "organiza": [
-        {
-          "nombre": "Fórmula Rosa",
-          "url": ""
-        },
-        {
-          "nombre": "Flores",
-          "url": ""
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Tocata organizada en conjunto por las bandas [[Flores]] y [[Fórmula Rosa]] y anunciada por las redes del colectivo, de forma inédita, antes de su debut oficial.",
-      "bandas": [
-        "Flores",
-        "Fórmula Rosa",
-        "Gaiane",
-        "Conejo Esquizoide",
-        "Gran(nada)"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2023-02-03-otro-dia-soleado.webp",
-      "mini": "assets/afiches/2023-02-03-otro-dia-soleado-mini.webp",
-      "medio": "assets/afiches/2023-02-03-otro-dia-soleado-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "",
-      "fotos": [],
-      "visibleCartelera": true
-    },
-    {
-      "id": "2022-11-19-festival-no-somos-indies",
-      "titulo": "Festival No Somos Indies",
-      "fecha": "2022-11-19",
-      "hora": "12:00",
-      "sala": "El Vagón Multiespacio",
-      "direccion": "Iriarte 71",
-      "ciudad": "La Calera",
-      "organiza": [
-        {
-          "nombre": "Flores",
-          "url": ""
-        }
-      ],
-      "colabora": [],
-      "descripcion": "Festival de bandas independientes realizado en La Calera, con proyectos de la zona junto a bandas de Santiago, Valparaíso y otras ciudades. Fue la primera tocata organizada por los fundadores del colectivo, antes de que este existiera como tal.",
-      "bandas": [
-        "Floresalegría",
-        "Fórmula Rosa",
-        "Koe",
-        "Calcopiritas",
-        "Flores",
-        "Seba Encina",
-        "Kúpula",
-        "Delirio Fugaz",
-        "Templada",
-        "Sebastián Miño",
-        "Rosa Moribunda",
-        "El Significado de las Flores"
-      ],
-      "otrasFechas": [],
-      "entrada": "",
-      "afiche": "assets/afiches/2022-11-19-festival-no-somos-indies.webp",
-      "mini": "assets/afiches/2022-11-19-festival-no-somos-indies-mini.webp",
-      "medio": "assets/afiches/2022-11-19-festival-no-somos-indies-medio.webp",
-      "alt": "",
-      "afichista": "Ignacio \"Noctan\" Herrera",
-      "nota": "Benja: Que bueno que fui de publico y no de organizador.",
-      "fotos": [],
-      "visibleCartelera": true
+      "visibleCartelera": true,
+      "ventaEntradas": "Portaltickets"
     }
   ]
 }

@@ -642,7 +642,7 @@
     .localidades,
     .con-buscador .localidades {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));  /* 12.3: cinco secciones, con la Ticketera */
       gap: 0;
       width: 100%;
       min-height: 60px;

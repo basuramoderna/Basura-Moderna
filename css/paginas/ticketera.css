@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Ticketera (/ticketera, 12.3): construcción inicial. Las tocatas a la venta en boletos como los
+   de su ficha (el boleto viene de fichas.css), una ventana de compra de muestra y la entrada
+   impresa que se arma al lado. Todavía no cobra: la venta propia viene con Flow.
+   ========================================================================== */
+@layer sitio {
+  .pagina-ticketera {
+    --acento: var(--rojo);
+    --tinta-acento: #050505;
+    --otro: var(--acido);
+    --tinta-otro: #050505;
+  }
+
+  /* ---- Banner: título en Rata Recorta y tres boletos gigantes ---- */
+  .titulo-ticketera {
+    color: var(--hueso);
+    font: clamp(3.2rem, 10vw, 8rem)/.95 "Rata Recorta", var(--display);
+    text-shadow: 4px 4px 0 var(--rojo), 7px 7px 0 #050505;
+  }
+  .bajada-ticketera {
+    max-width: 34rem;
+    margin: .8rem 0 0;
+    color: var(--hueso);
+    font: var(--cuerpo-texto)/1.4 var(--letra-texto);
+  }
+  .sello-construccion {
+    display: inline-block;
+    margin-left: .4em;
+    padding: 2px 8px;
+    border: 2px solid var(--acido);
+    color: var(--acido);
+    font: var(--cuerpo-chico)/1.2 var(--letra-pixel);
+    transform: rotate(-3deg);
+  }
+  .arte-ticketera {
+    position: relative;
+    min-height: 13rem;
+  }
+  .boleto-gigante {
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 15rem;
+    padding: 14px 18px;
+    background: var(--hueso);
+    color: #050505;
+    font: 900 1.6rem/1 var(--display);
+    letter-spacing: .08em;
+    box-shadow: 5px 5px 0 #050505;
+    -webkit-mask: radial-gradient(circle 11px at 0 50%, #0000 96%, #000) , radial-gradient(circle 11px at 100% 50%, #0000 96%, #000);
+    -webkit-mask-composite: source-in;
+    mask: radial-gradient(circle 11px at 0 50%, #0000 96%, #000), radial-gradient(circle 11px at 100% 50%, #0000 96%, #000);
+    mask-composite: intersect;
+  }
+  .boleto-gigante i {
+    padding-left: 14px;
+    border-left: 3px dashed currentColor;
+    font: 1.4rem/1 var(--letra-pixel);
+    font-style: normal;
+  }
+  .boleto-a { top: 8%; left: 6%; transform: rotate(-9deg); }
+  .boleto-b { top: 38%; left: 24%; background: var(--rojo); transform: rotate(5deg); }
+  .boleto-c { top: 66%; left: 2%; background: var(--acido); transform: rotate(-3deg); }
+
+  /* ---- A la venta ---- */
+  .lista-venta {
+    display: grid;
+    gap: 28px;
+  }
+  .venta-tocata {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 32px);
+    align-items: start;
+    padding: clamp(14px, 2.4vw, 24px);
+    border: 2px solid var(--tinta-fotocopia);
+    background: rgba(5, 5, 5, .82);
+    box-shadow: 6px 6px 0 var(--acento);
+  }
+  .venta-afiche {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 2px solid #050505;
+    transform: rotate(-1.5deg);
+  }
+  .venta-afiche img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .venta-cuerpo .codigo-ficha {
+    margin: 0 0 4px;
+    color: var(--acento);
+    font: var(--cuerpo-chico)/1 var(--letra-pixel);
+  }
+  .venta-titulo {
+    color: var(--hueso);
+    font: 900 clamp(1.6rem, 3.6vw, 2.6rem)/1.05 var(--display);
+    text-decoration: none;
+  }
+  .venta-titulo:is(:hover, :focus-visible) {
+    color: var(--acento);
+  }
+  .venta-bandas {
+    margin: .5rem 0 1rem;
+    color: var(--otro);
+    font: 700 var(--cuerpo-texto)/1.35 var(--letra-texto);
+  }
+  .venta-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  /* ---- Comprar (muestra) ---- */
+  .compra-y-entrada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(18px, 3vw, 36px);
+    align-items: start;
+  }
+  .ventana-compra .ventana-cuerpo {
+    padding: clamp(14px, 2.4vw, 24px);
+  }
+  .aviso-prueba {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border: 2px dashed var(--acido);
+    font: var(--cuerpo-texto)/1.4 var(--letra-texto);
+  }
+  .form-compra {
+    display: grid;
+    gap: 14px;
+  }
+  .form-compra label {
+    display: grid;
+    gap: 6px;
+    font: 700 var(--cuerpo-chico)/1.2 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .form-compra small {
+    font-weight: 400;
+    text-transform: none;
+  }
+  .form-compra :is(input, select) {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 2px solid #050505;
+    background: var(--hueso);
+    color: #050505;
+    font: var(--cuerpo-texto)/1.2 var(--letra-texto);
+  }
+  .nota-privacidad {
+    margin: 0;
+    font: var(--cuerpo-chico)/1.4 var(--letra-texto);
+  }
+  .nota-privacidad a {
+    color: var(--acido);
+  }
+  .total-compra {
+    margin: 4px 0;
+    font: var(--cuerpo-sistema-x15)/1.1 var(--letra-sistema);
+  }
+
+  /* La entrada impresa de muestra */
+  .entrada-rotulo {
+    margin: 0 0 10px;
+    font: var(--cuerpo-chico)/1 var(--letra-pixel);
+  }
+  .entrada-papel {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "cabeza cabeza" "qr datos";
+    gap: 14px;
+    padding: 16px 16px 48px;  /* abajo, lugar para el sello de muestra */
+    background: linear-gradient(rgba(241, 240, 233, .94), rgba(241, 240, 233, .94)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
+    color: #050505;
+    box-shadow: 6px 6px 0 var(--rojo), 9px 9px 0 #050505;
+    transform: rotate(1deg);
+  }
+  .entrada-cabeza {
+    grid-area: cabeza;
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 3px dashed #050505;
+    font: var(--cuerpo-chico)/1 var(--letra-pixel);
+  }
+  .entrada-papel canvas {
+    grid-area: qr;
+    width: 132px;
+    height: 132px;
+    image-rendering: pixelated;
+    border: 3px solid #050505;
+  }
+  .entrada-datos {
+    grid-area: datos;
+  }
+  .entrada-datos h3 {
+    margin: 0 0 6px;
+    font: 900 1.4rem/1.05 var(--display);
+  }
+  .entrada-datos p {
+    margin: 0 0 4px;
+    font: var(--cuerpo-chico)/1.35 var(--letra-texto);
+  }
+  .entrada-codigo {
+    margin-top: 8px !important;
+    font-family: var(--mono) !important;
+    letter-spacing: .08em;
+  }
+  .entrada-sello {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    margin: 0;
+    padding: 2px 8px;
+    border: 3px solid var(--rojo);
+    color: var(--rojo);
+    font: 900 1rem/1 var(--display);
+    letter-spacing: .1em;
+    transform: rotate(-8deg);
+    opacity: .85;
+  }
+
+  /* ---- Cómo funciona ---- */
+  .pasos-ticketera {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+  }
+  .pasos-ticketera li {
+    counter-increment: paso;
+    padding: 16px;
+    background: var(--hueso);
+    color: #050505;
+    font: var(--cuerpo-texto)/1.4 var(--letra-texto);
+    overflow-wrap: anywhere;
+    box-shadow: 4px 4px 0 #050505;
+  }
+  .pasos-ticketera li:nth-child(even) { transform: rotate(1.2deg); }
+  .pasos-ticketera li:nth-child(odd) { transform: rotate(-1deg); }
+  .pasos-ticketera li::before {
+    content: counter(paso, decimal-leading-zero);
+    display: block;
+    margin-bottom: 6px;
+    color: var(--rojo);
+    font: 900 2rem/1 var(--display);
+  }
+  .nota-otras {
+    margin: 18px 0 0;
+    font: var(--cuerpo-texto)/1.4 var(--letra-texto);
+  }
+
+  @media (max-width: 760px) {
+    .arte-ticketera { display: none; }
+    .venta-tocata,
+    .compra-y-entrada { grid-template-columns: minmax(0, 1fr); }
+    .venta-afiche { width: min(60%, 220px); }
+    .entrada-papel canvas { width: 104px; height: 104px; }
+    .pasos-ticketera { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+}
