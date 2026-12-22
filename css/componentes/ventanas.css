@@ -4,9 +4,7 @@
 @layer sitio {
 
   /* ---- Base ---- */
-  .manifiesto-texto p + p {
-    margin-top:1em;
-  }
+
   .manifiesto h2 {
     max-width: none;
   }
@@ -39,14 +37,7 @@
     border: 1px solid var(--tinta-fotocopia);
     box-shadow: inset -2px -2px 0 #8d8b84, inset 2px 2px 0 #fff;
   }
-  .ventana-manifiesto {
-    max-width: 55rem;
-    margin-inline: auto;
-  }
-  .ventana-manifiesto .manifiesto-texto {
-    margin: 0;
-    max-width: none;
-  }
+
   .ventana-radio .equipo {
     border: 0;
   }
@@ -335,56 +326,18 @@
     background-image: linear-gradient(rgba(23, 23, 23, .82), rgba(23, 23, 23, .82)), url("../../assets/decoracion/fotocopia.webp");
     background-size: auto, 300px;
   }
-  .ventana-manifiesto::before {
-    content: "";
-    position: absolute;
-    z-index: 3;
-    left: -26px;
-    top: 44px;
-    width: 86px;
-    height: 52px;
-    background: url("../../assets/decoracion/imperdible.webp") center/contain no-repeat;
-    transform: rotate(-60deg);
-    pointer-events: none;
-  }
-  @media (max-width: 760px) {
-    .ventana-manifiesto::before {
-      left: -14px;
-      width: 60px;
-      height: 36px;
-    }
-  }
+
   /* --------------------------------------------------------------------------
      Fotocopia: grano de tóner sobre papel y superficies
      -------------------------------------------------------------------------- */
   /* Manifiesto en blanco */
-  .manifiesto-texto {
-    margin-inline:auto;
-    max-width: 55rem;
-    padding: clamp(1.25rem, 3.75vw, 3.25rem);
-    text-align: center;
-    font: 400 var(--cuerpo-base)/1.5 var(--letra-texto);
-    font-weight: 700;
-    line-height: 1.55;
-    background: linear-gradient(color-mix(in srgb, var(--rojo-profundo) 84%, transparent), color-mix(in srgb, var(--rojo-profundo) 84%, transparent)), url("../../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo-profundo);
-    color: #fff;
-    text-shadow: 1px 1px 0 rgba(0, 0, 0, .55);
-  }
+
   /* Transmisiones oficiales */
   .ventana-transmisiones {
     margin-top: 28px;
   }
   /* Texto blanco sobre rojo: rojo un poco más profundo (5.7:1) y alineado a la izquierda para leer de corrido */
-  .manifiesto-texto {
-    text-align: left;
-  }
 
   /* ---- Pantallas angostas ---- */
-  @media (max-width: 760px) {
-    .manifiesto-texto {
-      text-align: left;
-      padding: 1.1rem 1.05rem;
-      line-height: 1.55;
-    }
-  }
+
 }

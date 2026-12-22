@@ -810,7 +810,12 @@ function iniciarMarquesina(sitio, extra = []) {
     }
     pista.append(grupo);
   }
-  caja.replaceChildren(pista);
+  // 12.2: un rótulo negro a la izquierda y la marquesina en su propia ventanita
+  const rotulo = nodo("span", "frases-rotulo");
+  rotulo.append(nodo("i"), "BM");
+  const ventana = nodo("div", "frases-ventana");
+  ventana.append(pista);
+  caja.replaceChildren(rotulo, ventana);
   // Velocidad pareja aunque cambie el largo del texto: unos 50 píxeles por segundo (la caja es chica)
   const ancho = pista.firstElementChild.getBoundingClientRect().width;
   if (ancho) pista.style.animationDuration = Math.round(ancho / 50) + "s";

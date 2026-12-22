@@ -45,3 +45,11 @@
   font-weight: 700;
   font-display: swap;
 }
+
+/* Rata Recorta (Editorial Laucha), recortada a las letras de «Escríbenos» para el afiche de contacto
+   del inicio: 16 KB en vez de 110. La fuente completa se descarga desde Tipografías. */
+@font-face {
+  font-family: "Rata Recorta";
+  src: url("../../assets/fuentes/rata-recorta-escribenos.woff2") format("woff2");
+  font-display: swap;
+}

@@ -1,0 +1,265 @@
+/* ==========================================================================
+   Inicio: el manifiesto en papeles de collage con fotos entremedio, y el afiche de contacto con
+   tiritas para arrancar (12.2).
+   ========================================================================== */
+@layer sitio {
+  /* ---- Manifiesto: un papel por frase, en el orden en que se lee ---- */
+  .collage-manifiesto {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px 22px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .papel {
+    position: relative;
+    margin: 0;
+    padding: clamp(14px, 2vw, 24px) clamp(16px, 2.4vw, 28px);
+    font: 700 var(--cuerpo-base)/1.45 var(--letra-texto);
+    box-shadow: 5px 5px 0 rgba(0, 0, 0, .55);
+    transform: rotate(var(--giro, 0deg));
+  }
+  /* Trozo de cinta adhesiva arriba de cada papel */
+  .papel::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: var(--cinta-x, 40%);
+    width: 64px;
+    height: 18px;
+    background: rgba(241, 240, 233, .7);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+    transform: rotate(var(--cinta-giro, -4deg));
+  }
+  .papel-hueso {
+    background: linear-gradient(rgba(241, 240, 233, .93), rgba(241, 240, 233, .93)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
+    color: var(--tinta-fotocopia);
+  }
+  .papel-rojo {
+    background: linear-gradient(color-mix(in srgb, var(--rojo-profundo) 86%, transparent), color-mix(in srgb, var(--rojo-profundo) 86%, transparent)), url("../../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo-profundo);
+    color: #fff;
+  }
+  .papel-acido {
+    background: var(--acido);
+    color: var(--tinta-fotocopia);
+    font: var(--cuerpo-sistema-x15)/1.1 var(--letra-pixel);
+    text-transform: uppercase;
+  }
+  .papel-cuaderno {
+    background:
+      linear-gradient(90deg, transparent 34px, rgba(255, 55, 47, .55) 34px 36px, transparent 36px),
+      repeating-linear-gradient(transparent 0 26px, rgba(80, 140, 220, .35) 26px 27px),
+      #f6f3ea;
+    padding-left: 50px;
+    color: #1d2a44;
+    font: 400 var(--cuerpo-base)/27px var(--mono);
+  }
+  .papel-negro {
+    background: radial-gradient(#ffffff10 1px, transparent 1.2px) 0 0 / 3px 3px, #111;
+    color: #f4efe6;
+    border: 2px solid #f4efe6;
+    font-family: var(--mono);
+  }
+  .papel-diario {
+    background: linear-gradient(rgba(232, 226, 210, .95), rgba(232, 226, 210, .95)), url("../../assets/decoracion/fotocopia.webp") center/260px, #e8e2d2;
+    color: #1b1a17;
+    font: 400 clamp(1.1rem, 1.9vw, 1.45rem)/1.3 Georgia, "Times New Roman", serif;
+    clip-path: polygon(0 3%, 6% 0, 15% 2%, 27% 0, 41% 3%, 58% 0, 72% 2%, 88% 0, 100% 3%, 99% 52%, 100% 97%, 84% 100%, 66% 97%, 47% 100%, 31% 98%, 14% 100%, 0 97%, 1% 48%);
+  }
+  .papel-diario mark {
+    padding: 0 .15em;
+    background: linear-gradient(transparent 12%, rgba(255, 55, 47, .85) 12% 88%, transparent 88%);
+    color: #fff;
+  }
+  .papel-1 { grid-column: 1 / 8; --giro: -1.6deg; font-size: clamp(1.25rem, 2.4vw, 1.9rem); line-height: 1.2; }
+  .papel-2 { grid-column: 2 / 8; --giro: 1.2deg; --cinta-x: 12%; }
+  .papel-3 { grid-column: 3 / 9; --giro: -2.4deg; --cinta-x: 70%; justify-self: start; }
+  .papel-4 { grid-column: 1 / 7; --giro: .8deg; --cinta-x: 60%; }
+  .papel-5 { grid-column: 1 / 7; --giro: -1deg; --cinta-x: 20%; margin-top: 12px; }
+  .papel-6 { grid-column: 2 / 11; --giro: .6deg; }
+  .papel-6::before { display: none; }
+  /* Fotos: impresas en papel, con borde blanco y una cinta */
+  .collage-foto {
+    position: relative;
+    margin: 0;
+    padding: 8px 8px 22px;
+    background: #f4f1e8;
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, .55);
+    transform: rotate(var(--giro, 0deg));
+  }
+  .collage-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: contrast(1.08) saturate(.9);
+  }
+  .collage-foto::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: 18%;
+    width: 58px;
+    height: 16px;
+    background: rgba(241, 240, 233, .72);
+    transform: rotate(5deg);
+  }
+  .foto-1 { grid-column: 8 / 13; grid-row: 1 / 3; --giro: 3deg; }
+  .foto-2 { grid-column: 9 / 13; grid-row: 3 / 5; --giro: -3.5deg; margin-top: 10px; }
+  .foto-3 { grid-column: 7 / 10; grid-row: 4 / 6; --giro: 4deg; margin-top: 18px; }
+  .foto-4 { grid-column: 11 / 13; --giro: -5deg; align-self: center; }
+  .collage-credito {
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+    color: var(--ceniza);
+    font: var(--cuerpo-mini)/1.4 var(--mono);
+    text-align: right;
+  }
+  .collage-credito a {
+    color: inherit;
+  }
+  .sticker-manifiesto {
+    top: 6.5rem;
+    right: calc(50% - 41rem);
+  }
+  @media (max-width: 900px) {
+    /* En pantallas angostas, una columna: papeles y fotos alternando lados */
+    .collage-manifiesto {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .collage-manifiesto > * {
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+    }
+    .collage-foto {
+      width: 72%;
+      margin-top: 0 !important;
+    }
+    .foto-1, .foto-3 { justify-self: end; }
+    .foto-3 { width: 52%; }
+    .foto-4 { width: 60%; justify-self: start; }
+    .papel-3 { justify-self: center; }
+  }
+
+  /* ---- Contacto: afiche de poste con tiritas para arrancar ---- */
+  .afiche-contacto {
+    position: relative;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: clamp(22px, 3.4vw, 40px) clamp(18px, 3vw, 36px) 0;
+    background: linear-gradient(rgba(241, 240, 233, .94), rgba(241, 240, 233, .94)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
+    color: var(--tinta-fotocopia);
+    box-shadow: 7px 7px 0 var(--rojo);
+    transform: rotate(-.8deg);
+  }
+  /* Cintas en las dos esquinas de arriba, como pegado a un poste */
+  .afiche-contacto::before,
+  .afiche-contacto::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 86px;
+    height: 22px;
+    background: rgba(220, 214, 196, .8);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .3);
+  }
+  .afiche-contacto::before { left: -18px; transform: rotate(-32deg); }
+  .afiche-contacto::after { right: -18px; transform: rotate(30deg); }
+  .afiche-contacto-grito {
+    margin: 0 0 6px;
+    font: clamp(2.6rem, 7vw, 5rem)/1.15 "Rata Recorta", var(--display);
+    text-align: center;
+  }
+  .afiche-contacto-texto {
+    max-width: 52ch;
+    margin: 0 auto clamp(20px, 3vw, 30px);
+    font: 700 var(--cuerpo-base)/1.45 var(--letra-texto);
+    text-align: center;
+  }
+  .tiras-contacto {
+    display: flex;
+    margin: 0 calc(-1 * clamp(18px, 3vw, 36px));
+    padding: 0;
+    border-top: 2px dashed rgba(21, 20, 19, .55);
+    list-style: none;
+  }
+  .tiras-contacto li {
+    flex: 1;
+    min-width: 0;
+  }
+  .tiras-contacto li + li {
+    border-left: 2px dashed rgba(21, 20, 19, .55);
+  }
+  /* Cada tirita: la red y el dato escritos de lado, como en los afiches de verdad, y el ícono abajo */
+  .tira.contacto-enlace {
+    display: grid;
+    grid-template: "red dato" 1fr "icono icono" auto / auto auto;
+    justify-content: center;
+    gap: 10px 4px;
+    height: 100%;
+    min-height: 240px;
+    padding: 14px 6px 16px;
+    border: 0;
+    background: none;
+    color: var(--tinta-fotocopia);
+    text-decoration: none;
+    transform-origin: top center;
+    transition: transform .12s, background .12s;
+  }
+  .tira .icono-cromo {
+    grid-area: icono;
+    justify-self: center;
+    width: 30px;
+    height: 30px;
+  }
+  .tira span:not(.icono-cromo),
+  .tira strong {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+  }
+  .tira span:not(.icono-cromo) {
+    grid-area: red;
+    font: 700 var(--cuerpo-mini)/1 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    opacity: .8;
+  }
+  .tira strong {
+    grid-area: dato;
+    font: 700 var(--cuerpo-chico)/1.1 var(--letra-texto);
+  }
+  .tira-laucha { background: color-mix(in srgb, var(--rojo) 16%, transparent); }
+  .tira-waren { background: color-mix(in srgb, var(--acido) 30%, transparent); }
+  /* Al pasar el mouse, la tira se tuerce como si la fueran a arrancar */
+  .tira.contacto-enlace:is(:hover, :focus-visible) {
+    background: var(--tinta-fotocopia);
+    color: var(--acido);
+    transform: rotate(-4deg) translateY(4px);
+  }
+  .tira.contacto-enlace:focus-visible {
+    outline: 3px solid var(--rojo);
+    outline-offset: -3px;
+  }
+  /* Una tira que ya alguien se llevó: queda el hueco, con el borde roto del papel */
+  .tira-arrancada {
+    flex: .55 !important;
+    background: var(--negro, #101010);
+    clip-path: polygon(0 7%, 22% 4%, 41% 9%, 63% 5%, 81% 10%, 100% 6%, 100% 100%, 0 100%);
+    margin-bottom: -2px;
+  }
+  @media (max-width: 520px) {
+    .tira.contacto-enlace {
+      min-height: 210px;
+      padding-inline: 2px;
+    }
+    .tira-arrancada {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tira.contacto-enlace {
+      transition: none;
+    }
+  }
+}

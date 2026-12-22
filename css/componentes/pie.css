@@ -67,96 +67,20 @@
       grid-column: 1/-1;
     }
   }
-  .contacto-enlaces {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 1rem;
-  }
-  .contacto-enlace {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: .3rem;
-    padding: clamp(.9rem, 2vw, 1.55rem);
-    background: #171717;
-    border: 1px solid #66635d;
-    text-decoration: none;
-  }
-  .contacto-enlace span {
-    font: bold .8rem/1.4 var(--mono);
-    text-transform: uppercase;
-    color: var(--ceniza);
-  }
-  .contacto-enlace strong {
-    font: 900 clamp(1rem, 1.8vw, 1.55rem)/1.2 var(--display);
-    overflow-wrap: anywhere;
-  }
-  .contacto-enlace:is(:hover, :focus-visible) {
-    border-color: var(--rojo);
-  }
+
   /* Ícono de cromo de cada red (9.1) */
-  .contacto-enlace.con-cromo {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 1rem;
-    align-items: center;
-  }
-  .contacto-enlace.con-cromo .icono-cromo {
-    grid-row: span 2;
-    width: 52px;
-    height: 52px;
-  }
-  .contacto-enlace.con-cromo span:not(.icono-cromo) {
-    align-self: end;
-  }
-  .contacto-enlace.con-cromo strong {
-    align-self: start;
-  }
+
   .icono-cromo .hueco {
     fill: var(--negro);
-  }
-  .contacto-enlace:is(:hover, :focus-visible) strong {
-    color: var(--rojo);
-  }
-  @media (max-width: 520px) {
-    .contacto-enlaces {
-      grid-template-columns: 1fr;
-      gap: .65rem;
-    }
   }
 
   /* ---- Capa Y2K: herramientas ---- */
   /* --------------------------------------------------------------------------
      Contacto y proyectos
      -------------------------------------------------------------------------- */
-  .contacto-enlaces {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  }
-  .contacto-enlace {
-    transition: transform .08s, box-shadow .08s;
-  }
-  .contacto-enlace:is(:hover, :focus-visible) {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 var(--rojo);
-  }
+
   /* Mismo estilo que «✱ PRÓXIMOS EVENTOS» de la cartelera */
-  .contacto-subtitulo {
-    display: flex;
-    align-items: center;
-    gap: .5em;
-    margin: 2rem 0 .8rem;
-    padding-top: 10px;
-    border-top: 1px solid var(--borde);
-    color: var(--rojo);
-    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
-    text-transform: uppercase;
-  }
-  .contacto-subtitulo::before {
-    content: "✱";
-  }
-  .contacto-enlaces.secundarios .contacto-enlace strong {
-    font-size: clamp(1rem, 1.4vw, 1.25rem);
-  }
+
   /* --------------------------------------------------------------------------
      Pie con botones de 88×31
      -------------------------------------------------------------------------- */
@@ -182,19 +106,10 @@
     color: var(--amarillo);
     font: 700 var(--cuerpo-texto)/1.5 var(--mono);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .contacto-enlace {
-      transition: none;
-    }
-  }
 
   /* ---- Capa punk: contenido ---- */
-  .contacto-enlace {
-    background-image: linear-gradient(rgba(23, 23, 23, .8), rgba(23, 23, 23, .8)), url("../../assets/decoracion/fotocopia.webp");
-    background-size: auto, 300px;
-  }
+
   /* Texto que hay que leer: nunca bajo 13 px */
-  .contacto-enlace span,
   .pie-interior p {
     font-size: .8125rem !important;
   }
@@ -229,11 +144,7 @@
   }
 
   /* ---- Pantallas angostas ---- */
-  @media (hover: none) {
-    .contacto-enlace:is(:hover, :focus-visible) {
-      transform: none;
-    }
-  }
+
   @media (max-width: 760px) {
     .pie-interior {
       padding-block: 16px 12px;

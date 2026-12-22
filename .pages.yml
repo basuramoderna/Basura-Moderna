@@ -815,33 +815,6 @@ content:
     operations:
       delete: false
     fields:
-      - name: sobre
-        label: Sobre Laucha (lo primero de la página)
-        type: object
-        fields:
-          - name: titulo
-            label: Título
-            type: string
-          - name: parrafos
-            label: Párrafos (uno por casilla)
-            type: text
-            list: true
-          - name: imagenes
-            label: Imágenes que se van alternando (5 o 6)
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.alt}"
-            fields:
-              - name: src
-                label: Imagen
-                type: image
-                options:
-                  media: afiches
-              - name: alt
-                label: Qué se ve en la imagen (para personas ciegas)
-                type: string
       - name: hablaBasura
         label: Habla Basura (textos de amigxs)
         type: object

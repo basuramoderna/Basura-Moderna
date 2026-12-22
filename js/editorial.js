@@ -67,30 +67,6 @@ function montarPublicacion(obra) {
   return item;
 }
 
-// Sobre Laucha: la imagen grande va cambiando sola cada pocos segundos (se detiene con movimiento reducido).
-function montarSobre(sobre) {
-  const marco = document.getElementById("sobre-imagenes");
-  const texto = document.getElementById("sobre-texto");
-  if (!marco || !sobre) return;
-  if (sobre.titulo) texto.append(nodo("h3", "", sobre.titulo));
-  (sobre.parrafos || []).forEach(p => texto.append(parrafoConCorchetes(p)));
-  const imagenes = (sobre.imagenes || []).filter(i => i && i.src);
-  imagenes.forEach((img, i) => {
-    const el = imagen(img.src, img.alt || "", i ? "" : "activa");
-    if (i) el.loading = "lazy";
-    marco.append(el);
-  });
-  if (imagenes.length < 2) return;
-  let actual = 0;
-  setInterval(() => {
-    if (document.hidden || movimientoReducido.matches) return;
-    const todas = marco.querySelectorAll("img");
-    todas[actual].classList.remove("activa");
-    actual = (actual + 1) % todas.length;
-    todas[actual].classList.add("activa");
-  }, 3200);
-}
-
 // Habla Basura: escritos de amigxs. Cada texto se despliega completo en la misma página.
 function montarHablaBasura(habla) {
   const caja = document.getElementById("habla-contenido");
@@ -209,7 +185,6 @@ function montarTipografias(tipos, buscarArtista) {
 }
 
 window.datosListos.then(({ editorial, artistaPorNombre }) => {
-  montarSobre(editorial.sobre);
   const reales = editorial.mostrar && editorial.publicaciones?.length ? editorial.publicaciones : [];
   montarEstante(reales.length ? reales : (editorial.ejemplos || []));
   montarHablaBasura(editorial.hablaBasura);

@@ -1,11 +1,14 @@
-# BASURAMODERNA.CL VERSIÓN 12.1
+# BASURAMODERNA.CL VERSIÓN 12.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
 con GitHub Pages en https://basuramoderna.cl.
 
-**Reglas de la casa:** el sitio no guarda datos personales, no tiene cuentas, no vende nada y no
-rastrea visitas. Lo único que se guarda es en el propio navegador de cada visitante (tema, logros).
+**Reglas de la casa:** sin rastreo (ni analítica, ni cookies, ni publicidad, ni perfiles). Se guarda
+solo lo necesario y se dice: qué datos, para qué, cuándo se usan y cuándo se borran, en
+[/privacidad](privacidad.html). Hoy lo único que se guarda queda en el navegador de cada visitante
+(tema, logros, preferencias). Si se suma algo que pida datos (por ejemplo, la venta de entradas),
+primero se actualiza esa página.
 
 El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md).
 
@@ -18,6 +21,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `editorial.html` | Editorial Laucha: Publicaciones, Habla Basura, Haz tu fanzine y Tipografías. |
 | `radio.html` | Warén FM: 66.6 EN VIVO, Frecuencia modulada, Videoteca (y Warén XM), Rotación semanal y La cabina. |
 | `tocata.html`, `artista.html` | Plantillas de ficha. La construcción las copia a `tocatas/BMT001/…` y `artistas/BMA001/…`. |
+| `privacidad.html` | Privacidad y uso de datos: qué se guarda, para qué y cuándo se borra. La abre el botón «Sin rastreo» del pie. |
 | `404.html` | Página de error. También reconoce enlaces viejos y códigos (BMT1, bma3) y manda a la ficha. |
 | `The_Bolsing_Of_Noisac.html`, `no_me_olvides.html` | Juego y página secreta. |
 | `colectivo.html`, `editorial-laucha.html`, `waren-fm.html`, `foro.html`, `artistas/index.html` | Redirecciones de direcciones antiguas, para que los enlaces viejos sigan funcionando. |

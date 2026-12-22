@@ -24,6 +24,7 @@ function iniciarEnVivo() {
     nodo("p", "", "La misma selección sonando para todos al mismo tiempo, de día y de noche. Y cada tanto, en directo desde las tocatas.")
   );
   caja.append(letrero, texto);
+  aBinario(texto);  // 12.2: el texto en 0 y 1, como todo lo que está «Próximamente»
   clausurar(caja);
 }
 

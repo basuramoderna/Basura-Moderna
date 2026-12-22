@@ -195,7 +195,8 @@
     ["Warén XM", "Radio", "radio#waren-xm"],
     ["Rotación semanal", "Radio", "radio#rotacion"],
     ["Videoteca", "Radio", "radio#videoteca-seccion"],
-    ["La cabina", "Radio", "radio#codec"]
+    ["La cabina", "Radio", "radio#codec"],
+    ["Privacidad y uso de datos", "Sitio", "privacidad"]
   ];
   // Cómo se dice en la calle → cómo está escrito en el sitio (o la parte del sitio).
   const ALIAS = [

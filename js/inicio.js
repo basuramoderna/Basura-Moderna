@@ -95,7 +95,6 @@ function mostrarCartelera(datos) {
   return futuras[0];
 }
 
-document.querySelectorAll(".galeria-inicio .carrusel-fotos").forEach(iniciarCarrusel);
 window.datosListos.then(datos => {
   const pintar = () => {
     const proxima = mostrarCartelera(datos);

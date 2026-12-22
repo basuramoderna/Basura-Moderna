@@ -45,40 +45,10 @@
       display: none;
     }
   }
-  .galeria-inicio {
-    position: relative;
-    margin-top: 1.1rem;
-    padding-bottom: .4rem;
-  }
-  .galeria-inicio .pista-fotos {
-    animation: none;
-  }
 
-  .galeria-inicio.en-pausa .pista-fotos {
-    animation-play-state: paused;
-  }
-  .galeria-inicio .grupo-fotos > img {
-    width: clamp(7rem, 16vw, 14.5rem);
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: cover;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .galeria-inicio .grupo-fotos[aria-hidden] {
-      display: none;
-    }
-  }
   /* Carrusel del inicio: solo el loop, sin barra de desplazamiento */
-  .galeria-inicio .carrusel-fotos {
-    overflow-x: auto;
-    overflow: hidden;
-    scrollbar-width: none;
-  }
 
   /* ---- Capa Y2K: herramientas ---- */
-  html.quieto .galeria-inicio .grupo-fotos[aria-hidden] {
-    display: none;
-  }
 
   /* ---- Capa punk: contenido ---- */
   /* --------------------------------------------------------------------------

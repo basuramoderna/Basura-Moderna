@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Privacidad (/privacidad): qué se guarda, para qué, cuándo se usa y cuándo se borra.
+   Lo primero es que se lea fácil: texto a buen tamaño y tablas en papel claro.
+   ========================================================================== */
+@layer sitio {
+  .ventana-privacidad .ventana-cuerpo {
+    padding: clamp(18px, 3vw, 36px);
+  }
+  .ventana-privacidad h2 {
+    margin: 2.2rem 0 .8rem;
+    color: var(--acido);
+    font: var(--cuerpo-sistema-x15)/1.15 var(--letra-sistema);
+  }
+  .ventana-privacidad p,
+  .ventana-privacidad li {
+    max-width: 75ch;
+    font-size: var(--cuerpo-base);
+    line-height: 1.6;
+  }
+  .privacidad-corta {
+    margin: 0;
+    padding: 14px 18px;
+    border: 2px solid var(--tinta-fotocopia);
+    background: var(--acido);
+    color: var(--tinta-fotocopia);
+    box-shadow: 5px 5px 0 var(--rojo);
+  }
+  .privacidad-corta strong {
+    font: var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
+  }
+  .privacidad-fecha {
+    color: var(--ceniza);
+    font: var(--cuerpo-mini)/1.4 var(--mono) !important;
+  }
+  .tabla-datos {
+    overflow-x: auto;
+    margin: 1rem 0;
+    box-shadow: 5px 5px 0 var(--rojo);
+  }
+  .tabla-datos table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--hueso);
+    color: var(--tinta-fotocopia);
+    font-size: var(--cuerpo-chico);
+    line-height: 1.45;
+  }
+  .tabla-datos :is(th, td) {
+    padding: 10px 12px;
+    border: 1px solid rgba(21, 20, 19, .35);
+    text-align: left;
+    vertical-align: top;
+  }
+  .tabla-datos thead th {
+    background: var(--tinta-fotocopia);
+    color: var(--hueso);
+    font: 700 var(--cuerpo-mini)/1.2 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .tabla-datos tbody th {
+    width: 26%;
+    font-weight: 700;
+  }
+  .tabla-datos a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+  }
+  .borrar-datos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 1.2rem 0 .4rem;
+  }
+  .borrar-datos .subdato {
+    margin: 0;
+  }
+  .lista-no {
+    padding-left: 1.2em;
+  }
+  .lista-no li::marker {
+    content: "✕  ";
+    color: var(--rojo);
+  }
+  /* En el celular cada fila es una ficha, con el nombre de cada columna al lado de su dato */
+  @media (max-width: 760px) {
+    .tabla-datos thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .tabla-datos :is(table, tbody, tr, th, td) {
+      display: block;
+      width: auto;
+    }
+    .tabla-datos tr {
+      border-bottom: 3px solid var(--tinta-fotocopia);
+    }
+    .tabla-datos tbody th {
+      width: auto;
+      background: rgba(21, 20, 19, .08);
+    }
+    .tabla-datos td::before {
+      content: attr(data-etiqueta);
+      display: block;
+      margin-bottom: 2px;
+      font: 700 var(--cuerpo-mini)/1.2 var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: .7;
+    }
+  }
+}
