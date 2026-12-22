@@ -846,7 +846,7 @@
     "ficha:2022-11-19-festival-no-somos-indies": [".figura-afiche", "right:-10px;bottom:22%;--giro:30deg"],
     "ficha:2023-04-14-festival-no-somos-indies-2": [".nota-archivo", "right:2px;bottom:2px;--giro:-12deg"],
     "ficha:2024-11-01-festival-rizoma": [".desc-evento", "right:0;top:0;--giro:20deg"],
-    "ficha:2026-09-05-festival-basura": [".columna-afiche", "left:-8px;top:10px;--giro:-35deg"],
+    "ficha:2026-09-05-festival-basura": [".figura-afiche", "left:-8px;top:10px;--giro:-35deg"],
     "ficha:2023-09-16-antifonda-basura-moderna": [".nota-archivo", "left:2px;bottom:2px;--giro:200deg"],
     "ficha:2025-04-12-antropofagia-en-valparaiso": [".figura-afiche", "left:-8px;top:-8px;--giro:-150deg"],
     "ficha:2026-08-01-phuyu-y-la-fantasma-en-valpo": [".boleto-tocata", "right:2px;bottom:-2px;--giro:95deg"]

@@ -112,18 +112,23 @@ async function montarManifiesto() {
   // foto k va después del papel floor((k + 1) · papeles / fotos): repartidas parejo
   const despues = new Map(fotos.map((f, k) => [Math.max(1, Math.floor((k + 1) * papeles.length / fotos.length)), f]));
   papeles.forEach((papel, i) => {
-    const p = nodo("p", "papel papel-" + (papel.papel || "hueso"));
+    // 12.7: cada papel es una celda de la grilla, en orden de lectura; las fotos van prendidas a la
+    // esquina de un papel en vez de cortar la fila.
+    const hoja = nodo("div", "papel papel-" + (papel.papel || "hueso"));
+    const p = nodo("p");
     // **así** queda subrayado en rojo
     String(papel.texto || "").split(/\*\*(.+?)\*\*/).forEach((trozo, j) => p.append(j % 2 ? nodo("mark", "", trozo) : trozo));
-    collage.append(p);
+    hoja.append(p);
+    collage.append(hoja);
     const foto = despues.get(i + 1);
     if (!foto) return;
+    hoja.classList.add("con-foto");
     const pie = nodo("span");
     const [antes, donde] = String(foto.pie || "").split(/, en |, /);
     pie.append(antes || "", donde ? ", en " : "", donde && foto.enlace ? enlace(donde, foto.enlace, "") : donde || "");
     const marco = nodo("figure", "collage-foto");
     marco.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar foto", pie, foto.mini));
-    collage.append(marco);
+    hoja.append(marco);
   });
 }
 montarManifiesto();

@@ -2,6 +2,15 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 12.7
+- **Ficha de tocata rehecha**: el afiche va en la cabecera, a la izquierda de los datos (sin el HUD de canal, bandas e imágenes). Debajo, «En el cartel» centrado, con todas las bandas del mismo tamaño, entre [[ ]] y de colores (ninguna en blanco). Más abajo, descripción y nota de archivo a la izquierda y el registro fotográfico a la derecha, en tres carruseles con fotos más grandes.
+- **Botones secundarios** (Volver al archivo, Tocata anterior/siguiente, Compartir, Calendario…) con la forma de los botones del menú del banner, según el estilo elegido.
+- Todos los logos de banner llevan el desfase del color del estilo por detrás, como el del inicio.
+- **Manifiesto** en grilla con orden de lectura claro (izquierda a derecha, arriba abajo); las fotos van prendidas a la esquina de algunos papeles.
+- **Adornos con sentido**: fuera los botones △○✕□ y las piezas sueltas en los márgenes. Ahora hay una etiqueta por sección, con datos reales: cuántas tocatas y qué años (archivo), cuántos locales (mapa), cuántos artistas, la próxima fecha (cartelera), el código de la próxima tocata (Ticketera), el disco del 66.6 y tu nivel y memory card con los logros que llevas.
+- Fondos de cada estilo más tenues. Fuera el sonido nuevo al pasar el mouse (vuelve la estática sola); los de clic se quedan.
+- Vista previa de mouses centrada; los mouses del juego elegido se cargan de antemano para que no aparezca el del sistema mientras bajan.
+
 ### Versión 12.6
 - **Capa PS2 más cargada**: piezas de cromo e interfaz de juego en los márgenes (botones △○✕□, barras HP/MP, código de barras, regla, tribal de cromo, mira, memory card, disco) y sobre las cintas de los titulares (PRESS START, LV., insignias de cromo); uno de cada dos tribales entre secciones sale en cromo con brillo.
 - Etiquetas «SEC.0X» siempre a la izquierda. El visor de cámara es más notorio (REC, contador, ISO, batería) y siempre queda bajo la barra que está pegada arriba.
