@@ -2,6 +2,14 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 12.3
+- Nueva página **Ticketera** (/ticketera), quinta sección del menú después de Radio: tocatas a la venta en boletos con los tonos de su afiche, compra de muestra (sin cobro, no envía ni guarda nada) con la entrada y su QR de muestra al lado, y «Cómo funciona». Si una tocata vende en otra boletería (campo `ventaEntradas`), el botón lo dice y lleva allá.
+- Primera tocata de 2027: **Periodo Estival Vol. 3** (9 de enero, Espacio Underground, Valparaíso), organiza Blum; colaboran Basura Moderna, Flotante Networks, Genérico Producciones, Wareba Records y JoyBoy Records. 17:00 h, con afiche, enlace de compra en Portaltickets y precios (Preventa 1 $5.000 agotada, Preventa 2 $6.000, general $8.000). Se fue la tocata simulada.
+- Campos nuevos de tocata en el panel: «Boletería externa» (`ventaEntradas`) y «Precios de entrada» (`tramos`: nombre, precio, agotada). La Ticketera muestra los precios y la compra de muestra deja elegir el tipo de entrada (las agotadas no).
+- Nuevas bandas Tchang!, Destruyendo Autos y Honey Pot!; Av. Matta también se encuentra como «Avenida Matta». Nueva sala Espacio Underground.
+- Inicio: la sección «Cartelera» ahora se llama «Próximos eventos» y se quitó el subtítulo repetido.
+- Rata Recorta: el recorte de la fuente ahora cubre «Escríbenos» y «TICKETERA».
+
 ### Versión 12.2
 
 - **Fuera «¿Qué es Laucha?»:** se borraron su código, sus estilos, el campo «sobre» del panel y de data/editorial.json y sus 6 imágenes de muestra (assets/editorial/).

@@ -177,7 +177,7 @@
   // navegador: no consulta ningún servicio.
   // ------------------------------------------------------------------
   const SUBTITULOS = [
-    ["Cartelera", "Inicio", "./#cartelera"],
+    ["Próximos eventos", "Inicio", "./#cartelera"],
     ["Qué es Basura Moderna", "Inicio", "./#que-es-bm"],
     ["Contáctanos", "Inicio", "./#contacto-titulo"],
     ["Logros", "Inicio", "./#logros"],
@@ -196,6 +196,8 @@
     ["Rotación semanal", "Radio", "radio#rotacion"],
     ["Videoteca", "Radio", "radio#videoteca-seccion"],
     ["La cabina", "Radio", "radio#codec"],
+    ["Ticketera", "Ticketera", "ticketera"],
+    ["Comprar entradas", "Ticketera", "ticketera#comprar"],
     ["Privacidad y uso de datos", "Sitio", "privacidad"]
   ];
   // Cómo se dice en la calle → cómo está escrito en el sitio (o la parte del sitio).

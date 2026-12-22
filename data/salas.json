@@ -288,6 +288,17 @@
       "sigla": "A1K",
       "descripcion": "Espacio cultural de San Miguel donde se hizo Basura Invisible junto a Sello Invisible.",
       "fotos": []
+    },
+    {
+      "nombre": "Espacio Underground",
+      "ciudad": "Valparaíso",
+      "direccion": "Av. Errázuriz 1024",
+      "lat": -33.041004,
+      "lng": -71.624405,
+      "verificada": true,
+      "sigla": "EU",
+      "descripcion": "",
+      "fotos": []
     }
   ]
 }

@@ -1,6 +1,5 @@
 // Cartelera de la portada: primero las próximas fechas, luego las más recientes en «Eventos pasados».
-// Fecha escrita a mano a partir de AAAA-MM-DD, para que también funcione con fechas
-// imposibles como la de la tocata simulada (31 de febrero).
+// Fecha escrita a mano a partir de AAAA-MM-DD.
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 function fechaBoleto(fecha, conAnio = true) {
   const [anio, mes, dia] = fecha.split("-");
@@ -27,12 +26,8 @@ function mostrarCartelera(datos) {
   const abierto = !!lista.querySelector("details[open]");
   lista.replaceChildren();
 
+  // 12.3: la sección ya se llama «Próximos eventos», así que el subtítulo interno se fue
   const proximos = nodo("section", "eventos-proximos");
-  const tituloProximos = nodo("h3", "corte-cartelera");
-  const estrella = nodo("span", "estrella");
-  estrella.setAttribute("aria-hidden", "true");
-  tituloProximos.append(estrella, "Próximos eventos");
-  proximos.append(tituloProximos);
   const pasados = nodo("details", "eventos-pasados");
   pasados.open = abierto;
   pasados.append(nodo("summary", "corte-cartelera", "Eventos pasados"));
@@ -78,7 +73,8 @@ function mostrarCartelera(datos) {
         fila.classList.add("ticket-clic");
         fila.addEventListener("click", e => { if (!e.target.closest("a, button")) boton.click(); });
       } else {
-        const espera = nodo("span", "boton rojo deshabilitado", "Entradas por anunciar");
+        // Venta en otra boletería sin enlace todavía (12.3): se dice dónde, en vez de «por anunciar»
+        const espera = nodo("span", "boton rojo deshabilitado", evento.ventaEntradas ? "Entradas vía " + evento.ventaEntradas : "Entradas por anunciar");
         espera.setAttribute("aria-disabled", "true");
         acciones.append(espera);
       }
