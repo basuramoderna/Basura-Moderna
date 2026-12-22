@@ -6,11 +6,11 @@ Todos tienen los 8 cursores: normal, enlace, texto, espera, prohibido, lupa +, l
 
   basura   Rolinga             guante que apunta con nudillos suaves, mano rockera en los enlaces
   fosforo  Computín            monitor de fósforo verde: flecha de alambre, corchetes de selección, giro
-  plata    Polnareff           cromo de PS2: flecha facetada, destello de cuatro puntas, CD de espera
+  plata    Polnareff           cromo de PS2: flecha facetada, CD en los enlaces, destello de cuatro puntas de espera
   plaga    Plaga               la rata: flecha con cola, su cara en los enlaces, queso de espera
   tinta    Amador              flash de tatuaje: daga, corazón, calavera, aguja (antes «Tinta y aguja»)
-  rosita   Rosita              vaporwave floral (11.1): flecha rosa pálido a celeste, una flor en los enlaces,
-                               un sol de atardecer rayado de espera (reemplaza a «Horario de oficina»)
+  rosita   Rosita              vaporwave floral (11.1): flecha rosa pálido a celeste, un sol de atardecer
+                               rayado en los enlaces, una flor de espera (reemplaza a «Horario de oficina»)
 
 Todos siguen la línea de los cursores de Windows 2000: pixel art sin suavizar, contorno oscuro de
 1 pixel, flecha de unos 25 a 29 pixeles de alto y el resto de 20 a 28 (revisado en la 11.1).
@@ -646,7 +646,7 @@ JUEGOS = {
     },
     "plata": {
         "nombre": "Polnareff",
-        "dibujos": {"flecha": plata_flecha(), "mano": destello(), "texto": ibeam(), "espera": disco(),
+        "dibujos": {"flecha": plata_flecha(), "mano": disco(), "texto": ibeam(), "espera": destello(),  # 12.8: intercambiados
                     "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
                     "mira": mira("o", "w", 4), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},
         "colores": {"X": "#0b0b0b", "o": "#d7deec", "d": "#6f7c99", "w": "#ffffff", "e": "#ffd6f5", "f": "#cfeeff",
@@ -675,7 +675,7 @@ JUEGOS = {
     },
     "rosita": {
         "nombre": "Rosita",
-        "dibujos": {"flecha": rosita_flecha(), "mano": flor(), "texto": ibeam(), "espera": sol_rayado(),
+        "dibujos": {"flecha": rosita_flecha(), "mano": sol_rayado(), "texto": ibeam(), "espera": flor(),  # 12.8: intercambiados
                     "prohibido": prohibido("p"), "lupa-mas": lupa("+", "b", "g", "p"), "lupa-menos": lupa("-", "b", "g", "p"),
                     "mira": mira("p", "b", 4), "mapa": alfiler("p", "b"), "arrastrar": cruz_mover("b")},
         "colores": {"X": "#2b1a3d", "o": "#ffd3e4", "p": "#ffb7d2", "l": "#e2c4f2", "b": "#9fdcff", "w": "#ffe4ef",

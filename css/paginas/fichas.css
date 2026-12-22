@@ -768,9 +768,13 @@
       linear-gradient(90deg, rgba(10, 10, 10, .93) 0%, rgba(10, 10, 10, .62) 58%, color-mix(in srgb, var(--acento) 30%, rgba(10, 10, 10, .2))),
       url("../../assets/decoracion/fotocopia-oscura.webp") center / 320px;
   }
+  /* 12.8: la palabra más larga no puede pasarse del ancho de la columna (cqi = ancho del contenedor) */
+  .hero-tocata .hero-artista-texto {
+    container-type: inline-size;
+  }
   .titulo-tocata {
     max-width: 18ch;
-    font-size: clamp(2rem, 5.2vw, 4.2rem);
+    font-size: min(clamp(2rem, 5.2vw, 4.2rem), calc(100cqi / (var(--largo, 8) * .82)));
   }
   /* Las letras rojas y ácidas del recorte toman los tonos del afiche */
   .titulo-tocata .r3 {
@@ -886,19 +890,45 @@
   .talon-codigo {
     font-size: 1.5em;
   }
-  /* 12.7: cabecera con el afiche a la izquierda y los datos a la derecha */
+  /* 12.7: cabecera con el afiche a la izquierda y los datos a la derecha (12.8: afiche más grande) */
   .hero-tocata {
-    grid-template-columns: minmax(200px, 360px) minmax(0, 1fr);
+    grid-template-columns: minmax(240px, 460px) minmax(0, 1fr);
     align-items: center;
     gap: clamp(22px, 4vw, 48px);
   }
   .hero-tocata .figura-afiche {
     margin: 0;
   }
-  .hero-tocata .acciones-ficha {
-    position: absolute;
-    top: clamp(70px, 9vw, 96px);
-    right: clamp(16px, 3vw, 34px);
+  .figura-afiche .ver-afiche-completo {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .mazo-afiches.con-cartas .afiche-completo {
+    padding: 0;
+    border: 0;
+    cursor: var(--cursor-mano);
+  }
+  /* Arriba de la ficha: volver (más grande) a la izquierda y compartir a la derecha */
+  .barra-ficha {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .barra-ficha .volver-archivo.boton {
+    min-height: 50px;
+    margin: 0;
+    padding: 0 22px;
+    font-size: 1.15rem;
+  }
+  .barra-ficha .acciones-ficha {
+    display: flex;
+    gap: 10px;
+    margin: 0;
   }
   /* «En el cartel», centrado a todo el ancho */
   .cartel-ficha .seccion-tocata {
@@ -906,20 +936,57 @@
     justify-items: center;
     text-align: center;
   }
-  /* Abajo: descripción y nota a la izquierda; las fotos, en tres carruseles, a la derecha */
   .ficha-tocata-112 .detalle-evento {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(28px, 4.5vw, 64px);
-    align-items: start;
+    display: block;
   }
+  /* Debajo del cartel: la descripción y la nota lado a lado, juntas hacia el centro (12.8) */
+  .ficha-tocata-112 .detalle-evento .desc-evento {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+  }
+  .ficha-tocata-112 .desc-evento > .seccion-tocata:first-child {
+    justify-self: end;
+    text-align: right;
+  }
+  .ficha-tocata-112 .desc-evento > .seccion-tocata:first-child .titulo-cinta {
+    margin-left: auto;
+  }
+  .ficha-tocata-112 .desc-evento > .seccion-tocata:last-child:not(:first-child) {
+    justify-self: start;
+  }
+  /* El registro, a todo el ancho y en una fila; cada foto se ve entera, sin franjas grises */
   .registro-tocata {
     display: grid;
-    gap: 14px;
+    gap: 16px;
     min-width: 0;
   }
+  .registro-tocata .grupo-fotos {
+    align-items: center;
+  }
   .registro-tocata .grupo-fotos .ampliar {
-    width: clamp(130px, 13vw, 200px);
+    width: clamp(150px, 17vw, 240px);
+    height: auto;
+    aspect-ratio: auto;
+    padding: 0;
+    background: none;
+  }
+  .registro-tocata .grupo-fotos img {
+    height: auto;
+    object-fit: contain;
+  }
+  .registro-vacio {
+    display: block;
+  }
+  .mandar-registro.boton {
+    justify-self: center;
+    text-align: center;
+  }
+  /* Tocata aleatoria: al pasar el mouse, nieve de tele (12.8) */
+  .navegar-tocatas .canal-azar:is(:hover, :focus-visible) {
+    background: url("../../assets/decoracion/fotocopia-oscura.webp") center / 220px, repeating-linear-gradient(0deg, #ddd 0 1px, #222 1px 2px);
+    color: #fff;
+    text-shadow: 2px 2px 0 #000, -1px 0 var(--cian), 1px 0 var(--magenta);
+    animation: tele-nieve .12s steps(2) infinite;
   }
   .ficha-tocata-112 .figura-afiche .mazo-afiches {
     filter: drop-shadow(8px 8px 0 var(--acento));
@@ -1017,15 +1084,28 @@
     .hero-tocata .acciones-ficha {
       position: static;
     }
-    .titulo-tocata {
+    /* la palabra más larga decide el tamaño, para que ninguna se salga (12.8: también artistas) */
+    :is(.titulo-tocata, .nombre-artista) {
       font-size: min(clamp(2rem, 10vw, 2.8rem), calc((100vw - 96px) / (var(--largo, 8) * .82)));
     }
     .ficha-tocata-112 .detalle-evento {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
     }
-    .ficha-tocata-112 .desc-evento {
+    .ficha-tocata-112 .desc-evento,
+    .ficha-tocata-112 .detalle-evento .desc-evento {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ficha-tocata-112 .desc-evento > .seccion-tocata:first-child {
+      justify-self: stretch;
+      text-align: left;
+    }
+    .ficha-tocata-112 .desc-evento > .seccion-tocata:first-child .titulo-cinta {
+      margin-left: 0;
+    }
+    .barra-ficha .volver-archivo.boton {
+      font-size: 1rem;
     }
     .ficha-tocata-112 .desc-evento h2 {
       margin-top: 0;

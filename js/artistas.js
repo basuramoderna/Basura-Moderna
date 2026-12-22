@@ -254,6 +254,7 @@ function iniciarFichaArtista(artistas) {
   if (musical) etiquetas.append(nodo("span", "etiqueta-artista", "Artista musical"));
   if (visual) etiquetas.append(nodo("span", "etiqueta-artista visual", "Artista visual"));
   const nombre = nodo("h1", "nombre-artista", artista.nombre);
+  nombre.style.setProperty("--largo", Math.max(...artista.nombre.split(/\s+/).map(p => [...p].length)));
   const codigo = codigoFicha("artistas", artista.id);
   if (codigo) texto.append(nodo("p", "codigo-ficha", codigo));
   texto.append(etiquetas, nombre);

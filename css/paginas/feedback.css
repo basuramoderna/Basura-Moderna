@@ -18,6 +18,7 @@
     gap: 16px;
   }
   .form-feedback > label,
+  .registro-tocata-elegida > label,
   .feedback-tipo legend {
     display: grid;
     gap: 6px;
@@ -29,7 +30,7 @@
     font-weight: 400;
     text-transform: none;
   }
-  .form-feedback :is(input[type="text"], input[type="email"], textarea) {
+  .form-feedback :is(input[type="text"], input[type="email"], input[type="url"], textarea) {
     min-height: 46px;
     padding: 8px 10px;
     border: 2px solid #050505;
@@ -119,5 +120,46 @@
     margin: 0;
     color: var(--acido);
     font: var(--cuerpo-chico)/1.4 var(--letra-pixel);
+  }
+}
+
+/* Manda tu registro (/registro, 12.8): usa el mismo formulario que feedback */
+@layer sitio {
+  .registro-tocata-elegida {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 120px;
+    gap: 16px;
+    align-items: start;
+  }
+  .registro-tocata-elegida select {
+    min-height: 46px;
+    padding: 6px 10px;
+    border: 2px solid #050505;
+    background: var(--hueso);
+    color: #050505;
+    font: var(--cuerpo-texto)/1.2 var(--letra-texto);
+  }
+  .registro-afiche {
+    margin: 0;
+    transform: rotate(2deg);
+    box-shadow: 4px 4px 0 var(--rojo);
+  }
+  .registro-afiche img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .registro-terminos ul {
+    margin: 6px 0 0;
+    padding-left: 1.2em;
+  }
+  .registro-terminos li + li {
+    margin-top: 4px;
+  }
+  .registro-terminos p {
+    margin: 0;
+  }
+  @media (max-width: 520px) {
+    .registro-tocata-elegida { grid-template-columns: minmax(0, 1fr) 90px; }
   }
 }

@@ -1,7 +1,7 @@
 // node --test herramientas/worker-feedback/worker.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { armarCorreo } from "./worker.js";
+import { armarCorreo, armarRegistro } from "./worker.js";
 
 const formulario = campos => {
   const d = new FormData();
@@ -27,4 +27,18 @@ test("rechaza lo que no corresponde", async () => {
   assert.ok((await armarCorreo(formulario({ titulo: "t", descripcion: "d", pantallazos: new File(["x"], "a.svg", { type: "image/svg+xml" }) }), {})).error);
   assert.ok((await armarCorreo(formulario({ titulo: "t", descripcion: "d", pantallazos: png("g.png", 5 * 1024 * 1024 + 1) }), {})).error);
   assert.ok((await armarCorreo(formulario({ titulo: "t", descripcion: "d", sitio_web: "spam" }), {})).robot);
+});
+
+test("registro: pide tocata, nombre, condiciones y .zip o enlace", () => {
+  const base = { tocata: "2026-12-05-hasta-nunca-flores", nombre: "Paula Peña", acepto: "on" };
+  const zip = new File([new Uint8Array(10)], "fotos.zip", { type: "application/zip" });
+  const ok = armarRegistro(formulario({ ...base, alias: "Malito", fotos: zip }), {}, new Date("2026-12-22T12:00:00Z"));
+  assert.equal(ok.clave, "2026-12-05-hasta-nunca-flores/2026-12-22T12-00-00-000Z-paula-pena.zip");
+  assert.match(ok.correo.html, /alias: Malito/);
+  assert.ok(armarRegistro(formulario({ ...base, enlace: "https://drive.google.com/x" }), {}).correo);
+  assert.ok(armarRegistro(formulario(base), {}).error);  // sin zip ni enlace
+  assert.ok(armarRegistro(formulario({ ...base, acepto: "" , enlace: "https://x.cl" }), {}).error);
+  assert.ok(armarRegistro(formulario({ ...base, tocata: "../x", enlace: "https://x.cl" }), {}).error);
+  assert.ok(armarRegistro(formulario({ ...base, enlace: "javascript:alert(1)" }), {}).error);
+  assert.ok(armarRegistro(formulario({ ...base, fotos: new File(["x"], "a.rar") }), {}).error);
 });

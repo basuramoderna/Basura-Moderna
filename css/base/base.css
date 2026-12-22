@@ -230,9 +230,17 @@
     font: 17px/1.55 var(--letra-texto);
     -webkit-font-smoothing: antialiased;
     position: relative;
-    /* --fondo-paleta (12.5): una trama sutil propia de cada estilo, sobre el polvo (ver temas.css) */
-    background: var(--fondo-paleta, none), url("../../assets/decoracion/polvo-oscuro.png") repeat fixed, var(--negro);
-    background-attachment: fixed;
+  }
+  /* El fondo va en una capa fija propia (12.8), detrás de todo (el color de base lo pone «html»). Con «background-attachment: fixed» el navegador
+     repintaba la página entera en cada paso del scroll (y con ella las medallas, los filtros y las
+     fotos): eso era el lag. --fondo-paleta: la trama de cada estilo (ver temas.css). */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--fondo-paleta, none), url("../../assets/decoracion/polvo-oscuro.png") repeat, var(--negro);
   }
 
   /* ---- Pantallas angostas ---- */
@@ -246,7 +254,6 @@
     }
     body {
       padding-bottom: calc(60px + env(safe-area-inset-bottom));
-      background-attachment: scroll;
     }
   }
 }
