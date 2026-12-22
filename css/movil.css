@@ -36,10 +36,7 @@
     }
 
     /* Ventanas: el texto no pegado al borde */
-    .ventana-cuerpo > .manifiesto-texto,
-    .manifiesto-texto {
-      padding: 1.3rem 1.25rem 1.4rem;
-    }
+
     .ventana-filtros .filtros {
       gap: 16px;
       padding: 18px 16px;
@@ -51,9 +48,7 @@
     .muro {
       gap: 22px 14px;
     }
-    .contacto-enlaces {
-      gap: 14px;
-    }
+
     .lista-logros {
       gap: 14px 6px;
     }
