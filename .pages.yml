@@ -492,39 +492,11 @@ content:
           - name: tipo
             label: Tipo (por ejemplo «Programa 01»)
             type: string
-          - name: descripcion
-            label: Descripción
-            type: text
           - name: audio
             label: Demo en MP3 (corta, se escucha en la página)
             type: file
             options:
               media: audio
-          - name: descarga
-            label: Enlace para descargar el programa completo (opcional)
-            description: Súbelo a MediaFire o similar y pega aquí el enlace. Guarden siempre una copia propia.
-            type: string
-            pattern:
-              regex: '^$|^https?://.+'
-              message: El enlace debe empezar con https://
-          - name: cortes
-            label: Cortes del programa (opcional)
-            description: Las partes del programa. Se pueden apretar para saltar a cada una.
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{fields.segundo} s · {fields.titulo}"
-            fields:
-              - name: segundo
-                label: Segundo en que empieza (por ejemplo 90 para el minuto 1:30; se puede con decimales, 2.15)
-                type: string
-                pattern:
-                  regex: '^\d+([.,]\d+)?$'
-                  message: Escribe solo el número de segundos (por ejemplo 90 o 2.15).
-              - name: titulo
-                label: Título del corte
-                type: string
       - name: transmisiones
         label: Transmisiones oficiales (programas para descargar)
         description: Programas completos para descargar gratis desde otro sitio (MediaFire u otro). Si la lista está vacía, la caja avisa que todavía no hay.

@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Decoración: estrellas, cintas policiales de «PRÓXIMAMENTE», cajita de frases del banner y adornos de los costados.
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
@@ -8,75 +11,7 @@
     background: var(--rojo);
     clip-path: polygon(50% 0,60% 33%,85% 14%,69% 41%,100% 48%,69% 58%,87% 88%,59% 70%,50% 100%,39% 69%,13% 87%,30% 59%,0 50%,31% 40%,13% 12%,40% 32%);
   }
-  .laterales {
-    position: fixed;
-    top: 56%;
-    left: 0;
-    right: 0;
-    z-index: 8;
-    pointer-events: none;
-  }
-  .laterales a {
-    pointer-events: auto;
-    position: absolute;
-    width: 42px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    color: #d8d3ca;
-    text-decoration: none;
-    font: 700 .72rem/1 var(--mono);
-    text-transform: uppercase;
-  }
-  .laterales a:hover,
-  .laterales a:focus-visible {
-    color: var(--rojo);
-  }
-  .laterales b {
-    font: 900 1.7rem/1 Arial,sans-serif;
-  }
-  .laterales a span {
-    writing-mode: vertical-rl;
-  }
-  .laterales .anterior {
-    left: 0;
-  }
-  .laterales .anterior span {
-    transform: rotate(180deg);
-  }
-  .laterales .siguiente {
-    right: 0;
-  }
-  @media (max-width: 1000px) {
-    .laterales {
-      position: static;
-      display: flex;
-      margin: 0 var(--margen) 18px;
-    }
-    .laterales a {
-      position: static;
-      flex-direction: row;
-      width: auto;
-      min-height: 38px;
-      gap: 8px;
-    }
-    .laterales a span {
-      writing-mode: horizontal-tb;
-    }
-    .laterales .anterior span {
-      transform: none;
-    }
-    .laterales .siguiente {
-      margin-left: auto;
-      flex-direction: row-reverse;
-    }
-  }
-  @media (min-width: 1001px) {
-    .laterales {
-      top:max(52vh,var(--borde-nav,0px));
-    }
-  }
+
   /* Estrellas repartidas */
   .capa-estrellas {
     position: absolute;

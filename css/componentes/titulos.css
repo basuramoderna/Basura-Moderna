@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Títulos: secciones, titulares con cinta, letras recortadas (recortar) y títulos en cinta adhesiva.
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
@@ -35,9 +38,7 @@
     color: #e2dfda;
     font-size: clamp(1rem,1.28vw,1.13rem);
   }
-  .seccion.labor {
-    padding-top: 35px;
-  }
+
   @media (max-width: 760px) {
     .titular {
       gap: 16px;
@@ -72,11 +73,7 @@
   /* --------------------------------------------------------------------------
      Secciones en obra (Editorial Laucha y Habla Basura)
      -------------------------------------------------------------------------- */
-  .en-obra .cinta-obra {
-    height: 40px;
-    background: url("../../assets/decoracion/en-obra.gif") repeat-x left center / auto 40px;
-    border-block: 2px solid var(--tinta-fotocopia);
-  }
+
   .obra-contenido {
     display: flex;
     align-items: center;
@@ -84,12 +81,7 @@
     padding: clamp(1.25rem, 4vw, 3rem);
   }
   /* Las piezas pixeladas no se suavizan al escalar */
-  .obra-gif {
-    image-rendering: pixelated;
-    width: clamp(96px, 14vw, 150px);
-    height: auto;
-    flex: none;
-  }
+
   .obra-contenido h2 {
     font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
     color: var(--amarillo);
@@ -112,12 +104,7 @@
     .titular h2 {
       animation: none;
     }
-    .obra-gif {
-      display: none;
-    }
-    .en-obra .cinta-obra {
-      background: repeating-linear-gradient(-55deg, var(--amarillo) 0 14px, var(--tinta-fotocopia) 14px 28px);
-    }
+
   }
 
   /* ---- Capa punk: contenido ---- */
@@ -246,41 +233,7 @@
   }
   /* Bajada: texto breve bajo un título de sección, como un recorte de fotocopia pegado con cinta.
      (Regla 8.1: solo las introducciones de los banners van en ventana .TXT; el resto es bajada.) */
-  .bajada-seccion {
-    position: relative;
-    max-width: 62ch;
-    margin: -4px auto 28px;
-    padding: .85rem 1.15rem;
-    border: 1px solid #2c2c2a;
-    background: linear-gradient(rgba(241, 240, 233, .9), rgba(241, 240, 233, .9)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
-    color: var(--tinta-fotocopia);
-    font: 700 var(--cuerpo-base)/1.5 var(--letra-texto);
-    text-align: left;
-    box-shadow: 4px 4px 0 var(--tinta-fotocopia);
-    transform: rotate(-.4deg);
-  }
-  .bajada-seccion::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: -9px;
-    width: 74px;
-    height: 16px;
-    transform: translateX(-50%) rotate(2deg);
-    background: rgba(255, 225, 74, .72);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
-  }
-  .bajada-seccion .corchetes {
-    padding: 0 .25em;
-    background: var(--tinta-fotocopia);
-  }
-  .rotulo-artista {
-    font: var(--cuerpo-mini) var(--mono);
-    color: var(--acido);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    margin: 0 0 .4rem;
-  }
+
   .rotulo-creditos {
     display: inline-block;
     margin-right: .5em;
@@ -293,8 +246,7 @@
     transform: rotate(-3deg);
   }
   /* Texto que hay que leer: nunca bajo 13 px */
-  .rotulo-creditos,
-  .rotulo-artista {
+  .rotulo-creditos {
     font-size: .8125rem !important;
   }
   /* Con la barra de anclas visible, los saltos dejan espacio para las dos barras */

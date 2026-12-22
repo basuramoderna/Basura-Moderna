@@ -1,21 +1,10 @@
+/* ==========================================================================
+   Cartelera: boletos de próximas fechas y eventos recientes en el inicio y en el archivo.
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
-  .boleto-nav {
-    font: 700 var(--cuerpo-chico)/1.25 var(--mono);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    text-decoration: none;
-    color: var(--hueso);
-    border: 1px solid #77756f;
-    padding: 10px 15px;
-  }
-  .boleto-nav:hover {
-    background: var(--hueso);
-    color: #131313;
-  }
+
   .icono-boleto {
     display: inline-block;
     position: relative;
@@ -110,15 +99,7 @@
     }
   }
   @media (max-width: 760px) {
-    .boleto-nav {
-      margin-left: auto;
-      padding: 8px 10px;
-      font-size: .79rem;
-    }
-    .boleto-nav .icono-boleto {
-      width: 18px;
-      height: 12px;
-    }
+
     .ticket {
       grid-template-columns: 80px minmax(0,1fr);
     }
@@ -158,12 +139,7 @@
       font-size: .8rem;
     }
   }
-  @media (max-width: 365px) {
-    .boleto-nav {
-      gap: 7px;
-      padding: 7px 8px;
-    }
-  }
+
   /* Cartelera de cinco fechas. Las miniaturas conservan el encuadre completo. */
   .ticket {
     grid-template-columns: clamp(78px,8vw,119px) clamp(80px,8.5vw,118px) minmax(0,1fr) auto;

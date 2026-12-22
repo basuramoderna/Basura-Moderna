@@ -1,7 +1,10 @@
+/* ==========================================================================
+   Banners: la portada del inicio y los encabezados de Tocatas, Editorial y Radio (logo, arte, destellos).
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
-  h1>span:not(.editorial-nombre) {
+  h1>span {
     color: var(--rojo);
   }
   /* Portada y collage de Warén */
@@ -14,29 +17,7 @@
   .portada-texto .rotulo {
     color: #e4dfd7;
   }
-  .titulo-logo {
-    position: relative;
-    width: min(100%,665px);
-    margin: 20px 0 21px;
-    transform: rotate(-2deg);
-    filter: drop-shadow(3px 3px 0 #c12224);
-  }
-  .titulo-logo img {
-    width: 100%;
-    height: auto;
-  }
-  .portada-acciones {
-    margin-top: 23px;
-  }
-  .arte-portada {
-    position: relative;
-    width: 100%;
-    align-self: stretch;
-    min-height: 282px;
-    display: block;
-    text-decoration: none;
-    isolation: isolate;
-  }
+
   .polvo {
     position: absolute;
     inset: -15% -16% -14% -9%;
@@ -55,9 +36,7 @@
     background: var(--rojo);
     clip-path: polygon(3% 30%,29% 35%,18% 15%,39% 29%,39% 2%,48% 23%,54% 1%,59% 22%,78% 1%,72% 26%,97% 12%,80% 35%,100% 35%,82% 46%,96% 56%,75% 57%,94% 77%,69% 67%,77% 96%,60% 75%,57% 100%,47% 78%,36% 99%,36% 74%,13% 91%,26% 67%,0 76%,19% 55%,0 55%,23% 45%);
   }
-  .explosion::after,
-  .arte-laucha::after,
-  .arte-colectivo::after {
+  .explosion::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -117,9 +96,7 @@
     filter: drop-shadow(1px 0 0 #0b0a09) drop-shadow(-2px -2px 0 #13110f) drop-shadow(4px 5px 0 #111);
     transition: transform .22s ease;
   }
-  .arte-portada:hover .rata-grabado {
-    transform: rotate(-8deg) translateY(-3px);
-  }
+
   .destello {
     position: absolute;
     display: block;
@@ -133,12 +110,7 @@
     left: 8%;
     transform: rotate(13deg);
   }
-  .sol-dos {
-    width: 7%;
-    right: 3%;
-    top: 13%;
-    background: var(--rojo);
-  }
+
   .sol-tres {
     width: 6%;
     left: 5%;
@@ -151,14 +123,7 @@
     background: linear-gradient(#b8b2a8,#b8b2a8) center/1px 100% no-repeat,linear-gradient(#b8b2a8,#b8b2a8) center/100% 1px no-repeat;
     opacity: .8;
   }
-  .reg-a {
-    top: 5%;
-    left: 0;
-  }
-  .reg-b {
-    bottom: 7%;
-    right: 0;
-  }
+
   .cinta-radio {
     position: absolute;
     bottom: 9%;
@@ -176,9 +141,7 @@
     text-transform: uppercase;
     border: 1px solid #272623;
   }
-  .arte-portada:hover .cinta-radio {
-    background: white;
-  }
+
   .icono-ondas {
     display: inline-block;
     width: 17px;
@@ -186,58 +149,7 @@
     background: repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px);
     clip-path: polygon(0 35%,20% 35%,20% 10%,40% 10%,40% 0,60% 0,60% 25%,80% 25%,80% 38%,100% 38%,100% 69%,80% 69%,80% 85%,60% 85%,60% 100%,40% 100%,40% 90%,20% 90%,20% 68%,0 68%);
   }
-  .arte-colectivo {
-    background: repeating-linear-gradient(-17deg,#454140 0 3px,#989790 3px 4px,#282727 5px 7px);
-  }
-  .trama-card {
-    position: absolute;
-    inset: 0;
-    background: url("../../assets/trama.webp");
-    mix-blend-mode: hard-light;
-    opacity: .38;
-  }
-  .arte-colectivo img {
-    position: absolute;
-    height: 125%;
-    width: auto;
-    max-width: none;
-    box-shadow: 2px 1px 4px #141414;
-  }
-  .papel-uno {
-    left: 9%;
-    top: 7%;
-    transform: rotate(-16deg);
-  }
-  .papel-dos {
-    left: 38%;
-    top: -14%;
-    transform: rotate(-5deg);
-  }
-  .papel-tres {
-    left: 70%;
-    top: 10%;
-    transform: rotate(12deg);
-  }
-  .arte-waren {
-    background: radial-gradient(ellipse at 45% 55%,#fe4b37,#e52926 65%,#ab1619);
-    display: grid;
-    place-items: center;
-  }
-  .rejilla-radio {
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(0deg,transparent 0 3px,#2f040626 3px 4px),radial-gradient(#420507 1px,transparent 1.15px);
-    background-size: auto,5px 5px;
-    mask-image: linear-gradient(90deg,#0009,transparent 50%,#0007);
-  }
-  .arte-waren img {
-    position: relative;
-    width: 65%;
-    height: 60%;
-    object-fit: contain;
-    transform: rotate(-7deg);
-    filter: drop-shadow(3px 3px 0 #221510);
-  }
+
   .onda {
     position: absolute;
     width: 112%;
@@ -247,31 +159,7 @@
     background: repeating-linear-gradient(90deg,#671210 0 2px,transparent 2px 5px);
     clip-path: polygon(0 49%,7% 44%,10% 13%,13% 70%,18% 27%,22% 57%,25% 38%,29% 50%,35% 12%,38% 67%,43% 31%,48% 52%,54% 20%,58% 45%,65% 15%,68% 64%,73% 32%,77% 53%,81% 22%,87% 55%,91% 16%,95% 58%,100% 42%,100% 63%,95% 69%,91% 89%,87% 62%,81% 75%,77% 64%,73% 83%,68% 73%,65% 84%,58% 62%,54% 80%,48% 67%,43% 85%,38% 78%,35% 88%,29% 63%,25% 73%,22% 69%,18% 80%,13% 80%,10% 93%,7% 62%,0 60%);
   }
-  .dial-marcas {
-    position: absolute;
-    bottom: 8%;
-    left: 5%;
-    right: 5%;
-    height: 7px;
-    border-bottom: 1px solid #40130e;
-    background: repeating-linear-gradient(90deg,#491510 0 1px,transparent 1px 9px);
-  }
-  .arte-laucha {
-    background: #bcbab1;
-  }
-  .pliego-lateral {
-    position: absolute;
-    inset: -50% 43% -40% -30%;
-    transform: rotate(21deg);
-    border-right: 7px double #ece9df;
-    background: repeating-linear-gradient(27deg,transparent 0 4px,#77756e 4px 5px),#292725;
-  }
-  .sol-papel {
-    width: 14%;
-    right: 4%;
-    top: 15%;
-    background: #171614;
-  }
+
   /* Presentación de cada proyecto */
   .cab-seccion {
     overflow: hidden;
@@ -296,34 +184,7 @@
     width: min(96%,410px);
     height: auto;
   }
-  .radio-cab {
-    background: radial-gradient(ellipse at 79% 50%,#612023,transparent 53%),#191819;
-  }
-  .grabado-radio,
-  .sello-laucha {
-    position: relative;
-    height: clamp(215px,23vw,330px);
-    min-width: 0;
-    display: grid;
-    place-items: center;
-    isolation: isolate;
-  }
-  .grabado-radio::before {
-    content: "";
-    position: absolute;
-    inset: -3% 13%;
-    z-index: -1;
-    background: repeating-linear-gradient(0deg,#fc352b 0 3px,#e82b22 3px 4px);
-    transform: rotate(-8deg);
-    clip-path: polygon(4% 0,100% 3%,95% 100%,0 90%);
-  }
-  .grabado-radio img {
-    height: 110%;
-    width: 100%;
-    object-fit: contain;
-    transform: rotate(-10deg);
-    filter: drop-shadow(2px 1px 0 white);
-  }
+
   .radio-frente {
     padding: clamp(18px,3vw,40px);
     background: linear-gradient(95deg,#272727,#141414 65%,#1d1d1c);
@@ -345,66 +206,15 @@
     display: none;
   }
   /* Editorial Laucha y lector de fanzines */
-  .editorial-cab {
-    background: radial-gradient(ellipse at 80% 65%,#625d53,transparent 47%),#1a1919;
-  }
-  .editorial-nombre {
-    font: 700 var(--cuerpo-texto)/1 var(--mono);
-    text-transform: uppercase;
-    letter-spacing: .25em;
-    display: block;
-    margin: 0 0 12px 2px;
-  }
-  .editorial-cab .titulo-marca img {
-    width: min(90%,365px);
-  }
-  .sello-laucha::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 2% 9%;
-    background: repeating-linear-gradient(-12deg,#cecbc2 0 3px,#afaea8 3px 4px);
-    transform: rotate(7deg);
-    box-shadow: 8px 8px #4c4942;
-  }
-  .sello-laucha img {
-    width: 72%;
-    height: 92%;
-    object-fit: contain;
-    transform: rotate(-9deg);
-  }
+
   @media (min-width: 1550px) {
-    .portada-interior {
-      min-height: 515px;
-    }
+
     .portada-texto {
       max-width: 680px;
     }
   }
   @media (max-width: 760px) {
-    .portada-interior {
-      grid-template-columns: 1.07fr .93fr;
-      gap: 0;
-      min-height: 336px;
-      padding-block: 28px;
-    }
-    .titulo-logo {
-      margin: 16px 0;
-    }
-    .portada-acciones {
-      gap: 16px;
-      margin-top: 17px;
-    }
-    .portada-acciones .boton {
-      min-height: 43px;
-      padding: 10px 12px;
-    }
-    .portada-acciones .enlace-linea {
-      font-size: .8rem;
-    }
-    .arte-portada {
-      min-height: 210px;
-    }
+
     .cinta-radio {
       font-size: .72rem;
       padding: 5px 8px;
@@ -416,25 +226,14 @@
     .cab-seccion p:not(.rotulo) {
       font-size: var(--cuerpo-base);
     }
-    .grabado-radio,
-    .sello-laucha {
-      height: 190px;
-    }
+
   }
   @media (max-width: 520px) {
-    .titulo-logo {
-      max-width: 470px;
-      margin: 16px 0 13px;
-    }
+
     .portada-texto .rotulo {
       font-size: .72rem;
     }
-    .arte-portada {
-      width: min(100%,410px);
-      min-height: 0;
-      height: clamp(186px,52vw,252px);
-      margin: 7px auto 0;
-    }
+
     .cinta-radio {
       bottom: 5%;
       right: 3%;
@@ -447,56 +246,13 @@
       padding-block: 30px;
       gap: 20px;
     }
-    .grabado-radio,
-    .sello-laucha {
-      width: min(90%,330px);
-      height: 174px;
-      justify-self: center;
-    }
+
     .titulo-marca img {
       max-width: 79%;
     }
-    .editorial-cab .titulo-marca img {
-      width: 62%;
-    }
-    .portada-acciones {
-      gap: 20px;
-      column-gap: 14px;
-      row-gap: 7px;
-    }
-    .portada-acciones .boton {
-      padding: 10px 11px;
-      gap: 8px;
-      font-size: .83rem;
-    }
-    .portada-acciones .icono-boleto {
-      width: 18px;
-      height: 12px;
-    }
-    .portada-acciones .enlace-linea {
-      font-size: .77rem;
-    }
+
   }
-  .titulo-logo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--rojo);
-    mask: url("../../assets/marcas/bm-letras-blanco.webp") center/100% 100% no-repeat;
-    clip-path: polygon(0 36%,100% 36%,100% 37%,0 37%,0 69%,100% 69%,100% 70.1%,0 70.1%);
-    transform: translateX(4px);
-    pointer-events: none;
-    opacity: .88;
-  }
-  .video-fondo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    pointer-events: none;
-  }
+
   .portada::before,
   .cab-seccion::before {
     content: "";
@@ -585,58 +341,18 @@
     border-block: 4px double #34312b;
     background: repeating-linear-gradient(-40deg,transparent 0 3px,#35322b 3px 4px);
   }
-  @media (max-width: 520px) {
-    .portada-interior {
-      grid-template-columns: 1fr;
-      padding-block: 24px 12px;
-      min-height: 310px;
-    }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    .video-fondo {
-      display: none;
-    }
-  }
-  .sello-bm {
-    aspect-ratio:1;
-    width:min(100%,clamp(175px,23vw,315px));
-    background:#060606;
-    justify-self:center;
-    display:grid;
-    place-items:center;
-  }
-  .sello-bm img {
-    width:78%;
-    height:78%;
-    object-fit:contain;
-  }
+
   .portada,
   .cab-seccion {
     background-color: #141414;
     height: var(--alto-banner);
     border: 0;
   }
-  .portada-interior,
   .interior-cab {
     height: 100%;
     min-height: 0;
   }
-  .portada-interior {
-    position: relative;
-    min-height: clamp(365px,35vw,524px);
-    text-align: center;
-    grid-template-columns:1fr;
-    grid-template-rows:minmax(0,1fr) auto;
-    justify-items:center;
-    align-content:center;
-    padding-block:20px 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: .4rem;
-    padding: .6rem 0 .85rem;
-  }
+
   .raton-portada img {
     filter: drop-shadow(4px 6px 0 #090909);
     width: 100%;
@@ -663,12 +379,7 @@
   .cab-seccion .titulo-marca {
     margin: .7rem 0 0;
   }
-  .cab-seccion .descripcion-banner {
-    grid-area: descripcion;
-    align-self: start;
-    max-width: 56ch;
-    font-size: var(--cuerpo-base);
-  }
+
   .banner-arte {
     grid-area: dibujo;
     position: relative;
@@ -681,18 +392,12 @@
     inset: 10% 8%;
     filter: none;
   }
-  .pagina-foro .titulo-marca {
-    font-size: clamp(2.8rem, 5vw, 5.8rem);
-    font-style: italic;
-    letter-spacing: -.075em;
-  }
+
   @media (max-width: 520px) {
     .nombre-banner {
       align-self: center;
     }
-    .cab-seccion .descripcion-banner {
-      line-height: 1.4;
-    }
+
     .banner-arte {
       aspect-ratio: 1.22;
       width: min(100%, 14rem);
@@ -741,9 +446,7 @@
   .pantalla-fondo.con-canales::after {
     opacity: 1;
   }
-  .pantalla-fondo:not(.en-video) .canal-numero {
-    opacity: 1;
-  }
+
   /* Portada: logo en letras a la izquierda, la rata a la derecha */
   /* Mismo alto que los banners de las otras páginas (--alto-banner) */
   .portada.portada-zapping {
@@ -784,12 +487,7 @@
     .cab-seccion .titulo-marca .recortes-banner {
       font-size: clamp(2.6rem, 5.6vw, 5rem);
     }
-    .cab-seccion .descripcion-banner {
-      max-width: 44ch;
-      color: #fff;
-      font: 900 clamp(1.02rem, 1.35vw, 1.3rem)/1.32 var(--display);
-      text-shadow: 2px 2px 0 #000;
-    }
+
   }
   /* Portada: logo sin inclinación y texto del mismo ancho que el logo */
   .portada-texto {
@@ -804,14 +502,7 @@
     width: 100%;
     transform: none;
   }
-  .intro-portada {
-    margin-top: clamp(20px, 2.6vw, 34px);
-    color: #fff;
-    text-shadow: 2px 2px 0 #000;
-    max-width: none;
-    font: 900 clamp(1.1rem, 1.8vw, 1.62rem)/1.3 var(--display);
-    font-style: normal;
-  }
+
   @media (max-width: 760px) {
     .portada-texto {
       width: min(100%, 460px);
@@ -819,13 +510,7 @@
   }
 
   /* ---- Capa Y2K: herramientas ---- */
-  .linea-rayas {
-    flex: 1;
-    height: 11px;
-    border-block: 1px solid #494943;
-    opacity: .8;
-    background: repeating-linear-gradient(120deg, transparent 0 4px, #6d6b63 4px 5px, transparent 5px 9px);
-  }
+
   /* Stickers alrededor de la rata de la portada */
   .raton-portada .sticker {
     height: auto;
@@ -1072,17 +757,11 @@
     .raton-portada > img:first-child {
       width: min(100%, 150px);
     }
-    .intro-portada {
-      margin-inline: auto;
-      font-size: 1.05rem;
-    }
+
     .interior-cab {
       padding-top: 46px;
       padding-bottom: 22px;
     }
-    .cab-seccion .descripcion-banner {
-      font-size: .98rem;
-      line-height: 1.5;
-    }
+
   }
 }

@@ -1,6 +1,7 @@
 # Regenera lo que el sitio construye a partir de data/ (herramientas/construir.py):
 # partes compartidas de los HTML y versión (?v=), miniaturas de afiches, copias locales de
-# portadas externas y de Leaflet, páginas para compartir (t/) y cartelera.ics.
+# portadas externas y de Leaflet, códigos y fichas con dirección propia (tocatas/BMT…, artistas/BMA…),
+# cartelera.ics y las tipografías de Laucha (web, licencia y .zip).
 # Corre en cada cambio de main, también si se hizo desde el panel (Pages CMS).
 # Los commits que hace este mismo flujo no lo vuelven a disparar (así funciona GITHUB_TOKEN).
 name: Construir el sitio

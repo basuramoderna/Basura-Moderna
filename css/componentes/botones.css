@@ -267,31 +267,6 @@
   }
 
   /* ---- Carruseles ---- */
-  .control-carrusel {
-    display: block;
-    margin: .55rem 0 0 auto;
-    padding: .4rem .7rem;
-    border: 1px solid var(--borde);
-    background: #191919;
-    color: var(--hueso);
-    font: 700 var(--cuerpo-mini)/1.4 var(--mono);
-  }
-  .control-carrusel[hidden] {
-    display: none;
-  }
-  .control-carrusel:is(:hover, :focus-visible) {
-    border-color: var(--rojo);
-  }
-  .plus {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 29px;
-    height: 29px;
-    border: 1px solid #6a6862;
-    color: var(--hueso);
-    font: 400 var(--cuerpo-sistema-x15)/1 var(--mono);
-  }
 
   /* ---- Celular ---- */
   @media (max-width: 760px) {
@@ -329,11 +304,7 @@
     .volver-arriba[hidden] {
       display: none;
     }
-    .plus {
-      width: 26px;
-      height: 26px;
-      font-size: 20px;
-    }
+
   }
   @media (hover: none) {
     .boton.rojo:is(:hover, :focus-visible) {
@@ -346,5 +317,16 @@
     .boton-88 {
       transition: none;
     }
+  }
+}
+
+/* Fila de acciones (compartir, agregar al calendario…), antes sola en css/otros.css */
+@layer sitio {
+
+  .acciones {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
   }
 }

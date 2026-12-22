@@ -1,37 +1,10 @@
+/* ==========================================================================
+   Tocatas: archivo (muro, filtros, conteo), cartel de artistas y mapa del circuito.
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
-  .muro-historia {
-    position: relative;
-    height: clamp(215px,23vw,330px);
-    min-width: 0;
-    background: repeating-linear-gradient(0deg,#bab8b01c 0 1px,transparent 1px 4px);
-    transform: rotate(-4deg);
-  }
-  .muro-historia img {
-    position: absolute;
-    height: 91%;
-    width: auto;
-    box-shadow: 5px 6px 0 #080808;
-    top: 4%;
-  }
-  .muro-historia img:nth-child(1) {
-    left: 0;
-    transform: rotate(-10deg);
-  }
-  .muro-historia img:nth-child(2) {
-    left: 29%;
-    transform: rotate(4deg);
-  }
-  .muro-historia img:nth-child(3) {
-    right: 0;
-    transform: rotate(12deg);
-  }
-  .intro-archivo {
-    color: #d4d1ca;
-    margin-bottom: 22px;
-    max-width: 65ch;
-  }
+
   .muro {
     display: grid;
     grid-template-columns: repeat(3,minmax(0,1fr));
@@ -94,12 +67,7 @@
     }
   }
   @media (max-width: 520px) {
-    .muro-historia {
-      width: min(90%,330px);
-      height: 174px;
-      justify-self: center;
-      margin-top: 4px;
-    }
+
     .muro {
       gap: 14px 10px;
     }
@@ -235,39 +203,7 @@
   .artistas .titular {
     margin-top: 2.6rem;
   }
-  .lista-artistas {
-    list-style: none;
-    margin: 1rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 8px;
-  }
-  .tarjeta-artista a {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    height: 100%;
-    padding: 12px 14px;
-    border: 1px solid var(--borde);
-    background: var(--tinta);
-    color: var(--hueso);
-    text-decoration: none;
-    transition: border-color .12s, transform .12s;
-  }
-  .tarjeta-artista strong {
-    font: 900 1.02rem/1.15 var(--display);
-  }
-  .tarjeta-artista a:is(:hover, :focus-visible) {
-    border-color: var(--rojo);
-    transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 var(--rojo);
-  }
-  @media (max-width: 760px) {
-    .lista-artistas {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
+
   .ciudades-circuito {
     display: flex;
     flex-wrap: wrap;

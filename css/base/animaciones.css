@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Animaciones compartidas (@keyframes) que usan varios componentes.
+   ========================================================================== */
 @keyframes pulso {
   from {
     transform: scaleY(.5);
