@@ -1,38 +1,4 @@
 {
-  "sobre": {
-    "titulo": "¿Qué es Laucha?",
-    "parrafos": [
-      "Laucha es el brazo de papel de Basura Moderna: una editorial independiente para publicar material original en formatos gráficos que se puedan tocar, doblar, prestar y perder en una mochila.",
-      "Hacemos fanzines, gráfica impresa y publicaciones pequeñas, editadas y armadas por nosotrxs. No hay tienda ni envíos: la mesa de Laucha aparece en las tocatas y ferias gráficas, y lo que no alcanza a imprimirse se publica aquí mismo.",
-      "Y porque el fanzine es de quien lo hace, más abajo te dejamos una herramienta para armar el tuyo."
-    ],
-    "imagenes": [
-      {
-        "src": "assets/editorial/laucha-placeholder-1.webp",
-        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
-      },
-      {
-        "src": "assets/editorial/laucha-placeholder-2.webp",
-        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
-      },
-      {
-        "src": "assets/editorial/laucha-placeholder-3.webp",
-        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
-      },
-      {
-        "src": "assets/editorial/laucha-placeholder-4.webp",
-        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
-      },
-      {
-        "src": "assets/editorial/laucha-placeholder-5.webp",
-        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
-      },
-      {
-        "src": "assets/editorial/laucha-placeholder-6.webp",
-        "alt": "Imagen de muestra (se reemplazará por fotos de Laucha)"
-      }
-    ]
-  },
   "ejemplos": [
     {
       "titulo": "Papel de tocata",

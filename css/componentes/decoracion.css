@@ -50,16 +50,60 @@
     position: relative;
     z-index: 5;
     display: flex;
-    align-items: center;
-    width: min(100%, 420px);
-    height: 36px;
-    margin-bottom: clamp(10px, 1.6vw, 18px);
-    overflow: hidden;
+    align-items: stretch;
+    width: min(100%, 440px);
+    height: 38px;
+    margin: 0 0 clamp(12px, 1.8vw, 20px) -26px;  /* 12.2: un poco a la izquierda del título */
     border: 2px solid var(--tinta-fotocopia);
-    background: var(--acido);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .07) 2px 3px),
+      var(--acido);
     color: var(--tinta-fotocopia);
     font: var(--cuerpo-sistema)/1 var(--letra-pixel);
-    box-shadow: 4px 4px 0 var(--tinta-fotocopia), 4px 4px 0 2px var(--rojo);
+    box-shadow: 4px 4px 0 var(--tinta-fotocopia), 7px 7px 0 var(--rojo);
+    transform: rotate(-1.2deg);
+  }
+  /* Un trozo de cinta adhesiva sujeta la caja por la esquina */
+  .caja-frases::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    right: 18px;
+    width: 58px;
+    height: 16px;
+    background: rgba(241, 240, 233, .72);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+    transform: rotate(4deg);
+    pointer-events: none;
+  }
+  .frases-rotulo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px 0 9px;
+    border-right: 2px solid var(--tinta-fotocopia);
+    background: var(--tinta-fotocopia);
+    color: var(--acido);
+    letter-spacing: .06em;
+  }
+  .frases-rotulo i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rojo);
+    box-shadow: 0 0 6px var(--rojo);
+    animation: parpadeo-frases 1.2s steps(2) infinite;
+  }
+  @keyframes parpadeo-frases {
+    50% { opacity: .25; }
+  }
+  .frases-ventana {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
   }
   .caja-frases:empty,
   .caja-frases[hidden] {
@@ -105,6 +149,7 @@
   @media (max-width: 760px) {
     .caja-frases {
       height: 32px;
+      margin-left: 0;
     }
     .pie-gif {
       display: none;
@@ -112,6 +157,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .marquesina-pista,
+    .frases-rotulo i,
     .sticker {
       animation: none;
     }

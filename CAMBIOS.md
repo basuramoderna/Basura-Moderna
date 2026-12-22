@@ -2,6 +2,13 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 12.2
+
+- **Fuera «¿Qué es Laucha?»:** se borraron su código, sus estilos, el campo «sobre» del panel y de data/editorial.json y sus 6 imágenes de muestra (assets/editorial/).
+- **Fuera cinco logos sin usar** de assets/marcas/ (Warén en letras negras y blancas, Warén negro, BM negro y Laucha en letras negras).
+- **Cajita de frases del banner:** un poco más a la izquierda del título y con más estilo: levemente torcida, rótulo negro «BM» con una luz roja que parpadea (quieta con movimiento reducido), un trozo de cinta adhesiva en la esquina, líneas de escaneo y doble sombra negra y roja. En celular no se corre.
+- **66.6 EN VIVO:** el texto del aviso queda en 0 y 1, como todo lo que está «Próximamente».
+
 ### Versión 12.1
 
 - **Orden y limpieza del código:** se borraron unas 900 líneas de CSS que ya no usaba ninguna página (estilos de diseños anteriores del banner, del reproductor viejo de la FM, del muestrario, de tarjetas y galerías que ya no existen). css/otros.css se sumó a botones.css. Cada archivo de CSS tiene un encabezado que dice qué contiene.
