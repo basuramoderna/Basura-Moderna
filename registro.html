@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es-CL" data-version="12.8">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#101010">
+    <title>Manda tu registro — Basura Moderna</title>
+    <meta name="description" content="¿Tienes fotos de una tocata de Basura Moderna? Mándanoslas para el archivo.">
+    <link rel="canonical" href="https://basuramoderna.cl/registro">
+    <!-- comun:cabeza -->
+    <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/marcas/icono-180.png">
+    <link rel="preload" href="assets/fuentes/dotgothic16-gruesa.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      // Antes de pintar: marca que hay JavaScript, el movimiento apagado (botón del pie) y la
+      // pantalla de arranque (js/y2k.js), que sale al recargar o al entrar al sitio desde fuera.
+      // Si la persona nunca tocó «Movimiento», manda la preferencia del sistema.
+      (function () {
+        var raiz = document.documentElement;
+        raiz.classList.add("js");
+        try {
+          var eleccion = localStorage.getItem("bm-movimiento");
+          var quieto = eleccion ? eleccion === "no" : matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (eleccion === "no") raiz.classList.add("quieto");
+          if (eleccion === "si") raiz.classList.add("movimiento-elegido");
+          var nav = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+          var recarga = nav && nav.type === "reload";
+          var deFuera = !document.referrer || document.referrer.indexOf(location.origin) !== 0;
+          if (!quieto && (recarga || deFuera)) raiz.classList.add("arrancando");
+          // Tema elegido en BM//OS (paleta y juego de mouse): solo en este navegador.
+          var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
+          if (tema && tema.paleta && tema.paleta !== "basura") raiz.setAttribute("data-paleta", tema.paleta);
+          if (tema && tema.cursor && tema.cursor !== "basura") raiz.setAttribute("data-cursor", tema.cursor);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/sitio.css?v=12.8">
+    <!-- /comun -->
+    <!-- comun:scripts registro -->
+    <script src="js/datos.js?v=12.8" defer></script>
+    <script src="js/comun.js?v=12.8" defer></script>
+    <script src="js/registro.js?v=12.8" defer></script>
+    <script src="js/y2k.js?v=12.8" defer></script>
+    <script src="js/ps2.js?v=12.8" defer></script>
+    <script src="js/logros.js?v=12.8" defer></script>
+    <script src="js/juegos.js?v=12.8" defer></script>
+    <!-- /comun -->
+  </head>
+  <body class="pagina-registro">
+    <!-- comun:cabecera -->
+    <a class="saltar" href="#principal">Saltar al contenido</a>
+    <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
+    <!-- /comun -->
+    <!-- comun:menu -->
+    <header class="franja-localidades">
+      <nav class="localidades" aria-label="Principal">
+        <a href="./"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
+        <i aria-hidden="true"></i>
+        <a href="tocatas/"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
+        <i aria-hidden="true"></i>
+        <a href="editorial"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
+        <i aria-hidden="true"></i>
+        <a href="radio"><span aria-hidden="true" class="nav-icon icono-ondas"></span>Radio</a>
+        <i aria-hidden="true"></i>
+        <a href="ticketera"><span aria-hidden="true" class="nav-icon">▩</span>Ticketera</a>
+      </nav>
+    </header>
+    <!-- /comun -->
+    <main id="principal">
+      <section class="ancho seccion" aria-labelledby="titulo-registro">
+        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h1 class="caja-titulo" id="titulo-registro">MANDA TU REGISTRO</h1><span class="cinta-titulo" aria-hidden="true"></span></div>
+        <div class="ventana ventana-feedback ventana-registro">
+          <div class="ventana-barra"><span>subir_registro.exe</span></div>
+          <div class="ventana-cuerpo">
+            <p class="feedback-bajada">¿Sacaste fotos en una de nuestras tocatas? Mándalas y entran al archivo con tu nombre.</p>
+            <form id="form-registro" class="form-feedback form-registro" enctype="multipart/form-data">
+              <div class="registro-tocata-elegida">
+                <label>Tocata <select name="tocata" id="registro-tocata" required></select></label>
+                <figure class="registro-afiche" id="registro-afiche" aria-live="polite"></figure>
+              </div>
+              <label>Nombre y apellido <input name="nombre" type="text" maxlength="100" required autocomplete="name"></label>
+              <label>Alias <small>(opcional, si quieres que el crédito diga otro nombre)</small> <input name="alias" type="text" maxlength="60" autocomplete="nickname"></label>
+              <label>Tu correo <small>(opcional, por si tenemos que preguntarte algo)</small> <input name="correo" type="email" maxlength="120" autocomplete="email"></label>
+              <label>Fotos en un .zip <small>(hasta 100 MB)</small> <input name="fotos" type="file" accept=".zip,application/zip,application/x-zip-compressed"></label>
+              <label>…o un enlace <small>(Drive, WeTransfer, Dropbox…; útil si pesan más)</small> <input name="enlace" type="url" maxlength="400" placeholder="https://"></label>
+              <div class="caja-privacidad registro-terminos" id="terminos">
+                <p><strong>Antes de enviar:</strong></p>
+                <ul>
+                  <li>Las fotos tienen que ser tuyas, o de alguien que te dio permiso para mandarlas.</li>
+                  <li>Al enviarlas autorizas a Basura Moderna a publicarlas y usarlas, sin plazo, en este sitio, en sus redes y en su archivo, siempre con tu crédito. La autoría sigue siendo tuya.</li>
+                  <li>Es una colaboración <strong>sin pago</strong>.</li>
+                  <li>Nosotrxs elegimos qué fotos publicar: el archivo muestra una selección, no todo lo que llega. Lo que no se elija se borra.</li>
+                  <li>Lo que pasa con tus datos está en la <a href="privacidad#si-nos-escribes">política de privacidad</a>.</li>
+                </ul>
+              </div>
+              <label class="feedback-tecnico registro-acepto"><input type="checkbox" name="acepto" required> Acepto estas condiciones.</label>
+              <label class="feedback-trampa" aria-hidden="true">No llenar <input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label>
+              <button type="submit" class="boton rojo">Enviar registro</button>
+              <p class="feedback-estado" id="registro-estado" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- comun:pie -->
+    <footer class="pie">
+      <div class="franja-boletos" aria-hidden="true"><span>COLECTIVO BASURA MODERNA</span><span>AUTOGESTIÓN DESDE 2022</span><span>COLECTIVO BASURA MODERNA</span><span>V REGIÓN</span><span>COLECTIVO BASURA MODERNA</span><span>NO AL CENTRALISMO</span><span>COLECTIVO BASURA MODERNA</span></div>
+      <div class="ancho pie-interior">
+        <a href="./" class="pie-marca">
+          <img src="assets/marcas/bm-letras-blanco-pie.webp" alt="Basura Moderna" width="138" height="42" loading="lazy">
+        </a>
+        <p>Autogestión desde 2022<br>Región de Valparaíso, Chile</p>
+        <img class="pie-gif" src="assets/decoracion/rata-baila.gif" alt="" width="75" height="75">
+      </div>
+      <div class="ancho botones-88">
+        <a href="./"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
+        <a href="editorial"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
+        <a href="radio"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
+        <a class="boton-88 boton-sin-rastreo" href="privacidad" target="_blank" rel="noopener"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas: privacidad y uso de datos (se abre en una pestaña nueva)" width="88" height="31"></a>
+        <button type="button" class="boton-88 boton-texto" data-texto="diy"><img src="assets/decoracion/boton-diy.png" alt="D.I.Y., hazlo tú mismx" width="88" height="31"></button>
+        <button type="button" class="boton-88 boton-texto" data-texto="antifascista"><img src="assets/decoracion/boton-valparaiso-antifascista.png" alt="Valparaíso antifascista" width="88" height="31"></button>
+        <a class="boton-88" href="feedback" target="_blank" rel="noopener"><img src="assets/decoracion/boton-feedback.png" alt="Feedback y reporte de errores (se abre en una pestaña nueva)" width="88" height="31"></a>
+      </div>
+    </footer>
+    <!-- /comun -->
+  </body>
+</html>

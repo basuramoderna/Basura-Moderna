@@ -2,6 +2,17 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 12.8
+- **Se acabó el lag al hacer scroll** (logros, Haz tu fanzine): el fondo de la página usaba «background-attachment: fixed», que obligaba a repintar todo en cada paso. Ahora va en una capa fija propia. En Haz tu fanzine, la vista previa usa una copia chica de cada imagen (el PDF sigue usando la original).
+- **Ficha de tocata**: afiche más grande; el crédito solo nombra al artista (sus redes están en su ficha); botón «Ver afiche completo»; tocar el afiche rota entre sus imágenes cuando hay más de una. Debajo, «En el cartel» centrado, descripción y nota de archivo lado a lado, y el registro fotográfico a todo el ancho en una fila, con cada foto entera (sin franjas grises). «Volver al archivo» más grande y «Compartir» en la misma línea, a la derecha. «Tocata aleatoria» muestra nieve de tele al pasar el mouse.
+- Sin fotos, el registro muestra cuadros negros de [[registro no encontrado]].
+- **Manda tu registro** (/registro): bajo cada carrusel, un botón lleva a un formulario con la tocata ya elegida y su afiche, nombre y apellido, alias, correo opcional y un .zip (o un enlace). Condiciones de crédito, sin pago y curatoría; /privacidad actualizada. El Worker de `herramientas/worker-feedback/` suma la ruta /registro (guarda el .zip en R2 y avisa por correo); mientras no esté publicado, se manda por correo con un enlace.
+- Contacto: la tira arrancada separa lo de Basura Moderna de Laucha y Warén.
+- Mouses de Rosita y Polnareff: el de enlaces y el de espera, intercambiados.
+- Menos burbujas en el fondo de Frutiger. Honey Pot! aparece en «Fuera de Chile».
+- Celular: los nombres largos de artista ya no se cortan; «Agregar al calendario» y plegar años, más fáciles de tocar.
+- Test nuevo de los códigos fijos BMT/BMA (`herramientas/test_codigos.py`).
+
 ### Versión 12.7
 - **Ficha de tocata rehecha**: el afiche va en la cabecera, a la izquierda de los datos (sin el HUD de canal, bandas e imágenes). Debajo, «En el cartel» centrado, con todas las bandas del mismo tamaño, entre [[ ]] y de colores (ninguna en blanco). Más abajo, descripción y nota de archivo a la izquierda y el registro fotográfico a la derecha, en tres carruseles con fotos más grandes.
 - **Botones secundarios** (Volver al archivo, Tocata anterior/siguiente, Compartir, Calendario…) con la forma de los botones del menú del banner, según el estilo elegido.

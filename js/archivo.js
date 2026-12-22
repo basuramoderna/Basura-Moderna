@@ -134,50 +134,43 @@ function botonTocataAleatoria(orden, actual) {
   return boton;
 }
 
-// El crédito enlaza la ficha de cada afichista (sección Artistas) y sus redes.
+// El crédito enlaza la ficha de cada afichista; sus redes están en esa ficha (12.8).
 function creditoAfiche(evento, buscarArtista) {
   const pie = nodo("figcaption", "credito-afiche");
-  const nombres = nombresDeAfichistas(evento.afichista);
   const firma = nodo("strong", "", "Afiche por ");
+  const nombres = nombresDeAfichistas(evento.afichista);
   nombres.forEach((nombre, i) => {
     if (i) firma.append(i === nombres.length - 1 ? " y " : ", ");
     const ficha = buscarArtista(nombre);
     firma.append(ficha ? enlace(nombre, fichaArtistaURL(ficha.id), "enlace-artista") : nombre);
   });
   pie.append(firma);
-  for (const nombre of nombres) {
-    const ficha = buscarArtista(nombre);
-    const alias = (nombre.match(/"([^"]+)"/) || [, nombre.split(" ")[0]])[1];
-    for (const red of ficha?.redes || []) {
-      const rotulo = (red.red || "Perfil") + (nombres.length > 1 ? " (" + alias + ")" : "");
-      if (urlExterna(red.url)) pie.append(externo(rotulo, red.url));
-    }
-  }
   return pie;
 }
 
-// 12.7: tres carruseles, uno sobre otro, con las fotos repartidas por turno (1, 2, 3, 1, 2, 3…).
+// Un carrusel con las fotos de la tocata (12.8: de vuelta a una sola fila). Sin fotos, cuadros
+// negros de «registro no encontrado», que no se amplían.
 function registroFotografico(evento) {
   const propias = (evento.fotos || []).filter(f => f && f.src);
-  const fotos = propias.length ? propias : Array.from({ length: 6 }, () => ({
-    src: "assets/fotos/placeholder-1a1.webp",
-    alt: "Imagen de muestra de la galería",
-    autor: 'NOMBRE "ALIAS" APELLIDO'
-  }));
-  const filas = Math.min(3, fotos.length);
-  return Array.from({ length: filas }, (_, fila) => {
-    const marco = nodo("div", "carrusel-fotos");
-    const pista = nodo("div", "pista-fotos");
-    const grupo = nodo("div", "grupo-fotos");
-    fotos.forEach((foto, i) => {
-      if (i % filas !== fila) return;
+  const marco = nodo("div", "carrusel-fotos");
+  const pista = nodo("div", "pista-fotos");
+  const grupo = nodo("div", "grupo-fotos");
+  if (propias.length) {
+    propias.forEach((foto, i) => {
       const pie = foto.autor ? "Fotografía por " + foto.autor : "Fotografía del archivo";
       grupo.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar fotografía " + (i + 1), pie, foto.mini));
     });
-    pista.append(grupo);
-    marco.append(pista);
-    return marco;
-  });
+  } else {
+    marco.classList.add("sin-registro");
+    for (let i = 0; i < 6; i++) {
+      const vacio = nodo("span", "ampliar registro-vacio");
+      vacio.append(imagen("assets/fotos/registro-no-encontrado.webp", i ? "" : "Registro no encontrado"));
+      grupo.append(vacio);
+    }
+  }
+  pista.append(grupo);
+  marco.append(pista);
+  return marco;
 }
 
 function iniciarFicha(tocatas, buscarArtista) {
@@ -215,49 +208,55 @@ function iniciarFicha(tocatas, buscarArtista) {
   const detalle = nodo("div", "detalle-evento");
   const figura = nodo("figure", "figura-afiche");
   if (evento.afiche) {
-    // Afiche principal + imágenes adicionales (afiche de la gira, alternativos):
-    // se apilan como un mazo de cartas y el botón trae la siguiente al frente.
+    // Afiche principal + imágenes adicionales (afiche de la gira, alternativos), apiladas como un mazo.
+    // 12.8: con más de una, tocar el afiche trae la siguiente al frente; el original se abre con
+    // el botón «Ver afiche completo», bajo el crédito.
     const cartas = [
       { src: evento.afiche, medio: evento.medio, alt: evento.alt || "Afiche de " + evento.titulo, titulo: "Afiche" },
       ...(evento.adicionales || []).filter(a => a && a.src)
     ];
+    const varias = cartas.length > 1;
     const mazo = nodo("div", "mazo-afiches");
     const nodos = cartas.map((carta, i) => {
-      // Cada carta abre en una pestaña nueva, en su tamaño original.
-      const completo = enlace("", ruta(carta.src), "afiche-completo");
-      completo.target = "_blank";
-      completo.rel = "noopener";
-      completo.setAttribute("aria-label", "Ver " + (i ? (carta.titulo || "imagen adicional").toLowerCase() : "el afiche de " + evento.titulo) + " completo, en una pestaña nueva");
-      // En la ficha se muestra la versión mediana (más liviana); el original se abre al hacer clic.
+      const carta_ = nodo(varias ? "button" : "div", "afiche-completo");
+      if (varias) carta_.type = "button";
+      // En la ficha se muestra la versión mediana (más liviana)
       const img = imagen(carta.medio || carta.src, carta.alt || "Imagen adicional de " + evento.titulo);
       if (i) img.loading = "lazy";
-      completo.append(img);
-      mazo.append(completo);
-      return completo;
+      carta_.append(img);
+      mazo.append(carta_);
+      return carta_;
     });
     let frente = 0;
-    const ordenar = () => nodos.forEach((n, i) => {
-      const pos = (i - frente + nodos.length) % nodos.length;
-      n.dataset.pos = Math.min(pos, 3);
-      n.style.zIndex = String(nodos.length - pos);
-      n.tabIndex = pos ? -1 : 0;
-      n.setAttribute("aria-hidden", pos ? "true" : "false");
-    });
+    const verCompleto = enlace("Ver afiche completo", ruta(cartas[0].src), "boton boton-secundario ver-afiche-completo");
+    verCompleto.target = "_blank";
+    verCompleto.rel = "noopener";
+    const ordenar = () => {
+      nodos.forEach((n, i) => {
+        const pos = (i - frente + nodos.length) % nodos.length;
+        n.dataset.pos = Math.min(pos, 3);
+        n.style.zIndex = String(nodos.length - pos);
+        if (!varias) return;
+        n.tabIndex = pos ? -1 : 0;
+        n.setAttribute("aria-hidden", pos ? "true" : "false");
+        n.setAttribute("aria-label", "Imagen " + (frente + 1) + " de " + nodos.length + ": " + (cartas[frente].titulo || "imagen adicional") + ". Mostrar la siguiente");
+      });
+      verCompleto.href = ruta(cartas[frente].src);
+      verCompleto.textContent = varias ? "Ver " + (cartas[frente].titulo || "imagen").toLowerCase() + " completo (" + (frente + 1) + "/" + nodos.length + ")" : "Ver afiche completo";
+    };
+    if (varias) {
+      mazo.classList.add("con-cartas");
+      mazo.addEventListener("click", e => {
+        if (!e.target.closest(".afiche-completo")) return;
+        frente = (frente + 1) % nodos.length;
+        ordenar();
+        nodos[frente].focus({ preventScroll: true });
+      });
+    }
     ordenar();
     figura.append(mazo);
     if (evento.afichista) figura.append(creditoAfiche(evento, buscarArtista));
-    if (nodos.length > 1) {
-      mazo.classList.add("con-cartas");
-      const siguiente = nodo("button", "boton boton-secundario barajar");
-      siguiente.type = "button";
-      const rotular = () => {
-        siguiente.textContent = "⟳ Siguiente imagen (" + (frente + 1) + "/" + nodos.length + ")";
-        siguiente.setAttribute("aria-label", "Mostrar la siguiente imagen. Ahora: " + (cartas[frente].titulo || "imagen " + (frente + 1)) + ", " + (frente + 1) + " de " + nodos.length);
-      };
-      rotular();
-      siguiente.addEventListener("click", () => { frente = (frente + 1) % nodos.length; ordenar(); rotular(); });
-      figura.append(siguiente);
-    }
+    figura.append(verCompleto);
   } else figura.append(aficheTipografico(evento));
 
   // Cabecera (11.2), como la de los artistas: el afiche fotocopiado de fondo, sello de estado,
@@ -301,10 +300,12 @@ function iniciarFicha(tocatas, buscarArtista) {
   talon.append(nodo("span", "talon-marca", "BASURA MODERNA"), nodo("span", "talon-codigo", codigo || "BM"), nodo("span", "talon-fecha", evento.fecha.split("-").reverse().join("·")));
   boleto.append(datos, talon);
   texto.append(boleto);
+  // 12.8: «Volver al archivo» y «Compartir» en la misma línea, arriba de la cabecera
   const acciones = nodo("div", "acciones-ficha");
   acciones.append(botonCompartir(evento));
   if (evento.fecha >= hoy) acciones.append(botonCalendario(evento));
-  texto.append(acciones);
+  const barra = nodo("div", "barra-ficha");
+  barra.append(volver, acciones);
   // 12.7: el afiche va en la misma cabecera, a la izquierda de los datos
   cabeza.append(figura, texto);
   // Sello de goma sobre la cabecera, del tono del afiche
@@ -348,13 +349,14 @@ function iniciarFicha(tocatas, buscarArtista) {
   if (evento.nota) nota.append(parrafoConCorchetes(evento.nota));
   else nota.append(nodo("p", "nota-vacia", "Aún no hay notas sobre esta fecha."));
   seccion(izquierda, "Nota de archivo", nota);
-  const registros = registroFotografico(evento);
+  const registro = registroFotografico(evento);
   const fotos = nodo("section", "seccion-tocata registro-tocata");
-  fotos.append(nodo("h2", "titulo-cinta", "Registro fotográfico" + (propias.length ? " · " + propias.length : "")), ...registros);
-  detalle.append(izquierda, fotos);
-  ficha.append(cabeza, cartel, detalle, navegacionTocatas(tocatas, evento));
+  const mandar = enlace("¿Tienes registro de esta tocata? Haz clic aquí para hacérnoslo llegar", "registro?tocata=" + encodeURIComponent(evento.id), "boton boton-secundario mandar-registro");
+  fotos.append(nodo("h2", "titulo-cinta", "Registro fotográfico" + (propias.length ? " · " + propias.length : "")), registro, mandar);
+  detalle.append(izquierda);
+  ficha.append(barra, cabeza, cartel, detalle, fotos, navegacionTocatas(tocatas, evento));
   recortar(titulo);
-  registros.forEach(iniciarCarrusel);
+  iniciarCarrusel(registro);
 }
 
 const ORGANIZA_POR_DEFECTO = [{ nombre: "Basura Moderna", url: "https://www.instagram.com/basuramoderna.cl/" }];

@@ -22,10 +22,22 @@ function cargarImagen(archivo) {
   return new Promise((resolver, rechazar) => {
     const url = URL.createObjectURL(archivo);
     const img = new Image();
-    img.onload = () => resolver({ img, url });
+    img.onload = () => resolver({ img, url, vista: miniatura(img) });
     img.onerror = () => { URL.revokeObjectURL(url); rechazar(new Error("No se pudo leer la imagen")); };
     img.src = url;
   });
+}
+
+// 12.8: la vista previa usa una copia chica (400 px). Con la foto original del celular (4000 px y
+// más) el navegador la volvía a escalar en cada repintado y la página se trababa al hacer scroll.
+// El PDF sigue usando la original.
+function miniatura(img, lado = 400) {
+  const escala = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+  const lienzo = document.createElement("canvas");
+  lienzo.width = Math.max(1, Math.round(img.naturalWidth * escala));
+  lienzo.height = Math.max(1, Math.round(img.naturalHeight * escala));
+  lienzo.getContext("2d").drawImage(img, 0, 0, lienzo.width, lienzo.height);
+  return lienzo.toDataURL("image/jpeg", .85);
 }
 
 // Dibuja la imagen dentro de un rectángulo: «llenar» recorta lo que sobra, «encajar» deja bordes blancos.
@@ -156,7 +168,7 @@ function iniciarTallerFanzine() {
         const cargada = await cargarImagen(archivo);
         if (imagenes[cara.id]) URL.revokeObjectURL(imagenes[cara.id].url);
         imagenes[cara.id] = cargada;
-        vista.style.backgroundImage = `url("${cargada.url}")`;
+        vista.style.backgroundImage = `url("${cargada.vista}")`;
         ranura.classList.add("con-imagen");
         quitar.hidden = false;
       } catch (error) {

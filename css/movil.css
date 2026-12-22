@@ -116,6 +116,11 @@
       position: absolute;
       inset: -8px -6px;
     }
+    /* 12.8: «Agregar al calendario» y plegar años del archivo quedaban bajo los 32 px */
+    .accion-peq,
+    .plegar-anio {
+      min-height: 44px;
+    }
     /* Deslizadores (volumen, avance): más alto para el dedo y perilla más grande */
     input[type="range"] {
       height: 32px;

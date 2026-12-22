@@ -641,7 +641,7 @@
   document.addEventListener("click", e => {
     const t = e.target;
     if (!(t instanceof Element)) return;
-    if (t.closest(".afiche-completo")) desbloquear("ojo");
+    if (t.closest(".ver-afiche-completo")) desbloquear("ojo");
     if (t.closest(".ticket-acciones a")) desbloquear("entrada");
     if (t.closest('a[href*="newgrounds.com"]')) desbloquear("newgrounds");
     const red = t.closest(".contacto-enlace");
