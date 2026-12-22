@@ -1,15 +1,10 @@
+/* ==========================================================================
+   Galería y carrusel de fotos (inicio, fichas y registro fotográfico).
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
-  .galeria figcaption {
-    margin-top: 8px;
-  }
-  .galeria {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 25px 22px;
-    margin-top: 20px;
-  }
+
   .pista-fotos {
     display: flex;
     width: max-content;
@@ -29,7 +24,7 @@
     height: 100%;
     object-fit: cover;
   }
-  .carrusel-fotos:is(:hover,:focus-within) .pista-fotos {
+  .carrusel-fotos:is(:hover, :focus-within) .pista-fotos {
     animation-play-state: paused;
   }
   .foto-ampliada {
@@ -58,9 +53,7 @@
   .galeria-inicio .pista-fotos {
     animation: none;
   }
-  .galeria-inicio.en-movimiento .pista-fotos {
-    animation: pasar-fotos 44s linear infinite;
-  }
+
   .galeria-inicio.en-pausa .pista-fotos {
     animation-play-state: paused;
   }

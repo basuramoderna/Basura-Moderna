@@ -4,23 +4,7 @@
     {
       "titulo": "66.6 WARÉNFM_DEMO_NO_FILTRAR",
       "tipo": "SEÑAL FILTRADA",
-      "descripcion": "Una cortina sintetizada mientras llega la señal original. El dial busca señal, entra el pulso y la frecuencia se despide.",
-      "audio": "assets/audio/senal-de-prueba.mp3",
-      "descarga": "",
-      "cortes": [
-        {
-          "segundo": "0",
-          "titulo": "Barrido del dial"
-        },
-        {
-          "segundo": "2.15",
-          "titulo": "Cortina"
-        },
-        {
-          "segundo": "23.75",
-          "titulo": "Salida de señal"
-        }
-      ]
+      "audio": "assets/audio/senal-de-prueba.mp3"
     }
   ],
   "rotacionSemana": 1,

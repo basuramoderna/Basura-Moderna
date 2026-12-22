@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Warén FM (radio): 66.6 EN VIVO, Frecuencia modulada, Videoteca y Warén XM, Rotación semanal (discos) y Transmisiones.
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
@@ -13,18 +16,7 @@
   .pantalla-fm .meta {
     color: var(--rojo-luz);
   }
-  .radio-lista {
-    padding: clamp(18px,3vw,36px);
-    border-left: 1px solid var(--borde);
-  }
-  .radio-lista h3 {
-    font-size: 1.5rem;
-    margin: 13px 0;
-  }
-  .radio-lista>p {
-    font-size: var(--cuerpo-base);
-    color: #d8d4cc;
-  }
+
   .cortes {
     list-style: none;
     padding: 0;
@@ -48,59 +40,12 @@
   .cortes button span {
     color: var(--rojo-luz);
   }
-  .video-simbolo {
-    width: 66px;
-    aspect-ratio: 4/3;
-    display: grid;
-    place-items: center;
-    background: repeating-linear-gradient(0deg,transparent 0 3px,#4c171799 3px 4px),var(--rojo);
-  }
-  .video-simbolo::after {
-    content: "";
-    width: 15px;
-    height: 18px;
-    background: #131313;
-    clip-path: polygon(0 0,100% 50%,0 100%);
-  }
-  @media (max-width: 760px) {
-    .radio-lista {
-      border-left: none;
-      border-top: 1px solid var(--borde);
-    }
-  }
-  @media (max-width: 520px) {
-    .video-simbolo {
-      width: 46px;
-    }
-  }
-  .canal-numero {
-    position: absolute;
-    z-index: 2;
-    top: 14px;
-    right: 18px;
-    font: 30px/1 "Basura Pixel", monospace;
-    color: var(--acido, var(--acido));
-    text-shadow: 2px 2px 0 #000;
-    opacity: 0;
-  }
-  @media (max-width: 760px) {
-    .canal-numero {
-      font-size: 22px;
-      top: 10px;
-      right: 12px;
-    }
-  }
 
   /* ---- Capa Y2K: herramientas ---- */
   /* --------------------------------------------------------------------------
      Radio
      -------------------------------------------------------------------------- */
-  .descarga-programa {
-    margin-top: 1.25rem;
-    display: grid;
-    gap: .5rem;
-    justify-items: start;
-  }
+
   /* Televisor con canales (Warén XM y Videoteca) */
   .tele {
     display: grid;
@@ -930,85 +875,7 @@
   }
 
   /* ---- Barra del reproductor de Warén FM (9.6): reproductor de los 2000 con el color de la paleta ---- */
-  .barra-audio {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-    padding: 7px 10px;
-    border: 1px solid var(--tinta-fotocopia);
-    border-radius: 8px;
-    background: linear-gradient(#2c2c2a, #141413 55%, #0c0c0b);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 1px var(--rojo-oscuro), 3px 3px 0 var(--tinta-fotocopia);
-  }
-  .barra-audio-play {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border: 1px solid var(--tinta-fotocopia);
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 28%, #fff, var(--rojo-claro) 40%, var(--rojo-profundo));
-    color: var(--tinta-fotocopia);
-    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
-    box-shadow: 0 2px 0 var(--tinta-fotocopia);
-  }
-  .barra-audio-play:active {
-    transform: translateY(1px);
-    box-shadow: none;
-  }
-  .barra-audio-avance {
-    flex: 1;
-    min-width: 60px;
-  }
-  .barra-audio-tiempo {
-    flex: none;
-    padding: 3px 6px;
-    border: 1px solid #000;
-    background: #050805;
-    color: var(--acido);
-    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
-  }
-  .barra-audio-altavoz {
-    flex: none;
-    font-size: 15px;
-  }
-  .barra-audio-volumen {
-    flex: none;
-    width: 80px;
-  }
-  :root:is([data-paleta="mate"], [data-paleta="w2k"], [data-paleta="acido"]) .barra-audio {
-    border-radius: 0;
-  }
-  :root[data-paleta="w2k"] .barra-audio {
-    background: #d4d0c8;
-    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, 3px 3px 0 var(--tinta-fotocopia);
-  }
-  :root[data-paleta="w2k"] .barra-audio-play {
-    border-radius: 0;
-    background: #d4d0c8;
-    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040;
-  }
-  :root[data-paleta="acido"] .barra-audio,
-  :root[data-paleta="acido"] .barra-audio-play {
-    border-radius: 0;
-    border-color: #b4f01a;
-    background: #050805;
-    color: #b4f01a;
-    box-shadow: none;
-  }
-  @media (max-width: 520px) {
-    .barra-audio {
-      flex-wrap: wrap;
-    }
-    .barra-audio-avance {
-      flex-basis: calc(100% - 50px);
-    }
-    .barra-audio-volumen {
-      flex: 1;
-    }
-  }
+
 }
 
 /* ---- Radio 11.5: 66.6 EN VIVO, Frecuencia modulada compacta y selector de la Videoteca ---- */

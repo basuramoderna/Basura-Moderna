@@ -6,7 +6,7 @@ aceptar esa licencia. Por cada fuente (un .otf o .ttf dentro de assets/tipografi
 1. Si su ficha interna no dice la licencia, se la escribe (OFL 1.1, con su enlace).
 2. Crea la versión web .woff2 al lado (es la que carga la caja de muestra).
 3. Arma el .zip de descarga: la fuente, OFL.txt (su copyright más el texto de la licencia) y LEEME.txt.
-   El .zip sale siempre igual si nada cambió (fechas fijas), así no ensucia el historial.
+   El .zip se reescribe solo si cambió lo que lleva adentro, así no ensucia el historial.
 4. Anota en el JSON «web», «descarga», «peso» (KB del .zip) y «faltan»: los caracteres obligatorios que no tiene
    (mayúsculas, minúsculas, Ñ, tildes, ¡¿, números y puntuación). Si falta algo, la caja dice «EN OBRA».
 """
@@ -66,7 +66,7 @@ def leeme(tipo, archivo, faltan):
 
 
 def zip_fijo(destino, archivos):
-    """Un .zip byte a byte igual mientras su contenido no cambie."""
+    """Escribe el .zip solo si cambió su contenido."""
     memoria = io.BytesIO()
     with zipfile.ZipFile(memoria, "w", zipfile.ZIP_DEFLATED) as z:
         for nombre, datos in archivos:
@@ -75,8 +75,15 @@ def zip_fijo(destino, archivos):
             info.external_attr = 0o644 << 16
             z.writestr(info, datos)
     nuevo = memoria.getvalue()
-    if destino.is_file() and destino.read_bytes() == nuevo:
-        return False
+    # Se compara lo que lleva adentro, no los bytes: la compresión cambia entre versiones de Python
+    # (la de GitHub y la de cada computador) aunque el contenido sea el mismo.
+    if destino.is_file():
+        try:
+            with zipfile.ZipFile(destino) as viejo:
+                if sorted((i.filename, viejo.read(i)) for i in viejo.infolist()) == sorted(archivos):
+                    return False
+        except zipfile.BadZipFile:
+            pass
     destino.write_bytes(nuevo)
     return True
 

@@ -10,8 +10,7 @@ Pasos:
   paginas      partes compartidas de los HTML y versión del sitio (?v=)     paginas.py
   imagenes     miniaturas de afiches, copias locales de portadas, Leaflet   imagenes.py
   codigos      BMT#… de cada tocata y BMA#… de cada artista (data/codigos.json) codigos.py
-  compartir    fichas con dirección propia (tocatas/BMT001/…, BMA001/…)      compartir.py
-               y las páginas viejas de t/, que mandan a la nueva
+  compartir    fichas con dirección propia (tocatas/BMT001/…, artistas/BMA001/…) compartir.py
   calendario   cartelera.ics para suscribirse                               calendario.py
   tipografias  versión web, licencia OFL y .zip de cada tipografía de Laucha  tipografias.py
 """

@@ -34,10 +34,7 @@
     .titular {
       margin-bottom: 26px;
     }
-    .bajada-seccion {
-      margin-bottom: 30px;
-      padding: 1rem 1.1rem;
-    }
+
     /* Ventanas: el texto no pegado al borde */
     .ventana-cuerpo > .manifiesto-texto,
     .manifiesto-texto {
@@ -60,9 +57,7 @@
     .lista-logros {
       gap: 14px 6px;
     }
-    .tocatas-artista {
-      gap: 12px;
-    }
+
     .desc-evento h2,
     .cuerpo-artista > h2 {
       margin-top: 2.2rem;

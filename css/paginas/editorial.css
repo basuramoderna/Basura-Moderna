@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Editorial Laucha: Publicaciones (lector de fanzines y flechas), Habla Basura, Haz tu fanzine y Tipografías.
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
@@ -20,41 +23,7 @@
     mix-blend-mode: multiply;
     pointer-events: none;
   }
-  .mini-zine {
-    position: absolute;
-    top: 2%;
-    bottom: -40%;
-    left: 37%;
-    width: 39%;
-    background: #e9e6d8;
-    border: 1px solid black;
-    box-shadow: 4px 3px #7d776e,6px 4px #242220,9px 7px 0 #eeeae0;
-    transform: rotate(13deg);
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 3%;
-    padding: 4% 2% 2%;
-  }
-  .mini-zine::before {
-    position: absolute;
-    content: "";
-    left: 4px;
-    top: 7%;
-    bottom: 5%;
-    border-left: 1px solid #8d877c;
-  }
-  .mini-zine img:first-child {
-    width: 83%;
-    height: 22%;
-    object-fit: contain;
-  }
-  .mini-zine img:nth-child(2) {
-    width: 83%;
-    height: 66%;
-    object-fit: contain;
-  }
+
   .visor {
     position: fixed;
     inset: 0;
@@ -199,13 +168,7 @@
   }
 
   /* ---- Capa punk: contenido ---- */
-  .sobre-laucha {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-    gap: clamp(24px, 4vw, 56px);
-    align-items: center;
-    margin-top: 1.4rem;
-  }
+
   .sobre-imagenes {
     position: relative;
     margin: 0;
@@ -413,9 +376,7 @@
     }
   }
   @media (max-width: 760px) {
-    .sobre-laucha {
-      grid-template-columns: 1fr;
-    }
+
     .taller-caras {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

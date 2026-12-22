@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Pie de página: contacto, redes, GIFs y créditos.
+   ========================================================================== */
 @layer sitio {
 
   /* ---- Base ---- */
@@ -88,7 +91,7 @@
     font: 900 clamp(1rem, 1.8vw, 1.55rem)/1.2 var(--display);
     overflow-wrap: anywhere;
   }
-  .contacto-enlace:is(:hover,:focus-visible) {
+  .contacto-enlace:is(:hover, :focus-visible) {
     border-color: var(--rojo);
   }
   /* Ícono de cromo de cada red (9.1) */
@@ -112,7 +115,7 @@
   .icono-cromo .hueco {
     fill: var(--negro);
   }
-  .contacto-enlace:is(:hover,:focus-visible) strong {
+  .contacto-enlace:is(:hover, :focus-visible) strong {
     color: var(--rojo);
   }
   @media (max-width: 520px) {

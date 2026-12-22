@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Fuentes del sitio (@font-face): Roboto, BM Sistema, DejaVu Mono BM y Basura Pixel. Licencias en assets/fuentes/.
+   ========================================================================== */
 @font-face {
   font-family: Roboto;
   src: url("../../assets/fuentes/roboto-negra.woff2") format("woff2");

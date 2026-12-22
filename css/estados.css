@@ -15,7 +15,7 @@
     transition: none;
     scroll-behavior: auto;
   }
-  html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .obra-gif, .barrido-senal) {
+  html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .barrido-senal) {
     display: none;
   }
   html.quieto :is(.afiche-card, .contacto-enlace, .localidades a, .boton.rojo, .botones-88 a, .boton-88):is(:hover, :focus-visible) {
@@ -61,9 +61,10 @@
       font: 11pt/1.4 var(--letra-texto);
     }
     /* Fuera todo lo que es pantalla: barras, banner, adornos, pie, juegos */
-    :is(.barra-sistema, .cabecera-identidad, .franja-localidades, .barra-anclas, .caja-frases, .pie, .saltar,
-      .volver-archivo, .acciones-ficha, .navegar-tocatas, .avisos-logro, .aviso-huevos, .ratita, .huevo-cromo, .galletas, .volver-arriba,
-      .estrellas-costados, .cromo-costados, .barajar, .pista-afiche, .carrusel-fotos, .muro-artista, .filtros-ps2, .sin-senal) {
+    :is(.barra-sistema, .cabecera-identidad, .franja-localidades, .barra-anclas, .caja-frases,
+        .pie, .saltar, .volver-archivo, .acciones-ficha, .navegar-tocatas, .avisos-logro,
+        .aviso-huevos, .ratita, .huevo-cromo, .galletas, .volver-arriba, .estrellas-costados,
+        .cromo-costados, .barajar, .pista-afiche, .carrusel-fotos, .filtros-ps2, .sin-senal) {
       display: none;
     }
     html::after,
