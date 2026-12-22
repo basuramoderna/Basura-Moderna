@@ -8,6 +8,9 @@ Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la e
 - **Fuera cinco logos sin usar** de assets/marcas/ (Warén en letras negras y blancas, Warén negro, BM negro y Laucha en letras negras).
 - **Cajita de frases del banner:** un poco más a la izquierda del título y con más estilo: levemente torcida, rótulo negro «BM» con una luz roja que parpadea (quieta con movimiento reducido), un trozo de cinta adhesiva en la esquina, líneas de escaneo y doble sombra negra y roja. En celular no se corre.
 - **66.6 EN VIVO:** el texto del aviso queda en 0 y 1, como todo lo que está «Próximamente».
+- **Página de privacidad (/privacidad):** dice en tablas qué se guarda, para qué, cuándo se usa y cuándo se borra; qué no se hace (sin analítica, cookies, publicidad ni perfiles); qué servicios de afuera ven tu IP cuando los usas (GitHub Pages, OpenStreetMap, YouTube, Spotify, Cloudflare), con sus políticas; y cómo pedir que se borre algo. Tiene un botón que borra todo lo que el sitio guardó en el navegador (pide un segundo clic porque borra también los logros). La abre en otra pestaña el botón «Sin rastreo» del pie, que sigue dando el logro RASTRÉAME. En celular, cada fila de las tablas se vuelve una ficha.
+- **Regla de la casa:** de «no guardamos nada» a «sin rastreo; se guarda solo lo necesario y se dice en /privacidad».
+- Fuera un comentario viejo («Sitio provisional en github.io…») de las páginas.
 
 ### Versión 12.1
 
