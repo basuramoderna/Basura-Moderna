@@ -2812,6 +2812,46 @@
       ],
       "mini": "assets/afiches/2027-01-09-periodo-estival-vol-3-mini.webp",
       "medio": "assets/afiches/2027-01-09-periodo-estival-vol-3-medio.webp"
+    },
+    {
+      "id": "2027-02-27-tocata-simulada",
+      "titulo": "Tocata Simulada",
+      "fecha": "2027-02-27",
+      "hora": "21:00",
+      "sala": "Bar Pablo Rebolledo",
+      "direccion": "",
+      "ciudad": "Valparaíso",
+      "organiza": [],
+      "colabora": [],
+      "descripcion": "Tocata de mentira para probar la Ticketera con venta propia: no existe, no se cobra y la entrada que se arma es de muestra.",
+      "bandas": [
+        "Flores",
+        "Sapos sin Lengua",
+        "Niños del Cerro"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "afiche": "assets/afiches/2027-02-27-tocata-simulada.webp",
+      "alt": "Afiche simulado: un gato blanco sacando la lengua frente a la cámara.",
+      "afichista": "",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": false,
+      "simulada": true,
+      "tramos": [
+        {
+          "nombre": "Preventa",
+          "precio": 4000,
+          "agotado": false
+        },
+        {
+          "nombre": "Entrada general",
+          "precio": 6000,
+          "agotado": false
+        }
+      ],
+      "mini": "assets/afiches/2027-02-27-tocata-simulada-mini.webp",
+      "medio": "assets/afiches/2027-02-27-tocata-simulada-medio.webp"
     }
   ]
 }

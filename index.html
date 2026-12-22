@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="12.4">
+<html lang="es-CL" data-version="12.5">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,16 +43,16 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=12.4">
+    <link rel="stylesheet" href="css/sitio.css?v=12.5">
     <!-- /comun -->
     <!-- comun:scripts inicio -->
-    <script src="js/datos.js?v=12.4" defer></script>
-    <script src="js/comun.js?v=12.4" defer></script>
-    <script src="js/inicio.js?v=12.4" defer></script>
-    <script src="js/y2k.js?v=12.4" defer></script>
-    <script src="js/ps2.js?v=12.4" defer></script>
-    <script src="js/logros.js?v=12.4" defer></script>
-    <script src="js/juegos.js?v=12.4" defer></script>
+    <script src="js/datos.js?v=12.5" defer></script>
+    <script src="js/comun.js?v=12.5" defer></script>
+    <script src="js/inicio.js?v=12.5" defer></script>
+    <script src="js/y2k.js?v=12.5" defer></script>
+    <script src="js/ps2.js?v=12.5" defer></script>
+    <script src="js/logros.js?v=12.5" defer></script>
+    <script src="js/juegos.js?v=12.5" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-inicio">
@@ -99,43 +99,23 @@
       </section>
       <section class="ancho seccion manifiesto" aria-labelledby="que-es-bm">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="que-es-bm">QUÉ $%&amp;! ES BASURA MODERNA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <!-- 12.2: el manifiesto en papeles de collage, en orden de lectura, con fotos entremedio -->
-        <div class="collage-manifiesto">
-          <p class="papel papel-hueso papel-1">Somos un colectivo artístico nacido en la ciudad de La Calera,</p>
-          <figure class="collage-foto foto-1">
-            <img src="assets/fotos/2026-12-05-hasta-nunca-flores/01-dsc1430-mini.webp" width="540" height="360" loading="lazy" alt="Flores en el escenario del Centro Cultural La Calera, con billetes gigantes de dos mil pesos como escenografía.">
-          </figure>
-          <p class="papel papel-rojo papel-2">compuesto por músicos, gestores culturales, ilustradores, fotógrafos y periodistas,</p>
-          <p class="papel papel-acido papel-3">todos de la región de Valparaíso.</p>
-          <figure class="collage-foto foto-2">
-            <img src="assets/fotos/2026-12-05-hasta-nunca-flores/05-dsc1531-mini.webp" width="540" height="360" loading="lazy" alt="Cantante de pelo rojo cantando con guitarra bajo luz azul.">
-          </figure>
-          <p class="papel papel-cuaderno papel-4">Nuestro objetivo es generar movimiento, instancias y oportunidades desde la autogestión y el apoyo mutuo,</p>
-          <figure class="collage-foto foto-3">
-            <img src="assets/fotos/2026-12-05-hasta-nunca-flores/15-dsc1524-mini.webp" width="360" height="540" loading="lazy" alt="Guitarrista de pelo fucsia junto a los amplificadores.">
-          </figure>
-          <p class="papel papel-negro papel-5">y promover la cultura underground de las artes chilenas mediante la realización de eventos y contenido audiovisual,</p>
-          <p class="papel papel-diario papel-6">con una organización comprometida con <mark>derribar el abandono</mark> en el que se encuentran las disciplinas creativas actualmente.</p>
-          <figure class="collage-foto foto-4">
-            <img src="assets/fotos/2026-12-05-hasta-nunca-flores/10-dsc1344-mini.webp" width="540" height="360" loading="lazy" alt="Bajista entre humo azul.">
-          </figure>
-          <p class="collage-credito">Fotos: Paula «Malito» Peña, en <a href="tocatas/BMT067/hasta_nunca_flores">Hasta nunca Flores</a>.</p>
-        </div>
+        <!-- 12.5: papeles lado a lado y fotos chicas que se amplían; los textos vienen de data/inicio.json -->
+        <div class="collage-manifiesto" id="collage-manifiesto"></div>
         <img class="sticker sticker-manifiesto" src="assets/decoracion/sticker-rata-roja.webp" alt="" aria-hidden="true">
       </section>
       <section class="ancho seccion contacto" aria-labelledby="contacto-titulo">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="contacto-titulo">CONTÁCTANOS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
         <!-- 12.2: un afiche de poste con tiritas para arrancar, una por cada forma de contacto -->
         <div class="afiche-contacto">
-          <p class="afiche-contacto-grito" aria-hidden="true">Escríbenos</p>
-          <p class="afiche-contacto-texto">Para tocar, armar una fecha, mostrar tu arte o lo que sea. <strong>Arranca una tirita.</strong></p>
-          <ul class="tiras-contacto" aria-label="Formas de contactarnos">
-            <li><a href="https://www.instagram.com/basuramoderna.cl/" class="contacto-enlace tira"><span>Instagram</span><strong>@basuramoderna.cl</strong></a></li>
-            <li><a href="mailto:contacto@basuramoderna.cl" class="contacto-enlace tira"><span>Correo</span><strong>contacto@basuramoderna.cl</strong></a></li>
+          <p class="afiche-contacto-grito">Nada como vernos las caras</p>
+          <p class="afiche-contacto-texto">Seguirnos en las redes es una gran idea, pero para colaborar y estar en contacto, nada le gana a conocernos en persona en alguno de nuestros eventos.</p>
+          <ul class="tiras-contacto" aria-label="Redes y correo">
+            <li><a href="https://www.instagram.com/basuramoderna.cl/" class="contacto-enlace tira"><strong>@basuramoderna.cl</strong></a></li>
+            <li><a href="mailto:contacto@basuramoderna.cl" class="contacto-enlace tira"><strong>contacto@basuramoderna.cl</strong></a></li>
             <li class="tira-arrancada" aria-hidden="true"></li>
-            <li><a href="https://www.youtube.com/@basuramoderna" class="contacto-enlace tira"><span>YouTube</span><strong>@basuramoderna</strong></a></li>
-            <li><a href="https://www.instagram.com/laucha.editorial/" class="contacto-enlace tira tira-laucha"><span>Editorial Laucha · Instagram</span><strong>@laucha.editorial</strong></a></li>
-            <li><a href="https://www.instagram.com/66.6warenfm/" class="contacto-enlace tira tira-waren"><span>Warén FM · Instagram</span><strong>@66.6warenfm</strong></a></li>
+            <li><a href="https://www.youtube.com/@basuramoderna" class="contacto-enlace tira"><strong>@basuramoderna</strong></a></li>
+            <li><a href="https://www.instagram.com/laucha.editorial/" class="contacto-enlace tira tira-laucha"><strong>@laucha.editorial</strong></a></li>
+            <li><a href="https://www.instagram.com/66.6warenfm/" class="contacto-enlace tira tira-waren"><strong>@66.6warenfm</strong></a></li>
           </ul>
         </div>
       </section>

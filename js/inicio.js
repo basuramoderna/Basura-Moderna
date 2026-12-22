@@ -100,3 +100,31 @@ window.datosListos.then(datos => {
   pintar();
   alCambiarElDia(pintar);
 });
+
+// Manifiesto (12.5): los papeles y las fotos salen de data/inicio.json (pestaña «Inicio» de la planilla).
+// Las fotos van chicas entre los papeles; el crédito aparece solo al ampliarlas.
+async function montarManifiesto() {
+  const collage = document.getElementById("collage-manifiesto");
+  if (!collage) return;
+  const datos = await fetch("data/inicio.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  const papeles = datos.manifiesto || [];
+  const fotos = datos.fotos || [];
+  // foto k va después del papel floor((k + 1) · papeles / fotos): repartidas parejo
+  const despues = new Map(fotos.map((f, k) => [Math.max(1, Math.floor((k + 1) * papeles.length / fotos.length)), f]));
+  papeles.forEach((papel, i) => {
+    const p = nodo("p", "papel papel-" + (papel.papel || "hueso"));
+    // **así** queda subrayado en rojo
+    String(papel.texto || "").split(/\*\*(.+?)\*\*/).forEach((trozo, j) => p.append(j % 2 ? nodo("mark", "", trozo) : trozo));
+    collage.append(p);
+    const foto = despues.get(i + 1);
+    if (!foto) return;
+    const pie = nodo("span");
+    const [antes, donde] = String(foto.pie || "").split(/, en |, /);
+    pie.append(antes || "", donde ? ", en " : "", donde && foto.enlace ? enlace(donde, foto.enlace, "") : donde || "");
+    const marco = nodo("figure", "collage-foto");
+    marco.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar foto", pie, foto.mini));
+    collage.append(marco);
+  });
+}
+montarManifiesto();
+

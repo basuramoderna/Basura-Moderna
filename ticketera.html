@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="12.4">
+<html lang="es-CL" data-version="12.5">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,17 +43,19 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=12.4">
+    <link rel="stylesheet" href="css/sitio.css?v=12.5">
     <!-- /comun -->
-    <script src="vendor/qr/qrcode.min.js?v=12.4" defer></script>
-    <!-- comun:scripts ticketera -->
-    <script src="js/datos.js?v=12.4" defer></script>
-    <script src="js/comun.js?v=12.4" defer></script>
-    <script src="js/ticketera.js?v=12.4" defer></script>
-    <script src="js/y2k.js?v=12.4" defer></script>
-    <script src="js/ps2.js?v=12.4" defer></script>
-    <script src="js/logros.js?v=12.4" defer></script>
-    <script src="js/juegos.js?v=12.4" defer></script>
+    <link rel="stylesheet" href="css/mapa-vendor.css?v=12.5">
+    <script src="vendor/qr/qrcode.min.js?v=12.5" defer></script>
+    <!-- comun:scripts mapa ticketera -->
+    <script src="js/datos.js?v=12.5" defer></script>
+    <script src="js/comun.js?v=12.5" defer></script>
+    <script src="js/mapa.js?v=12.5" defer></script>
+    <script src="js/ticketera.js?v=12.5" defer></script>
+    <script src="js/y2k.js?v=12.5" defer></script>
+    <script src="js/ps2.js?v=12.5" defer></script>
+    <script src="js/logros.js?v=12.5" defer></script>
+    <script src="js/juegos.js?v=12.5" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-ticketera">
@@ -94,41 +96,16 @@
     </header>
     <!-- /comun -->
     <main id="principal">
+      <ol class="ancho pasos-ticketera" aria-label="Cómo funciona">
+        <li><b>Eliges</b> tocata y entradas.</li>
+        <li><b>Pagas en Flow.</b> Tu tarjeta nunca pasa por aquí.</li>
+        <li><b>Te llega la entrada</b> al correo, con su QR.</li>
+        <li><b>En la puerta</b> escaneamos el QR. Listo.</li>
+      </ol>
       <section class="ancho seccion" id="a-la-venta" aria-labelledby="titulo-venta">
         <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-venta">A LA VENTA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div id="lista-venta" class="lista-venta"></div>
-      </section>
-      <section class="ancho seccion" id="comprar" aria-labelledby="titulo-comprar">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-comprar">COMPRAR</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="compra-y-entrada">
-          <div class="ventana ventana-compra">
-            <div class="ventana-barra"><span>comprar_entrada.exe</span></div>
-            <div class="ventana-cuerpo">
-              <p class="aviso-prueba"><strong>MODO PRUEBA.</strong> La venta propia todavía no abre: esta es una muestra de cómo funcionará. No se cobra, no se guarda y no se envía nada.</p>
-              <form id="form-compra" class="form-compra" novalidate>
-                <label>Tocata <select id="compra-tocata" name="tocata"></select></label>
-                <label>Tipo de entrada <select id="compra-tipo" name="tipo"></select></label>
-                <label>Cantidad <input id="compra-cantidad" name="cantidad" type="number" min="1" max="6" value="1" inputmode="numeric"></label>
-                <label>Tu nombre <small>(opcional, sale en la entrada)</small> <input id="compra-nombre" name="nombre" type="text" maxlength="40" autocomplete="off"></label>
-                <label>Tu correo <small>(ahí te llega la entrada)</small> <input id="compra-correo" name="correo" type="email" maxlength="80" autocomplete="off" placeholder="tu@correo.cl"></label>
-                <p class="nota-privacidad">Antes de abrir la venta, la página de <a href="privacidad" target="_blank" rel="noopener">privacidad</a> dirá exactamente qué datos se guardan para comprar, para qué y cuándo se borran.</p>
-                <p class="total-compra" id="compra-total">Total: precio por anunciar</p>
-                <button type="submit" class="boton rojo" disabled aria-disabled="true">Pagar con Flow · pronto</button>
-              </form>
-            </div>
-          </div>
-          <div class="entrada-muestra" id="entrada-muestra" aria-live="polite"></div>
-        </div>
-      </section>
-      <section class="ancho seccion" id="como-funciona" aria-labelledby="titulo-como">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-como">CÓMO FUNCIONA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <ol class="pasos-ticketera">
-          <li><b>Eliges</b> la tocata y cuántas entradas quieres.</li>
-          <li><b>Pagas en Flow.</b> Tu tarjeta se ingresa allá: nunca pasa por este sitio.</li>
-          <li><b>Te llega la entrada</b> a tu correo, desde entradas@basuramoderna.cl, con un código QR.</li>
-          <li><b>En la puerta</b> escaneamos el QR desde un celular, aunque no haya señal.</li>
-        </ol>
-        <p class="nota-otras">Algunas tocatas venden sus entradas en otras boleterías (como Portaltickets). En esas, el botón te lleva directo allá.</p>
+        <div id="afiches-venta" class="afiches-venta"></div>
+        <section id="detalle-venta" class="detalle-venta" aria-live="polite" hidden></section>
       </section>
     </main>
     <!-- comun:pie -->

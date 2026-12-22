@@ -3,22 +3,32 @@
    tiritas para arrancar (12.2).
    ========================================================================== */
 @layer sitio {
-  /* ---- Manifiesto: un papel por frase, en el orden en que se lee ---- */
+  /* ---- Manifiesto (12.5): papeles lado a lado y fotos chicas entremedio, en una sola pantalla ---- */
   .collage-manifiesto {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: start;
-    gap: 18px 22px;
-    max-width: 1080px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 22px 20px;
+    max-width: 1240px;
     margin: 0 auto;
   }
   .papel {
     position: relative;
+    flex: 1 1 240px;
+    max-width: 340px;
     margin: 0;
-    padding: clamp(14px, 2vw, 24px) clamp(16px, 2.4vw, 28px);
-    font: 700 var(--cuerpo-base)/1.45 var(--letra-texto);
+    padding: 16px 20px;
+    font: 700 var(--cuerpo-texto)/1.4 var(--letra-texto);
     box-shadow: 5px 5px 0 rgba(0, 0, 0, .55);
     transform: rotate(var(--giro, 0deg));
+  }
+  .papel:nth-of-type(3n + 1) { --giro: -1.6deg; --cinta-x: 18%; }
+  .papel:nth-of-type(3n + 2) { --giro: 1.2deg; --cinta-x: 62%; }
+  .papel:nth-of-type(3n) { --giro: -.6deg; --cinta-x: 38%; }
+  .papel:first-of-type {
+    font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+    line-height: 1.2;
   }
   /* Trozo de cinta adhesiva arriba de cada papel */
   .papel::before {
@@ -48,12 +58,12 @@
   }
   .papel-cuaderno {
     background:
-      linear-gradient(90deg, transparent 34px, rgba(255, 55, 47, .55) 34px 36px, transparent 36px),
-      repeating-linear-gradient(transparent 0 26px, rgba(80, 140, 220, .35) 26px 27px),
+      linear-gradient(90deg, transparent 30px, rgba(255, 55, 47, .55) 30px 32px, transparent 32px),
+      repeating-linear-gradient(transparent 0 24px, rgba(80, 140, 220, .35) 24px 25px),
       #f6f3ea;
-    padding-left: 50px;
+    padding-left: 42px;
     color: #1d2a44;
-    font: 400 var(--cuerpo-base)/27px var(--mono);
+    font: 400 var(--cuerpo-texto)/25px var(--mono);
   }
   .papel-negro {
     background: radial-gradient(#ffffff10 1px, transparent 1.2px) 0 0 / 3px 3px, #111;
@@ -64,82 +74,52 @@
   .papel-diario {
     background: linear-gradient(rgba(232, 226, 210, .95), rgba(232, 226, 210, .95)), url("../../assets/decoracion/fotocopia.webp") center/260px, #e8e2d2;
     color: #1b1a17;
-    font: 400 clamp(1.1rem, 1.9vw, 1.45rem)/1.3 Georgia, "Times New Roman", serif;
+    font: 400 clamp(1.05rem, 1.6vw, 1.3rem)/1.3 Georgia, "Times New Roman", serif;
     clip-path: polygon(0 3%, 6% 0, 15% 2%, 27% 0, 41% 3%, 58% 0, 72% 2%, 88% 0, 100% 3%, 99% 52%, 100% 97%, 84% 100%, 66% 97%, 47% 100%, 31% 98%, 14% 100%, 0 97%, 1% 48%);
   }
-  .papel-diario mark {
+  .papel-diario::before { display: none; }
+  .papel mark {
     padding: 0 .15em;
     background: linear-gradient(transparent 12%, rgba(255, 55, 47, .85) 12% 88%, transparent 88%);
     color: #fff;
   }
-  .papel-1 { grid-column: 1 / 8; --giro: -1.6deg; font-size: clamp(1.25rem, 2.4vw, 1.9rem); line-height: 1.2; }
-  .papel-2 { grid-column: 2 / 8; --giro: 1.2deg; --cinta-x: 12%; }
-  .papel-3 { grid-column: 3 / 9; --giro: -2.4deg; --cinta-x: 70%; justify-self: start; }
-  .papel-4 { grid-column: 1 / 7; --giro: .8deg; --cinta-x: 60%; }
-  .papel-5 { grid-column: 1 / 7; --giro: -1deg; --cinta-x: 20%; margin-top: 12px; }
-  .papel-6 { grid-column: 2 / 11; --giro: .6deg; }
-  .papel-6::before { display: none; }
-  /* Fotos: impresas en papel, con borde blanco y una cinta */
+  /* Fotos chicas, impresas con borde blanco; al tocarlas se amplían con su crédito */
   .collage-foto {
-    position: relative;
+    flex: 0 0 auto;
+    width: clamp(104px, 10vw, 144px);
     margin: 0;
-    padding: 8px 8px 22px;
+    padding: 6px 6px 16px;
     background: #f4f1e8;
-    box-shadow: 5px 6px 0 rgba(0, 0, 0, .55);
-    transform: rotate(var(--giro, 0deg));
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, .55);
+    transform: rotate(var(--giro, 3deg));
+  }
+  .collage-foto:nth-of-type(even) { --giro: -4deg; }
+  .collage-foto .ampliar {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
   }
   .collage-foto img {
     display: block;
     width: 100%;
-    height: auto;
-    filter: contrast(1.08) saturate(.9);
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: contrast(1.1) saturate(.85);
   }
-  .collage-foto::after {
-    content: "";
-    position: absolute;
-    top: -9px;
-    right: 18%;
-    width: 58px;
-    height: 16px;
-    background: rgba(241, 240, 233, .72);
-    transform: rotate(5deg);
-  }
-  .foto-1 { grid-column: 8 / 13; grid-row: 1 / 3; --giro: 3deg; }
-  .foto-2 { grid-column: 9 / 13; grid-row: 3 / 5; --giro: -3.5deg; margin-top: 10px; }
-  .foto-3 { grid-column: 7 / 10; grid-row: 4 / 6; --giro: 4deg; margin-top: 18px; }
-  .foto-4 { grid-column: 11 / 13; --giro: -5deg; align-self: center; }
-  .collage-credito {
-    grid-column: 1 / -1;
-    margin: 6px 0 0;
-    color: var(--ceniza);
-    font: var(--cuerpo-mini)/1.4 var(--mono);
-    text-align: right;
-  }
-  .collage-credito a {
-    color: inherit;
+  .collage-foto:is(:hover, :focus-within) {
+    transform: rotate(0) scale(1.06);
   }
   .sticker-manifiesto {
     top: 6.5rem;
     right: calc(50% - 41rem);
   }
-  @media (max-width: 900px) {
-    /* En pantallas angostas, una columna: papeles y fotos alternando lados */
-    .collage-manifiesto {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-    }
-    .collage-manifiesto > * {
-      grid-column: 1 / -1 !important;
-      grid-row: auto !important;
-    }
-    .collage-foto {
-      width: 72%;
-      margin-top: 0 !important;
-    }
-    .foto-1, .foto-3 { justify-self: end; }
-    .foto-3 { width: 52%; }
-    .foto-4 { width: 60%; justify-self: start; }
-    .papel-3 { justify-self: center; }
+  @media (max-width: 760px) {
+    /* En el celular, cada foto comparte fila con un papel */
+    .papel { flex: 1 1 calc(62% - 10px); max-width: none; padding: 12px 14px; }
+    .collage-foto { width: calc(34% - 10px); }
   }
 
   /* ---- Contacto: afiche de poste con tiritas para arrancar ---- */
@@ -167,15 +147,17 @@
   .afiche-contacto::before { left: -18px; transform: rotate(-32deg); }
   .afiche-contacto::after { right: -18px; transform: rotate(30deg); }
   .afiche-contacto-grito {
-    margin: 0 0 6px;
-    font: clamp(2.6rem, 7vw, 5rem)/1.15 "Rata Recorta", var(--display);
+    margin: 0 0 8px;
+    font: clamp(2.2rem, 6vw, 4.4rem)/1.1 "Rata Recorta", var(--display);
     text-align: center;
+    text-wrap: balance;
   }
   .afiche-contacto-texto {
-    max-width: 52ch;
+    max-width: 50ch;
     margin: 0 auto clamp(20px, 3vw, 30px);
     font: 700 var(--cuerpo-base)/1.45 var(--letra-texto);
     text-align: center;
+    text-wrap: pretty;
   }
   .tiras-contacto {
     display: flex;
@@ -191,51 +173,45 @@
   .tiras-contacto li + li {
     border-left: 2px dashed rgba(21, 20, 19, .55);
   }
-  /* Cada tirita: la red y el dato escritos de lado, como en los afiches de verdad, y el ícono abajo */
+  /* Cada tirita: el dato grande, escrito de lado como en los afiches de poste, y el ícono abajo.
+     Cada una con su letra, como si cada quien la hubiera escrito a su manera. */
   .tira.contacto-enlace {
-    display: grid;
-    grid-template: "red dato" 1fr "icono icono" auto / auto auto;
-    justify-content: center;
-    gap: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     height: 100%;
-    min-height: 240px;
-    padding: 14px 6px 16px;
+    min-height: 300px;
+    padding: 16px 4px 14px;
     border: 0;
     background: none;
     color: var(--tinta-fotocopia);
     text-decoration: none;
-    transform-origin: top center;
-    transition: transform .12s, background .12s;
+    transition: background .12s, color .12s;
   }
   .tira .icono-cromo {
-    grid-area: icono;
-    justify-self: center;
-    width: 30px;
-    height: 30px;
+    flex: none;
+    width: 32px;
+    height: 32px;
   }
-  .tira span:not(.icono-cromo),
   .tira strong {
+    order: -1;
     writing-mode: vertical-rl;
     white-space: nowrap;
+    font: 900 clamp(1.1rem, 2.2vw, 1.8rem)/1 var(--display);
+    letter-spacing: -.01em;
   }
-  .tira span:not(.icono-cromo) {
-    grid-area: red;
-    font: 700 var(--cuerpo-mini)/1 var(--mono);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    opacity: .8;
-  }
-  .tira strong {
-    grid-area: dato;
-    font: 700 var(--cuerpo-chico)/1.1 var(--letra-texto);
-  }
+  .tiras-contacto li:nth-child(2) strong { font: 700 clamp(.95rem, 1.6vw, 1.25rem)/1 var(--mono); letter-spacing: -.04em; }
+  .tiras-contacto li:nth-child(4) strong { font: clamp(1.1rem, 2vw, 1.6rem)/1 var(--letra-pixel); }
+  .tiras-contacto li:nth-child(5) strong { font: italic 400 clamp(1.15rem, 2vw, 1.6rem)/1 Georgia, "Times New Roman", serif; }
+  .tiras-contacto li:nth-child(6) strong { font: 900 clamp(1rem, 1.8vw, 1.45rem)/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
   .tira-laucha { background: color-mix(in srgb, var(--rojo) 16%, transparent); }
   .tira-waren { background: color-mix(in srgb, var(--acido) 30%, transparent); }
-  /* Al pasar el mouse, la tira se tuerce como si la fueran a arrancar */
+  /* Al pasar el mouse la tira solo se oscurece: se queda en su lugar */
   .tira.contacto-enlace:is(:hover, :focus-visible) {
     background: var(--tinta-fotocopia);
-    color: var(--acido);
-    transform: rotate(-4deg) translateY(4px);
+    color: var(--hueso);
   }
   .tira.contacto-enlace:focus-visible {
     outline: 3px solid var(--rojo);
@@ -250,7 +226,7 @@
   }
   @media (max-width: 520px) {
     .tira.contacto-enlace {
-      min-height: 210px;
+      min-height: 250px;
       padding-inline: 2px;
     }
     .tira-arrancada {

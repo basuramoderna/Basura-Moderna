@@ -1,79 +1,16 @@
-// Ticketera (12.3): construcción inicial, sin cobro todavía.
-// - A la venta: las próximas tocatas, cada una en un boleto como el de su ficha. Si vende en otra
-//   boletería (ventaEntradas en data/tocatas.json, p. ej. «Portaltickets»), el botón lleva allá.
-// - Comprar: formulario de muestra. No envía, no guarda y no cobra nada: solo arma la entrada de
-//   muestra al lado, para ver cómo se verá. El pago con Flow y el envío del correo vienen después.
+// Ticketera (12.3, rehecha en 12.5): las próximas tocatas como afiches grandes; al tocar uno se abre
+// abajo su ficha de venta (lineup, descripción, fecha, mapa, precios y la compra). Si vende en otra
+// boletería (ventaEntradas + entrada en data/tocatas.json) el botón lleva allá; si no, va el formulario
+// de venta propia, que todavía no cobra: al enviarlo arma la entrada de muestra.
+// Las tocatas «simuladas» no salen en el inicio ni en el archivo, pero sí aquí, de relleno.
 
 const pesos = n => "$" + Number(n).toLocaleString("es-CL");
-
-function boletoDeVenta(evento) {
-  const tonos = (window.datosTonos || {})[evento.afiche] || {};
-  const tarjeta = nodo("article", "venta-tocata");
+const tonosDe = evento => (window.datosTonos || {})[evento.afiche] || {};
+function pintarTonos(elemento, evento) {
+  const tonos = tonosDe(evento);
   for (const [variable, valor] of [["--acento", tonos.acento], ["--tinta-acento", tonos.tinta], ["--otro", tonos.otro], ["--tinta-otro", tonos.tintaOtro]]) {
-    if (valor) tarjeta.style.setProperty(variable, valor);  // los tonos del afiche, como en su ficha
+    if (valor) elemento.style.setProperty(variable, valor);  // los tonos del afiche, como en su ficha
   }
-  const miniatura = nodo("div", "venta-afiche");
-  if (evento.afiche) {
-    const img = imagen(evento.mini || evento.afiche, evento.alt || "");
-    img.loading = "lazy";
-    miniatura.append(img);
-  } else miniatura.append(aficheTipografico(evento));
-  const cuerpo = nodo("div", "venta-cuerpo");
-  const codigo = codigoFicha("tocatas", evento.id);
-  if (codigo) cuerpo.append(nodo("p", "codigo-ficha", codigo));
-  cuerpo.append(enlace(evento.titulo, fichaURL(evento.id), "venta-titulo"));
-  if (evento.bandas?.length) cuerpo.append(nodo("p", "venta-bandas", evento.bandas.join(" ✶ ")));
-  const boleto = nodo("div", "boleto-tocata");
-  const datos = nodo("dl", "datos");
-  for (const [clave, icono, valor] of [
-    ["Fecha", "calendario", fechaCL(evento.fecha)],
-    ["Hora", "reloj", evento.hora ? evento.hora + " h" : "Por anunciar"],
-    ["Lugar", "pin", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")],
-    ["Venta", "boleto", evento.ventaEntradas || "Basura Moderna (pronto)"]
-  ]) {
-    const fila = nodo("div", "dato-boleto");
-    const dt = nodo("dt");
-    dt.innerHTML = iconoCromo(icono);
-    dt.append(nodo("span", "", clave));
-    fila.append(dt, nodo("dd", "", valor));
-    datos.append(fila);
-  }
-  const talon = nodo("div", "talon-boleto");
-  talon.setAttribute("aria-hidden", "true");
-  talon.append(nodo("span", "", "ENTRADA"), nodo("span", "talon-codigo", codigo || "BM"), nodo("span", "", evento.fecha.split("-").reverse().join("·")));
-  boleto.append(datos, talon);
-  const acciones = nodo("div", "venta-acciones");
-  if (urlExterna(evento.entrada)) {
-    const ir = externo("Comprar" + (evento.ventaEntradas ? " en " + evento.ventaEntradas : ""), evento.entrada, "boton rojo");
-    ir.setAttribute("aria-label", "Comprar entradas para " + evento.titulo + (evento.ventaEntradas ? " en " + evento.ventaEntradas : "") + " (se abre en otra pestaña)");
-    acciones.append(ir);
-  } else {
-    const espera = nodo("span", "boton rojo deshabilitado", evento.ventaEntradas ? "Entradas vía " + evento.ventaEntradas : "Entradas por anunciar");
-    espera.setAttribute("aria-disabled", "true");
-    acciones.append(espera);
-  }
-  const probar = nodo("a", "boton boton-secundario", "Probar la compra");
-  probar.href = "#comprar";
-  probar.addEventListener("click", () => {
-    const selector = document.getElementById("compra-tocata");
-    selector.value = evento.id;
-    selector.dispatchEvent(new Event("change"));
-  });
-  acciones.append(probar);
-  cuerpo.append(boleto);
-  if (evento.tramos?.length) {
-    const tramos = nodo("ul", "tramos-venta");
-    for (const t of evento.tramos) {
-      const li = nodo("li", t.agotado ? "agotado" : "");
-      li.append(nodo("span", "", t.nombre), nodo("b", "", pesos(t.precio)));
-      if (t.agotado) li.append(nodo("em", "", "Agotada"));
-      tramos.append(li);
-    }
-    cuerpo.append(tramos);
-  }
-  cuerpo.append(acciones);
-  tarjeta.append(miniatura, cuerpo);
-  return tarjeta;
 }
 
 // ---- Código de la entrada ----
@@ -140,61 +77,150 @@ function entradaAntigua({ evento, tramo, serie, nombre, qr, muestra }) {
   return entrada;
 }
 
-function montarCompra(proximas) {
-  const form = document.getElementById("form-compra");
-  const selector = document.getElementById("compra-tocata");
-  const tipo = document.getElementById("compra-tipo");
-  const cantidad = document.getElementById("compra-cantidad");
-  const nombre = document.getElementById("compra-nombre");
-  const correo = document.getElementById("compra-correo");
-  const total = document.getElementById("compra-total");
-  const muestra = document.getElementById("entrada-muestra");
-  if (!form) return;
-  if (!proximas.length) {
-    form.replaceChildren(nodo("p", "ticket-vacio", "No hay tocatas a la venta por ahora."));
+let salas = null;
+async function mapaDelLocal(marco, evento) {
+  salas ??= fetch("data/salas.json").then(r => (r.ok ? r.json() : {})).then(d => d.salas || []).catch(() => []);
+  const sala = (await salas).find(x => x.nombre === evento.sala && Number.isFinite(x.lat));
+  if (!sala || !(await cargarLeaflet()) || !marco.isConnected) {
+    marco.remove();
     return;
   }
-  for (const t of proximas) selector.add(new Option(t.titulo + " · " + fechaCL(t.fecha), t.id));
-  form.addEventListener("submit", e => e.preventDefault());  // modo prueba: nunca se envía
-  // Los tipos de entrada de la tocata elegida; las agotadas se ven pero no se pueden elegir
-  const llenarTipos = () => {
-    const t = proximas.find(x => x.id === selector.value) || proximas[0];
-    tipo.replaceChildren();
-    for (const [i, tramo] of (t.tramos || []).entries()) {
-      const opcion = new Option(tramo.nombre + " · " + pesos(tramo.precio) + (tramo.agotado ? " (agotada)" : ""), i);
-      opcion.disabled = !!tramo.agotado;
-      tipo.add(opcion);
-    }
-    if (!tipo.options.length) tipo.add(new Option("Por anunciar", ""));
-    tipo.selectedIndex = Math.max(0, [...tipo.options].findIndex(o => !o.disabled));
-  };
-  let pintadas = 0;
-  const pintar = () => {
-    const t = proximas.find(x => x.id === selector.value) || proximas[0];
-    const n = Math.min(6, Math.max(1, parseInt(cantidad.value, 10) || 1));
-    const tramo = t.tramos?.[tipo.value];
-    total.textContent = tramo && !tramo.agotado ? "Total: " + pesos(tramo.precio * n) : "Total: precio por anunciar";
-    const serie = String(Math.abs([...(correo.value + nombre.value + t.id)].reduce((s, c) => (s * 33 + c.charCodeAt(0)) | 0, 5381)) % 9999 + 1).padStart(4, "0");
-    const crudo = (window.datosCodigos?.tocatas?.[t.id]?.codigo || "BMT000") + "." + serie + "." + (tramo ? tipo.value : 0);
-    const turno = ++pintadas;  // si se escribe rápido, solo dibuja la última
-    firmarMuestra("BM0." + crudo).catch(() => "").then(qr => {
-      if (turno !== pintadas) return;
-      const entrada = entradaAntigua({ evento: t, tramo, serie, nombre: nombre.value.trim(), qr, muestra: true });
-      muestra.replaceChildren(nodo("p", "entrada-rotulo", "Así se verá tu entrada" + (n > 1 ? " (y " + (n - 1) + " más, cada una con su número)" : "") + ":"), entrada);
-    });
-  };
-  for (const campo of [cantidad, nombre, correo]) campo.addEventListener("input", pintar);
-  tipo.addEventListener("change", pintar);
-  selector.addEventListener("change", () => { llenarTipos(); pintar(); });
-  llenarTipos();
-  pintar();
+  const contenedor = nodo("div", "mapa-circuito mapa-local");
+  contenedor.setAttribute("role", "region");
+  contenedor.setAttribute("aria-label", "Mapa: " + sala.nombre);
+  marco.append(contenedor);
+  const { mapa } = mapaToner(contenedor, (sala.sigla || "BM") + ".MAP", evento.ciudad || "");
+  L.marker([sala.lat, sala.lng], { icon: iconoDelLocal(sala, "ne"), title: sala.nombre, alt: sala.nombre, keyboard: false }).addTo(mapa);
+  mapa.setView([sala.lat, sala.lng], 16);
 }
 
-window.datosListos.then(({ tocatas }) => {
+function formularioDeCompra(evento, resultado) {
+  const form = nodo("form", "form-compra");
+  form.noValidate = false;
+  const campo = (rotulo, control) => {
+    const label = nodo("label", "", rotulo);
+    control.required = true;
+    label.append(control);
+    return label;
+  };
+  const tipo = document.createElement("select");
+  tipo.name = "tipo";
+  for (const [i, tramo] of (evento.tramos || []).entries()) {
+    const opcion = new Option(tramo.nombre + " · " + pesos(tramo.precio) + (tramo.agotado ? " · agotada" : ""), i);
+    opcion.disabled = !!tramo.agotado;
+    tipo.add(opcion);
+  }
+  tipo.selectedIndex = [...tipo.options].findIndex(o => !o.disabled);
+  const cantidad = Object.assign(document.createElement("input"), { type: "number", name: "cantidad", min: 1, max: 6, value: 1, inputMode: "numeric" });
+  const nombre = Object.assign(document.createElement("input"), { type: "text", name: "nombre", maxLength: 40, autocomplete: "name" });
+  const correo = Object.assign(document.createElement("input"), { type: "email", name: "correo", maxLength: 80, autocomplete: "email", placeholder: "tu@correo.cl" });
+  const total = nodo("p", "total-compra");
+  const actualizar = () => {
+    const tramo = evento.tramos?.[tipo.value];
+    const n = Math.min(6, Math.max(1, parseInt(cantidad.value, 10) || 1));
+    total.replaceChildren(nodo("span", "", "Total"), nodo("b", "", tramo ? pesos(tramo.precio * n) : "—"));
+  };
+  tipo.addEventListener("change", actualizar);
+  cantidad.addEventListener("input", actualizar);
+  actualizar();
+  const privacidad = nodo("p", "caja-privacidad");
+  privacidad.append("Si tienes dudas respecto al uso de datos, consulta nuestra ", enlace("política de privacidad", "privacidad", ""), ".");
+  const pagar = nodo("button", "boton rojo boton-pagar", "Ir a pagar");
+  pagar.type = "submit";
+  form.append(campo("Entrada", tipo), campo("Cantidad", cantidad), campo("Nombre", nombre), campo("Correo", correo), total, privacidad, pagar);
+  form.addEventListener("submit", async e => {
+    e.preventDefault();  // la venta propia todavía no abre: no se envía ni se guarda nada
+    const tramo = evento.tramos?.[tipo.value];
+    const serie = String(Math.abs([...(correo.value + nombre.value + evento.id)].reduce((s, c) => (s * 33 + c.charCodeAt(0)) | 0, 5381)) % 9999 + 1).padStart(4, "0");
+    const crudo = (window.datosCodigos?.tocatas?.[evento.id]?.codigo || "BMT000") + "." + serie + "." + tipo.value;
+    const qr = await firmarMuestra("BM0." + crudo).catch(() => "");
+    resultado.replaceChildren(nodo("p", "aviso-prueba", "Modo prueba: no se cobró nada. Esta es la entrada que te llegaría."),
+      entradaAntigua({ evento, tramo, serie, nombre: nombre.value.trim(), qr, muestra: true }));
+    resultado.scrollIntoView({ behavior: movimientoReducido.matches ? "auto" : "smooth", block: "nearest" });
+  });
+  return form;
+}
+
+function fichaDeVenta(evento) {
+  const ficha = nodo("article", "ficha-venta");
+  pintarTonos(ficha, evento);
+  const info = nodo("div", "venta-info");
+  const codigo = codigoFicha("tocatas", evento.id);
+  if (codigo) info.append(nodo("p", "codigo-ficha", codigo));
+  const titulo = nodo("h3", "venta-titulo", evento.titulo);
+  titulo.tabIndex = -1;
+  info.append(titulo, nodo("p", "venta-cuando", fechaCL(evento.fecha) + (evento.hora ? " · " + evento.hora + " h" : "")));
+  if (evento.bandas?.length) {
+    const lineup = nodo("ul", "venta-lineup");
+    for (const banda of evento.bandas) lineup.append(nodo("li", "", banda));
+    info.append(lineup);
+  }
+  if (evento.descripcion) info.append(nodo("p", "venta-descripcion", evento.descripcion));
+  info.append(nodo("p", "venta-lugar", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")));
+  const marco = nodo("div", "marco-mapa marco-mapa-local");
+  info.append(marco);
+  mapaDelLocal(marco, evento);
+
+  const compra = nodo("div", "venta-compra");
+  compra.append(nodo("h4", "venta-compra-titulo", "Entradas"));
+  if (evento.tramos?.length) {
+    const tramos = nodo("ul", "tramos-venta");
+    for (const t of evento.tramos) {
+      const li = nodo("li", t.agotado ? "agotado" : "");
+      li.append(nodo("span", "", t.nombre), nodo("b", "", pesos(t.precio)));
+      if (t.agotado) li.append(nodo("em", "", "Agotada"));
+      tramos.append(li);
+    }
+    compra.append(tramos);
+  }
+  if (urlExterna(evento.entrada)) compra.append(externo("Comprar en " + (evento.ventaEntradas || "la boletería"), evento.entrada, "boton rojo boton-pagar"));
+  else if (evento.ventaEntradas) compra.append(nodo("p", "boton rojo deshabilitado boton-pagar", "Venta vía " + evento.ventaEntradas + ", pronto"));
+  const resultado = nodo("div", "resultado-compra");
+  if (!evento.ventaEntradas && !urlExterna(evento.entrada)) {
+    compra.append(evento.tramos?.length ? formularioDeCompra(evento, resultado) : nodo("p", "ticket-vacio", "Entradas por anunciar."));
+  }
+  ficha.append(info, compra, resultado);
+  return ficha;
+}
+
+window.datosListos.then(({ cartelera }) => {
   const hoy = hoyEnChile();
-  const proximas = (tocatas || []).filter(t => t.fecha >= hoy && t.visibleCartelera !== false).sort((a, b) => a.fecha.localeCompare(b.fecha));
-  const lista = document.getElementById("lista-venta");
-  if (proximas.length) proximas.forEach(t => lista.append(boletoDeVenta(t)));
-  else lista.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar."));
-  montarCompra(proximas);
+  const proximas = (cartelera || []).filter(t => t.fecha >= hoy && (t.visibleCartelera !== false || t.simulada))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+  const fila = document.getElementById("afiches-venta");
+  const detalle = document.getElementById("detalle-venta");
+  if (!proximas.length) {
+    fila.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar."));
+    return;
+  }
+  fila.classList.toggle("es-una", proximas.length === 1);
+  const botones = proximas.map(evento => {
+    const boton = nodo("button", "afiche-venta");
+    boton.type = "button";
+    boton.setAttribute("aria-expanded", "false");
+    boton.setAttribute("aria-controls", "detalle-venta");
+    boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha));
+    pintarTonos(boton, evento);
+    if (evento.afiche) {
+      const img = imagen(evento.medio || evento.afiche, evento.alt || "");
+      img.loading = "lazy";
+      boton.append(img);
+    } else boton.append(aficheTipografico(evento));
+    boton.append(nodo("span", "afiche-venta-fecha", fechaCL(evento.fecha, { day: "numeric", month: "short" }).toUpperCase()));
+    boton.addEventListener("click", () => {
+      const abierta = boton.getAttribute("aria-expanded") === "true";
+      botones.forEach(b => b.setAttribute("aria-expanded", "false"));
+      if (abierta) {
+        detalle.hidden = true;
+        return;
+      }
+      boton.setAttribute("aria-expanded", "true");
+      detalle.replaceChildren(fichaDeVenta(evento));
+      detalle.hidden = false;
+      detalle.scrollIntoView({ behavior: movimientoReducido.matches ? "auto" : "smooth", block: "start" });
+      detalle.querySelector(".venta-titulo").focus({ preventScroll: true });
+    });
+    fila.append(boton);
+    return boton;
+  });
 });

@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 12.4
+// CAPA PS2 — versión 12.5
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -183,14 +183,16 @@
     tocatas: ["RUIDO EXCESIVO (VECINOS ALERTADOS)", "DESMONTAJE EN CURSO", "HAZ CLIC AQUÍ", "CAJA ACTIVA AL 600%", "LOS LOCALES NO SON TUS AMIGOS", "APUESTA POR TUS COLEGAS", "FERIA GRÁFICA OBLIGATORIA"],
     editorial: ["PUBLICACIONES ORIGINALES", "LA INDUSTRIA DE LAS IMPRESORAS ES UNA ESTAFA", "HAZ CLIC AQUÍ", "COMO DESATASCAR PAPEL GOOGLE BUSCAR", "TRABAJO EDITORIAL GRÁFICO", "RGB VS CMYK DUELO A MUERTE", "GRACIAS POR TANTO TELKEN"],
     radio: ["TRANSMISIÓN NO AUTORIZADA", "FRECUENCIA INTERVENIDA", "HAZ CLIC AQUÍ", "NO CAMBIES DE DIAL", "HIDEO KOJIMA LO HIZO OTRA VEZ", "ESTAMOS EN TUS PAREDES", "PIRATEA TODO, NO COMPRES NADA"],
-    artistas: ["AMIGXS DEL CIRCUITO", "SIGUE A TUS BANDAS", "HAZ CLIC AQUÍ", "FICHA EN CONSTRUCCIÓN", "ESCUCHA LO LOCAL", "TODO ARTISTA ES TRABAJADORX", "PÁGALES A TUS MÚSICOS"]
+    artistas: ["AMIGXS DEL CIRCUITO", "SIGUE A TUS BANDAS", "HAZ CLIC AQUÍ", "FICHA EN CONSTRUCCIÓN", "ESCUCHA LO LOCAL", "TODO ARTISTA ES TRABAJADORX", "PÁGALES A TUS MÚSICOS"],
+    ticketera: ["VALIDANDO PASE", "ACCESO CONCEDIDO", "HAZ CLIC AQUÍ", "NO A LA REVENTA", "AFORO LIMITADO", "SIN CARGO POR SERVICIO ABUSIVO", "TU QR ES TU LLAVE"]
   };
   const CINTAS = {
     inicio: "VALPARAÍSO ANTIFASCISTA",
     tocatas: "LA REGIÓN TAMBIÉN SUENA",
     editorial: "HAZLO TÚ MISMO",
     radio: "SINTONIZA ANTES DE QUE NOS CLAUSUREN",
-    artistas: "LA ESCENA SOMOS TODXS"
+    artistas: "LA ESCENA SOMOS TODXS",
+    ticketera: "ENTRADA JUSTA PARA TODXS"
   };
   // Cada anotación tiene su propio lugar: dónde va la caja (en % del dibujo) y desde dónde hasta dónde va la línea.
   const ANOTACIONES = {
@@ -198,7 +200,8 @@
     tocatas: { textos: ["REVISA NUESTRA TRAYECTORIA", "COLABORACIÓN, GESTIÓN Y ORGANIZACIÓN DE TOCATAS"], caja: "left:4%;bottom:97%", linea: [10, 3, 40, 50] },
     editorial: { textos: ["EDITORIAL INDEPENDIENTE", "DISTRIBUCIÓN PRESENCIAL"], caja: "right:76%;bottom:94%", linea: [24, 6, 56, 40] },
     radio: { textos: ["ESTACIÓN [[AUTORIZADA]] 66.6", "ORIGEN: [[DESCONOCIDO]]"], caja: "left:58%;bottom:96%", linea: [64, 4, 46, 42] },
-    artistas: { textos: ["DIRECTORIO DEL CIRCUITO", "MÚSICA Y GRÁFICA DE LA REGIÓN"], caja: "right:91%;top:60%", linea: [9, 66, 44, 46] }
+    artistas: { textos: ["DIRECTORIO DEL CIRCUITO", "MÚSICA Y GRÁFICA DE LA REGIÓN"], caja: "right:91%;top:60%", linea: [9, 66, 44, 46] },
+    ticketera: { textos: ["PASE [[FIRMADO]]", "UNA ENTRADA, UNA PERSONA"], caja: "left:62%;top:78%", linea: [64, 82, 40, 52] }
   };
   // Pasa «[[texto]]» a la letra pixelada verde, igual que en los textos de los banners.
   function conCorchetes(texto, clase) {
@@ -328,6 +331,30 @@
   setTimeout(cromoEnCostados, 900);
   let esperaCromo;
   addEventListener("resize", () => { clearTimeout(esperaCromo); esperaCromo = setTimeout(cromoEnCostados, 300); });
+
+  // Etiquetas de sistema bajo cada titular de sección (12.5), en la línea del BM-SCAN: «SEC.02 ▸
+  // CARTELERA.DAT» y una barra que se carga cuando la sección entra en pantalla. Chicas y sin tapar nada.
+  const cargar = "IntersectionObserver" in window
+    ? new IntersectionObserver(entradas => entradas.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("cargada"); cargar.unobserve(e.target); }
+    }), { threshold: .6 })
+    : null;
+  document.querySelectorAll("main .titular").forEach((titular, i) => {
+    const h2 = titular.querySelector("h2");
+    const nombre = (h2?.querySelector(".solo-lector")?.textContent || h2?.textContent || "")  // el recorte duplica las letras.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 20).toUpperCase();
+    const etiqueta = decorativo(crear("div", "hud-seccion"));
+    const barra = crear("span", "hud-seccion-barra");
+    barra.append(crear("i"));
+    etiqueta.append(crear("span", "hud-seccion-num", "SEC." + String(i + 1).padStart(2, "0")), crear("span", "", "▸ " + (nombre || "DATOS") + ".DAT"), barra, crear("span", "hud-seccion-pct", "OK"));
+    titular.append(etiqueta);
+    if (cargar) cargar.observe(etiqueta); else etiqueta.classList.add("cargada");
+  });
+
+  // Esquinas de visor en la pantalla (12.5): como la mira de una cámara, fijas y casi transparentes.
+  const visor = decorativo(crear("div", "visor-esquinas"));
+  visor.innerHTML = "<i></i><i></i><i></i><i></i>";
+  document.body.append(visor);
 
   // Títulos repetidos con contorno (eco)
   function eco(elemento) {

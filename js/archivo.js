@@ -38,11 +38,7 @@ function iniciarArchivo(tocatas) {
       }
       history.replaceState(null, "", location.pathname + (enLaDireccion.size ? "?" + enLaDireccion : "") + location.hash);
     }
-    // Sin filtros, una indicación; filtrando, cuántas quedan (11.1)
-    const conFiltro = Boolean(normalizar(consulta.value) || ciudad.value || anio.value);
-    document.getElementById("cuenta-archivo").textContent = conFiltro
-      ? seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas")
-      : "Haz clic en una tocata para ver su ficha";
+    document.getElementById("cuenta-archivo").textContent = seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas");
     muro.replaceChildren();
     if (!seleccion.length) muro.append(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra banda, ciudad o año."));
     const filtrando = Boolean(texto || ciudad.value || anio.value);
@@ -134,36 +130,6 @@ function botonTocataAleatoria(orden, actual) {
     if (!destino) return;
     document.dispatchEvent(new CustomEvent("bm:zapping"));  // logro ZAPPING
     zappingA(fichaURL(destino.id), canalDe(orden, destino));
-  });
-  return boton;
-}
-
-function visorDeImagen(origen, alt, rotulo, pie = "", miniatura = "") {
-  const boton = nodo("button", "ampliar");
-  boton.type = "button";
-  boton.setAttribute("aria-label", rotulo);
-  const vista = imagen(miniatura || origen, alt);
-  vista.loading = "lazy";
-  boton.append(vista);
-  if (!pie) boton.append(nodo("span", "", rotulo));
-  boton.addEventListener("click", () => {
-    const visor = nodo("dialog", "visor");
-    visor.setAttribute("aria-label", rotulo);
-    const cerrar = nodo("button", "boton", "Cerrar");
-    const foto = imagen(origen, alt);
-    cerrar.type = "button";
-    visor.append(cerrar);
-    if (pie) {
-      const figura = nodo("figure", "foto-ampliada");
-      figura.append(foto, nodo("figcaption", "", pie));
-      visor.append(figura);
-    } else visor.append(foto);
-    document.body.append(visor);
-    cerrar.addEventListener("click", () => visor.close());
-    visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
-    visor.addEventListener("close", () => { visor.remove(); boton.focus({ preventScroll: true }); }, { once: true });
-    visor.showModal();
-    cerrar.focus();
   });
   return boton;
 }
@@ -277,7 +243,6 @@ function iniciarFicha(tocatas, buscarArtista) {
     ordenar();
     figura.append(mazo);
     if (evento.afichista) figura.append(creditoAfiche(evento, buscarArtista));
-    figura.append(nodo("p", "pista-afiche", "Haz clic en el afiche para verlo completo."));
     if (nodos.length > 1) {
       mazo.classList.add("con-cartas");
       const siguiente = nodo("button", "boton boton-secundario barajar");

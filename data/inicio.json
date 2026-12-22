@@ -1,0 +1,59 @@
+{
+  "_ayuda": "Textos del manifiesto del inicio, en orden de lectura. Se editan en la pestaña «Inicio» de la planilla. Papel: hueso, rojo, acido, cuaderno, negro o diario. Lo que va entre **dobles asteriscos** queda subrayado en rojo.",
+  "manifiesto": [
+    {
+      "papel": "hueso",
+      "texto": "Somos un colectivo artístico nacido en la ciudad de La Calera,"
+    },
+    {
+      "papel": "rojo",
+      "texto": "compuesto por músicos, gestores culturales, ilustradores, fotógrafos y periodistas,"
+    },
+    {
+      "papel": "acido",
+      "texto": "todos de la región de Valparaíso."
+    },
+    {
+      "papel": "cuaderno",
+      "texto": "Nuestro objetivo es generar movimiento, instancias y oportunidades desde la autogestión y el apoyo mutuo,"
+    },
+    {
+      "papel": "negro",
+      "texto": "y promover la cultura underground de las artes chilenas mediante la realización de eventos y contenido audiovisual,"
+    },
+    {
+      "papel": "diario",
+      "texto": "con una organización comprometida con **derribar el abandono** en el que se encuentran las disciplinas creativas actualmente."
+    }
+  ],
+  "fotos": [
+    {
+      "src": "assets/fotos/2026-12-05-hasta-nunca-flores/01-dsc1430.webp",
+      "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/01-dsc1430-mini.webp",
+      "alt": "Flores en el escenario del Centro Cultural La Calera, con billetes gigantes de dos mil pesos como escenografía.",
+      "pie": "Foto: Paula «Malito» Peña, en Hasta nunca Flores",
+      "enlace": "tocatas/BMT067/hasta_nunca_flores"
+    },
+    {
+      "src": "assets/fotos/2026-12-05-hasta-nunca-flores/05-dsc1531.webp",
+      "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/05-dsc1531-mini.webp",
+      "alt": "Cantante de pelo rojo cantando con guitarra bajo luz azul.",
+      "pie": "Foto: Paula «Malito» Peña, en Hasta nunca Flores",
+      "enlace": "tocatas/BMT067/hasta_nunca_flores"
+    },
+    {
+      "src": "assets/fotos/2026-12-05-hasta-nunca-flores/15-dsc1524.webp",
+      "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/15-dsc1524-mini.webp",
+      "alt": "Guitarrista de pelo fucsia junto a los amplificadores.",
+      "pie": "Foto: Paula «Malito» Peña, en Hasta nunca Flores",
+      "enlace": "tocatas/BMT067/hasta_nunca_flores"
+    },
+    {
+      "src": "assets/fotos/2026-12-05-hasta-nunca-flores/10-dsc1344.webp",
+      "mini": "assets/fotos/2026-12-05-hasta-nunca-flores/10-dsc1344-mini.webp",
+      "alt": "Bajista entre humo azul.",
+      "pie": "Foto: Paula «Malito» Peña, en Hasta nunca Flores",
+      "enlace": "tocatas/BMT067/hasta_nunca_flores"
+    }
+  ]
+}

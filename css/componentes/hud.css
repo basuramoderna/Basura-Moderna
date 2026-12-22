@@ -383,4 +383,90 @@
       padding-bottom: clamp(96px, 9vw, 150px);
     }
   }
+
+  /* ---- Etiquetas de sistema bajo los titulares (12.5) ---- */
+  .titular {
+    position: relative;
+  }
+  .hud-seccion {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 4px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--acido);
+    font: 10px/1 var(--letra-pixel);
+    letter-spacing: .08em;
+    white-space: nowrap;
+    opacity: .75;
+    pointer-events: none;
+  }
+  .pagina-inicio .hud-seccion {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .hud-seccion-num {
+    padding: 1px 4px;
+    background: var(--acido);
+    color: #050505;
+  }
+  .hud-seccion-barra {
+    width: 64px;
+    height: 6px;
+    border: 1px solid currentColor;
+  }
+  .hud-seccion-barra i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 7px);
+    transition: width .9s steps(8);
+  }
+  .hud-seccion.cargada .hud-seccion-barra i {
+    width: 100%;
+  }
+  .hud-seccion-pct {
+    opacity: 0;
+    transition: opacity 0s .9s;
+  }
+  .hud-seccion.cargada .hud-seccion-pct {
+    opacity: 1;
+  }
+
+  /* Al pasar por un titular, la caja se desfasa en rojo y ácido un instante (como un CRT mal sintonizado) */
+  .caja-titulo {
+    transition: text-shadow .08s steps(2);
+  }
+  .titular:hover .caja-titulo {
+    animation: desfase-titulo .32s steps(3) 1;
+  }
+  @keyframes desfase-titulo {
+    0% { text-shadow: 3px 0 var(--rojo), -3px 0 var(--acido); transform: translateX(2px); }
+    50% { text-shadow: -2px 0 var(--rojo), 2px 0 var(--acido); transform: translateX(-2px); }
+    100% { text-shadow: none; transform: none; }
+  }
+
+  /* ---- Esquinas de visor en la pantalla (12.5) ---- */
+  .visor-esquinas {
+    position: fixed;
+    inset: 10px;
+    z-index: 40;
+    pointer-events: none;
+  }
+  .visor-esquinas i {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 0 solid var(--acido);
+    opacity: .4;
+  }
+  .visor-esquinas i:nth-child(1) { left: 0; top: 46px; border-width: 2px 0 0 2px; }
+  .visor-esquinas i:nth-child(2) { right: 0; top: 46px; border-width: 2px 2px 0 0; }
+  .visor-esquinas i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
+  .visor-esquinas i:nth-child(4) { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+  @media (max-width: 760px) {
+    .visor-esquinas { display: none; }
+    .hud-seccion { display: none; }
+  }
 }

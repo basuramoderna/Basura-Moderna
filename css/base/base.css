@@ -230,7 +230,9 @@
     font: 17px/1.55 var(--letra-texto);
     -webkit-font-smoothing: antialiased;
     position: relative;
-    background: url("../../assets/decoracion/polvo-oscuro.png") repeat fixed, var(--negro);
+    /* --fondo-paleta (12.5): una trama sutil propia de cada estilo, sobre el polvo (ver temas.css) */
+    background: var(--fondo-paleta, none), url("../../assets/decoracion/polvo-oscuro.png") repeat fixed, var(--negro);
+    background-attachment: fixed;
   }
 
   /* ---- Pantallas angostas ---- */

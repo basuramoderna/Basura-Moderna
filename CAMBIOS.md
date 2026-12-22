@@ -2,6 +2,16 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 12.5
+- **Ticketera rehecha**: «Cómo funciona» va primero, sin titular. Las tocatas a la venta son afiches grandes en fila; al tocar uno se abre abajo su ficha: lineup, descripción, fecha y hora, mapa con el local (el mismo del archivo, con un solo punto), precios y la compra. Con boletería externa, el botón lleva allá; con venta propia, el formulario (sin selector de tocata y con todos los campos obligatorios) arma la entrada de muestra al enviarlo. Cajita de privacidad en vez del aviso largo.
+- La tocata simulada vuelve, solo en la Ticketera, como relleno con venta propia de muestra.
+- **Inicio**: el manifiesto cabe en una pantalla, con papeles lado a lado y fotos chicas que se amplían; el crédito de cada foto sale solo al ampliarla. Los textos salen de `data/inicio.json` y se editan en la pestaña «Inicio» de la planilla (`herramientas/importar_inicio.py`).
+- **Contacto**: «Nada como vernos las caras» y bajada nueva. Las tiritas llevan el dato grande, cada una con su letra, sin bajadas repetidas; al pasar el mouse solo se oscurecen.
+- **Menos textos obvios**: fuera «Haz clic en el afiche para verlo completo» y «Haz clic en una tocata para ver su ficha» (ahora la cuenta de tocatas); vacíos de la radio más cortos.
+- **Capa PS2**: etiquetas de sistema bajo cada titular («SEC.02 ▸ … .DAT» con barra que se carga), desfase de color al pasar por un titular, esquinas de visor en la pantalla, y HUD propio de la Ticketera (alertas, cinta y anotación).
+- **Fondo según el estilo**: una trama sutil propia de cada estilo detrás de todo (escáner rojo, cuadrícula celeste, CRT gris, puntos azules, diagonales rosadas, radar verde).
+- El mapa del archivo y el de la Ticketera comparten `mapaToner` (js/mapa.js); el visor de fotos pasó a js/comun.js.
+
 ### Versión 12.4
 - **Entrada nueva**, a la antigua: esquinas recortadas, doble filete, número de serie en rojo, «Admite uno», la tira con el color del afiche y los datos de archivo (como el boleto de la ficha) y el talón perforado con el QR. La Ticketera la arma de muestra con lo que escribes.
 - **Código firmado**: el QR lleva tocata, número y tipo de entrada, firmados con Ed25519. No lleva nombre ni correo. Las de la Ticketera usan una llave de muestra («BM0»); la llave real vivirá solo en el servidor de venta.
