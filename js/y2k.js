@@ -137,8 +137,19 @@
       const muestraCursor = valor => {
         const caja = nodo("span", "tema-cursores");
         caja.setAttribute("aria-hidden", "true");
-        // Los diez del juego (11.1): también el de escribir, el del mapa y los de la galería
-        for (const c of ["flecha", "mano", "texto", "espera", "prohibido", "mira", "mapa", "arrastrar", "lupa-mas", "lupa-menos"]) caja.append(Object.assign(nodo("img"), { src: `assets/cursores/${valor}/${c}.png`, alt: "" }));
+        // 12.6: solo dos a la vista (cargar los sesenta de una demoraba la ventana); al pasar el mouse
+        // por la opción van rotando de a dos por los diez del juego, y se cargan recién al mostrarse.
+        const nombres = ["flecha", "mano", "texto", "espera", "prohibido", "mira", "mapa", "arrastrar", "lupa-mas", "lupa-menos"];
+        const imgs = [nodo("img"), nodo("img")];
+        let par = 0, turno;
+        const mostrar = () => imgs.forEach((img, i) => { img.src = `assets/cursores/${valor}/${nombres[(par * 2 + i) % nombres.length]}.png`; img.alt = ""; });
+        mostrar();
+        caja.append(...imgs);
+        queueMicrotask(() => {
+          const opcion = caja.closest("label, li") || caja;
+          opcion.addEventListener("pointerenter", () => { clearInterval(turno); turno = setInterval(() => { par = (par + 1) % (nombres.length / 2); mostrar(); }, 650); });
+          opcion.addEventListener("pointerleave", () => clearInterval(turno));
+        });
         return caja;
       };
       const muestraPaleta = valor => {

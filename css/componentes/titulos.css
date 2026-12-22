@@ -306,6 +306,15 @@
     margin: 0 auto 38px;
     background: url("../../assets/decoracion/tribal.svg") center / contain no-repeat;
   }
+  /* 12.6: uno sí, uno no, el tribal sale en cromo con un brillo que lo recorre */
+  main > .seccion + .seccion:nth-of-type(odd)::before {
+    background: linear-gradient(100deg, #8b929c 0%, #ffffff 18%, #5b626d 34%, #f5f7f9 46%, #8b929c 60%, #ffffff 74%, #5b626d 100%) 0 0 / 300% 100%;
+    -webkit-mask: url("../../assets/decoracion/tribal.svg") center / contain no-repeat;
+    mask: url("../../assets/decoracion/tribal.svg") center / contain no-repeat;
+    filter: drop-shadow(3px 3px 0 #000);
+    animation: brillo-cromo 5s linear infinite;
+  }
+  @keyframes brillo-cromo { to { background-position: 300% 0; } }
   @media (max-width: 760px) {
     main > .seccion + .seccion::before {
       height: 26px;

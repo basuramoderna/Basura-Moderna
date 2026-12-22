@@ -2,6 +2,18 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 12.6
+- **Capa PS2 más cargada**: piezas de cromo e interfaz de juego en los márgenes (botones △○✕□, barras HP/MP, código de barras, regla, tribal de cromo, mira, memory card, disco) y sobre las cintas de los titulares (PRESS START, LV., insignias de cromo); uno de cada dos tribales entre secciones sale en cromo con brillo.
+- Etiquetas «SEC.0X» siempre a la izquierda. El visor de cámara es más notorio (REC, contador, ISO, batería) y siempre queda bajo la barra que está pegada arriba.
+- Los títulos de los banners (Tocatas, Editorial, Radio) llevan la sombra del color del estilo, como el logo del inicio.
+- **Manifiesto**: textos nuevos desde la planilla (corregidos), papeles girados, saltados y montados unos sobre otros.
+- **Pie**: todos los botones se pueden apretar. «Valparaíso antifascista» abre «perder_el_miedo_a_odiar.txt» y «D.I.Y.» (que absorbió a «Hecho en la V región») abre «no_repliques_la_lógica_empresarial.txt», con el fondo oscurecido. Botón nuevo de feedback.
+- **Feedback** (/feedback): formulario con tipo, título, descripción, hasta 3 pantallazos, correo opcional y datos técnicos opcionales. Con el Worker de `herramientas/worker-feedback/` publicado, llega como correo con adjuntos; mientras tanto abre el correo de quien reporta con todo escrito. /privacidad explica qué llega y cuándo se borra.
+- Vista previa de mouses: dos a la vez, rotando al pasar el mouse (antes cargaba sesenta imágenes juntas).
+- El efecto de los afiches del archivo (colores a tope) ahora también en la cartelera, la Ticketera, el collage, las fotos y afiches de las fichas y las publicaciones.
+- Sonidos nuevos: «aceptar» de menú de consola con eco, moneda, cristal, láser y un «tic» al pasar el mouse.
+- Fondos con dibujos según el estilo: ojos rojos (Noctan), burbujas (Frutiger), números a lo Matrix (Consola), flores (Calico), salpicaduras (Reactor).
+
 ### Versión 12.5
 - **Ticketera rehecha**: «Cómo funciona» va primero, sin titular. Las tocatas a la venta son afiches grandes en fila; al tocar uno se abre abajo su ficha: lineup, descripción, fecha y hora, mapa con el local (el mismo del archivo, con un solo punto), precios y la compra. Con boletería externa, el botón lleva allá; con venta propia, el formulario (sin selector de tocata y con todos los campos obligatorios) arma la entrada de muestra al enviarlo. Cajita de privacidad en vez del aviso largo.
 - La tocata simulada vuelve, solo en la Ticketera, como relleno con venta propia de muestra.

@@ -562,8 +562,51 @@ const sonido = (() => {
     osc.connect(saturacion).connect(filtro).connect(ganancia).connect(c.destination);
     osc.start(t); osc.stop(t + .32);
   }
-  // Cada clic elige un sonido: 8-bit, scratch o bajo.
-  const repertorio = [blip, blip, scratch, bajo];
+  // 12.6: más sonidos dosmileros. Un tono con su eco, para armar los de menú de consola.
+  function tono(tipo, notas, volumen = .05, largo = .12, eco = 0) {
+    const c = ctx(); if (!c) return;
+    const t0 = c.currentTime;
+    const salida = c.createGain(); salida.gain.value = 1;
+    salida.connect(c.destination);
+    if (eco) {  // eco corto, como el reverb de los menús de la PS2
+      const retardo = c.createDelay(); retardo.delayTime.value = eco;
+      const vuelta = c.createGain(); vuelta.gain.value = .35;
+      salida.connect(retardo).connect(vuelta).connect(c.destination);
+      vuelta.connect(retardo);
+    }
+    notas.forEach(([frecuencia, desde], i) => {
+      const t = t0 + desde;
+      const osc = c.createOscillator(); osc.type = tipo;
+      osc.frequency.setValueAtTime(frecuencia, t);
+      const g = c.createGain();
+      g.gain.setValueAtTime(.0001, t);
+      g.gain.exponentialRampToValueAtTime(volumen, t + .008);
+      g.gain.exponentialRampToValueAtTime(.0001, t + largo);
+      osc.connect(g).connect(salida);
+      osc.start(t); osc.stop(t + largo + .02);
+    });
+    setTimeout(() => salida.disconnect(), 1500);
+  }
+  const confirmar = () => tono("sine", [[1046, 0], [1568, .06]], .06, .22, .09);   // «aceptar» de menú
+  const moneda = () => tono("square", [[988, 0], [1319, .07]], .035, .16);         // moneda de 8 bits
+  const cristal = () => tono("triangle", [[2093, 0], [2637, .04], [3136, .08]], .03, .18, .07);
+  function laser() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime;
+    const osc = c.createOscillator(); osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(1800, t);
+    osc.frequency.exponentialRampToValueAtTime(140, t + .18);
+    const g = c.createGain();
+    g.gain.setValueAtTime(.04, t);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .2);
+    osc.connect(g).connect(c.destination);
+    osc.start(t); osc.stop(t + .21);
+  }
+  // Al pasar el mouse: estática o el «tic» del cursor de un menú de consola
+  const tic = () => tono("sine", [[1760, 0]], .018, .05, .05);
+
+  // Cada clic elige un sonido: 8-bit, scratch, bajo, menú de consola, moneda, cristal o láser.
+  const repertorio = [blip, blip, scratch, bajo, confirmar, confirmar, moneda, cristal, laser];
   let anterior = -1;
   function clic() {
     let i;
@@ -602,7 +645,7 @@ const sonido = (() => {
       const ahora = performance.now();
       if (ahora - ultimoRoce < 70) return;
       ultimoRoce = ahora;
-      estatica();
+      if (Math.random() < .5) estatica(); else tic();
     });
   }
   return { iniciar };
@@ -1056,6 +1099,46 @@ document.querySelectorAll(".contacto-enlace").forEach(enlaceRed => {
   enlaceRed.insertAdjacentHTML("afterbegin", iconoCromo(tipo));
   enlaceRed.classList.add("con-cromo");
 });
+
+// ---- 7b. Textos de los botones del pie (12.6) ----
+// D.I.Y. y Valparaíso antifascista abren una ventana de texto, como el visor de fotos: el fondo se
+// oscurece y un clic afuera (o Esc) la cierra.
+const TEXTOS_PIE = {
+  antifascista: {
+    titulo: "perder_el_miedo_a_odiar.txt",
+    texto: "Comprender que si el pasado, desde lo más profundo de nuestra historia, ha sido una lucha enconada para vencer la resistencia a los cambios, esto seguirá siendo así. Acción y reacción, principio del desarrollo de la materia viva. Debemos prepararnos para ello. La reacción, el capitalismo, está desde siempre preparada psicológica y materialmente para la represión más salvaje y terrorista contra los empobrecidos, para mantener este sistema inhumano.",
+    firma: "Raúl Pellegrín Arias"
+  },
+  diy: {
+    titulo: "no_repliques_la_lógica_empresarial.txt",
+    texto: "[texto en camino]"
+  }
+};
+function abrirTextoPie(clave, origen) {
+  const datos = TEXTOS_PIE[clave];
+  if (!datos) return;
+  const visor = nodo("dialog", "visor-texto ventana");
+  visor.setAttribute("aria-label", datos.titulo);
+  const barra = nodo("div", "ventana-barra");
+  const cerrar = nodo("button", "ventana-cerrar", "×");
+  cerrar.type = "button";
+  cerrar.setAttribute("aria-label", "Cerrar");
+  barra.append(nodo("span", "", datos.titulo), cerrar);
+  const cuerpo = nodo("div", "ventana-cuerpo");
+  cuerpo.append(nodo("p", "", datos.texto));
+  if (datos.firma) cuerpo.append(nodo("p", "visor-texto-firma", "— " + datos.firma));
+  visor.append(barra, cuerpo);
+  document.body.append(visor);
+  cerrar.addEventListener("click", () => visor.close());
+  visor.addEventListener("click", e => {
+    const r = visor.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) visor.close();
+  });
+  visor.addEventListener("close", () => { visor.remove(); origen?.focus({ preventScroll: true }); }, { once: true });
+  visor.showModal();
+  cerrar.focus();
+}
+document.querySelectorAll(".boton-texto[data-texto]").forEach(boton => boton.addEventListener("click", () => abrirTextoPie(boton.dataset.texto, boton)));
 
 // ---- 8. Frecuencias impresas ----
 // Códigos «BM#…» que solo aparecen en papel (afiches, fanzines). En el sitio no están escritos:

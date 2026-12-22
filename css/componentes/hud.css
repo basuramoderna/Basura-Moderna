@@ -402,10 +402,6 @@
     opacity: .75;
     pointer-events: none;
   }
-  .pagina-inicio .hud-seccion {
-    left: 50%;
-    transform: translateX(-50%);
-  }
   .hud-seccion-num {
     padding: 1px 4px;
     background: var(--acido);
@@ -447,26 +443,272 @@
     100% { text-shadow: none; transform: none; }
   }
 
-  /* ---- Esquinas de visor en la pantalla (12.5) ---- */
+  /* ---- Esquinas de visor en la pantalla (12.5; más notorio en 12.6) ----
+     js/ps2.js mueve «top» para que quede siempre bajo la barra roja pegada arriba. */
   .visor-esquinas {
     position: fixed;
-    inset: 10px;
+    top: 10px;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
     z-index: 40;
     pointer-events: none;
+    color: var(--acido);
+    font: 11px/1 var(--letra-pixel);
+    letter-spacing: .08em;
+    text-shadow: 1px 1px 0 #000;
   }
   .visor-esquinas i {
     position: absolute;
-    width: 18px;
-    height: 18px;
-    border: 0 solid var(--acido);
-    opacity: .4;
+    width: 30px;
+    height: 30px;
+    border: 0 solid currentColor;
+    opacity: .85;
+    filter: drop-shadow(1px 1px 0 #000);
   }
-  .visor-esquinas i:nth-child(1) { left: 0; top: 46px; border-width: 2px 0 0 2px; }
-  .visor-esquinas i:nth-child(2) { right: 0; top: 46px; border-width: 2px 2px 0 0; }
-  .visor-esquinas i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 2px 2px; }
-  .visor-esquinas i:nth-child(4) { right: 0; bottom: 0; border-width: 0 2px 2px 0; }
+  .visor-esquinas i:nth-child(1) { left: 0; top: 0; border-width: 3px 0 0 3px; }
+  .visor-esquinas i:nth-child(2) { right: 0; top: 0; border-width: 3px 3px 0 0; }
+  .visor-esquinas i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 3px 3px; }
+  .visor-esquinas i:nth-child(4) { right: 0; bottom: 0; border-width: 0 3px 3px 0; }
+  .visor-esquinas b {
+    position: absolute;
+    font-weight: 400;
+    opacity: .8;
+  }
+  .visor-rec { left: 38px; top: 4px; color: var(--rojo); animation: visor-parpadeo 1.2s steps(2) infinite; }
+  .visor-tiempo { right: 38px; top: 4px; }
+  .visor-iso { left: 38px; bottom: 4px; }
+  .visor-bat { right: 38px; bottom: 4px; }
+  @keyframes visor-parpadeo { 50% { opacity: 0; } }
   @media (max-width: 760px) {
     .visor-esquinas { display: none; }
     .hud-seccion { display: none; }
+  }
+
+  /* ---- Piezas PS2 (12.6): cromo e interfaz de juego, ver js/ps2.js ---- */
+  .piezas-costados {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .piezas-costados .pz {
+    position: absolute;
+    translate: -50% 0;
+    transform: rotate(var(--giro, 0deg)) scale(var(--escala, 1));
+  }
+  .piezas-costados .pz[style*="right"] {
+    translate: 50% 0;
+  }
+  .pz {
+    --cromo: linear-gradient(180deg, #ffffff 0%, #c9cdd3 20%, #5b626d 44%, #f5f7f9 52%, #8b929c 70%, #e2e6ea 100%);
+    pointer-events: none;
+    filter: drop-shadow(3px 3px 0 #000);
+    font-family: var(--letra-pixel);
+  }
+  /* Botones de control: △ ○ ✕ □ en rombo */
+  .pz-botones {
+    display: grid;
+    grid-template: ". a ." 18px "b . c" 18px ". d ." 18px / 18px 18px 18px;
+    padding: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #4a4f57, #16181b 70%);
+    border: 2px solid #9aa1ab;
+  }
+  .pz-botones i {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #b9bec6 60%, #6b717b);
+    font: 900 11px/1 sans-serif;
+    font-style: normal;
+  }
+  .pz-botones i:nth-child(1) { grid-area: a; color: #19a974; }
+  .pz-botones i:nth-child(2) { grid-area: c; color: #e8333b; }
+  .pz-botones i:nth-child(3) { grid-area: d; color: #3d7be0; }
+  .pz-botones i:nth-child(4) { grid-area: b; color: #e05ac2; }
+  /* Barras de vida y magia, verticales */
+  .pz-barras {
+    display: flex;
+    gap: 6px;
+  }
+  .pz-barras span {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 4px;
+    color: var(--hueso);
+    font-size: 10px;
+  }
+  .pz-barras i {
+    position: relative;
+    width: 12px;
+    height: 120px;
+    border: 2px solid #c9cdd3;
+    background: #0b0b0b;
+  }
+  .pz-barras i::after {
+    content: "";
+    position: absolute;
+    inset: auto 1px 1px;
+    height: var(--v);
+    background: repeating-linear-gradient(0deg, var(--rojo) 0 6px, transparent 6px 8px);
+  }
+  .pz-barras span + span i::after {
+    background: repeating-linear-gradient(0deg, #2fb4ff 0 6px, transparent 6px 8px);
+  }
+  /* Código de barras vertical con su número */
+  .pz-codigo {
+    width: 30px;
+    padding: 6px 4px 4px;
+    background: var(--hueso);
+    color: #111;
+    font: 9px/1 var(--mono);
+    writing-mode: vertical-rl;
+    text-align: right;
+  }
+  .pz-codigo::before {
+    content: "";
+    display: block;
+    width: 18px;
+    height: 110px;
+    margin-bottom: 4px;
+    background: repeating-linear-gradient(0deg, #111 0 2px, transparent 2px 3px, #111 3px 4px, transparent 4px 7px, #111 7px 10px, transparent 10px 11px);
+  }
+  /* Regla con marcas */
+  .pz-regla {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 200px;
+    padding: 2px 3px;
+    border-left: 3px solid var(--acido);
+    background: repeating-linear-gradient(180deg, var(--acido) 0 1px, transparent 1px 10px) left / 8px 100% no-repeat;
+    color: var(--acido);
+    font-size: 9px;
+    text-align: right;
+  }
+  .pz-regla b { font-weight: 400; }
+  /* Tribal de cromo (la forma del separador rosado, pero en metal) */
+  .pz-tribal {
+    width: 240px;
+    height: 28px;
+    background: var(--cromo);
+    -webkit-mask: url("../../assets/decoracion/tribal.svg") center / contain no-repeat;
+    mask: url("../../assets/decoracion/tribal.svg") center / contain no-repeat;
+  }
+  .piezas-costados .pz-tribal {
+    transform: rotate(calc(90deg + var(--giro, 0deg))) scale(var(--escala, 1));
+  }
+  /* Mira que gira */
+  .pz-mira {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    color: var(--rojo);
+    font-size: 9px;
+  }
+  .pz-mira::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px dashed currentColor;
+    border-radius: 50%;
+    animation: girar-cromo 6s linear infinite;
+  }
+  .pz-mira::after {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 2px solid var(--hueso);
+  }
+  /* Memory card */
+  .pz-memoria {
+    position: relative;
+    width: 44px;
+    height: 58px;
+    padding: 6px 4px;
+    border-radius: 3px 3px 6px 6px;
+    background: var(--cromo);
+    color: #111;
+    font-size: 7px;
+    line-height: 1.1;
+    text-align: center;
+    clip-path: polygon(0 0, 70% 0, 78% 8%, 100% 8%, 100% 100%, 0 100%);
+  }
+  .pz-memoria b { display: block; font-weight: 400; }
+  .pz-memoria i {
+    position: absolute;
+    inset: auto 4px 5px;
+    padding: 1px 0;
+    background: #111;
+    color: var(--acido);
+    font-style: normal;
+  }
+  /* Disco de cromo girando */
+  .pz-disco {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0b0b0b 0 7px, #c9cdd3 7px 9px, transparent 9px), conic-gradient(#fff, #9be7ff, #c9cdd3, #ffb3f0, #fff, #8b929c, #d4ffb0, #fff);
+    color: #111;
+    font-size: 8px;
+    animation: girar-cromo 4s linear infinite;
+  }
+  /* Insignias para las cintas */
+  .pz-nivel,
+  .pz-cromo-texto {
+    padding: 2px 10px;
+    background: var(--cromo);
+    color: #111;
+    font: 900 18px/1.1 var(--display);
+    letter-spacing: .06em;
+    -webkit-text-stroke: .5px #fff;
+  }
+  .pz-start {
+    padding: 4px 10px;
+    border: 2px solid var(--hueso);
+    background: #0b0b0b;
+    color: var(--hueso);
+    font-size: 12px;
+    letter-spacing: .14em;
+    animation: visor-parpadeo 1.6s steps(2) infinite;
+  }
+  /* En las cintas: centrada en la cinta amarilla de un lado */
+  .pz-cinta {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    translate: 0 -50%;
+    transform: rotate(var(--giro, 0deg));
+  }
+  .pz-cinta.pz-izquierda { left: 9%; }
+  .pz-cinta.pz-derecha { right: 9%; }
+  .pz-cinta.pz-tribal { width: 160px; height: 22px; }
+  .pz-cinta.pz-disco { width: 46px; height: 46px; font-size: 6px; }
+  .pz-cinta.pz-botones { scale: .8; }
+  @media (max-width: 1100px) {
+    .pz-cinta { display: none; }
+  }
+  @media (max-width: 760px) {
+    .piezas-costados { display: none; }
+  }
+}
+
+@layer sitio {
+  /* 12.6: el efecto de los afiches del archivo (relieve, colores a tope y canales corridos) en más
+     imágenes: la cartelera del inicio, la Ticketera, el collage, las fotos y el afiche de cada ficha,
+     y las publicaciones. Solo con mouse; con movimiento reducido no hay hover que valga igual. */
+  @media (hover: hover) {
+    :is(.mini-cartelera, .afiche-venta, .collage-foto, .grupo-fotos .ampliar, .mazo-afiches, .folio):is(:hover, :focus-within) img {
+      filter: url(#relieve-ps2) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta));
+    }
   }
 }

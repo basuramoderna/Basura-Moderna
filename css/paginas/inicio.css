@@ -9,8 +9,9 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 22px 20px;
+    gap: 26px 0;
     max-width: 1240px;
+    padding-inline: 14px;
     margin: 0 auto;
   }
   .papel {
@@ -23,9 +24,17 @@
     box-shadow: 5px 5px 0 rgba(0, 0, 0, .55);
     transform: rotate(var(--giro, 0deg));
   }
-  .papel:nth-of-type(3n + 1) { --giro: -1.6deg; --cinta-x: 18%; }
-  .papel:nth-of-type(3n + 2) { --giro: 1.2deg; --cinta-x: 62%; }
-  .papel:nth-of-type(3n) { --giro: -.6deg; --cinta-x: 38%; }
+  /* 12.6: desordenado a propósito: giros, saltos y papeles montados unos sobre otros.
+     Ciclos de 5 y 7 que no calzan entre sí, para que no se note el patrón. */
+  .papel { margin: 0 -7px; translate: 0 var(--salto, 0); z-index: var(--capa, 1); }
+  .papel:nth-of-type(5n + 1) { --giro: -3.8deg; --salto: 10px; --cinta-x: 18%; }
+  .papel:nth-of-type(5n + 2) { --giro: 2.6deg; --salto: -16px; --cinta-x: 62%; --capa: 2; }
+  .papel:nth-of-type(5n + 3) { --giro: -1.4deg; --salto: 22px; --cinta-x: 38%; }
+  .papel:nth-of-type(5n + 4) { --giro: 4.4deg; --salto: -6px; --cinta-x: 70%; --capa: 3; }
+  .papel:nth-of-type(5n) { --giro: -2.8deg; --salto: 6px; --cinta-x: 26%; --capa: 2; }
+  .papel:nth-of-type(7n + 3) { flex-basis: 200px; }
+  .papel:nth-of-type(7n + 5) { flex-basis: 300px; max-width: 380px; }
+  .papel:nth-of-type(7n) { flex-basis: 220px; --cinta-giro: 6deg; }
   .papel:first-of-type {
     font-size: clamp(1.1rem, 1.8vw, 1.45rem);
     line-height: 1.2;
@@ -53,7 +62,7 @@
   .papel-acido {
     background: var(--acido);
     color: var(--tinta-fotocopia);
-    font: var(--cuerpo-sistema-x15)/1.1 var(--letra-pixel);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-pixel);
     text-transform: uppercase;
   }
   .papel-cuaderno {
@@ -93,7 +102,11 @@
     box-shadow: 4px 5px 0 rgba(0, 0, 0, .55);
     transform: rotate(var(--giro, 3deg));
   }
-  .collage-foto:nth-of-type(even) { --giro: -4deg; }
+  .collage-foto { z-index: 4; margin: 0 -10px; translate: 0 var(--salto, 0); }
+  .collage-foto:nth-of-type(4n + 1) { --giro: 7deg; --salto: -20px; }
+  .collage-foto:nth-of-type(4n + 2) { --giro: -6deg; --salto: 14px; }
+  .collage-foto:nth-of-type(4n + 3) { --giro: 4deg; --salto: 26px; }
+  .collage-foto:nth-of-type(4n) { --giro: -9deg; --salto: -8px; }
   .collage-foto .ampliar {
     display: block;
     width: 100%;
@@ -110,16 +123,18 @@
     filter: contrast(1.1) saturate(.85);
   }
   .collage-foto:is(:hover, :focus-within) {
-    transform: rotate(0) scale(1.06);
+    z-index: 5;
+    transform: rotate(0) scale(1.08);
   }
+  .papel:hover { z-index: 4; }
   .sticker-manifiesto {
     top: 6.5rem;
     right: calc(50% - 41rem);
   }
   @media (max-width: 760px) {
     /* En el celular, cada foto comparte fila con un papel */
-    .papel { flex: 1 1 calc(62% - 10px); max-width: none; padding: 12px 14px; }
-    .collage-foto { width: calc(34% - 10px); }
+    .papel { flex: 1 1 calc(62% - 10px); max-width: none; padding: 12px 14px; margin: 0 -6px; }
+    .collage-foto { width: calc(34% - 10px); margin: 0 -10px; }
   }
 
   /* ---- Contacto: afiche de poste con tiritas para arrancar ---- */
