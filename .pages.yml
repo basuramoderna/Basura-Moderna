@@ -111,6 +111,28 @@ content:
             pattern:
               regex: '^$|^https?://.+'
               message: El enlace debe empezar con https://
+          - name: ventaEntradas
+            label: Boletería externa (opcional)
+            description: Si las entradas se venden en otra boletería, su nombre (p. ej. «Portaltickets»). El botón dice «Entradas vía …».
+            type: string
+          - name: tramos
+            label: Precios de entrada (opcional)
+            description: Una casilla por tipo de entrada (preventa 1, preventa 2, general…). Se muestran en la Ticketera.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.nombre}: ${fields.precio}"
+            fields:
+              - name: nombre
+                label: Nombre
+                type: string
+              - name: precio
+                label: Precio en pesos (solo el número)
+                type: number
+              - name: agotado
+                label: Agotada
+                type: boolean
           # -- El afiche --
           - name: afiche
             label: Afiche

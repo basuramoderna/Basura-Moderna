@@ -2744,7 +2744,7 @@
       "id": "2027-01-09-periodo-estival-vol-3",
       "titulo": "Periodo Estival Vol. 3",
       "fecha": "2027-01-09",
-      "hora": "",
+      "hora": "17:00",
       "sala": "Espacio Underground",
       "direccion": "Av. Errázuriz 1024",
       "ciudad": "Valparaíso",
@@ -2785,14 +2785,33 @@
         "Honey Pot!"
       ],
       "otrasFechas": [],
-      "entrada": "",
-      "afiche": "",
-      "alt": "",
+      "entrada": "https://portaldisc.com/evento/periodoestivalvol3",
+      "afiche": "assets/afiches/2027-01-09-periodo-estival-vol-3.webp",
+      "alt": "Afiche ilustrado: un pescador con traje de apicultor saca del agua un gran pez con el nombre de Honey Pot!, entre girasoles, cerros verdes y olas; abajo nadan peces con los nombres de Blum, Avenida Matta, Tchang! y Destruyendo Autos.",
       "afichista": "",
       "nota": "",
       "fotos": [],
       "visibleCartelera": true,
-      "ventaEntradas": "Portaltickets"
+      "ventaEntradas": "Portaltickets",
+      "tramos": [
+        {
+          "nombre": "Preventa 1",
+          "precio": 5000,
+          "agotado": true
+        },
+        {
+          "nombre": "Preventa 2",
+          "precio": 6000,
+          "agotado": false
+        },
+        {
+          "nombre": "Entrada general",
+          "precio": 8000,
+          "agotado": false
+        }
+      ],
+      "mini": "assets/afiches/2027-01-09-periodo-estival-vol-3-mini.webp",
+      "medio": "assets/afiches/2027-01-09-periodo-estival-vol-3-medio.webp"
     }
   ]
 }

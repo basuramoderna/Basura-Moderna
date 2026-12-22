@@ -4,6 +4,8 @@
 // - Comprar: formulario de muestra. No envía, no guarda y no cobra nada: solo arma la entrada de
 //   muestra al lado, para ver cómo se verá. El pago con Flow y el envío del correo vienen después.
 
+const pesos = n => "$" + Number(n).toLocaleString("es-CL");
+
 function boletoDeVenta(evento) {
   const tonos = (window.datosTonos || {})[evento.afiche] || {};
   const tarjeta = nodo("article", "venta-tocata");
@@ -58,7 +60,18 @@ function boletoDeVenta(evento) {
     selector.dispatchEvent(new Event("change"));
   });
   acciones.append(probar);
-  cuerpo.append(boleto, acciones);
+  cuerpo.append(boleto);
+  if (evento.tramos?.length) {
+    const tramos = nodo("ul", "tramos-venta");
+    for (const t of evento.tramos) {
+      const li = nodo("li", t.agotado ? "agotado" : "");
+      li.append(nodo("span", "", t.nombre), nodo("b", "", pesos(t.precio)));
+      if (t.agotado) li.append(nodo("em", "", "Agotada"));
+      tramos.append(li);
+    }
+    cuerpo.append(tramos);
+  }
+  cuerpo.append(acciones);
   tarjeta.append(miniatura, cuerpo);
   return tarjeta;
 }
@@ -83,6 +96,7 @@ function qrDeMuestra(lienzo, texto) {
 function montarCompra(proximas) {
   const form = document.getElementById("form-compra");
   const selector = document.getElementById("compra-tocata");
+  const tipo = document.getElementById("compra-tipo");
   const cantidad = document.getElementById("compra-cantidad");
   const nombre = document.getElementById("compra-nombre");
   const correo = document.getElementById("compra-correo");
@@ -95,10 +109,23 @@ function montarCompra(proximas) {
   }
   for (const t of proximas) selector.add(new Option(t.titulo + " · " + fechaCL(t.fecha), t.id));
   form.addEventListener("submit", e => e.preventDefault());  // modo prueba: nunca se envía
+  // Los tipos de entrada de la tocata elegida; las agotadas se ven pero no se pueden elegir
+  const llenarTipos = () => {
+    const t = proximas.find(x => x.id === selector.value) || proximas[0];
+    tipo.replaceChildren();
+    for (const [i, tramo] of (t.tramos || []).entries()) {
+      const opcion = new Option(tramo.nombre + " · " + pesos(tramo.precio) + (tramo.agotado ? " (agotada)" : ""), i);
+      opcion.disabled = !!tramo.agotado;
+      tipo.add(opcion);
+    }
+    if (!tipo.options.length) tipo.add(new Option("Por anunciar", ""));
+    tipo.selectedIndex = Math.max(0, [...tipo.options].findIndex(o => !o.disabled));
+  };
   const pintar = () => {
     const t = proximas.find(x => x.id === selector.value) || proximas[0];
     const n = Math.min(6, Math.max(1, parseInt(cantidad.value, 10) || 1));
-    total.textContent = t.precio ? "Total: $" + (t.precio * n).toLocaleString("es-CL") : "Total: precio por anunciar";
+    const tramo = t.tramos?.[tipo.value];
+    total.textContent = tramo && !tramo.agotado ? "Total: " + pesos(tramo.precio * n) : "Total: precio por anunciar";
     const codigo = (codigoFicha("tocatas", t.id) || "BM").replace("#", "") + "-0001-" +
       Math.abs([...(correo.value + nombre.value + t.id)].reduce((s, c) => (s * 33 + c.charCodeAt(0)) | 0, 5381)).toString(36).slice(0, 4).toUpperCase().padStart(4, "0");
     const entrada = nodo("article", "entrada-papel");
@@ -114,14 +141,17 @@ function montarCompra(proximas) {
       nodo("h3", "", t.titulo),
       nodo("p", "", fechaCL(t.fecha) + (t.hora ? " · " + t.hora + " h" : "")),
       nodo("p", "", [t.sala, t.direccion, t.ciudad].filter(Boolean).join(" · ")),
+      nodo("p", "", tramo ? tramo.nombre + " · " + pesos(tramo.precio) : "Tipo de entrada por anunciar"),
       nodo("p", "entrada-nombre", "A nombre de: " + (nombre.value.trim() || "—")),
       nodo("p", "entrada-codigo", codigo)
     );
     entrada.append(cabeza, lienzo, datos, nodo("p", "entrada-sello", "MUESTRA · NO VÁLIDA"));
     muestra.replaceChildren(nodo("p", "entrada-rotulo", "Así se verá tu entrada:"), entrada);
   };
-  for (const campo of [selector, cantidad, nombre, correo]) campo.addEventListener("input", pintar);
-  selector.addEventListener("change", pintar);
+  for (const campo of [cantidad, nombre, correo]) campo.addEventListener("input", pintar);
+  tipo.addEventListener("change", pintar);
+  selector.addEventListener("change", () => { llenarTipos(); pintar(); });
+  llenarTipos();
   pintar();
 }
 
