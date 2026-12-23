@@ -5,7 +5,7 @@ Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la e
 ### Versión 13.0
 
 - **Feedback por correo:** el formulario de /feedback ya envía al Worker `bm-feedback` (Cloudflare + Resend): el reporte llega a contacto@ desde formularios@, con los pantallazos adjuntos. /registro sigue con el correo de respaldo hasta que exista el bucket R2.
-- **Cupo de entradas:** toda tocata parte con 150 entradas (`entradasPorTocata` en `data/sitio.json`); una tocata puede tener otro número con el campo «cupo» (también en el panel). Lo usará la venta propia para no vender de más.
+- **Aforo:** toda tocata parte con un aforo total de 150 (`aforoPorTocata` en `data/sitio.json`); una tocata puede tener otro con el campo «aforo». Cada tipo de entrada (preventa, general…) puede tener su propio tope opcional con «cantidad»; si no, solo cuenta el aforo. Promociones (2x1, etc.) se definen caso a caso. Lo usará la venta propia para no vender de más.
 - **Tocata simulada** (solo en la Ticketera, para probar la venta): ahora es el sábado 25-11-2028 en Espacio La Compañía, con Flores, La Divina Visitante, Rosa Moribunda y Travis Moreno.
 
 ### Versión 12.10

@@ -130,12 +130,16 @@ content:
               - name: precio
                 label: Precio en pesos (solo el número)
                 type: number
+              - name: cantidad
+                label: Cuántas de este tipo (opcional)
+                description: Por ejemplo, 30 preventas. Vacío = sin tope propio (solo cuenta el aforo total).
+                type: number
               - name: agotado
                 label: Agotada
                 type: boolean
-          - name: cupo
-            label: Total de entradas (opcional)
-            description: Cuántas entradas se venden en total por la Ticketera. Vacío = 150 (el número por defecto de data/sitio.json, «entradasPorTocata»).
+          - name: aforo
+            label: Aforo total (opcional)
+            description: Cuántas personas caben en total, sumando todos los tipos de entrada. Vacío = 150 (el número por defecto de data/sitio.json, «aforoPorTocata»).
             type: number
           # -- El afiche --
           - name: afiche
