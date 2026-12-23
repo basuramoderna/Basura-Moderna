@@ -2,6 +2,21 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.6
+
+Segunda pasada de la estética «meow mix», más fiel y en más lugares (la 13.4 se había quedado corta).
+
+- **Sonidos del kit:** los seis sonidos originales del kit (tartamudeo, cinta que frena, conexión, blip, estática, error) ahora son archivos chicos (assets/sonidos, ~30 KB) y suenan de verdad: en el corte entre páginas, en los clics, en la tocata aleatoria, en la radio en vivo y en los logros secretos.
+- **Corte duro, rehecho:** tiempo fijo y sin saltos: la página se funde a macrobloques (200 ms), cambia, y la nueva parte con los mismos bloques desde su primer cuadro y los suelta en un fundido (300 ms). Los bloques son de los colores del estilo elegido, se ven bien en celular, y cada corte suena distinto (6 sonidos).
+- **Chorreo con pixel sorting de verdad:** cada columna del logo se ordena por brillo y se estira hacia abajo, con los colores reales del logo. En reposo gotea por abajo y se lee entero; al pasar el mouse se derrite completo. Ahora también en el logo de la portada y en un «404» grande en la página de error.
+- **Rotoscopia sin costo:** los logos tiemblan como dibujados a mano dentro del mismo chorreo (8 copias con el trazo corrido), en vez del filtro SVG que se comía los cuadros.
+- **Franjas de macrobloques** con los colores del estilo bajo cada banner y sobre el pie.
+- **Fotocopia ácida y quemado en todas partes:** reemplazan al relieve de 12.6 en afiches, cartelera, Ticketera, publicaciones, discos, collage y fotos.
+- **Mira Y2K en el afiche de cada ficha:** esquinas de recorte, cruz y un globo con el código y la fecha de la tocata que «escanea» al abrir.
+- **Logros secretos** salen como ventana de error amarilla («archivo_oculto.exe»), con su sonido.
+- **CAPTCHA «No soy una rata»** en la página de error.
+- Privacidad: se suma a las notas de la visita el bloque de colores del cambio de página (dura unos segundos).
+
 ### Versión 13.5
 
 - **Corte duro, arreglos de la revisión:** si la navegación no ocurre, los bloques se quitan solos a los 1,5 s en vez de dejar la pantalla tapada; ya no corta los enlaces a imágenes ni archivos sueltos (como «Ver afiche completo»), que dejaban pendiente una animación de llegada en la página siguiente; y toma los colores del estilo activo en el momento del corte.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-ficha="2023-07-15-el-frio-sismico-de-nuestra-costa" data-codigo="BMT011" data-version="13.5">
+<html lang="es-CL" data-ficha="2023-07-15-el-frio-sismico-de-nuestra-costa" data-codigo="BMT011" data-version="13.6">
   <head>
     <meta charset="utf-8">
     <base href="../../">
@@ -43,20 +43,29 @@
           var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
           if (tema && tema.paleta && tema.paleta !== "basura") raiz.setAttribute("data-paleta", tema.paleta);
           if (tema && tema.cursor && tema.cursor !== "basura") raiz.setAttribute("data-cursor", tema.cursor);
+          // Corte duro entre páginas (js/webcore.js): si se llegó con un corte de hace menos de 3 s, sus
+          // bloques tapan la página desde el primer cuadro, así el salto no se nota.
+          var corte = JSON.parse(sessionStorage.getItem("bm-corte") || "null");
+          sessionStorage.removeItem("bm-corte");
+          if (corte && !quieto && !recarga && Date.now() - corte.t < 3000) {
+            window.bmCorte = corte.img;
+            raiz.style.setProperty("--corte", "url(" + corte.img + ")");
+            raiz.classList.add("cortando");
+          }
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=13.5">
+    <link rel="stylesheet" href="css/sitio.css?v=13.6">
     <!-- /comun -->
     <!-- comun:scripts archivo -->
-    <script src="js/datos.js?v=13.5" defer></script>
-    <script src="js/comun.js?v=13.5" defer></script>
-    <script src="js/archivo.js?v=13.5" defer></script>
-    <script src="js/y2k.js?v=13.5" defer></script>
-    <script src="js/ps2.js?v=13.5" defer></script>
-    <script src="js/webcore.js?v=13.5" defer></script>
-    <script src="js/logros.js?v=13.5" defer></script>
-    <script src="js/juegos.js?v=13.5" defer></script>
+    <script src="js/datos.js?v=13.6" defer></script>
+    <script src="js/comun.js?v=13.6" defer></script>
+    <script src="js/archivo.js?v=13.6" defer></script>
+    <script src="js/y2k.js?v=13.6" defer></script>
+    <script src="js/ps2.js?v=13.6" defer></script>
+    <script src="js/webcore.js?v=13.6" defer></script>
+    <script src="js/logros.js?v=13.6" defer></script>
+    <script src="js/juegos.js?v=13.6" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-colectivo pagina-ficha">

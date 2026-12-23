@@ -159,6 +159,7 @@ function zappingA(destino, rotulo) {
   lienzo.width = 240; lienzo.height = 160;
   nieve.append(lienzo, nodo("span", "", rotulo));
   document.body.append(nieve);
+  window.sonidoEfecto?.("estatica", { largo: .5 });
   const ctx = lienzo.getContext("2d", { alpha: false });
   const texturas = texturasDeRuido(4, 105, 52, 128).map(t => ctx.createPattern(t, "repeat"));
   let cuadro = 0;
@@ -477,7 +478,7 @@ function iniciarBotonMovimiento() {
   else document.querySelector(".botones-88")?.prepend(boton);
 }
 
-// Sonidos de interfaz sintetizados en el navegador: no hay archivos de audio que descargar.
+// Sonidos de interfaz sintetizados en el navegador, más los seis cortos del kit «meow mix» (13.6).
 // Suenan desde el primer clic o toque (antes, el navegador no lo permite) y se pueden silenciar.
 const sonido = (() => {
   const clave = "bm-sonido";
@@ -603,40 +604,35 @@ const sonido = (() => {
     osc.start(t); osc.stop(t + .21);
   }
 
-  // 13.4, capa webcore: los sonidos del kit «meow mix», hechos aquí mismo con osciladores.
-  // Tartamudeo: un acorde cortado que se repite cada vez más corto (el corte de edición).
-  function tartamudeo() {
+  // 13.6, capa webcore: los seis sonidos del kit «meow mix» (assets/sonidos, ~30 KB en total, hechos
+  // por nosotros). Se bajan con el primer toque o tecla, así el corte entre páginas ya los tiene listos.
+  const ARCHIVOS = ["tartamudeo", "cinta_frena", "conexion", "blip", "estatica", "error"];
+  const buffers = {};
+  let bajando = false;
+  function bajar() {
+    if (bajando) return;
     const c = ctx(); if (!c) return;
-    let t = c.currentTime;
-    [.07, .07, .045, .045, .03, .03, .02, .02].forEach(largo => {
-      [220, 277, 330].forEach(f => {
-        const o = c.createOscillator(); o.type = "square"; o.frequency.value = f;
-        const g = c.createGain(); g.gain.setValueAtTime(.025, t); g.gain.setValueAtTime(.0001, t + largo * .8);
-        o.connect(g).connect(c.destination); o.start(t); o.stop(t + largo);
-      });
-      t += largo;
-    });
+    bajando = true;
+    ARCHIVOS.forEach(n => fetch(new URL("assets/sonidos/" + n + ".mp3", document.baseURI))
+      .then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)).then(a => { buffers[n] = a; }).catch(() => {}));
   }
-  // Cinta que frena: el tono cae a cero, como un casete al que se le acaba la pila.
-  function cintaFrena() {
+  // largo: corta el sonido antes, con una caída corta (así el corte entre páginas no lo deja a medias)
+  function efecto(nombre, { volumen = .45, largo = 0, desde = 0, velocidad = 1 } = {}) {
     const c = ctx(); if (!c) return;
-    const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
-    o.type = "sawtooth";
-    o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(20, t + .7);
-    g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.0001, t + .75);
-    o.connect(g).connect(c.destination); o.start(t); o.stop(t + .76);
+    if (!buffers[nombre]) { bajar(); return; }
+    const t = c.currentTime, fuente = c.createBufferSource(), g = c.createGain();
+    fuente.buffer = buffers[nombre];
+    fuente.playbackRate.value = velocidad;
+    g.gain.setValueAtTime(volumen, t);
+    if (largo) { g.gain.setValueAtTime(volumen, t + largo - .03); g.gain.linearRampToValueAtTime(0, t + largo); }
+    fuente.connect(g).connect(c.destination);
+    fuente.start(t, desde, largo || undefined);
   }
-  // Conexión: chirridos de módem que marca.
-  function conexion() {
-    tono("sine", [[1200, 0], [2100, .12], [980, .24], [1650, .32], [2400, .4]], .03, .1);
-    setTimeout(() => estatica(.25, .05), 520);
-  }
-  // Error: dos notas que chocan, el aviso de una ventana emergente.
-  const error = () => tono("square", [[466, 0], [494, 0]], .03, .3);
-  window.sonidoEfecto = nombre => ({ tartamudeo, cintaFrena, conexion, error, blip, estatica })[nombre]?.();
+  window.sonidoEfecto = efecto;
 
   // Cada clic elige un sonido: 8-bit, scratch, bajo, menú de consola, moneda, cristal o láser.
-  const repertorio = [blip, blip, scratch, bajo, confirmar, confirmar, moneda, cristal, laser];
+  const repertorio = [blip, blip, scratch, bajo, confirmar, confirmar, moneda, cristal, laser,
+    () => efecto("blip", { volumen: .35 }), () => efecto("tartamudeo", { largo: .22, volumen: .35 }), () => efecto("blip", { volumen: .35, velocidad: 1.5 })];
   let anterior = -1;
   function clic() {
     let i;
@@ -667,7 +663,9 @@ const sonido = (() => {
     document.addEventListener("pointerdown", e => {
       if (e.target.closest("a,button,summary,select,label,.ampliar,.leaflet-marker-icon") && !e.target.closest(".boton-sonido")) clic();  // también los locales del mapa (9.6)
       else ctx();
+      bajar();
     }, { passive: true });
+    document.addEventListener("keydown", e => { if (e.key !== "Escape") bajar(); });  // Esc no cuenta como gesto para el audio
     document.addEventListener("pointerover", e => {
       if (e.pointerType !== "mouse") return;
       const blanco = e.target.closest("a,button,summary");

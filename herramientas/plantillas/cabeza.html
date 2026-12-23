@@ -21,6 +21,15 @@
       var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
       if (tema && tema.paleta && tema.paleta !== "basura") raiz.setAttribute("data-paleta", tema.paleta);
       if (tema && tema.cursor && tema.cursor !== "basura") raiz.setAttribute("data-cursor", tema.cursor);
+      // Corte duro entre páginas (js/webcore.js): si se llegó con un corte de hace menos de 3 s, sus
+      // bloques tapan la página desde el primer cuadro, así el salto no se nota.
+      var corte = JSON.parse(sessionStorage.getItem("bm-corte") || "null");
+      sessionStorage.removeItem("bm-corte");
+      if (corte && !quieto && !recarga && Date.now() - corte.t < 3000) {
+        window.bmCorte = corte.img;
+        raiz.style.setProperty("--corte", "url(" + corte.img + ")");
+        raiz.classList.add("cortando");
+      }
     } catch (e) {}
   })();
 </script>
