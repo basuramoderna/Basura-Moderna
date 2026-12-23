@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 13.3
+// CAPA PS2 — versión 13.4
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -382,7 +382,7 @@
     const etiqueta = decorativo(crear("div", "hud-seccion"));
     const barra = crear("span", "hud-seccion-barra");
     barra.append(crear("i"));
-    etiqueta.append(crear("span", "hud-seccion-num", "SEC." + String(i + 1).padStart(2, "0")), crear("span", "", "▸ " + (nombre || "DATOS") + ".DAT"), barra, crear("span", "hud-seccion-pct", "OK"));
+    etiqueta.append(crear("span", "hud-seccion-num", "SEC." + String(i + 1).padStart(2, "0")), crear("span", "", "▸ " + (nombre || "DATOS") + ".DAT"), barra, crear("span", "hud-seccion-pct"));
     titular.append(etiqueta);
     if (cargar) cargar.observe(etiqueta); else etiqueta.classList.add("cargada");
   });

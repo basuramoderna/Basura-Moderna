@@ -603,6 +603,38 @@ const sonido = (() => {
     osc.start(t); osc.stop(t + .21);
   }
 
+  // 13.4, capa webcore: los sonidos del kit «meow mix», hechos aquí mismo con osciladores.
+  // Tartamudeo: un acorde cortado que se repite cada vez más corto (el corte de edición).
+  function tartamudeo() {
+    const c = ctx(); if (!c) return;
+    let t = c.currentTime;
+    [.07, .07, .045, .045, .03, .03, .02, .02].forEach(largo => {
+      [220, 277, 330].forEach(f => {
+        const o = c.createOscillator(); o.type = "square"; o.frequency.value = f;
+        const g = c.createGain(); g.gain.setValueAtTime(.025, t); g.gain.setValueAtTime(.0001, t + largo * .8);
+        o.connect(g).connect(c.destination); o.start(t); o.stop(t + largo);
+      });
+      t += largo;
+    });
+  }
+  // Cinta que frena: el tono cae a cero, como un casete al que se le acaba la pila.
+  function cintaFrena() {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(330, t); o.frequency.exponentialRampToValueAtTime(20, t + .7);
+    g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.0001, t + .75);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + .76);
+  }
+  // Conexión: chirridos de módem que marca.
+  function conexion() {
+    tono("sine", [[1200, 0], [2100, .12], [980, .24], [1650, .32], [2400, .4]], .03, .1);
+    setTimeout(() => estatica(.25, .05), 520);
+  }
+  // Error: dos notas que chocan, el aviso de una ventana emergente.
+  const error = () => tono("square", [[466, 0], [494, 0]], .03, .3);
+  window.sonidoEfecto = nombre => ({ tartamudeo, cintaFrena, conexion, error, blip, estatica })[nombre]?.();
+
   // Cada clic elige un sonido: 8-bit, scratch, bajo, menú de consola, moneda, cristal o láser.
   const repertorio = [blip, blip, scratch, bajo, confirmar, confirmar, moneda, cristal, laser];
   let anterior = -1;

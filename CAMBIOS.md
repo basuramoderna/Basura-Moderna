@@ -2,6 +2,19 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.4
+
+Primera pasada de la estética «meow mix» (webcore, datamosh, fotocopia, rotoscopia), sobre el sitio tal como está. Todo hecho con código propio, en js/webcore.js y css/componentes/webcore.css.
+
+- **Corte duro entre páginas:** al ir a otra página del sitio la pantalla se llena de macrobloques con los colores del estilo y la nueva los suelta (≤200 ms, con sonido de tartamudeo).
+- **Rotoscopia:** los logos de los banners y el afiche roto del 404 tiemblan como animación a mano (8 dibujos por segundo, solo mientras se ven).
+- **Chorreo:** el logo de cada banner gotea hacia abajo, y gotea más al pasar el mouse.
+- **Fotocopia ácida y quemado:** los afiches del archivo se fotocopian en 4 tintas al pasar; las fotos de registro se queman.
+- **Globos Y2K:** las etiquetas de sección llevan esquinas de mira y «ESCANEANDO…» mientras cargan; los géneros son globos con colita y mira.
+- **Ventana emergente:** el aviso de logro es un cuadro de diálogo de escritorio de los 2000 («logro_desbloqueado.exe»).
+- **Sonidos nuevos:** tartamudeo, cinta que frena, conexión de módem y error, sintetizados en el navegador. La radio en vivo los usa al sintonizar, apagar y cuando se corta la señal.
+- Con «Movimiento: no» no hay corte ni temblor; con el sonido apagado, no suenan.
+
 ### Versión 13.3
 
 - **66.6 EN VIVO, temas bloqueados:** si quien tiene los derechos bloquea un tema fuera de YouTube (por ejemplo, contenido de LatinAutor - UMPG), el reproductor ya no muestra el error de YouTube: sale «Señal interrumpida», cuánto falta para el tema siguiente y un botón para escucharlo en YouTube en el segundo justo. La señal no se salta, para que todos sigan en el mismo punto.
