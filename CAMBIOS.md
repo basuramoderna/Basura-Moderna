@@ -2,6 +2,10 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.5
+
+- **Corte duro, arreglos de la revisión:** si la navegación no ocurre, los bloques se quitan solos a los 1,5 s en vez de dejar la pantalla tapada; ya no corta los enlaces a imágenes ni archivos sueltos (como «Ver afiche completo»), que dejaban pendiente una animación de llegada en la página siguiente; y toma los colores del estilo activo en el momento del corte.
+
 ### Versión 13.4
 
 Primera pasada de la estética «meow mix» (webcore, datamosh, fotocopia, rotoscopia), sobre el sitio tal como está. Todo hecho con código propio, en js/webcore.js y css/componentes/webcore.css.

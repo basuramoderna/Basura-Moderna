@@ -109,8 +109,9 @@
   document.querySelectorAll(".tarjeta-rota").forEach(e => { e.classList.add("tiembla"); vista?.observe(e); });
 
   // ---- 1. Corte duro entre páginas ----
-  const COLORES = ["--acido", "--rojo", "--magenta", "--cian", "--amarillo"].map(v => getComputedStyle(raiz).getPropertyValue(v).trim()).filter(Boolean);
   function bloques(lienzo) {
+    // se leen en cada corte: el estilo puede haber cambiado desde que cargó la página
+    const COLORES = ["--acido", "--rojo", "--magenta", "--cian", "--amarillo"].map(v => getComputedStyle(raiz).getPropertyValue(v).trim()).filter(Boolean);
     lienzo.width = 32; lienzo.height = 18;
     const x = lienzo.getContext("2d");
     // cada bloque: un color de la paleta, blanco, negro o gris de compresión
@@ -154,12 +155,14 @@
     const destino = new URL(a.href, location.href);
     // Solo páginas del sitio, y no un salto dentro de la misma página
     if (destino.origin !== location.origin || (destino.pathname === location.pathname && destino.search === location.search)) return;
-    if (/\.(ics|zip|pdf|mp3|wav|otf|ttf|woff2?)$/i.test(destino.pathname)) return;
+    // Archivos sueltos (imágenes, descargas) no cargan este script: no habría quien suelte los bloques
+    if (/\.(ics|zip|pdf|mp3|wav|otf|ttf|woff2?|webp|jpe?g|png|gif|svg)$/i.test(destino.pathname)) return;
     e.preventDefault();
     try { sessionStorage.setItem("bm-corte", "1"); } catch {}
     const lienzo = cortina(), pintar = bloques(lienzo);
     window.sonidoEfecto?.("tartamudeo");
     [.3, .6, .85, 1].forEach((v, i) => setTimeout(() => pintar(v), 45 * i));
     setTimeout(() => { location.href = destino.href; }, 200);
+    setTimeout(() => lienzo.remove(), 1500);  // si la navegación no ocurre (sin conexión), no deja la pantalla tapada
   });
 })();
