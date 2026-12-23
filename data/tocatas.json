@@ -3293,12 +3293,12 @@
       "tramos": [
         {
           "nombre": "Preventa",
-          "precio": 4000,
+          "precio": 500,
           "agotado": false
         },
         {
           "nombre": "Entrada general",
-          "precio": 6000,
+          "precio": 1000,
           "agotado": false
         }
       ],
