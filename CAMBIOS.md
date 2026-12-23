@@ -5,6 +5,7 @@ Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la e
 ### Versión 13.0
 
 - **Feedback por correo:** el formulario de /feedback ya envía al Worker `bm-feedback` (Cloudflare + Resend): el reporte llega a contacto@ desde formularios@, con los pantallazos adjuntos. /registro sigue con el correo de respaldo hasta que exista el bucket R2.
+- **Tocata simulada** (solo en la Ticketera, para probar la venta): ahora es el sábado 25-11-2028 en Espacio La Compañía, con Flores, La Divina Visitante, Rosa Moribunda y Travis Moreno.
 
 ### Versión 12.10
 

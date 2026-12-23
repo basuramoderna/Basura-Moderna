@@ -3265,24 +3265,25 @@
       "medio": "assets/afiches/2027-01-09-periodo-estival-vol-3-medio.webp"
     },
     {
-      "id": "2027-02-27-tocata-simulada",
+      "id": "2028-11-25-tocata-simulada",
       "titulo": "Tocata Simulada",
-      "fecha": "2027-02-27",
+      "fecha": "2028-11-25",
       "hora": "21:00",
-      "sala": "Bar Pablo Rebolledo",
-      "direccion": "",
+      "sala": "Espacio La Compañía",
+      "direccion": "Eusebio Lillo 409",
       "ciudad": "Valparaíso",
       "organiza": [],
       "colabora": [],
       "descripcion": "Tocata de mentira para probar la Ticketera con venta propia: no existe, no se cobra y la entrada que se arma es de muestra.",
       "bandas": [
         "Flores",
-        "Sapos sin Lengua",
-        "Niños del Cerro"
+        "La Divina Visitante",
+        "Rosa Moribunda",
+        "Travis Moreno"
       ],
       "otrasFechas": [],
       "entrada": "",
-      "afiche": "assets/afiches/2027-02-27-tocata-simulada.webp",
+      "afiche": "assets/afiches/2028-11-25-tocata-simulada.webp",
       "alt": "Afiche simulado: un gato blanco sacando la lengua frente a la cámara.",
       "afichista": "",
       "nota": "",
@@ -3301,8 +3302,8 @@
           "agotado": false
         }
       ],
-      "mini": "assets/afiches/2027-02-27-tocata-simulada-mini.webp",
-      "medio": "assets/afiches/2027-02-27-tocata-simulada-medio.webp"
+      "mini": "assets/afiches/2028-11-25-tocata-simulada-mini.webp",
+      "medio": "assets/afiches/2028-11-25-tocata-simulada-medio.webp"
     }
   ]
 }
