@@ -12,6 +12,7 @@ Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la e
 - **Tocata aleatoria** con el mismo estilo claro que «anterior» y «siguiente».
 - **Rendimiento:** las medallas usan un solo filtro SVG por medalla (aro + sombra) en vez de cinco sombras encadenadas; el mapa de Tocatas carga sin capas 3D por baldosa (con CPU lenta el archivo pasa de ~12 a ~4 cuadros largos al hacer scroll); la estática del banner de la radio se dibuja a media resolución (~14 → ~5).
 - **CSS:** 40 líneas de la ficha vieja que ya no se usaban.
+- **Medallas dibujadas nuevas:** Logro desbloqueado, Rastréame, Éster Ex, Verdadero Huevón, Roguelike, Escenero, Cállate y Basura Begins; nuevas versiones de Pi-rata, Lo vi antes de que lo borraran y Fan real.
 - **Rata del inicio:** al hacer clic cambia solo entre colores de la paleta elegida en BM//OS (Noctan rojos, grises, blanco y ácido; Frutiger celestes, verdes y cian; Consola grises; Ventanas grises y azules/verdes apagados; Calico pasteles; Reactor verdes y amarillos).
 
 ### Versión 12.9
