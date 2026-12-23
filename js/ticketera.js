@@ -1,7 +1,9 @@
 // Ticketera (12.3, rehecha en 12.5): las próximas tocatas como afiches grandes; al tocar uno se abre
 // abajo su ficha de venta (lineup, descripción, fecha, mapa, precios y la compra). Si vende en otra
-// boletería (ventaEntradas + entrada en data/tocatas.json) el botón lleva allá; si no, va el formulario
-// de venta propia, que todavía no cobra: al enviarlo arma la entrada de muestra.
+// boletería (ventaEntradas + entrada en data/tocatas.json) el botón lleva allá; si no, va el formulario.
+// 13.0: con «ventas» en data/sitio.json (el Worker) y la tocata marcada «ventaPropia», el formulario
+// cobra de verdad con Flow (herramientas/worker-feedback). Sin eso, arma la entrada de muestra.
+// La tocata simulada solo se cobra con ?prueba=<clave> en la dirección (la clave vive en el Worker).
 // Las tocatas «simuladas» no salen en el inicio ni en el archivo, pero sí aquí, de relleno.
 
 const pesos = n => "$" + Number(n).toLocaleString("es-CL");
@@ -94,6 +96,10 @@ async function mapaDelLocal(marco, evento) {
   mapa.setView([sala.lat, sala.lng], 16);
 }
 
+const parametros = new URLSearchParams(location.search);
+const ventas = () => (window.datosSitio?.ventas || "").replace(/\/$/, "");
+const vendeDeVerdad = evento => !!ventas() && (evento.ventaPropia || (evento.simulada && parametros.get("prueba")));
+
 function formularioDeCompra(evento, resultado) {
   const form = nodo("form", "form-compra");
   form.noValidate = false;
@@ -111,13 +117,13 @@ function formularioDeCompra(evento, resultado) {
     tipo.add(opcion);
   }
   tipo.selectedIndex = [...tipo.options].findIndex(o => !o.disabled);
-  const cantidad = Object.assign(document.createElement("input"), { type: "number", name: "cantidad", min: 1, max: 6, value: 1, inputMode: "numeric" });
+  const cantidad = Object.assign(document.createElement("input"), { type: "number", name: "cantidad", min: 1, max: 10, value: 1, inputMode: "numeric" });
   const nombre = Object.assign(document.createElement("input"), { type: "text", name: "nombre", maxLength: 40, autocomplete: "name" });
   const correo = Object.assign(document.createElement("input"), { type: "email", name: "correo", maxLength: 80, autocomplete: "email", placeholder: "tu@correo.cl" });
   const total = nodo("p", "total-compra");
   const actualizar = () => {
     const tramo = evento.tramos?.[tipo.value];
-    const n = Math.min(6, Math.max(1, parseInt(cantidad.value, 10) || 1));
+    const n = Math.min(10, Math.max(1, parseInt(cantidad.value, 10) || 1));
     total.replaceChildren(nodo("span", "", "Total"), nodo("b", "", tramo ? pesos(tramo.precio * n) : "—"));
   };
   tipo.addEventListener("change", actualizar);
@@ -129,7 +135,26 @@ function formularioDeCompra(evento, resultado) {
   pagar.type = "submit";
   form.append(campo("Entrada", tipo), campo("Cantidad", cantidad), campo("Nombre", nombre), campo("Correo", correo), total, privacidad, pagar);
   form.addEventListener("submit", async e => {
-    e.preventDefault();  // la venta propia todavía no abre: no se envía ni se guarda nada
+    e.preventDefault();
+    if (vendeDeVerdad(evento)) {
+      pagar.disabled = true;
+      pagar.textContent = "Abriendo el pago…";
+      try {
+        const r = await fetch(ventas() + "/compra", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tocata: evento.id, tipo: Number(tipo.value), cantidad: Number(cantidad.value), nombre: nombre.value, correo: correo.value, prueba: parametros.get("prueba") || "" })
+        });
+        const datos = await r.json().catch(() => ({}));
+        if (datos.url) { location.href = datos.url; return; }
+        resultado.replaceChildren(nodo("p", "aviso-prueba", datos.error || "No se pudo abrir el pago. Intenta de nuevo en un rato."));
+      } catch {
+        resultado.replaceChildren(nodo("p", "aviso-prueba", "Sin conexión con la venta. Intenta de nuevo en un rato."));
+      }
+      pagar.disabled = false;
+      pagar.textContent = "Ir a pagar";
+      return;
+    }
+    // Sin venta propia: no se envía ni se guarda nada, solo se arma la muestra.
     const tramo = evento.tramos?.[tipo.value];
     const serie = String(Math.abs([...(correo.value + nombre.value + evento.id)].reduce((s, c) => (s * 33 + c.charCodeAt(0)) | 0, 5381)) % 9999 + 1).padStart(4, "0");
     const crudo = (window.datosCodigos?.tocatas?.[evento.id]?.codigo || "BMT000") + "." + serie + "." + tipo.value;
@@ -183,7 +208,40 @@ function fichaDeVenta(evento) {
   return ficha;
 }
 
-window.datosListos.then(({ cartelera }) => {
+// Vuelta desde Flow o enlace del correo: ticketera?entradas=<orden>.<acceso> muestra las entradas del pedido.
+async function mostrarPedido(id, cartelera, detalle, intento = 0) {
+  detalle.hidden = false;
+  let datos;
+  try {
+    const r = await fetch(ventas() + "/entradas?id=" + encodeURIComponent(id));
+    datos = await r.json();
+  } catch {
+    datos = { error: "Sin conexión con la venta. Recarga la página en un rato." };
+  }
+  const caja = nodo("div", "resultado-compra");
+  const evento = (cartelera || []).find(t => t.id === datos.tocata);
+  if (datos.error || !evento) caja.append(nodo("p", "aviso-prueba", datos.error || "No encontramos la tocata de este pedido."));
+  else if (datos.estado === "pagado") {
+    caja.append(nodo("p", "aviso-prueba", datos.cantidad === 1 ? "Pago recibido. Esta es tu entrada; también te llegó por correo."
+      : "Pago recibido. Estas son tus " + datos.cantidad + " entradas; también te llegaron por correo."));
+    datos.entradas.forEach((qr, i) => caja.append(entradaAntigua({ evento, tramo: evento.tramos?.[datos.tipo], serie: String(datos.serie + i).padStart(4, "0"), nombre: datos.nombre, qr })));
+  } else if (datos.estado === "pendiente" && intento < 20) {
+    caja.append(nodo("p", "aviso-prueba", "Estamos confirmando tu pago con Flow…"));
+    setTimeout(() => mostrarPedido(id, cartelera, detalle, intento + 1), 3000);
+  } else caja.append(nodo("p", "aviso-prueba", datos.estado === "pendiente"
+    ? "Flow todavía no confirma el pago. Si se cobró, la entrada te llegará por correo; si no, escríbenos."
+    : "El pago no se completó y no se cobró nada. Puedes intentarlo de nuevo."));
+  detalle.replaceChildren(caja);
+}
+
+window.datosListos.then(({ cartelera, sitio }) => {
+  window.datosSitio = sitio || {};
+  const detalleInicial = document.getElementById("detalle-venta");
+  if (parametros.get("entradas") && ventas()) mostrarPedido(parametros.get("entradas"), cartelera, detalleInicial);
+  else if (parametros.get("compra") === "error") {
+    detalleInicial.hidden = false;
+    detalleInicial.replaceChildren(nodo("p", "aviso-prueba", "No pudimos leer la respuesta de Flow. Si se cobró, la entrada te llegará por correo; si no, escríbenos."));
+  }
   const hoy = hoyEnChile();
   const proximas = (cartelera || []).filter(t => t.fecha >= hoy && (t.visibleCartelera !== false || t.simulada))
     .sort((a, b) => a.fecha.localeCompare(b.fecha));

@@ -111,6 +111,10 @@ content:
             pattern:
               regex: '^$|^https?://.+'
               message: El enlace debe empezar con https://
+          - name: ventaPropia
+            label: Venta propia con Flow
+            description: Márcalo para vender las entradas aquí mismo (pago con Flow, entrada con QR por correo desde entradas@). Necesita precios abajo y que el enlace de arriba esté vacío.
+            type: boolean
           - name: ventaEntradas
             label: Boletería externa (opcional)
             description: Si las entradas se venden en otra boletería, su nombre (p. ej. «Portaltickets»). El botón dice «Entradas vía …».
@@ -130,9 +134,17 @@ content:
               - name: precio
                 label: Precio en pesos (solo el número)
                 type: number
+              - name: cantidad
+                label: Cuántas de este tipo (opcional)
+                description: Por ejemplo, 30 preventas. Vacío = sin tope propio (solo cuenta el aforo total).
+                type: number
               - name: agotado
                 label: Agotada
                 type: boolean
+          - name: aforo
+            label: Aforo total (opcional)
+            description: Cuántas personas caben en total, sumando todos los tipos de entrada. Vacío = 150 (el número por defecto de data/sitio.json, «aforoPorTocata»).
+            type: number
           # -- El afiche --
           - name: afiche
             label: Afiche
