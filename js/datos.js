@@ -52,6 +52,13 @@ function slugArtista(nombre) {
   return String(nombre).trim().replace(/\s*\(dj set\)\s*$/i, "").normalize("NFKD").toLowerCase()
     .replace(/[\u0300-\u036f]/g, "").replace(/&/g, "y").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
+// Nota de archivo (12.9): varias separadas con «;», cada una «Nombre: texto» o sin firma.
+function notasDeArchivo(texto) {
+  return String(texto || "").split(";").map(n => n.trim()).filter(Boolean).map(n => {
+    const m = n.match(/^([A-ZÁÉÍÓÚÑ][a-záéíóúñ]{1,14}):\s*(.+)$/s);
+    return m ? { autor: m[1], texto: m[2] } : { autor: "", texto: n };
+  });
+}
 function nombresDeAfichistas(texto) {
   return String(texto || "").split(/\s*,\s*|\s+y\s+/).map(n => n.trim()).filter(Boolean);
 }
@@ -59,7 +66,7 @@ function indiceDeArtistas(tocatas, fichas) {
   const porClave = new Map();
   const lista = [];
   const alta = (base, tipo) => {
-    const artista = { alias: [], ciudad: "", region: "", descripcion: "", redes: [], discografia: [], ...base,
+    const artista = { alias: [], ciudad: "", region: "", descripcion: "", generos: [], redes: [], discografia: [], ...base,
       tipo: base.tipo || tipo, tocatas: [], afiches: [], fotos: [] };
     artista.id = artista.id || slugArtista(artista.nombre);
     for (const n of [artista.nombre, ...artista.alias]) porClave.set(claveArtista(n), artista);

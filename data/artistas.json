@@ -4,6 +4,11 @@
       "nombre": "A Veces Millä",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "CITY-POP",
+        "JAZZ-FUSIÓN"
+      ],
       "discografia": [
         {
           "titulo": "Esa Emocion De Caracol",
@@ -23,7 +28,10 @@
       "tipo": "musical",
       "region": "Región del Biobío",
       "ciudad": "Concepción",
-      "descripcion": "Hyperpostpunk desde el sur de nuestro país, [[Abducción]] nos trae performance, oscuridad, electricidad y excentricidad en una banda que escurre identidad por cada poro de su piel.",
+      "generos": [
+        "POST-PUNK",
+        "NEW-WAVE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -53,7 +61,9 @@
       "tipo": "musical",
       "region": "Región del Biobío",
       "ciudad": "Concepción",
-      "descripcion": "Depresión zoomer manifestada en la envolvente abrasividad de un shoegaze hecho con la lentitud poderosa que resuena con cada uno de nuestros momentos melancólicos.",
+      "generos": [
+        "SHOEGAZE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -74,6 +84,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Quintero",
+      "generos": [
+        "INDIE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -94,6 +107,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "DARKWAVE",
+        "HYPERPOP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -137,6 +154,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -160,6 +180,11 @@
       "nombre": "Aquí Brillamos",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "EMO-POP",
+        "INDIE-ROCK"
+      ],
       "discografia": [
         {
           "titulo": "EP 1",
@@ -179,6 +204,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Quillota",
+      "generos": [
+        "INDIE-ROCK",
+        "GARAGE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -206,8 +235,15 @@
     {
       "nombre": "Av. Matta",
       "tipo": "musical",
+      "alias": [
+        "Avenida Matta"
+      ],
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "MATH-ROCK",
+        "POST-HARDCORE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -218,15 +254,16 @@
           "url": "https://www.youtube.com/@avenidamattabanda"
         }
       ],
-      "id": "av-matta",
-      "alias": [
-        "Avenida Matta"
-      ]
+      "id": "av-matta"
     },
     {
       "nombre": "Bailar en Lágrimas",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Villa Alemana",
+      "generos": [
+        "POP"
+      ],
       "redes": [
         {
           "red": "Spotify",
@@ -240,6 +277,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "generos": [
+        "INDIE-FOLK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -253,6 +293,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "EMOCORE",
+        "POST-HARDCORE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -266,6 +310,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "MIDWEST-EMO"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -298,6 +345,10 @@
       "nombre": "Bonsái en Llamas",
       "tipo": "musical",
       "region": "Región de Tarapacá",
+      "ciudad": "Santiago",
+      "generos": [
+        "POST-HARDCORE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -315,6 +366,10 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "ART-PUNK",
+        "POST-PUNK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -348,6 +403,11 @@
       "nombre": "Buena Memoria",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "JANGLE-POP",
+        "INDIE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -361,6 +421,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Viña del Mar",
+      "generos": [
+        "RAP-EXPERIMENTAL"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -385,6 +448,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Viña del Mar",
+      "generos": [
+        "INDIE-POP",
+        "NEW-WAVE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -402,6 +469,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -419,6 +489,11 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "INDIE-ROCK",
+        "POST-ROCK",
+        "JAZZ-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -452,6 +527,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "TRIP-HOP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -475,6 +553,10 @@
       "nombre": "Casa Defunción",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Viña del Mar",
+      "generos": [
+        "ALT-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -491,6 +573,10 @@
       "nombre": "Casas Viejas",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Puente Alto, Santiago",
+      "generos": [
+        "SHOEGAZE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -508,6 +594,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "RAP-EXPERIMENTAL"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -535,6 +624,11 @@
       "nombre": "Centella",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "POP-EXPERIMENTAL",
+        "RAP-EXPERIMENTAL"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -574,6 +668,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-ROCK",
+        "SLACKER-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -602,6 +700,11 @@
       "nombre": "Cholo Visceral",
       "tipo": "musical",
       "region": "Fuera de Chile",
+      "ciudad": "Perú",
+      "generos": [
+        "ROCK-PSICODÉLICO",
+        "PROG-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -645,6 +748,12 @@
       "nombre": "Circodelik",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Concón",
+      "generos": [
+        "ROCK",
+        "ROCK-PSICODÉLICO",
+        "BLUES-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -668,6 +777,11 @@
       "nombre": "Cocoso",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Antofagasta",
+      "generos": [
+        "R&B",
+        "ELECTRO-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -712,6 +826,10 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "SHOEGAZE",
+        "NOISE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -751,6 +869,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Villa Alemana",
+      "generos": [
+        "MATH-ROCK",
+        "PROG-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -784,6 +906,13 @@
       "nombre": "Confío en tus Amigos",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso e Iquique",
+      "generos": [
+        "EGGPUNK",
+        "INDIE-ROCK",
+        "PUNK-ROCK",
+        "NOISE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -827,6 +956,10 @@
       "nombre": "Costamora",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Curicó",
+      "generos": [
+        "POP-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -850,6 +983,10 @@
       "nombre": "Crisálida",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Santiago",
+      "generos": [
+        "RAP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -894,6 +1031,9 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Limache",
+      "generos": [
+        "POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1002,6 +1142,11 @@
       "nombre": "Cuando el Problema No Existe",
       "tipo": "musical",
       "region": "Región del Biobío",
+      "ciudad": "Concepción y Tomé",
+      "generos": [
+        "POST-HARDCORE",
+        "MIDWEST-EMO"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1036,6 +1181,9 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "INDIE-FOLK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1060,6 +1208,9 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "RAP-EXPERIMENTAL"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1123,6 +1274,9 @@
       "nombre": "De Alguna Manera",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "INDIE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1139,6 +1293,10 @@
       "nombre": "De Perder Sus Pétalos",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "SHOEGAZE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1172,6 +1330,10 @@
       "nombre": "Debemos Salir",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "EMOCORE",
+        "POST-HARDCORE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1188,6 +1350,12 @@
       "nombre": "Deidades",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "ALT-ROCK",
+        "ROCK-INSTRUMENTAL",
+        "ROCK-PSICODÉLICO"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1204,6 +1372,11 @@
       "nombre": "Déjenme Dormir",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "POWER-POP",
+        "EMO-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1248,6 +1421,10 @@
       "nombre": "Diego Rañileo",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Maipú, Santiago",
+      "generos": [
+        "INDIE-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1276,6 +1453,11 @@
       "nombre": "Distancia Crítica",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "POP-PUNK",
+        "INDIE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1299,6 +1481,9 @@
       "nombre": "Distorsionados",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "PUNK-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1315,13 +1500,16 @@
       "nombre": "Donde Rompe la Ola",
       "tipo": "musical",
       "region": "Región Metropolitana",
-      "descripcion": "[reemplazar] no tocó en no somos indis 2",
       "id": "donde-rompe-la-ola"
     },
     {
       "nombre": "Duerme & Cae",
       "tipo": "musical",
-      "region": "Región de Valparaíso",
+      "region": "Región de Coquimbo",
+      "ciudad": "La Serena y Coquimbo",
+      "generos": [
+        "ALT-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1375,6 +1563,11 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Villa Alemana",
+      "generos": [
+        "INDIE-ROCK",
+        "ALT-ROCK",
+        "EMO-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1399,6 +1592,11 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Viña del Mar",
+      "generos": [
+        "POST-PUNK",
+        "INDIE-ROCK",
+        "NOISE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1431,6 +1629,7 @@
       "nombre": "El Último Animal",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Valparaíso",
       "redes": [
         {
           "red": "Instagram",
@@ -1451,6 +1650,9 @@
       ],
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1480,6 +1682,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "ALT-ROCK",
+        "POST-ROCK"
+      ],
       "id": "el-villano-de-la-era"
     },
     {
@@ -1499,6 +1705,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1544,6 +1753,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "POST-HARDCORE",
+        "EMO-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1596,6 +1809,11 @@
       "nombre": "Fatiga de Material",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Viña del Mar / Valparaíso",
+      "generos": [
+        "NOISE-ROCK",
+        "ALT-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1624,6 +1842,7 @@
       "nombre": "Fco. Chandía",
       "tipo": "musical",
       "region": "Fuera de Chile",
+      "ciudad": "Estados Unidos",
       "redes": [
         {
           "red": "Instagram",
@@ -1692,6 +1911,10 @@
       "nombre": "Felipe Zepeda",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Villa Alemana",
+      "generos": [
+        "INDIE-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1702,12 +1925,30 @@
           "url": "https://open.spotify.com/intl-es/artist/1ElrmhNV20O5ShfjOffYFB?si=E0Qf3oEYRbGeQKwCnT2yfA"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Nunca Volverá",
+          "anio": "2022",
+          "url": "https://open.spotify.com/intl-es/album/3KYYXZ5DdaP5yDvqaZwUsq?si=SjGmMn4-SBmYcI6Bubt-Zw"
+        },
+        {
+          "titulo": "Cicatrices",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/409QzZwu0VAZgqxoDNQ9xR?si=WBQ22qZjTCSrk9DdIOSEzA"
+        },
+        {
+          "titulo": "Distancia",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/0ABNbREqbSK6BpjhFxMKYS?si=p6oYtUxPTf-VV92YCyWspA"
+        }
+      ],
       "id": "felipe-zepeda"
     },
     {
       "nombre": "Florayfauna",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
       "redes": [
         {
           "red": "Instagram",
@@ -1729,6 +1970,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "generos": [
+        "POP-ROCK",
+        "INDIE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1739,12 +1984,44 @@
           "url": "https://open.spotify.com/intl-es/artist/64PnOtdUedii7sLESbsTyy?si=HHi_fdL1R_GbZDBy60yQIA"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "La Intimidad de los Peces",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/6d0uOfZItAOUGJG3Fwrh97?si=qF7s-Uy4TGGUr8IGDHZaXw"
+        },
+        {
+          "titulo": "Aporías En El Corazón",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/5MprNlcGqF0NoILl3tFDJN?si=T6ZQce8oT_ikwhzUJUulaw"
+        },
+        {
+          "titulo": "Sintomatología",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/0DiHwY3RcTQit0h9RvOCOg?si=-WTP1_-ASpSlD-vwD2-TMQ"
+        },
+        {
+          "titulo": "Fiseta en el Mar",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/1GRuxvAQdpOlxxTjSOqHJO?si=9KWiTrVeTn23_kByUpMDJg"
+        },
+        {
+          "titulo": "Sabiduría Pop",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/4RJXMO9FwSScdnQxvjpPWG?si=vZVOZrkZR0SM1oA87HObRg"
+        }
+      ],
       "id": "flores"
     },
     {
       "nombre": "Floresalegría",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "POP-ROCK",
+        "INDIE-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1755,12 +2032,29 @@
           "url": "https://open.spotify.com/intl-es/artist/6Dp3p3MdGF7dhhU8GzOfAt?si=jLPtnyg3Sk2Sc8abuFPYJg"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Expectativas de Ciertos Lugares",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/2ZZLkhywr2XxWqlRc6Zlk6?si=8ZaRB9AQSReP6k4mVa0ziA"
+        },
+        {
+          "titulo": "Curá y Sola",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/4lTeFZavyMhBaKnUPzniqE?si=c6Tw69gvT7SUzXwcnTpHDA"
+        }
+      ],
       "id": "floresalegria"
     },
     {
       "nombre": "Flow Mila",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "REGGAETON",
+        "TRAP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1771,12 +2065,23 @@
           "url": "https://open.spotify.com/intl-es/artist/2NSuvpsRMCG9UwB5QESR8E?si=IQD0Vbg5SGum1wRJZTsEdA"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Muy Leo Para Amarte",
+          "anio": "2023",
+          "url": "https://open.spotify.com/intl-es/album/3A2mIjItFa5nYGq6e5o2rz?si=jz3NYosLTpGc32yM9WQatQ"
+        }
+      ],
       "id": "flow-mila"
     },
     {
       "nombre": "Fonosida",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "INDIE-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1791,12 +2096,42 @@
           "url": "https://www.youtube.com/@fonosida."
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Dorama",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/2f8DW5n53eGCAqGVPqM6uF?si=bHsoRVCqSHKB44YRECIe7g"
+        },
+        {
+          "titulo": "Fonomix",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/32vMhnRB3JbmRzAVd30KDL?si=RriUwrImS3CL_7cnspe9gw"
+        },
+        {
+          "titulo": "Compañera",
+          "anio": "2022"
+        },
+        {
+          "titulo": "",
+          "url": "https://open.spotify.com/album/4CiDkn8I1gRm8VQmffzhW4?si=-hNCY99jRIaMMPPOMUvyxw"
+        },
+        {
+          "titulo": "Banana Sesiones: Destellos de Primavera (En Vivo)",
+          "anio": "2020",
+          "url": "https://open.spotify.com/intl-es/album/25gOebyt48yegrtL1qYIjE?si=OMIt-B0ASliEIW-6gwzjsQ"
+        }
+      ],
       "id": "fonosida"
     },
     {
       "nombre": "Fórmula Rosa",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "SHOEGAZE",
+        "DREAM-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1807,12 +2142,24 @@
           "url": "https://open.spotify.com/intl-es/artist/3HYuZ5G8P3fBT2mRYkhDgf?si=kVzf7KyIRcmwFfVo0Dx04Q"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Autoficción",
+          "anio": "2023",
+          "url": "https://open.spotify.com/intl-es/album/4xk4QLs4FRo5VIBlJetgzU?si=2mL3WgvRSWibnIu3KWItyQ"
+        }
+      ],
       "id": "formula-rosa"
     },
     {
       "nombre": "Fother Muckers",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "INDIE-ROCK",
+        "GARAGE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -1823,12 +2170,75 @@
           "url": "https://open.spotify.com/intl-es/artist/6FFSTXo40QrNA2tpT1xbq0?si=AnSvwzAcRWaF2FAL_HJvyw"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "No Soy Uno",
+          "anio": "2007",
+          "url": "https://open.spotify.com/album/1H16GWtEq3bY4RU5Y4xKKP?si=KN-wzKV_Qd-oRU4hZMQqpA"
+        },
+        {
+          "titulo": "Justo y Necesario",
+          "anio": "2008",
+          "url": "https://open.spotify.com/album/7xUfgqqEh1ZB1hPBDk1IQe?si=GQTndg3zTyeuKnsEgi3rOw"
+        },
+        {
+          "titulo": "Tercer Piso Domingo Santo, Fother Muckers en Su Casa",
+          "anio": "2009",
+          "url": "https://open.spotify.com/intl-es/album/2KTFiAcl3u5EmVEf1GVNmH?si=46i9f-TKSE6UsA3Gmsle0w"
+        },
+        {
+          "titulo": "Si No Tienes Nada Que Decir Entonces Calla (Remaster 2020)",
+          "anio": "2009",
+          "url": "https://open.spotify.com/intl-es/album/44PeHePTRvespnh3TisGgv?si=6FU2pWSBRFCDPkA0yR0udQ"
+        },
+        {
+          "titulo": "Introducción a los Fother Mockers: Oro Sólido",
+          "anio": "2010",
+          "url": "https://open.spotify.com/intl-es/album/1hOB7LxB7nzbNCiCfWRGsJ?si=OJuuRjSrRaiLoJdwU9z7Fw"
+        },
+        {
+          "titulo": "Introducción a los Fother Muckers: Menudencias (Sólo para Fanátícos)",
+          "anio": "2010",
+          "url": "https://open.spotify.com/album/0eGrZkPSFWeFj3Wwe5dErY?si=bOm_OWevQTSb91reYHrLiw"
+        },
+        {
+          "titulo": "El Paisaje Salvaje",
+          "anio": "2010",
+          "url": "https://open.spotify.com/album/1l449QLIyvGstbN9t0PAHX?si=7_jXll68Qg6pi6ibMz8y6g"
+        },
+        {
+          "titulo": "Fuiste Bueno (Remaster 2022)",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/7qLVPOzXZgeOPkVOEA8C1H?si=l6MteSrXQgiSONDO_zlSkQ"
+        },
+        {
+          "titulo": "Así se Hace",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/2GOENEkIFsxm31JCksBZPe?si=JZQy4wXnRZKzdWuXQZq9vQ"
+        },
+        {
+          "titulo": "Fother Muckers",
+          "anio": "2006",
+          "url": "https://open.spotify.com/album/0cR8scMq7sLnZjN3LpuSQF?si=GptSQNjHSbG9ykQkOwyrZA"
+        },
+        {
+          "titulo": "Una Navidad Con Los Fother Muckers",
+          "anio": "2008",
+          "url": "https://open.spotify.com/album/7qWNSnQiMPTy7wUEy0WGlJ?si=hBWWvGQ7SWymFojrEIjtgw"
+        },
+        {
+          "titulo": "Entrega Tu Espíritu (Muerte a los Fother Muckers)",
+          "anio": "2011",
+          "url": "https://open.spotify.com/album/78uqUjHhLGsA7izZq9AjgU?si=XiujeEGYSwWfYWo7_ehR3g"
+        }
+      ],
       "id": "fother-muckers"
     },
     {
       "nombre": "Francis Love",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
       "redes": [
         {
           "red": "Instagram",
@@ -1849,54 +2259,136 @@
       "nombre": "Frisbee",
       "tipo": "musical",
       "region": "Región del Biobío",
+      "ciudad": "Concepción",
+      "generos": [
+        "ALT-ROCK"
+      ],
       "id": "frisbee"
     },
     {
       "nombre": "Frucola Frappé",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "La Florida, Santiago",
+      "generos": [
+        "INDIE-ROCK",
+        "POP-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "Frucola Frappé",
+          "anio": "2017",
+          "url": "https://open.spotify.com/album/5MIDAiFNpSzqXH0zSSXf3t?si=GSNSoi8eRK6IOn4POxr46A"
+        },
+        {
+          "titulo": "Lo Peor del Siglo",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/6Kuh4R4TBp4NYpIk1LK8v8?si=8NqAtwb1S5ilY_8avfGJrg"
+        },
+        {
+          "titulo": "Cielo Falso",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/4BCh7IXyDOxK1MmH8xNqpo?si=I6ZW6PJhSXirmRtVwS9xDA"
+        },
+        {
+          "titulo": "Todo Lo Comido y Lo Bailado (Remixes)",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/2ua2GqTFjw9Fhw8f6hSsAD?si=wyHuFOkSSauL5iyFE_fV3w"
+        }
+      ],
       "id": "frucola-frappe"
     },
     {
       "nombre": "Fuera de Toque",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "ALT-ROCK",
+        "INDIE-ROCK"
+      ],
       "id": "fuera-de-toque"
     },
     {
       "nombre": "Gabriela Arcos",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "discografia": [
+        {
+          "titulo": "quién llama a esta hora",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/5oZtKdzM3jkYRJSEerbyfV?si=gANmslMeTYK-KcXItiYdCg"
+        },
+        {
+          "titulo": "quién llama a esta hora (verisoón deluxe)",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/3RUtJEbQaMCtyhA3zdPgZ4?si=qnuPvePTRYCS8ftLs7F0bw"
+        },
+        {
+          "titulo": "Atte.",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/7JduPmcBFpBIJhYLqGjnDg?si=JgHBoQ8-S2CWGnicc_vJzQ"
+        },
+        {
+          "titulo": "a solas",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/55GfsDJcKKFIYkJwVN3W3P?si=Rp6nbAt2S6CtdwbYtEJFdA"
+        },
+        {
+          "titulo": "¿nos veremos en diciembre?",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/4BIOJFpYcT69gHY4LHHfPZ?si=ID2TlRZ4QdW5kmRh_tJ0mg"
+        }
+      ],
       "id": "gabriela-arcos"
     },
     {
       "nombre": "Gaiane",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
       "id": "gaiane"
     },
     {
       "nombre": "Gama4",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "GRUNGE"
+      ],
       "id": "gama4"
     },
     {
       "nombre": "Gastón Cereceda y los Almácigos",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Villa Alemana",
       "id": "gaston-cereceda-y-los-almacigos"
     },
     {
       "nombre": "Gatajazz",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "discografia": [
+        {
+          "titulo": "oleaje",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/0mjHLxZVEZfEQRMt6eC9xR?si=79iXV-3JRJSmWbPzWL6Xgg"
+        },
+        {
+          "titulo": "Volcán",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/2zazkhGULeRm7ZLEgnwskx?si=-IOgKoYnQ5q3LCQSiJSimQ"
+        }
+      ],
       "id": "gatajazz"
     },
     {
       "nombre": "Gemeleste",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Curicó",
       "id": "gemeleste"
     },
     {
@@ -1913,42 +2405,191 @@
           "url": "https://open.spotify.com/intl-es/artist/0Sox7b9VcqqW34ooDnAj3F?si=qiMhsr7JRzmpIDcV2VTzSA"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Arreglo Floral",
+          "anio": "2023",
+          "url": "https://open.spotify.com/intl-es/album/5X0SP3A6cm5mua2KG9lYaB?si=g7LLyXDxQm2zHEienDqoPA"
+        }
+      ],
       "id": "girasole"
     },
     {
       "nombre": "Gomitas Ácidas",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "dulces sueños",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/1e66eBw0aNbuwlXrFOWQnF?si=isUBqn4qQSqo819P3DsV0A"
+        }
+      ],
       "id": "gomitas-acidas"
     },
     {
       "nombre": "Gonzalo Traseñalo",
       "tipo": "musical",
-      "region": "Región Metropolitana",
+      "region": "Región de O'Higgins",
+      "discografia": [
+        {
+          "titulo": "Mal Genio",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/1hNTMnrCelymAEO9jQ1sdC?si=mv8OhEpeQwyjn4KEV4rTiA"
+        },
+        {
+          "titulo": "Talismán",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/7HIY9c371L6yw6MS1rZLbH?si=pR42hBZrRcyVRxkVkyqvzg"
+        },
+        {
+          "titulo": "No Hacerlo Es Dejarlo",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/5on2fKGnqaMnSNIgduKNdF?si=Bhssbx5DQaGfaI44ujZ4cQ"
+        },
+        {
+          "titulo": "La Mudanza",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/3AnFhRpPvqQIeWBKUawXLb?si=jbVq2B44SNWHVyDv08PRKA"
+        },
+        {
+          "titulo": "Paradero 21",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/1PJWJMJBaP0iEo50MB3ur6?si=gkLFKjbxR8GHoSVu0MUIMw"
+        },
+        {
+          "titulo": "Con Los Dedos de una Mano",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/3cX5I5O7qgY5py39cChxjV?si=8XwxQH4HQhycOiBglpWjPQ"
+        },
+        {
+          "titulo": "Motivos De Una Fuerza Menor",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/59kcS7XYhQXcygRqCnUozA?si=kzMAMYuVRDKB2xDkx6T9HA"
+        },
+        {
+          "titulo": "La Caótica Armonía, Vol.1 (Live)",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/7aqbdN8ij4YRZ0yxGPbdIP?si=aFpQ0jG_TBKETXwKswgYQg"
+        }
+      ],
       "id": "gonzalo-trasenalo"
     },
     {
       "nombre": "Gonzalo Yáñez",
       "tipo": "musical",
       "region": "Fuera de Chile",
+      "ciudad": "Uruguay",
+      "generos": [
+        "POP-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "Gozalo Yáñez",
+          "anio": "2004",
+          "url": "https://open.spotify.com/album/6AttvIDKpmbYoQs1FsnKBc?si=a9chsLu1SWSXfeEVXqIUOw"
+        },
+        {
+          "titulo": "De Ida y Vuelta",
+          "anio": "2006",
+          "url": "https://open.spotify.com/album/42qerxyAOGSlEjREtluoNP?si=0l1im622Qa63ieyWs6m1lQ"
+        },
+        {
+          "titulo": "Dispara",
+          "anio": "2008",
+          "url": "https://open.spotify.com/album/7i3qjkLE3zjFqxOCqxZxlI?si=PE8KQqc1Ql-feSsuDBp78A"
+        },
+        {
+          "titulo": "Careta",
+          "anio": "2012",
+          "url": "https://open.spotify.com/album/6kZaqNWbqTt3jtOdD91DC5?si=xU-iRkYpRVa0eyw71-lvPQ"
+        },
+        {
+          "titulo": "Vuelve a Creer en Mi",
+          "anio": "2016",
+          "url": "https://open.spotify.com/album/0AsNo04ucThPhqyB5qStze?si=ZL2oCpJiQyuid_PxQDChQw"
+        },
+        {
+          "titulo": "15 Años de Canciones",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/1FWDkhHk8qgQ5R2aCiZwNQ?si=r-jYpe3VRY-jdOv8nObUDw"
+        },
+        {
+          "titulo": "Marcas (Singles 2017-2020)",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/2dKT6ZYGzhWxmXlSCGiEi4?si=LpBW-CUHTdqhIkhYmAMing"
+        },
+        {
+          "titulo": "Sello",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/3nuHqfEECc85z69RD4VL53?si=IHHP8-cEQRuSSQCCQFsNkA"
+        },
+        {
+          "titulo": "Cara",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/1Df5IY2JjOmrsZG3bsSVkK?si=UHv0-DuzShqu52avJnawdQ"
+        },
+        {
+          "titulo": "La Energía",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/4HuhioJ01cSqTNBF4jLpcH?si=WAL2shTLSwSe92Gfc-dACw"
+        }
+      ],
       "id": "gonzalo-yanez"
     },
     {
       "nombre": "Gothel",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "GRUNGE",
+        "ALT-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "Remains of the Curse",
+          "anio": "2022",
+          "url": "https://open.spotify.com/intl-es/album/277Wi3ACyH3b0IuQ7l5JNQ?si=xMS75lVZS0Kv5GTKOnwKOA"
+        },
+        {
+          "titulo": "Sesión Trasnoche",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/2H1Ysl6EGP5e0p2tNnDf2Y?si=S5SAA1g7TxaC-tbZsDqcrA"
+        },
+        {
+          "titulo": "The End of the Curse",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/4u61thddnjrFLAObZ52Tlb?si=IWKM8PCCQDiMbWSTqP0Rsg"
+        }
+      ],
       "id": "gothel"
     },
     {
       "nombre": "Gran(nada)",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "INDIE-ROCK"
+      ],
       "id": "gran-nada"
     },
     {
       "nombre": "Haenke",
       "tipo": "musical",
       "region": "Región de Tarapacá",
+      "ciudad": "Alto Hospicio",
+      "discografia": [
+        {
+          "titulo": "De alegrias, llantos, roces y demás",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/0EgwaqKuopM29I40vkFM3o?si=a31T0-kGQdyXWSYHYyYWWg"
+        }
+      ],
       "id": "haenke"
     },
     {
@@ -1956,18 +2597,70 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "discografia": [
+        {
+          "titulo": "Fuego Negro",
+          "anio": "2021",
+          "url": "https://open.spotify.com/intl-es/album/6uGcZzdaCo9fjwVMjfjRfX?si=QS86oaYqSYGpvGzOUz-MNA"
+        },
+        {
+          "titulo": "El Ocaso de la Bestia",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/6IJ9LouiI0WnRrR1rGtuRQ?si=sKDayUu-Sje5i3izEHIgaA"
+        },
+        {
+          "titulo": "Espesura",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/1TddVq81aF8oMzf4n5sGod?si=ZSt-Bep8Rau38_F0PeIHBQ"
+        }
+      ],
       "id": "hammuravi"
     },
     {
       "nombre": "Heartgaze",
       "tipo": "musical",
-      "region": "Región Metropolitana",
+      "region": "Fuera de Chile",
+      "discografia": [
+        {
+          "titulo": "CASI ANGELES <3",
+          "anio": "2023",
+          "url": "https://open.spotify.com/intl-es/album/3vi4ZvttJXaVu4wZVwr3Qd?si=krDgkpJvS7Sb_uRB2Oan5Q"
+        },
+        {
+          "titulo": "CASI ANGELES <3: Reanimation",
+          "anio": "2023",
+          "url": "https://open.spotify.com/intl-es/album/4DN7l6yh5yRQQ3q2fuOHt5?si=B6hKsq3iS7qT7i8VrIPu8g"
+        },
+        {
+          "titulo": "tutorial de como creer",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/3mcMatgCU40PGK2zE78w5f?si=56CTqK83Tk6mDeO55a1ovA"
+        },
+        {
+          "titulo": "Beauty Adorns Virtue",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/44adGivShb94aHbXMl1m8K?si=5NQv9PXCSHuZZGKAE-Q4VA"
+        }
+      ],
       "id": "heartgaze"
     },
     {
       "nombre": "Hermano Deporte",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "discografia": [
+        {
+          "titulo": "Corey Feldman 80's Demos",
+          "anio": "2022",
+          "url": "https://open.spotify.com/intl-es/album/4ekATOuDV03qOmvJHgCMFN?si=x_eqI06HRx68yOze33cVBg"
+        },
+        {
+          "titulo": "Aves en las Parcelas",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/1G6YrTRv7j3S4x4myG8dhZ?si=19RiqSc0TS2wXQi0FzsL6Q"
+        }
+      ],
       "id": "hermano-deporte"
     },
     {
@@ -1975,12 +2668,41 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "POST-ROCK",
+        "PROG-ROCK",
+        "JAZZ-ROCK",
+        "SPOKEN-WORD"
+      ],
+      "discografia": [
+        {
+          "titulo": "La Brea",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/4VMNGHzzMAkabEJmsZqeZT?si=UzqIFffPQESvdp4oZhWnqg"
+        },
+        {
+          "titulo": "Morir Saltando",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/4kjGLSRCXMMy6sCnz4bwpL?si=yNIk5-HGQDaiEsVk-dPx9A"
+        }
+      ],
       "id": "hesse-kassel"
     },
     {
       "nombre": "Hijo Fracaso",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Quillota",
+      "generos": [
+        "POST-HARDCORE"
+      ],
+      "discografia": [
+        {
+          "titulo": "Ensayo Y Error",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/3KA4Al93eD9a4lRhpB188p?si=rI7YdatkTCuBsYxLmmRSbw"
+        }
+      ],
       "id": "hijo-fracaso"
     },
     {
@@ -1999,42 +2721,140 @@
       "nombre": "Huellas de Papel",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "discografia": [
+        {
+          "titulo": "Tempranas Reflexiones (Demo Versions)",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/4fV9KPMGhZbRJt3w1CF8aq?si=MaRltPzZRI2CAUD7yriaOQ"
+        }
+      ],
       "id": "huellas-de-papel"
     },
     {
       "nombre": "Hunmungosaurios",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "INDIE-ROCK",
+        "SLACKER-ROCK"
+      ],
       "id": "hunmungosaurios"
     },
     {
       "nombre": "Hvnvbi",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Santiago",
+      "generos": [
+        "POST-HARDCORE",
+        "EMO-POP"
+      ],
+      "discografia": [
+        {
+          "titulo": "Carcajes",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/72dX65O6p2XNq6K4Iwmxr0?si=UQJQE0vnQ3amep6MZbcFYQ"
+        },
+        {
+          "titulo": "Hanabi",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/40SCukj9c2SdFty3rBwbgA?si=4nmxEEIJSWeKDTsYFrcqew"
+        }
+      ],
       "id": "hvnvbi"
     },
     {
       "nombre": "Ignacio Redard",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "discografia": [
+        {
+          "titulo": "Hijo Único",
+          "anio": "2012",
+          "url": "https://open.spotify.com/album/7fVCdaMkQX0esYSyc92yZl?si=fjsDz4RuQSG4x1Cc9j4syw"
+        },
+        {
+          "titulo": "Uña y Mugre",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/09aIbmH1PtkLkW6jh0yKym?si=u3THaQA0RKmQ85uR26El1g"
+        },
+        {
+          "titulo": "Desastre Natural",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/2R5rZirNTbJ9FGhy309avF?si=gzs3eT7CQiCIrM1L0lZReQ"
+        },
+        {
+          "titulo": "Pasos Pares",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/5pqjh9aj1I9XxDYAXO092Z?si=YZZLKXXzTeWwurpgBRTShQ"
+        },
+        {
+          "titulo": "Malas Nuevas",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/2heJNpVgTnCwAWjG4zvDeD?si=ydmiFzzsSMylbX0WWnqF6A"
+        },
+        {
+          "titulo": "La línea del tren",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/07n5cuZp7ytugA5eHpXYgv?si=7NXSrEOKQuiHMQxd9zznZQ"
+        },
+        {
+          "titulo": "The Ground EP",
+          "anio": "2014",
+          "url": "https://open.spotify.com/album/5vtK7HUNY0ZaxhVsm1y4Sb?si=QM3Q7Zc0ShuEJSvnmKfiXg"
+        },
+        {
+          "titulo": "Costando Más",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/2ftcyUzt1MINhlIF3JvqQd?si=R8NkFG7dQA-VnTKP6uWkMA"
+        },
+        {
+          "titulo": "Tanto Tiempo",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/36jWR8RnroMSJnH5ANjs3u?si=pWGi_aQTSIulJV2hvlCGQA"
+        }
+      ],
       "id": "ignacio-redard"
     },
     {
       "nombre": "Incendio Intencional",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valdivia",
+      "discografia": [
+        {
+          "titulo": "En las aguas, mi memoria",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/4Os0Rq3ewTklqo3Ni6wocK?si=G60ef9BNSjWjVBUr0X7wvQ"
+        },
+        {
+          "titulo": "DUB DEALER´S QUEST",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/1oKL2SPryalMCMCRaY5s5H?si=ZIdiQdljR0eeGv_cLRlBew"
+        }
+      ],
       "id": "incendio-intencional"
     },
     {
       "nombre": "Inquietos de la Chingada",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "La Calera",
       "id": "inquietos-de-la-chingada"
     },
     {
       "nombre": "Ishi",
       "tipo": "musical",
       "region": "Región de Tarapacá",
+      "discografia": [
+        {
+          "titulo": "quiero que me quieras por un dia",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/0X2fiXBwuCGwflZGOc1HOj?si=wdSJ8Vv4Ttu9u_EIkkSV1w"
+        }
+      ],
       "id": "ishi"
     },
     {
@@ -2042,18 +2862,48 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Viña del Mar",
+      "generos": [
+        "BEDROOM-POP",
+        "INDIETRONICA"
+      ],
+      "discografia": [
+        {
+          "titulo": "el cielo inquieto en el disco rayado",
+          "anio": "2023",
+          "url": "https://open.spotify.com/intl-es/album/0qmOxbOdGVlUzzGM0otZhb?si=5LxohCr3RmSrhXWONT0xlw"
+        }
+      ],
       "id": "itamaldita"
     },
     {
       "nombre": "Javiera Electra",
       "tipo": "musical",
       "region": "Región del Biobío",
+      "ciudad": "Rancagua",
+      "generos": [
+        "ANTICUECA",
+        "POP-EXPERIMENTAL",
+        "AVANT-GARDE"
+      ],
+      "discografia": [
+        {
+          "titulo": "Helíade",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/30Pd1gUrnsSfor4rCUiFvC?si=DukuO29zRoa2tFWWmu04jA"
+        },
+        {
+          "titulo": "REPRÍS",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/6VV0FKDFoMDWL1vAuL2DBP?si=41lhWKomTNaDbUxXWNeNpg"
+        }
+      ],
       "id": "javiera-electra"
     },
     {
       "nombre": "Juana Ácido",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
       "id": "juana-acido"
     },
     {
@@ -2066,24 +2916,53 @@
       "nombre": "Koe",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
       "id": "koe"
     },
     {
       "nombre": "Kortakartón",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "HARDCORE-PUNK",
+        "PUNK-ROCK"
+      ],
       "id": "kortakarton"
     },
     {
       "nombre": "Kúpula",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Quillota",
+      "discografia": [
+        {
+          "titulo": "Mañana caerán",
+          "anio": "2021",
+          "url": "https://open.spotify.com/intl-es/album/6Hr7As00wZ9Ldi1SP3oSmT?si=_yCblG2tSWuUd3ikePQzyw"
+        },
+        {
+          "titulo": "Para Soñar",
+          "anio": "2017",
+          "url": "https://open.spotify.com/album/2MbRY8F3XFlw71s8i0fsVB?si=DU967LEJRWWcLWURMMZsXw"
+        },
+        {
+          "titulo": "Panal de Abejas",
+          "anio": "2017",
+          "url": "https://open.spotify.com/album/2nBL9dbTAWdcNS7TjAmKOK?si=P-aiRZQrTZC1tp_umilo9g"
+        }
+      ],
       "id": "kupula"
     },
     {
       "nombre": "Kutra",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso y Viña del Mar",
+      "generos": [
+        "RIOT-GRRL",
+        "HARDCORE-PUNK"
+      ],
       "id": "kutra"
     },
     {
@@ -2091,12 +2970,32 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "ALT-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "La Bebé",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/41GNFqkhiOIERs1tyai5Fo?si=y3A1CslDRAOmfsyqLxFcwA"
+        },
+        {
+          "titulo": "Las Formas",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/5mDBwjNQESKOh0a9nQLD0k?si=9j4ltLIeTU-aPk9OzP5isA"
+        }
+      ],
       "id": "la-bebe"
     },
     {
       "nombre": "La Casa Caída",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Viña del Mar",
+      "generos": [
+        "POST-PUNK",
+        "INDIE-ROCK"
+      ],
       "id": "la-casa-caida"
     },
     {
@@ -2104,24 +3003,63 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "generos": [
+        "PROG-ROCK"
+      ],
       "id": "la-divina-visitante"
     },
     {
       "nombre": "La Era del Color",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "INDIE-POP",
+        "DREAM-POP"
+      ],
+      "discografia": [
+        {
+          "titulo": "La Era del Color",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/31V1DdBJXksbBMKDyjY59A?si=89lYLjUFS_KOk9cwcXqEsw"
+        },
+        {
+          "titulo": "A Cielo Abierto",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/7JuHkZHYJD3GiWS9vgQn0y?si=KblZQzbOThO7PPRy-66Xzg"
+        },
+        {
+          "titulo": "Volver a Lo De Antes (En Vivo)",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/5zPn4HOsUL18FBno5oExYN?si=lVoA383NRieTkydBBSh4ww"
+        }
+      ],
       "id": "la-era-del-color"
     },
     {
       "nombre": "La Ikari",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "RIOT-GRRL",
+        "PUNK-ROCK"
+      ],
       "id": "la-ikari"
     },
     {
       "nombre": "La Vaivén",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "RAP-FUSIÓN",
+        "JAZZ"
+      ],
+      "discografia": [
+        {
+          "titulo": "D´Amateur",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/1Ocbjq58UeaJjZvmuaHgZx?si=pWDGi9jJRHCYm1H18QMIMg"
+        }
+      ],
       "id": "la-vaiven"
     },
     {
@@ -2134,6 +3072,23 @@
       "nombre": "Las Fuerzas Básicas",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "discografia": [
+        {
+          "titulo": "Paisajes",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/11cKRSEWJghzzXNYIOVjEw?si=nif9RTQnTTKIW4f8WLJpog"
+        },
+        {
+          "titulo": "Todas Mis Posesiones Por Un Poco Mas De Tiempo",
+          "anio": "2022",
+          "url": "https://open.spotify.com/intl-es/album/3Ts1oW0nRefhiNwDs2ZLbK?si=B6tCo13sQyCwrB7bgLXWJw"
+        },
+        {
+          "titulo": "LA VOLUNTAD DE LAS COSAS",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/5KenF8HvxggXV6KpfVWxxc?si=yWIlo7uLRD2uw6n24e_JcQ"
+        }
+      ],
       "id": "las-fuerzas-basicas"
     },
     {
@@ -2141,6 +3096,38 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "PROG-ROCK",
+        "AVANT-PUNK",
+        "FREE-JAZZ"
+      ],
+      "discografia": [
+        {
+          "titulo": "Légamo",
+          "anio": "2017",
+          "url": "https://open.spotify.com/album/1zc4hb3TrkXWmBo0lQ1QLN?si=4Gy4B5OHSn6771f3HrkYYw"
+        },
+        {
+          "titulo": "Purga",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/1M4lsUoWeJQOiztpC2Qjkf?si=AJHQzPa_TQCO7vMjC11Zjg"
+        },
+        {
+          "titulo": "Coraje",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/2fg8b7E6qYpPKBLARvJQvX?si=IZQ8KqxBQHCrd_SZ2NFaSg"
+        },
+        {
+          "titulo": "Circulo de Fuego",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/2Zlm41zb42cK6vfdTLENa2?si=JW9icABvR6ehbOyQ-E9baQ"
+        },
+        {
+          "titulo": "En la Trampa",
+          "anio": "2017",
+          "url": "https://open.spotify.com/album/6yZSHqBohqGn8Sf3tcptr6?si=4B1WaZCgQ-e0ZA001alspg"
+        }
+      ],
       "id": "legamo"
     },
     {
@@ -2153,72 +3140,231 @@
       "nombre": "Los Casi Algo",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Concón",
+      "generos": [
+        "ROCK",
+        "BLUES-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "Donde Aprieta el Zapato",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/6zUqOZNU8n87m7mLLGwCJV?si=rjRmG38mQ3eZbvMCDNCpTg"
+        }
+      ],
       "id": "los-casi-algo"
     },
     {
       "nombre": "Los Espectros",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "discografia": [
+        {
+          "titulo": "QUEMALARUTA",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/2jDWdva5FZ0hCxRCvpmH5z?si=kU-fJYpKR7W5_NS2Nzf_0g"
+        },
+        {
+          "titulo": "Los Espectros",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/7allL9KgZPDPiAnE4sNDHg?si=mCvCgP2KR12jqUbGFai2Sg"
+        }
+      ],
       "id": "los-espectros"
     },
     {
       "nombre": "Los Mattas",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Los Espectros",
       "id": "los-mattas"
     },
     {
       "nombre": "Los Mollys",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Melipilla",
+      "generos": [
+        "GARAGE-ROCK",
+        "INDIE-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "No Puedo Odiarte",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/4G2fybkDkStMJWhYhnHLK7?si=cuHcxEcNTyKkI5ZDriq7mA"
+        },
+        {
+          "titulo": "Los Mollys",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/1T7ZEP6QnGGaiKMmLocl8B?si=FbhjkIbERsarnlUIjw3TmQ"
+        }
+      ],
       "id": "los-mollys"
     },
     {
       "nombre": "Los Perros de Pavlov",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "POP-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "En Esta Ciudad No Cabemos Los Dos",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/3wlm5nlsSnPI3YPjXOXUTx?si=-QLctdE9RiGY3H99gVcLKw"
+        },
+        {
+          "titulo": "Sticker Album",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/5fqgWNBCtXIZDVpuYna3hU?si=4OfHKdxAR3CFNNA6aBLU1A"
+        },
+        {
+          "titulo": "\"estos no son perros\"",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/0T7rIF65z9lrEx9ynmjbhu?si=-yJLlumfQnqc2jLhZJ6F7Q"
+        }
+      ],
       "id": "los-perros-de-pavlov"
     },
     {
       "nombre": "Los Refrescos",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "PUNK-ROCK",
+        "POP-PUNK"
+      ],
+      "discografia": [
+        {
+          "titulo": "Los Refrescos",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/5plnmMNIltWPqCmvs33Emo?si=JZz-4-eWQIGHYnlS0TZiZA"
+        },
+        {
+          "titulo": "Conozca a Los Refrescos",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/3titWuJawoYXlf4pO1qJLR?si=cOtSdQH4TYG7BysXj6GAig"
+        }
+      ],
       "id": "los-refrescos"
     },
     {
       "nombre": "Los Sagrados",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "La Ligua",
       "id": "los-sagrados"
     },
     {
       "nombre": "Mai Maj7",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "ANTIFOLK"
+      ],
+      "discografia": [
+        {
+          "titulo": "patio verde",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/1pJ8cXbnxdYAZ0Ray18aax?si=W6I3vgUeQd2Szgj3gI3oqQ"
+        }
+      ],
       "id": "mai-maj7"
     },
     {
       "nombre": "Mañana Hay Ruido",
       "tipo": "musical",
       "region": "Región de Coquimbo",
+      "ciudad": "Coquimbo",
+      "discografia": [
+        {
+          "titulo": "todo estará bien, por ahora quédate conmigo...",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/0sQAzjULLJzKDbEmMX0jBt?si=1MNO92TYQpq9zlwSGMSwgw"
+        },
+        {
+          "titulo": "La Marea que nos lleva a lo profundo",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/1P4HPTrtOBiG4JrjGyeksj?si=S6wlgbA-QWmMJul-vYbozQ"
+        }
+      ],
       "id": "manana-hay-ruido"
     },
     {
       "nombre": "María Dinamita",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "La Calera",
+      "generos": [
+        "PUNK-ROCK"
+      ],
       "id": "maria-dinamita"
     },
     {
       "nombre": "Martina Montaldo",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Talcahuano",
+      "discografia": [
+        {
+          "titulo": "Recopilatorio",
+          "anio": "2021",
+          "url": "https://open.spotify.com/intl-es/album/2luVU59Ycjz1v4QulGOex9?si=ttDaPRqhQzuEBZdDXDT_GQ"
+        },
+        {
+          "titulo": "Ermitar",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/1teK0pQdTvLCHBM4J2zLYy?si=vc4qA8d_RumtlHsRe5idQA"
+        },
+        {
+          "titulo": "Las canciones",
+          "anio": "2014",
+          "url": "https://open.spotify.com/album/6mI61CgymiquKl2DbY9igJ?si=v4OJ6q9URmaYpjX3pyhx_Q"
+        },
+        {
+          "titulo": "Miedo a la oscuridad",
+          "anio": "2017",
+          "url": "https://open.spotify.com/album/7bQX57C1mFwtxEhPKYlJxt?si=ipbsQUZNQhu85OnzZxno1w"
+        }
+      ],
       "id": "martina-montaldo"
     },
     {
       "nombre": "Matar a Grax",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "MATHCORE",
+        "POST-HARDCORE"
+      ],
+      "discografia": [
+        {
+          "titulo": "Aventuras en Re Mayor",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/3ZGkkHERhwVXyekm4OVoHu?si=7pIl_Ch2SMiMFHkwemmSCg"
+        },
+        {
+          "titulo": "¡Banana Split!",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/2dNkjskavUAsUWvX1ZkVDd?si=bPa1NunXQ9mhbz3GHs77zw"
+        },
+        {
+          "titulo": "Zona de Aprendizaje",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/0tvMli7zyUoZWOepMisuZ8?si=o6c4RL6dQPeoAIMbYM9iPw"
+        },
+        {
+          "titulo": "REPTILIANO MÁXIMO",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/49c3L5c8lzMEpdg5egYIbe?si=7B0wk4GoR5KpYCGkMNygFg"
+        }
+      ],
       "id": "matar-a-grax"
     },
     {
@@ -2226,6 +3372,23 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "discografia": [
+        {
+          "titulo": "Heterocromía",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/2wDLTGmHKUGBKuQT4HmrbQ?si=cEbESkQbTOeonSdtpkMv2A"
+        },
+        {
+          "titulo": "El Destino de las Hormigas",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/4teXqZ3ASoOfJ3RtR0W8Jf?si=e6mRG_jJQcGx6n7PvujPzQ"
+        },
+        {
+          "titulo": "+ o -",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/5io6lPplVng3DCEnzh42VE?si=CPT7nq8_TvSBZCm8Wz7ITg"
+        }
+      ],
       "id": "matias-avila"
     },
     {
@@ -2233,6 +3396,73 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Viña del Mar",
+      "discografia": [
+        {
+          "titulo": "Moon",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/4a1HxhpVBnSMrQSTAoqclH?si=v_PDdtXkTa-mjR-9ciJ0Lw"
+        },
+        {
+          "titulo": "Vibras, Vol.1",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/1YbCer5zuTBaEngMnouFSB?si=pRy4UF18Q7Wp8TqVM35Chg"
+        },
+        {
+          "titulo": "Leave",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/0ARSqsahW9fpHnRsbeWMXi?si=53MB_3jTRou7ebBc7klHHQ"
+        },
+        {
+          "titulo": "Vibes, Vol.2",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/0RVhgzMfqurci0yaFHcCt5?si=xuJvcLa1Q7KPwdoaw7NudA"
+        },
+        {
+          "titulo": "Midnight Beast",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/5YOHhrulYEOEqP0y20yKzR?si=1jEFcO7nSfOSBNNmttncyw"
+        },
+        {
+          "titulo": "Bootleg UFO",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/4qEoCzQL7g9DYHpzy4MPgm?si=zYP6bwXxQDO9zJ1tImSMBA"
+        },
+        {
+          "titulo": "COSMIC TAPES VOL. I",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/08Jiz5eFgDsJPgzrwdNuyS?si=0SGV0E82Rjy6K_T2trpTTQ"
+        },
+        {
+          "titulo": "COSMIC TAPES VOL. II",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/5pbnYmWRM55IWXLUF0aeQa?si=MpPdN9oWT8-Mzjp9oyNnkQ"
+        },
+        {
+          "titulo": "KBEZA DE SMPLR",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/1C05W4JfykULPLBY4Sg4gc?si=foNy_Ov0RhO14r4fZJVVzQ"
+        },
+        {
+          "titulo": "Beat Stash",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/7qC0re7qIRLcztzqDCfRtY?si=ZpWtQDIuQZ6gZZ3oxDVZdg"
+        },
+        {
+          "titulo": "Vagabond",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/6Fuj5jyRQiacioTL8EsqAF?si=heNCCI6JSAuQfoMOJp5syA"
+        },
+        {
+          "titulo": "COSMIC TAPES VOL. III",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/1BwzTekuqZglV0qGmfh5Xw?si=CVsxQx7oTqChhACnoYKeqw"
+        },
+        {
+          "titulo": "Banned From NY",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/2K7Umw45kdUuEaT4Nt6AsT?si=g_3ocLMIR86bQi-wr-z2BQ"
+        }
+      ],
       "id": "minimo"
     },
     {
@@ -2240,12 +3470,55 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "ANTIFOLK"
+      ],
+      "discografia": [
+        {
+          "titulo": "Canciones que no cuestan nada",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/1iSs0ydZuLkjyWT9M3SOQ4?si=d-quZfnOSwG6dHt-k1CevQ"
+        }
+      ],
       "id": "monito-guitarra"
     },
     {
       "nombre": "Monoazul",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "INDIE-FOLK",
+        "JANGLE-POP",
+        "BEDROOM-POP"
+      ],
+      "discografia": [
+        {
+          "titulo": "Tarro de Lata",
+          "anio": "2018",
+          "url": "https://open.spotify.com/intl-es/album/4VcFi5Yx8JXG638QklmFl6?si=p1GaZeuVROi_0f6CkMwQ3g"
+        },
+        {
+          "titulo": "Demos",
+          "anio": "2020",
+          "url": "https://open.spotify.com/intl-es/album/3rOtqnA3FsPMEn4UVzE2KE?si=si2oW3vlSVC0W_3Fz-lNKw"
+        },
+        {
+          "titulo": "Regalo",
+          "anio": "2016",
+          "url": "https://open.spotify.com/album/6UCV6hPxWIB6yAs0yGdeUN?si=NwllC-48TgW79Y4K5hViiA"
+        },
+        {
+          "titulo": "Blu Tape",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/3S1lc4oSin8ERjPuWc8G6G?si=zzTIWjsJRy-gDmRFVIoFOg"
+        },
+        {
+          "titulo": "0",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/70jrAn0STzpBFuVBVFT8Cv?si=BuPC_MlTQ3WJHB-VvoHKHQ"
+        }
+      ],
       "id": "monoazul"
     },
     {
@@ -2253,6 +3526,28 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-POP",
+        "INDIE-FOLK",
+        "POP-EXPERIMENTAL"
+      ],
+      "discografia": [
+        {
+          "titulo": "100 Mg",
+          "anio": "2017",
+          "url": "https://open.spotify.com/album/5HnigGTA5ssbwDFULuf1uq?si=MisuM5N5QKCfiZMQ-zGP3g"
+        },
+        {
+          "titulo": "Bestia",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/06EFygIxVnWBZil9p8uUrP?si=N2rhSmgvSza8L45aeuR0ng"
+        },
+        {
+          "titulo": "BAJO SIETE LLAVES",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/1HRFGooeKUlmcWCRsAkPKn?si=rQseHFI1RoWnqVdKa7f0Gg"
+        }
+      ],
       "id": "mora-lucay"
     },
     {
@@ -2260,12 +3555,29 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-POP",
+        "SYNTH-POP",
+        "NEW-WAVE",
+        "INDIETRONICA"
+      ],
       "id": "nanai"
     },
     {
       "nombre": "Narcóticos",
       "tipo": "musical",
       "region": "Región del Biobío",
+      "ciudad": "Concepción",
+      "generos": [
+        "POST-PUNK"
+      ],
+      "discografia": [
+        {
+          "titulo": "Sesiones Fantasma Vol.1",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/7uT0cIM6fNtQT9KetdvA6d?si=MNEi9zPDRuG8tnHcRvMwWA"
+        }
+      ],
       "id": "narcoticos"
     },
     {
@@ -2273,12 +3585,65 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "RAP-EXPERIMENTAL"
+      ],
+      "discografia": [
+        {
+          "titulo": "E.O.M.S.B.N.D.L.C",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/4yfBfB8f47323y5168qqGL?si=OnbXbAyYS4isfHTbAy47Gw"
+        },
+        {
+          "titulo": "27 008",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/1MMlLN08yWVx3p5E8IyLtU?si=mZJkkj29TymM8xIFL5AmoQ"
+        },
+        {
+          "titulo": "¡JAVIER!",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/2fGin6iUMufIDmzuaKGhyV?si=8wgGOLKEQqq1tbNBnDpeMA"
+        },
+        {
+          "titulo": "¡EL RUSIO!",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/3Sl5pKjyEcPAfDv45Hpfgo?si=-ZzxqtjoQy62w0aQYD-mUg"
+        },
+        {
+          "titulo": "¡EPEQUEÑO EP!",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/4bWsgRNlbHapABHk14d4av?si=ZY5wzMatR_aOrGqCcKMYKg"
+        }
+      ],
       "id": "narrativa"
     },
     {
       "nombre": "Ningún Paisaje",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "discografia": [
+        {
+          "titulo": "casa ajena",
+          "anio": "2023",
+          "url": "https://open.spotify.com/intl-es/album/2m5JQGMTmAhXD0SBdfTRS2?si=p3mtIEDvTCCWBX_Bbm7cjA"
+        },
+        {
+          "titulo": "Ningún Paisaje",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/5mekJ8z3biqSLh8h4hN8NB?si=iw9B5Q1XSVOAZOC5MoEDNg"
+        },
+        {
+          "titulo": "Playa Chépica",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/43mat9POgpteToLaYFniQi?si=SjiutdUATOmdS2X6Gfn7DA"
+        },
+        {
+          "titulo": "Blanquito",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/72ZwEkpbsuvGuJuodfumNf?si=XHvrEgMMRoiOd3H_aL08cQ"
+        }
+      ],
       "id": "ningun-paisaje"
     },
     {
@@ -2298,6 +3663,17 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "NOISE-ROCK",
+        "ALT-ROCK"
+      ],
+      "discografia": [
+        {
+          "titulo": "Espectros",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/6f8ABnRzaOdZmEpIzWu3ov?si=0fawP_nKRnSw1RHFmvVGsg"
+        }
+      ],
       "id": "oficio"
     },
     {
@@ -2305,6 +3681,38 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "discografia": [
+        {
+          "titulo": "Ekeko",
+          "anio": "2016",
+          "url": "https://open.spotify.com/album/3gGZZlITLQM1fgZlEhXqvq?si=u2jdM0ASSoGyWcJfLQ2uTQ"
+        },
+        {
+          "titulo": "Más Amor Mazamorra",
+          "anio": "2017",
+          "url": "https://open.spotify.com/album/5kBkxYupNDRwrwTwmTOssb?si=gPCJSJ3nQCy8vum5-M_3Ow"
+        },
+        {
+          "titulo": "Pop De Cuchillo",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/7BxzDCTEyCvJjVHGfcuaaS?si=tXfaaVFWSD2KUyzkgKayeA"
+        },
+        {
+          "titulo": "Estallido y Virus",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/2pwyBhon3fiN69ybhuYm9U?si=kqQxIRUdSxeAoD6BYy42nQ"
+        },
+        {
+          "titulo": "Ahora Somos 3",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/6HeryBCWeY6wq5MBEcagp3?si=UpsbirUvQcS98rdYxBZVKQ"
+        },
+        {
+          "titulo": "Los Peces",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/2yrm1nTbq2MnG7SsjehbxI?si=eiTfYf9ISsmYMg6T3LtRWQ"
+        }
+      ],
       "id": "oso-el-roto"
     },
     {
@@ -2312,18 +3720,53 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "RAP-FUSIÓN"
+      ],
       "id": "paila-submarina"
     },
     {
       "nombre": "Paracaidistas",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "INDIE-ROCK",
+        "TWEE-POP"
+      ],
+      "discografia": [
+        {
+          "titulo": "Bruxar",
+          "anio": "2017",
+          "url": "https://open.spotify.com/intl-es/album/5rjX8rGNQIEetPN7kajUY0?si=Bw_1zuMDRxy7NeszWjpuAg"
+        },
+        {
+          "titulo": "El Encanto Del Fuego",
+          "anio": "2022",
+          "url": "https://open.spotify.com/intl-es/album/4OcHcC8C9vlONyt3hGXndl?si=hU2_R2T_RVaJeCMlKa3Tfg"
+        },
+        {
+          "titulo": "El Fin De La Inocencia",
+          "anio": "2025",
+          "url": "https://open.spotify.com/intl-es/album/2KgzSPuAjfMiyX3JVunJJQ?si=4Iowhl7XQAyZhYTE5c-iQA"
+        },
+        {
+          "titulo": "Adecuado",
+          "anio": "2024",
+          "url": "https://open.spotify.com/intl-es/album/1N2RiIxxc1OYiDpMsNlMv2?si=S1hfuWU5RcCjAIGtOSG12A"
+        }
+      ],
       "id": "paracaidistas"
     },
     {
       "nombre": "Pareidolia",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "HARDCORE-PUNK",
+        "METALCORE"
+      ],
       "id": "pareidolia"
     },
     {
@@ -2331,6 +3774,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "San Antonio",
+      "generos": [
+        "ANTIFOLK",
+        "TROVA-PUNK"
+      ],
       "id": "pato-patin"
     },
     {
@@ -2338,12 +3785,21 @@
       "tipo": "musical",
       "region": "Región del Biobío",
       "ciudad": "Concepción",
+      "generos": [
+        "ANTICUECA",
+        "NOISE-ROCK"
+      ],
       "id": "phuyu-y-la-fantasma"
     },
     {
       "nombre": "Playa Gótica",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "DANCE-PUNK",
+        "INDIE-ROCK"
+      ],
       "id": "playa-gotica"
     },
     {
@@ -2351,6 +3807,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "SCREAMO"
+      ],
       "id": "playme"
     },
     {
@@ -2358,12 +3817,21 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "generos": [
+        "INDIE-POP",
+        "JANGLE-POP",
+        "INDIETRONICA"
+      ],
       "id": "posidonia-girl"
     },
     {
       "nombre": "Producto Chileno",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Quilpué",
+      "generos": [
+        "ROCK"
+      ],
       "id": "producto-chileno"
     },
     {
@@ -2371,6 +3839,12 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "SHOEGAZE",
+        "SLOWCORE",
+        "MIDWEST-EMO",
+        "SCREAMO"
+      ],
       "id": "protozoo"
     },
     {
@@ -2378,6 +3852,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "generos": [
+        "THRASH-METAL"
+      ],
       "id": "quasarax"
     },
     {
@@ -2385,6 +3862,10 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "ART-POP",
+        "SLACKER-ROCK"
+      ],
       "id": "ratarro-y-los-roedores"
     },
     {
@@ -2392,36 +3873,64 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "SKA-FUSIÓN",
+        "SKA-PUNK"
+      ],
       "id": "refugio-ambulante"
     },
     {
       "nombre": "Respuestas Negativas",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Ovalle",
+      "generos": [
+        "MATH-ROCK",
+        "SHOEGAZE",
+        "ROCK-INSTRUMENTAL"
+      ],
       "id": "respuestas-negativas"
     },
     {
       "nombre": "Rocky Rambo",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "LATINCORE",
+        "ELECTROCLASH"
+      ],
       "id": "rocky-rambo"
     },
     {
       "nombre": "Rojo Coral",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "J-ROCK",
+        "INDIE-FUSIÓN"
+      ],
       "id": "rojo-coral"
     },
     {
       "nombre": "Rosa Moribunda",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Viña del Mar",
+      "generos": [
+        "HARD-BLUES",
+        "PROG-ROCK"
+      ],
       "id": "rosa-moribunda"
     },
     {
       "nombre": "Rosita Pelua",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "RAP-EXPERIMENTAL",
+        "NEO-SOUL",
+        "ART-POP"
+      ],
       "id": "rosita-pelua"
     },
     {
@@ -2429,12 +3938,19 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "HARDCORE-PUNK",
+        "RAP-METAL"
+      ],
       "id": "ruido-de-rabia-sudaka"
     },
     {
       "nombre": "Ruth",
       "tipo": "musical",
       "region": "Región de Coquimbo",
+      "generos": [
+        "ALT-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2452,6 +3968,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-FOLK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2476,6 +3995,11 @@
       "nombre": "Sangre del Aconcagua",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Viña del Mar",
+      "generos": [
+        "SLUDGE-METAL",
+        "STONER-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2504,6 +4028,11 @@
       "nombre": "Seba & el Monstruo",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-ROCK",
+        "MIDWEST-EMO"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2531,6 +4060,9 @@
         "Seba Encina y los Perros de la Calle"
       ],
       "region": "Región de Valparaíso",
+      "generos": [
+        "INDIE-FOLK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2555,6 +4087,9 @@
       "nombre": "Sebastián Miño",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "INDIE-FOLK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2579,6 +4114,10 @@
       "nombre": "Secuela",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "SCREAMO"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2599,6 +4138,12 @@
       "nombre": "Shampv",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "PUNK-ROCK",
+        "POST-PUNK",
+        "HARDCORE-PUNK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2624,6 +4169,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "generos": [
+        "CROSSOVER"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2641,6 +4189,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "SHOEGAZE",
+        "NOISE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2661,6 +4213,11 @@
       "nombre": "Spectral",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Quillota",
+      "generos": [
+        "THRASH-METAL",
+        "DEATH-METAL"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2673,6 +4230,11 @@
       "nombre": "Supertriste",
       "tipo": "musical",
       "region": "Región de Tarapacá",
+      "ciudad": "Iquique",
+      "generos": [
+        "SHOEGAZE",
+        "NOISE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2713,6 +4275,9 @@
       "nombre": "Taller de Sueños",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "SCREAMO"
+      ],
       "id": "taller-de-suenos"
     },
     {
@@ -2720,6 +4285,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "generos": [
+        "SURF-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2751,6 +4319,10 @@
       "nombre": "Templada",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "INDIE-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2787,7 +4359,7 @@
       "nombre": "Tinta China",
       "tipo": "musical",
       "region": "Región del Biobío",
-      "descripcion": "[reemplazar] no tocó en no somos indis 2",
+      "ciudad": "Concepción",
       "redes": [
         {
           "red": "Instagram",
@@ -2805,6 +4377,11 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "PROG-ROCK",
+        "ROCK-EXPERIMENTAL",
+        "SPOKEN-WORD"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2836,12 +4413,19 @@
       "nombre": "Todo al Mismo Tiempo",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "PROG-ROCK"
+      ],
       "id": "todo-al-mismo-tiempo"
     },
     {
       "nombre": "Trajín",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "ART-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2870,6 +4454,9 @@
       ],
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "INDIE-FOLK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2906,6 +4493,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Quillota",
+      "generos": [
+        "PROG-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2952,6 +4542,10 @@
       "nombre": "Trazo Elina",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "ANTIFOLK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2988,6 +4582,10 @@
       "nombre": "Tvlkmetra",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "generos": [
+        "HARD-TRAP",
+        "RAP-INDUSTRIAL"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -3028,6 +4626,11 @@
       "nombre": "Vacaciones en Kabul",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "MATH-ROCK",
+        "POST-HARDCORE"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -3063,6 +4666,9 @@
       "nombre": "Violenta Esperanza",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "RAP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -3094,6 +4700,10 @@
       "nombre": "Yambo",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "DANCE-PUNK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -3129,6 +4739,10 @@
       "nombre": "Yerko Urra",
       "tipo": "musical",
       "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "MATH-ROCK"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -3330,6 +4944,12 @@
       "tipo": "visual",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/wawaxica/?hl=es"
+        }
+      ],
       "id": "valentina-wawaxica-diaz"
     },
     {
@@ -3337,7 +4957,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
-      "redes": [],
+      "generos": [
+        "MIDWEST-EMO"
+      ],
       "id": "tchang"
     },
     {
@@ -3345,7 +4967,9 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
-      "redes": [],
+      "generos": [
+        "MIDWEST-EMO"
+      ],
       "id": "destruyendo-autos"
     },
     {
@@ -3353,7 +4977,10 @@
       "tipo": "musical",
       "region": "Fuera de Chile",
       "ciudad": "México",
-      "redes": [],
+      "generos": [
+        "ALT-ROCK",
+        "MIDWEST-EMO"
+      ],
       "id": "honey-pot"
     }
   ]

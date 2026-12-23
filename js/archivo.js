@@ -345,10 +345,36 @@ function iniciarFicha(tocatas, buscarArtista) {
     }
     seccion(izquierda, "Fechas de la gira", gira);
   }
+  const notas = notasDeArchivo(evento.nota);
   const nota = nodo("div", "nota-archivo");
-  if (evento.nota) nota.append(parrafoConCorchetes(evento.nota));
-  else nota.append(nodo("p", "nota-vacia", "Aún no hay notas sobre esta fecha."));
-  seccion(izquierda, "Nota de archivo", nota);
+  if (!notas.length) nota.append(nodo("p", "nota-vacia", "Aún no hay notas sobre esta fecha."));
+  // Una nota a la vez (12.9): se pasan con las flechas, no se apilan en un solo papel.
+  let actual = 0;
+  const mostrarNota = () => {
+    const { autor, texto } = notas[actual];
+    const p = parrafoConCorchetes(texto);
+    if (autor) p.prepend(nodo("strong", "autor-nota", autor + ": "));
+    nota.firstChild.replaceWith(p);
+    if (contador) contador.textContent = String(actual + 1).padStart(2, "0") + "/" + String(notas.length).padStart(2, "0");
+  };
+  let contador = null;
+  if (notas.length) nota.append(nodo("p"));
+  if (notas.length > 1) {
+    const pasar = (paso, rotulo, texto) => {
+      const b = nodo("button", "boton-nota", texto);
+      b.type = "button";
+      b.setAttribute("aria-label", rotulo);
+      b.addEventListener("click", () => { actual = (actual + paso + notas.length) % notas.length; mostrarNota(); });
+      return b;
+    };
+    contador = nodo("span", "contador-nota");
+    contador.setAttribute("aria-live", "polite");
+    const pie = nodo("div", "pie-nota");
+    pie.append(pasar(-1, "Nota anterior", "◄"), contador, pasar(1, "Nota siguiente", "►"));
+    nota.append(pie);
+  }
+  if (notas.length) mostrarNota();
+  seccion(izquierda, notas.length > 1 ? "Notas de archivo" : "Nota de archivo", nota);
   const registro = registroFotografico(evento);
   const fotos = nodo("section", "seccion-tocata registro-tocata");
   const mandar = enlace("¿Tienes registro de esta tocata? Haz clic aquí para hacérnoslo llegar", "registro?tocata=" + encodeURIComponent(evento.id), "boton boton-secundario mandar-registro");

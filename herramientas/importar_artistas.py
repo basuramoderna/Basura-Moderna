@@ -11,6 +11,8 @@ Instagram · Spotify · Bandcamp · SoundCloud · YouTube · Otras redes · Disc
 Tocatas · Afiches · Comentarios para Claude.
 - «Otras redes»: «Nombre: enlace», varias separadas con « ; » (o una por línea).
 - «Discografía»: «Título (año): enlace», varios separados con « ; » (o uno por línea).
+- «Descripción»: géneros como «[[INDIE-ROCK]] ; [[SHOEGAZE]]» → «generos» (unificados con
+  GENEROS_IGUALES); texto suelto queda como descripción, salvo marcas tipo «[reemplazar] …».
 - Tocatas, Afiches y Comentarios no se copian: los cuenta el sitio o son para quien importa.
 Una fila sin nada más que nombre, tipo y región igual se guarda (así el cartel la agrupa).
 """
@@ -21,6 +23,13 @@ import sys
 from artistas import slug
 from comun import escribir_json
 
+# Variantes escritas distinto en la planilla → una sola forma (12.9)
+GENEROS_IGUALES = {
+    "MIDWESTEMO": "MIDWEST-EMO", "EMOPOP": "EMO-POP", "POSTPUNK": "POST-PUNK", "POSROCK": "POST-ROCK",
+    "POSTHARDCORE": "POST-HARDCORE", "RIOTGRRL": "RIOT-GRRL", "INDIE ROCK": "INDIE-ROCK",
+    "ROCK-PSICODELICO": "ROCK-PSICODÉLICO", "TRASH-METAL": "THRASH-METAL", "SKA-FUSION": "SKA-FUSIÓN",
+    "SLACKER": "SLACKER-ROCK", "ARTPUNK": "ART-PUNK", "DREAMPOP": "DREAM-POP", "CITYPOP": "CITY-POP",
+}
 REDES = ["Instagram", "Spotify", "Bandcamp", "SoundCloud", "YouTube"]
 
 
@@ -54,6 +63,18 @@ def discos(texto):
     return lista
 
 
+def generos(texto):
+    """«[[A]] ; [[b]] texto» → (["A", "B"], "texto"). Las marcas «[…]» sueltas no son descripción."""
+    lista = []
+    for g in re.findall(r"\[\[([^\]]+)\]\]", texto or ""):
+        g = re.sub(r"\s+", " ", g.strip().upper())
+        g = GENEROS_IGUALES.get(g, g)
+        if g not in lista:
+            lista.append(g)
+    resto = re.sub(r"\[\[[^\]]+\]\]|;", " ", texto or "").strip()
+    return lista, "" if resto.startswith("[") else re.sub(r"\s+", " ", resto)
+
+
 def fila_a_artista(f):
     nombre = (f.get("Nombre") or "").strip()
     if not nombre:
@@ -62,10 +83,15 @@ def fila_a_artista(f):
     alias = [x.strip() for x in (f.get("Otros nombres (alias)") or "").split(",") if x.strip()]
     if alias:
         a["alias"] = alias
-    for campo, columna in [("region", "Región"), ("ciudad", "Ciudad"), ("descripcion", "Descripción")]:
+    for campo, columna in [("region", "Región"), ("ciudad", "Ciudad")]:
         valor = (f.get(columna) or "").strip()
         if valor:
             a[campo] = valor
+    lista, descripcion = generos(f.get("Descripción"))
+    if descripcion:
+        a["descripcion"] = descripcion
+    if lista:
+        a["generos"] = lista
     redes = [{"red": r, "url": f[r].strip()} for r in REDES if (f.get(r) or "").strip()]
     redes += otras_redes(f.get("Otras redes"))
     if redes:
