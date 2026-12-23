@@ -2,6 +2,10 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.0
+
+- **Feedback por correo:** el formulario de /feedback ya envía al Worker `bm-feedback` (Cloudflare + Resend): el reporte llega a contacto@ desde formularios@, con los pantallazos adjuntos. /registro sigue con el correo de respaldo hasta que exista el bucket R2.
+
 ### Versión 12.10
 
 - **Fotos de Pablo «Ojo Disperso» Bañados** en cinco tocatas más: Flores + Fother Muckers (8, sin backstage), Festival Rizoma (11), Vente Conmigo (11), Viscerap (8) y Aniversario Basura Moderna (13).
