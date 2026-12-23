@@ -211,6 +211,30 @@
   .nota-archivo p + p {
     margin-top: .8em;
   }
+  .autor-nota {
+    text-transform: uppercase;
+  }
+  .pie-nota {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .6rem;
+    margin-top: .9rem;
+    font: 700 .85rem/1 var(--mono);
+  }
+  .boton-nota {
+    min-width: 44px;
+    min-height: 36px;
+    border: 2px solid #151413;
+    background: transparent;
+    color: #151413;
+    font: inherit;
+    cursor: pointer;
+  }
+  .boton-nota:is(:hover, :focus-visible) {
+    background: #151413;
+    color: #ece6d5;
+  }
   .nota-vacia {
     color: #5b5850;
     font-style: italic;
@@ -335,6 +359,32 @@
     font: 700 var(--cuerpo-texto)/1.4 var(--letra-texto);
     box-shadow: 3px 3px 0 var(--tinta-fotocopia);
     transform: rotate(-.6deg);
+  }
+  /* 12.9: géneros entre [[ ]], cada uno lleva al cartel filtrado */
+  .generos-artista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .genero-artista {
+    display: inline-block;
+    padding: .3rem .55rem;
+    background: var(--tinta-fotocopia);
+    color: var(--acido);
+    font: 900 var(--cuerpo-texto)/1.2 var(--display);
+    text-decoration: none;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, .5);
+  }
+  .generos-artista li:nth-child(5n + 2) .genero-artista { color: var(--cian); }
+  .generos-artista li:nth-child(5n + 3) .genero-artista { color: var(--magenta); }
+  .generos-artista li:nth-child(5n + 4) .genero-artista { color: var(--amarillo); }
+  .generos-artista li:nth-child(5n) .genero-artista { color: #ff9a3c; }
+  .genero-artista:is(:hover, :focus-visible) {
+    box-shadow: 3px 3px 0 currentColor;
+    transform: translate(-1px, -1px);
   }
   .redes-cromo {
     display: flex;

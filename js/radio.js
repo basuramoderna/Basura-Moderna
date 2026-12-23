@@ -1229,16 +1229,17 @@ function iniciarCodec(codec, datos = {}) {
     // Boletín del subsuelo (9.10): noticias absurdas del mundo rata
     boletin: () => [una("boletinInicio", ["¡BOLETÍN URGENTE!!!"]), una("boletin", ["SIN NOVEDADES EN LA CAÑERÍA."]), una("boletinRemate", ["¡SEGUIREMOS INFORMANDO!!!"])],
     anecdota() {
-      const conNota = (datos.tocatas || []).filter(t => t.nota);
+      const conNota = (datos.tocatas || []).filter(t => notasDeArchivo(t.nota).length);
       const inicio = una("anecdotaInicio", ["¡UNA ANÉCDOTA!!!"]);
       if (!conNota.length) return [inicio, "...EL ARCHIVO NO TIENE ANÉCDOTAS TODAVÍA. ¡VAYAN A MÁS TOCATAS PARA QUE PASEN COSAS!!!"];
       const t = elegirUna(conNota);
+      const nota = elegirUna(notasDeArchivo(t.nota));
       const titulo = t.titulo.toUpperCase();
       const lugar = [t.sala, t.ciudad].filter(Boolean).join(", ").toUpperCase();
       return [
         inicio,
         { texto: "FUE EN [[" + titulo + "]], EL " + fechaCL(t.fecha).toUpperCase() + (lugar ? ", EN " + lugar : "") + ". LA NOTA DE ARCHIVO DICE...", enlaces: { [titulo]: fichaURL(t.id) } },
-        "«" + t.nota.trim() + "»",
+        "«" + nota.texto + "»" + (nota.autor ? " —" + nota.autor.toUpperCase() : ""),
         una("anecdotaReaccion", ["¡QUÉ TIEMPOS AQUELLOS!!!"])
       ];
     }

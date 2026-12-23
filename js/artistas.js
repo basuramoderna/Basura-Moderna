@@ -17,7 +17,8 @@ function iniciarCartel(artistas) {
   const consulta = buscador.elements.consulta;
   const nombre = (a, extra) => {
     const enlaceArtista = enlace(a.nombre, fichaArtistaURL(a.id), "nombre-cartel");
-    enlaceArtista.dataset.busqueda = normalizar([a.nombre, ...a.alias, a.ciudad, a.region].join(" "));
+    enlaceArtista.dataset.busqueda = normalizar([a.nombre, ...a.alias, a.ciudad, a.region, ...a.generos].join(" "));
+    enlaceArtista.dataset.generos = "|" + a.generos.join("|") + "|";
     if (extra) enlaceArtista.title = extra;
     return enlaceArtista;
   };
@@ -71,16 +72,22 @@ function iniciarCartel(artistas) {
 
   const todos = [...document.querySelectorAll("#artistas .nombre-cartel")];
   const cuenta = document.getElementById("cuenta-cartel");
+  // Desde la ficha de artista: tocatas/?genero=SHOEGAZE#artistas deja solo quienes tienen ese género.
+  const genero = (new URLSearchParams(location.search).get("genero") || "").toUpperCase();
   const filtrar = () => {
     const texto = normalizar(consulta.value);
     let visibles = 0;
     for (const n of todos) {
-      const coincide = !texto || n.dataset.busqueda.includes(texto);
+      const coincide = (!texto || n.dataset.busqueda.includes(texto)) && (!genero || n.dataset.generos.includes("|" + genero + "|"));
       n.classList.toggle("apagado", !coincide);
       if (coincide) visibles++;
     }
-    cuenta.textContent = texto ? plural(visibles, "coincidencia", "coincidencias")
-      : "Haz clic en un artista para ver su ficha";
+    if (genero) {
+      cuenta.replaceChildren(plural(visibles, "artista", "artistas") + " con [[" + genero + "]] · ", enlace("ver todo el cartel", "tocatas/#artistas"));
+    } else {
+      cuenta.textContent = texto ? plural(visibles, "coincidencia", "coincidencias")
+        : "Haz clic en un artista para ver su ficha";
+    }
   };
   // Desde el buscador del sitio: colectivo.html?artista=flores#artistas llega con el cartel filtrado.
   const pedido = new URLSearchParams(location.search).get("artista");
@@ -261,6 +268,19 @@ function iniciarFichaArtista(artistas) {
   const procedencia = [artista.ciudad, artista.region].filter(Boolean).join(", ");
   const bajada = [procedencia, artista.alias.length && "También como " + artista.alias.join(", ")].filter(Boolean);
   if (bajada.length) texto.append(nodo("p", "bajada-artista", bajada.join(" · ")));
+  // Géneros (12.9): cada uno lleva al cartel con quienes lo comparten.
+  if (artista.generos.length) {
+    const generos = nodo("ul", "generos-artista");
+    generos.setAttribute("aria-label", "Géneros");
+    for (const g of artista.generos) {
+      const li = nodo("li");
+      const a = enlace("[[" + g + "]]", "tocatas/?genero=" + encodeURIComponent(g) + "#artistas", "genero-artista");
+      a.title = "Otros artistas con " + g;
+      li.append(a);
+      generos.append(li);
+    }
+    texto.append(generos);
+  }
   const redes = (artista.redes || []).filter(r => r && urlExterna(r.url));
   if (redes.length) {
     const lista = nodo("ul", "redes-cromo");
@@ -319,7 +339,7 @@ function iniciarFichaArtista(artistas) {
     !artista.ciudad && !artista.region && "procedencia",
     !redes.length && "redes",
     musical && !discos.length && "discografía",
-    !artista.descripcion && "descripción"
+    !artista.descripcion && !artista.generos.length && "géneros"
   ].filter(Boolean);
   if (faltan.length) cuerpo.append(nodo("p", "ficha-en-obra", "FICHA EN OBRA — faltan: " + faltan.join(" · ")));
   ficha.classList.add("ficha-artista-91");

@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 12.8
+// CAPA PS2 — versión 12.9
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).

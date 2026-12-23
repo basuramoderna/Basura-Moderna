@@ -2,6 +2,13 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 12.9
+
+- **Géneros de artistas:** la columna «Descripción» de la planilla ahora lista géneros como `[[INDIE-ROCK]] ; [[SHOEGAZE]]`. `importar_artistas.py` los pasa a `generos` (unificando variantes como MIDWESTEMO → MIDWEST-EMO o POSTHARDCORE → POST-HARDCORE) y la ficha de artista los muestra como chips. Cada chip lleva al cartel filtrado (`tocatas/?genero=SHOEGAZE#artistas`); el buscador del cartel también encuentra por género. Planilla corregida con las mismas formas. Test en `herramientas/test_importar_artistas.py`.
+- **Artistas reimportados** desde la planilla: ciudades, discografías y regiones nuevas.
+- **Notas de archivo una a una:** varias notas se separan con «;» y se pasan con ◄ ► y contador; «Nombre:» al inicio queda como firma. La radio cita una sola nota al azar. 24 notas nuevas importadas; corregidas en la planilla las que tenían dos notas pegadas o «Benja;».
+- **Odisea Otoñal (11-05-2024):** 22 fotos de Pablo «Ojo Disperso» Bañados (Frucola Frappé, Fórmula Rosa y Posidonia Girl).
+
 ### Versión 12.8
 - **Se acabó el lag al hacer scroll** (logros, Haz tu fanzine): el fondo de la página usaba «background-attachment: fixed», que obligaba a repintar todo en cada paso. Ahora va en una capa fija propia. En Haz tu fanzine, la vista previa usa una copia chica de cada imagen (el PDF sigue usando la original).
 - **Ficha de tocata**: afiche más grande; el crédito solo nombra al artista (sus redes están en su ficha); botón «Ver afiche completo»; tocar el afiche rota entre sus imágenes cuando hay más de una. Debajo, «En el cartel» centrado, descripción y nota de archivo lado a lado, y el registro fotográfico a todo el ancho en una fila, con cada foto entera (sin franjas grises). «Volver al archivo» más grande y «Compartir» en la misma línea, a la derecha. «Tocata aleatoria» muestra nieve de tele al pasar el mouse.
