@@ -36,6 +36,8 @@ El mismo Worker cobra las entradas con Flow. Se configura una vez:
    - `FLOW_API_KEY`, `FLOW_SECRET_KEY`: flow.cl → Mis datos → Integraciones.
    - `BM1_PRIVADA`: abrir `herramientas/llave-entradas.html` en el navegador, *Crear la llave* y pegar
      la privada aquí. La pública va en `js/portero.js` (`LLAVES.BM1`). Se crea una sola vez.
+   - `PUERTA_CLAVE`: la misma contraseña que se escribe en /portero. Con ella la puerta marca las
+     entradas en la base compartida (13.1).
    - `CLAVE_PRUEBA` (opcional): cualquier palabra; con ella, `ticketera?prueba=<palabra>` puede comprar
      la tocata simulada para probar con plata real.
 4. **Borrado automático:** Settings → Triggers → *Cron Triggers* → `0 9 * * *` (una vez al día). Borra
