@@ -2,6 +2,11 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.2
+
+- **66.6 EN VIVO al aire:** la lista de YouTube «66.6 EN VIVO» suena en bucle para todos al mismo tiempo. Cada navegador calcula con el reloj qué tema toca y en qué segundo, desde «inicio» (data/radio.json → enVivo). Letrero ON AIR encendido, tema y tiempo, el que viene, y «Sintonizar» abre el reproductor de YouTube a la vista en el segundo justo; al terminar un tema carga el siguiente. YouTube no se carga hasta sintonizar.
+- **La lista se actualiza sola:** `herramientas/en_vivo.py` (dentro de construir.py y la construcción automática) lee la lista de YouTube y anota temas y duraciones. En el panel, «4 · Radio» → «66.6 EN VIVO» tiene la lista y el inicio: agregar o sacar videos de la lista en YouTube basta; el sitio lo toma en la siguiente construcción (al guardar algo o una vez al día).
+
 ### Versión 13.1
 
 - **Puerta conectada:** /portero marca cada entrada en el Worker (`/puerta`, tabla `usadas` en D1), uno solo para todos los celulares: una entrada entra una vez aunque haya varios en la puerta («Ya entró a las 21:14, por otro celular»), y una entrada de un pedido devuelto o anulado no pasa. Contador en vivo «Adentro: 37 de 120 vendidas». Sin internet, la firma se sigue revisando, se marca en el celular y se sube sola al volver la conexión (avisa si alguna ya había entrado por otro). Pide el secreto `PUERTA_CLAVE` en el Worker.

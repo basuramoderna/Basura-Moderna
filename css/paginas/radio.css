@@ -928,6 +928,36 @@
     color: var(--rojo-luz);
     font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
+  /* 13.2: al aire. El letrero se enciende y el video va abajo, a todo el ancho */
+  .en-vivo.al-aire .en-vivo-aire {
+    border-color: #ff372f;
+    background: #ff372f;
+    color: #fff;
+    box-shadow: inset 0 0 0 2px #000, 0 0 0 2px #000, 0 0 22px rgba(255, 55, 47, .7);
+  }
+  .en-vivo-reloj,
+  .en-vivo-siguiente {
+    font: var(--cuerpo-sistema)/1.4 var(--letra-sistema);
+  }
+  .en-vivo-texto .boton {
+    margin-top: 14px;
+  }
+  .en-vivo.al-aire .en-vivo-texto h3 {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .en-vivo-pantalla {
+    grid-column: 1 / -1;
+    width: min(100%, 760px);
+    justify-self: center;
+  }
+  .en-vivo-pantalla iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    border: 0;
+  }
 
   /* Frecuencia modulada: el reproductor a la izquierda, las transmisiones a la derecha */
   .fm-compacta {
