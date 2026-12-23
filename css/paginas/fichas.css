@@ -16,21 +16,11 @@
     color: #56534e;
   }
 
-  .ficha .enlace-linea {
-    margin-bottom: 24px;
-  }
   .detalle-evento {
     display: grid;
     grid-template-columns: minmax(0,.9fr) 1.1fr;
     gap: clamp(25px,5.5vw,90px);
     align-items: start;
-  }
-  .desc-evento .subdato {
-    color: #c9c5bc;
-    margin-top: 18px;
-  }
-  .desc-evento .boton {
-    margin-top: 20px;
   }
   .datos {
     display: grid;
@@ -153,11 +143,6 @@
       cursor: var(--cursor-mano);
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .desc-evento h1 {
-      animation: none;
-    }
-  }
 
   /* ---- Capa punk: contenido ---- */
   .desc-evento h2 {
@@ -201,9 +186,10 @@
     max-width: 62ch;
     margin-top: .4rem;
     padding: 1.5rem 1.35rem 1.6rem;
-    background: url("../../assets/decoracion/fotocopia-oscura.webp") center/240px, #ece6d5;
-    color: #151413;
-    font: 400 .98rem/1.6 var(--mono);
+    /* 12.10: velo claro sobre la fotocopia y letra en negrita para que la nota se lea bien */
+    background: linear-gradient(rgba(236, 230, 213, .6), rgba(236, 230, 213, .6)), url("../../assets/decoracion/fotocopia-oscura.webp") center/240px, #ece6d5;
+    color: #000;
+    font: 700 .98rem/1.6 var(--mono);
     transform: rotate(-.7deg);
     filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, .55));
     clip-path: polygon(0 0, 100% 0, 100% 90%, 97% 95%, 93% 91%, 88% 98%, 83% 93%, 77% 99%, 71% 94%, 64% 100%, 58% 95%, 51% 99%, 45% 94%, 38% 100%, 31% 95%, 25% 99%, 18% 93%, 12% 98%, 6% 94%, 0 99%);
@@ -238,9 +224,6 @@
   .nota-vacia {
     color: #5b5850;
     font-style: italic;
-  }
-  .desc-evento .nota-archivo + h2 {
-    margin-top: 2rem;
   }
   @media (max-width: 760px) {
     .figura-afiche::before {
@@ -661,9 +644,6 @@
     }
   }
 
-  .cuerpo-artista > h2 {
-    margin-top: 2rem;
-  }
   .ficha-en-obra {
     margin-top: 1.4rem;
     padding: 12px 14px;
@@ -720,18 +700,6 @@
     font-size: .8125rem !important;
   }
 
-  /* ---- Capa PS2: juego ---- */
-  /* --------------------------------------------------------------------------
-     Títulos con interferencia breve (una vez cada pocos segundos, nunca parpadeo)
-     -------------------------------------------------------------------------- */
-  .desc-evento h1 {
-    font-size: clamp(2.5rem,4.6vw,4.9rem);
-    margin: 14px 0 26px;
-    margin-top: 0;
-    animation: interferencia 6s steps(1) infinite;
-    text-shadow: -1.5px 0 rgba(47, 243, 255, .65), 1.5px 0 rgba(255, 47, 208, .65);
-  }
-
   /* ---- Pantallas angostas ---- */
   @media (max-width: 760px) {
     /* ------------------------------------------------------------------------
@@ -751,20 +719,11 @@
       margin-bottom: 18px;
       min-height: 44px;
     }
-    .desc-evento > h1 {
-      order: 2;
-      margin-bottom: 12px;
-      font-size: clamp(2rem, 10vw, 2.6rem);
-    }
-    .desc-evento > .datos {
-      order: 3;
-      margin-bottom: 22px;
-    }
     .figura-afiche {
       order: 4;
       margin-bottom: 26px;
     }
-    .desc-evento > :not(h1):not(.datos) {
+    .desc-evento > * {
       order: 5;
     }
     .credito-afiche a {

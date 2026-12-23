@@ -215,31 +215,41 @@
       "nombre": "Rata Recorta",
       "autor": "Basura Moderna",
       "archivo": "assets/tipografias/rata-recorta/RataRecorta-Regular.otf",
-      "nota": "Letras de carta de rescate, solo en negro, inspiradas en los títulos recortados del sitio. Cada carácter tiene cinco versiones que rotan solas al escribir (alternativas contextuales, encendidas en casi todos los programas).",
       "web": "assets/tipografias/rata-recorta/RataRecorta-Regular.woff2",
       "descarga": "assets/tipografias/rata-recorta/RataRecorta.zip",
       "faltan": "",
-      "peso": 127
+      "peso": 128,
+      "version": "1.0"
     },
     {
       "nombre": "Basura Pixel",
       "autor": "Basura Moderna",
       "archivo": "assets/tipografias/basura-pixel/BasuraPixel-Regular.ttf",
-      "nota": "La letra de píxeles del sitio: la de la marquesina y las medallas.",
       "web": "assets/tipografias/basura-pixel/BasuraPixel-Regular.woff2",
       "descarga": "assets/tipografias/basura-pixel/BasuraPixel.zip",
       "faltan": "",
-      "peso": 6
+      "peso": 6,
+      "version": "1.0"
     },
     {
       "nombre": "Bebida Mágica",
       "autor": "Ignacio \"Noctan\" Herrera",
       "archivo": "assets/tipografias/bebida-magica/BebidaMagica-Regular.otf",
-      "nota": "",
       "web": "assets/tipografias/bebida-magica/BebidaMagica-Regular.woff2",
       "descarga": "assets/tipografias/bebida-magica/BebidaMagica.zip",
       "faltan": "abcdefghijklmnopqrstuvwxyzÜÑáéíóúüñ0123456789;:¡¿'\"()-–—/&@#%*+=«»…",
-      "peso": 29
+      "peso": 29,
+      "version": "1.0"
+    },
+    {
+      "nombre": "Arwen Escripta",
+      "autor": "Vicente \"Vroppet\" Bravo",
+      "archivo": "assets/tipografias/arwen-escripta/ArwenEscripta-Regular.otf",
+      "web": "assets/tipografias/arwen-escripta/ArwenEscripta-Regular.woff2",
+      "descarga": "assets/tipografias/arwen-escripta/ArwenEscripta.zip",
+      "faltan": "abcdefghijklmnopqrstuvwxyzÁÉÍÓÚÜáéíóúüñ0123456789.,;:¡!¿?'\"()-–—/&@#%*+=«»…",
+      "version": "1.0",
+      "peso": 18
     }
   ]
 }

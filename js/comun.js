@@ -682,9 +682,11 @@ function iniciarPantalla(pantalla, canales) {
   let visible = true;
   let cuadro = 0;
 
+  // 12.10: el lienzo va a media resolución y el CSS lo estira: cuatro veces menos píxeles por cuadro
+  // (con CPU lenta la radio se trababa al hacer scroll). La nieve queda un poco más gruesa.
   function medir() {
-    lienzo.width = Math.max(1, pantalla.clientWidth);
-    lienzo.height = Math.max(1, pantalla.clientHeight);
+    lienzo.width = Math.max(1, Math.round(pantalla.clientWidth / 2));
+    lienzo.height = Math.max(1, Math.round(pantalla.clientHeight / 2));
   }
   // Sobre el video, la estática sube y baja de intensidad y a veces la imagen «salta», como una tele vieja.
   let intensidad = .25;

@@ -47,17 +47,17 @@
     { id: "fichastodas", nivel: 3, imagen: true, nombre: "UN RATÓN PARA ACABAR CON TODOS LOS RATONES", como: "Abre todas las fichas del archivo.", texto: "Me he convertido en Basura, el hacedor de tocatas.", pista: "El archivo tiene fondo. Muy pocos lo han tocado: hay que abrir hasta la última ficha.", forma: "rata", color: "oro", icono: "★" },
     { id: "ojo", nivel: 1, imagen: true, nombre: "LA IA NUNCA PODRÁ", como: "Abre un afiche en tamaño completo.", texto: "Pirateen todo lo de Adobe.", pista: "Los afiches se miran en grande, hasta que se vean los puntitos de la fotocopia.", forma: "ojo", color: "magenta", icono: "IA" },
     { id: "detective", nivel: 1, imagen: true, nombre: "FAN REAL", como: "Busca una banda en el archivo.", texto: "Y de antes de que fueran famosos.", pista: "¿Tu banda favorita tocó con nosotros? El buscador del archivo nunca miente.", forma: "lupa", color: "cian", icono: "?!" },
-    { id: "primera", nivel: 2, nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente nos pusimos nombre.", pista: "Todo empezó en noviembre de 2022, en una tocata que todavía no tenía nombre. Sigue ahí, al fondo del archivo.", forma: "estrella5", color: "cromo", icono: "22" },
+    { id: "primera", nivel: 2, imagen: true, nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente nos pusimos nombre.", pista: "Todo empezó en noviembre de 2022, en una tocata que todavía no tenía nombre. Sigue ahí, al fondo del archivo.", forma: "estrella5", color: "cromo", icono: "22" },
     { id: "fomo", nivel: 1, imagen: true, nombre: "FOMO", como: "Revisa las tocatas pasadas.", texto: "La pasamos bien en esa.", pista: "Las tocatas que te perdiste no se borran: se van a «Eventos pasados» a juntar polvo.", forma: "circulo", color: "magenta", icono: "<<" },
     { id: "entrada", nivel: 1, imagen: true, nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", pista: "La mejor forma de apañar es con entrada en mano. El botón está en la cartelera.", forma: "ticket", color: "rojo", icono: "$" },
     { id: "sintonizadx", nivel: 2, imagen: true, nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales salen caro.", pista: "La 66.6 se está filtrando por la frecuencia modulada. Nadie sabe quién subió esa demo.", forma: "casete", color: "acido", icono: "FM" },
     { id: "pirata", nivel: 1, imagen: true, nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", pista: "En Warén XM pasan videos que no deberían existir. Mejor verlos antes de que los bajen.", forma: "pantalla", color: "rojo", icono: "XM" },
-    { id: "escenero", nivel: 2, nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de buen gusto.", pista: "Con tres videos de la videoteca ya puedes decir que conoces la escena sin salir de la casa.", forma: "pantalla", color: "magenta", icono: "x3" },
-    { id: "sigilo", nivel: 1, nombre: "CÁLLATE", como: "Silencia el sitio.", texto: "Perdón.", pista: "Hay gente que no aguanta los blips. Para ellos existe la nota musical del pie de página.", forma: "parlante", color: "cromo", icono: "♪" },
-    { id: "roguelike", nivel: 2, nombre: "ROGUELIKE", como: "Llega a la página de inicio de tres formas distintas.", texto: "Redundante pero funcional.", pista: "A la página de inicio se llega por más de un camino: por el menú, por el pie... y por alguno más.", forma: "puerta", color: "oro", icono: "x3" },
-    { id: "huevo", nivel: 2, nombre: "ÉSTER EX", como: "Encuentra un huevo de cromo.", texto: "Para echarle al pan.", pista: "Hay huevos de cromo escondidos en el sitio. Brillan poquito, pero brillan.", forma: "huevo", color: "cromo", icono: "0" },
-    { id: "huevos", nivel: 3, nombre: "VERDADERO HUEVÓN", como: "Encuentra todos los huevos de cromo.", texto: "¡Feliz Pascua!", pista: "Los huevos de cromo son doce: en las páginas, en una ficha de artista y en algunas fichas de tocata. Alguien los contó.", forma: "huevo", color: "cromo", icono: "00" },
-    { id: "rastreame", nivel: 2, nombre: "RASTRÉAME", como: "Presiona el botón «Sin rastreo».", texto: "Si insistes...", pista: "Este sitio no rastrea a nadie. Pero en el pie hay un botón que igual te lo ofrece.", forma: "escudo", color: "acido", icono: "!" },
+    { id: "escenero", nivel: 2, imagen: true, nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de buen gusto.", pista: "Con tres videos de la videoteca ya puedes decir que conoces la escena sin salir de la casa.", forma: "pantalla", color: "magenta", icono: "x3" },
+    { id: "sigilo", nivel: 1, imagen: true, nombre: "CÁLLATE", como: "Silencia el sitio.", texto: "Perdón.", pista: "Hay gente que no aguanta los blips. Para ellos existe la nota musical del pie de página.", forma: "parlante", color: "cromo", icono: "♪" },
+    { id: "roguelike", nivel: 2, imagen: true, nombre: "ROGUELIKE", como: "Llega a la página de inicio de tres formas distintas.", texto: "Redundante pero funcional.", pista: "A la página de inicio se llega por más de un camino: por el menú, por el pie... y por alguno más.", forma: "puerta", color: "oro", icono: "x3" },
+    { id: "huevo", nivel: 2, imagen: true, nombre: "ÉSTER EX", como: "Encuentra un huevo de cromo.", texto: "Para echarle al pan.", pista: "Hay huevos de cromo escondidos en el sitio. Brillan poquito, pero brillan.", forma: "huevo", color: "cromo", icono: "0" },
+    { id: "huevos", nivel: 3, imagen: true, nombre: "VERDADERO HUEVÓN", como: "Encuentra todos los huevos de cromo.", texto: "¡Feliz Pascua!", pista: "Los huevos de cromo son doce: en las páginas, en una ficha de artista y en algunas fichas de tocata. Alguien los contó.", forma: "huevo", color: "cromo", icono: "00" },
+    { id: "rastreame", nivel: 2, imagen: true, nombre: "RASTRÉAME", como: "Presiona el botón «Sin rastreo».", texto: "Si insistes...", pista: "Este sitio no rastrea a nadie. Pero en el pie hay un botón que igual te lo ofrece.", forma: "escudo", color: "acido", icono: "!" },
     { id: "contacto", nivel: 1, nombre: "NADA COMO VERNOS LAS CARAS", como: "Abre una de nuestras redes sociales.", texto: "Mándame un zumbido.", pista: "Las redes del colectivo están en el pie de página. Un follow no le hace mal a nadie.", forma: "globo", color: "cian", icono: "@" },
     { id: "noctambulx", nivel: 2, nombre: "NÓCTULO", como: "Visita el sitio en un horario indecente (entre las 00:00 y las 05:00).", texto: "A esta hora salen mobs.", pista: "Entre las doce y las cinco de la mañana es cuando llegan las buenas ideas.", forma: "luna", color: "cian", icono: "Zz" },
     { id: "habitue", nivel: 2, nombre: "LE BASURE HABITUÉL", como: "Visita el sitio en tres días distintos.", texto: "Mi casa, su casa.", pista: "Las ratas de verdad vuelven a su nido. Tres días distintos y ya eres de la casa.", forma: "corazon", color: "oro", icono: "♥" },
@@ -65,7 +65,7 @@
     { id: "tas", nivel: 3, nombre: "TAS ANY%", como: "Recorre las cuatro páginas del menú en menos de 5 segundos.", texto: "El rayo macuín.", pista: "Hay una rata que da la vuelta completa al menú en menos de cinco segundos. Inicio, Tocatas, Editorial, Radio... ¡ZAS!", forma: "rayo", color: "oro", icono: "5s" },
     { id: "plagas", nivel: 3, nombre: "RUTA GENOCIDA", como: "Aplasta 16 ratitas.", texto: "En días como estos... niños como tú...", pista: "Dieciséis ratitas aplastadas. Alguien las contó desde la cabina, con lágrimas en los ojos.", forma: "rata", color: "rojo", icono: "x16" },
     { id: "newgrounds", nivel: 2, nombre: "ORIGINAL WEB USER", como: "Haz clic en un enlace que lleve a Newgrounds.", texto: "De aquí salieron leyendas.", pista: "Por ahí hay un enlace que lleva al sitio donde nació The Binding of Isaac.", forma: "hex", color: "oro", icono: "NG" },
-    { id: "logro", nivel: 1, nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", pista: "Las medallas de la memory card no son solo para mirarlas. Algunas se dejan tocar.", forma: "rombo", color: "acido", icono: "OK" },
+    { id: "logro", nivel: 1, imagen: true, nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", pista: "Las medallas de la memory card no son solo para mirarlas. Algunas se dejan tocar.", forma: "rombo", color: "acido", icono: "OK" },
     { id: "recarga", nivel: 2, nombre: "QUÉ QUIERES DE MÍ", como: "Recarga la página 4 veces seguidas.", texto: "Se siente como que te hundan la cabeza en el agua.", pista: "Si una página no te quiere, recárgala. Y después hazlo de nuevo, y de nuevo, y de nuevo, por si acaso.", forma: "circulo", color: "cian", icono: "F5" },
     { id: "diablo", nivel: 3, nombre: "EL DIABLO EN LOS DETALLES", como: "Haz clic en la estrella que gira al revés.", texto: "No se le escapa ni una.", pista: "Por allá hay una estrella que no gira igual que las demás.", forma: "diablo", color: "rojo", icono: "666" },
     { id: "marisenal", nivel: 3, nombre: "LA RATASEÑAL", como: "Vuelve a la página en el momento justo.", texto: "Problemas de abandono aquí.", pista: "Si te vas un buen rato, este mundo te empieza a llamar de vuelta.", forma: "estrella", color: "magenta", icono: "!!" },
@@ -241,6 +241,27 @@
     diablo: "M18 4l18 24h28L82 4l4 32c7 9 9 19 6 30-6 18-23 30-42 30S14 84 8 66c-3-11-1-21 6-30Z",
     copia: "M6 30h54v64H6ZM40 6h54v64H66V30H40Z"
   };
+  // Aro del color del nivel y sombra (12.10): un solo filtro SVG por medalla en vez de cinco
+  // drop-shadow encadenados. Cada filtro engorda la silueta (feMorphology), la pinta y le pone sombra.
+  // Los colores son los de --borde y --nivel-1…5 en tokens.css (un filtro no puede leer variables CSS).
+  {
+    const ARO = ["#484843", "#35e05a", "#3a7bff", "#ff2b2b", "#ffd400", "#a944ff"];
+    const filtro = (id, color, r, dx, dy) => `<filter id="${id}" x="-15%" y="-15%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="${r}" result="borde"/>
+      <feFlood flood-color="${color}"/><feComposite in2="borde" operator="in" result="aro"/>
+      ${dx ? `<feOffset in="borde" dx="${dx}" dy="${dy}" result="hueco"/>
+      <feFlood flood-color="#000"/><feComposite in2="hueco" operator="in" result="sombra"/>
+      <feMerge><feMergeNode in="sombra"/><feMergeNode in="aro"/><feMergeNode in="SourceGraphic"/></feMerge>`
+        : `<feMerge><feMergeNode in="aro"/><feMergeNode in="SourceGraphic"/></feMerge>`}
+    </filter>`;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.style.position = "absolute";
+    svg.innerHTML = ARO.map((c, n) => filtro(`aro-${n}`, c, 2, 0) + filtro(`aro-${n}s`, c, 2, 3, 4) + filtro(`aro-${n}g`, c, 4, 0) + filtro(`aro-${n}gs`, c, 4, 8, 10)).join("");
+    document.body.append(svg);
+  }
   let numeroMedalla = 0;
   // Bloqueada: solo la silueta de la forma, sin color ni ícono.
   function medalla(logro, desbloqueado) {
@@ -803,9 +824,9 @@
   }, 1200);
 
   // LA RATA ES UN REPTIL: la rata del inicio cambia de color con cada clic.
-  // 9.2: recorre 30 colores a saturación máxima. El relleno del dibujo es rojo puro y el resto es
-  // gris, así que un feColorMatrix cambia solo el rojo por el color nuevo (negros y blancos quedan igual).
-  // Cada clic salta 132° en el círculo cromático: nunca pasa de un verde a otro verde parecido.
+  // El relleno del dibujo es rojo puro y el resto es gris, así que un feColorMatrix cambia solo
+  // el rojo por el color nuevo (negros y blancos quedan igual).
+  // 12.10: solo colores de la paleta elegida en BM//OS, ordenados para que dos seguidos no se parezcan.
   const rata = document.querySelector(".raton-portada > img:first-child");
   if (rata) {
     const SVG = "http://www.w3.org/2000/svg";
@@ -817,18 +838,25 @@
     lienzo.innerHTML = '<filter id="tinte-rata" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>';
     document.body.append(lienzo);
     const matriz = lienzo.querySelector("feColorMatrix");
-    // Tono h (0–359) a RGB con saturación 100 % y luz 50 %: colores puros.
-    const puro = h => [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return .5 - .5 * Math.max(-1, Math.min(k - 3, 9 - k, 1)); });
-    const COLORES_RATA = Array.from({ length: 30 }, (_, i) => puro((i * 132) % 360));  // 11 pasos de 12°: recorre los 30 sin repetir
+    const COLORES_RATA = {
+      basura: ["#b3b3b3", "#8b0000", "#ffffff", "#ff6f61", "#4a4a4a", "#c6ff1a", "#c4001a", "#7a7a7a", "#ff372f"],
+      aero: ["#7fd3ff", "#3cb043", "#00e5ff", "#8ee000", "#36b4ff", "#5fd35f", "#00c2c7", "#b8f0ff"],
+      mate: ["#ffffff", "#444444", "#cccccc", "#111111", "#999999", "#666666", "#eeeeee", "#222222"],
+      w2k: ["#3a6ea5", "#a0a0a0", "#5f8f7a", "#c0c0c0", "#6d8fb3", "#808080", "#7a9e87", "#5a6e8c"],
+      calico: ["#ffb6c1", "#a8d8ff", "#fdfd96", "#ff8fb8", "#b5ead7", "#c3b1e1", "#8ecae6", "#f7a8d8"],
+      acido: ["#39ff14", "#ffd600", "#00c853", "#fff176", "#7cfc00", "#ffeb3b", "#b2ff59", "#ccff00"]
+    };
+    const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
     let vuelta = 0;
     rata.classList.add("rata-tocable");
     rata.addEventListener("click", () => {
-      vuelta = (vuelta + 1) % COLORES_RATA.length;
-      const [r, g, b] = COLORES_RATA[vuelta];
+      const lista = COLORES_RATA[document.documentElement.dataset.paleta] || COLORES_RATA.basura;
+      vuelta++;
+      const [r, g, b] = rgb(lista[vuelta % lista.length]);
       // Salida = gris de entrada (canal G) + (R − G) × color: el rojo puro pasa a ser el color, los grises no cambian.
       matriz.setAttribute("values", `${r} ${1 - r} 0 0 0  ${g} ${1 - g} 0 0 0  ${b} ${1 - b} 0 0 0  0 0 0 1 0`);
-      rata.parentElement.style.filter = vuelta ? "url(#tinte-rata)" : "";  // en el contenedor: la imagen ya anima su propio filtro
-      sonar([300 + vuelta * 12, 500 + vuelta * 12], "triangle", .05);
+      rata.parentElement.style.filter = "url(#tinte-rata)";  // en el contenedor: la imagen ya anima su propio filtro
+      sonar([300 + (vuelta % 30) * 12, 500 + (vuelta % 30) * 12], "triangle", .05);
       estado.colores = (estado.colores || 0) + 1;
       guardar();
       if (estado.colores >= 20) desbloquear("bipolaridad");

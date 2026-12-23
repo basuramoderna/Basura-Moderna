@@ -39,7 +39,8 @@
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Benja: Que bueno que fui de publico y no de organizador. ; Ignacio: Esta era la primera vez que yo organizaba una tocata y la nati me dejó solo durante las primeras horas y todo salió mal. ; Nati: Ese día yo lloré prácticamente todo el día, tenía un examen y era rendir eso o que el evento saliera bien. ; Nati: el evento salió bien.",
       "fotos": [],
-      "visibleCartelera": true
+      "visibleCartelera": true,
+      "notaRadio": "seguida"
     },
     {
       "id": "2023-02-03-otro-dia-soleado",
@@ -300,7 +301,8 @@
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Nati: Ese día el cristobal mientras estabamos tocando y mientras haciamos las pruebas, estaba viendo un partido del Wanderers en su computador, acompañado de su papá. ; Ignacio: cuando subimos el afiche originalmente, me habia equivocado en el dia, era un sabado y le puse un viernes, y el briceño me dijo que dejara las drogas, y tenía razón. ; Nati: este fue el primer contacto que tuvimos con el susodicho.",
       "fotos": [],
-      "visibleCartelera": true
+      "visibleCartelera": true,
+      "notaRadio": "seguida"
     },
     {
       "id": "2023-06-03-basura-moderna-en-santiago",
@@ -447,7 +449,8 @@
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Nati: La javiera electra me había pedido que tocara el bajo con ella, yo me había aprendido todas las canciones del EP y dos dias antes la javiera me dice que el setlist es nada que ver, y me tuve que aprender en tiempo record las weas. ; Ignacio: nos cagaron con los horarios y después de nuestra tocata habian agendado un bingo drag, empezó a llegar esa gente y nosotros no habiamos terminado y fue un quilombo drag. ; Ignacio: La nati se peleó con la persona encargada del bingo drag como para retrasar su entrada inminente, ellos nos dejaron terminar la tocata a cambio de que los ayudaramos a armar sus mesas y todo.",
       "fotos": [],
-      "visibleCartelera": true
+      "visibleCartelera": true,
+      "notaRadio": "seguida"
     },
     {
       "id": "2023-10-14-tornasol",
@@ -640,7 +643,8 @@
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Vale: me carga esta tocata, me carga lo pedante que fue el Briceño, no me despedí de el cuando quiso despedirse de mi. ; Nati: excelente tocata, la mejor parte fue cuando se puso a putearnos a todos nosotros porque el sonido estaba penca, y efectivamente el sonido estaba muy penca. ; Ignacio: yo me voy a confesar, cuando la cosa se puso un poco tensa, yo arranqué del local, no pude con la presión del momento.",
       "fotos": [],
-      "visibleCartelera": true
+      "visibleCartelera": true,
+      "notaRadio": "seguida"
     },
     {
       "id": "2024-04-13-candelabro-debuta-en-valpo",
@@ -914,7 +918,56 @@
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Nati: Pensé \"que bueno que me separé\".",
-      "fotos": [],
+      "fotos": [
+        {
+          "src": "assets/fotos/2024-08-10-flores-muckers/01-fother-muckers-25.webp",
+          "mini": "assets/fotos/2024-08-10-flores-muckers/01-fother-muckers-25-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Fother Muckers: el bajista de chaqueta azul y morada bajo luz roja."
+        },
+        {
+          "src": "assets/fotos/2024-08-10-flores-muckers/02-fother-muckers-05.webp",
+          "mini": "assets/fotos/2024-08-10-flores-muckers/02-fother-muckers-05-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Fother Muckers: el bajista canta con los ojos cerrados, entre bruma morada."
+        },
+        {
+          "src": "assets/fotos/2024-08-10-flores-muckers/03-fother-muckers-34.webp",
+          "mini": "assets/fotos/2024-08-10-flores-muckers/03-fother-muckers-34-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Fother Muckers: el guitarrista grita al micrófono con camiseta de Argentina."
+        },
+        {
+          "src": "assets/fotos/2024-08-10-flores-muckers/04-fother-muckers-15.webp",
+          "mini": "assets/fotos/2024-08-10-flores-muckers/04-fother-muckers-15-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Fother Muckers: guitarrista frente a un foco que estalla en luz blanca; el público mira de cerca."
+        },
+        {
+          "src": "assets/fotos/2024-08-10-flores-muckers/05-fother-muckers-44.webp",
+          "mini": "assets/fotos/2024-08-10-flores-muckers/05-fother-muckers-44-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Fother Muckers: el baterista con audífonos, detrás de un platillo encendido en rosado."
+        },
+        {
+          "src": "assets/fotos/2024-08-10-flores-muckers/06-flores-04.webp",
+          "mini": "assets/fotos/2024-08-10-flores-muckers/06-flores-04-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Flores completa: teclado, la guitarrista de pelo azul al micrófono y batería."
+        },
+        {
+          "src": "assets/fotos/2024-08-10-flores-muckers/07-flores-10.webp",
+          "mini": "assets/fotos/2024-08-10-flores-muckers/07-flores-10-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Flores: la guitarrista de pelo largo canta con una guitarra blanca."
+        },
+        {
+          "src": "assets/fotos/2024-08-10-flores-muckers/08-flores-16.webp",
+          "mini": "assets/fotos/2024-08-10-flores-muckers/08-flores-16-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Flores: la baterista bajo luz violeta."
+        }
+      ],
       "visibleCartelera": true
     },
     {
@@ -1084,7 +1137,74 @@
       "alt": "Composición simétrica de flores, esqueletos y espirales sobre violetas y verdes.",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Después de esta tocata había un carrete, y la mitad de las personas ya estaban allá en la casa prometida, la otra mitad fuimos a pie hasta allá (incluyendo bandas de santiago) y cuando llegamos la dueña de casa no nos dejó entrar y nos picamos y nos fuimos a la casa del martín a carretear, fue la media caminata de vuelta. ; Ignacio: en esa tocata tomamos grosso con los hesse kassel.",
-      "fotos": [],
+      "fotos": [
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/01-festival-rizoma-05.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/01-festival-rizoma-05-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Tres personas conversan en un pasillo de baldosas con sol de tarde, antes de la tocata."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/02-brillo-et-11.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/02-brillo-et-11-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Brillo ET: el bajista de lentes con un bajo lleno de stickers, bajo luz naranja."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/03-brillo-et-04.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/03-brillo-et-04-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Brillo ET: perfil de un músico de gorro a contraluz."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/04-respuestas-negativas-03.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/04-respuestas-negativas-03-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Respuestas Negativas: guitarrista con sombrero de mago estrellado, visto desde abajo."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/05-respuestas-negativas-07.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/05-respuestas-negativas-07-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Respuestas Negativas: el guitarrista de sombrero de bruja junto a una pared de ladrillo."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/06-la-divina-visitante-06.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/06-la-divina-visitante-06-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "La Divina Visitante: el baterista entre platillos y luz naranja."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/07-la-divina-visitante-14.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/07-la-divina-visitante-14-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "La Divina Visitante: el vocalista canta bañado en luz roja."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/08-rosa-moribunda-07.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/08-rosa-moribunda-07-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Rosa Moribunda: el bajista de barba con camisa estampada."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/09-rosa-moribunda-19.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/09-rosa-moribunda-19-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Rosa Moribunda: el baterista de pelo largo detrás de un platillo."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/10-hesse-kassel-19.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/10-hesse-kassel-19-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Hesse Kassel: tecladista vestida de monja frente a un mural, con un saxofón al lado."
+        },
+        {
+          "src": "assets/fotos/2024-11-01-festival-rizoma/11-festival-rizoma-14.webp",
+          "mini": "assets/fotos/2024-11-01-festival-rizoma/11-festival-rizoma-14-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "El público baila y ríe en ronda; alguien con peluca rosada y otro con sombrero de mago."
+        }
+      ],
       "visibleCartelera": true
     },
     {
@@ -1157,7 +1277,74 @@
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
-      "fotos": [],
+      "fotos": [
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/01-sociales-07.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/01-sociales-07-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Gente conversando al sol en el jardín del espacio, junto a una pileta."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/02-itamaldita-17.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/02-itamaldita-17-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "itamaldita: el bajista de gorro negro bajo luz amarilla."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/03-itamaldita-06.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/03-itamaldita-06-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "itamaldita: la guitarrista de lentes con una guitarra roja, entre luces moradas."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/04-minimo-07.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/04-minimo-07-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Minimo tocando un sampler, frente a un mural de colores."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/05-minimo-03.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/05-minimo-03-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Minimo: manos sobre las perillas de un sampler, en blanco y negro."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/06-los-perros-de-pavlov-08.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/06-los-perros-de-pavlov-08-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Los Perros de Pavlov: el bajista grita al micrófono, visto desde abajo."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/07-los-perros-de-pavlov-23.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/07-los-perros-de-pavlov-23-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Los Perros de Pavlov: el baterista canta mientras toca; atrás, el tecladista."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/08-fco-chandia-05.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/08-fco-chandia-05-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Fco. Chandía: guitarrista con pañuelo en la cabeza y lentes, frente al mural."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/09-fco-chandia-13.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/09-fco-chandia-13-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Fco. Chandía: el baterista de lentes oscuros detrás de los platillos."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/10-heartgaze-05.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/10-heartgaze-05-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Heartgaze: el vocalista estira el brazo entre luces rosadas y verdes."
+        },
+        {
+          "src": "assets/fotos/2025-01-11-vente-conmigo/11-heartgaze-14.webp",
+          "mini": "assets/fotos/2025-01-11-vente-conmigo/11-heartgaze-14-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Heartgaze: cuatro integrantes bailan y rapean sobre una alfombra, bajo luz azul."
+        }
+      ],
       "visibleCartelera": true
     },
     {
@@ -1195,7 +1382,56 @@
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Vale: yo no fui porque tenía neumonía y nadie preguntó por mi y yo me estaba muriendo.",
-      "fotos": [],
+      "fotos": [
+        {
+          "src": "assets/fotos/2025-01-25-viscerap/01-dadalu-03.webp",
+          "mini": "assets/fotos/2025-01-25-viscerap/01-dadalu-03-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Dadalú grita al micrófono cubierta con un traje rojo brillante lleno de ojos saltones."
+        },
+        {
+          "src": "assets/fotos/2025-01-25-viscerap/02-dadalu-09.webp",
+          "mini": "assets/fotos/2025-01-25-viscerap/02-dadalu-09-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Dadalú con el pelo mojado y el traje rojo de ojos, frente a una proyección azul."
+        },
+        {
+          "src": "assets/fotos/2025-01-25-viscerap/03-rosita-pelua-05.webp",
+          "mini": "assets/fotos/2025-01-25-viscerap/03-rosita-pelua-05-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Rosita Pelua: rapea agachado junto a un computador con stickers, bajo luz naranja."
+        },
+        {
+          "src": "assets/fotos/2025-01-25-viscerap/04-rosita-pelua-13.webp",
+          "mini": "assets/fotos/2025-01-25-viscerap/04-rosita-pelua-13-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Rosita Pelua: dos integrantes en el escenario, uno con jockey verde al micrófono y otro en la mesa de sonido."
+        },
+        {
+          "src": "assets/fotos/2025-01-25-viscerap/05-cabro-yona-04.webp",
+          "mini": "assets/fotos/2025-01-25-viscerap/05-cabro-yona-04-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Cabro Yona: rapea con un cintillo verde y el brazo estirado, frente a una proyección azul."
+        },
+        {
+          "src": "assets/fotos/2025-01-25-viscerap/06-cabro-yona-11.webp",
+          "mini": "assets/fotos/2025-01-25-viscerap/06-cabro-yona-11-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Cabro Yona canta con los ojos cerrados bajo luz azul y rosada."
+        },
+        {
+          "src": "assets/fotos/2025-01-25-viscerap/07-narrativa-06.webp",
+          "mini": "assets/fotos/2025-01-25-viscerap/07-narrativa-06-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Narrativa: el vocalista sin polera canta sonriendo, entre luces rosadas."
+        },
+        {
+          "src": "assets/fotos/2025-01-25-viscerap/08-narrativa-17.webp",
+          "mini": "assets/fotos/2025-01-25-viscerap/08-narrativa-17-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Narrativa: el vocalista estira el brazo hacia el público bajo luz morada."
+        }
+      ],
       "visibleCartelera": true
     },
     {
@@ -1246,8 +1482,88 @@
       "alt": "",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Vale: *mirada de que aqui te las traigo tony* ; Nati: Recuerdo el momento en el que cantamos el cumpleaños feliz con la torta fue bonito, de los pocos momentos bonitos vividos, quizás el único.",
-      "fotos": [],
-      "visibleCartelera": true
+      "fotos": [
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/01-sociales-12.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/01-sociales-12-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Un asistente con gorro de cumpleaños y audífonos al cuello, junto a globos pastel y un sticker de Basura Moderna."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/02-sociales-04.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/02-sociales-04-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Dos personas sentadas de espaldas mirando un muro con letras pintadas, al sol."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/03-aureola-incoherente-04.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/03-aureola-incoherente-04-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Aureola Incoherente: el vocalista de pelo crespo canta con los ojos cerrados."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/04-aureola-incoherente-11.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/04-aureola-incoherente-11-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Aureola Incoherente: guitarrista con guitarra sunburst bajo un foco blanco."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/05-flores-03.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/05-flores-03-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Flores: la baterista detrás de un platillo, frente a la rata roja pintada."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/06-flores-08.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/06-flores-08-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Flores: la guitarrista canta mirando el mástil."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/07-efira-06.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/07-efira-06-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Éfira: el vocalista con lentes de sol espejados que reflejan al público."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/08-la-divina-visitante-03.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/08-la-divina-visitante-03-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "La Divina Visitante: el vocalista de camisa amarilla canta con los brazos cruzados."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/09-rosa-moribunda-03.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/09-rosa-moribunda-03-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Rosa Moribunda: tecladista de jockey y la banda frente a la rata roja de Basura Moderna."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/10-maria-dinamita-03.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/10-maria-dinamita-03-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "María Dinamita: guitarrista de pelo largo cubriéndole la cara, con una guitarra celeste."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/11-inquietos-de-la-chingada-03.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/11-inquietos-de-la-chingada-03-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Inquietos de la Chingada: trombonista frente al micrófono."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/12-tito-castro-05.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/12-tito-castro-05-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Tito Castro: guitarrista de pelo crespo bajo luz verde."
+        },
+        {
+          "src": "assets/fotos/2025-02-08-aniversario-basura-moderna/13-artistas-locales-05.webp",
+          "mini": "assets/fotos/2025-02-08-aniversario-basura-moderna/13-artistas-locales-05-mini.webp",
+          "autor": "Pablo \"Ojo Disperso\" Bañados",
+          "alt": "Artistas Locales: cantante de lentes muy cerca del micrófono."
+        }
+      ],
+      "visibleCartelera": true,
+      "notaRadio": "seguida"
     },
     {
       "id": "2025-02-22-basura-atomika",
@@ -1814,7 +2130,8 @@
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "Nati: El benja se comió a la vale. ; Benja: Ignacio sálvame. ; Vale: Benja no seai amarillo. ; Ignacio: yo no vi eso yo me enteré después, y con después, me refiero a ahora.",
       "fotos": [],
-      "visibleCartelera": true
+      "visibleCartelera": true,
+      "notaRadio": "seguida"
     },
     {
       "id": "2025-11-08-cuatro-vitrales",
@@ -2101,7 +2418,8 @@
       "afichista": "Paula \"Malito\" Peña",
       "nota": "Benja: El pablo tenía que llegar a la visita técnica del día anterior al evento, y no llegó, ¿Qué pasó con pablo?. ; Nati: Pensamos que simplemente amarilló, que se pegó la falla y que al otro dia veríamos al pablo. ; Benja: pero el pablo no es de pegarse la falla. ; Ignacio: El día anterior el pablo se había mandado unas historias tristes en instagram, y derrepente empezó a circular la teoría y las sospechas de que Pablo se había quitado la vida. ; Nati: Yo hablé con el benja por interno y acordamos que yo iba a ir a la casa del pablo a buscarlo basicamente, el pablo no estaba y me abrió la puerta su vecina, porque yo le dije que sospechaba que estaba muerto.",
       "fotos": [],
-      "visibleCartelera": true
+      "visibleCartelera": true,
+      "notaRadio": "no"
     },
     {
       "id": "2026-06-26-udec-vs-wanderers-en-vienes",

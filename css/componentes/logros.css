@@ -194,19 +194,17 @@
     height: 100%;
     overflow: visible;
     object-fit: contain;
-    filter: var(--aro) drop-shadow(3px 4px 0 #000);
+    filter: var(--aro-s);
   }
-  /* Aro fino del color del nivel, pegado al contorno de la medalla (dibujo o forma) */
-  :is(.logro, .aviso-medalla) {
-    --aro-color: var(--borde);
-    --aro: drop-shadow(2px 0 0 var(--aro-color)) drop-shadow(-2px 0 0 var(--aro-color))
-      drop-shadow(0 2px 0 var(--aro-color)) drop-shadow(0 -2px 0 var(--aro-color));
-  }
-  :is(.logro, .aviso-medalla).nivel-1 { --aro-color: var(--nivel-1); }
-  :is(.logro, .aviso-medalla).nivel-2 { --aro-color: var(--nivel-2); }
-  :is(.logro, .aviso-medalla).nivel-3 { --aro-color: var(--nivel-3); }
-  :is(.logro, .aviso-medalla).nivel-4 { --aro-color: var(--nivel-4); }
-  :is(.logro, .aviso-medalla).nivel-5 { --aro-color: var(--nivel-5); }
+  /* Aro fino del color del nivel, pegado al contorno de la medalla (dibujo o forma).
+     12.10: cada variable apunta a un solo filtro SVG (lo crea js/logros.js): aro, aro con sombra
+     y sus versiones grandes para la medalla ampliada. */
+  :is(.logro, .aviso-medalla) { --aro: url(#aro-0); --aro-s: url(#aro-0s); --aro-g: url(#aro-0g); --aro-gs: url(#aro-0gs); }
+  :is(.logro, .aviso-medalla).nivel-1 { --aro: url(#aro-1); --aro-s: url(#aro-1s); --aro-g: url(#aro-1g); --aro-gs: url(#aro-1gs); }
+  :is(.logro, .aviso-medalla).nivel-2 { --aro: url(#aro-2); --aro-s: url(#aro-2s); --aro-g: url(#aro-2g); --aro-gs: url(#aro-2gs); }
+  :is(.logro, .aviso-medalla).nivel-3 { --aro: url(#aro-3); --aro-s: url(#aro-3s); --aro-g: url(#aro-3g); --aro-gs: url(#aro-3gs); }
+  :is(.logro, .aviso-medalla).nivel-4 { --aro: url(#aro-4); --aro-s: url(#aro-4s); --aro-g: url(#aro-4g); --aro-gs: url(#aro-4gs); }
+  :is(.logro, .aviso-medalla).nivel-5 { --aro: url(#aro-5); --aro-s: url(#aro-5s); --aro-g: url(#aro-5g); --aro-gs: url(#aro-5gs); }
   :is(.logro-medalla, .medalla-grande-dibujo) text {
     font: 26px "Basura Pixel", monospace;
     fill: var(--negro-profundo);
@@ -267,12 +265,10 @@
     height: 100%;
     overflow: visible;
     object-fit: contain;
-    --aro: drop-shadow(4px 0 0 var(--aro-color)) drop-shadow(-4px 0 0 var(--aro-color))
-      drop-shadow(0 4px 0 var(--aro-color)) drop-shadow(0 -4px 0 var(--aro-color));
-    filter: var(--aro) drop-shadow(8px 10px 0 #000);
+    filter: var(--aro-gs);
   }
   .medalla-grande:not(.hecho) .medalla-grande-dibujo :is(svg, img) {
-    filter: var(--aro);
+    filter: var(--aro-g);
   }
   .medalla-ampliada .medalla-grande-dibujo.latido {
     animation: medalla-latido .18s ease-out;

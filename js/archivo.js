@@ -122,7 +122,7 @@ function navegacionTocatas(tocatas, evento) {
 }
 
 function botonTocataAleatoria(orden, actual) {
-  const boton = nodo("button", "boton canal-azar", "Tocata aleatoria");
+  const boton = nodo("button", "boton boton-secundario canal-azar", "Tocata aleatoria")  // 12.10: mismo estilo claro que sus vecinos;
   boton.type = "button";
   boton.addEventListener("click", () => {
     const opciones = orden.filter(t => t !== actual);

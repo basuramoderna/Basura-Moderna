@@ -128,7 +128,7 @@ function montarEstante(obras) {
 }
 
 // Tipografías (11.3): una caja por fuente, con su nombre escrito en ella y el botón de descarga a la
-// izquierda. Lo que se escribe en la barra de arriba reemplaza los nombres. Cada fuente se carga
+// derecha (12.10). Lo que se escribe en la barra de arriba reemplaza los nombres. Cada fuente se carga
 // recién cuando la sección está por verse.
 function montarTipografias(tipos, buscarArtista) {
   const lista = document.getElementById("lista-tipografias");
@@ -152,17 +152,15 @@ function montarTipografias(tipos, buscarArtista) {
     muestras.push({ muestra, tipo, familia });
     const pie = nodo("p", "pie-tipografia");
     const autor = tipo.autor ? buscarArtista(tipo.autor) : null;
-    pie.append(tipo.nombre + " · por ");
+    pie.append([tipo.nombre, tipo.version].filter(Boolean).join(" ") + " · por ");
     pie.append(autor ? enlace(tipo.autor, fichaArtistaURL(autor.id)) : (tipo.autor || "Basura Moderna"));
-    pie.append(nodo("span", "licencia-tipo", "OFL 1.1"));
     if (tipo.faltan) {
       const obra = nodo("span", "en-obra-tipo", "EN OBRA");
       obra.title = "Todavía le faltan: " + [...tipo.faltan].join(" ");
       pie.append(obra);
     }
     cuerpo.append(muestra, pie);
-    if (tipo.nota) cuerpo.append(nodo("p", "nota-tipografia", tipo.nota));
-    item.append(bajar, cuerpo);
+    item.append(cuerpo, bajar);
     lista.append(item);
   });
   entrada?.addEventListener("input", () => {

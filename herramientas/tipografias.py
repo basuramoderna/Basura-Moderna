@@ -7,7 +7,7 @@ aceptar esa licencia. Por cada fuente (un .otf o .ttf dentro de assets/tipografi
 2. Crea la versión web .woff2 al lado (es la que carga la caja de muestra).
 3. Arma el .zip de descarga: la fuente, OFL.txt (su copyright más el texto de la licencia) y LEEME.txt.
    El .zip se reescribe solo si cambió lo que lleva adentro, así no ensucia el historial.
-4. Anota en el JSON «web», «descarga», «peso» (KB del .zip) y «faltan»: los caracteres obligatorios que no tiene
+4. Anota en el JSON «web», «descarga», «peso» (KB del .zip), «version» (de la ficha interna) y «faltan»: los caracteres obligatorios que no tiene
    (mayúsculas, minúsculas, Ñ, tildes, ¡¿, números y puntuación). Si falta algo, la caja dice «EN OBRA».
 """
 import io
@@ -58,8 +58,6 @@ def leeme(tipo, archivo, faltan):
         "Puedes usarla gratis en lo que quieras, también en trabajos que vendas, compartirla y modificarla.",
         "Lo único que no se puede es vender la fuente sola, y una versión modificada debe seguir bajo la OFL.",
     ]
-    if tipo.get("nota"):
-        lineas += ["", tipo["nota"]]
     if faltan:
         lineas += ["", "Fuente en obra: todavía le faltan estos caracteres: " + " ".join(faltan)]
     return "\n".join(lineas) + "\n"
@@ -122,6 +120,9 @@ def generar():
         tipo["web"] = web.relative_to(RAIZ).as_posix()
         tipo["descarga"] = descarga.relative_to(RAIZ).as_posix()
         tipo["faltan"] = "".join(faltan)
+        # «Version 001.000» o «Version 1.000» → «1.0», para «Nombre 1.0 · por …»
+        m = re.search(r"(\d+)\.(\d)", str(fuente["name"].getName(5, 3, 1, 0x409) or ""))
+        tipo["version"] = f"{int(m[1])}.{m[2]}" if m else ""
         tipo["peso"] = max(1, round(descarga.stat().st_size / 1024))
     if escribir_json("data/editorial.json", datos) or cambios:
         print(f"tipografías: {len(tipos)} listas para descargar")
