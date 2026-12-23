@@ -60,11 +60,32 @@ function iniciarEnVivo(vivo = {}) {
     // El reloj manda: si el tema cambió (terminó, o el navegador se quedó dormido), se carga el que toca.
     if (marco && i !== sonando) poner();
   };
+  // 13.3: si quien tiene los derechos bloquea el tema fuera de YouTube, el reproductor avisa un error;
+  // la señal no se salta (todos deben ir al mismo segundo): se tapa con un aviso hasta el tema siguiente.
+  const bloqueado = nodo("div", "en-vivo-bloqueado");
+  bloqueado.hidden = true;
+  pantalla.append(bloqueado);
+  addEventListener("message", e => {
+    if (!marco || e.source !== marco.contentWindow) return;
+    let datos;
+    try { datos = JSON.parse(e.data); } catch { return; }
+    if (datos.event !== "onError") return;
+    const { i, segundo, queda } = enElAire(temas, vivo.inicio);
+    marco.hidden = true;
+    bloqueado.hidden = false;
+    bloqueado.replaceChildren(
+      nodo("p", "meta", "Señal interrumpida"),
+      nodo("p", "", "«" + temas[i].titulo + "» no se puede pasar fuera de YouTube: lo bloquea quien tiene sus derechos. La señal sigue en " + minutos(queda) + "."),
+      externo("Escucharlo en YouTube", "https://www.youtube.com/watch?v=" + temas[i].id + "&t=" + Math.floor(segundo) + "s", "boton boton-secundario")
+    );
+  });
   const poner = () => {
     const { i, segundo } = enElAire(temas, vivo.inicio);
     sonando = i;
+    marco.hidden = false;
+    bloqueado.hidden = true;
     marco.src = "https://www.youtube-nocookie.com/embed/" + temas[i].id + "?autoplay=1&start=" + Math.floor(segundo) +
-      "&controls=0&disablekb=1&rel=0&playsinline=1";
+      "&controls=0&disablekb=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
   };
   sintonizar.addEventListener("click", () => {
     if (marco) {  // segunda vez: apagar
@@ -77,7 +98,9 @@ function iniciarEnVivo(vivo = {}) {
     marco = document.createElement("iframe");
     marco.title = "66.6 EN VIVO en YouTube";
     marco.allow = "autoplay; encrypted-media";
-    pantalla.append(marco);
+    // Sin «listening» YouTube no manda sus eventos (entre ellos, el error de video bloqueado)
+    marco.addEventListener("load", () => marco?.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
+    pantalla.prepend(marco);
     pantalla.hidden = false;
     sintonizar.textContent = "Apagar";
     poner();
