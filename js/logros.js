@@ -241,6 +241,27 @@
     diablo: "M18 4l18 24h28L82 4l4 32c7 9 9 19 6 30-6 18-23 30-42 30S14 84 8 66c-3-11-1-21 6-30Z",
     copia: "M6 30h54v64H6ZM40 6h54v64H66V30H40Z"
   };
+  // Aro del color del nivel y sombra (12.10): un solo filtro SVG por medalla en vez de cinco
+  // drop-shadow encadenados. Cada filtro engorda la silueta (feMorphology), la pinta y le pone sombra.
+  // Los colores son los de --borde y --nivel-1…5 en tokens.css (un filtro no puede leer variables CSS).
+  {
+    const ARO = ["#484843", "#35e05a", "#3a7bff", "#ff2b2b", "#ffd400", "#a944ff"];
+    const filtro = (id, color, r, dx, dy) => `<filter id="${id}" x="-15%" y="-15%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="${r}" result="borde"/>
+      <feFlood flood-color="${color}"/><feComposite in2="borde" operator="in" result="aro"/>
+      ${dx ? `<feOffset in="borde" dx="${dx}" dy="${dy}" result="hueco"/>
+      <feFlood flood-color="#000"/><feComposite in2="hueco" operator="in" result="sombra"/>
+      <feMerge><feMergeNode in="sombra"/><feMergeNode in="aro"/><feMergeNode in="SourceGraphic"/></feMerge>`
+        : `<feMerge><feMergeNode in="aro"/><feMergeNode in="SourceGraphic"/></feMerge>`}
+    </filter>`;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.style.position = "absolute";
+    svg.innerHTML = ARO.map((c, n) => filtro(`aro-${n}`, c, 2, 0) + filtro(`aro-${n}s`, c, 2, 3, 4) + filtro(`aro-${n}g`, c, 4, 0) + filtro(`aro-${n}gs`, c, 4, 8, 10)).join("");
+    document.body.append(svg);
+  }
   let numeroMedalla = 0;
   // Bloqueada: solo la silueta de la forma, sin color ni ícono.
   function medalla(logro, desbloqueado) {

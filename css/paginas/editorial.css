@@ -489,7 +489,7 @@
   }
   .caja-tipografia {
     display: grid;
-    grid-template-columns: 118px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 118px;
     background: linear-gradient(rgba(241, 240, 233, .95), rgba(241, 240, 233, .95)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
     color: var(--tinta-fotocopia);
     box-shadow: 5px 5px 0 var(--rojo);
@@ -504,7 +504,7 @@
     justify-content: center;
     gap: 6px;
     padding: 14px 8px;
-    border-right: 3px dashed rgba(21, 20, 19, .4);
+    border-left: 3px dashed rgba(21, 20, 19, .4);
     background: var(--tinta-fotocopia);
     color: var(--hueso);
     font: 700 var(--cuerpo-mini)/1.1 var(--mono);
@@ -564,7 +564,6 @@
     color: inherit;
     text-decoration-thickness: 2px;
   }
-  .licencia-tipo,
   .en-obra-tipo {
     padding: 2px 7px;
     border: 1px solid currentColor;
@@ -575,12 +574,6 @@
     background: var(--amarillo);
     cursor: help;
   }
-  .nota-tipografia {
-    max-width: 70ch;
-    margin: 0;
-    color: #3d3b36;
-    font: var(--cuerpo-chico)/1.5 var(--letra-texto);
-  }
   @media (max-width: 520px) {
     .caja-tipografia {
       grid-template-columns: minmax(0, 1fr);
@@ -589,7 +582,7 @@
       flex-direction: row;
       order: 2;
       border-top: 3px dashed rgba(21, 20, 19, .4);
-      border-right: 0;
+      border-left: 0;
     }
     .flecha-descarga {
       font-size: 1.4rem;

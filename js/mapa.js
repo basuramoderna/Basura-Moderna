@@ -64,6 +64,9 @@ function iconoDelLocal(local, direccion) {
 // descarga), se pide a cdnjs.
 function cargarLeaflet() {
   if (window.L) return Promise.resolve(window.L);
+  // 12.10: sin translate3d cada baldosa no es una capa aparte; con CPU lenta el scroll ya no se traba
+  // al pasar por el mapa (a cambio, el zoom salta en vez de animarse).
+  window.L_DISABLE_3D = true;
   const probar = src => new Promise((listo, falla) => {
     const script = document.createElement("script");
     script.src = src;

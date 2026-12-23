@@ -1008,9 +1008,6 @@ content:
             type: file
             options:
               media: tipografias
-          - name: nota
-            label: Nota corta (opcional)
-            type: text
 
   # ------------------------------------------------------------------------
   # 6. AJUSTES: lo que se ve en todas las páginas

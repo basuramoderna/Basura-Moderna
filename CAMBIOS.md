@@ -7,6 +7,11 @@ Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la e
 - **Fotos de Pablo «Ojo Disperso» Bañados** en cinco tocatas más: Flores + Fother Muckers (8, sin backstage), Festival Rizoma (11), Vente Conmigo (11), Viscerap (8) y Aniversario Basura Moderna (13).
 - **Cabecera:** «Colectivo artístico Basura Moderna», junto a BM//OS, ahora es un enlace al inicio.
 - **DJ Toloza y las notas:** nuevo campo `notaRadio` en la tocata. «seguida» = notas que se responden, la radio las lee todas en orden (Playa gótica, No Somos Indies, Briceño, Antifonda, Tocata a beneficio, Aniversario); «no» = no la cuenta (Festival La Colorina). Editable en el panel.
+- **Tipografías:** nueva «Arwen Escripta» de Vicente «Vroppet» Bravo (en obra). Texto de entrada más corto, sin descripciones bajo cada fuente, botón de descarga a la derecha y pie «Nombre 1.0 · por …» (la versión sale de la ficha interna de la fuente; se quitó «OFL 1.1»).
+- **Notas de archivo** en negrita y negro sobre un papel más claro, para que se lean mejor.
+- **Tocata aleatoria** con el mismo estilo claro que «anterior» y «siguiente».
+- **Rendimiento:** las medallas usan un solo filtro SVG por medalla (aro + sombra) en vez de cinco sombras encadenadas; el mapa de Tocatas carga sin capas 3D por baldosa (con CPU lenta el archivo pasa de ~12 a ~4 cuadros largos al hacer scroll); la estática del banner de la radio se dibuja a media resolución (~14 → ~5).
+- **CSS:** 40 líneas de la ficha vieja que ya no se usaban.
 - **Rata del inicio:** al hacer clic cambia solo entre colores de la paleta elegida en BM//OS (Noctan rojos, grises, blanco y ácido; Frutiger celestes, verdes y cian; Consola grises; Ventanas grises y azules/verdes apagados; Calico pasteles; Reactor verdes y amarillos).
 
 ### Versión 12.9
