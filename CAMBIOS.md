@@ -2,6 +2,10 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.3
+
+- **66.6 EN VIVO, temas bloqueados:** si quien tiene los derechos bloquea un tema fuera de YouTube (por ejemplo, contenido de LatinAutor - UMPG), el reproductor ya no muestra el error de YouTube: sale «Señal interrumpida», cuánto falta para el tema siguiente y un botón para escucharlo en YouTube en el segundo justo. La señal no se salta, para que todos sigan en el mismo punto.
+
 ### Versión 13.2
 
 - **66.6 EN VIVO al aire:** la lista de YouTube «66.6 EN VIVO» suena en bucle para todos al mismo tiempo. Cada navegador calcula con el reloj qué tema toca y en qué segundo, desde «inicio» (data/radio.json → enVivo). Letrero ON AIR encendido, tema y tiempo, el que viene, y «Sintonizar» abre el reproductor de YouTube a la vista en el segundo justo; al terminar un tema carga el siguiente. YouTube no se carga hasta sintonizar.

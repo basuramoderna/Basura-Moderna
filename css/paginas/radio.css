@@ -951,6 +951,28 @@
     width: min(100%, 760px);
     justify-self: center;
   }
+  .en-vivo-bloqueado {
+    display: grid;
+    align-content: center;
+    gap: 12px;
+    aspect-ratio: 16 / 9;
+    min-height: 200px;
+    padding: 24px;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, .05) 3px 4px), #1b1b1b;
+    color: #d8d4cc;
+  }
+  .en-vivo-pantalla iframe[hidden],
+  .en-vivo-bloqueado[hidden] {
+    display: none;
+  }
+  .en-vivo-bloqueado .meta {
+    margin: 0;
+    color: var(--rojo-luz);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
+  }
+  .en-vivo-bloqueado .boton {
+    justify-self: start;
+  }
   .en-vivo-pantalla iframe {
     display: block;
     width: 100%;
