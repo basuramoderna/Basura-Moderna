@@ -803,9 +803,9 @@
   }, 1200);
 
   // LA RATA ES UN REPTIL: la rata del inicio cambia de color con cada clic.
-  // 9.2: recorre 30 colores a saturación máxima. El relleno del dibujo es rojo puro y el resto es
-  // gris, así que un feColorMatrix cambia solo el rojo por el color nuevo (negros y blancos quedan igual).
-  // Cada clic salta 132° en el círculo cromático: nunca pasa de un verde a otro verde parecido.
+  // El relleno del dibujo es rojo puro y el resto es gris, así que un feColorMatrix cambia solo
+  // el rojo por el color nuevo (negros y blancos quedan igual).
+  // 12.10: solo colores de la paleta elegida en BM//OS, ordenados para que dos seguidos no se parezcan.
   const rata = document.querySelector(".raton-portada > img:first-child");
   if (rata) {
     const SVG = "http://www.w3.org/2000/svg";
@@ -817,18 +817,25 @@
     lienzo.innerHTML = '<filter id="tinte-rata" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>';
     document.body.append(lienzo);
     const matriz = lienzo.querySelector("feColorMatrix");
-    // Tono h (0–359) a RGB con saturación 100 % y luz 50 %: colores puros.
-    const puro = h => [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return .5 - .5 * Math.max(-1, Math.min(k - 3, 9 - k, 1)); });
-    const COLORES_RATA = Array.from({ length: 30 }, (_, i) => puro((i * 132) % 360));  // 11 pasos de 12°: recorre los 30 sin repetir
+    const COLORES_RATA = {
+      basura: ["#b3b3b3", "#8b0000", "#ffffff", "#ff6f61", "#4a4a4a", "#c6ff1a", "#c4001a", "#7a7a7a", "#ff372f"],
+      aero: ["#7fd3ff", "#3cb043", "#00e5ff", "#8ee000", "#36b4ff", "#5fd35f", "#00c2c7", "#b8f0ff"],
+      mate: ["#ffffff", "#444444", "#cccccc", "#111111", "#999999", "#666666", "#eeeeee", "#222222"],
+      w2k: ["#3a6ea5", "#a0a0a0", "#5f8f7a", "#c0c0c0", "#6d8fb3", "#808080", "#7a9e87", "#5a6e8c"],
+      calico: ["#ffb6c1", "#a8d8ff", "#fdfd96", "#ff8fb8", "#b5ead7", "#c3b1e1", "#8ecae6", "#f7a8d8"],
+      acido: ["#39ff14", "#ffd600", "#00c853", "#fff176", "#7cfc00", "#ffeb3b", "#b2ff59", "#ccff00"]
+    };
+    const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
     let vuelta = 0;
     rata.classList.add("rata-tocable");
     rata.addEventListener("click", () => {
-      vuelta = (vuelta + 1) % COLORES_RATA.length;
-      const [r, g, b] = COLORES_RATA[vuelta];
+      const lista = COLORES_RATA[document.documentElement.dataset.paleta] || COLORES_RATA.basura;
+      vuelta++;
+      const [r, g, b] = rgb(lista[vuelta % lista.length]);
       // Salida = gris de entrada (canal G) + (R − G) × color: el rojo puro pasa a ser el color, los grises no cambian.
       matriz.setAttribute("values", `${r} ${1 - r} 0 0 0  ${g} ${1 - g} 0 0 0  ${b} ${1 - b} 0 0 0  0 0 0 1 0`);
-      rata.parentElement.style.filter = vuelta ? "url(#tinte-rata)" : "";  // en el contenedor: la imagen ya anima su propio filtro
-      sonar([300 + vuelta * 12, 500 + vuelta * 12], "triangle", .05);
+      rata.parentElement.style.filter = "url(#tinte-rata)";  // en el contenedor: la imagen ya anima su propio filtro
+      sonar([300 + (vuelta % 30) * 12, 500 + (vuelta % 30) * 12], "triangle", .05);
       estado.colores = (estado.colores || 0) + 1;
       guardar();
       if (estado.colores >= 20) desbloquear("bipolaridad");

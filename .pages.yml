@@ -187,8 +187,14 @@ content:
             type: text
           - name: nota
             label: Nota de archivo (opcional)
-            description: Comentarios personales del colectivo sobre la fecha. Si queda vacía, la ficha dice «Aún no hay notas sobre esta fecha».
+            description: Comentarios personales del colectivo sobre la fecha. Varias notas se separan con «;» y cada una puede empezar con «Nombre:». Si queda vacía, la ficha dice «Aún no hay notas sobre esta fecha».
             type: text
+          - name: notaRadio
+            label: Cómo la cuenta DJ Toloza en la radio (opcional)
+            description: Vacío = lee una nota al azar. «seguida» = las notas se responden entre sí y las lee todas en orden. «no» = la radio no la cuenta.
+            type: select
+            options:
+              values: ["seguida", "no"]
           - name: organiza
             label: Quién organiza (opcional)
             description: Una casilla por organización. Si lo dejas vacío, la ficha dice «Basura Moderna».

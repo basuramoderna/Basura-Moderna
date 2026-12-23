@@ -39,7 +39,8 @@
     const izquierda = nodo("div", "barra-sistema-marca");
     const icono = nodo("img", "barra-sistema-icono");
     Object.assign(icono, { src: "assets/marcas/icono-rajon.png", alt: "", width: 18, height: 18 });
-    const nombre = nodo("span", "barra-sistema-nombre");
+    const nombre = nodo("a", "barra-sistema-nombre");
+    nombre.href = "./";  // 12.10: vuelve al inicio
     nombre.append(nodo("span", "barra-sistema-colectivo", "Colectivo artístico "), nodo("strong", "", "Basura Moderna"));
     const os = nodo("button", "barra-sistema-os", "BM//OS");
     os.type = "button";
