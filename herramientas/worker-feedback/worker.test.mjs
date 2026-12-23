@@ -76,7 +76,7 @@ test("el pedido toma precio y aforo del sitio, no del navegador", () => {
   assert.equal(pedido.codigo, "BMT001");
   assert.ok(pedir({ tocata: "vieja" }).error);
   assert.ok(pedir({ tocata: "fuera" }).error);
-  assert.ok(pedir({ cantidad: 7 }).error);
+  assert.ok(pedir({ cantidad: 11 }).error);
   assert.ok(pedir({ cantidad: 1.5 }).error);
   assert.ok(pedir({ tipo: 9 }).error);
   assert.ok(pedir({ correo: "x" }).error);

@@ -133,7 +133,7 @@ const SITIO = "https://basuramoderna.cl";
 // Lo que se aparta mientras la persona paga; Flow cierra el pago en el mismo plazo (timeout).
 // shortcut: si Flow igual confirmara un pago pasado el plazo, se acepta y puede pasarse del aforo por esas pocas entradas.
 const RESERVA_MIN = 20;
-const MAX_ENTRADAS = 6;
+const MAX_ENTRADAS = 10;
 const AFORO = 150;                 // si data/sitio.json no trae aforoPorTocata
 const REMITENTE_ENTRADAS = "Entradas Basura Moderna <entradas@basuramoderna.cl>";
 const json = (datos, estado, origen) => new Response(JSON.stringify(datos), { status: estado, headers: { ...cors(origen), "Content-Type": "application/json" } });

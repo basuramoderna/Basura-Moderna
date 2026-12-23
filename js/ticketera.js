@@ -117,13 +117,13 @@ function formularioDeCompra(evento, resultado) {
     tipo.add(opcion);
   }
   tipo.selectedIndex = [...tipo.options].findIndex(o => !o.disabled);
-  const cantidad = Object.assign(document.createElement("input"), { type: "number", name: "cantidad", min: 1, max: 6, value: 1, inputMode: "numeric" });
+  const cantidad = Object.assign(document.createElement("input"), { type: "number", name: "cantidad", min: 1, max: 10, value: 1, inputMode: "numeric" });
   const nombre = Object.assign(document.createElement("input"), { type: "text", name: "nombre", maxLength: 40, autocomplete: "name" });
   const correo = Object.assign(document.createElement("input"), { type: "email", name: "correo", maxLength: 80, autocomplete: "email", placeholder: "tu@correo.cl" });
   const total = nodo("p", "total-compra");
   const actualizar = () => {
     const tramo = evento.tramos?.[tipo.value];
-    const n = Math.min(6, Math.max(1, parseInt(cantidad.value, 10) || 1));
+    const n = Math.min(10, Math.max(1, parseInt(cantidad.value, 10) || 1));
     total.replaceChildren(nodo("span", "", "Total"), nodo("b", "", tramo ? pesos(tramo.precio * n) : "—"));
   };
   tipo.addEventListener("change", actualizar);
