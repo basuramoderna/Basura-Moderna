@@ -851,5 +851,41 @@
     ],
     "secretoHuevo": "",
     "secretoSinSenal": "...No hay un hombre aquí."
+  },
+  "enVivo": {
+    "lista": "PLQeGxsTShDws",
+    "inicio": "2026-12-23T00:00:00-03:00",
+    "temas": [
+      {
+        "id": "LD2cY-UMZ4Q",
+        "titulo": "LUSTSICKPUPPY A2B2 NIGHT OF FIRE",
+        "segundos": 867
+      },
+      {
+        "id": "EuDZuVYoQlc",
+        "titulo": "GLOBAL FANDEMIC [MACHINE GIRL SET @ A2B2 NIGHT OF FIRE]",
+        "segundos": 996
+      },
+      {
+        "id": "PUZn1I6llJs",
+        "titulo": "King Gizzard & The Lizard Wizard - The River",
+        "segundos": 611
+      },
+      {
+        "id": "GiaD7WSdb4M",
+        "titulo": "meow mix",
+        "segundos": 295
+      },
+      {
+        "id": "csnlNLRf-ps",
+        "titulo": "zobi",
+        "segundos": 82
+      },
+      {
+        "id": "um0ETkJABmI",
+        "titulo": "Dancing Cats - Go Kitty Go! - YouTube.flv",
+        "segundos": 79
+      }
+    ]
   }
 }

@@ -516,6 +516,18 @@ content:
     operations:
       delete: false
     fields:
+      - name: enVivo
+        label: 66.6 EN VIVO
+        type: object
+        fields:
+          - name: lista
+            label: Lista de YouTube
+            description: Lo que va después de «list=» en la dirección de la lista (por ejemplo PLQeGxsTShDws). Los temas y sus duraciones se leen solos al guardar; la lista tiene que ser pública o no listada.
+            type: string
+          - name: inicio
+            label: Desde cuándo suena
+            description: El primer tema empezó a sonar en este momento; desde ahí la lista da vueltas sola. Cambiarlo corre lo que suena para todos.
+            type: string
       - name: programas
         label: Frecuencia modulada (el reproductor)
         description: El primer programa de la lista es el que suena al entrar. Con dos o más aparece un selector.

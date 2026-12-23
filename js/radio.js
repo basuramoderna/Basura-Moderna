@@ -7,29 +7,87 @@ function minutos(segundos) {
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 
-// 66.6 EN VIVO (11.5): la radio de Warén FM las 24 horas. Por ahora es solo el aviso, clausurado.
-// La idea para cuando esté la programación: una lista de videos de YouTube con su duración y una hora
-// de partida; cada navegador calcula qué tema toca y en qué segundo, así todos oyen lo mismo a la vez.
-// YouTube exige que su reproductor se vea (200 × 200 px como mínimo), así que irá a la vista.
-function iniciarEnVivo() {
+// 66.6 EN VIVO (13.2): la lista de YouTube de data/radio.json («enVivo», la llena herramientas/en_vivo.py)
+// suena en bucle desde «inicio». Cada navegador calcula con el reloj qué tema toca y en qué segundo,
+// así todos oyen lo mismo a la vez, sin servidor. YouTube no se carga hasta «Sintonizar» y su
+// reproductor queda a la vista (lo exige: 200 × 200 px como mínimo). Sin temas, sigue clausurado.
+function enElAire(temas, inicio, ahora = Date.now()) {
+  const total = temas.reduce((s, t) => s + t.segundos, 0);
+  let segundo = (((ahora - Date.parse(inicio)) / 1000) % total + total) % total;
+  for (let i = 0; i < temas.length; i++) {
+    if (segundo < temas[i].segundos) return { i, segundo, queda: temas[i].segundos - segundo };
+    segundo -= temas[i].segundos;
+  }
+  return { i: 0, segundo: 0, queda: temas[0].segundos };
+}
+
+function iniciarEnVivo(vivo = {}) {
   const caja = document.getElementById("en-vivo-radio");
   if (!caja) return;
+  const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0);
   const letrero = nodo("div", "en-vivo-letrero");
   letrero.setAttribute("aria-hidden", "true");
   letrero.append(nodo("span", "en-vivo-aire", "ON AIR"), nodo("span", "en-vivo-dial", "66.6"));
   const texto = nodo("div", "en-vivo-texto");
-  texto.append(
-    nodo("p", "meta", "Señal continua · 24/7"),
-    nodo("h3", "", "Warén FM al aire, todo el día"),
-    nodo("p", "", "La misma selección sonando para todos al mismo tiempo, de día y de noche. Y cada tanto, en directo desde las tocatas.")
-  );
-  caja.append(letrero, texto);
-  aBinario(texto);  // 12.2: el texto en 0 y 1, como todo lo que está «Próximamente»
-  clausurar(caja);
+  if (!temas.length || !Date.parse(vivo.inicio)) {
+    texto.append(
+      nodo("p", "meta", "Señal continua · 24/7"),
+      nodo("h3", "", "Warén FM al aire, todo el día"),
+      nodo("p", "", "La misma selección sonando para todos al mismo tiempo, de día y de noche. Y cada tanto, en directo desde las tocatas.")
+    );
+    caja.append(letrero, texto);
+    aBinario(texto);
+    clausurar(caja);
+    return;
+  }
+  caja.classList.add("al-aire");
+  const ahora = nodo("h3");
+  const reloj = nodo("p", "en-vivo-reloj");
+  const siguiente = nodo("p", "en-vivo-siguiente");
+  const sintonizar = nodo("button", "boton rojo", "Sintonizar");
+  sintonizar.type = "button";
+  const pantalla = nodo("div", "en-vivo-pantalla");
+  pantalla.hidden = true;
+  texto.append(nodo("p", "meta", "Al aire · señal continua"), ahora, reloj, siguiente, sintonizar);
+  caja.append(letrero, texto, pantalla);
+
+  let marco = null, sonando = -1;
+  const pintar = () => {
+    const { i, segundo, queda } = enElAire(temas, vivo.inicio);
+    ahora.textContent = temas[i].titulo;
+    reloj.textContent = minutos(segundo) + " / " + minutos(temas[i].segundos);
+    siguiente.textContent = "Después: " + temas[(i + 1) % temas.length].titulo + " (en " + minutos(queda) + ")";
+    // El reloj manda: si el tema cambió (terminó, o el navegador se quedó dormido), se carga el que toca.
+    if (marco && i !== sonando) poner();
+  };
+  const poner = () => {
+    const { i, segundo } = enElAire(temas, vivo.inicio);
+    sonando = i;
+    marco.src = "https://www.youtube-nocookie.com/embed/" + temas[i].id + "?autoplay=1&start=" + Math.floor(segundo) +
+      "&controls=0&disablekb=1&rel=0&playsinline=1";
+  };
+  sintonizar.addEventListener("click", () => {
+    if (marco) {  // segunda vez: apagar
+      marco.remove();
+      marco = null;
+      pantalla.hidden = true;
+      sintonizar.textContent = "Sintonizar";
+      return;
+    }
+    marco = document.createElement("iframe");
+    marco.title = "66.6 EN VIVO en YouTube";
+    marco.allow = "autoplay; encrypted-media";
+    pantalla.append(marco);
+    pantalla.hidden = false;
+    sintonizar.textContent = "Apagar";
+    poner();
+  });
+  pintar();
+  setInterval(pintar, 1000);
 }
 
 function iniciarRadio(radio, tocatas, datosRadio = {}) {
-  iniciarEnVivo();
+  iniciarEnVivo(radio?.enVivo);
   // Frecuencia modulada (11.5, más compacta): la pantalla con el medidor y un reproductor como los de la
   // rotación semanal, sin el CD. A la derecha quedan las transmisiones oficiales.
   const equipo = document.getElementById("radio-equipo");

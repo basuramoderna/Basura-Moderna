@@ -13,12 +13,14 @@ Pasos:
   compartir    fichas con dirección propia (tocatas/BMT001/…, artistas/BMA001/…) compartir.py
   calendario   cartelera.ics para suscribirse                               calendario.py
   tipografias  versión web, licencia OFL y .zip de cada tipografía de Laucha  tipografias.py
+  en_vivo      temas y duraciones de la lista de 66.6 EN VIVO (con internet)  en_vivo.py
 """
 import sys
 
 import calendario
 import codigos
 import compartir
+import en_vivo
 import imagenes
 import paginas
 import tipografias
@@ -32,6 +34,7 @@ def main():
     compartir.generar()
     calendario.generar()
     tipografias.generar()
+    en_vivo.generar(con_red)
 
 
 if __name__ == "__main__":
