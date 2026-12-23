@@ -133,6 +133,10 @@ content:
               - name: agotado
                 label: Agotada
                 type: boolean
+          - name: cupo
+            label: Total de entradas (opcional)
+            description: Cuántas entradas se venden en total por la Ticketera. Vacío = 150 (el número por defecto de data/sitio.json, «entradasPorTocata»).
+            type: number
           # -- El afiche --
           - name: afiche
             label: Afiche
