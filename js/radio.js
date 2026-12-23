@@ -73,6 +73,7 @@ function iniciarEnVivo(vivo = {}) {
     const { i, segundo, queda } = enElAire(temas, vivo.inicio);
     marco.hidden = true;
     bloqueado.hidden = false;
+    window.sonidoEfecto?.("error");
     bloqueado.replaceChildren(
       nodo("p", "meta", "Señal interrumpida"),
       nodo("p", "", "«" + temas[i].titulo + "» no se puede pasar fuera de YouTube: lo bloquea quien tiene sus derechos. La señal sigue en " + minutos(queda) + "."),
@@ -93,6 +94,7 @@ function iniciarEnVivo(vivo = {}) {
       marco = null;
       pantalla.hidden = true;
       sintonizar.textContent = "Sintonizar";
+      window.sonidoEfecto?.("cintaFrena");
       return;
     }
     marco = document.createElement("iframe");
@@ -103,6 +105,7 @@ function iniciarEnVivo(vivo = {}) {
     pantalla.prepend(marco);
     pantalla.hidden = false;
     sintonizar.textContent = "Apagar";
+    window.sonidoEfecto?.("conexion");
     poner();
   });
   pintar();
