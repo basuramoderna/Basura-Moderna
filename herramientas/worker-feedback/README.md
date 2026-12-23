@@ -24,3 +24,26 @@ Los correos llegan a contacto@basuramoderna.cl desde `feedback@basuramoderna.cl`
 su correo, «Responder» le contesta directo.
 
 Prueba local de la parte que revisa el formulario: `node --test herramientas/worker-feedback/worker.test.mjs`.
+
+## Venta de entradas (13.0)
+
+El mismo Worker cobra las entradas con Flow. Se configura una vez:
+
+1. **Código:** volver a pegar `worker.js` completo en *Edit code* y *Deploy* (cada vez que cambie).
+2. **Base de ventas:** Storage & databases → D1 → *Create* `bm-entradas`. En el Worker → Settings →
+   Bindings → *Add* → D1 database, variable `VENTAS`. La tabla se crea sola con el primer pedido.
+3. **Secretos** (Settings → Variables and Secrets, tipo Secret):
+   - `FLOW_API_KEY`, `FLOW_SECRET_KEY`: flow.cl → Mis datos → Integraciones.
+   - `BM1_PRIVADA`: abrir `herramientas/llave-entradas.html` en el navegador, *Crear la llave* y pegar
+     la privada aquí. La pública va en `js/portero.js` (`LLAVES.BM1`). Se crea una sola vez.
+   - `CLAVE_PRUEBA` (opcional): cualquier palabra; con ella, `ticketera?prueba=<palabra>` puede comprar
+     la tocata simulada para probar con plata real.
+4. **Borrado automático:** Settings → Triggers → *Cron Triggers* → `0 9 * * *` (una vez al día). Borra
+   nombre y correo de los pedidos 30 días después de cada tocata, como promete /privacidad.
+5. En `data/sitio.json`, `"ventas"` es la dirección del Worker (sin ruta). Una tocata se vende aquí solo
+   si tiene `ventaPropia: true` y precios (`tramos`); aforo por defecto 150 (`aforoPorTocata`).
+
+Flujo: Ticketera → `/compra` (aparta en D1 y crea el pago en Flow) → la persona paga en Flow →
+Flow avisa a `/flow/confirmacion` (se marca pagado, se numeran las entradas y sale el correo desde
+entradas@ con el enlace) y la devuelve por `/flow/retorno` a `ticketera?entradas=<pedido>`, que
+muestra las entradas con su QR firmado. Pruebas: `node --test herramientas/worker-feedback/worker.test.mjs`.

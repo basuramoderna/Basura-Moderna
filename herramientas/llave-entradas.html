@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Llave de las entradas (BM1)</title>
+<meta name="robots" content="noindex">
+<style>
+  body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; font: 16px/1.5 system-ui, sans-serif; }
+  textarea { width: 100%; height: 6rem; font: 13px monospace; }
+  button { font: inherit; padding: .5rem 1rem; }
+  .privada { background: #fee; padding: .5rem 1rem; border: 2px solid #c00; }
+  .publica { background: #efe; padding: .5rem 1rem; border: 2px solid #080; }
+</style>
+<h1>Llave de las entradas (BM1)</h1>
+<p>Esta página crea la llave que firma las entradas, aquí mismo en tu navegador: no se manda a ningún lado.
+Hazlo <b>una sola vez</b>. Si la vuelves a crear, las entradas ya vendidas dejan de servir en la puerta.</p>
+<button id="crear" type="button">Crear la llave</button>
+<div id="resultado" hidden>
+  <div class="privada">
+    <h2>1. Privada → solo a Cloudflare</h2>
+    <p>Worker <code>bm-feedback</code> → Settings → Variables and Secrets → Add → nombre <code>BM1_PRIVADA</code>,
+    marca <b>Secret</b> y pega esto. No la mandes por chat ni correo, no la guardes en el repo.</p>
+    <textarea id="privada" readonly></textarea>
+    <button type="button" data-copiar="privada">Copiar privada</button>
+  </div>
+  <div class="publica">
+    <h2>2. Pública → mándala al chat</h2>
+    <p>Va en el lector de la puerta. Es pública a propósito: solo sirve para comprobar, no para firmar.</p>
+    <textarea id="publica" readonly></textarea>
+    <button type="button" data-copiar="publica">Copiar pública</button>
+  </div>
+  <p>Cuando hayas pegado las dos, cierra esta pestaña.</p>
+</div>
+<script>
+document.getElementById("crear").addEventListener("click", async () => {
+  try {
+    const par = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+    const privada = await crypto.subtle.exportKey("jwk", par.privateKey);
+    document.getElementById("privada").value = JSON.stringify({ kty: privada.kty, crv: privada.crv, x: privada.x, d: privada.d });
+    document.getElementById("publica").value = privada.x;
+    document.getElementById("resultado").hidden = false;
+    document.getElementById("crear").disabled = true;
+  } catch {
+    alert("Este navegador no sabe crear llaves Ed25519. Prueba con Chrome, Edge, Firefox o Safari actualizados.");
+  }
+});
+document.addEventListener("click", e => {
+  const id = e.target.dataset?.copiar;
+  if (id) navigator.clipboard.writeText(document.getElementById(id).value).then(() => (e.target.textContent = "Copiada ✓"));
+});
+</script>
+</html>

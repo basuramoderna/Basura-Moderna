@@ -9,6 +9,12 @@
 //   DESTINO         a quién llega (por defecto contacto@basuramoderna.cl)
 //   REMITENTE       desde dónde sale (por defecto «Feedback BM <feedback@basuramoderna.cl>»)
 //   REGISTROS       (enlace a un bucket de R2) dónde quedan los .zip de /registro
+//   Venta de entradas (13.0, ver la sección «Venta» más abajo):
+//   FLOW_API_KEY, FLOW_SECRET_KEY  (secretos) claves de la cuenta de Flow
+//   FLOW_API        opcional: https://sandbox.flow.cl/api para probar; por defecto la de verdad
+//   BM1_PRIVADA     (secreto) llave privada de las entradas, el JSON que da herramientas/llave-entradas.html
+//   VENTAS          (enlace a una base D1) pedidos y aforo
+//   CLAVE_PRUEBA    (secreto, opcional) permite comprar la tocata simulada con ?prueba=<clave> en la Ticketera
 //
 // shortcut: no limita cuántos envíos hace una misma IP; si llega spam, sumar una regla de
 // «Rate limiting» de Cloudflare para esta ruta (o Turnstile en el formulario).
@@ -22,7 +28,8 @@ const IMAGENES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
 
 const cors = origen => ({
   "Access-Control-Allow-Origin": ORIGENES.includes(origen) ? origen : ORIGENES[0],
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
   "Vary": "Origin"
 });
 const respuesta = (texto, estado, origen) => new Response(texto, { status: estado, headers: cors(origen) });
@@ -115,13 +122,217 @@ async function avisar(correo, env) {
   });
 }
 
+// ==========================================================================
+// Venta de entradas (13.0)
+// /compra (desde la Ticketera) aparta las entradas en D1 y crea el pago en Flow; Flow avisa a
+// /flow/confirmacion (servidor a servidor) y devuelve a la persona a /flow/retorno; /entradas
+// entrega los códigos firmados de un pedido pagado a quien tenga su enlace (orden + acceso).
+// Precios, aforo y fecha se leen del sitio publicado, nunca de lo que manda el navegador.
+// ==========================================================================
+const SITIO = "https://basuramoderna.cl";
+// Lo que se aparta mientras la persona paga; Flow cierra el pago en el mismo plazo (timeout).
+// shortcut: si Flow igual confirmara un pago pasado el plazo, se acepta y puede pasarse del aforo por esas pocas entradas.
+const RESERVA_MIN = 20;
+const MAX_ENTRADAS = 6;
+const AFORO = 150;                 // si data/sitio.json no trae aforoPorTocata
+const REMITENTE_ENTRADAS = "Entradas Basura Moderna <entradas@basuramoderna.cl>";
+const json = (datos, estado, origen) => new Response(JSON.stringify(datos), { status: estado, headers: { ...cors(origen), "Content-Type": "application/json" } });
+const hex = buffer => [...new Uint8Array(buffer)].map(b => b.toString(16).padStart(2, "0")).join("");
+const base64url = buffer => base64(buffer).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const azar = n => base64url(crypto.getRandomValues(new Uint8Array(n)));
+
+// Firma de Flow: los parámetros ordenados por nombre, «nombre+valor» pegados, HMAC-SHA256 en hex.
+export async function firmaFlow(parametros, secreto) {
+  const texto = Object.keys(parametros).sort().map(k => k + parametros[k]).join("");
+  const llave = await crypto.subtle.importKey("raw", new TextEncoder().encode(secreto), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", llave, new TextEncoder().encode(texto)));
+}
+async function flow(env, ruta, parametros, metodo = "POST") {
+  const p = { apiKey: env.FLOW_API_KEY, ...parametros };
+  p.s = await firmaFlow(p, env.FLOW_SECRET_KEY);
+  const cuerpo = new URLSearchParams(p).toString();
+  const base = env.FLOW_API || "https://www.flow.cl/api";
+  const r = metodo === "GET" ? await fetch(`${base}/${ruta}?${cuerpo}`)
+    : await fetch(`${base}/${ruta}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: cuerpo });
+  const datos = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error("Flow " + ruta + ": " + (datos.message || r.status));
+  return datos;
+}
+
+// El código del QR: «BM1.BMT069.0007.2.<firma>» (igual que la muestra de js/ticketera.js).
+export async function firmarEntrada(privadaJson, codigo, serie, tipo) {
+  const texto = `BM1.${codigo}.${String(serie).padStart(4, "0")}.${tipo}`;
+  const llave = await crypto.subtle.importKey("jwk", JSON.parse(privadaJson), { name: "Ed25519" }, false, ["sign"]);
+  return texto + "." + base64url(await crypto.subtle.sign("Ed25519", llave, new TextEncoder().encode(texto)));
+}
+
+const ESQUEMA = `CREATE TABLE IF NOT EXISTS pedidos (
+  orden TEXT PRIMARY KEY, acceso TEXT NOT NULL, tocata TEXT NOT NULL, titulo TEXT, codigo TEXT NOT NULL, fecha TEXT NOT NULL,
+  tipo INTEGER NOT NULL, cantidad INTEGER NOT NULL, monto INTEGER NOT NULL, nombre TEXT, correo TEXT,
+  estado TEXT NOT NULL DEFAULT 'pendiente', token TEXT, serie INTEGER, enviado INTEGER NOT NULL DEFAULT 0, creado INTEGER NOT NULL)`;
+let esquemaListo = false;
+async function base(env) {
+  if (!env.VENTAS) throw new Error("Falta la base de ventas (VENTAS)");
+  if (!esquemaListo) { await env.VENTAS.prepare(ESQUEMA).run(); esquemaListo = true; }
+  return env.VENTAS;
+}
+// Entradas que ocupan aforo: pagadas, o apartadas hace menos de RESERVA_MIN.
+const OCUPADAS = `(SELECT COALESCE(SUM(cantidad), 0) FROM pedidos WHERE tocata = ?1 AND (estado = 'pagado' OR (estado = 'pendiente' AND creado > ?2))`;
+
+// Revisa el pedido contra los datos publicados. Devuelve { error } o { pedido }.
+// Solo se vende lo marcado «ventaPropia»; la tocata simulada, solo con la clave de prueba (CLAVE_PRUEBA).
+export function armarPedido(entrada, tocatas, sitio, codigos, hoy, clavePrueba) {
+  const evento = tocatas.find(t => t.id === entrada.tocata);
+  if (!evento) return { error: "Esa tocata no existe." };
+  const prueba = evento.simulada && clavePrueba && entrada.prueba === clavePrueba;
+  if (!evento.ventaPropia && !prueba) return { error: "Esta tocata no tiene venta propia." };
+  if (evento.fecha < hoy) return { error: "Esa tocata ya pasó." };
+  if (evento.entrada || evento.ventaEntradas) return { error: "Las entradas de esta tocata se venden en otra boletería." };
+  const tipo = Number(entrada.tipo);
+  const tramo = evento.tramos?.[tipo];
+  if (!Number.isInteger(tipo) || !tramo || !(tramo.precio > 0)) return { error: "Ese tipo de entrada no existe." };
+  if (tramo.agotado) return { error: "Ese tipo de entrada está agotado." };
+  const cantidad = Number(entrada.cantidad);
+  if (!Number.isInteger(cantidad) || cantidad < 1 || cantidad > MAX_ENTRADAS) return { error: `Entre 1 y ${MAX_ENTRADAS} entradas.` };
+  const nombre = corto(entrada.nombre, 40);
+  const correo = corto(entrada.correo, 80);
+  if (!nombre) return { error: "Falta el nombre." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return { error: "Revisa el correo." };
+  return {
+    pedido: {
+      tocata: evento.id, titulo: evento.titulo, fecha: evento.fecha, tipo, cantidad, nombre, correo,
+      monto: tramo.precio * cantidad, tramo: tramo.nombre, codigo: codigos?.tocatas?.[evento.id]?.codigo || "BMT000",
+      aforo: Number(evento.aforo) > 0 ? Number(evento.aforo) : Number(sitio.aforoPorTocata) > 0 ? Number(sitio.aforoPorTocata) : AFORO,
+      tope: Number(tramo.cantidad) > 0 ? Number(tramo.cantidad) : null
+    }
+  };
+}
+
+// Aparta las entradas en una sola sentencia, así dos compras a la vez no pasan el aforo. true si cupo.
+export async function apartar(db, p, orden, acceso, ahora) {
+  const desde = ahora - RESERVA_MIN * 60000;
+  const r = await db.prepare(`INSERT INTO pedidos (orden, acceso, tocata, titulo, codigo, fecha, tipo, cantidad, monto, nombre, correo, creado)
+    SELECT ?3, ?4, ?1, ?15, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12
+    WHERE ${OCUPADAS}) + ?8 <= ?13
+      AND (?14 IS NULL OR ${OCUPADAS} AND tipo = ?7) + ?8 <= ?14)`)
+    .bind(p.tocata, desde, orden, acceso, p.codigo, p.fecha, p.tipo, p.cantidad, p.monto, p.nombre, p.correo, ahora, p.aforo, p.tope, p.titulo).run();
+  return r.meta.changes === 1;
+}
+
+// Marca pagado y numera las entradas seguidas por tocata (una sentencia: sin números repetidos).
+export async function marcarPagado(db, orden) {
+  await db.prepare(`UPDATE pedidos SET estado = 'pagado',
+      serie = (SELECT COALESCE(MAX(serie + cantidad), 1) FROM pedidos AS o WHERE o.tocata = pedidos.tocata AND o.estado = 'pagado')
+    WHERE orden = ?1 AND estado <> 'pagado'`).bind(orden).run();
+  return db.prepare("SELECT * FROM pedidos WHERE orden = ?1").bind(orden).first();
+}
+
+async function codigosDe(env, p) {
+  const lista = [];
+  for (let i = 0; i < p.cantidad; i++) lista.push(await firmarEntrada(env.BM1_PRIVADA, p.codigo, p.serie + i, p.tipo));
+  return lista;
+}
+
+async function enviarEntradas(env, p) {
+  const titulo = p.titulo || p.tocata;
+  const enlace = `${SITIO}/ticketera?entradas=${p.orden}.${p.acceso}`;
+  const n = p.cantidad === 1 ? "tu entrada" : `tus ${p.cantidad} entradas`;
+  const envio = await avisar({
+    from: REMITENTE_ENTRADAS,
+    to: [p.correo],
+    subject: `Tus entradas · ${titulo}`,
+    html: `<p>Hola ${escapar(p.nombre)}:</p><p>Pago recibido. Aquí está ${n} para <b>${escapar(titulo)}</b> (${escapar(p.fecha)}).</p>` +
+      `<p><a href="${enlace}">Ver ${n} con su código QR</a></p>` +
+      `<p>Muestra el QR en la puerta, desde el celular o impreso. Cada código entra una sola vez: no lo compartas.</p>` +
+      `<p style="color:#666;font-size:12px">Pedido ${escapar(p.orden)}. Si algo falla, responde este correo.</p>`,
+    reply_to: env.DESTINO || "contacto@basuramoderna.cl"
+  }, env);
+  if (envio.ok) await env.VENTAS.prepare("UPDATE pedidos SET enviado = 1 WHERE orden = ?1").bind(p.orden).run();
+  return envio.ok;
+}
+
+async function venta(request, env, ruta, origen) {
+  const db = await base(env);
+  if (ruta === "/compra") {
+    if (!ORIGENES.includes(origen)) return respuesta("Origen no permitido", 403, origen);
+    let entrada;
+    try { entrada = await request.json(); } catch { return json({ error: "Pedido ilegible." }, 400, origen); }
+    const [tocatas, sitio, codigos] = await Promise.all(["tocatas", "sitio", "codigos"].map(n =>
+      fetch(`${SITIO}/data/${n}.json`, { cf: { cacheTtl: 60 } }).then(r => r.json())));
+    const hoy = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Santiago" });
+    const { error, pedido } = armarPedido(entrada, tocatas.tocatas || [], sitio, codigos, hoy, env.CLAVE_PRUEBA);
+    if (error) return json({ error }, 400, origen);
+    const orden = "BM" + Date.now().toString(36).toUpperCase() + azar(3).replace(/[-_]/g, "X").toUpperCase();
+    const acceso = azar(18);
+    if (!(await apartar(db, pedido, orden, acceso, Date.now()))) return json({ error: "No quedan entradas suficientes de ese tipo." }, 409, origen);
+    const yo = new URL(request.url).origin;
+    try {
+      const pago = await flow(env, "payment/create", {
+        commerceOrder: orden, subject: `${pedido.cantidad} × ${pedido.tramo} · ${pedido.titulo}`.slice(0, 100),
+        currency: "CLP", amount: String(pedido.monto), email: pedido.correo, paymentMethod: "9",
+        urlConfirmation: `${yo}/flow/confirmacion`, urlReturn: `${yo}/flow/retorno`, timeout: String(RESERVA_MIN * 60)
+      });
+      await db.prepare("UPDATE pedidos SET token = ?2 WHERE orden = ?1").bind(orden, pago.token).run();
+      return json({ url: `${pago.url}?token=${pago.token}` }, 200, origen);
+    } catch (e) {
+      await db.prepare("UPDATE pedidos SET estado = 'rechazado' WHERE orden = ?1").bind(orden).run();
+      return json({ error: "No se pudo abrir el pago. Intenta de nuevo en un rato." }, 502, origen);
+    }
+  }
+  if (ruta === "/flow/confirmacion" || ruta === "/flow/retorno") {
+    const token = corto((await request.formData().catch(() => new FormData())).get("token"), 200);
+    let estado = null;
+    if (token) {
+      const pago = await flow(env, "payment/getStatus", { token }, "GET").catch(() => null);
+      const fila = pago && await db.prepare("SELECT * FROM pedidos WHERE orden = ?1").bind(String(pago.commerceOrder)).first();
+      if (fila) {
+        if (pago.status === 2 && Number(pago.amount) === fila.monto) {
+          const p = await marcarPagado(db, fila.orden);
+          if (!p.enviado) await enviarEntradas(env, p);
+        } else if (pago.status === 3 || pago.status === 4) {
+          await db.prepare("UPDATE pedidos SET estado = 'rechazado' WHERE orden = ?1 AND estado = 'pendiente'").bind(fila.orden).run();
+        }
+        estado = fila;
+      }
+    }
+    if (ruta === "/flow/confirmacion") return new Response("ok");
+    const destino = estado ? `${SITIO}/ticketera?entradas=${estado.orden}.${estado.acceso}` : `${SITIO}/ticketera?compra=error`;
+    return Response.redirect(destino, 303);
+  }
+  if (ruta === "/entradas") {
+    const [orden, acceso] = (new URL(request.url).searchParams.get("id") || "").split(".");
+    const p = orden && await db.prepare("SELECT * FROM pedidos WHERE orden = ?1").bind(orden).first();
+    if (!p || p.acceso !== acceso) return json({ error: "No encontramos ese pedido." }, 404, origen);
+    const base = { estado: p.estado, tocata: p.tocata, tipo: p.tipo, cantidad: p.cantidad, nombre: p.nombre, serie: p.serie };
+    return json(p.estado === "pagado" ? { ...base, entradas: await codigosDe(env, p) } : base, 200, origen);
+  }
+  return respuesta("No existe", 404, origen);
+}
+
+// Una vez al día (Settings › Triggers › Cron): 30 días después de cada tocata se borran nombre y
+// correo de sus pedidos, como promete /privacidad. Quedan orden, monto y números de entrada.
+export async function olvidar(db, hoy) {
+  const limite = new Date(Date.parse(hoy) - 30 * 86400000).toISOString().slice(0, 10);
+  await db.prepare("UPDATE pedidos SET nombre = NULL, correo = NULL WHERE fecha < ?1 AND (nombre IS NOT NULL OR correo IS NOT NULL)").bind(limite).run();
+  await db.prepare("DELETE FROM pedidos WHERE estado <> 'pagado' AND creado < ?1").bind(Date.parse(limite)).run();
+}
+
 export default {
+  async scheduled(evento, env) {
+    if (env.VENTAS) await olvidar(await base(env), new Date().toISOString().slice(0, 10));
+  },
   async fetch(request, env) {
     const origen = request.headers.get("Origin") || "";
+    const ruta = new URL(request.url).pathname.replace(/\/$/, "");
+    if (request.method === "OPTIONS") return respuesta(null, 204, origen);
+    if (ruta === "/compra" || ruta === "/entradas" || ruta.startsWith("/flow/")) {
+      try { return await venta(request, env, ruta, origen); }
+      catch (e) { console.error(e); return json({ error: "Algo falló de nuestro lado." }, 500, origen); }
+    }
     if (request.method === "OPTIONS") return respuesta(null, 204, origen);
     if (request.method !== "POST") return respuesta("Solo POST", 405, origen);
     if (!ORIGENES.includes(origen)) return respuesta("Origen no permitido", 403, origen);
-    const esRegistro = new URL(request.url).pathname.replace(/\/$/, "") === "/registro";
+    const esRegistro = ruta === "/registro";
     const limite = esRegistro ? MAX_ZIP + 1000000 : MAX_TOTAL + 200000;
     if (Number(request.headers.get("Content-Length") || 0) > limite) return respuesta("Demasiado grande", 413, origen);
     let datos;

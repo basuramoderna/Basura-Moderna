@@ -300,6 +300,9 @@
   .resultado-compra:empty {
     display: none;
   }
+  .entrada-antigua + .entrada-antigua {
+    margin-top: 24px;
+  }
   .aviso-prueba {
     margin: 0 0 16px;
     font: var(--cuerpo-chico)/1.3 var(--letra-pixel);
