@@ -45,7 +45,7 @@ test("registro: pide tocata, nombre, condiciones y .zip o enlace", () => {
 
 // ---- Venta (13.0): D1 simulado con node:sqlite, mismas sentencias que en Cloudflare ----
 import { DatabaseSync } from "node:sqlite";
-import { armarPedido, apartar, marcarPagado, firmaFlow, firmarEntrada, olvidar } from "./worker.js";
+import { armarPedido, apartar, marcarPagado, firmaFlow, firmarEntrada, olvidar, ESQUEMA, ESQUEMA_PUERTA } from "./worker.js";
 import { createHmac } from "node:crypto";
 
 function d1() {
@@ -59,10 +59,7 @@ function d1() {
   };
   return { prepare: prep };
 }
-const ESQUEMA_TEST = async db => (await import("./worker.js")) && db.prepare(`CREATE TABLE pedidos (
-  orden TEXT PRIMARY KEY, acceso TEXT NOT NULL, tocata TEXT NOT NULL, titulo TEXT, codigo TEXT NOT NULL, fecha TEXT NOT NULL,
-  tipo INTEGER NOT NULL, cantidad INTEGER NOT NULL, monto INTEGER NOT NULL, nombre TEXT, correo TEXT,
-  estado TEXT NOT NULL DEFAULT 'pendiente', token TEXT, serie INTEGER, enviado INTEGER NOT NULL DEFAULT 0, creado INTEGER NOT NULL)`).run();
+const ESQUEMA_TEST = async db => { await db.prepare(ESQUEMA).run(); await db.prepare(ESQUEMA_PUERTA).run(); };
 
 const TOCATAS = [{ id: "t1", titulo: "T", fecha: "2030-01-01", ventaPropia: true, tramos: [{ nombre: "Preventa", precio: 4000, cantidad: 3 }, { nombre: "General", precio: 6000 }], aforo: 5 },
   { id: "vieja", ventaPropia: true, fecha: "2020-01-01", tramos: [{ nombre: "G", precio: 1 }] }, { id: "fuera", ventaPropia: true, fecha: "2030-01-01", entrada: "https://x", tramos: [{ nombre: "G", precio: 1 }] }];
@@ -121,4 +118,37 @@ test("firma de Flow y firma de la entrada", async () => {
   assert.deepEqual([v, t, s, tipo], ["BM1", "BMT069", "0007", "2"]);
   const ok = await crypto.subtle.verify("Ed25519", par.publicKey, Buffer.from(firma, "base64url"), new TextEncoder().encode("BM1.BMT069.0007.2"));
   assert.ok(ok);
+});
+
+// ---- Puerta (13.1) ----
+import { marcarEntrada, cuentaPuerta, correoEntradas } from "./worker.js";
+
+test("la puerta marca una vez, rechaza falsas y no pagadas, y cuenta", async () => {
+  const db = d1();
+  await ESQUEMA_TEST(db);
+  const par = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+  const privada = JSON.stringify(await crypto.subtle.exportKey("jwk", par.privateKey));
+  const p = pedir({ cantidad: 2 }).pedido;
+  await apartar(db, p, "A", "x", 1);
+  await marcarPagado(db, "A");                       // entradas 0001 y 0002, tipo 0
+  const e1 = await firmarEntrada(privada, "BMT001", 1, 0);
+  const e3 = await firmarEntrada(privada, "BMT001", 3, 0);    // bien firmada, pero nadie la pagó
+  assert.equal((await marcarEntrada(db, privada, e1, "cel1", 100)).estado, "valida");
+  const otra = await marcarEntrada(db, privada, e1, "cel2", 200);
+  assert.deepEqual([otra.estado, otra.hora, otra.otroCelular], ["usada", 100, true]);
+  assert.equal((await marcarEntrada(db, privada, e3, "cel1", 300)).estado, "anulada");
+  assert.equal((await marcarEntrada(db, privada, e1.slice(0, -2) + "AA", "cel1", 300)).estado, "falsa");
+  assert.equal((await marcarEntrada(db, privada, "hola", "cel1", 300)).estado, "falsa");
+  assert.deepEqual(await cuentaPuerta(db, "BMT001"), { dentro: 1, vendidas: 2 });
+});
+
+test("el correo trae fecha legible, lugar, tipo y números", () => {
+  const c = correoEntradas({ orden: "O", acceso: "a", tocata: "t1", titulo: "Tocata <x>", fecha: "2028-11-25", tipo: 0, cantidad: 2, serie: 7, nombre: "Ana", correo: "a@b.cl" },
+    { sala: "Espacio La Compañía", ciudad: "Valparaíso", hora: "21:00", tramos: [{ nombre: "Preventa" }] }, "contacto@x");
+  assert.match(c.html, /sábado, 25 de noviembre de 2028/);
+  assert.match(c.html, /21:00 h/);
+  assert.match(c.html, /2 × Preventa/);
+  assert.match(c.html, /Nº 0007, Nº 0008/);
+  assert.match(c.html, /Tocata &lt;x&gt;/);
+  assert.deepEqual(c.to, ["a@b.cl"]);
 });

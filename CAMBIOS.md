@@ -2,6 +2,14 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.1
+
+- **Puerta conectada:** /portero marca cada entrada en el Worker (`/puerta`, tabla `usadas` en D1), uno solo para todos los celulares: una entrada entra una vez aunque haya varios en la puerta («Ya entró a las 21:14, por otro celular»), y una entrada de un pedido devuelto o anulado no pasa. Contador en vivo «Adentro: 37 de 120 vendidas». Sin internet, la firma se sigue revisando, se marca en el celular y se sube sola al volver la conexión (avisa si alguna ya había entrado por otro). Pide el secreto `PUERTA_CLAVE` en el Worker.
+- **Tocata desconocida:** una entrada bien firmada cuya tocata no está en el archivo ya no pasa sola: sale «REVISAR». Las de la tocata simulada salen «PASA · PRUEBA».
+- **Pasada la medianoche:** hasta las 6:00 la puerta acepta las entradas de la tocata de la noche anterior (antes decía «OTRO DÍA»).
+- **Correo de entradas** con fecha escrita, hora, lugar, tipo y número de cada entrada.
+- El botón de la puerta ahora dice «Borrar la memoria de este celular» (lo del servidor queda). /privacidad: el registro de la puerta también se guarda en D1, sin nombres, 30 días.
+
 ### Versión 13.0
 
 - **Feedback por correo:** el formulario de /feedback ya envía al Worker `bm-feedback` (Cloudflare + Resend): el reporte llega a contacto@ desde formularios@, con los pantallazos adjuntos. /registro sigue con el correo de respaldo hasta que exista el bucket R2.
