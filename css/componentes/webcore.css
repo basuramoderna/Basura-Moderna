@@ -1,13 +1,15 @@
 /* ==========================================================================
-   Capa webcore (13.4): la estética del video «meow mix», rehecha con código propio.
-   Los filtros (#fotocopia, #quemado, #tiembla) y el corte entre páginas los pone js/webcore.js.
+   Capa webcore (13.4, rehecha en 13.6): la estética del video «meow mix», con código propio.
+   Los filtros (#fotocopia, #quemado, #tiembla), el chorreo, las franjas y el corte los pone js/webcore.js.
    Reglas: nada parpadea más de 3 veces por segundo, nada se aplica a texto que haya que leer,
    y con «Movimiento: no» se queda todo quieto (css/estados.css y el propio script).
      1. Corte duro (macrobloques entre páginas)
      2. Línea temblorosa (rotoscopia) y chorreo de los logos
-     3. Fotocopia ácida y quemado en afiches y fotos
-     4. Globos Y2K: etiquetas de sección y géneros
-     5. Ventanas emergentes webcore: avisos de logro
+     3. Franjas de macrobloques
+     4. Fotocopia ácida y quemado en imágenes
+     5. Globos y miras Y2K
+     6. Ventanas emergentes webcore: avisos de logro
+     7. 404: el «404» derretido y el CAPTCHA de la rata
    ========================================================================== */
 @layer sitio {
 
@@ -21,38 +23,85 @@
     image-rendering: pixelated;
     pointer-events: none;
   }
+  .corte-duro.entrando {
+    animation: corte-funde .2s linear both;
+  }
+  .corte-duro.soltando {
+    opacity: 0;
+    transition: opacity .3s linear;
+  }
+  @keyframes corte-funde {
+    from { opacity: 0; }
+  }
+  /* Llegada: los bloques que dejó la página anterior, desde el primer cuadro (la cabeza pone la clase).
+     Si el script no llegara a soltarlos, se van solos al segundo y medio. */
+  html.cortando::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    background: var(--corte) 0 0 / 100% 100%;
+    image-rendering: pixelated;
+    pointer-events: none;
+    animation: corte-suelta .3s 1.2s linear forwards;
+  }
+  @keyframes corte-suelta {
+    to { opacity: 0; visibility: hidden; }
+  }
 
   /* ---- 2. Rotoscopia y chorreo ---- */
   .tiembla {
     filter: url(#tiembla);
   }
-  .cab-seccion .titulo-marca.tiembla:has(img) {
-    filter: url(#tiembla) drop-shadow(4px 4px 0 var(--rojo)) drop-shadow(3px 5px 0 #090909);
-  }
-  .titulo-marca:has(.chorreo) {
+  .con-chorreo {
     position: relative;
   }
-  .titulo-marca img {
-    position: relative;
-    z-index: 1;
+  /* El logo de verdad queda debajo, invisible: es el que leen los lectores de pantalla */
+  .con-chorreo > img.derretida {
+    opacity: 0;
   }
   .chorreo {
     position: absolute;
     height: auto;
     pointer-events: none;
   }
-
-  /* ---- 3. Fotocopia ácida y quemado ---- */
-  /* Al pasar por un afiche del archivo, se fotocopia en 4 tintas; las fotos de registro se queman. */
-  .afiche-card:is(:hover, :focus-visible) > img,
-  .tarjeta-tocata-afiche:is(:hover, :focus-within) img {
-    filter: url(#fotocopia);
-  }
-  .grupo-fotos :is(a, button):is(:hover, :focus-visible) img {
-    filter: url(#quemado);
+  .cab-seccion .titulo-marca .chorreo {
+    animation: corte-digital 7s steps(1) infinite;
   }
 
-  /* ---- 4. Globos Y2K ---- */
+  /* ---- 3. Franjas de macrobloques ---- */
+  .franja-macro {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 100%;
+    height: 22px;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  .franja-macro.arriba {
+    top: 0;
+    bottom: auto;
+  }
+  footer.pie {
+    position: relative;
+  }
+
+  /* ---- 4. Fotocopia ácida y quemado ---- */
+  /* Reemplaza al relieve de 12.6 en las mismas imágenes y en más: afiches, portadas y publicaciones se
+     fotocopian en 4 tintas; las fotos se queman. Con los canales corridos de antes por fuera. Solo con
+     mouse (en pantallas táctiles el «hover» se queda pegado). */
+  @media (hover: hover) {
+    :is(.afiche-card, .mini-cartelera, .afiche-venta, .mazo-afiches, .folio, .tarjeta-tocata-afiche, .tarjeta-disco):is(:hover, :focus-within) img {
+      filter: url(#fotocopia) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta));
+    }
+    :is(.collage-foto, .grupo-fotos .ampliar):is(:hover, :focus-within) img {
+      filter: url(#quemado) drop-shadow(-3px 0 var(--cian)) drop-shadow(3px 0 var(--magenta));
+    }
+  }
+
+  /* ---- 5. Globos y miras Y2K ---- */
   /* Etiqueta de sección: esquinas de recorte como la mira del video y «escaneando…» mientras carga */
   .hud-seccion {
     padding: 3px 8px 3px 3px;
@@ -100,10 +149,69 @@
     line-height: 1;
     pointer-events: none;
   }
+  /* Mira sobre el afiche de la ficha: esquinas de recorte, una cruz y un globo partido con datos
+     reales de la tocata (código y fecha), que «escanea» al entrar y queda en OK. */
+  .mazo-afiches {
+    position: relative;
+  }
+  .mira-y2k {
+    position: absolute;
+    inset: -8px;
+    z-index: 3;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--cian), var(--cian)) 0 0 / 18px 2px,
+      linear-gradient(var(--cian), var(--cian)) 0 0 / 2px 18px,
+      linear-gradient(var(--cian), var(--cian)) 100% 0 / 18px 2px,
+      linear-gradient(var(--cian), var(--cian)) 100% 0 / 2px 18px,
+      linear-gradient(var(--cian), var(--cian)) 0 100% / 18px 2px,
+      linear-gradient(var(--cian), var(--cian)) 0 100% / 2px 18px,
+      linear-gradient(var(--cian), var(--cian)) 100% 100% / 18px 2px,
+      linear-gradient(var(--cian), var(--cian)) 100% 100% / 2px 18px;
+    background-repeat: no-repeat;
+  }
+  .mira-y2k::before {
+    content: "+";
+    position: absolute;
+    left: 50%;
+    top: 38%;
+    translate: -50% -50%;
+    color: var(--cian);
+    font: 28px/1 var(--letra-pixel);
+    opacity: .8;
+  }
+  .mira-globo {
+    position: absolute;
+    left: 14px;
+    top: -14px;
+    display: flex;
+    font: 11px/1 var(--letra-pixel);
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+  .mira-globo b {
+    padding: 4px 6px;
+    background: var(--cian);
+    color: #05131a;
+    font-weight: 400;
+  }
+  .mira-globo b + b {
+    margin-left: 4px;
+    background: #fff;
+  }
+  .mira-globo i {
+    margin-left: 4px;
+    padding: 4px 6px;
+    background: #05131a;
+    color: var(--cian);
+    font-style: normal;
+    animation: parpadeo-escan 1s steps(1) 3;
+  }
 
-  /* ---- 5. Ventana emergente webcore ---- */
-  /* El aviso de logro se arma como un cuadro de diálogo de escritorio de los 2000: barra azul brillante
-     con un rótulo de archivo. No lleva botón de cerrar: se va solo y no debe parecer que se toca. */
+  /* ---- 6. Ventana emergente webcore ---- */
+  /* El aviso de logro es un cuadro de diálogo de escritorio de los 2000: barra azul brillante con un
+     rótulo de archivo. No lleva botón de cerrar: se va solo y no debe parecer que se toca. Los logros
+     secretos salen como aviso de error amarillo, con su sonido. */
   .aviso-logro {
     position: relative;
     padding-top: 30px;
@@ -121,5 +229,49 @@
     font: 700 11px/22px var(--letra-pixel);
     letter-spacing: .04em;
     text-shadow: 1px 1px 0 #00248a;
+  }
+  .aviso-logro.aviso-secreto::before {
+    content: "⚠ archivo_oculto.exe";
+    background: linear-gradient(180deg, #ffe66b, #f2b300 45%, #e09c00 55%, #ffc928);
+    color: #1a1200;
+    text-shadow: none;
+  }
+  .aviso-logro.aviso-secreto {
+    border-color: #ffe14a;
+    box-shadow: 0 0 0 2px #000, 5px 5px 0 2px var(--magenta);
+  }
+
+  /* ---- 7. 404 ---- */
+  .derrite-404 {
+    width: min(420px, 80%);
+    margin: 0 auto -40px;
+    position: relative;
+  }
+  .derrite-404 .chorreo {
+    position: static;
+    display: block;
+    width: 100%;
+  }
+  .captcha-rata {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #f4f4f4;
+    border: 1px solid #c9c9c9;
+    border-radius: 3px;
+    color: #222;
+    font: 14px/1.2 var(--letra-texto);
+  }
+  .captcha-rata input {
+    width: 22px;
+    height: 22px;
+    accent-color: #1a7f37;
+  }
+  .captcha-rata-dice:not(:empty) {
+    margin-top: 8px;
+    color: var(--amarillo);
+    font: 12px/1.3 var(--letra-pixel);
   }
 }

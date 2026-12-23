@@ -318,7 +318,7 @@
     if (mostrando || !cola.length) return;
     mostrando = true;
     const logro = cola.shift();
-    const aviso = nodo("div", "aviso-logro");
+    const aviso = nodo("div", "aviso-logro" + (secreto(logro) ? " aviso-secreto" : ""));
     const icono = nodo("div", "aviso-medalla nivel-" + logro.nivel);
     icono.innerHTML = medalla(logro, true);
     const texto = nodo("div", "aviso-texto");
@@ -326,6 +326,7 @@
     aviso.append(icono, texto);
     avisos.append(aviso);
     fanfarria();
+    if (secreto(logro)) window.sonidoEfecto?.("error", { volumen: .3 });  // 13.6: los secretos salen como aviso de error
     setTimeout(() => aviso.classList.add("saliendo"), 3600);
     setTimeout(() => { aviso.remove(); mostrando = false; siguienteAviso(); }, 4100);
   }

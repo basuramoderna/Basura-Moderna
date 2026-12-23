@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 13.5
+// CAPA PS2 — versión 13.6
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -282,17 +282,12 @@
   document.querySelectorAll(".portada, .cab-seccion").forEach(montarHUD);
 
   // ------------------------------------------------------------------
-  // Filtros SVG: relieve (como el filtro de Photoshop) y posterizado
+  // Filtros SVG: posterizado (el relieve de los afiches pasó a la fotocopia de js/webcore.js, 13.6)
   // ------------------------------------------------------------------
   const filtros = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   filtros.setAttribute("aria-hidden", "true");
   filtros.setAttribute("class", "filtros-ps2");
   filtros.innerHTML = `
-    <filter id="relieve-ps2" color-interpolation-filters="sRGB">
-      <feConvolveMatrix order="3" kernelMatrix="-2 -1 0 -1 1 1 0 1 2" preserveAlpha="true"/>
-      <feComponentTransfer><feFuncR type="discrete" tableValues="0 .25 .5 .75 1"/><feFuncG type="discrete" tableValues="0 .25 .5 .75 1"/><feFuncB type="discrete" tableValues="0 .25 .5 .75 1"/></feComponentTransfer>
-      <feColorMatrix type="saturate" values="1.7"/>
-    </filter>
     <filter id="posterizar-ps2" color-interpolation-filters="sRGB">
       <feComponentTransfer><feFuncR type="discrete" tableValues="0 .33 .66 1"/><feFuncG type="discrete" tableValues="0 .33 .66 1"/><feFuncB type="discrete" tableValues="0 .33 .66 1"/></feComponentTransfer>
       <feColorMatrix type="saturate" values="1.9"/>

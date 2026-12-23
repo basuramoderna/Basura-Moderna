@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="13.5">
+<html lang="es-CL" data-version="13.6">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -31,20 +31,29 @@
           var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
           if (tema && tema.paleta && tema.paleta !== "basura") raiz.setAttribute("data-paleta", tema.paleta);
           if (tema && tema.cursor && tema.cursor !== "basura") raiz.setAttribute("data-cursor", tema.cursor);
+          // Corte duro entre páginas (js/webcore.js): si se llegó con un corte de hace menos de 3 s, sus
+          // bloques tapan la página desde el primer cuadro, así el salto no se nota.
+          var corte = JSON.parse(sessionStorage.getItem("bm-corte") || "null");
+          sessionStorage.removeItem("bm-corte");
+          if (corte && !quieto && !recarga && Date.now() - corte.t < 3000) {
+            window.bmCorte = corte.img;
+            raiz.style.setProperty("--corte", "url(" + corte.img + ")");
+            raiz.classList.add("cortando");
+          }
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=13.5">
+    <link rel="stylesheet" href="css/sitio.css?v=13.6">
     <!-- /comun -->
     <!-- comun:scripts privacidad -->
-    <script src="js/datos.js?v=13.5" defer></script>
-    <script src="js/comun.js?v=13.5" defer></script>
-    <script src="js/privacidad.js?v=13.5" defer></script>
-    <script src="js/y2k.js?v=13.5" defer></script>
-    <script src="js/ps2.js?v=13.5" defer></script>
-    <script src="js/webcore.js?v=13.5" defer></script>
-    <script src="js/logros.js?v=13.5" defer></script>
-    <script src="js/juegos.js?v=13.5" defer></script>
+    <script src="js/datos.js?v=13.6" defer></script>
+    <script src="js/comun.js?v=13.6" defer></script>
+    <script src="js/privacidad.js?v=13.6" defer></script>
+    <script src="js/y2k.js?v=13.6" defer></script>
+    <script src="js/ps2.js?v=13.6" defer></script>
+    <script src="js/webcore.js?v=13.6" defer></script>
+    <script src="js/logros.js?v=13.6" defer></script>
+    <script src="js/juegos.js?v=13.6" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-privacidad">
@@ -89,7 +98,7 @@
                   <tr><th scope="row">Si apagaste el sonido o el movimiento</th><td data-etiqueta="Para qué">Respetar tu preferencia en todas las páginas.</td><td data-etiqueta="Cuándo se usa">Cada vez que abres una página.</td><td data-etiqueta="Cuándo se borra">Cuando borras los datos del sitio en tu navegador o con el botón de abajo (si lo vuelves a encender, se guarda que está encendido).</td></tr>
                   <tr><th scope="row">El avance de algunos secretos del sitio</th><td data-etiqueta="Para qué">Que un secreto que ya descubriste siga descubierto.</td><td data-etiqueta="Cuándo se usa">Cuando visitas esos rincones.</td><td data-etiqueta="Cuándo se borra">Cuando borras los datos del sitio o usas el botón de abajo.</td></tr>
                   <tr><th scope="row">Solo en los celulares del equipo en la puerta de una tocata: qué entradas ya se escanearon (código de la tocata, número de entrada y hora, sin nombres ni correos)</th><td data-etiqueta="Para qué">Que una misma entrada no entre dos veces, y seguir funcionando si se corta internet.</td><td data-etiqueta="Cuándo se usa">Cuando se escanea una entrada en la puerta.</td><td data-etiqueta="Cuándo se borra">Con el botón «Borrar la memoria de este celular», o borrando los datos del sitio en ese celular. El mismo registro (sin nombres ni correos) se guarda en Cloudflare (D1) para que todos los celulares de la puerta lo compartan, y se borra 30 días después.</td></tr>
-                  <tr><th scope="row">Notas de la visita actual (si ya viste la pantalla de inicio, contadores de algunos logros, la transmisión abierta en la cabina)</th><td data-etiqueta="Para qué">Que el sitio no se repita mientras navegas.</td><td data-etiqueta="Cuándo se usa">Solo durante esta visita.</td><td data-etiqueta="Cuándo se borra">Solas, al cerrar la pestaña.</td></tr>
+                  <tr><th scope="row">Notas de la visita actual (si ya viste la pantalla de inicio, contadores de algunos logros, la transmisión abierta en la cabina, y los bloques de colores del cambio de página, que se borran apenas carga la siguiente)</th><td data-etiqueta="Para qué">Que el sitio no se repita mientras navegas.</td><td data-etiqueta="Cuándo se usa">Solo durante esta visita.</td><td data-etiqueta="Cuándo se borra">Solas, al cerrar la pestaña.</td></tr>
                 </tbody>
               </table>
             </div>

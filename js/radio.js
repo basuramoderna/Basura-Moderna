@@ -94,7 +94,7 @@ function iniciarEnVivo(vivo = {}) {
       marco = null;
       pantalla.hidden = true;
       sintonizar.textContent = "Sintonizar";
-      window.sonidoEfecto?.("cintaFrena");
+      window.sonidoEfecto?.("cinta_frena");
       return;
     }
     marco = document.createElement("iframe");

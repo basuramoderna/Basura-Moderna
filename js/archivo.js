@@ -254,6 +254,16 @@ function iniciarFicha(tocatas, buscarArtista) {
       });
     }
     ordenar();
+    // Mira Y2K (13.6): esquinas de recorte y un globo partido con el código y la fecha de la tocata,
+    // que «escanea» un rato al abrir la ficha y queda en OK
+    const mira = nodo("span", "mira-y2k");
+    mira.setAttribute("aria-hidden", "true");
+    const estado = nodo("i", "", "ESCANEANDO…");
+    const globo = nodo("span", "mira-globo");
+    globo.append(nodo("b", "", codigoFicha("tocatas", evento.id) || "BM"), nodo("b", "", evento.fecha.split("-").reverse().join("·")), estado);
+    mira.append(globo);
+    mazo.append(mira);
+    setTimeout(() => { estado.textContent = "OK"; }, 3000);
     figura.append(mazo);
     if (evento.afichista) figura.append(creditoAfiche(evento, buscarArtista));
     figura.append(verCompleto);

@@ -659,20 +659,11 @@
     z-index: 0;
   }
 
-  /* ---- Capa PS2: juego ---- */
-  /* Afiches: al pasar el mouse se separan los canales de color */
-  .afiche-card:is(:hover, :focus-visible) > img {
-    filter: url(#relieve-ps2) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta));
-  }
-
   /* ---- Pantallas angostas ---- */
   @media (hover: none) {
     .afiche-card:is(:hover, :focus-visible),
     .afiche-card:nth-child(2n):is(:hover, :focus-visible) {
       transform: none;
-    }
-    .afiche-card:is(:hover, :focus-visible) > img {
-      filter: none;
     }
   }
 }

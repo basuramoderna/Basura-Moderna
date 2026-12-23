@@ -597,14 +597,3 @@
     .pz-cinta { display: none; }
   }
 }
-
-@layer sitio {
-  /* 12.6: el efecto de los afiches del archivo (relieve, colores a tope y canales corridos) en más
-     imágenes: la cartelera del inicio, la Ticketera, el collage, las fotos y el afiche de cada ficha,
-     y las publicaciones. Solo con mouse; con movimiento reducido no hay hover que valga igual. */
-  @media (hover: hover) {
-    :is(.mini-cartelera, .afiche-venta, .collage-foto, .grupo-fotos .ampliar, .mazo-afiches, .folio):is(:hover, :focus-within) img {
-      filter: url(#relieve-ps2) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta));
-    }
-  }
-}
