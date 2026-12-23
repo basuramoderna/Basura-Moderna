@@ -7,10 +7,10 @@
 // entrada podría pasar una vez por cada uno. Cuando haya venta propia, el registro va al servidor.
 
 const CLAVE = { sal: "39bYHuKaFh_xpLgbLNbGCQ", huella: "dv5tSxn4h8dDkMk-rBNH8A8O6teu_UouAmA-UnNZChI", vueltas: 310000 };
-// Llaves públicas por versión del código. BM0 = muestra (la de la Ticketera); BM1 llega con la venta real.
-// shortcut: cualquiera puede fabricar entradas BM0 (su llave privada es pública); al abrir la venta real, sacar BM0 de aquí.
+// Llaves públicas por versión del código. BM1 = venta real (13.0; la privada vive solo en el Worker).
+// BM0, la de muestra de la Ticketera, se sacó: su privada es pública y cualquiera podría fabricar entradas.
 const LLAVES = {
-  BM0: { x: "N7H20RniJZ1mDOzvi2U4BKSl4O27RXgqp5gWrMMc3uo", muestra: true }
+  BM1: { x: "OBZYJqd8pd947KpTsHbyXuDCvLAGAF7VuhY4oS08AM8" }
 };
 const REGISTRO = "bm-portero-usadas";
 const FORMATO = /^(BM\d)\.(BMT\d{3})\.(\d{4})\.(\d{1,2})\.([\w-]{86})$/;
@@ -150,7 +150,7 @@ window.datosListos.then(({ tocatas }) => {
     }
     // Sin Ed25519 (navegadores de antes de 2024) toda entrada saldría falsa: mejor avisar ahora
     try {
-      await crypto.subtle.importKey("jwk", { kty: "OKP", crv: "Ed25519", x: LLAVES.BM0.x }, { name: "Ed25519" }, false, ["verify"]);
+      await crypto.subtle.importKey("jwk", { kty: "OKP", crv: "Ed25519", x: LLAVES.BM1.x }, { name: "Ed25519" }, false, ["verify"]);
     } catch {
       aviso.textContent = "Este navegador no puede revisar las entradas. Actualiza Chrome o Safari, o usa otro celular.";
       return;
