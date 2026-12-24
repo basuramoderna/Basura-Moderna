@@ -84,7 +84,7 @@
     const lx = lienzo.getContext("2d");
     const salida = lx.createImageData(w, H), d = salida.data;
     const luz = i => original[i] * .299 + original[i + 1] * .587 + original[i + 2] * .114;
-    // Rotoscopia hecha aquí y no con el filtro SVG (que en un logo grande se come los cuadros): 8 copias
+    // Rotoscopia hecha aquí y no con el filtro SVG (que en un logo grande se come los cuadros): 5 copias
     // del logo con el trazo corrido ±2,5 px por un ruido suave distinto cada una, que se turnan 8 veces
     // por segundo. Se arman de a una, sin trabar la carga.
     const copias = [original];
@@ -105,7 +105,7 @@
         }
       }
       copias.push(copia);
-      if (copias.length < 9) setTimeout(temblor, 60);
+      if (copias.length < 6) setTimeout(temblor, 60);  // 5 dibujos además del original: el temblor se nota igual y ocupa menos memoria
     };
     if (!quieto()) setTimeout(temblor, 300);
     // Columnas: dónde parte cada chorro y sus píxeles ordenados, una sola vez. Tramo «corto» (el último

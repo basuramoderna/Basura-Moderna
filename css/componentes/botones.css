@@ -215,7 +215,7 @@
       gap: 4px;
     }
     .controles-banner svg {
-      width: 66px;
+      width: 72px;  /* 72 × 25 px: sobre el mínimo de 24 px para tocar */
     }
   }
   .boton-movimiento .paso-b {

@@ -522,7 +522,10 @@ function iniciarBotonesPie() {
   nano.innerHTML = boton88("#3dff6e", SVG_NANO);
   nano.title = "Nanojuego: un microjuego de 5 segundos";
   nano.setAttribute("aria-label", "Jugar un nanojuego de 5 segundos");
-  nano.addEventListener("click", () => cargarScript("js/nanojuegos.js").then(() => window.nanojuego?.()));
+  nano.addEventListener("click", () => cargarScript("js/nanojuegos.js").then(() => window.nanojuego?.(), () => {
+    delete scriptsCargados["js/nanojuegos.js"];  // sin conexión: se puede reintentar
+    window.ventanita?.({ titulo: "nanojuegos.exe", icono: "error", texto: "No se pudo cargar el juego. ¿Hay conexión?", acciones: [["OK"]], donde: { x: scrollX + 16, y: scrollY + innerHeight - 200 } });
+  }));
   fila.prepend(azar, nano);
 }
 // Carga un script del sitio una sola vez, cuando hace falta (los juegos y extras pesados)

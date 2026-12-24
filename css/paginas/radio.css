@@ -1038,10 +1038,11 @@
     color: #fff;
   }
   /* Ventanita flotante del video (13.7): arrastrable, del tamaño mínimo de YouTube, sin controles */
+  /* Arriba a la derecha, bajo el menú: abajo tapaba el visualizador y «Lo que sonó» justo al sintonizar */
   .senal-flotante {
     position: fixed;
     right: 16px;
-    bottom: 16px;
+    top: 112px;
     z-index: var(--capa-volver-arriba, 60);
     width: 204px;
     border: 2px solid #000;
@@ -1109,6 +1110,7 @@
       grid-column: 1 / -1;
     }
     .senal-flotante {
+      top: auto;
       bottom: calc(80px + env(safe-area-inset-bottom));
       right: 10px;
     }

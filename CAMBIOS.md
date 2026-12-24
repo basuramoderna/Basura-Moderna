@@ -20,6 +20,7 @@ Remaster «meow mix» (webcore, Y2K, datamosh, PhotoMosh, YouTube Poop, juegos d
 - **Corte ASCII:** uno de cada tres cortes entre páginas (siempre en el estilo Consola) es un mosaico de letras MX0#.
 - **404:** diálogo de jefe de RPG, cascada de la bestia, bolsa 3D. **Archivo:** combo de scroll tipo juego de skate.
 - **Privacidad:** se suman el mazo del azar y el visualizador elegido a lo que se guarda en el navegador.
+- **Revisiones** (ponytail-review, ponytail-audit, design-critique): 16 arreglos, entre ellos mover la ventanita del video sin arrastrar (doble clic), devolver el foco al salir de los nanojuegos, no abrir ventanitas mientras se escribe, interruptores del banner de 25 px de alto en celular y una prueba nueva del mazo del azar (herramientas/test_mazo.mjs).
 
 ### Versión 13.6
 
