@@ -99,10 +99,6 @@
     font: 400 .84rem/1.45 var(--mono);
     color: #c3c0b9;
   }
-  .pagina-contador {
-    font: 700 .82rem/1.4 var(--mono);
-    white-space: nowrap;
-  }
   @media (max-width: 760px) {
     :root {
       --margen: clamp(18px,5vw,36px);

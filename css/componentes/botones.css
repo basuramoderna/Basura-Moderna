@@ -189,6 +189,35 @@
     height: auto;
     aspect-ratio: 88 / 31;
   }
+  /* 13.7: sonido y movimiento van arriba a la izquierda del banner, a tamaño real (88 × 31). En las
+     páginas sin banner siguen en la fila del pie, como dos botones más de la grilla. */
+  .controles-banner {
+    position: absolute;
+    z-index: 6;
+    top: 32px;  /* bajo el «● REC» del visor */
+    left: max(16px, env(safe-area-inset-left));
+    display: flex;
+    gap: 6px;
+  }
+  .controles-banner svg {
+    display: block;
+    width: 88px;
+    height: auto;
+    aspect-ratio: 88 / 31;
+  }
+  .controles-pie {
+    display: contents;
+  }
+  @media (max-width: 760px) {
+    .controles-banner {
+      top: 8px;
+      left: 8px;
+      gap: 4px;
+    }
+    .controles-banner svg {
+      width: 72px;  /* 72 × 25 px: sobre el mínimo de 24 px para tocar */
+    }
+  }
   .boton-movimiento .paso-b {
     opacity: 0;
   }

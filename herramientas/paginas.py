@@ -22,7 +22,7 @@ PLANTILLAS = RAIZ / "herramientas/plantillas"
 PAGINAS = ["index.html", "tocatas/index.html", "tocata.html", "artista.html", "editorial.html", "radio.html", "ticketera.html", "privacidad.html", "feedback.html", "registro.html", "404.html", "The_Bolsing_Of_Noisac.html", "no_me_olvides.html", "portero.html"]
 SECCIONES = ["inicio", "tocatas", "editorial", "radio", "ticketera"]
 SCRIPTS_ANTES = ["datos", "comun"]
-SCRIPTS_DESPUES = ["y2k", "ps2", "webcore", "logros", "juegos"]
+SCRIPTS_DESPUES = ["y2k", "ps2", "webcore", "ventanitas", "poligonos", "logros", "juegos"]
 MARCA = re.compile(r"(?P<sangria>[ \t]*)<!-- comun:(?P<nombre>\w+)(?P<args>[^>]*?) -->\n.*?(?P=sangria)<!-- /comun -->", re.S)
 
 

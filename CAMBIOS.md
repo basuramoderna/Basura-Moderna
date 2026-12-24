@@ -2,6 +2,26 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.7
+
+Remaster «meow mix» (webcore, Y2K, datamosh, PhotoMosh, YouTube Poop, juegos de ritmo), sobre lo que ya había. Informe completo con referencias y justificación en el proyecto.
+
+- **Arreglos pedidos:** vuelve la sombra de color del estilo detrás del logo de la portada; el derretido de la portada queda calzado aunque cambie lo de alrededor; el corte entre páginas dura la mitad (120 ms de fundido, cambio a los 150 ms, 180 ms de llegada); fuera el sonido de ruido blanco (y la estática del kit); fuera los cuadraditos bajo el banner y sobre el pie.
+- **Sonido y movimiento** pasan a la esquina del banner (en las páginas sin banner, siguen en el pie). En la fila del pie entran dos botones nuevos: **AL AZAR** (una tocata o artista cualquiera) y **NANOJUEGO**.
+- **Azar sin repetición:** tocata aleatoria, artista aleatorio, canal al azar de la videoteca, AL AZAR y las ventanitas sacan de un mazo barajado que no repite hasta mostrar todo.
+- **66.6 EN VIVO rehecha:** AL AIRE, una fila compacta con barra de avance (sin duración), «Lo que sonó» desplegable con la hora de cada tema, visualizador a todo el ancho con 7 modos (barras, onda, LED, vector, sol, líneas, 3D) y el video en una ventanita flotante que se arrastra, de 200 × 200 px y sin controles: la radio solo se sintoniza o se apaga desde el reproductor. La ventana ya no se minimiza.
+- **Ventanitas:** de vez en cuando aparece una ventana emergente con humor de la casa (16 chistes y 3 con datos reales: la próxima tocata, un artista del archivo y el «neofetch» del colectivo), con sonido, siempre cerrable y solo en huecos vacíos. Los huevos de pascua abren su propia ventanita; el 666 trae una cascada de alertas.
+- **Pantallas de puntaje** de juego de ritmo (con números reales) al ganar algunos logros y al terminar los nanojuegos; **«+100»** al ganar cualquier logro.
+- **Nanojuegos «BASURA FEVER»:** 7 microjuegos de 4 segundos (aplasta, sintoniza, salta, fotocopia, atrapa, no toques, cierra), 4 vidas y aceleración.
+- **Fondos por estilo** con macrobloques de compresión rota (y cielo Y2K con grilla en Frutiger y Ventanas).
+- **Objetos 3D de pocos polígonos** que giran junto al título de su sección (CD, casete, VHS, fanzine, memory card, entrada, bolsa de basura); el CD gira más rápido con la radio sintonizada.
+- **Publicaciones rehechas:** estante con los lomos, fotocopiadora con luz de escáner, pantallita verde y hoja de contacto, y ventana de propiedades con los datos.
+- **Haz tu fanzine rehecho:** la hoja se ve como se imprime (sobre una mesa de corte, con dobleces y corte), instrucciones de boleta y 7 tratamientos para las imágenes, en la vista previa y en el PDF: fotocopia en blanco y negro, fotocopia ácida, quemada, mosheada, chorreada y polígonos.
+- **Corte ASCII:** uno de cada tres cortes entre páginas (siempre en el estilo Consola) es un mosaico de letras MX0#.
+- **404:** diálogo de jefe de RPG, cascada de la bestia, bolsa 3D. **Archivo:** combo de scroll tipo juego de skate.
+- **Privacidad:** se suman el mazo del azar y el visualizador elegido a lo que se guarda en el navegador.
+- **Revisiones** (ponytail-review, ponytail-audit, design-critique): 16 arreglos, entre ellos mover la ventanita del video sin arrastrar (doble clic), devolver el foco al salir de los nanojuegos, no abrir ventanitas mientras se escribe, interruptores del banner de 25 px de alto en celular y una prueba nueva del mazo del azar (herramientas/test_mazo.mjs).
+
 ### Versión 13.6
 
 Segunda pasada de la estética «meow mix», más fiel y en más lugares (la 13.4 se había quedado corta).

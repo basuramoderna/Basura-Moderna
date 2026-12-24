@@ -572,7 +572,7 @@
   document.querySelectorAll(".ventana").forEach(ventana => {
     const barra = ventana.querySelector(":scope > .ventana-barra");
     const cuerpo = ventana.querySelector(":scope > .ventana-cuerpo");
-    if (!barra || !cuerpo || barra.querySelector(".ventana-minimizar")) return;
+    if (!barra || !cuerpo || barra.querySelector(".ventana-minimizar") || ventana.classList.contains("ventana-fija")) return;  // 13.7: las fijas no se minimizan
     barra.querySelectorAll("i").forEach(i => i.remove());
     cuerpo.id = cuerpo.id || "ventana-cuerpo-" + (++numeroVentana);
     const nombre = "ventana " + nombreLegible(barra.textContent.trim());

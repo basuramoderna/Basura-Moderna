@@ -52,12 +52,7 @@
     min-height: 36px;
     padding: 5px 16px;
   }
-  .publicacion {
-    display: grid;
-    grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr);
-    border: 1px solid var(--borde);
-    background: #1a1a19;
-  }
+
   .lector {
     min-width: 0;
     overflow: hidden;
@@ -114,29 +109,8 @@
     object-fit: contain;
     background: #0e0e0d;
   }
-  .mandos-folio {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 14px;
-    border-top: 1px solid var(--borde);
-    background: #181818;
-  }
-  .publicacion-info {
-    padding: clamp(22px,3.2vw,45px);
-    align-self: center;
-  }
-  .publicacion-info h3 {
-    font-size: clamp(2rem,3vw,3.5rem);
-    margin: 11px 0 18px;
-  }
-  .publicacion-info p+p {
-    margin-top: 12px;
-  }
-  .publicacion-info .sello-info {
-    color: #ffa094;
-  }
+
+
   .folio-pie {
     font: 400 .82rem/1.5 var(--mono);
     padding: 10px 14px 12px;
@@ -150,9 +124,6 @@
   @media (max-width: 760px) {
     .plancha {
       inset: 0 -6% 0 -2%;
-    }
-    .publicacion {
-      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 520px) {
@@ -244,31 +215,160 @@
     font: .82rem var(--mono);
     color: var(--acido);
   }
+  /* 13.7: las instrucciones como una boleta impresa, con números de recorte */
   .taller-pasos {
+    counter-reset: paso;
+    display: grid;
+    gap: 6px;
+    max-width: 760px;
     margin: .6rem 0 1.4rem;
-    padding-left: 1.3rem;
-    color: var(--ceniza);
-    line-height: 1.6;
+    padding: 14px 16px 14px 14px;
+    list-style: none;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, rgba(0, 0, 0, .06) 25px 26px), #efeadb;
+    color: #1d1b16;
+    line-height: 1.45;
+    box-shadow: 5px 5px 0 var(--rojo);
+    rotate: -.6deg;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), 97% 100%, 93% calc(100% - 6px), 89% 100%, 85% calc(100% - 6px), 81% 100%, 77% calc(100% - 6px), 73% 100%, 69% calc(100% - 6px), 65% 100%, 61% calc(100% - 6px), 57% 100%, 53% calc(100% - 6px), 49% 100%, 45% calc(100% - 6px), 41% 100%, 37% calc(100% - 6px), 33% 100%, 29% calc(100% - 6px), 25% 100%, 21% calc(100% - 6px), 17% 100%, 13% calc(100% - 6px), 9% 100%, 5% calc(100% - 6px), 0 100%);
+  }
+  .taller-pasos li {
+    counter-increment: paso;
+    display: grid;
+    grid-template-columns: 2.2em minmax(0, 1fr);
+    gap: 8px;
+  }
+  .taller-pasos li::before {
+    content: counter(paso);
+    display: grid;
+    place-items: center;
+    height: 1.7em;
+    background: #13120f;
+    color: #ffe14a;
+    font: 900 1rem/1 var(--display);
+    rotate: -4deg;
+  }
+  .taller-pasos li:nth-child(even)::before {
+    background: var(--rojo);
+    color: #fff;
+    rotate: 5deg;
+  }
+  /* La mesa de corte (verde, con su grilla y su regla) y encima la hoja, con las caras en su lugar de
+     imprenta: arriba de cabeza (4, 3, 2, 1), abajo al derecho (5, 6, contraportada, portada) */
+  .mesa-corte {
+    padding: clamp(16px, 3vw, 34px);
+    border: 2px solid #000;
+    border-radius: 6px;
+    background:
+      linear-gradient(rgba(255, 255, 255, .13) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(255, 255, 255, .13) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(rgba(255, 255, 255, .25) 1px, transparent 1px) 0 0 / 120px 120px,
+      linear-gradient(90deg, rgba(255, 255, 255, .25) 1px, transparent 1px) 0 0 / 120px 120px,
+      #1f6a4c;
+    box-shadow: inset 0 0 0 6px rgba(0, 0, 0, .18);
+  }
+  .hoja-pliego {
+    position: relative;
+    padding: clamp(8px, 1.4vw, 16px);
+    background: #fbfaf5;
+    box-shadow: 4px 6px 0 rgba(0, 0, 0, .35);
+    rotate: -.4deg;
+    overflow: hidden;
+  }
+  .hoja-pliego::before,
+  .hoja-pliego::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 70px;
+    height: 22px;
+    background: rgba(255, 238, 170, .7);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
+    pointer-events: none;
+  }
+  .hoja-pliego::before { left: -14px; top: 8px; rotate: -32deg; }
+  .hoja-pliego::after { right: -14px; bottom: 8px; rotate: -32deg; }
+  .hoja-pliego .luz-escaner {
+    z-index: 3;
+  }
+  .hoja-pliego.escaneando .luz-escaner {
+    animation: escaner-pasa .9s linear 2;
   }
   .taller-caras {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "p4 p3 p2 p1" "p5 p6 contraportada portada";
+    gap: 0;
+    background:
+      linear-gradient(90deg, transparent calc(25% - 1px), #777 calc(25% - 1px) 25%, transparent 25%) 0 0 / 100% 100%,
+      linear-gradient(90deg, transparent calc(50% - 1px), #777 calc(50% - 1px) 50%, transparent 50%) 0 0 / 100% 100%,
+      linear-gradient(90deg, transparent calc(75% - 1px), #777 calc(75% - 1px) 75%, transparent 75%) 0 0 / 100% 100%;
+    position: relative;
   }
+  /* El corte: la línea roja del centro, solo entre la primera y la última columna */
+  .taller-caras::after {
+    content: "";
+    position: absolute;
+    left: 25%;
+    right: 25%;
+    top: calc(50% - 1.5px);
+    height: 3px;
+    background: #e0241b;
+    pointer-events: none;
+  }
+  .taller-caras::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, #777 0 6px, transparent 6px 11px);
+    pointer-events: none;
+  }
+  .ranura-cara[data-cara="portada"] { grid-area: portada; }
+  .ranura-cara[data-cara="p1"] { grid-area: p1; }
+  .ranura-cara[data-cara="p2"] { grid-area: p2; }
+  .ranura-cara[data-cara="p3"] { grid-area: p3; }
+  .ranura-cara[data-cara="p4"] { grid-area: p4; }
+  .ranura-cara[data-cara="p5"] { grid-area: p5; }
+  .ranura-cara[data-cara="p6"] { grid-area: p6; }
+  .ranura-cara[data-cara="contraportada"] { grid-area: contraportada; }
   .ranura-cara {
     position: relative;
     display: block;
     cursor: var(--cursor-mano);
   }
   .vista-cara {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    aspect-ratio: 8.5 / 11;
-    padding: 8px;
-    border: 2px dashed var(--borde);
-    background: #151514 center / cover no-repeat;
+    aspect-ratio: 2.6 / 3.95;
+    margin: 6px;
+    padding: 6px;
+    border: 2px dashed #bdb8aa;
+    background: #f1eee4 center / cover no-repeat;
     transition: border-color .12s;
+  }
+  /* La imagen de las caras de arriba va de cabeza, como en la imprenta (el rótulo queda derecho) */
+  .ranura-cara.de-cabeza .vista-cara::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    rotate: 180deg;
+  }
+  .ranura-cara.de-cabeza .vista-cara {
+    background-image: none !important;
+  }
+  .ranura-cara.de-cabeza.con-imagen .vista-cara::before {
+    background-image: var(--imagen-cara);
+  }
+  .nombre-cara,
+  .pista-cara {
+    position: relative;
+    z-index: 1;
+  }
+  .nombre-corto {
+    display: none;
   }
   .ranura-cara:hover .vista-cara,
   .ranura-cara:focus-within .vista-cara,
@@ -289,23 +389,29 @@
   }
   .pista-cara {
     font: .7rem var(--mono);
-    color: var(--ceniza);
+    color: #5a564c;
     text-align: center;
   }
   .ranura-cara.con-imagen .pista-cara {
     display: none;
   }
+  /* Quitar: una ✕ en la esquina de la cara, para no romper la hoja */
   .quitar-cara {
-    margin-top: 6px;
-    width: 100%;
-    padding: 4px;
-    border: 1px solid var(--borde);
-    background: transparent;
-    color: var(--ceniza);
-    font: .72rem var(--mono);
+    position: absolute;
+    z-index: 2;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0 6px;
+    border: 2px solid #000;
+    background: #fff;
+    color: #000;
+    font: 700 .72rem var(--mono);
     cursor: var(--cursor-mano);
-  }
-  .taller-mandos {
+  }  .taller-mandos {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
@@ -338,15 +444,19 @@
     color: var(--acido);
     margin-top: .8rem;
   }
-  @media (max-width: 1000px) {
-    .taller-caras {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
   @media (max-width: 760px) {
-
-    .taller-caras {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .vista-cara {
+      margin: 3px;
+      padding: 3px;
+    }
+    .nombre-largo {
+      display: none;
+    }
+    .nombre-corto {
+      display: inline !important;
+    }
+    .pista-cara {
+      display: none;
     }
   }
   #habla-contenido {
@@ -367,82 +477,279 @@
 
 /* ---- Publicaciones y Tipografías (11.3) ---- */
 @layer sitio {
-  /* Un fanzine a la vez: lector arriba, información abajo, flechas a los lados */
+  /* Publicaciones (13.7): el estante de lomos arriba; abajo, la fotocopiadora (vidrio, luz del escáner,
+     pantallita verde, hoja de contacto) y la ventana de propiedades del archivo. */
   .estante-publicaciones {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: clamp(10px, 2.5vw, 28px);
     margin-top: 1.4rem;
   }
-  .estante-publicaciones.una-sola {
-    grid-template-columns: minmax(0, 1fr);
+  .lomos {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 10px 14px 0;
+    border-bottom: 10px solid #3a2a1c;
+    box-shadow: 0 6px 0 #1b130c, 0 12px 18px rgba(0, 0, 0, .5);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .lomo {
+    display: grid;
+    flex: 0 0 auto;
+    align-content: space-between;
+    gap: 8px;
+    width: clamp(120px, 15vw, 170px);
+    min-height: 112px;
+    padding: 10px 10px 8px;
+    border: 2px solid #000;
+    border-bottom: 0;
+    position: relative;
+    background: linear-gradient(90deg, #cfc9b8, #ece7da 12%, #e3ded0 88%, #b9b3a3);
+    color: #13120f;
+    text-align: left;
+    rotate: var(--giro, 0deg);
+    transform-origin: bottom center;
+    cursor: var(--cursor-mano);
+    transition: translate .12s steps(2);
+  }
+  .lomo:nth-child(3n+2) { background: linear-gradient(90deg, #d8a3b8, #f7d6e3 12%, #f1cddc 88%, #c993a9); }
+  .lomo:nth-child(3n) { background: linear-gradient(90deg, #b9d09a, #dcf0bd 12%, #d1e8af 88%, #a6c182); }
+  .lomo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../../assets/trama.webp");
+    opacity: .18;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .lomo[aria-pressed="true"] {
+    translate: 0 -10px;
+    box-shadow: 0 0 0 3px var(--acido), 5px 0 0 3px var(--rojo);
+  }
+  .lomo:is(:hover, :focus-visible) {
+    translate: 0 -6px;
+  }
+  .lomo-codigo {
+    width: max-content;
+    padding: 2px 5px;
+    background: #13120f;
+    color: #e3dfd3;
+    font: 11px/1.2 var(--letra-pixel);
+    letter-spacing: .08em;
+  }
+  .lomo-titulo {
+    font: italic 900 1.05rem/1 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -.04em;
+  }
+  .lomo-tipo {
+    font: 700 11px/1.2 var(--mono);
+    text-transform: uppercase;
+    opacity: .75;
   }
   .escenario-publicacion {
     min-width: 0;
+    margin-top: 18px;
   }
-  .estante-publicaciones .publicacion {
-    grid-template-columns: minmax(0, 1fr);
+  .publicacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
+    gap: 18px;
+    border: 0;
+    background: none;
   }
-  .estante-publicaciones .publicacion-info {
-    max-width: 68ch;
-    margin: 0 auto;
-    text-align: center;
-    border-top: 1px solid var(--borde);
+  /* La fotocopiadora: cuerpo gris de máquina de oficina, el vidrio oscuro con grilla */
+  .fotocopiadora {
+    border: 2px solid #000;
+    border-radius: 10px 10px 6px 6px;
+    background: linear-gradient(180deg, #d9d6cd, #b6b2a7);
+    box-shadow: inset 0 2px 0 #fff, inset 0 -4px 0 #8d897f, 6px 6px 0 var(--rojo);
+    padding: 12px;
+    color: #13120f;
   }
-  .flecha-publicacion {
+  .fotocopiadora .atril {
+    min-height: 360px;
+    border: 3px solid #1d1d1b;
+    border-radius: 4px;
+    background:
+      linear-gradient(rgba(120, 255, 170, .06) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, rgba(120, 255, 170, .06) 1px, transparent 1px) 0 0 / 22px 22px,
+      radial-gradient(120% 90% at 50% 40%, #33362f, #121311);
+    overflow: hidden;
+  }
+  .luz-escaner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -30%;
+    height: 22%;
+    background: linear-gradient(180deg, transparent, rgba(160, 255, 200, .25) 40%, rgba(240, 255, 245, .85) 50%, rgba(160, 255, 200, .25) 60%, transparent);
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .atril.escaneando .luz-escaner {
+    animation: escaner-pasa .55s linear;
+  }
+  .atril.escaneando .folio {
+    animation: folio-corte .3s steps(3);
+  }
+  @keyframes escaner-pasa {
+    0% { top: -25%; opacity: 1; }
+    100% { top: 105%; opacity: 1; }
+  }
+  @keyframes folio-corte {
+    0% { clip-path: inset(0 0 66% 0); translate: 6px 0; filter: url(#fotocopia); }
+    50% { clip-path: inset(0 0 33% 0); translate: -4px 0; filter: url(#fotocopia); }
+    100% { clip-path: inset(0); translate: 0; filter: none; }
+  }
+  .panel-copiadora {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 0 8px;
+  }
+  .tecla-copiadora {
     display: grid;
     place-items: center;
-    width: clamp(46px, 6vw, 72px);
-    aspect-ratio: 1;
-    border: 2px solid var(--hueso);
-    background: var(--tinta-fotocopia);
-    color: var(--hueso);
-    font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
-    box-shadow: 4px 4px 0 var(--rojo);
+    width: 44px;
+    height: 36px;
+    border: 2px solid #000;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #4c4a45, #2a2926);
+    color: #e9e6dd;
+    font: 16px/1 var(--letra-sistema);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .25), 0 3px 0 #000;
     cursor: var(--cursor-mano);
-    transition: transform .08s, box-shadow .08s, background .08s;
   }
-  .flecha-publicacion:is(:hover, :focus-visible) {
-    background: var(--rojo);
-    color: var(--tinta-fotocopia);
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--hueso);
+  .tecla-copiadora:active {
+    translate: 0 2px;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .2), 0 1px 0 #000;
   }
-  .flecha-publicacion:active {
-    transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--hueso);
+  .tecla-copiadora:disabled {
+    opacity: .4;
+    cursor: default;
   }
-  .cuenta-publicaciones {
-    grid-column: 1 / -1;
-    margin: 0;
-    color: var(--ceniza);
-    font: var(--cuerpo-chico)/1 var(--letra-pixel);
+  .pantalla-lcd {
+    min-width: 9.5em;
+    padding: 6px 12px 5px;
+    border: 2px solid #000;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #a8d68a, #8fc070);
+    color: #13240c;
+    font: 18px/1 var(--letra-pixel);
     letter-spacing: .1em;
     text-align: center;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35);
   }
-  @media (max-width: 760px) {
-    /* En el celular las flechas van abajo, a los lados del contador */
-    .estante-publicaciones {
-      grid-template-columns: auto 1fr auto;
+  .hoja-contacto {
+    display: flex;
+    gap: 6px;
+    padding: 8px 6px;
+    border: 2px solid #000;
+    background: #111;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .miniatura-pagina {
+    position: relative;
+    flex: 0 0 auto;
+    width: 54px;
+    aspect-ratio: 4 / 5;
+    padding: 0;
+    border: 2px solid #3a3a38;
+    background: #e3dfd3;
+    cursor: var(--cursor-mano);
+    overflow: hidden;
+  }
+  .miniatura-pagina img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.4);
+  }
+  .miniatura-pagina span {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    padding: 0 3px;
+    background: #000;
+    color: #fff;
+    font: 10px/1.3 var(--letra-pixel);
+  }
+  .miniatura-pagina[aria-current="true"] {
+    border-color: var(--acido);
+    outline: 2px solid var(--rojo);
+  }
+  .miniatura-pagina[aria-current="true"] img {
+    filter: url(#fotocopia);
+  }
+  .fotocopiadora .folio-pie {
+    padding: 8px 2px 0;
+    color: #2a2926;
+    min-height: 2.6em;
+  }
+  /* Propiedades del archivo: ventana de escritorio con los datos */
+  .propiedades {
+    align-self: start;
+    padding: 0;
+    border: 1px solid #0831d9;
+    border-radius: 8px 8px 3px 3px;
+    background: #ece9d8;
+    color: #111;
+    box-shadow: 0 0 0 1px #000, 6px 6px 0 var(--acido);
+  }
+  .propiedades-barra {
+    padding: 6px 10px;
+    border-radius: 7px 7px 0 0;
+    background: var(--barra-ventana-xp);
+    color: #fff;
+    font: 700 13px/1.2 Tahoma, Verdana, sans-serif;
+    text-shadow: 1px 1px 0 #0a1e6a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .propiedades-cuerpo {
+    padding: 16px 18px 18px;
+    font: 14px/1.45 var(--letra-texto);
+  }
+  .propiedades .sello-info {
+    color: #b31d14;
+  }
+  .propiedades h3 {
+    margin: 4px 0 14px;
+    color: #111;
+    font: italic 900 clamp(1.6rem, 2.4vw, 2.3rem)/.95 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -.04em;
+  }
+  .propiedades-datos {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 14px;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid #919b9c;
+    background: #fff;
+  }
+  .propiedades-datos dt {
+    color: #444;
+  }
+  .propiedades-datos dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .propiedades-nota {
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .publicacion {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .escenario-publicacion {
-      grid-column: 1 / -1;
-      grid-row: 1;
-    }
-    .flecha-anterior,
-    .flecha-siguiente,
-    .cuenta-publicaciones {
-      grid-row: 2;
-    }
-    .flecha-anterior {
-      grid-column: 1;
-    }
-    .cuenta-publicaciones {
-      grid-column: 2;
-    }
-    .flecha-siguiente {
-      grid-column: 3;
+    .fotocopiadora .atril {
+      min-height: 300px;
     }
   }
 

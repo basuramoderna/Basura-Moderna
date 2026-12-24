@@ -4,8 +4,8 @@
 //   1. Filtros SVG: fotocopia de 4 tintas, quemado con aberración y línea temblorosa (rotoscopia)
 //   2. Chorreo: pixel sorting vertical de verdad en los logos (y el 404), que se derrite más al pasar
 //   3. Franjas de macrobloques con los colores del estilo bajo los banners y sobre el pie
-//   4. Corte duro entre páginas: fundido a macrobloques, corte, y la página nueva los suelta
-//   5. CAPTCHA «No soy una rata» del 404
+//   3. Corte duro entre páginas: fundido a macrobloques, corte, y la página nueva los suelta
+//   4. CAPTCHA «No soy una rata» del 404
 (() => {
   const quieto = () => movimientoReducido.matches;
   const raiz = document.documentElement;
@@ -84,7 +84,7 @@
     const lx = lienzo.getContext("2d");
     const salida = lx.createImageData(w, H), d = salida.data;
     const luz = i => original[i] * .299 + original[i + 1] * .587 + original[i + 2] * .114;
-    // Rotoscopia hecha aquí y no con el filtro SVG (que en un logo grande se come los cuadros): 8 copias
+    // Rotoscopia hecha aquí y no con el filtro SVG (que en un logo grande se come los cuadros): 5 copias
     // del logo con el trazo corrido ±2,5 px por un ruido suave distinto cada una, que se turnan 8 veces
     // por segundo. Se arman de a una, sin trabar la carga.
     const copias = [original];
@@ -105,7 +105,7 @@
         }
       }
       copias.push(copia);
-      if (copias.length < 9) setTimeout(temblor, 60);
+      if (copias.length < 6) setTimeout(temblor, 60);  // 5 dibujos además del original: el temblor se nota igual y ocupa menos memoria
     };
     if (!quieto()) setTimeout(temblor, 300);
     // Columnas: dónde parte cada chorro y sus píxeles ordenados, una sola vez. Tramo «corto» (el último
@@ -184,7 +184,9 @@
       marco.append(hecho.lienzo);
       const calzar = () => Object.assign(hecho.lienzo.style, { width: img.offsetWidth + "px", left: img.offsetLeft + "px", top: img.offsetTop + "px" });
       calzar();
-      if ("ResizeObserver" in window) new ResizeObserver(calzar).observe(img);
+      // se recalza si cambia el logo o lo que lo rodea (en la portada, la cinta de arriba carga después)
+      if ("ResizeObserver" in window) { const ro = new ResizeObserver(calzar); ro.observe(img); ro.observe(marco); }
+      addEventListener("load", calzar, { once: true });
       const zona = marco.closest(".cab-seccion, .portada") || marco;
       zona.addEventListener("pointerenter", () => hecho.derretir(true));
       zona.addEventListener("pointerleave", () => hecho.derretir(false));
@@ -219,39 +221,78 @@
     });
   }
 
-  // ---- 3. Franjas de macrobloques ----
-  // Bajo cada banner y sobre el pie, como si la imagen se rompiera al pasar a la página: bloques de los
-  // colores del estilo, que se reordenan 2 veces por segundo mientras se ven.
-  function franja(donde, arriba) {
-    const lienzo = document.createElement("canvas");
-    lienzo.className = "franja-macro" + (arriba ? " arriba" : "");
-    lienzo.setAttribute("aria-hidden", "true");
-    lienzo.width = 120; lienzo.height = 4;
-    const x = lienzo.getContext("2d");
-    const pintar = () => {
-      const colores = coloresEstilo();
-      x.clearRect(0, 0, 120, 4);
-      for (let k = 0; k < 120;) {
-        const ancho = 1 + azar(azar(3) ? 3 : 9), alto = 1 + azar(4);
-        if (Math.random() < .35) { k += ancho; continue; }  // huecos: se ve lo de atrás
-        x.fillStyle = colores[azar(colores.length)];
-        x.fillRect(k, arriba ? 0 : 4 - alto, ancho, alto);
-        k += ancho;
+  // ---- Fondo por estilo (13.7) ----
+  // Una capa fija detrás de todo, dibujada una sola vez (y de nuevo si cambia el estilo o la ventana):
+  // macrobloques de compresión rota con los colores del estilo, más tupidos en los bordes que al centro
+  // (donde va el contenido), con algunos bloques rayados como los de un JPEG que se rompe. Frutiger y
+  // Ventanas suman un cielo Y2K: horizonte con grilla en perspectiva y burbujas o cerros de polígonos.
+  const fondo = document.createElement("canvas");
+  fondo.className = "fondo-webcore";
+  fondo.setAttribute("aria-hidden", "true");
+  document.body.prepend(fondo);
+  function pintarFondo() {
+    const paleta = raiz.dataset.paleta || "noctan", colores = coloresEstilo().slice(0, 7);
+    const W = Math.ceil(innerWidth / 8), H = Math.ceil(innerHeight / 8);
+    fondo.width = W; fondo.height = H;
+    fondo.dataset.paleta = paleta;
+    const x = fondo.getContext("2d");
+    x.clearRect(0, 0, W, H);
+    const lado = W < 100 ? .2 : .16;  // ancho de cada borde, en proporción
+    for (let k = 0; k < W * H / 9; k++) {
+      const bx = Math.random() * W, by = Math.random() * H;
+      const borde = Math.min(bx / W, 1 - bx / W);
+      if (borde > lado && Math.random() > .04) continue;
+      const pw = [1, 1, 2, 2, 3, 4][azar(6)], ph = [1, 1, 2][azar(3)];
+      x.globalAlpha = (borde < lado * .5 ? .42 : .2) * Math.random();
+      x.fillStyle = colores[azar(colores.length)];
+      x.fillRect(Math.floor(bx), Math.floor(by), pw, ph);
+      if (Math.random() < .08) {  // bloque rayado (una «base DCT» del JPEG)
+        x.globalAlpha *= .8;
+        x.fillStyle = "#000";
+        for (let r = 0; r < ph * 2; r++) if (r % 2) x.fillRect(Math.floor(bx), Math.floor(by) + r / 2, pw, .5);
       }
-    };
-    pintar();
-    donde.append(lienzo);
-    mirar(lienzo);
-    setInterval(() => { if (anda(lienzo)) pintar(); }, 500);
+    }
+    // tirones horizontales de datamosh: una fila corrida unos bloques
+    for (let k = 0; k < 6; k++) {
+      const fy = azar(H), largo = 4 + azar(12), desde = Math.random() < .5 ? azar(Math.ceil(W * lado)) : W - azar(Math.ceil(W * lado)) - largo;
+      x.globalAlpha = .18;
+      x.fillStyle = colores[azar(colores.length)];
+      x.fillRect(desde, fy, largo, 1);
+    }
+    if (paleta === "aero" || paleta === "w2k") {
+      // horizonte Y2K: grilla en perspectiva abajo, y burbujas (Frutiger) o cerros de polígonos (Ventanas)
+      const hy = Math.round(H * .78);
+      x.globalAlpha = .16;
+      x.strokeStyle = colores[2] || "#7fd8ff";
+      x.lineWidth = .5;
+      for (let k = -12; k <= 12; k++) { x.beginPath(); x.moveTo(W / 2 + k * 2, hy); x.lineTo(W / 2 + k * W / 10, H); x.stroke(); }
+      for (let k = 0; k < 6; k++) { const yy = hy + (H - hy) * (k / 6) ** 1.8; x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); }
+      if (paleta === "aero") {
+        for (let k = 0; k < 14; k++) {
+          const bx = Math.random() < .5 ? Math.random() * W * lado : W - Math.random() * W * lado, by = Math.random() * H * .75, r = 1.5 + Math.random() * 4;
+          x.globalAlpha = .22;
+          x.beginPath(); x.arc(bx, by, r, 0, Math.PI * 2); x.strokeStyle = "#e8fbff"; x.stroke();
+          x.globalAlpha = .3; x.fillStyle = "#ffffff"; x.fillRect(bx - r * .4, by - r * .5, Math.max(.6, r * .3), Math.max(.6, r * .2));
+        }
+      } else {
+        x.globalAlpha = .14;
+        x.fillStyle = colores[4] || "#2c6e3f";
+        x.beginPath(); x.moveTo(0, hy);
+        for (let k = 0; k <= 10; k++) x.lineTo(k * W / 10, hy - 2 - Math.abs(Math.sin(k * 1.7)) * H * .1);
+        x.lineTo(W, hy); x.closePath(); x.fill();
+      }
+    }
+    x.globalAlpha = 1;
   }
-  document.querySelectorAll(".cab-seccion, .portada").forEach(b => franja(b, false));
-  const pie = document.querySelector("footer.pie");
-  if (pie) franja(pie, true);
+  pintarFondo();
+  new MutationObserver(pintarFondo).observe(raiz, { attributes: true, attributeFilter: ["data-paleta"] });
+  let esperaFondo = 0;
+  addEventListener("resize", () => { clearTimeout(esperaFondo); esperaFondo = setTimeout(pintarFondo, 300); });
 
-  // ---- 4. Corte duro entre páginas ----
-  // Tiempo fijo: la página se funde a macrobloques en 200 ms, a los 300 ms se cambia de página, y la nueva
-  // parte con esos mismos bloques (la cabeza de cada página los pone antes del primer cuadro) y los suelta
-  // en 300 ms. Los bloques son de los colores del estilo elegido. Nunca destellos: todo es un fundido.
+  // ---- 3. Corte duro entre páginas ----
+  // Tiempo fijo y corto: la página se funde a macrobloques en 120 ms, a los 150 ms se cambia de página, y
+  // la nueva parte con esos mismos bloques (la cabeza de cada página los pone antes del primer cuadro) y
+  // los suelta en 180 ms. Los bloques son de los colores del estilo elegido. Nunca destellos: todo es un fundido.
   function bloques(lienzo) {
     // celdas de ~28 px, sea cual sea la forma de la pantalla (en celular no quedan estiradas)
     const ANCHO = Math.ceil(innerWidth / 28), ALTO = Math.ceil(innerHeight / 28);
@@ -268,10 +309,21 @@
       piezas.push([k, y, pw, ph, colores[azar(colores.length)], Math.random()]);
     }
     piezas.sort((a, b) => a[5] - b[5]);
+    // Variante «mosaico ASCII» (como el final del video: todo se vuelve MMMM): en el estilo Consola siempre,
+    // en los demás uno de cada tres cortes. Celdas de 1 bloque con una letra encima, a 4× de resolución.
+    const ascii = raiz.dataset.paleta === "mate" || Math.random() < .33;
+    if (ascii) { lienzo.width = ANCHO * 4; lienzo.height = ALTO * 4; x.font = "bold 4px monospace"; x.textBaseline = "top"; }
     return parte => {  // parte 0..1: cuántas piezas se ven
-      x.clearRect(0, 0, ANCHO, ALTO);
+      x.clearRect(0, 0, lienzo.width, lienzo.height);
       const hasta = Math.round(piezas.length * parte);
-      for (let i = 0; i < hasta; i++) { const [k, y, pw, ph, c] = piezas[i]; x.fillStyle = c; x.fillRect(k, y, pw, ph); }
+      for (let i = 0; i < hasta; i++) {
+        const [k, y, pw, ph, c] = piezas[i];
+        x.fillStyle = c;
+        if (!ascii) { x.fillRect(k, y, pw, ph); continue; }
+        x.fillRect(k * 4, y * 4, pw * 4, ph * 4);
+        x.fillStyle = "#000";
+        for (let a = 0; a < ph; a++) for (let b = 0; b < pw; b++) x.fillText("MX0#"[(k + b + y + a) % 4], (k + b) * 4 + .5, (y + a) * 4);
+      }
     };
   }
   function cortina() {
@@ -289,19 +341,21 @@
     const x = lienzo.getContext("2d");
     const foto = new Image();
     foto.onload = () => {
-      const ANCHO = lienzo.width = foto.width, ALTO = lienzo.height = foto.height;
+      lienzo.width = foto.width; lienzo.height = foto.height;
       x.drawImage(foto, 0, 0);
       raiz.classList.remove("cortando");
+      // celdas del tamaño de un bloque (en el mosaico ASCII el lienzo va a 4× y cada bloque mide 4 px)
+      const lado = foto.width > Math.ceil(innerWidth / 28) * 2 ? 4 : 1;
       const celdas = [];
-      for (let y = 0; y < ALTO; y++) for (let k = 0; k < ANCHO; k++) celdas.push([k, y]);
+      for (let y = 0; y < foto.height; y += lado) for (let k = 0; k < foto.width; k += lado) celdas.push([k, y]);
       celdas.sort(() => Math.random() - .5);
       setTimeout(() => {
-        lienzo.classList.add("soltando");  // fundido de 300 ms en el CSS
-        [.25, .5, .75].forEach((v, i) => setTimeout(() => {
-          celdas.slice(Math.round(celdas.length * (v - .25)), Math.round(celdas.length * v)).forEach(([k, y]) => x.clearRect(k, y, 1, 1));
-        }, 75 * (i + 1)));
-        setTimeout(() => lienzo.remove(), 320);
-      }, 80);
+        lienzo.classList.add("soltando");  // fundido de 180 ms en el CSS
+        [.33, .66].forEach((v, i) => setTimeout(() => {
+          celdas.slice(Math.round(celdas.length * (v - .33)), Math.round(celdas.length * v)).forEach(([k, y]) => x.clearRect(k, y, lado, lado));
+        }, 60 * (i + 1)));
+        setTimeout(() => lienzo.remove(), 200);
+      }, 30);
     };
     foto.onerror = () => { raiz.classList.remove("cortando"); lienzo.remove(); };
     foto.src = window.bmCorte;
@@ -310,14 +364,15 @@
     if (e.persisted) { document.querySelectorAll(".corte-duro").forEach(c => c.remove()); raiz.classList.remove("cortando"); }
   });
 
-  // Varios sonidos: cada corte elige uno, todos de menos de 300 ms para que terminen antes del cambio
+  // Varios sonidos: cada corte elige uno, todos de menos de 200 ms (terminan antes del cambio de página).
+  // Sin ruido blanco: la estática era molesta (13.7).
   const SONIDOS_CORTE = [
-    () => sonidoEfecto("tartamudeo", { largo: .3 }),
-    () => { sonidoEfecto("estatica", { desde: .1, largo: .28, volumen: .35 }); sonidoEfecto("blip", { volumen: .3 }); },
-    () => sonidoEfecto("cinta_frena", { largo: .3, velocidad: 1.6 }),
-    () => { sonidoEfecto("error", { largo: .3, volumen: .35 }); sonidoEfecto("estatica", { largo: .12, volumen: .3 }); },
-    () => sonidoEfecto("conexion", { desde: .25, largo: .3, volumen: .35 }),
-    () => sonidoEfecto("tartamudeo", { largo: .3, velocidad: .8 })
+    () => sonidoEfecto("tartamudeo", { largo: .18 }),
+    () => sonidoEfecto("blip", { volumen: .3 }),
+    () => sonidoEfecto("cinta_frena", { largo: .18, velocidad: 1.8 }),
+    () => sonidoEfecto("error", { largo: .18, volumen: .3 }),
+    () => sonidoEfecto("conexion", { desde: .25, largo: .18, volumen: .3 }),
+    () => sonidoEfecto("blip", { volumen: .3, velocidad: .7 })
   ];
   let ultimoSonido = -1;
 
@@ -337,16 +392,69 @@
       SONIDOS_CORTE[ultimoSonido = i]();
     }
     const lienzo = cortina(), pintar = bloques(lienzo);
-    lienzo.classList.add("entrando");  // fundido de 200 ms en el CSS
-    [.2, .4, .6, .8, 1].forEach((v, i) => setTimeout(() => pintar(v), 50 * i));
+    lienzo.classList.add("entrando");  // fundido de 120 ms en el CSS
+    [.33, .66, 1].forEach((v, i) => setTimeout(() => pintar(v), 50 * i));
     setTimeout(() => {
       try { sessionStorage.setItem("bm-corte", JSON.stringify({ t: Date.now(), img: lienzo.toDataURL() })); } catch {}
-    }, 210);
-    setTimeout(() => { location.href = destino.href; }, 300);
+      location.href = destino.href;
+    }, 150);
     setTimeout(() => lienzo.remove(), 1600);  // si la navegación no ocurre, no deja la pantalla tapada
   });
 
-  // ---- 5. CAPTCHA «No soy una rata» (404) ----
+  // ---- Diálogo de jefe de RPG en el 404 (13.7) ----
+  // La bolsa de basura (que gira arriba, js/poligonos.js) reta a quien se perdió, letra por letra, con la
+  // palabra clave en rojo. El texto entero está también en un párrafo para lectores de pantalla.
+  if (aviso404) {
+    const LINEAS = [["¿Y tú qué haces ", "AQUÍ", "?"], ["Esta página ", "NO EXISTE", ". Nunca existió."], ["¿Vas a volver al ", "INICIO", " o qué?"]];
+    const caja = nodo("div", "dialogo-rpg");
+    const visible = nodo("p", "dialogo-rpg-texto");
+    visible.setAttribute("aria-hidden", "true");
+    const lector = nodo("p", "solo-lector", LINEAS.map(l => l.join("")).join(" "));
+    const seguir = nodo("button", "dialogo-rpg-seguir", "▼");
+    seguir.type = "button";
+    seguir.setAttribute("aria-label", "Seguir leyendo");
+    caja.append(visible, lector, seguir);
+    aviso404.after(caja);
+    let linea = 0, escribiendo = 0;
+    const mostrar = () => {
+      clearInterval(escribiendo);
+      const [a, b, c] = LINEAS[linea];
+      const total = a.length + b.length + c.length;
+      const pintar = n => {
+        visible.replaceChildren(document.createTextNode(a.slice(0, n)), nodo("b", "", b.slice(0, Math.max(0, n - a.length))), document.createTextNode(c.slice(0, Math.max(0, n - a.length - b.length))));
+      };
+      if (quieto()) { pintar(total); return; }
+      let n = 0;
+      escribiendo = setInterval(() => { pintar(++n); if (n >= total) clearInterval(escribiendo); }, 55);
+      window.sonidoEfecto?.("blip", { volumen: .2, velocidad: .6 });
+    };
+    seguir.addEventListener("click", () => { linea = (linea + 1) % LINEAS.length; mostrar(); });
+    mostrar();
+  }
+
+  // ---- Combo de scroll (13.7), como el puntaje de un juego de skate ----
+  // En el archivo de tocatas, si bajas rápido, abajo a la derecha aparece «12 345 × 3» (los píxeles
+  // recorridos y un multiplicador por velocidad); se apaga al parar. Adorno: no tapa clics.
+  if (document.getElementById("archivo")) {
+    const combo = nodo("span", "combo-scroll");
+    combo.setAttribute("aria-hidden", "true");
+    document.body.append(combo);
+    let antesY = scrollY, antesT = performance.now(), suma = 0, apagar = 0;
+    addEventListener("scroll", () => {
+      if (quieto()) return;
+      const t = performance.now(), v = Math.abs(scrollY - antesY) / Math.max(1, t - antesT) * 1000;
+      suma += Math.abs(scrollY - antesY);
+      antesY = scrollY; antesT = t;
+      if (v > 1800) {
+        combo.textContent = Math.round(suma).toLocaleString("es-CL") + " × " + Math.min(9, 1 + Math.floor(v / 1500));
+        combo.classList.add("andando");
+      }
+      clearTimeout(apagar);
+      apagar = setTimeout(() => { combo.classList.remove("andando"); suma = 0; }, 450);
+    }, { passive: true });
+  }
+
+  // ---- 4. CAPTCHA «No soy una rata» (404) ----
   const captcha = document.querySelector(".captcha-rata input");
   if (captcha) {
     const dice = document.querySelector(".captcha-rata-dice");

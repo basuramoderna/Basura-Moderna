@@ -5,7 +5,6 @@
    y con «Movimiento: no» se queda todo quieto (css/estados.css y el propio script).
      1. Corte duro (macrobloques entre páginas)
      2. Línea temblorosa (rotoscopia) y chorreo de los logos
-     3. Franjas de macrobloques
      4. Fotocopia ácida y quemado en imágenes
      5. Globos y miras Y2K
      6. Ventanas emergentes webcore: avisos de logro
@@ -24,11 +23,11 @@
     pointer-events: none;
   }
   .corte-duro.entrando {
-    animation: corte-funde .2s linear both;
+    animation: corte-funde .12s linear both;
   }
   .corte-duro.soltando {
     opacity: 0;
-    transition: opacity .3s linear;
+    transition: opacity .18s linear;
   }
   @keyframes corte-funde {
     from { opacity: 0; }
@@ -43,10 +42,25 @@
     background: var(--corte) 0 0 / 100% 100%;
     image-rendering: pixelated;
     pointer-events: none;
-    animation: corte-suelta .3s 1.2s linear forwards;
+    animation: corte-suelta .2s 1s linear forwards;
   }
   @keyframes corte-suelta {
     to { opacity: 0; visibility: hidden; }
+  }
+
+  /* Fondo por estilo (13.7): capa fija detrás del contenido, sobre la trama de cada estilo. Frutiger y
+     Ventanas llevan además un cielo de degradado arriba, muy tenue. */
+  .fondo-webcore {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100vw;
+    height: 100vh;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  .fondo-webcore:is([data-paleta="aero"], [data-paleta="w2k"]) {
+    background: linear-gradient(180deg, rgba(120, 200, 255, .10), transparent 45%, rgba(160, 230, 255, .06) 78%, transparent);
   }
 
   /* ---- 2. Rotoscopia y chorreo ---- */
@@ -68,24 +82,10 @@
   .cab-seccion .titulo-marca .chorreo {
     animation: corte-digital 7s steps(1) infinite;
   }
-
-  /* ---- 3. Franjas de macrobloques ---- */
-  .franja-macro {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    z-index: 2;
-    width: 100%;
-    height: 22px;
-    image-rendering: pixelated;
-    pointer-events: none;
-  }
-  .franja-macro.arriba {
-    top: 0;
-    bottom: auto;
-  }
-  footer.pie {
-    position: relative;
+  /* En la portada la sombra de color del estilo estaba en la imagen (que ahora queda invisible): pasa al
+     lienzo, y así también los chorros la llevan */
+  .logo-portada .chorreo {
+    filter: drop-shadow(4px 4px 0 var(--rojo)) drop-shadow(3px 5px 0 #090909);
   }
 
   /* ---- 4. Fotocopia ácida y quemado ---- */
@@ -224,7 +224,7 @@
     height: 22px;
     padding: 0 8px;
     border-radius: 4px 4px 0 0;
-    background: linear-gradient(180deg, #3d95ff, #0a56e0 45%, #0846c4 55%, #1d6cf2);
+    background: var(--barra-ventana-xp);
     color: #fff;
     font: 700 11px/22px var(--letra-pixel);
     letter-spacing: .04em;
@@ -273,5 +273,393 @@
     margin-top: 8px;
     color: var(--amarillo);
     font: 12px/1.3 var(--letra-pixel);
+  }
+}
+
+/* ==========================================================================
+   Ventanitas y pantallas de puntaje (13.7, js/ventanitas.js)
+   Cuadros de diálogo de escritorio de los 2000 (sin logos de nadie) y resultados de juego de ritmo.
+   ========================================================================== */
+@layer sitio {
+  .ventanita {
+    position: absolute;
+    z-index: 70;
+    width: min(290px, calc(100vw - 24px));
+    border: 1px solid #0831d9;
+    border-radius: 8px 8px 3px 3px;
+    background: #ece9d8;
+    color: #111;
+    font: 13px/1.35 Tahoma, Verdana, "Segoe UI", sans-serif;
+    box-shadow: 0 0 0 1px #000, 5px 5px 0 var(--rojo), 0 12px 26px rgba(0, 0, 0, .45);
+    animation: ventanita-aparece .2s steps(4) both;
+  }
+  .ventanita-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 3px 3px 9px;
+    border-radius: 7px 7px 0 0;
+    background: var(--barra-ventana-xp);
+    color: #fff;
+    font-weight: 700;
+    text-shadow: 1px 1px 0 #0a1e6a;
+  }
+  .ventanita-huevo .ventanita-barra {
+    background: linear-gradient(180deg, var(--rojo-claro, #ff8c7a), var(--rojo) 45%, var(--rojo-oscuro, #8a1712));
+  }
+  .ventanita-cerrar {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #f7a185, #e35b2c 55%, #c33b10);
+    color: #fff;
+    font: 700 13px/1 Tahoma, sans-serif;
+    cursor: var(--cursor-mano);
+  }
+  .ventanita-cuerpo {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 14px 14px 6px;
+  }
+  .ventanita-texto {
+    margin: 0;
+  }
+  .ventanita-icono {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #fff;
+    font: 700 19px/1 Georgia, serif;
+    box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .25), 1px 1px 0 #000;
+  }
+  .ventanita-icono-error { background: #d8261c; }
+  .ventanita-icono-error::before { content: "✕"; font-family: Tahoma, sans-serif; }
+  .ventanita-icono-info { background: #1f63d6; }
+  .ventanita-icono-info::before { content: "i"; }
+  .ventanita-icono-pregunta { background: #1f63d6; }
+  .ventanita-icono-pregunta::before { content: "?"; }
+  .ventanita-icono-alerta { border-radius: 0; background: none; box-shadow: none; color: #000; clip-path: polygon(50% 2%, 100% 96%, 0 96%); background-color: #ffd21f; padding-top: 8px; }
+  .ventanita-icono-alerta::before { content: "!"; }
+  .ventanita-icono-correo { border-radius: 3px; background: #f4f0d8; color: #1f63d6; }
+  .ventanita-icono-correo::before { content: "✉"; font-family: sans-serif; }
+  .ventanita-icono-carpeta { border-radius: 3px 3px 4px 4px; background: linear-gradient(180deg, #ffe27a, #f2b81f); }
+  .ventanita-icono-rata { border-radius: 4px; background: #111 url("../../assets/marcas/bm-inicial-420.webp") center / 120% no-repeat; }
+  .ventanita-botones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 6px 12px 12px;
+  }
+  .ventanita-boton {
+    min-width: 75px;
+    min-height: 26px;
+    padding: 3px 12px;
+    border: 1px solid #003c74;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #fff, #ecebe6 60%, #d6d0c5);
+    color: #111;
+    font: 13px/1 Tahoma, Verdana, sans-serif;
+    cursor: var(--cursor-mano);
+  }
+  .ventanita-boton:hover {
+    box-shadow: inset 0 0 0 2px #f8b636;
+  }
+  .ventanita :is(.ventanita-boton, .ventanita-cerrar):focus-visible {
+    outline: 2px dotted #000;
+    outline-offset: 2px;
+  }
+  @keyframes ventanita-aparece {
+    0% { clip-path: inset(48% 48% 48% 48%); }
+    50% { clip-path: inset(20% 10% 30% 15%); }
+    100% { clip-path: inset(0 0 0 0); }
+  }
+
+  /* Pantalla de puntaje: rayos del color del estilo detrás, la tabla al centro, la frase que golpea
+     y el sello del rango */
+  .puntaje {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 95;
+    translate: -50% -50%;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    width: min(440px, calc(100vw - 24px));
+    padding: 22px 22px 16px;
+    border: 3px solid #000;
+    background: #0b0b0b;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 0 0 3px var(--acido), 8px 8px 0 3px var(--rojo);
+    cursor: var(--cursor-mano);
+    isolation: isolate;
+  }
+  .puntaje::before {
+    content: "";
+    position: absolute;
+    inset: -60px;
+    z-index: -1;
+    background: repeating-conic-gradient(from 0deg, var(--rojo) 0 10deg, transparent 10deg 20deg);
+    opacity: .5;
+    mask: radial-gradient(closest-side, transparent 40%, #000 41%, transparent 100%);
+    animation: puntaje-gira 18s linear infinite;
+    pointer-events: none;
+  }
+  .puntaje-titulo {
+    margin: 0;
+    color: var(--acido);
+    font: 14px/1 var(--letra-pixel);
+    letter-spacing: .14em;
+  }
+  .puntaje-filas {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 18px;
+    width: 100%;
+    margin: 8px 0 0;
+    font: var(--cuerpo-sistema)/1.3 var(--letra-sistema);
+  }
+  .puntaje-filas dt {
+    text-align: left;
+    color: #cfcfcf;
+    border-bottom: 1px dotted #555;
+  }
+  .puntaje-filas dd {
+    margin: 0;
+    text-align: right;
+    color: #fff;
+    font: 20px/1 var(--letra-pixel);
+  }
+  .puntaje-frase {
+    margin: 6px 0 0;
+    color: #ffe14a;
+    font: italic 900 clamp(2.2rem, 9vw, 3.4rem)/1 Impact, "Arial Black", sans-serif;
+    -webkit-text-stroke: 2px #000;
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--rojo);
+    animation: puntaje-golpe .45s .5s steps(5) both;
+  }
+  .puntaje-rango {
+    position: absolute;
+    right: 14px;
+    top: 34px;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0;
+    border: 4px solid var(--rojo);
+    border-radius: 50%;
+    color: var(--rojo);
+    font: 900 40px/1 var(--letra-pixel);
+    rotate: -14deg;
+    animation: puntaje-sello .3s 1s steps(3) both;
+  }
+  .puntaje-seguir {
+    margin: 4px 0 0;
+    color: #9a9a9a;
+    font: 11px/1 var(--letra-pixel);
+    animation: parpadeo-escan 1s steps(1) infinite;
+  }
+  @keyframes puntaje-golpe {
+    0% { scale: 2.6; opacity: 0; }
+    60% { scale: .9; opacity: 1; }
+    100% { scale: 1; opacity: 1; }
+  }
+  @keyframes puntaje-sello {
+    0% { scale: 3; opacity: 0; }
+    100% { scale: 1; opacity: 1; }
+  }
+  @keyframes puntaje-gira {
+    to { rotate: 1turn; }
+  }
+}
+
+/* Objetos 3D que giran (13.7, js/poligonos.js): sobre la cinta izquierda del título de su sección (la
+   derecha ya tiene sus piezas PS2 con datos) */
+@layer sitio {
+  .titular:has(.modelo-3d),
+  .error-404:has(.modelo-3d) {
+    position: relative;
+  }
+  .modelo-3d {
+    position: absolute;
+    left: clamp(4px, 4vw, 56px);
+    top: 50%;
+    width: 96px;
+    height: 96px;
+    translate: 0 -50%;
+    image-rendering: pixelated;
+    filter: drop-shadow(3px 3px 0 #000);
+    pointer-events: none;
+  }
+  .error-404 > .modelo-3d {
+    top: -30px;
+    left: auto;
+    right: 18px;
+    translate: none;
+    width: 120px;
+    height: 120px;
+  }
+  @media (max-width: 760px) {
+    .modelo-3d {
+      width: 54px;
+      height: 54px;
+      left: 0;
+    }
+  }
+}
+
+/* Nanojuegos (13.7, js/nanojuegos.js): la pantalla de una consola portátil blanca, al centro */
+@layer sitio {
+  .nanojuegos {
+    position: fixed;
+    inset: 0;
+    z-index: 96;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    padding: 16px;
+    background: repeating-linear-gradient(135deg, rgba(198, 255, 26, .08) 0 14px, transparent 14px 28px), rgba(5, 5, 5, .88);
+  }
+  .nanojuegos:focus {
+    outline: none;
+  }
+  html.con-nanojuego {
+    overflow: hidden;
+  }
+  .nanojuegos-pantalla {
+    width: min(92vw, 880px, calc((100vh - 120px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    border: 16px solid #f2f2ee;
+    border-radius: 18px;
+    box-shadow: 0 0 0 3px #000, 10px 10px 0 3px var(--rojo);
+    image-rendering: pixelated;
+    cursor: var(--cursor-mano);
+    touch-action: none;
+  }
+  .nanojuegos-hud {
+    margin: 0;
+    color: var(--acido);
+    font: 14px/1.2 var(--letra-pixel);
+    letter-spacing: .08em;
+    text-align: center;
+  }
+  .nanojuegos-salir {
+    padding: 6px 14px;
+    border: 2px solid var(--hueso);
+    background: #000;
+    color: var(--hueso);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
+    cursor: var(--cursor-mano);
+  }
+}
+
+@layer sitio {
+  /* «+100» de los logros (js/ventanitas.js) */
+  .mas-cien {
+    position: fixed;
+    z-index: 97;
+    color: #8a3ffc;
+    font: 900 26px/1 Impact, "Arial Black", sans-serif;
+    -webkit-text-stroke: 2px #fff;
+    paint-order: stroke fill;
+    text-shadow: 3px 3px 0 #000;
+    pointer-events: none;
+    animation: mas-cien .9s steps(9) forwards;
+  }
+  .mas-cien:nth-of-type(odd) {
+    color: #33cc66;
+  }
+  @keyframes mas-cien {
+    to { translate: 0 -48px; opacity: 0; }
+  }
+  /* La ventanita «neofetch»: terminal negra con letra de máquina */
+  .ventanita-terminal .ventanita-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    background: #0b0b0b;
+    margin: 0 4px;
+  }
+  .ventanita-terminal .ventanita-icono {
+    display: none;
+  }
+  .ventanita-terminal .ventanita-texto {
+    color: var(--acido);
+    font: 13px/1.45 var(--letra-sistema);
+    white-space: pre-line;
+  }
+}
+
+@layer sitio {
+  /* Diálogo de jefe de RPG en el 404 (13.7): caja negra de doble borde, la palabra clave en rojo */
+  .dialogo-rpg {
+    position: relative;
+    max-width: 560px;
+    margin: 18px auto 0;
+    padding: 16px 44px 16px 18px;
+    border: 2px solid #fff;
+    outline: 1px solid #fff;
+    outline-offset: 4px;
+    background: #000;
+    color: #fff;
+    font: 18px/1.4 var(--letra-pixel);
+  }
+  .dialogo-rpg-texto {
+    min-height: 2.8em;
+    margin: 0;
+  }
+  .dialogo-rpg-texto b {
+    color: #ff2a2a;
+    font: 900 1.3em/1 Impact, "Arial Black", sans-serif;
+    letter-spacing: .02em;
+  }
+  .dialogo-rpg-seguir {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    min-width: 32px;
+    min-height: 32px;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: 16px/1 var(--letra-pixel);
+    cursor: var(--cursor-mano);
+    animation: parpadeo-escan 1s steps(1) infinite;
+  }
+  /* Combo de scroll del archivo */
+  .combo-scroll {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 60;
+    color: #ffe14a;
+    font: italic 900 28px/1 Impact, "Arial Black", sans-serif;
+    -webkit-text-stroke: 2px #000;
+    paint-order: stroke fill;
+    text-shadow: 3px 3px 0 #000;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .combo-scroll.andando {
+    opacity: 1;
+  }
+  @media (max-width: 760px) {
+    .combo-scroll {
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      font-size: 22px;
+    }
   }
 }

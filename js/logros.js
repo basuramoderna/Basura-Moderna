@@ -336,6 +336,7 @@
     if (!logro) return;
     estado.logros[id] = fechaChile();
     guardar();
+    document.dispatchEvent(new CustomEvent("bm:desbloqueado", { detail: { id, secreto: secreto(logro) } }));  // 13.7: js/ventanitas.js
     cola.push(logro);
     siguienteAviso();
     pintarPanel();
