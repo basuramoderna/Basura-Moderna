@@ -446,7 +446,9 @@
       suma += Math.abs(scrollY - antesY);
       antesY = scrollY; antesT = t;
       if (v > 1800) {
-        combo.textContent = Math.round(suma).toLocaleString("es-CL") + " × " + Math.min(9, 1 + Math.floor(v / 1500));
+        const por = Math.min(9, 1 + Math.floor(v / 1500));
+        combo.textContent = Math.round(suma).toLocaleString("es-CL") + " × " + por;
+        if (por === 9) pedirLogro("combo9");
         combo.classList.add("andando");
       }
       clearTimeout(apagar);

@@ -298,6 +298,7 @@ function iniciarTallerFanzine() {
   TRATAMIENTOS.forEach(([valor, nombre]) => tratamiento.append(new Option(nombre, valor)));
   trato.append(tratamiento);
   [selector, tratamiento].forEach(s => s.addEventListener("change", () => CARAS.forEach(c => refrescar(c.id))));
+  tratamiento.addEventListener("change", () => contarHecho("tratamientos", tratamiento.value, TRATAMIENTOS.length));
   const generar = nodo("button", "boton rojo", "Generar PDF");
   generar.type = "button";
   const aviso = nodo("p", "taller-aviso");

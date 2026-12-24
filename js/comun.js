@@ -41,7 +41,9 @@ function paginaActual() {
   if (c.contains("pagina-colectivo")) return "tocatas";
   if (c.contains("pagina-editorial")) return "editorial";
   if (c.contains("pagina-radio")) return "radio";
+  if (c.contains("pagina-entradas")) return "entradas";  // antes que «ticketera»: es una copia de esa página
   if (c.contains("pagina-ticketera")) return "ticketera";
+  if (c.contains("pagina-artistas")) return "artistas";
   return "otra";
 }
 
@@ -126,6 +128,15 @@ let cuentaCromo = 0;
 function iconoCromo(tipo) {
   const id = "cromo-" + (++cuentaCromo);
   return `<svg class="icono-cromo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".36" stop-color="#c9d4df"/><stop offset=".5" stop-color="#6f7a88"/><stop offset=".58" stop-color="#f1f5f9"/><stop offset="1" stop-color="#8b95a1"/></linearGradient></defs><g fill="url(#${id})" stroke="#0b0b0b" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round">${PICTOGRAMAS_RED[tipo] || PICTOGRAMAS_RED.globo}</g></svg>`;
+}
+
+// 13.9: en los enlaces a Instagram, YouTube y Spotify va el logo de la marca, y en el correo el sobre animado (decisión del colectivo; las
+// imágenes están en assets/drive/terceros); las demás redes siguen con su ícono de cromo.
+// (La rotación semanal de la radio no lo usa: esa sección queda igual.)
+const LOGOS_RED = { camara: "terceros/logo-instagram", tele: "terceros/logo-youtube", disco: "terceros/logo-spotify", sobre: "email" };
+function iconoRed(tipo) {
+  const logo = LOGOS_RED[tipo];
+  return logo ? `<img class="icono-cromo icono-marca" src="assets/drive/${logo}.webp" alt="" aria-hidden="true" width="32" height="32">` : iconoCromo(tipo);
 }
 
 // Diálogo «no se puede encontrar», con la gramática de los errores de Windows: el título nombra
@@ -460,6 +471,12 @@ const MONITO_CAMINA = '<g fill="#3dff6e"><g class="paso-a"><rect x="43" y="5" wi
 const svgSemaforo = quieto => boton88(quieto ? "#c4161c" : "#1f9d3a",
   '<rect x="31" y="3" width="26" height="25" fill="#111" stroke="#050505"/><rect x="33" y="4" width="22" height="2" fill="#2a2a2a"/>' + (quieto ? MONITO_QUIETO : MONITO_CAMINA));
 
+// 13.9: en el banner, los interruptores son una cápsula de cromo con pantallita verde (como la piel «Metrix»
+// de la carpeta del colectivo): luz, ícono, rótulo y ON/OFF. En el pie siguen siendo botones de 88 × 31.
+const hayBanner = () => !!document.querySelector(".cab-seccion, .portada");
+const interruptorLCD = (rotulo, si, icono) =>
+  '<span class="lcd-led" aria-hidden="true"></span><svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-texto" aria-hidden="true">' + rotulo + "<b>" + (si ? "ON" : "OFF") + "</b></span>";
+
 // Interruptores de sonido y movimiento (13.7): van en el banner de la página, arriba a la izquierda. En las
 // páginas sin banner (fichas, privacidad…) quedan donde estaban, al principio de la fila de botones del pie.
 let cajaControles = null;
@@ -484,7 +501,7 @@ function iniciarBotonMovimiento() {
   boton.type = "button";
   const pintar = () => {
     const quieto = movimientoReducido.quieto;
-    boton.innerHTML = svgSemaforo(quieto);
+    boton.innerHTML = hayBanner() ? interruptorLCD("MOVIMIENTO", !quieto, quieto ? MONITO_QUIETO : MONITO_CAMINA) : svgSemaforo(quieto);
     boton.title = quieto ? "Movimiento: no" : "Movimiento: sí";
     boton.setAttribute("aria-pressed", String(!quieto));
     boton.setAttribute("aria-label", quieto ? "Volver a activar el movimiento de la página" : "Detener carruseles y animaciones de la página");
@@ -515,7 +532,8 @@ function iniciarBotonesPie() {
     const elegida = sacarDelMazo("fichas", fichas, "");
     if (!elegida) return;
     const [tipo, id] = [elegida.slice(0, 1), elegida.slice(2)];
-    zappingA(tipo === "t" ? fichaURL(id) : fichaArtistaURL(id), "CH ?");
+    if (tipo === "t") return tocataAlAzar(tocatas, tocatas.find(t => t.id === id), "CH ?");
+    zappingA(fichaArtistaURL(id), "CH ?");
   });
   const nano = nodo("button", "boton-88 boton-icono boton-nano");
   nano.type = "button";
@@ -528,6 +546,13 @@ function iniciarBotonesPie() {
   }));
   fila.prepend(azar, nano);
 }
+// 13.9: la tocata al azar sale de la tragamonedas (js/tragamonedas.js, se baja al primer uso); sin ella, zapping
+function tocataAlAzar(tocatas, destino, canal) {
+  if (!destino) return;
+  cargarScript("js/tragamonedas.js").then(() => window.tragamonedas({ tocatas, destino, canal }), () => zappingA(fichaURL(destino.id), canal));
+}
+// 13.9: el escritorio secreto (js/escritorio.js): doble clic en el reloj de la barra o «escritorio» en el buscador
+const abrirEscritorio = () => cargarScript("js/escritorio.js").then(() => window.escritorio());
 // Carga un script del sitio una sola vez, cuando hace falta (los juegos y extras pesados)
 const scriptsCargados = {};
 function cargarScript(ruta) {
@@ -707,7 +732,7 @@ const sonido = (() => {
     const boton = nodo("button", "boton-88 boton-icono boton-sonido");
     boton.type = "button";
     const pintar = () => {
-      boton.innerHTML = boton88("#9a9a9a", SVG_NOTA + (silenciado ? SVG_TACHADO : ""));
+      boton.innerHTML = hayBanner() ? interruptorLCD("SONIDO", !silenciado, SVG_NOTA + (silenciado ? SVG_TACHADO : "")) : boton88("#9a9a9a", SVG_NOTA + (silenciado ? SVG_TACHADO : ""));
       boton.title = silenciado ? "Sonido: no" : "Sonido: sí";
       boton.setAttribute("aria-pressed", String(!silenciado));
       boton.setAttribute("aria-label", silenciado ? "Activar sonidos de la página" : "Silenciar sonidos de la página");
@@ -948,6 +973,59 @@ function barajar(lista) {
 // Azar sin repeticiones (13.7): cada botón «al azar» saca de un mazo barajado que se guarda en este
 // navegador, y no repite nada hasta haber mostrado todo (como el mazo de 7 piezas del Tetris). Al
 // rebarajar, lo último que salió no puede volver a salir primero.
+// 13.9: arrastrar una ventana por su barra, como en Poolsuite (mouse, dedo o flechas del teclado), sin que
+// se salga de la pantalla. Sirve para las fijas (la del video de la radio) y para las que van en
+// coordenadas de la página (las ventanitas). Devuelve mover(x, y), con la esquina en la pantalla.
+// Avisos para la memory card (js/logros.js): un logro directo, o algo hecho que se cuenta (13.9)
+const pedirLogro = id => document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id } }));
+const contarHecho = (que, valor, total) => document.dispatchEvent(new CustomEvent("bm:hecho", { detail: { que, valor, total } }));
+
+// 13.9: la explosión de la carpeta del colectivo (assets/drive/terceros/explosion-tira.webp, 13 cuadros de
+// pixel art) como efecto al hacer clic en algunas cosas: la ratita, formatear la memory card, el premio…
+// Es un adorno: no tapa clics y no sale con «Movimiento: no».
+function explotar(x, y) {
+  if (movimientoReducido.matches) return;
+  const boom = nodo("span", "explosion");
+  boom.setAttribute("aria-hidden", "true");
+  Object.assign(boom.style, { left: x + "px", top: y + "px" });
+  document.body.append(boom);
+  boom.addEventListener("animationend", () => boom.remove(), { once: true });
+  setTimeout(() => boom.remove(), 1500);
+}
+
+function arrastrable(caja, barra, alSoltar) {
+  barra.tabIndex = 0;
+  barra.classList.add("se-arrastra");
+  const mover = (cx, cy) => {
+    const fija = getComputedStyle(caja).position === "fixed";
+    const x = Math.max(4, Math.min(innerWidth - caja.offsetWidth - 4, cx)), y = Math.max(4, Math.min(innerHeight - caja.offsetHeight - 4, cy));
+    Object.assign(caja.style, { left: x + (fija ? 0 : scrollX) + "px", top: y + (fija ? 0 : scrollY) + "px", right: "auto", bottom: "auto" });
+  };
+  barra.addEventListener("pointerdown", e => {
+    if (e.button || e.target.closest("button")) return;  // el ✕ sigue siendo un botón
+    const r = caja.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    barra.setPointerCapture(e.pointerId);
+    const seguir = ev => mover(ev.clientX - dx, ev.clientY - dy);
+    let movio = false;
+    const seguir2 = ev => { movio = true; seguir(ev); };
+    const soltar = () => {
+      barra.removeEventListener("pointermove", seguir2); barra.removeEventListener("pointerup", soltar); barra.removeEventListener("pointercancel", soltar);
+      if (movio) alSoltar?.();
+    };
+    barra.addEventListener("pointermove", seguir2);
+    barra.addEventListener("pointerup", soltar);
+    barra.addEventListener("pointercancel", soltar);
+  });
+  barra.addEventListener("keydown", e => {
+    const paso = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
+    if (!paso) return;
+    e.preventDefault();
+    const r = caja.getBoundingClientRect();
+    mover(r.left + paso[0], r.top + paso[1]);
+  });
+  return mover;
+}
+
 function sacarDelMazo(clave, ids, evitar) {
   let mazos = {};
   try { mazos = JSON.parse(localStorage.getItem("bm-mazos") || "{}"); } catch {}
@@ -1158,8 +1236,6 @@ function sembrarEstrellasEnBanners() {
       const y = enBorde ? 3 + azar() * 88 : (azar() < .5 ? 2 + azar() * 7 : 88 + azar() * 7);
       estrellaEn(capa, azar, x, y, 14 + Math.round(azar() * 46));
     }
-    // 13.8: dos stickers animados de la carpeta del colectivo (cuál, lo decide el estilo en decoracion.css)
-    capa.append(nodo("span", "sticker-paleta a"), nodo("span", "sticker-paleta b"));
     banner.append(capa);
     // Barrido de señal rota: va en el banner mismo para cruzarlo de borde a borde.
     const barrido = nodo("div", "barrido-senal");
@@ -1178,12 +1254,6 @@ function sembrarEstrellasEnCostados() {
     const x = izquierda ? .3 + azar() * 2.6 : 96.8 + azar() * 2.6;
     const y = (i + azar()) / cantidad * 96 + 1;
     estrellaEn(capa, azar, x, y, 12 + Math.round(azar() * 26));
-    // cada tres estrellas, un sticker del estilo (solo se ve en pantallas anchas, donde sobra costado)
-    if (i % 3 === 1) {
-      const sticker = nodo("span", "sticker-paleta " + (i % 2 ? "b" : "a") + (izquierda ? " izq" : " der"));
-      sticker.style.top = ((i + .5) / cantidad * 96 + 1).toFixed(1) + "%";
-      capa.append(sticker);
-    }
   }
   document.body.append(capa);
 }
@@ -1210,8 +1280,17 @@ iniciarVolverArriba();
 // Contacto del inicio: cada enlace lleva el ícono de cromo de su red (9.1).
 document.querySelectorAll(".contacto-enlace").forEach(enlaceRed => {
   const [tipo] = tipoDeRed(enlaceRed.querySelector("span")?.textContent, enlaceRed.href);
-  enlaceRed.insertAdjacentHTML("afterbegin", iconoCromo(tipo));
+  enlaceRed.insertAdjacentHTML("afterbegin", iconoRed(tipo));
   enlaceRed.classList.add("con-cromo");
+});
+
+// 13.9: la barra de cada ventana fija lleva el ícono de Windows de su tipo de archivo (.exe, .txt…).
+const ICONO_ARCHIVO = { exe: "computador", txt: "documentos", zip: "carpeta", wav: "cd", sav: "llave", dat: "cd" };
+document.querySelectorAll(".ventana-barra > span:first-child").forEach(rotulo => {
+  const icono = ICONO_ARCHIVO[rotulo.textContent.trim().split(".").pop()];
+  if (!icono) return;
+  rotulo.classList.add("con-icono-archivo");
+  rotulo.style.setProperty("--icono-archivo", `url("${new URL("assets/drive/win-" + icono + ".webp", document.baseURI)}")`);
 });
 
 // ---- 7b. Textos de los botones del pie (12.6) ----

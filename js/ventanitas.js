@@ -1,8 +1,9 @@
 // Ventanitas (13.7): ventanas emergentes de escritorio de los 2000, con humor de la casa, como las del
 // video «meow mix» (capa webcore; ver js/webcore.js). Tres usos:
-//   1. De vez en cuando, al azar, aparece una (la primera después de 1–2,5 minutos, después cada 2–5,
-//      a lo más 3 por página). Nunca encima de algo que se pueda tocar ni de texto: busca un hueco vacío
-//      de la página, y si no hay, espera a la próxima. Todas se cierran (✕, su botón o Esc).
+//   1. De vez en cuando, al azar, aparece una (13.9: la primera a los 20–40 s, después cada 1–2 minutos,
+//      a lo más 6 por página, y se turnan un chiste y un aviso útil). Nunca encima de algo que se pueda
+//      tocar ni de texto: busca un hueco vacío de la página, y si no hay, espera a la próxima. Todas se
+//      cierran (✕, su botón o Esc) y se arrastran por la barra, como en Poolsuite.
 //   2. Algunos huevos de pascua (logros secretos y raros) abren además su propia ventanita.
 //   3. Pantallas de puntaje como las de los juegos de ritmo, con números reales (window.pantallaPuntaje,
 //      también la usan los nanojuegos).
@@ -11,23 +12,25 @@
   const capa = document.body;
   const azar = n => Math.floor(Math.random() * n);
   const abiertas = [];
-  const D = "assets/drive/";
+  const D = "assets/drive/", T = "assets/drive/terceros/";
 
   // Un hueco donde no tape nada: se prueban posiciones al azar y en cada una se miran 20 puntos; los 20
   // tienen que caer en el fondo de la página (el cuerpo, una sección, el banner, las cintas de los títulos):
   // nunca sobre algo que se toque, un texto, una imagen o una ventana. Lo decorativo sin clics no cuenta.
   const LIBRE = "html, body, main, section, .seccion, .ancho, .titular, .cinta-titulo, .portada, .cab-seccion, .interior-cab, footer.pie";
+  function libre(x, y, ancho, alto) {
+    for (let a = 0; a <= 4; a++) for (let b = 0; b <= 3; b++) {
+      const e = document.elementFromPoint(x + (ancho - 2) * a / 4 + 1, y + (alto - 2) * b / 3 + 1);
+      if (!e || !e.matches(LIBRE)) return false;
+    }
+    return true;
+  }
   function hueco(ancho, alto) {
     const arriba = 56, abajo = innerWidth < 761 ? 96 : 16;
     if (innerWidth < ancho + 16 || innerHeight < alto + arriba + abajo) return null;
     for (let intento = 0; intento < 50; intento++) {
       const x = 8 + Math.random() * (innerWidth - ancho - 16), y = arriba + Math.random() * (innerHeight - alto - arriba - abajo);
-      let libre = true;
-      for (let a = 0; a <= 4 && libre; a++) for (let b = 0; b <= 3 && libre; b++) {
-        const e = document.elementFromPoint(x + (ancho - 2) * a / 4 + 1, y + (alto - 2) * b / 3 + 1);
-        if (!e || !e.matches(LIBRE)) libre = false;
-      }
-      if (libre) return { x: x + scrollX, y: y + scrollY };
+      if (libre(x, y, ancho, alto)) return { x: x + scrollX, y: y + scrollY };
     }
     return null;
   }
@@ -37,7 +40,8 @@
   // queda sobre el hueco que encontró, sin pasar a tapar otra cosa.
   // «imagen» = [ruta, texto alternativo, ancho, alto]: con su tamaño escrito, el hueco se mide bien antes
   // de que la imagen cargue. Las imágenes vienen de la carpeta de recursos del colectivo (assets/drive).
-  function ventanita({ titulo, texto, icono = "info", imagen = null, acciones = [["OK"]], sonido = "error", donde = null, clase = "" }) {
+  // Con «donde» va en ese lugar; si además «comprobar», solo si ahí no tapa nada.
+  function ventanita({ titulo, texto, icono = "info", imagen = null, acciones = [["OK"]], sonido = "error", donde = null, comprobar = false, clase = "" }) {
     const caja = nodo("div", "ventanita " + clase);
     caja.setAttribute("role", "dialog");
     caja.setAttribute("aria-label", titulo);
@@ -57,28 +61,27 @@
     foto.className = "ventanita-imagen";
     foto.decoding = "async";
     // Cambia (o pone) la imagen; las acciones también la usan
-    const ponerImagen = ([ruta, alt, ancho, alto]) => {
-      Object.assign(foto, { src: ruta, alt, width: ancho, height: alto });
-      if (!foto.isConnected) contenido.append(foto);
-    };
-    if (imagen) ponerImagen(imagen);
-    cuerpo.append(ico, contenido);
+    const ponerImagen = ([ruta, alt, ancho, alto]) => Object.assign(foto, { src: ruta, alt, width: ancho, height: alto });
+    // Con imagen, va a la izquierda en lugar del ícono: así la ventanita queda baja y encuentra hueco
+    if (imagen) { ponerImagen(imagen); caja.classList.add("con-imagen"); }
+    cuerpo.append(imagen ? foto : ico, contenido);
     const botones = nodo("div", "ventanita-botones");
-    const quitar = () => { caja.remove(); abiertas.splice(abiertas.indexOf(caja), 1); };
+    const quitar = () => { caja.remove(); abiertas.splice(abiertas.indexOf(caja), 1); contarHecho("cerradas"); };
     // Cada acción: [rótulo, al hacer clic, clase del botón (opcional)]
     acciones.forEach(([rotulo, alHacer, claseBoton = ""]) => {
       const b = nodo("button", "ventanita-boton " + claseBoton, rotulo);
       b.type = "button";
-      b.addEventListener("click", () => { if (!(alHacer && alHacer({ caja, dice, botones, quitar, ponerImagen }))) quitar(); });
+      b.addEventListener("click", () => { if (!(alHacer && alHacer({ caja, dice, botones, quitar, ponerImagen, b }))) quitar(); });
       botones.append(b);
     });
     cerrar.addEventListener("click", quitar);
     caja.append(barra, cuerpo, botones);
     caja.style.visibility = "hidden";
     capa.append(caja);
-    const lugar = donde || hueco(caja.offsetWidth, caja.offsetHeight);
+    const lugar = donde ? (comprobar && !libre(donde.x - scrollX, donde.y - scrollY, caja.offsetWidth, caja.offsetHeight) ? null : donde) : hueco(caja.offsetWidth, caja.offsetHeight);
     if (!lugar) { caja.remove(); return null; }
     Object.assign(caja.style, { left: lugar.x + "px", top: lugar.y + "px", visibility: "" });
+    arrastrable(caja, barra, () => contarHecho("arrastres"));  // js/comun.js
     abiertas.push(caja);
     window.sonidoEfecto?.(sonido, { volumen: .3 });
     return caja;
@@ -87,6 +90,7 @@
   addEventListener("keydown", e => {
     if (e.key !== "Escape" || !abiertas.length || document.querySelector("dialog[open], .nanojuegos")) return;
     abiertas.pop().remove();
+    contarHecho("cerradas");
   });
 
   // ---- 1. Las del azar ----
@@ -107,16 +111,17 @@
     () => ({ titulo: "Mensaje nuevo", icono: "correo", sonido: "blip", texto: "De: tu yo de 2007. «¿Sigues escuchando a esas bandas?»", acciones: [["Sí"], ["Más que nunca"]] }),
     () => ({ titulo: "Archivo encontrado", icono: "carpeta", texto: "tocata_perdida_2023.avi (0 KB)", acciones: [["Abrir", ({ dice }) => { dice.textContent = "Está vacío. Como la billetera después de la tocata."; return true; }], ["Dejarlo ahí"]] }),
     () => ({ titulo: "Cuestionario", icono: "pregunta", texto: "¿Hiciste la cama hoy?", acciones: [["No"], ["Tampoco"]] }),
-    () => ({ titulo: "Antivirus", icono: "alerta", texto: "Se encontraron 3 amenazas: el centralismo, el fascismo y la entrada a $15.000.", acciones: [["Eliminar todo"]] }),
+    () => ({ titulo: "Antivirus", icono: "biopeligro", texto: "Se encontraron 3 amenazas: el centralismo, el fascismo y la entrada a $15.000.", acciones: [["Eliminar todo"]] }),
     // Con imágenes de la carpeta del colectivo
     () => ({ titulo: "WARNING", icono: "error", texto: "fissh", imagen: [D + "pez.webp", "Un pez verde azulado.", 180, 85],
-      acciones: [["ok"], ["ok"], ["dont", ({ dice }) => { dice.textContent = "demasiado tarde. el pez ya está en tu computador."; return true; }]] }),
+      acciones: [["ok"], ["ok"], ["dont", ({ dice }) => { dice.textContent = "demasiado tarde. el pez ya está en tu computador."; pedirLogro("secreto16"); return true; }]] }),
     () => {
       // Cinco caritas al azar de las 13 del recorte; cualquiera es la correcta
       const caras = barajar([...Array(13).keys()]).slice(0, 5);
       return { titulo: "Elige un avatar", icono: "avatar", texto: "Haz clic en el avatar que te represente:",
         acciones: caras.map(n => ["Carita " + (n + 1), ({ dice, botones }) => {
           dice.textContent = "Elegiste la carita número " + (n + 1) + ". Te representa perfectamente.";
+          pedirLogro("esteyo");
           botones.replaceChildren(boton("OK"));
           return true;
         }, "boton-avatar avatar-" + n]) };
@@ -129,9 +134,10 @@
         return true;
       }]) }),
     () => ({ titulo: "hipnosis.exe", icono: "espiral", texto: "Mira fijo la carita. Vas a sentir unas ganas incontrolables de ir a la próxima tocata.", acciones: [["Despertar"], ["Seguir mirando"]] }),
-    () => ({ titulo: "Messenger", icono: "avatar", sonido: "conexion", texto: "Noctan_666 acaba de iniciar sesión.",
+    () => ({ titulo: "Messenger", icono: "msn", sonido: "conexion", texto: "Noctan_666 acaba de iniciar sesión.",
       acciones: [["Enviar zumbido", ({ caja, dice }) => {
         dice.textContent = "Zumbido enviado. Noctan_666 aparece como «ausente».";
+        pedirLogro("secreto17");
         if (!movimientoReducido.matches) { caja.classList.remove("zumbido"); void caja.offsetWidth; caja.classList.add("zumbido"); }
         window.sonidoEfecto?.("tartamudeo", { volumen: .25, largo: .4 });
         return true;
@@ -156,6 +162,29 @@
         texto: "$ neofetch\nOS: BasuraModerna " + (sitio.version || "") + "\nKernel: autogestión\nUptime: desde 2022\nTocatas: " + tocatas.length + "\nArtistas: " + artistas.length + "\nShell: punkbash\nTema: " + estilo + "\nMemoria: 66,6 % llena de ruido",
         acciones: [["exit"]] };
     },
+    // 13.9: memes, personajes y ventanas viejas de la carpeta del colectivo (lo de terceros, en assets/drive/terceros)
+    () => ({ titulo: "¡¡FELICIDADES!!", icono: "alerta", sonido: "conexion", texto: "Eres el visitante número 1.000.000. Haz clic para reclamar tu premio.",
+      acciones: [["Reclamar premio", ({ b }) => { pedirLogro("secreto15"); const r = b.getBoundingClientRect(); explotar(r.left + r.width / 2, r.top); setTimeout(() => ventanita({ titulo: "Premio", icono: "sonrisa", texto: "problem?", acciones: [["Me la gané"]],
+        imagen: [T + "trollface.webp", "La cara del troll, sonriendo.", 150, 122] })); }], ["No, gracias"]] }),
+    () => ({ titulo: "plan.exe", icono: "sonrisa", texto: "Todo salió según lo planeado.", imagen: [T + "epic-face.webp", "La cara épica, mirando hacia arriba con la boca abierta.", 110, 110], acciones: [["ÉPICO"]] }),
+    () => ({ titulo: "Error de cartucho", icono: "error", texto: "Este sitio no fue hecho para Sega Genesis.", imagen: [T + "tails.webp", "Tails, en blanco y negro sobre fondo rojo, apuntando con una pistola.", 140, 133],
+      acciones: [["Soplar el cartucho", ({ dice }) => { dice.textContent = "Funcionó. Siempre funciona."; pedirLogro("secreto18"); return true; }], ["Apagar"]] }),
+    () => ({ titulo: "Mensaje nuevo", icono: "correo", texto: "Te mandaron un meme.", imagen: [T + "meme-goofy.webp", "Un meme pixelado con texto borroso y una carita riéndose.", 150, 150], acciones: [["jaja"], ["no entendí"]] }),
+    () => ({ titulo: "reactor.exe", icono: "alerta", texto: "Nivel de radiación: uwu.", imagen: [D + "cara-uwu.webp", "Una cara borrosa con ojos cerrados y boca de gato, sobre una explosión.", 140, 134], acciones: [["Evacuar"], [":3"]] }),
+    () => ({ titulo: "Traductor", icono: "pregunta", texto: "No se pudo traducir esta página. Se muestra el original:", imagen: [D + "texto-chino.webp", "Letras chinas azules con brillo.", 120, 120], acciones: [["Entendido"]] }),
+    () => ({ titulo: "PlantStudio", icono: "info", texto: "Tu planta lleva 36 días sin agua.", imagen: [D + "plantstudio.webp", "Ventana vieja de PlantStudio con una biblioteca de flores silvestres.", 180, 153],
+      acciones: [["Regar", ({ dice }) => { dice.textContent = "Ya era tarde. Pero la intención cuenta."; return true; }], ["Dejarla"]] }),
+    () => ({ titulo: "Windows Media Player", icono: "error", texto: "No se puede reproducir basura.wma: falta el códec de la bestia.", imagen: [T + "wmp.webp", "Ventana vieja de Windows Media Player, con la pantalla en negro.", 150, 159],
+      acciones: [["Buscar en línea", () => { location.href = "radio#en-vivo"; }], ["Cerrar"]] }),
+    () => ({ titulo: "Reproductor", icono: "info", texto: "Se instaló un reproductor nuevo. Nadie sabe para qué son los botones.", imagen: [D + "reproductor-blob.webp", "Una piel de reproductor verde con forma de mancha.", 170, 132], acciones: [["Yo tampoco"]] }),
+    () => ({ titulo: "Saving (55%)", icono: "documentos", texto: "Guardando tu memory card… 55%", clase: "ventanita-progreso",
+      acciones: [["Cancel", ({ dice }) => { dice.textContent = "No se puede cancelar. Sigue en 55%. Para siempre."; return true; }]] }),
+    () => ({ titulo: "SYSTEM ERROR", icono: "alerta", texto: "ERROR_NOT_ENOUGH_BASURA. Agrega más basura e intenta otra vez.", acciones: [["OK"]] }),
+    () => ({ titulo: "iTunes", icono: "itunes", sonido: "blip", texto: "iTunes quiere sincronizar tu biblioteca con Warén FM.",
+      acciones: [["Sincronizar", ({ dice }) => { dice.textContent = "Sincronizado: 0 canciones compradas, 666 escuchadas a lo pirata."; return true; }], ["No"]] })
+  ];
+  // Avisos útiles (13.9), que se turnan con los chistes: lo que se puede hacer en el sitio, con enlaces reales
+  const UTILES = [
     async () => {
       const { cartelera = [] } = await window.datosListos;
       const hoy = hoyEnChile();
@@ -170,28 +199,70 @@
       const artista = artistas.find(a => a.id === id);
       if (!artista) return null;
       return { titulo: "Sugerencia", icono: "info", sonido: "blip", texto: "¿Ya conoces a " + artista.nombre + "? Está en el archivo.", acciones: [["Ver su ficha", () => { location.href = fichaArtistaURL(artista.id); }], ["Después"]] };
-    }
+    },
+    () => ({ titulo: "Consejo", icono: "buscar", sonido: "blip", texto: "El buscador de arriba encuentra bandas, tocatas, locales y códigos como BMT069.",
+      acciones: [["Probar", () => { document.querySelector(".buscador-campo")?.focus(); }], ["OK"]] }),
+    () => ({ titulo: "Consejo", icono: "configuracion", sonido: "blip", texto: "Con BM//OS, arriba a la izquierda, cambias los colores y el mouse del sitio.",
+      acciones: [["Abrir BM//OS", () => { document.querySelector(".barra-sistema-os")?.click(); }], ["OK"]] }),
+    () => ({ titulo: "Consejo", icono: "ayuda", sonido: "blip", texto: "Estas ventanas se mueven arrastrando la barra y se cierran con Esc.", acciones: [["Gracias"]] }),
+    () => movimientoReducido.quieto ? null : ({ titulo: "Accesibilidad", icono: "ayuda", sonido: "blip", texto: "Si las animaciones te marean, apaga «Movimiento» en el banner o aquí mismo.",
+      acciones: [["Apagar movimiento", () => { movimientoReducido.poner(true); }], ["Así está bien"]] }),
+    () => window.BM_LOGROS && ({ titulo: "Memory card", icono: "documentos", sonido: "blip",
+      texto: "Llevas " + window.BM_LOGROS.hechos() + " de " + window.BM_LOGROS.total + " logros. Viven solo en este navegador: guárdalos en un .sav desde la memory card.", acciones: [["OK"]] }),
+    () => ({ titulo: "Radio", icono: "itunes", sonido: "conexion", texto: "Warén FM está al aire todo el día en el 66.6, sonando igual para todxs.",
+      acciones: [["Sintonizar", () => { location.href = "radio#en-vivo"; }], ["Después"]] }),
+    () => ({ titulo: "Haz tu fanzine", icono: "pintura", sonido: "blip", texto: "Arma un fanzine de 8 caras en una hoja, en el navegador, sin subir nada.",
+      acciones: [["Hacer uno", () => { location.href = "editorial#haz-tu-fanzine"; }], ["Después"]] }),
+    () => ({ titulo: "Registro", icono: "cd", sonido: "blip", texto: "¿Tienes fotos de una tocata? Mándalas y quedan en el archivo con tu crédito.",
+      acciones: [["Mandar fotos", () => { location.href = "registro"; }], ["Después"]] }),
+    () => ({ titulo: "Instagram", icono: "instagram", sonido: "blip", texto: "Las fechas nuevas salen primero en el Instagram del colectivo.",
+      acciones: [["Abrir Instagram", () => { open("https://www.instagram.com/basuramoderna.cl/", "_blank", "noopener"); }], ["Después"]] }),
+    () => ({ titulo: "YouTube", icono: "youtube", sonido: "blip", texto: "Los videos de las tocatas están en el canal de YouTube.",
+      acciones: [["Abrir YouTube", () => { open("https://www.youtube.com/@basuramoderna", "_blank", "noopener"); }], ["Después"]] }),
+    () => ({ titulo: "Artistas", icono: "msn", sonido: "blip", texto: "Todxs lxs artistas del archivo tienen su ficha en la página de Artistas.",
+      acciones: [["Ver artistas", () => { location.href = "artistas/"; }], ["Después"]] })
   ];
   function boton(rotulo) {
     const b = nodo("button", "ventanita-boton", rotulo);
     b.type = "button";
-    b.addEventListener("click", () => { const c = b.closest(".ventanita"); c.remove(); abiertas.splice(abiertas.indexOf(c), 1); });
+    b.addEventListener("click", () => { const c = b.closest(".ventanita"); c.remove(); abiertas.splice(abiertas.indexOf(c), 1); contarHecho("cerradas"); });
     return b;
   }
   let mostradas = 0, ultimoScroll = 0;
   addEventListener("scroll", () => { ultimoScroll = performance.now(); }, { passive: true });
   async function alAzar() {
-    if (mostradas >= 3) return;
+    if (mostradas >= 6) return;
     if (document.hidden || abiertas.length || document.querySelector("dialog[open], .visor-imagen, .nieve-zapping")) return programar(30000);
     if (performance.now() - ultimoScroll < 1500) return programar(4000);  // mientras se mueve la página, no: el hueco cambia
     if (document.activeElement?.matches("input, textarea, select")) return programar(20000);  // ni mientras alguien escribe
-    const id = sacarDelMazo("ventanitas", CHISTES.map((_, i) => String(i)), "");
-    const datos = await CHISTES[Number(id)]();
-    if (datos && ventanita(datos)) mostradas++;
-    programar(120000 + Math.random() * 180000);
+    const [lista, clave] = mostradas % 2 ? [UTILES, "ventanitas-utiles"] : [CHISTES, "ventanitas"];
+    const id = sacarDelMazo(clave, lista.map((_, i) => String(i)), "");
+    const datos = await lista[Number(id)]();
+    // Los útiles: hacerle caso (su primer botón con acción) es CONSEJO DE ABUELA
+    if (datos && lista === UTILES) datos.acciones = datos.acciones.map(([r, f, c]) => [r, f && ((...a) => { pedirLogro("util"); return f(...a); }), c]);
+    if (datos && ventanita(datos)) { mostradas++; contarHecho(clave === "ventanitas" ? "chistes" : "utiles", id, lista.length); }
+    else if (!datos && lista === UTILES) contarHecho("utiles", id, lista.length);  // un útil que no aplica (sin próxima tocata, movimiento ya apagado) cuenta como leído
+    programar(60000 + Math.random() * 60000);
   }
   function programar(ms) { setTimeout(alAzar, ms); }
-  programar(60000 + Math.random() * 90000);
+  programar(20000 + Math.random() * 20000);
+
+  // 13.9: la primera vez que alguien entra, un aviso al lado de BM//OS para que sepa que ahí cambia el estilo.
+  // Se guarda en este navegador que ya lo vio (bm-aviso-estilos, ver /privacidad), para no repetirlo.
+  function avisoEstilos(intentos = 0) {
+    try { if (localStorage.getItem("bm-aviso-estilos")) return; } catch { return; }
+    const os = document.querySelector(".barra-sistema-os");
+    if (!os || intentos > 5) return;
+    const r = os.getBoundingClientRect();
+    const datos = { titulo: "BM//OS", icono: "configuracion", sonido: "blip", clase: "ventanita-aviso-os", texto: "↖ Presiona BM//OS para cambiar el estilo y el mouse del sitio.",
+      acciones: [["Abrir", () => { os.click(); }], ["Ahora no"]] };
+    const mandos = document.querySelector(".controles-banner")?.getBoundingClientRect();  // al lado, sin taparlos
+    const x = Math.max(8, r.left, mandos ? mandos.right + 12 : 0);
+    const listo = !document.hidden && !abiertas.length && ventanita({ ...datos, donde: { x: x + scrollX, y: r.bottom + 10 + scrollY }, comprobar: true });
+    if (!listo) return setTimeout(() => avisoEstilos(intentos + 1), 6000);
+    try { localStorage.setItem("bm-aviso-estilos", "1"); } catch {}
+  }
+  setTimeout(avisoEstilos, 4000);
 
   // ---- 2. Huevos de pascua con ventanita propia ----
   const HUEVOS = {

@@ -12,8 +12,9 @@ function minutos(segundos) {
 // y en qué segundo, así todos oyen lo mismo a la vez, sin servidor.
 // 13.7: el reproductor es una sola fila compacta (AL AIRE, el tema, su barra de avance y Sintonizar), con
 // un visualizador a todo el ancho y «Lo que sonó» desplegable. El video sale en una ventanita flotante que
-// se puede arrastrar (como en Poolsuite), al tamaño mínimo que permite YouTube (200 × 200 px), sin
-// controles: la radio no se pausa desde el video, solo se sintoniza o se apaga desde el reproductor.
+// se puede arrastrar (como en Poolsuite), sin controles: la radio no se pausa desde el video, solo se
+// sintoniza o se apaga desde el reproductor. 13.9: la ventanita es 16:9 (356 × 200) y el video no recibe
+// el mouse.
 function enElAire(temas, inicio, ahora = Date.now()) {
   const total = temas.reduce((s, t) => s + t.segundos, 0);
   let segundo = (((ahora - Date.parse(inicio)) / 1000) % total + total) % total;
@@ -38,41 +39,85 @@ function loQueSono(temas, inicio, cuantos = 8, ahora = Date.now()) {
 }
 const horaCL = ms => new Date(ms).toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
-// ---- Visualizador (13.7) ----
+// ---- Visualizador (13.7, señal rehecha en 13.9) ----
 // Como los de los reproductores de antes (Winamp, el de Windows, el de Newgrounds): siete modos a elegir.
-// YouTube no deja que una página lea el sonido de su reproductor, así que la señal es simulada: cada tema
-// tiene su propio tempo (sacado de su código) y el visualizador marca bombo, caja y platillos a ese pulso,
-// sincronizado con el segundo del tema, y solo se mueve cuando el video de verdad está sonando.
+// YouTube no deja que una página lea el sonido de su reproductor, así que hay dos señales:
+//   · Simulada (la de siempre): cada tema tiene su tempo (sacado de su código). 13.9: cada parte del
+//     espectro va a otro múltiplo del pulso (bombo en negras, caja en 2 y 4, charles en corcheas, platillos
+//     en semicorcheas, un redoble cada 4 compases y una subida cada 32 tiempos) y cada medio tiempo las
+//     bandas saltan a un nivel nuevo, para que se sienta vivo. Solo se mueve cuando el video suena.
+//   · Real (perilla «Visual reactivo»): si la persona comparte esta pestaña con su audio (Chrome o Edge
+//     de computador), se analiza ese sonido en su navegador. No se graba ni se manda a ningún lado.
 const MODOS_VISUAL = [["barras", "Barras"], ["onda", "Onda"], ["led", "LED"], ["vector", "Vector"], ["sol", "Sol"], ["lineas", "Líneas"], ["3d", "3D"]];
 const BANDAS = 32;
 function senalDeTema(id = "") {
   let h = 0;
   for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const bpm = 86 + h % 88;
-  const deriva = new Float32Array(BANDAS);
+  const salto = new Float32Array(BANDAS);
   const niveles = new Float32Array(BANDAS), onda = new Float32Array(128), izq = new Float32Array(96), der = new Float32Array(96);
+  let medioAnterior = -1;
   return (segundo, energia) => {
-    const pulso = segundo * bpm / 60, f1 = pulso % 1, f8 = (pulso * 2) % 1;
-    const bombo = Math.exp(-f1 * 7), caja = Math.floor(pulso) % 2 ? Math.exp(-f1 * 9) : 0, platillo = Math.exp(-f8 * 14);
-    const frase = .78 + .22 * Math.sin(pulso / 32 * Math.PI);
+    const pulso = segundo * bpm / 60, f1 = pulso % 1, f2 = (pulso * 2) % 1, f4 = (pulso * 4) % 1;
+    const tiempo = Math.floor(pulso) % 4, compas = Math.floor(pulso / 4);
+    const redoble = compas % 4 === 3 && tiempo >= 2;  // el último medio compás de cada cuatro
+    const subida = pulso % 32 < 2 ? 1.35 : 1;  // al empezar cada frase de 32 tiempos
+    const bombo = Math.exp(-(redoble ? f2 : f1) * 11);
+    const caja = (tiempo % 2 ? Math.exp(-f1 * 13) : 0) + (redoble ? Math.exp(-f4 * 15) * .9 : 0);
+    const charles = Math.exp(-f2 * 20), platillo = Math.exp(-f4 * 24);
+    const frase = .72 + .28 * Math.sin(pulso / 16 * Math.PI);
+    const medio = Math.floor(pulso * 2);
+    if (medio !== medioAnterior) {  // saltos bruscos: cada medio tiempo, cada banda cae a un nivel nuevo
+      medioAnterior = medio;
+      for (let b = 0; b < BANDAS; b++) salto[b] = Math.random() ** 1.6 * (Math.random() < .22 ? 1 : .45);
+    }
     for (let b = 0; b < BANDAS; b++) {
       const f = b / (BANDAS - 1);
-      deriva[b] = Math.max(-.2, Math.min(.25, deriva[b] + (Math.random() - .5) * .08));
-      const base = (1 - f) ** 1.3 * .5 + .1;
-      const golpe = bombo * (f < .16 ? 1 - f / .16 : 0) * .65 + caja * (f > .18 && f < .5 ? .45 : 0) + platillo * (f > .6 ? .5 * f : 0);
-      niveles[b] = Math.max(0, Math.min(1, (base + golpe + deriva[b]) * frase * energia));
+      const golpe = f < .15 ? bombo * (1.05 - f * 2) : f < .4 ? caja * .85 + bombo * .25 : f < .7 ? charles * .7 + caja * .25 : platillo * .65 + charles * .35;
+      niveles[b] = Math.max(0, Math.min(1, ((1 - f) * .22 + golpe + salto[b] * .42) * frase * subida * energia));
     }
     for (let k = 0; k < 128; k++) {
-      let v = 0;
-      for (let p = 0; p < 6; p++) v += Math.sin((p + 1) * k / 128 * Math.PI * 2 * (2 + p) + pulso * (p + 1)) * niveles[p * 5] / (p + 1);
-      onda[k] = v * .7 + bombo * Math.sin(k / 128 * Math.PI * 4) * .35 * energia + (Math.random() - .5) * .08 * energia;
+      const x = k / 128 * Math.PI * 2;
+      onda[k] = (Math.sin(x * 2 + pulso * Math.PI) * bombo * .6 + Math.sin(x * 8 + pulso * 2 * Math.PI) * caja * .3 + Math.sin(x * 21 + pulso * 4 * Math.PI) * charles * .18 + (Math.random() - .5) * .1 * platillo) * energia;
     }
     for (let k = 0; k < 96; k++) {
-      const a = (Math.random() - .5) * 2, b = (Math.random() - .5) * 2;
-      izq[k] = (a * .8 + b * .2) * (.3 + bombo * .7) * energia;
-      der[k] = (a * .7 + b * .3) * (.3 + caja * .5 + bombo * .3) * energia;
+      const a = (Math.random() - .5) * 2, c = (Math.random() - .5) * 2;
+      izq[k] = (a * .8 + c * .2) * (.25 + bombo * .75) * energia * subida;
+      der[k] = (a * .6 + c * .4) * (.25 + caja * .55 + charles * .2) * energia * subida;
     }
-    return { niveles, onda, izq, der };
+    return { niveles, onda, izq, der, bombo: bombo * energia, pulso };
+  };
+}
+
+// Señal real: el sonido de la pestaña compartida, en bandas logarítmicas de 40 Hz a 16 kHz y su onda
+// (izquierda y derecha por separado, para el modo vector). «pulso» es solo el reloj, para lo que gira.
+function senalReal(flujo) {
+  const ctx = new AudioContext();
+  const fuente = ctx.createMediaStreamSource(new MediaStream(flujo.getAudioTracks()));
+  const divisor = ctx.createChannelSplitter(2), todo = ctx.createAnalyser(), ai = ctx.createAnalyser(), ad = ctx.createAnalyser();
+  todo.fftSize = 2048; todo.smoothingTimeConstant = .5; ai.fftSize = ad.fftSize = 2048;
+  fuente.connect(todo); fuente.connect(divisor); divisor.connect(ai, 0); divisor.connect(ad, 1);
+  const espectro = new Uint8Array(todo.frequencyBinCount), ti = new Float32Array(2048), td = new Float32Array(2048);
+  const niveles = new Float32Array(BANDAS), onda = new Float32Array(128), izq = new Float32Array(96), der = new Float32Array(96);
+  const hz = espectro.length / (ctx.sampleRate / 2);
+  let fondoBajo = 0;
+  return {
+    leer(segundo) {
+      todo.getByteFrequencyData(espectro);
+      for (let b = 0; b < BANDAS; b++) {
+        const desde = Math.floor(40 * 400 ** (b / BANDAS) * hz), hasta = Math.max(desde + 1, Math.floor(40 * 400 ** ((b + 1) / BANDAS) * hz));
+        let suma = 0;
+        for (let k = desde; k < hasta; k++) suma += espectro[k];
+        niveles[b] = Math.min(1, suma / (hasta - desde) / 255 * 1.2);
+      }
+      ai.getFloatTimeDomainData(ti); ad.getFloatTimeDomainData(td);
+      for (let k = 0; k < 128; k++) onda[k] = (ti[k * 8] + td[k * 8]) * .9;
+      for (let k = 0; k < 96; k++) { izq[k] = ti[k * 16] * 1.4; der[k] = td[k * 16] * 1.4; }
+      const bajo = (niveles[0] + niveles[1] + niveles[2]) / 3, bombo = Math.max(0, bajo - fondoBajo) * 3;
+      fondoBajo += (bajo - fondoBajo) * .12;
+      return { niveles, onda, izq, der, bombo: Math.min(1, bombo), pulso: segundo * 2 };
+    },
+    cerrar() { flujo.getTracks().forEach(t => t.stop()); ctx.close(); }
   };
 }
 
@@ -96,7 +141,7 @@ function visualizador(lienzo) {
   }
   if ("ResizeObserver" in window) new ResizeObserver(medir).observe(lienzo);
   medir();
-  function dibujar({ niveles, onda, izq, der }) {
+  function dibujar({ niveles, onda, izq, der, bombo = 0, pulso = 0 }) {
     const { claro, fuerte, acido } = colores;
     ctx.clearRect(0, 0, W, H);
     for (let b = 0; b < BANDAS; b++) picos[b] = Math.max(niveles[b], picos[b] - .012);
@@ -119,7 +164,7 @@ function visualizador(lienzo) {
       for (const [grosor, alfa] of [[7, .18], [2.5, 1]]) {
         ctx.beginPath();
         onda.forEach((v, k) => { const x = k / (onda.length - 1) * W, y = H / 2 + v * H * .42; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-        ctx.strokeStyle = acido; ctx.globalAlpha = alfa; ctx.lineWidth = grosor * (W > 900 ? 1.5 : 1); ctx.stroke();
+        ctx.strokeStyle = acido; ctx.globalAlpha = alfa; ctx.lineWidth = grosor * (W > 900 ? 1.5 : 1) * (1 + bombo * .8); ctx.stroke();
       }
       ctx.globalAlpha = 1;
     } else if (modo === "led") {
@@ -145,12 +190,12 @@ function visualizador(lienzo) {
       ctx.fillStyle = "#3dff6e";
       ctx.fillRect(6, H - media(izq) * H * 1.6, 8, media(izq) * H * 1.6);
       ctx.fillRect(W - 14, H - media(der) * H * 1.6, 8, media(der) * H * 1.6);
-    } else if (modo === "sol") {
-      const cx = W / 2, cy = H / 2, r0 = H * .16, rayos = 96;
+    } else if (modo === "sol") {  // gira a un cuarto del pulso y el centro late con el bombo
+      const cx = W / 2, cy = H / 2, r0 = H * (.13 + bombo * .07), rayos = 96, giro = pulso / 4 * Math.PI / 6;
       ctx.strokeStyle = claro; ctx.lineWidth = Math.max(1.5, W / 500);
       ctx.beginPath();
       for (let k = 0; k < rayos; k++) {
-        const a = k / rayos * Math.PI * 2, largo = r0 + niveles[(k * 7) % BANDAS] * H * .34;
+        const a = k / rayos * Math.PI * 2 + giro, largo = r0 + niveles[(k * 7) % BANDAS] * H * .34;
         ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * largo, cy + Math.sin(a) * largo);
       }
       ctx.stroke();
@@ -169,8 +214,8 @@ function visualizador(lienzo) {
       ctx.globalAlpha = 1;
     } else {  // 3d: el espectro de los últimos segundos como un terreno de alambre que avanza hacia ti
       const fondo = colores.fondo;
-      historia.forEach((fila, k) => {
-        const z = (k + 1) / historia.length, ancho = W * (.3 + .7 * z), x0 = (W - ancho) / 2, y0 = H * (.12 + .8 * z ** 1.3);
+      historia.forEach((fila, k) => {  // la cámara salta con el bombo
+        const z = (k + 1) / historia.length, ancho = W * (.3 + .7 * z), x0 = (W - ancho) / 2, y0 = H * (.12 + .8 * z ** 1.3) - bombo * H * .06 * z;
         ctx.beginPath(); ctx.moveTo(x0, y0);
         for (let b = 0; b < BANDAS; b++) ctx.lineTo(x0 + b / (BANDAS - 1) * ancho, y0 - fila[b] * H * .38 * z);
         ctx.lineTo(x0 + ancho, y0);
@@ -193,24 +238,11 @@ function ventanaFlotante(titulo) {
   caja.setAttribute("role", "region");
   caja.setAttribute("aria-label", "Video de la radio en vivo");
   const barra = nodo("div", "senal-flotante-barra", titulo);
-  barra.tabIndex = 0;
   barra.title = "Arrástrala para moverla (o doble clic para cambiarla de esquina, o las flechas)";
   barra.setAttribute("aria-label", "Mover la ventana del video: flechas del teclado");
   const cuerpo = nodo("div", "senal-flotante-cuerpo");
   caja.append(barra, cuerpo);
-  let x = null, y = null;
-  const mover = (nx, ny) => {
-    x = Math.max(4, Math.min(innerWidth - caja.offsetWidth - 4, nx));
-    y = Math.max(4, Math.min(innerHeight - caja.offsetHeight - 4, ny));
-    Object.assign(caja.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto" });
-  };
-  barra.addEventListener("pointerdown", e => {
-    const r = caja.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
-    barra.setPointerCapture(e.pointerId);
-    const seguir = ev => mover(ev.clientX - dx, ev.clientY - dy);
-    barra.addEventListener("pointermove", seguir);
-    barra.addEventListener("pointerup", () => barra.removeEventListener("pointermove", seguir), { once: true });
-  });
+  const mover = arrastrable(caja, barra);  // js/comun.js, el mismo de las ventanitas
   // Sin arrastrar (WCAG 2.5.7): doble clic o doble toque en la barra la manda a la esquina siguiente
   const esquinas = [[1, 1], [0, 1], [0, 0], [1, 0]];
   let esquina = 0;
@@ -218,14 +250,7 @@ function ventanaFlotante(titulo) {
     const [ex, ey] = esquinas[esquina = (esquina + 1) % 4];
     mover(ex ? innerWidth : 0, ey ? innerHeight - (innerWidth < 761 ? 80 : 0) : 60);
   });
-  barra.addEventListener("keydown", e => {
-    const paso = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
-    if (!paso) return;
-    e.preventDefault();
-    const r = caja.getBoundingClientRect();
-    mover(r.left + paso[0], r.top + paso[1]);
-  });
-  addEventListener("resize", () => { if (x !== null) mover(x, y); });
+  addEventListener("resize", () => { if (caja.style.left) { const r = caja.getBoundingClientRect(); mover(r.left, r.top); } });
   return { caja, cuerpo };
 }
 
@@ -275,16 +300,59 @@ function iniciarEnVivo(vivo = {}) {
     b.setAttribute("aria-pressed", String(visual.modo === m));
     b.addEventListener("click", () => {
       visual.poner(m);
+      pedirLogro("visual");
+      contarHecho("visuales", m);
+      if (real) contarHecho("sinestesia", m);
       modos.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
       dibujarUna();
     });
     modos.append(b);
   });
+  // 13.9: perilla «Visual reactivo», entre simulado y real (ver senalReal). Antes de pedir permiso, una
+  // ventanita explica por qué se pide y qué se hace con el sonido.
+  let real = null;
+  const perilla = nodo("button", "perilla-visual");
+  perilla.type = "button";
+  perilla.setAttribute("role", "switch");
+  perilla.append(nodo("span", "perilla-rotulo", "VISUAL REACTIVO"), nodo("span", "perilla-lado", "SIMULADO"), nodo("span", "perilla-dial"), nodo("span", "perilla-lado", "REAL"));
+  perilla.querySelectorAll(".perilla-rotulo, .perilla-lado, .perilla-dial").forEach(e => e.setAttribute("aria-hidden", "true"));
+  const pintarPerilla = () => {
+    perilla.setAttribute("aria-checked", String(!!real));
+    perilla.setAttribute("aria-label", "Visual reactivo: " + (real ? "real (escucha esta pestaña)" : "simulado"));
+  };
+  const apagarReal = () => { real?.cerrar(); real = null; pintarPerilla(); };
+  const puedeReal = !!navigator.mediaDevices?.getDisplayMedia && matchMedia("(pointer: fine)").matches;
+  if (!puedeReal) { perilla.disabled = true; perilla.title = "La señal real funciona en Chrome o Edge de computador"; }
+  perilla.addEventListener("click", () => {
+    if (real) return apagarReal();
+    const r = perilla.getBoundingClientRect();
+    window.ventanita?.({ titulo: "visual_reactivo.exe", icono: "ayuda", sonido: "blip", clase: "ventanita-larga",
+      donde: { x: Math.max(8, r.left - 410) + scrollX, y: Math.max(60, r.top - 300) + scrollY },  // a la izquierda, sobre el visualizador
+      texto: "YouTube no deja que una página escuche su reproductor. Para que el visualizador reaccione al sonido de verdad, el navegador tiene que dejar que esta página escuche su propia pestaña. Al seguir, te pregunta qué compartir: elige esta pestaña y deja marcado «Compartir audio». El sonido se analiza solo en tu computador: no se graba, no se guarda y no se manda a ningún lado. Lo cortas cuando quieras volviendo a «Simulado» o con «Dejar de compartir».",
+      acciones: [["Compartir esta pestaña", ({ dice, quitar }) => {
+        navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 1 }, audio: { suppressLocalAudioPlayback: false }, preferCurrentTab: true, selfBrowserSurface: "include", surfaceSwitching: "exclude", systemAudio: "exclude" })
+          .then(flujo => {
+            if (!flujo.getAudioTracks().length) {
+              flujo.getTracks().forEach(t => t.stop());
+              dice.textContent = "No llegó el audio. Vuelve a intentarlo y deja marcado «Compartir audio de la pestaña».";
+              return;
+            }
+            real = senalReal(flujo);
+            pedirLogro("reactivo");
+            flujo.getAudioTracks()[0].addEventListener("ended", apagarReal);  // «Dejar de compartir»
+            pintarPerilla();
+            quitar();
+          })
+          .catch(() => { dice.textContent = "No se compartió la pestaña. El visualizador sigue simulado."; });
+        return true;
+      }], ["Cancelar"]] });
+  });
+  pintarPerilla();
   const historial = nodo("details", "en-vivo-historial");
   const lista = nodo("ol");
   historial.append(nodo("summary", "", "Lo que sonó"), lista);
   const pie = nodo("div", "en-vivo-pie");
-  pie.append(modos, historial);
+  pie.append(modos, perilla, historial);
   caja.append(letrero, texto, sintonizar, pantallaVisual, pie);
 
   let marco = null, sonando = -1, energia = 0, reproduciendo = false, senal = senalDeTema(temas[0].id);
@@ -314,12 +382,12 @@ function iniciarEnVivo(vivo = {}) {
   };
   const dibujarUna = () => {
     const { segundo } = enElAire(temas, vivo.inicio);
-    visual.dibujar(senal(segundo, marco ? Math.max(energia, .5) : .15));
+    visual.dibujar(real ? real.leer(segundo) : senal(segundo, marco ? Math.max(energia, .5) : .15));
   };
   bucleVisible(pantallaVisual, 24, () => {
     const { segundo } = enElAire(temas, vivo.inicio);
     energia += ((marco && reproduciendo ? 1 : marco ? .12 : .06) - energia) * .08;
-    visual.dibujar(senal(segundo, energia));
+    visual.dibujar(real ? real.leer(segundo) : senal(segundo, energia));
   });
 
   // Mensajes del reproductor (con «listening» YouTube los manda): estado (para que el visualizador se
@@ -354,7 +422,7 @@ function iniciarEnVivo(vivo = {}) {
     bloqueado.hidden = true;
     reproduciendo = false;
     marco.src = "https://www.youtube-nocookie.com/embed/" + temas[i].id + "?autoplay=1&start=" + Math.floor(segundo) +
-      "&controls=0&disablekb=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+      "&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
   };
   sintonizar.addEventListener("click", () => {
     if (marco) {  // segunda vez: apagar
@@ -370,7 +438,11 @@ function iniciarEnVivo(vivo = {}) {
     marco = document.createElement("iframe");
     marco.title = "66.6 EN VIVO en YouTube";
     marco.allow = "autoplay; encrypted-media";
-    marco.width = marco.height = 200;
+    // 13.9: rectangular, 16:9 al mínimo de alto de YouTube (356 × 200), y sin mouse (decisión del colectivo,
+    // 24-12): no se puede tocar ni sale la info de YouTube al pasar encima; la ventanita se mueve por su barra
+    marco.width = 356;
+    marco.height = 200;
+    marco.tabIndex = -1;
     marco.addEventListener("load", () => marco?.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
     flotante.cuerpo.prepend(marco);
     document.body.append(flotante.caja);
@@ -378,8 +450,15 @@ function iniciarEnVivo(vivo = {}) {
     caja.classList.add("sintonizada");
     document.querySelector("#en-vivo .modelo-3d")?.setAttribute("data-rapidez", "3");  // y rápido sonando
     window.sonidoEfecto?.("conexion");
+    pedirLogro("sintonia");
     poner();
   });
+  // OYENTE DE FONDO: media hora seguida con la radio en vivo sonando (se cuenta de a un segundo)
+  let segundosOyendo = 0;
+  setInterval(() => {
+    segundosOyendo = marco && reproduciendo ? segundosOyendo + 1 : 0;
+    if (segundosOyendo === 1800) pedirLogro("oyente30");
+  }, 1000);
   pintar();
   dibujarUna();
   setInterval(pintar, 1000);
@@ -1363,7 +1442,10 @@ function iniciarCodec(codec, datos = {}) {
       tu.append(pie);
       pie.textContent = "[[conectando...]]";
     } else {
-      tu.innerHTML = retratoCodec(RETRATO_TU);
+      // 13.9: con imagen de perfil (memory card), quien llama aparece con su foto, pasada a verde de codec
+      const foto = window.BM_LOGROS?.perfil?.();
+      if (foto) tu.replaceChildren(Object.assign(nodo("img", "codec-foto"), { src: foto, alt: "", width: 96, height: 96 }));
+      else tu.innerHTML = retratoCodec(RETRATO_TU);
       tu.append(pie);
       pie.textContent = "[[" + (window.BM_LOGROS?.nombre?.() || "tú") + "]]";
     }

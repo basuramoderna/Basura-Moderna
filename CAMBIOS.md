@@ -2,6 +2,30 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.9
+
+Una sola versión grande: los recursos de la carpeta del colectivo en más lugares (también los logos de marcas y los memes, por decisión del colectivo), juguetes nuevos, logros rehechos y el celular rehecho.
+
+- **Recursos:** logos de Instagram, YouTube y Spotify en los enlaces a esas redes (contacto del inicio y fichas de artista) y el sobre animado en el correo; íconos de Windows en las barras de ventana según su tipo de archivo, en los pasos de la Ticketera y en el menú Inicio del escritorio; memes (epic face, texto chino, Trollface, Tails, Goofy) como stickers y ventanitas. Lo de terceros vive en assets/drive/terceros/ para poder sacarlo rápido. Fuera los stickers del banner y de los costados.
+- **Ratita low-poly** roja en lugar de la de antes; al aplastarla (y al formatear la memory card) explota con la explosión de Deltarune.
+- **Banner:** sonido y movimiento en una cápsula cromada con pantallitas LCD (LED, rótulo y ON/OFF).
+- **Ventanitas al estilo Poolsuite:** se arrastran desde la barra, salen más seguido (la primera a los 20–40 s, después cada 1–2 min, máximo 6 por página) y se turnan chistes con avisos útiles (13 útiles: recordatorio de la próxima tocata, buscador, BM//OS, Esc, movimiento, memory card, radio, fanzine, registro, redes, artistas). 12 chistes nuevos con imágenes. La primera visita trae un aviso «Presiona BM//OS para cambiar el estilo».
+- **Radio 66.6 EN VIVO:** el video va en una ventanita 16:9 más plana estilo Windows Media Player, que solo se mueve (sin clics ni información de YouTube encima). El visualizador simulado tiene bombo, caja, platillos y saltos a distintos múltiplos del pulso; la perilla **Visual reactivo** (simulado / real) usa el sonido real de la pestaña si lo autorizas: antes explica por qué lo pide, se analiza en tu navegador y no se graba, guarda ni envía (está en /privacidad). En celular la perilla no está (los navegadores de celular no dejan compartir el sonido de una pestaña).
+- **Videoteca y cabina:** el selector de señal con íconos y la guía de canales al estilo de la lista de un reproductor; la cabina con barrido de tubo, esquinas tipo códec y tu imagen de perfil en verde cuando llamas al DJ.
+- **propiedades_de_pantalla.exe** rehecho como «Propiedades de pantalla» de Windows 98: pestañas Apariencia y Mouse, monitor de muestra con la mascota de cada estilo, lista de estilos, los diez punteros con su nombre, y Restablecer / Cancelar / Aceptar.
+- **Cursores:** las lupas (+/−) quedan centradas en todos los esquemas.
+- **Logros:** 36 por color en ventanas que se pasan con flechas (12 por fila), el platino siempre abajo, la ventana de secretos solo aparece cuando tienes uno. 49 logros nuevos y 6 secretos nuevos (109 en total, más 16 secretos), dificultad rebalanceada, e imagen de perfil (20 imágenes de la carpeta). Copia editable en la pestaña «Logros» de la planilla, ordenada por dificultad y con las filas nuevas en amarillo.
+- **Escritorio secreto:** un escritorio de Windows 95 (doble clic en el reloj, o «escritorio» en el buscador) con Mi PC, la Papelera de reciclaje con todo el archivo de tocatas, Messenger, Warén Amp y menú Inicio.
+- **Tragamonedas:** «Tocata aleatoria» y AL AZAR tiran una tragamonedas de afiches antes de ir a la tocata.
+- **Sala de chat:** el archivo de tocatas también se ve como tabla de salas de chat (lugar, «ping» en días y aforo, aprox. 100 personas si la tocata no dice otro), y cada sala muestra los datos reales de esa tocata.
+- **Artistas** tienen su propia página (artistas/) en el menú.
+- **Entradas:** cada tocata a la venta tiene su página de entradas (entradas/<tocata>), que la Ticketera abre en una pestaña nueva.
+- **Publicaciones:** cada una tiene su código LAU-00n fijo, que no depende del orden (prueba en herramientas/test_codigos.py).
+- **Qué es Basura Moderna** más corto: seis papeles en vez de diez, con las mismas ideas.
+- **Eventos pasados:** el botón queda centrado.
+- **Celular rehecho** (mismas direcciones): el menú de abajo con las seis secciones en una fila, márgenes y títulos más chicos, sin etiquetas HUD bajo los títulos, papeles derechos, botones y cajas más chicos (sin bajar de 40 px de alto) y la sala de chat sin la columna de ping. En celular no hay cursores ni pestaña Mouse, ni perilla de visual reactivo, ni stickers; las ventanitas solo salen si hay un hueco libre, que en una pantalla chica casi nunca hay.
+- **Revisión** (graphify para las dependencias de los archivos nuevos, ponytail-review del cambio): la construcción automática no publicaba las páginas de entradas (faltaba «entradas» en el flujo de GitHub, arreglado); SABELOTODO no se podía conseguir con el movimiento apagado (arreglado: un aviso que no aplica cuenta como leído); la prueba de códigos LAU revisa cada lista por separado.
+
 ### Versión 13.8
 
 Pasada por las capas (punk, Y2K, PS2, glitch) usando la carpeta de recursos visuales del colectivo, y rediseño de lo que se veía soso al lado del resto. La rotación semanal de la radio no se tocó.

@@ -199,11 +199,66 @@
     display: flex;
     gap: 6px;
   }
+  /* 13.9: cápsula de cromo con dos pantallitas verdes (inspiradas en la piel «Metrix» del Drive) */
+  .controles-banner {
+    padding: 4px;
+    border: 1px solid #050505;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fdfdfd 0%, #cfcfcf 38%, #7a7a7a 52%, #bdbdbd 100%);
+    box-shadow: inset 0 1px 0 #fff, 0 3px 0 #000;
+  }
+  .controles-banner .boton-sonido {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 11px 0 9px;
+    border: 1px solid #142200;
+    border-radius: 10px;
+    background: radial-gradient(120% 100% at 50% 0%, #ecff8a 0%, #a6dc1e 55%, #5f9200 100%);
+    color: #0d1a00;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, .45);
+    cursor: var(--cursor-mano);
+  }
+  .controles-banner .boton-sonido[aria-pressed="false"] {
+    background: radial-gradient(120% 100% at 50% 0%, #8e9a5c 0%, #55602a 60%, #343c14 100%);
+    color: #11160a;
+  }
+  .controles-banner .boton-sonido:is(:hover, :focus-visible) {
+    filter: brightness(1.1);
+  }
   .controles-banner svg {
     display: block;
-    width: 88px;
-    height: auto;
-    aspect-ratio: 88 / 31;
+    width: 17px;
+    height: 19px;
+  }
+  .controles-banner svg g:not([fill="none"]) {
+    fill: currentColor;
+  }
+  .lcd-led {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border: 1px solid #063d0d;
+    border-radius: 50%;
+    background: #35ff5a;
+    box-shadow: 0 0 6px #35ff5a, inset 0 -1px 1px rgba(0, 0, 0, .4);
+  }
+  [aria-pressed="false"] > .lcd-led {
+    border-color: #5a0600;
+    background: #ff2e1f;
+    box-shadow: 0 0 6px #ff2e1f, inset 0 -1px 1px rgba(0, 0, 0, .4);
+  }
+  .lcd-texto {
+    display: grid;
+    gap: 1px;
+    font: 11px/1 var(--letra-pixel);
+    letter-spacing: .05em;
+    text-align: left;
+  }
+  .lcd-texto b {
+    font-size: 13px;
+    font-weight: 400;
   }
   .controles-pie {
     display: contents;
@@ -214,8 +269,12 @@
       left: 8px;
       gap: 4px;
     }
-    .controles-banner svg {
-      width: 72px;  /* 72 × 25 px: sobre el mínimo de 24 px para tocar */
+    .controles-banner .boton-sonido {
+      height: 30px;  /* sobre el mínimo de 24 px para tocar */
+      padding: 0 8px;
+    }
+    .controles-banner .lcd-texto {
+      display: none;
     }
   }
   .boton-movimiento .paso-b {
@@ -373,5 +432,11 @@
     align-items: center;
     gap: 25px;
     flex-wrap: wrap;
+  }
+  /* 13.9: logos de marca en los enlaces a sus redes (assets/drive/terceros) */
+  .icono-marca {
+    border-radius: 22%;
+    object-fit: contain;
+    box-shadow: 0 0 0 1px #000;
   }
 }

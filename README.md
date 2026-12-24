@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 13.8
+# BASURAMODERNA.CL VERSIÓN 13.9
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -31,7 +31,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `data/` | Todo el contenido en JSON: tocatas, artistas, radio, editorial, frases, códigos. Se edita desde el panel. |
 | `js/` | Un archivo por página (`inicio`, `archivo`, `artistas`, `editorial`, `fanzine`, `radio`, `mapa`) más los compartidos: `datos` (carga data/), `comun` (utilidades), `y2k` (barra de sistema, buscador, sub-barra, temas), `ps2` (HUD y efectos), `logros`, `juegos`. |
 | `css/sitio.css` | Hoja principal: importa todo en orden. `base/` (fuentes, variables, reglas base), `componentes/` (piezas que se repiten), `paginas/` (lo propio de cada página), `movil.css` y `estados.css` (movimiento reducido, impresión). |
-| `assets/` | Imágenes, afiches, fotos, audio, fuentes, cursores, medallas y tipografías para descargar. `assets/drive/` son los recursos visuales de la carpeta del colectivo, recortados y livianos (íconos de las ventanitas y del buscador, stickers por estilo, la 404). `assets/compartir/` y `assets/espejo/` los genera la construcción. |
+| `assets/` | Imágenes, afiches, fotos, audio, fuentes, cursores, medallas y tipografías para descargar. `assets/drive/` son los recursos visuales de la carpeta del colectivo, recortados y livianos (íconos de las ventanitas, del buscador y de las barras de ventana, imágenes de perfil, la ratita low-poly, la 404). `assets/drive/terceros/` guarda lo que trae logos de marcas o personajes con dueño (Spotify, Instagram, YouTube, Windows, iTunes, MSN, Trollface, Tails…), usado por decisión del colectivo; está aparte para poder sacarlo rápido si alguien lo pide. `assets/compartir/` y `assets/espejo/` los genera la construcción. |
 | `herramientas/` | Scripts en Python que construyen lo generado (ver abajo) y el servidor de prueba. |
 | `vendor/leaflet/` | Copia local de Leaflet, la librería del mapa. |
 | `.pages.yml` | Configuración del panel de edición (Pages CMS). |

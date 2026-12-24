@@ -340,4 +340,15 @@
 
   /* ---- Pantallas angostas ---- */
 
+  /* 13.9: ícono del tipo de archivo en la barra (lo pone comun.js) */
+  .con-icono-archivo::before {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 6px;
+    vertical-align: -4px;
+    background: var(--icono-archivo) center / contain no-repeat;
+    image-rendering: pixelated;
+  }
 }

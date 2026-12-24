@@ -62,6 +62,6 @@
 
 @keyframes aviso-sale { to { transform: translateX(110%); opacity: 0; } }
 
-@keyframes ratita-cruza { from { left: -80px; } to { left: calc(100vw + 20px); } }
+@keyframes ratita-cruza { from { left: -130px; } to { left: calc(100vw + 20px); } }
 
 @keyframes ratita-trote { 50% { transform: translateY(-2px) rotate(-3deg); } }

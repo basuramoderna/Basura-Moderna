@@ -268,11 +268,14 @@ def lupa(signo, aro="o", vidrio="g", mango="r"):
             return mango
         return None
     m = contornear(mascara(n, n, d))
-    centro = round(c * ESCALA) + 1  # centro del vidrio, ya con el contorno
-    for i in range(centro - 4, centro + 5):
-        m[centro][i] = "X"
+    # 13.9: el centro sale del vidrio ya dibujado (antes se calculaba y quedaba 1 px corrido abajo a la derecha)
+    filas = [y for y, f in enumerate(m) if vidrio in f]
+    columnas = [x for f in m for x, letra in enumerate(f) if letra == vidrio]
+    cy, cx = (min(filas) + max(filas)) // 2, (min(columnas) + max(columnas)) // 2
+    for i in range(-4, 5):
+        m[cy][cx + i] = "X"
         if signo == "+":
-            m[i][centro] = "X"
+            m[cy + i][cx] = "X"
     return m
 
 
@@ -729,8 +732,9 @@ def caliente(nombre, m, juego):
     if nombre == "mapa":  # la punta del alfiler
         y = max(p[1] for p in pintados)
         return (round(sum(p[0] for p in pintados if p[1] == y) / len([p for p in pintados if p[1] == y])), y)
-    if nombre.startswith("lupa") and juego != "fosforo":
-        return (round(8.5 * ESCALA) + 1, round(8.5 * ESCALA) + 1)
+    if nombre.startswith("lupa") and juego != "fosforo":  # el centro del vidrio («g»), donde está el signo
+        vidrio = [(x, y) for x, y in pintados if m[y][x] == "g"]
+        return ((min(x for x, _ in vidrio) + max(x for x, _ in vidrio)) // 2, (min(y for _, y in vidrio) + max(y for _, y in vidrio)) // 2)
     return (len(m[0]) // 2, len(m) // 2)
 
 

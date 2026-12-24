@@ -156,42 +156,6 @@
   .pie-globo + .pie-gif {
     margin-left: 0;
   }
-  /* 13.8: stickers animados de la carpeta de recursos del colectivo (assets/drive). Dos por banner, en los
-     huecos de arriba y abajo al medio, y algunos en los costados de las pantallas anchas. Cada estilo
-     tiene los suyos (solo se descargan los del estilo puesto). Adorno: no se tocan. */
-  .sticker-paleta {
-    position: absolute;
-    width: clamp(64px, 8vw, 120px);
-    aspect-ratio: 1;
-    background: center / contain no-repeat;
-    pointer-events: none;
-  }
-  .capa-estrellas .sticker-paleta.a { left: 44%; top: 12%; }
-  .capa-estrellas .sticker-paleta.b { left: 30%; bottom: 5%; }
-  .estrellas-costados .sticker-paleta { width: min(96px, (100vw - var(--ancho)) / 2 - 24px); }
-  .estrellas-costados .izq { left: 10px; }
-  .estrellas-costados .der { right: 10px; }
-  @media (max-width: 1559px) {
-    .estrellas-costados .sticker-paleta { display: none; }
-  }
-  @media (max-width: 760px) {
-    .sticker-paleta { display: none; }
-  }
-  :root:not([data-paleta]) .sticker-paleta.a { background-image: url("../../assets/drive/estrella-colores.webp"); }
-  :root:not([data-paleta]) .sticker-paleta.b { background-image: url("../../assets/drive/estrella-rayos.webp"); }
-  :root[data-paleta="aero"] .sticker-paleta.a { background-image: url("../../assets/drive/burbujas.webp"); }
-  :root[data-paleta="aero"] .sticker-paleta.b { background-image: url("../../assets/drive/holograma.webp"); }
-  :root[data-paleta="mate"] .sticker-paleta.a { background-image: url("../../assets/drive/dragon.webp"); }
-  :root[data-paleta="mate"] .sticker-paleta.b { background-image: url("../../assets/drive/dragon-ese.webp"); }
-  :root[data-paleta="w2k"] .sticker-paleta.a { background-image: url("../../assets/drive/globo-web.webp"); }
-  :root[data-paleta="w2k"] .sticker-paleta.b { background-image: url("../../assets/drive/estrella-rayos.webp"); }
-  :root[data-paleta="calico"] .sticker-paleta.a { background-image: url("../../assets/drive/gato-brillo.webp"); }
-  :root[data-paleta="calico"] .sticker-paleta.b { background-image: url("../../assets/drive/estrella-colores.webp"); }
-  :root[data-paleta="acido"] .sticker-paleta.a { background-image: url("../../assets/drive/dragon-ese.webp"); }
-  :root[data-paleta="acido"] .sticker-paleta.b { background-image: url("../../assets/drive/holograma.webp"); }
-  /* los que traen fondo negro se funden con el banner */
-  :root[data-paleta="mate"] .sticker-paleta.a,
-  :root[data-paleta="w2k"] .sticker-paleta.a { mix-blend-mode: screen; }
   @media (max-width: 760px) {
     .caja-frases {
       height: 32px;
@@ -208,8 +172,7 @@
       animation: none;
     }
     .gif-estrella,
-    .pie-gif,
-    .sticker-paleta {
+    .pie-gif {
       display: none;
     }
   }
@@ -314,20 +277,24 @@
   /* CONTROL DE PLAGAS: la ratita que cruza la pantalla */
   .ratita {
     position: fixed;
-    left: -80px;
+    left: -130px;
     bottom: 10px;
     z-index: var(--capa-ratita);
-    width: 58px;
-    height: 29px;
+    width: 120px;
+    height: 30px;
     padding: 0;
     border: 0;
     background: none;
     cursor: var(--cursor-mira);
   }
-  .ratita svg {
+  .ratita :is(svg, img) {
     display: block;
     width: 100%;
     height: 100%;
+  }
+  /* La rata low-poly mira a la izquierda: se da vuelta para correr hacia la derecha (con su trote) */
+  .ratita img {
+    scale: -1 1;
   }
   .ratita.corriendo {
     animation: ratita-cruza var(--carrera, 5.5s) linear forwards;
@@ -339,21 +306,36 @@
   .ratita.al-reves.corriendo {
     animation-direction: reverse;
   }
-  .ratita.corriendo svg {
+  .ratita.corriendo :is(svg, img) {
     animation: ratita-trote .18s steps(2) infinite;
   }
   .ratita.aplastada {
     animation: none;
     cursor: var(--cursor-flecha);
   }
-  .ratita.aplastada svg {
+  .ratita.aplastada :is(svg, img) {
     transform: scaleY(.25) scaleX(1.25);
     transform-origin: bottom;
     filter: saturate(.4);
     transition: transform .08s;
   }
   .ratita.asomada {
-    left: -26px;
+    left: -70px;
+  }
+  /* 13.9: la explosión (assets/drive/terceros): 13 cuadros de 78 × 106 al doble, sin suavizar */
+  .explosion {
+    position: fixed;
+    z-index: var(--capa-medalla, 90);
+    width: 156px;
+    height: 212px;
+    margin: -150px 0 0 -78px;
+    background: url("../../assets/drive/terceros/explosion-tira.webp") 0 0 / 2028px 212px no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+    animation: explosion .65s steps(13) forwards;
+  }
+  @keyframes explosion {
+    to { background-position: -2028px 0; }
   }
   @media (max-width: 760px) {
     .ratita {

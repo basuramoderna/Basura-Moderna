@@ -141,13 +141,175 @@
   .tarjeta-estado:empty {
     display: none;
   }
+  /* 13.9: una ventana por color, que se pasan con flechas; el platino abajo, siempre a la vista */
   .lista-logros {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    grid-template-areas: "izq vista der" "puntos puntos puntos" "platino platino platino";
+    align-items: center;
+    gap: 12px 10px;
+  }
+  .logros-vista {
+    grid-area: vista;
+    overflow: hidden;
+    padding: 6px 4px 10px;
+  }
+  .logros-pista {
+    display: flex;
+    gap: 24px;
+    transform: translateX(calc(var(--slide, 0) * (-100% - 24px)));
+    transition: transform .35s steps(7);
+  }
+  .logros-slide {
+    flex: 0 0 100%;
+    border: 2px solid #000;
+    border-radius: 7px 7px 3px 3px;
+    background: #0b0b0b;
+    box-shadow: 0 0 0 2px var(--color-slide), 4px 4px 0 #000;
+  }
+  .slide-verde { --color-slide: var(--nivel-1, #35e05a); }
+  .slide-azul { --color-slide: var(--nivel-2, #3a7bff); }
+  .slide-rojo { --color-slide: var(--nivel-3, #ff2b2b); }
+  .slide-morado { --color-slide: var(--nivel-5, #a944ff); }
+  .logros-slide-barra {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px 4px;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-slide) 70%, #fff), var(--color-slide) 50%, color-mix(in srgb, var(--color-slide) 60%, #000));
+    color: #fff;
+    font: 700 13px/1.2 var(--letra-pixel);
+    text-shadow: 1px 1px 0 #000;
+  }
+  .logros-grilla {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 12px 10px 14px;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 14px 8px;
+    gap: 12px 6px;
+  }
+  .logro-vacio {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: 2px dashed #3d2a4d;
+    border-radius: 50%;
+    color: #6d4a8a;
+    font: 22px/1 var(--letra-pixel);
+  }
+  .logros-flecha {
+    align-self: center;
+    width: 34px;
+    height: 64px;
+    border: 2px solid #000;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #4a4a4a, #151515);
+    color: var(--acido);
+    font: 18px/1 var(--letra-pixel);
+    box-shadow: 0 3px 0 #000;
+    cursor: var(--cursor-mano);
+  }
+  .logros-flecha-izq { grid-area: izq; }
+  .logros-flecha-der { grid-area: der; }
+  .logros-flecha:is(:hover, :focus-visible) {
+    background: var(--acido);
+    color: #000;
+  }
+  .logros-puntos {
+    grid-area: puntos;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font: 13px/1 var(--letra-pixel);
+    color: #6f6c66;
+  }
+  .logros-puntos .actual {
+    color: #fff;
+    text-decoration: underline 2px;
+    text-underline-offset: 4px;
+  }
+  .logros-puntos .punto-verde.actual { text-decoration-color: var(--nivel-1, #35e05a); }
+  .logros-puntos .punto-azul.actual { text-decoration-color: var(--nivel-2, #3a7bff); }
+  .logros-puntos .punto-rojo.actual { text-decoration-color: var(--nivel-3, #ff2b2b); }
+  .logros-puntos .punto-morado.actual { text-decoration-color: var(--nivel-5, #a944ff); }
+  .logros-platino {
+    grid-area: platino;
+    justify-self: center;
+    width: clamp(96px, 10vw, 128px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Medallas con imagen de la carpeta del colectivo (13.9); bloqueadas, la silueta negra */
+  .logro-medalla .medalla-foto {
+    border-radius: 18%;
+  }
+  .logro-medalla .medalla-foto.bloqueada {
+    filter: brightness(0) var(--aro);
+    opacity: .9;
+  }
+  /* Imagen de perfil de la partida, como las cuentas de Windows XP */
+  .perfil-partida {
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 3px solid #fff;
+    border-radius: 8px;
+    background: #2a6ad9;
+    box-shadow: 0 0 0 2px #0b3a8f, 3px 3px 0 #000;
+    overflow: hidden;
+    cursor: var(--cursor-mano);
+  }
+  .perfil-partida img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .perfil-partida.sin-elegir img {
+    opacity: .45;
+    filter: grayscale(1);
+  }
+  .perfil-partida:is(:hover, :focus-visible) {
+    box-shadow: 0 0 0 2px var(--acido), 3px 3px 0 #000;
+  }
+  .perfil-grilla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 12px;
+    border: 2px solid #0b3a8f;
+    border-radius: 8px;
+    background: linear-gradient(#5b8ff0, #2a5bc4);
+  }
+  .perfil-grilla-titulo {
+    flex-basis: 100%;
+    margin: 0 0 4px;
+    color: #fff;
+    font: 13px/1.3 Tahoma, Verdana, sans-serif;
+  }
+  .perfil-opcion {
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 3px solid #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    cursor: var(--cursor-mano);
+  }
+  .perfil-opcion img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .perfil-opcion[aria-pressed="true"],
+  .perfil-opcion:is(:hover, :focus-visible) {
+    border-color: #ffd400;
+    box-shadow: 0 0 0 2px #000;
   }
   /* Filas de 12 (6 en pantallas angostas): la pista de las medallas de los bordes se alinea hacia adentro. */
   .logro:nth-child(12n + 1) .logro-info,
@@ -162,7 +324,7 @@
     transform: none;
   }
   @media (max-width: 1000px) {
-    .lista-logros {
+    .logros-grilla {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
     .logro:nth-child(6n + 1) .logro-info {
@@ -388,7 +550,7 @@
     line-height: 1.3;
   }
   @media (max-width: 760px) {
-    .lista-logros {
+    .logros-grilla {
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px 4px;
     }

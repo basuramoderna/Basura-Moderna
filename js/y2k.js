@@ -63,6 +63,7 @@
       Object.assign(nodo("span", "barra-sistema-senal"), { innerHTML: "<i></i><i></i><i></i><i></i>", ariaHidden: "true" }),
       Object.assign(nodo("span", "barra-sistema-bateria"), { innerHTML: "<i></i>", ariaHidden: "true" }), reloj);
     reloj.setAttribute("aria-hidden", "true");
+    reloj.addEventListener("dblclick", () => abrirEscritorio());  // 13.9: el escritorio secreto
     interior.append(izquierda, derecha);
     franja.replaceChildren(interior);
     // En celular la barra se pega arriba: la barra de anclas necesita saber su alto.
@@ -120,6 +121,13 @@
     }
   }
   let dialogoTema = null;
+  // 13.9: rehecha como las «Propiedades de pantalla» de Windows 98: pestañas «Apariencia» y «Mouse», un
+  // monitor que muestra el estilo (su barra de ventana y su mascota, de la carpeta del colectivo), una lista
+  // como las de antes y, en «Mouse», los diez punteros del esquema con su nombre, como en Windows.
+  // Se aplica al tiro; «Cancelar» vuelve a lo que había al abrir.
+  const PUNTEROS = [["flecha", "Selección normal"], ["mano", "Selección de vínculo"], ["texto", "Selección de texto"], ["espera", "Ocupado"],
+    ["prohibido", "No disponible"], ["lupa-mas", "Acercar"], ["lupa-menos", "Alejar"], ["mira", "Selección de precisión"], ["mapa", "Mover el mapa"], ["arrastrar", "Arrastrar"]];
+  let temaAlAbrir = null;
   function abrirTemas() {
     precargarCursores();
     if (!dialogoTema) {
@@ -129,58 +137,99 @@
       const titulo = nodo("span", "", "propiedades_de_pantalla.exe");
       titulo.id = "tema-titulo";
       titulo.setAttribute("aria-label", "Propiedades de pantalla");
-      barra.append(titulo);
+      const cerrar = Object.assign(nodo("button", "tema-cerrar", "✕"), { type: "button" });
+      cerrar.setAttribute("aria-label", "Cerrar");
+      cerrar.addEventListener("click", () => dialogoTema.close());
+      barra.append(titulo, cerrar);
       const cuerpo = nodo("form", "ventana-cuerpo");
       cuerpo.method = "dialog";
-      const grupo = (clave, leyenda, opciones, muestra) => {
-        const campo = nodo("fieldset", "tema-" + clave);
-        campo.append(nodo("legend", "", leyenda));
-        const lista = nodo("div", "tema-opciones");
-        for (const [valor, nombre, detalle] of opciones) {
-          const opcion = nodo("label", "tema-opcion");
+      // Monitor: la barra de ventana del estilo y su mascota; en «Mouse», el puntero grande
+      const monitor = nodo("div", "tema-monitor");
+      monitor.setAttribute("aria-hidden", "true");
+      const pantalla = nodo("div", "tema-pantalla");
+      const mini = nodo("div", "tema-mini");
+      const muestra = nodo("span", "tema-muestra");
+      muestra.append(nodo("i"));
+      mini.append(muestra, nodo("span", "tema-mini-cuerpo", "basura.exe"));
+      const punteroGrande = nodo("img", "tema-puntero-grande");
+      punteroGrande.alt = "";
+      pantalla.append(nodo("span", "tema-mascota"), mini, punteroGrande);
+      monitor.append(pantalla, nodo("span", "tema-monitor-marca", "BM//OS"));
+      const lista = (clave, rotulo, opciones) => {
+        const campo = nodo("fieldset", "tema-lista tema-" + clave);
+        campo.append(nodo("legend", "", rotulo));
+        for (const [valor, nombre] of opciones) {
+          const fila = nodo("label", "tema-fila");
           const radio = Object.assign(nodo("input"), { type: "radio", name: clave, value: valor });
-          radio.addEventListener("change", () => { const tema = leerTema(); tema[clave] = valor; aplicarTema(tema); });
-          opcion.append(radio, muestra(valor), nodo("span", "", nombre), nodo("small", "", detalle));
-          lista.append(opcion);
+          radio.addEventListener("change", () => {
+            const tema = leerTema(); tema[clave] = valor; aplicarTema(tema); pintar();
+            if (valor !== "basura") pedirLogro(clave === "paleta" ? "estilo" : "mouse");
+            contarHecho(clave === "paleta" ? "estilos" : "mouses", valor);
+          });
+          fila.append(radio, nodo("span", "", nombre));
+          campo.append(fila);
         }
-        campo.append(lista);
         return campo;
       };
-      const muestraCursor = valor => {
-        const caja = nodo("span", "tema-cursores");
-        caja.setAttribute("aria-hidden", "true");
-        // 12.6: solo dos a la vista (cargar los sesenta de una demoraba la ventana); al pasar el mouse
-        // por la opción van rotando de a dos por los diez del juego, y se cargan recién al mostrarse.
-        const nombres = ["flecha", "mano", "texto", "espera", "prohibido", "mira", "mapa", "arrastrar", "lupa-mas", "lupa-menos"];
-        const imgs = [nodo("img"), nodo("img")];
-        let par = 0, turno;
-        const mostrar = () => imgs.forEach((img, i) => { img.src = `assets/cursores/${valor}/${nombres[(par * 2 + i) % nombres.length]}.png`; img.alt = ""; });
-        mostrar();
-        caja.append(...imgs);
-        queueMicrotask(() => {
-          const opcion = caja.closest("label, li") || caja;
-          opcion.addEventListener("pointerenter", () => { clearInterval(turno); turno = setInterval(() => { par = (par + 1) % (nombres.length / 2); mostrar(); }, 650); });
-          opcion.addEventListener("pointerleave", () => clearInterval(turno));
-        });
-        return caja;
+      const detalle = nodo("p", "tema-detalle");
+      const punteros = nodo("ul", "tema-punteros");
+      for (const [n, rol] of PUNTEROS) {
+        const li = nodo("li");
+        const img = nodo("img");
+        img.alt = "";
+        img.dataset.n = n;
+        li.append(nodo("span", "", rol), img);
+        punteros.append(li);
+      }
+      const paneles = {
+        apariencia: [lista("paleta", "Estilo:", PALETAS), detalle],
+        mouse: [lista("cursor", "Esquema:", CURSORES), punteros]
       };
-      const muestraPaleta = valor => {
-        const barra = nodo("span", "tema-muestra");
-        barra.dataset.p = valor;
-        barra.setAttribute("aria-hidden", "true");
-        barra.append(nodo("i"));
-        return barra;
-      };
+      const pestanas = nodo("div", "tema-pestanas");
+      pestanas.setAttribute("role", "tablist");
+      const cajas = {};
+      for (const [id, rotulo] of [["apariencia", "Apariencia"], ["mouse", "Mouse"]]) {
+        const b = Object.assign(nodo("button", "tema-pestana tema-pestana-" + id, rotulo), { type: "button", id: "tema-pestana-" + id });
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-controls", "tema-panel-" + id);
+        b.addEventListener("click", () => elegir(id));
+        pestanas.append(b);
+        cajas[id] = nodo("div", "tema-panel");
+        Object.assign(cajas[id], { id: "tema-panel-" + id });
+        cajas[id].setAttribute("role", "tabpanel");
+        cajas[id].setAttribute("aria-labelledby", b.id);
+        cajas[id].append(...paneles[id]);
+      }
+      let pestana = "apariencia";
+      function elegir(id) {
+        pestana = id;
+        for (const b of pestanas.children) b.setAttribute("aria-selected", String(b.id === "tema-pestana-" + id));
+        for (const [k, caja] of Object.entries(cajas)) caja.hidden = k !== id;
+        pantalla.classList.toggle("viendo-mouse", id === "mouse");
+        pintar();
+      }
       const acciones = nodo("div", "tema-acciones");
       const restablecer = Object.assign(nodo("button", "boton-sistema", "Restablecer"), { type: "button" });
-      restablecer.addEventListener("click", () => { aplicarTema({ paleta: "basura", cursor: "basura" }); marcar(); });
+      restablecer.addEventListener("click", () => { aplicarTema({ paleta: "basura", cursor: "basura" }); marcar(); pintar(); });
+      const cancelar = Object.assign(nodo("button", "boton-sistema", "Cancelar"), { type: "button" });
+      cancelar.addEventListener("click", () => { aplicarTema(temaAlAbrir); dialogoTema.close(); });
       const aceptar = Object.assign(nodo("button", "boton-sistema", "Aceptar"), { type: "submit" });
-      acciones.append(restablecer, aceptar);
-      cuerpo.append(grupo("cursor", "Mouse", CURSORES, muestraCursor), grupo("paleta", "Estilos", PALETAS, muestraPaleta), acciones);
+      acciones.append(restablecer, cancelar, aceptar);
+      cuerpo.append(pestanas, monitor, cajas.apariencia, cajas.mouse, acciones);
       dialogoTema.append(barra, cuerpo);
       // Clic fuera de la ventana (en el fondo oscuro) también la cierra
       dialogoTema.addEventListener("click", e => { if (e.target === dialogoTema) dialogoTema.close(); });
       document.body.append(dialogoTema);
+      // Lo que cambia con la elección: el monitor, la descripción y los diez punteros
+      const pintar = () => {
+        const tema = leerTema();
+        pantalla.dataset.p = muestra.dataset.p = tema.paleta;
+        detalle.textContent = "«" + (PALETAS.find(([v]) => v === tema.paleta) || PALETAS[0])[2] + "»";
+        if (pestana !== "mouse") return;  // los punteros se piden recién al abrir «Mouse»
+        punteroGrande.src = `assets/cursores/${tema.cursor}/flecha.png`;
+        punteros.querySelectorAll("img").forEach(img => { img.src = `assets/cursores/${tema.cursor}/${img.dataset.n}.png`; });
+      };
+      elegir("apariencia");
     }
     function marcar() {
       const tema = leerTema();
@@ -189,6 +238,7 @@
         if (radio) radio.checked = true;
       }
     }
+    temaAlAbrir = leerTema();
     marcar();
     dialogoTema.showModal();
   }
@@ -206,7 +256,7 @@
     ["Logros", "Inicio", "./#logros"],
     ["Mapa del circuito", "Tocatas", "tocatas/#circuito"],
     ["Archivo de tocatas", "Tocatas", "tocatas/#archivo"],
-    ["Artistas", "Tocatas", "tocatas/#artistas"],
+    ["Artistas", "Artistas", "artistas/"],
     ["Editorial Laucha", "Editorial", "editorial"],
     ["Publicaciones", "Editorial", "editorial#publicaciones"],
     ["Habla Basura", "Editorial", "editorial#habla-basura"],
@@ -262,7 +312,7 @@
     const artistas = (datos.artistas || []).filter(a => (a.tocatas.length || a.afiches.length || a.fotos.length) && coincide([a.nombre, ...(a.alias || [])]));
     const exacto = artistas.find(a => normalizar(a.nombre) === original) || (artistas.length === 1 ? artistas[0] : null);
     if (exacto) lista.push({ nombre: exacto.nombre, seccion: "Artistas", ruta: "Tocatas › Artistas › Ficha", href: fichaArtistaURL(exacto.id) });
-    if (artistas.length > 1) lista.push({ que: dicho, seccion: "Artistas", ruta: "Tocatas › Artistas · " + plural(artistas.length, "artista", "artistas"), href: "tocatas/?artista=" + encodeURIComponent(dicho) + "#artistas" });
+    if (artistas.length > 1) lista.push({ que: dicho, seccion: "Artistas", ruta: "Artistas · " + plural(artistas.length, "artista", "artistas"), href: "artistas/?artista=" + encodeURIComponent(dicho) });
     const vistos = new Set();
     salas.filter(s => s.sigla && coincide([s.nombre, s.lugar, s.ciudad, s.sigla])).forEach(s => {
       const nombre = s.lugar || s.nombre;

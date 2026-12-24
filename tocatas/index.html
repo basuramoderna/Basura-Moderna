@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="13.8">
+<html lang="es-CL" data-version="13.9">
   <head>
     <meta charset="utf-8">
     <base href="../">
@@ -53,22 +53,22 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/sitio.css?v=13.8">
+    <link rel="stylesheet" href="css/sitio.css?v=13.9">
     <!-- /comun -->
-    <link rel="stylesheet" href="css/mapa-vendor.css?v=13.8">
-    <!-- comun:scripts archivo mapa artistas -->
-    <script src="js/datos.js?v=13.8" defer></script>
-    <script src="js/comun.js?v=13.8" defer></script>
-    <script src="js/archivo.js?v=13.8" defer></script>
-    <script src="js/mapa.js?v=13.8" defer></script>
-    <script src="js/artistas.js?v=13.8" defer></script>
-    <script src="js/y2k.js?v=13.8" defer></script>
-    <script src="js/ps2.js?v=13.8" defer></script>
-    <script src="js/webcore.js?v=13.8" defer></script>
-    <script src="js/ventanitas.js?v=13.8" defer></script>
-    <script src="js/poligonos.js?v=13.8" defer></script>
-    <script src="js/logros.js?v=13.8" defer></script>
-    <script src="js/juegos.js?v=13.8" defer></script>
+    <link rel="stylesheet" href="css/mapa-vendor.css?v=13.9">
+    <!-- comun:scripts archivo mapa chat -->
+    <script src="js/datos.js?v=13.9" defer></script>
+    <script src="js/comun.js?v=13.9" defer></script>
+    <script src="js/archivo.js?v=13.9" defer></script>
+    <script src="js/mapa.js?v=13.9" defer></script>
+    <script src="js/chat.js?v=13.9" defer></script>
+    <script src="js/y2k.js?v=13.9" defer></script>
+    <script src="js/ps2.js?v=13.9" defer></script>
+    <script src="js/webcore.js?v=13.9" defer></script>
+    <script src="js/ventanitas.js?v=13.9" defer></script>
+    <script src="js/poligonos.js?v=13.9" defer></script>
+    <script src="js/logros.js?v=13.9" defer></script>
+    <script src="js/juegos.js?v=13.9" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-colectivo">
@@ -104,6 +104,8 @@
         <a href="./"><span aria-hidden="true" class="nav-icon">⌂</span>Inicio</a>
         <i aria-hidden="true"></i>
         <a href="tocatas/" aria-current="page"><span aria-hidden="true" class="nav-icon icono-boleto"></span>Tocatas</a>
+        <i aria-hidden="true"></i>
+        <a href="artistas/"><span aria-hidden="true" class="nav-icon">☻</span>Artistas</a>
         <i aria-hidden="true"></i>
         <a href="editorial"><span aria-hidden="true" class="nav-icon">▤</span>Editorial</a>
         <i aria-hidden="true"></i>
@@ -143,24 +145,13 @@
             </form>
           </div>
         </div>
-        <div class="cuenta-fila"><p id="cuenta-archivo" class="cuenta" role="status"></p><a class="enlace-linea" href="#artistas">Ver artistas ↓</a></div>
+        <div class="cuenta-fila"><p id="cuenta-archivo" class="cuenta" role="status"></p><a class="enlace-linea" href="artistas/">Ver artistas →</a></div>
+        <div class="vista-archivo" role="group" aria-label="Ver el archivo como">
+          <button type="button" class="boton-sistema" data-vista="afiches" aria-pressed="true">▦ Afiches</button>
+          <button type="button" class="boton-sistema" data-vista="chat" aria-pressed="false">☰ Sala de chat</button>
+        </div>
         <div id="muro-archivo" class="muro"></div>
-      </section>
-      <section id="artistas" class="ancho seccion artistas" aria-labelledby="titulo-artistas">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-artistas">ARTISTAS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana ventana-filtros">
-          <div class="ventana-barra"><span>buscar_artista.exe</span></div>
-          <div class="ventana-cuerpo">
-            <form class="filtros filtros-cartel" id="buscar-cartel" role="search" aria-label="Buscar en el cartel">
-              <label>Buscar artista, ciudad o región<input type="search" name="consulta" placeholder="Ej. Flores" autocomplete="off"></label>
-              <button class="enlace-linea" type="reset">Limpiar</button>
-            </form>
-          </div>
-        </div>
-        <p id="cuenta-cartel" class="cuenta cuenta-cartel" role="status"></p>
-        <div class="cartel-festival">
-          <div class="cuerpo-cartel" id="cartel-musicales" aria-label="Artistas por región"></div>
-        </div>
+        <div id="sala-chat" class="sala-chat" hidden></div>
       </section>
     </main>
     <!-- comun:pie -->

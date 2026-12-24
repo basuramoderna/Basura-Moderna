@@ -1,5 +1,6 @@
-// Ticketera (12.3, rehecha en 12.5): las próximas tocatas como afiches grandes; al tocar uno se abre
-// abajo su ficha de venta (lineup, descripción, fecha, mapa, precios y la compra). Si vende en otra
+// Ticketera (12.3, rehecha en 12.5): las próximas tocatas como afiches grandes. 13.9: cada afiche abre en otra
+// pestaña la página de entradas de su tocata (entradas/<id>), con su ficha de venta (lineup, descripción,
+// fecha, mapa, precios y la compra). Si vende en otra
 // boletería (ventaEntradas + entrada en data/tocatas.json) el botón lleva allá; si no, va el formulario.
 // 13.0: con «ventas» en data/sitio.json (el Worker) y la tocata marcada «ventaPropia», el formulario
 // cobra de verdad con Flow (herramientas/worker-feedback). Sin eso, arma la entrada de muestra.
@@ -247,17 +248,32 @@ window.datosListos.then(({ cartelera, sitio }) => {
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
   const fila = document.getElementById("afiches-venta");
   const detalle = document.getElementById("detalle-venta");
+  // 13.9: la página propia de una tocata (entradas/<id>.html, la arma herramientas/compartir.py): solo su venta
+  const propia = document.documentElement.dataset.ficha;
+  if (propia) {
+    const evento = (cartelera || []).find(t => t.id === propia);
+    document.getElementById("titulo-venta").textContent = "ENTRADAS";
+    fila.replaceChildren(enlace("← Todas las tocatas a la venta", "ticketera", "enlace-linea volver-ticketera"));
+    if (!evento || (evento.fecha < hoy && !evento.simulada)) {
+      detalle.hidden = false;
+      detalle.replaceChildren(nodo("p", "ticket-vacio", "Esta tocata ya pasó. "), enlace("Ver su ficha en el archivo", evento ? fichaURL(evento.id) : "tocatas/", "boton boton-secundario"));
+      return;
+    }
+    detalle.replaceChildren(fichaDeVenta(evento));
+    detalle.hidden = false;
+    return;
+  }
   if (!proximas.length) {
     fila.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar."));
     return;
   }
   fila.classList.toggle("es-una", proximas.length === 1);
-  const botones = proximas.map(evento => {
-    const boton = nodo("button", "afiche-venta");
-    boton.type = "button";
-    boton.setAttribute("aria-expanded", "false");
-    boton.setAttribute("aria-controls", "detalle-venta");
-    boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha));
+  // 13.9: cada afiche abre la página de entradas de su tocata en otra pestaña
+  proximas.forEach(evento => {
+    const boton = enlace("", "entradas/" + evento.id, "afiche-venta");
+    boton.target = "_blank";
+    boton.rel = "noopener";
+    boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + ": comprar entradas (se abre en otra pestaña)");
     pintarTonos(boton, evento);
     if (evento.afiche) {
       const img = imagen(evento.medio || evento.afiche, evento.alt || "");
@@ -265,20 +281,6 @@ window.datosListos.then(({ cartelera, sitio }) => {
       boton.append(img);
     } else boton.append(aficheTipografico(evento));
     boton.append(nodo("span", "afiche-venta-fecha", fechaCL(evento.fecha, { day: "numeric", month: "short" }).toUpperCase()));
-    boton.addEventListener("click", () => {
-      const abierta = boton.getAttribute("aria-expanded") === "true";
-      botones.forEach(b => b.setAttribute("aria-expanded", "false"));
-      if (abierta) {
-        detalle.hidden = true;
-        return;
-      }
-      boton.setAttribute("aria-expanded", "true");
-      detalle.replaceChildren(fichaDeVenta(evento));
-      detalle.hidden = false;
-      detalle.scrollIntoView({ behavior: movimientoReducido.matches ? "auto" : "smooth", block: "start" });
-      detalle.querySelector(".venta-titulo").focus({ preventScroll: true });
-    });
     fila.append(boton);
-    return boton;
   });
 });
