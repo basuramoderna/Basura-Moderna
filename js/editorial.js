@@ -1,24 +1,37 @@
-// Editorial Laucha (11.3): Publicaciones (un fanzine a la vez, con flechas), Habla Basura,
+// Publicaciones (11.3, rehecha en 13.7): arriba, el estante con el lomo de cada publicación; al elegir
+// una, abajo a la izquierda queda la fotocopiadora (el vidrio con la página, la luz del escáner que la
+// recorre al cambiar, la pantallita verde con el número y la hoja de contacto con todas las páginas) y
+// a la derecha la ventana de propiedades del archivo, con sus datos.
+// Editorial Laucha (11.3): Publicaciones (el estante y la fotocopiadora), Habla Basura,
 // Haz tu fanzine (js/fanzine.js) y Tipografías. Las publicaciones reales aparecen cuando
 // data/editorial.json tenga "mostrar": true; mientras, rotan los fanzines de ejemplo.
-function montarPublicacion(obra) {
+function montarPublicacion(obra, codigo) {
   const item = nodo("article", "publicacion");
-  const lector = nodo("div", "lector");
-  lector.setAttribute("role", "region");
-  lector.setAttribute("aria-label", "Hojear " + obra.titulo);
+  const paginas = obra.paginas || [];
+  const maquina = nodo("div", "lector fotocopiadora");
+  maquina.setAttribute("role", "region");
+  maquina.setAttribute("aria-label", "Hojear " + obra.titulo);
   const atril = nodo("div", "atril");
   const folio = nodo("div", "folio");
-  const mandos = nodo("div", "mandos-folio");
-  const pie = nodo("p", "folio-pie");
-  const anterior = nodo("button", "accion-peq", "Anterior");
-  const siguiente = nodo("button", "accion-peq", "Siguiente");
+  const luz = nodo("span", "luz-escaner");
+  luz.setAttribute("aria-hidden", "true");
+  atril.append(folio, luz);
+  const panel = nodo("div", "panel-copiadora");
+  const anterior = nodo("button", "tecla-copiadora", "◀");
+  const siguiente = nodo("button", "tecla-copiadora", "▶");
   anterior.type = siguiente.type = "button";
-  const contador = nodo("span", "pagina-contador");
-  contador.setAttribute("role", "status");
-  const paginas = obra.paginas || [];
+  anterior.setAttribute("aria-label", "Página anterior");
+  siguiente.setAttribute("aria-label", "Página siguiente");
+  const pantalla = nodo("span", "pantalla-lcd");
+  pantalla.setAttribute("role", "status");
+  panel.append(anterior, pantalla, siguiente);
+  const contacto = nodo("div", "hoja-contacto");
+  contacto.setAttribute("role", "group");
+  contacto.setAttribute("aria-label", "Todas las páginas");
+  const pie = nodo("p", "folio-pie");
   let numero = 0;
   const vistas = new Set();  // logro SACRILEGIO (js/ps2.js): hojear todas las páginas
-  function pagina(indice) {
+  function pagina(indice, conLuz = true) {
     numero = Math.max(0, Math.min(paginas.length - 1, indice));
     vistas.add(numero);
     if (paginas.length > 1 && vistas.size === paginas.length) document.dispatchEvent(new CustomEvent("bm:hojeado"));
@@ -33,27 +46,51 @@ function montarPublicacion(obra) {
       if (contenido.portada) folio.append(nodo("span", "folio-info", "Fanzine"));
     }
     pie.textContent = contenido.pie || "";
-    contador.textContent = (numero + 1) + " / " + paginas.length;
-    contador.setAttribute("aria-label", "Página " + (numero + 1) + " de " + paginas.length + ". " + contenido.titulo);
+    pantalla.textContent = "PÁG " + String(numero + 1).padStart(2, "0") + "/" + String(paginas.length).padStart(2, "0");
+    pantalla.setAttribute("aria-label", "Página " + (numero + 1) + " de " + paginas.length + ". " + (contenido.titulo || ""));
     anterior.disabled = numero === 0;
     siguiente.disabled = numero === paginas.length - 1;
+    contacto.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", String(i === numero)));
+    if (conLuz && !movimientoReducido.matches) {
+      atril.classList.remove("escaneando");
+      void atril.offsetWidth;  // reinicia la pasada de luz
+      atril.classList.add("escaneando");
+      window.sonidoEfecto?.("blip", { volumen: .25, velocidad: .8 });
+    }
   }
   if (paginas.length) {
+    paginas.forEach((p, i) => {
+      const b = nodo("button", "miniatura-pagina");
+      b.type = "button";
+      b.setAttribute("aria-label", "Página " + (i + 1));
+      b.append(imagen(p.imagen, ""), nodo("span", "", String(i + 1)));
+      b.addEventListener("click", () => pagina(i));
+      contacto.append(b);
+    });
     anterior.addEventListener("click", () => pagina(numero - 1));
     siguiente.addEventListener("click", () => pagina(numero + 1));
-    lector.addEventListener("keydown", e => {
+    maquina.addEventListener("keydown", e => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
       pagina(numero + (e.key === "ArrowRight" ? 1 : -1));
     });
-    atril.append(folio);
-    mandos.append(anterior, contador, siguiente);
-    lector.append(atril, mandos, pie);
-    item.append(lector);
-    pagina(0);
+    maquina.append(atril, panel, contacto, pie);
+    item.append(maquina);
+    pagina(0, false);
   }
-  const detalle = nodo("div", "publicacion-info");
-  detalle.append(nodo("p", "sello-info", obra.tipo || ""), nodo("h3", "", obra.titulo), nodo("p", "", obra.nota || ""), nodo("p", "", obra.disponibilidad || ""));
+  // Propiedades del archivo: solo datos reales de la publicación
+  const props = nodo("div", "publicacion-info propiedades");
+  const barra = nodo("div", "propiedades-barra", "Propiedades de " + slugArtista(obra.titulo) + ".zine");
+  barra.setAttribute("aria-hidden", "true");
+  const cuerpo = nodo("div", "propiedades-cuerpo");
+  const datos = nodo("dl", "propiedades-datos");
+  const fila = (dt, dd) => { if (dd) datos.append(nodo("dt", "", dt), nodo("dd", "", dd)); };
+  fila("Código", codigo);
+  fila("Tipo", obra.tipo);
+  fila("Páginas", paginas.length ? String(paginas.length) : "");
+  fila("Estado", obra.disponibilidad);
+  cuerpo.append(nodo("p", "sello-info", obra.tipo || ""), nodo("h3", "", obra.titulo), datos);
+  if (obra.nota) cuerpo.append(nodo("p", "propiedades-nota", obra.nota));
   if (obra.video) {
     const video = nodo("video");
     video.controls = true;
@@ -61,9 +98,10 @@ function montarPublicacion(obra) {
     video.preload = "none";
     video.src = ruta(obra.video);
     video.setAttribute("aria-label", "Video de " + obra.titulo);
-    detalle.append(video);
+    cuerpo.append(video);
   }
-  item.append(detalle);
+  props.append(barra, cuerpo);
+  item.append(props);
   return item;
 }
 
@@ -99,31 +137,30 @@ function montarHablaBasura(habla) {
   }
 }
 
-// Publicaciones (11.3): el fanzine hojeable arriba, su información abajo y flechas a los lados
-// para pasar de una publicación a otra.
+// El estante: un lomo por publicación, con su código, título y tipo. El elegido sale hacia adelante.
 function montarEstante(obras) {
   const caja = document.getElementById("estante");
   if (!caja || !obras.length) return;
+  const lomos = nodo("div", "lomos");
+  lomos.setAttribute("role", "group");
+  lomos.setAttribute("aria-label", "Elegir publicación");
   const escenario = nodo("div", "escenario-publicacion");
   escenario.setAttribute("aria-live", "polite");
-  let actual = 0;
-  const mostrar = indice => {
-    actual = (indice + obras.length) % obras.length;
-    escenario.replaceChildren(montarPublicacion(obras[actual]));
-    cuenta.textContent = (actual + 1) + " / " + obras.length;
+  const codigo = i => "LAU-" + String(i + 1).padStart(3, "0");
+  const mostrar = i => {
+    escenario.replaceChildren(montarPublicacion(obras[i], codigo(i)));
+    lomos.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
   };
-  const flecha = (paso, texto, simbolo) => {
-    const boton = nodo("button", "flecha-publicacion flecha-" + (paso < 0 ? "anterior" : "siguiente"));
-    boton.type = "button";
-    boton.setAttribute("aria-label", texto);
-    boton.innerHTML = '<span aria-hidden="true">' + simbolo + "</span>";
-    boton.addEventListener("click", () => mostrar(actual + paso));
-    return boton;
-  };
-  const cuenta = nodo("p", "cuenta-publicaciones");
-  if (obras.length > 1) caja.append(flecha(-1, "Publicación anterior", "◀"), escenario, flecha(1, "Publicación siguiente", "▶"), cuenta);
-  else caja.append(escenario);
-  caja.classList.toggle("una-sola", obras.length < 2);
+  obras.forEach((obra, i) => {
+    const lomo = nodo("button", "lomo");
+    lomo.type = "button";
+    lomo.style.setProperty("--giro", ((i * 7) % 5 - 2) * .6 + "deg");
+    lomo.append(nodo("span", "lomo-codigo", codigo(i)), nodo("span", "lomo-titulo", obra.titulo), nodo("span", "lomo-tipo", obra.tipo || "Publicación"));
+    lomo.addEventListener("click", () => mostrar(i));
+    lomos.append(lomo);
+  });
+  if (obras.length > 1) caja.append(lomos);
+  caja.append(escenario);
   mostrar(0);
 }
 

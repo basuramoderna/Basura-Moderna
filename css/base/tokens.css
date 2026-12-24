@@ -78,6 +78,7 @@
     --capa-buscador: 60;          /* lista de resultados del buscador */
     --capa-ratita: 60;            /* la rata que cruza la pantalla */
     --capa-volver-arriba: 79;
+    --barra-ventana-xp: linear-gradient(180deg, #3d95ff 0%, #0a5ce8 18%, #0350df 50%, #0443d1 85%, #0a3fbf 100%);  /* barra de título de las ventanitas webcore (13.7) */
     --capa-menu-celular: 80;      /* menú inferior en celular */
     --capa-anclas-celular: 83;
     --capa-barra-sistema: 84;     /* barra BM//OS en celular */

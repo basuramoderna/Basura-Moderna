@@ -125,8 +125,8 @@ function botonTocataAleatoria(orden, actual) {
   const boton = nodo("button", "boton boton-secundario canal-azar", "Tocata aleatoria")  // 12.10: mismo estilo claro que sus vecinos;
   boton.type = "button";
   boton.addEventListener("click", () => {
-    const opciones = orden.filter(t => t !== actual);
-    const destino = opciones[Math.floor(Math.random() * opciones.length)];
+    const id = sacarDelMazo("tocatas", orden.map(t => t.id), actual.id);  // sin repetir hasta verlas todas
+    const destino = orden.find(t => t.id === id);
     if (!destino) return;
     document.dispatchEvent(new CustomEvent("bm:zapping"));  // logro ZAPPING
     zappingA(fichaURL(destino.id), canalDe(orden, destino));

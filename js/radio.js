@@ -7,10 +7,13 @@ function minutos(segundos) {
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 
-// 66.6 EN VIVO (13.2): la lista de YouTube de data/radio.json («enVivo», la llena herramientas/en_vivo.py)
-// suena en bucle desde «inicio». Cada navegador calcula con el reloj qué tema toca y en qué segundo,
-// así todos oyen lo mismo a la vez, sin servidor. YouTube no se carga hasta «Sintonizar» y su
-// reproductor queda a la vista (lo exige: 200 × 200 px como mínimo). Sin temas, sigue clausurado.
+// 66.6 EN VIVO (13.2, rehecha en 13.7): la lista de YouTube de data/radio.json («enVivo», la llena
+// herramientas/en_vivo.py) suena en bucle desde «inicio». Cada navegador calcula con el reloj qué tema toca
+// y en qué segundo, así todos oyen lo mismo a la vez, sin servidor.
+// 13.7: el reproductor es una sola fila compacta (AL AIRE, el tema, su barra de avance y Sintonizar), con
+// un visualizador a todo el ancho y «Lo que sonó» desplegable. El video sale en una ventanita flotante que
+// se puede arrastrar (como en Poolsuite), al tamaño mínimo que permite YouTube (200 × 200 px), sin
+// controles: la radio no se pausa desde el video, solo se sintoniza o se apaga desde el reproductor.
 function enElAire(temas, inicio, ahora = Date.now()) {
   const total = temas.reduce((s, t) => s + t.segundos, 0);
   let segundo = (((ahora - Date.parse(inicio)) / 1000) % total + total) % total;
@@ -21,13 +24,218 @@ function enElAire(temas, inicio, ahora = Date.now()) {
   return { i: 0, segundo: 0, queda: temas[0].segundos };
 }
 
+// Lo que sonó antes del tema actual, con la hora (de Chile) en que empezó cada uno
+function loQueSono(temas, inicio, cuantos = 8, ahora = Date.now()) {
+  const { i, segundo } = enElAire(temas, inicio, ahora);
+  const lista = [];
+  let empezo = ahora - segundo * 1000;
+  for (let k = 0; k <= Math.min(cuantos, temas.length - 1); k++) {
+    const j = ((i - k) % temas.length + temas.length) % temas.length;
+    if (k) empezo -= temas[j].segundos * 1000;
+    lista.push({ tema: temas[j], empezo, ahora: k === 0 });
+  }
+  return lista;
+}
+const horaCL = ms => new Date(ms).toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+// ---- Visualizador (13.7) ----
+// Como los de los reproductores de antes (Winamp, el de Windows, el de Newgrounds): siete modos a elegir.
+// YouTube no deja que una página lea el sonido de su reproductor, así que la señal es simulada: cada tema
+// tiene su propio tempo (sacado de su código) y el visualizador marca bombo, caja y platillos a ese pulso,
+// sincronizado con el segundo del tema, y solo se mueve cuando el video de verdad está sonando.
+const MODOS_VISUAL = [["barras", "Barras"], ["onda", "Onda"], ["led", "LED"], ["vector", "Vector"], ["sol", "Sol"], ["lineas", "Líneas"], ["3d", "3D"]];
+const BANDAS = 32;
+function senalDeTema(id = "") {
+  let h = 0;
+  for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const bpm = 86 + h % 88;
+  const deriva = new Float32Array(BANDAS);
+  const niveles = new Float32Array(BANDAS), onda = new Float32Array(128), izq = new Float32Array(96), der = new Float32Array(96);
+  return (segundo, energia) => {
+    const pulso = segundo * bpm / 60, f1 = pulso % 1, f8 = (pulso * 2) % 1;
+    const bombo = Math.exp(-f1 * 7), caja = Math.floor(pulso) % 2 ? Math.exp(-f1 * 9) : 0, platillo = Math.exp(-f8 * 14);
+    const frase = .78 + .22 * Math.sin(pulso / 32 * Math.PI);
+    for (let b = 0; b < BANDAS; b++) {
+      const f = b / (BANDAS - 1);
+      deriva[b] = Math.max(-.2, Math.min(.25, deriva[b] + (Math.random() - .5) * .08));
+      const base = (1 - f) ** 1.3 * .5 + .1;
+      const golpe = bombo * (f < .16 ? 1 - f / .16 : 0) * .65 + caja * (f > .18 && f < .5 ? .45 : 0) + platillo * (f > .6 ? .5 * f : 0);
+      niveles[b] = Math.max(0, Math.min(1, (base + golpe + deriva[b]) * frase * energia));
+    }
+    for (let k = 0; k < 128; k++) {
+      let v = 0;
+      for (let p = 0; p < 6; p++) v += Math.sin((p + 1) * k / 128 * Math.PI * 2 * (2 + p) + pulso * (p + 1)) * niveles[p * 5] / (p + 1);
+      onda[k] = v * .7 + bombo * Math.sin(k / 128 * Math.PI * 4) * .35 * energia + (Math.random() - .5) * .08 * energia;
+    }
+    for (let k = 0; k < 96; k++) {
+      const a = (Math.random() - .5) * 2, b = (Math.random() - .5) * 2;
+      izq[k] = (a * .8 + b * .2) * (.3 + bombo * .7) * energia;
+      der[k] = (a * .7 + b * .3) * (.3 + caja * .5 + bombo * .3) * energia;
+    }
+    return { niveles, onda, izq, der };
+  };
+}
+
+function visualizador(lienzo) {
+  const ctx = lienzo.getContext("2d");
+  let modo = "barras";
+  try { modo = localStorage.getItem("bm-visualizador") || modo; } catch {}
+  if (!MODOS_VISUAL.some(([m]) => m === modo)) modo = "barras";
+  const picos = new Float32Array(BANDAS), historia = [];
+  // los colores del estilo se leen una vez, y de nuevo solo si cambia el estilo
+  const leer = v => getComputedStyle(lienzo).getPropertyValue(v).trim();
+  let colores = {};
+  const releer = () => { colores = { claro: leer("--rojo-claro") || "#ff8c7a", fuerte: leer("--rojo") || "#ff372f", acido: leer("--acido") || "#c6ff1a", fondo: leer("--fondo-visual") || "#07100a" }; };
+  releer();
+  new MutationObserver(releer).observe(document.documentElement, { attributes: true, attributeFilter: ["data-paleta"] });
+  let W = 0, H = 0;
+  function medir() {
+    const r = Math.min(devicePixelRatio || 1, 2);
+    W = lienzo.width = Math.max(1, Math.round(lienzo.clientWidth * r));
+    H = lienzo.height = Math.max(1, Math.round(lienzo.clientHeight * r));
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(medir).observe(lienzo);
+  medir();
+  function dibujar({ niveles, onda, izq, der }) {
+    const { claro, fuerte, acido } = colores;
+    ctx.clearRect(0, 0, W, H);
+    for (let b = 0; b < BANDAS; b++) picos[b] = Math.max(niveles[b], picos[b] - .012);
+    historia.push(Float32Array.from(niveles));
+    if (historia.length > 22) historia.shift();
+    if (modo === "barras") {
+      const n = 24, ancho = W / n, g = ctx.createLinearGradient(0, H, 0, 0);
+      g.addColorStop(0, fuerte); g.addColorStop(1, claro);
+      for (let k = 0; k < n; k++) {
+        const b = Math.floor(k * BANDAS / n), alto = niveles[b] * H * .9, x = k * ancho + ancho * .12;
+        ctx.fillStyle = g;
+        ctx.fillRect(x, H - alto, ancho * .76, alto);
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(x, H - picos[b] * H * .9 - 4, ancho * .76, 3);
+      }
+      ctx.fillStyle = "rgba(0,0,0,.28)";  // rayado de las barras, como en los reproductores de antes
+      for (let y = H - 2; y > 0; y -= 4) ctx.fillRect(0, y, W, 1);
+    } else if (modo === "onda") {
+      ctx.lineJoin = "round";
+      for (const [grosor, alfa] of [[7, .18], [2.5, 1]]) {
+        ctx.beginPath();
+        onda.forEach((v, k) => { const x = k / (onda.length - 1) * W, y = H / 2 + v * H * .42; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        ctx.strokeStyle = acido; ctx.globalAlpha = alfa; ctx.lineWidth = grosor * (W > 900 ? 1.5 : 1); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    } else if (modo === "led") {
+      const cols = 40, filas = 8, cw = W / cols, fh = H / filas;
+      for (let c = 0; c < cols; c++) {
+        const nivel = niveles[Math.floor(c * BANDAS / cols)], encendidas = Math.round(nivel * filas), pico = Math.round(picos[Math.floor(c * BANDAS / cols)] * filas);
+        for (let f = 0; f < filas; f++) {
+          const prendida = f < encendidas || f === pico - 1;
+          ctx.fillStyle = !prendida ? "rgba(61,255,110,.08)" : f >= filas - 1 ? "#ff3b30" : f >= filas - 2 ? "#ffffff" : f >= filas - 4 ? "#ffcf26" : "#3dff6e";
+          ctx.fillRect(c * cw + 1.5, H - (f + 1) * fh + 1.5, cw - 3, fh - 3);
+        }
+      }
+    } else if (modo === "vector") {
+      ctx.strokeStyle = "rgba(61,255,110,.35)"; ctx.lineWidth = 1;
+      ctx.strokeRect(W / 2 - H * .45, H * .05, H * .9, H * .9);
+      ctx.beginPath(); ctx.moveTo(W / 2, H * .05); ctx.lineTo(W / 2, H * .95); ctx.moveTo(W / 2 - H * .45, H / 2); ctx.lineTo(W / 2 + H * .45, H / 2); ctx.stroke();
+      ctx.fillStyle = acido;
+      for (let k = 0; k < izq.length; k++) {
+        const x = (izq[k] - der[k]) * .7071, y = (izq[k] + der[k]) * .7071;
+        ctx.fillRect(W / 2 + x * H * .4 - 1.5, H / 2 - y * H * .4 - 1.5, 3, 3);
+      }
+      const media = arr => arr.reduce((s, v) => s + Math.abs(v), 0) / arr.length;
+      ctx.fillStyle = "#3dff6e";
+      ctx.fillRect(6, H - media(izq) * H * 1.6, 8, media(izq) * H * 1.6);
+      ctx.fillRect(W - 14, H - media(der) * H * 1.6, 8, media(der) * H * 1.6);
+    } else if (modo === "sol") {
+      const cx = W / 2, cy = H / 2, r0 = H * .16, rayos = 96;
+      ctx.strokeStyle = claro; ctx.lineWidth = Math.max(1.5, W / 500);
+      ctx.beginPath();
+      for (let k = 0; k < rayos; k++) {
+        const a = k / rayos * Math.PI * 2, largo = r0 + niveles[(k * 7) % BANDAS] * H * .34;
+        ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * largo, cy + Math.sin(a) * largo);
+      }
+      ctx.stroke();
+      ctx.lineWidth = Math.max(3, H * .05); ctx.strokeStyle = fuerte;
+      ctx.beginPath(); ctx.arc(cx, cy, r0 * .8, 0, Math.PI * 2); ctx.stroke();
+    } else if (modo === "lineas") {
+      ctx.lineWidth = Math.max(1, W / 900);
+      for (let l = 0; l < 7; l++) {
+        ctx.beginPath();
+        for (let b = 0; b < BANDAS; b++) {
+          const x = b / (BANDAS - 1) * W, y = H * .85 - niveles[b] * H * (.45 + l * .06) + Math.sin(b + l * 1.7) * H * .04 * l;
+          b ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.strokeStyle = l % 2 ? claro : fuerte; ctx.globalAlpha = .35 + l * .09; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    } else {  // 3d: el espectro de los últimos segundos como un terreno de alambre que avanza hacia ti
+      const fondo = colores.fondo;
+      historia.forEach((fila, k) => {
+        const z = (k + 1) / historia.length, ancho = W * (.3 + .7 * z), x0 = (W - ancho) / 2, y0 = H * (.12 + .8 * z ** 1.3);
+        ctx.beginPath(); ctx.moveTo(x0, y0);
+        for (let b = 0; b < BANDAS; b++) ctx.lineTo(x0 + b / (BANDAS - 1) * ancho, y0 - fila[b] * H * .38 * z);
+        ctx.lineTo(x0 + ancho, y0);
+        ctx.fillStyle = fondo; ctx.fill();
+        ctx.strokeStyle = k === historia.length - 1 ? "#fff" : claro; ctx.globalAlpha = .25 + .75 * z; ctx.lineWidth = Math.max(1, W / 700); ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    }
+  }
+  return {
+    dibujar,
+    get modo() { return modo; },
+    poner(m) { modo = m; try { localStorage.setItem("bm-visualizador", m); } catch {} }
+  };
+}
+
+// Ventanita flotante del video, que se arrastra por la barra (con el mouse, el dedo o las flechas)
+function ventanaFlotante(titulo) {
+  const caja = nodo("div", "senal-flotante");
+  caja.setAttribute("role", "region");
+  caja.setAttribute("aria-label", "Video de la radio en vivo");
+  const barra = nodo("div", "senal-flotante-barra", titulo);
+  barra.tabIndex = 0;
+  barra.title = "Arrástrala para moverla (o doble clic para cambiarla de esquina, o las flechas)";
+  barra.setAttribute("aria-label", "Mover la ventana del video: flechas del teclado");
+  const cuerpo = nodo("div", "senal-flotante-cuerpo");
+  caja.append(barra, cuerpo);
+  let x = null, y = null;
+  const mover = (nx, ny) => {
+    x = Math.max(4, Math.min(innerWidth - caja.offsetWidth - 4, nx));
+    y = Math.max(4, Math.min(innerHeight - caja.offsetHeight - 4, ny));
+    Object.assign(caja.style, { left: x + "px", top: y + "px", right: "auto", bottom: "auto" });
+  };
+  barra.addEventListener("pointerdown", e => {
+    const r = caja.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    barra.setPointerCapture(e.pointerId);
+    const seguir = ev => mover(ev.clientX - dx, ev.clientY - dy);
+    barra.addEventListener("pointermove", seguir);
+    barra.addEventListener("pointerup", () => barra.removeEventListener("pointermove", seguir), { once: true });
+  });
+  // Sin arrastrar (WCAG 2.5.7): doble clic o doble toque en la barra la manda a la esquina siguiente
+  const esquinas = [[1, 1], [0, 1], [0, 0], [1, 0]];
+  let esquina = 0;
+  barra.addEventListener("dblclick", () => {
+    const [ex, ey] = esquinas[esquina = (esquina + 1) % 4];
+    mover(ex ? innerWidth : 0, ey ? innerHeight - (innerWidth < 761 ? 80 : 0) : 60);
+  });
+  barra.addEventListener("keydown", e => {
+    const paso = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
+    if (!paso) return;
+    e.preventDefault();
+    const r = caja.getBoundingClientRect();
+    mover(r.left + paso[0], r.top + paso[1]);
+  });
+  addEventListener("resize", () => { if (x !== null) mover(x, y); });
+  return { caja, cuerpo };
+}
+
 function iniciarEnVivo(vivo = {}) {
   const caja = document.getElementById("en-vivo-radio");
   if (!caja) return;
   const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0);
   const letrero = nodo("div", "en-vivo-letrero");
   letrero.setAttribute("aria-hidden", "true");
-  letrero.append(nodo("span", "en-vivo-aire", "ON AIR"), nodo("span", "en-vivo-dial", "66.6"));
+  letrero.append(nodo("span", "en-vivo-aire", "AL AIRE"), nodo("span", "en-vivo-dial", "66.6"));
   const texto = nodo("div", "en-vivo-texto");
   if (!temas.length || !Date.parse(vivo.inicio)) {
     texto.append(
@@ -41,43 +249,102 @@ function iniciarEnVivo(vivo = {}) {
     return;
   }
   caja.classList.add("al-aire");
-  const ahora = nodo("h3");
-  const reloj = nodo("p", "en-vivo-reloj");
-  const siguiente = nodo("p", "en-vivo-siguiente");
-  const sintonizar = nodo("button", "boton rojo", "Sintonizar");
+  const ahora = nodo("h3", "en-vivo-tema");
+  const avance = nodo("div", "en-vivo-avance");
+  const relleno = nodo("span");
+  avance.append(relleno);
+  avance.setAttribute("role", "progressbar");
+  avance.setAttribute("aria-label", "Avance del tema");
+  avance.setAttribute("aria-valuemin", "0");
+  avance.setAttribute("aria-valuemax", "100");
+  const sintonizar = nodo("button", "boton rojo en-vivo-sintonizar", "Sintonizar");
   sintonizar.type = "button";
-  const pantalla = nodo("div", "en-vivo-pantalla");
-  pantalla.hidden = true;
-  texto.append(nodo("p", "meta", "Al aire · señal continua"), ahora, reloj, siguiente, sintonizar);
-  caja.append(letrero, texto, pantalla);
+  texto.append(ahora, avance);
+  // Visualizador a todo el ancho, con sus modos abajo
+  const pantallaVisual = nodo("div", "en-vivo-visual");
+  const lienzo = nodo("canvas");
+  lienzo.setAttribute("aria-hidden", "true");
+  pantallaVisual.append(lienzo);
+  const visual = visualizador(lienzo);
+  const modos = nodo("div", "en-vivo-modos");
+  modos.setAttribute("role", "group");
+  modos.setAttribute("aria-label", "Tipo de visualizador");
+  MODOS_VISUAL.forEach(([m, nombre]) => {
+    const b = nodo("button", "en-vivo-modo", nombre);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(visual.modo === m));
+    b.addEventListener("click", () => {
+      visual.poner(m);
+      modos.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      dibujarUna();
+    });
+    modos.append(b);
+  });
+  const historial = nodo("details", "en-vivo-historial");
+  const lista = nodo("ol");
+  historial.append(nodo("summary", "", "Lo que sonó"), lista);
+  const pie = nodo("div", "en-vivo-pie");
+  pie.append(modos, historial);
+  caja.append(letrero, texto, sintonizar, pantallaVisual, pie);
 
-  let marco = null, sonando = -1;
-  const pintar = () => {
-    const { i, segundo, queda } = enElAire(temas, vivo.inicio);
-    ahora.textContent = temas[i].titulo;
-    reloj.textContent = minutos(segundo) + " / " + minutos(temas[i].segundos);
-    siguiente.textContent = "Después: " + temas[(i + 1) % temas.length].titulo + " (en " + minutos(queda) + ")";
-    // El reloj manda: si el tema cambió (terminó, o el navegador se quedó dormido), se carga el que toca.
-    if (marco && i !== sonando) poner();
-  };
-  // 13.3: si quien tiene los derechos bloquea el tema fuera de YouTube, el reproductor avisa un error;
-  // la señal no se salta (todos deben ir al mismo segundo): se tapa con un aviso hasta el tema siguiente.
+  let marco = null, sonando = -1, energia = 0, reproduciendo = false, senal = senalDeTema(temas[0].id);
+  const flotante = ventanaFlotante("señal_66.6.exe");
   const bloqueado = nodo("div", "en-vivo-bloqueado");
   bloqueado.hidden = true;
-  pantalla.append(bloqueado);
+  flotante.cuerpo.append(bloqueado);
+
+  const pintarHistorial = () => lista.replaceChildren(...loQueSono(temas, vivo.inicio).map(({ tema, empezo, ahora: es }) => {
+    const li = nodo("li", es ? "sonando" : "");
+    li.append(nodo("time", "", horaCL(empezo)), document.createTextNode(" " + tema.titulo + (es ? " (sonando)" : "")));
+    return li;
+  }));
+  const pintar = () => {
+    const { i, segundo } = enElAire(temas, vivo.inicio);
+    const pct = Math.min(100, segundo / temas[i].segundos * 100);
+    if (i !== sonando || !ahora.textContent) {
+      ahora.textContent = temas[i].titulo;
+      senal = senalDeTema(temas[i].id);
+      pintarHistorial();
+    }
+    relleno.style.width = pct.toFixed(2) + "%";
+    avance.setAttribute("aria-valuenow", String(Math.round(pct)));
+    // El reloj manda: si el tema cambió (terminó, o el navegador se quedó dormido), se carga el que toca.
+    if (marco && i !== sonando) poner();
+    if (!marco) sonando = i;
+  };
+  const dibujarUna = () => {
+    const { segundo } = enElAire(temas, vivo.inicio);
+    visual.dibujar(senal(segundo, marco ? Math.max(energia, .5) : .15));
+  };
+  bucleVisible(pantallaVisual, 24, () => {
+    const { segundo } = enElAire(temas, vivo.inicio);
+    energia += ((marco && reproduciendo ? 1 : marco ? .12 : .06) - energia) * .08;
+    visual.dibujar(senal(segundo, energia));
+  });
+
+  // Mensajes del reproductor (con «listening» YouTube los manda): estado (para que el visualizador se
+  // mueva solo cuando suena), pausa desde el video (se retoma: la radio no se pausa) y errores.
+  const mandar = (func, args = []) => marco?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
   addEventListener("message", e => {
     if (!marco || e.source !== marco.contentWindow) return;
     let datos;
     try { datos = JSON.parse(e.data); } catch { return; }
+    const estado = datos.info?.playerState;
+    if (datos.event === "infoDelivery" && estado !== undefined) {
+      reproduciendo = estado === 1;
+      if (estado === 2) { mandar("seekTo", [Math.floor(enElAire(temas, vivo.inicio).segundo), true]); mandar("playVideo"); }
+    }
     if (datos.event !== "onError") return;
+    // 13.3: si quien tiene los derechos bloquea el tema fuera de YouTube, el reproductor avisa un error;
+    // la señal no se salta (todos deben ir al mismo segundo): se tapa con un aviso hasta el tema siguiente.
     const { i, segundo, queda } = enElAire(temas, vivo.inicio);
     marco.hidden = true;
     bloqueado.hidden = false;
     window.sonidoEfecto?.("error");
     bloqueado.replaceChildren(
       nodo("p", "meta", "Señal interrumpida"),
-      nodo("p", "", "«" + temas[i].titulo + "» no se puede pasar fuera de YouTube: lo bloquea quien tiene sus derechos. La señal sigue en " + minutos(queda) + "."),
-      externo("Escucharlo en YouTube", "https://www.youtube.com/watch?v=" + temas[i].id + "&t=" + Math.floor(segundo) + "s", "boton boton-secundario")
+      nodo("p", "", "«" + temas[i].titulo + "» está bloqueado fuera de YouTube. Sigue en " + minutos(queda) + "."),
+      externo("Oírlo en YouTube", "https://www.youtube.com/watch?v=" + temas[i].id + "&t=" + Math.floor(segundo) + "s", "boton boton-secundario")
     );
   });
   const poner = () => {
@@ -85,6 +352,7 @@ function iniciarEnVivo(vivo = {}) {
     sonando = i;
     marco.hidden = false;
     bloqueado.hidden = true;
+    reproduciendo = false;
     marco.src = "https://www.youtube-nocookie.com/embed/" + temas[i].id + "?autoplay=1&start=" + Math.floor(segundo) +
       "&controls=0&disablekb=1&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
   };
@@ -92,23 +360,28 @@ function iniciarEnVivo(vivo = {}) {
     if (marco) {  // segunda vez: apagar
       marco.remove();
       marco = null;
-      pantalla.hidden = true;
+      flotante.caja.remove();
       sintonizar.textContent = "Sintonizar";
+      caja.classList.remove("sintonizada");
+      document.querySelector("#en-vivo .modelo-3d")?.setAttribute("data-rapidez", "1");  // el CD gira lento apagado
       window.sonidoEfecto?.("cinta_frena");
       return;
     }
     marco = document.createElement("iframe");
     marco.title = "66.6 EN VIVO en YouTube";
     marco.allow = "autoplay; encrypted-media";
-    // Sin «listening» YouTube no manda sus eventos (entre ellos, el error de video bloqueado)
+    marco.width = marco.height = 200;
     marco.addEventListener("load", () => marco?.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
-    pantalla.prepend(marco);
-    pantalla.hidden = false;
+    flotante.cuerpo.prepend(marco);
+    document.body.append(flotante.caja);
     sintonizar.textContent = "Apagar";
+    caja.classList.add("sintonizada");
+    document.querySelector("#en-vivo .modelo-3d")?.setAttribute("data-rapidez", "3");  // y rápido sonando
     window.sonidoEfecto?.("conexion");
     poner();
   });
   pintar();
+  dibujarUna();
   setInterval(pintar, 1000);
 }
 
@@ -477,7 +750,7 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   rotuloAzar.setAttribute("aria-hidden", "true");
   let girandoAzar = 0;
   function canalAlAzar() {
-    const destino = (actual + 1 + Math.floor(Math.random() * (videos.length - 1))) % videos.length;
+    const destino = Number(sacarDelMazo("videos", videos.map((_, i) => String(i)), String(actual)));  // sin repetir hasta verlos todos
     if (movimientoReducido.matches) { sintonizar(destino); return; }
     clearInterval(girandoAzar);
     alAire?.detener?.();

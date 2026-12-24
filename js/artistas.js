@@ -222,8 +222,8 @@ function navegacionArtistas(artistas, artista) {
   const azar = nodo("button", "boton canal-azar", "Artista aleatorio");
   azar.type = "button";
   azar.addEventListener("click", () => {
-    const opciones = orden.filter(a => a !== artista);
-    const destino = opciones[Math.floor(Math.random() * opciones.length)];
+    const id = sacarDelMazo("artistas", orden.map(a => a.id), artista.id);  // sin repetir hasta verlos todos
+    const destino = orden.find(a => a.id === id);
     if (destino) zappingA(fichaArtistaURL(destino.id), canal(destino));
   });
   barra.append(vecino(orden[i - 1], "← Artista anterior", "tocata-anterior"), azar, vecino(orden[i + 1], "Artista siguiente →", "tocata-siguiente"));

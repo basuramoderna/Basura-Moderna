@@ -159,7 +159,7 @@ function zappingA(destino, rotulo) {
   lienzo.width = 240; lienzo.height = 160;
   nieve.append(lienzo, nodo("span", "", rotulo));
   document.body.append(nieve);
-  window.sonidoEfecto?.("estatica", { largo: .5 });
+  window.sonidoEfecto?.("conexion", { largo: .45, volumen: .3 });  // sintonizar otro canal (sin ruido blanco)
   const ctx = lienzo.getContext("2d", { alpha: false });
   const texturas = texturasDeRuido(4, 105, 52, 128).map(t => ctx.createPattern(t, "repeat"));
   let cuadro = 0;
@@ -460,7 +460,25 @@ const MONITO_CAMINA = '<g fill="#3dff6e"><g class="paso-a"><rect x="43" y="5" wi
 const svgSemaforo = quieto => boton88(quieto ? "#c4161c" : "#1f9d3a",
   '<rect x="31" y="3" width="26" height="25" fill="#111" stroke="#050505"/><rect x="33" y="4" width="22" height="2" fill="#2a2a2a"/>' + (quieto ? MONITO_QUIETO : MONITO_CAMINA));
 
-// Botón de movimiento junto al de sonido, en la fila de botones del pie.
+// Interruptores de sonido y movimiento (13.7): van en el banner de la página, arriba a la izquierda. En las
+// páginas sin banner (fichas, privacidad…) quedan donde estaban, al principio de la fila de botones del pie.
+let cajaControles = null;
+function controles() {
+  if (cajaControles) return cajaControles;
+  const banner = document.querySelector(".cab-seccion, .portada");
+  if (banner) {
+    cajaControles = nodo("div", "controles-banner");
+    cajaControles.setAttribute("role", "group");
+    cajaControles.setAttribute("aria-label", "Sonido y movimiento de la página");
+    banner.append(cajaControles);
+  } else {
+    cajaControles = nodo("div", "controles-pie");
+    document.querySelector(".botones-88")?.prepend(cajaControles);
+  }
+  return cajaControles;
+}
+
+// Botón de movimiento junto al de sonido.
 function iniciarBotonMovimiento() {
   const boton = nodo("button", "boton-88 boton-icono boton-sonido boton-movimiento");
   boton.type = "button";
@@ -473,9 +491,50 @@ function iniciarBotonMovimiento() {
   };
   boton.addEventListener("click", () => { movimientoReducido.poner(!movimientoReducido.quieto); pintar(); });
   pintar();
-  const sonido = document.querySelector(".botones-88 .boton-sonido");
-  if (sonido) sonido.after(boton);
-  else document.querySelector(".botones-88")?.prepend(boton);
+  controles().append(boton);
+}
+
+// Los dos botones nuevos de la fila del pie (13.7), donde antes iban sonido y movimiento:
+// «AL AZAR» lleva a una ficha cualquiera (tocata o artista, sin repetir) y «NANOJUEGO» abre un
+// microjuego de 5 segundos (js/nanojuegos.js, que se baja recién al primer clic).
+const SVG_DADO = '<g fill="#050505"><rect x="8" y="7" width="17" height="17"/></g><g fill="#fff"><rect x="9" y="8" width="15" height="15"/></g><g fill="#050505"><rect x="11" y="10" width="3" height="3"/><rect x="19" y="10" width="3" height="3"/><rect x="15" y="14" width="3" height="3"/><rect x="11" y="18" width="3" height="3"/><rect x="19" y="18" width="3" height="3"/></g>' +
+  '<text x="57" y="20" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#050505">AL AZAR</text>';
+const SVG_NANO = '<g fill="#050505"><rect x="8" y="9" width="20" height="13"/></g><g fill="#ffe14a"><rect x="9" y="10" width="18" height="11"/></g><g fill="#050505"><rect x="11" y="14" width="6" height="2"/><rect x="13" y="12" width="2" height="6"/><rect x="21" y="12" width="2" height="2"/><rect x="24" y="15" width="2" height="2"/></g>' +
+  '<text x="58" y="20" text-anchor="middle" font-family="monospace" font-weight="700" font-size="10" fill="#050505">NANOJUEGO</text>';
+function iniciarBotonesPie() {
+  const fila = document.querySelector(".botones-88");
+  if (!fila) return;
+  const azar = nodo("button", "boton-88 boton-icono boton-azar");
+  azar.type = "button";
+  azar.innerHTML = boton88("#ff5ec4", SVG_DADO);
+  azar.title = "Al azar: una tocata o artista del archivo";
+  azar.setAttribute("aria-label", "Ir a una tocata o artista al azar");
+  azar.addEventListener("click", async () => {
+    const { tocatas = [], artistas = [] } = await (window.datosListos || Promise.resolve({}));
+    const fichas = [...tocatas.map(t => "t:" + t.id), ...artistas.map(a => "a:" + a.id)];
+    const elegida = sacarDelMazo("fichas", fichas, "");
+    if (!elegida) return;
+    const [tipo, id] = [elegida.slice(0, 1), elegida.slice(2)];
+    zappingA(tipo === "t" ? fichaURL(id) : fichaArtistaURL(id), "CH ?");
+  });
+  const nano = nodo("button", "boton-88 boton-icono boton-nano");
+  nano.type = "button";
+  nano.innerHTML = boton88("#3dff6e", SVG_NANO);
+  nano.title = "Nanojuego: un microjuego de 5 segundos";
+  nano.setAttribute("aria-label", "Jugar un nanojuego de 5 segundos");
+  nano.addEventListener("click", () => cargarScript("js/nanojuegos.js").then(() => window.nanojuego?.()));
+  fila.prepend(azar, nano);
+}
+// Carga un script del sitio una sola vez, cuando hace falta (los juegos y extras pesados)
+const scriptsCargados = {};
+function cargarScript(ruta) {
+  return scriptsCargados[ruta] ||= new Promise((ok, mal) => {
+    const s = document.createElement("script");
+    const version = new URL(document.querySelector('script[src*="comun.js"]')?.src || location.href).searchParams.get("v") || "";
+    s.src = new URL(ruta + "?v=" + version, document.baseURI);
+    s.onload = ok; s.onerror = mal;
+    document.head.append(s);
+  });
 }
 
 // Sonidos de interfaz sintetizados en el navegador, más los seis cortos del kit «meow mix» (13.6).
@@ -604,9 +663,9 @@ const sonido = (() => {
     osc.start(t); osc.stop(t + .21);
   }
 
-  // 13.6, capa webcore: los seis sonidos del kit «meow mix» (assets/sonidos, ~30 KB en total, hechos
+  // 13.6, capa webcore: los sonidos del kit «meow mix» (assets/sonidos, ~30 KB en total, hechos
   // por nosotros). Se bajan con el primer toque o tecla, así el corte entre páginas ya los tiene listos.
-  const ARCHIVOS = ["tartamudeo", "cinta_frena", "conexion", "blip", "estatica", "error"];
+  const ARCHIVOS = ["tartamudeo", "cinta_frena", "conexion", "blip", "error"];  // la estática del kit se sacó en 13.7: molestaba
   const buffers = {};
   let bajando = false;
   function bajar() {
@@ -657,9 +716,7 @@ const sonido = (() => {
       if (!silenciado) blip();
     });
     pintar();
-    const fila = document.querySelector(".botones-88");
-    if (fila) fila.prepend(boton);  // primero en la fila de botones del pie
-    else document.body.append(boton);
+    controles().prepend(boton);
     document.addEventListener("pointerdown", e => {
       if (e.target.closest("a,button,summary,select,label,.ampliar,.leaflet-marker-icon") && !e.target.closest(".boton-sonido")) clic();  // también los locales del mapa (9.6)
       else ctx();
@@ -883,6 +940,22 @@ function barajar(lista) {
     [copia[i], copia[j]] = [copia[j], copia[i]];
   }
   return copia;
+}
+
+// Azar sin repeticiones (13.7): cada botón «al azar» saca de un mazo barajado que se guarda en este
+// navegador, y no repite nada hasta haber mostrado todo (como el mazo de 7 piezas del Tetris). Al
+// rebarajar, lo último que salió no puede volver a salir primero.
+function sacarDelMazo(clave, ids, evitar) {
+  let mazos = {};
+  try { mazos = JSON.parse(localStorage.getItem("bm-mazos") || "{}"); } catch {}
+  const validos = new Set(ids);
+  let mazo = (mazos[clave] || []).filter(id => validos.has(id) && id !== evitar);
+  if (!mazo.length) mazo = barajar(ids.filter(id => id !== evitar && (ids.length < 3 || id !== mazos[clave + ":ultimo"])));
+  const elegido = mazo.pop();
+  mazos[clave] = mazo;
+  mazos[clave + ":ultimo"] = elegido;
+  try { localStorage.setItem("bm-mazos", JSON.stringify(mazos)); } catch {}
+  return elegido;
 }
 function ordenDeFrases(frases, extra) {
   const orden = [];
@@ -1200,6 +1273,7 @@ async function abrirFrecuencia(texto) {
 
 document.querySelectorAll(".caja-titulo, .recortes-banner").forEach(recortar);
 sembrarEstrellasEnBanners();
+iniciarBotonesPie();
 sonido.iniciar();
 iniciarBotonMovimiento();
 // (la página de The Bolsing of Noisac no carga js/datos.js: ahí no hay banner ni frases)
