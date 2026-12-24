@@ -196,8 +196,16 @@ function montarTipografias(tipos, buscarArtista) {
       obra.title = "Todavía le faltan: " + [...tipo.faltan].join(" ");
       pie.append(obra);
     }
-    cuerpo.append(muestra, pie);
-    item.append(cuerpo, bajar);
+    // 13.8: hoja de muestra de fundidora: un «Aa» grande al costado y el abecedario debajo, sin las letras que le faltan
+    const faltan = new Set(tipo.faltan || "");
+    const minusculas = ![..."abcdefghijklmnopqrstuvwxyz"].some(c => faltan.has(c));
+    const glifo = nodo("span", "glifo-tipo", minusculas ? "Aa" : "AA");
+    const abecedario = nodo("p", "abecedario-tipo", [..."ABCDEFGHIJKLMNÑOPQRSTUVWXYZ 0123456789 ¡!¿?"].filter(c => !faltan.has(c)).join(""));
+    glifo.setAttribute("aria-hidden", "true");
+    abecedario.setAttribute("aria-hidden", "true");
+    glifo.style.fontFamily = abecedario.style.fontFamily = muestra.style.fontFamily;
+    cuerpo.append(muestra, abecedario, pie);
+    item.append(glifo, cuerpo, bajar);
     lista.append(item);
   });
   entrada?.addEventListener("input", () => {

@@ -201,8 +201,34 @@
     line-height: 1.7;
     margin: 0 0 1rem;
   }
+  /* 13.8: más compacto. Las instrucciones y los mandos a la izquierda, la hoja a la derecha (no más
+     ancha de 720 px); en el celular, uno sobre otro */
   .taller-fanzine {
-    margin-top: 1.4rem;
+    display: grid;
+    grid-template-columns: minmax(250px, 330px) minmax(0, 720px);
+    grid-template-areas: "intro mesa" "mandos mesa" "progreso mesa" "aviso mesa";
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+    justify-content: center;
+    gap: 14px clamp(16px, 3vw, 34px);
+    margin-top: 1rem;
+  }
+  .taller-fanzine > .taller-intro { grid-area: intro; }
+  .taller-fanzine > .mesa-corte { grid-area: mesa; }
+  .taller-fanzine > .taller-mandos { grid-area: mandos; }
+  .taller-fanzine > .taller-progreso { grid-area: progreso; }
+  .taller-fanzine > .taller-aviso { grid-area: aviso; }
+  .taller-fanzine .taller-intro p {
+    font-size: .95rem;
+  }
+  .taller-fanzine .taller-pasos {
+    font-size: .9rem;
+  }
+  @media (max-width: 860px) {
+    .taller-fanzine {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "intro" "mesa" "mandos" "progreso" "aviso";
+    }
   }
   .taller-intro {
     max-width: 820px;
@@ -255,7 +281,7 @@
   /* La mesa de corte (verde, con su grilla y su regla) y encima la hoja, con las caras en su lugar de
      imprenta: arriba de cabeza (4, 3, 2, 1), abajo al derecho (5, 6, contraportada, portada) */
   .mesa-corte {
-    padding: clamp(16px, 3vw, 34px);
+    padding: clamp(12px, 2vw, 22px);
     border: 2px solid #000;
     border-radius: 6px;
     background:
@@ -412,14 +438,16 @@
     font: 700 .72rem var(--mono);
     cursor: var(--cursor-mano);
   }  .taller-mandos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 1.4rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--borde);
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 14px;
+    border: 2px solid #000;
+    background: #151514;
+    box-shadow: 4px 4px 0 var(--acido);
+  }
+  .taller-mandos .boton {
+    justify-self: stretch;
   }
   .taller-modo {
     display: flex;
@@ -431,6 +459,7 @@
     color: var(--ceniza);
   }
   .taller-modo select {
+    width: 100%;
     padding: 8px;
     background: var(--tinta);
     color: var(--hueso);
@@ -796,13 +825,35 @@
   }
   .caja-tipografia {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 118px;
+    grid-template-columns: clamp(110px, 13vw, 170px) minmax(0, 1fr) 118px;
     background: linear-gradient(rgba(241, 240, 233, .95), rgba(241, 240, 233, .95)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
     color: var(--tinta-fotocopia);
     box-shadow: 5px 5px 0 var(--rojo);
   }
   .caja-tipografia:nth-child(2n) {
     box-shadow: 5px 5px 0 var(--acido);
+  }
+  /* 13.8: el «Aa» grande de cada fuente, en un bloque de color que va cambiando como en un catálogo */
+  .glifo-tipo {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-right: 3px solid var(--tinta-fotocopia);
+    background: var(--rojo);
+    color: var(--tinta-fotocopia);
+    font-size: clamp(3.6rem, 7vw, 6rem);
+    line-height: 1;
+  }
+  .caja-tipografia:nth-child(3n + 2) .glifo-tipo { background: var(--acido); }
+  .caja-tipografia:nth-child(3n) .glifo-tipo { background: var(--cian); }
+  .abecedario-tipo {
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(21, 20, 19, .35);
+    font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+    line-height: 1.35;
+    letter-spacing: .04em;
+    overflow-wrap: anywhere;
   }
   .descargar-tipo {
     display: flex;
@@ -885,6 +936,9 @@
     .caja-tipografia {
       grid-template-columns: minmax(0, 1fr);
     }
+    .glifo-tipo {
+      display: none;
+    }
     .descargar-tipo {
       flex-direction: row;
       order: 2;
@@ -894,5 +948,11 @@
     .flecha-descarga {
       font-size: 1.4rem;
     }
+  }
+}
+
+@layer sitio {
+  .quitar-cara[hidden] {
+    display: none;
   }
 }

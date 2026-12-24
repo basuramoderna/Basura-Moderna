@@ -240,6 +240,7 @@
     indice = { datos: datos || {}, salas };
     return indice;
   }
+  const ICONOS_SECCION = { "Archivo de tocatas": "disco", "Artistas": "pintura", "Mapa del circuito": "globo", "Rotación semanal": "disco", "Videoteca": "disco", "Habla Basura": "chat" };
   function resultados(texto) {
     const original = plano(texto);
     if (original.length < 2 || !indice) return [];
@@ -406,6 +407,9 @@
         item.setAttribute("aria-selected", "false");
         const a = enlace("", o.href || "#");
         a.tabIndex = -1;
+        // 13.8: ícono de escritorio según qué es (recursos del colectivo, assets/drive)
+        const icono = o.accion ? "sonrisa" : o.ir ? "carpeta" : ICONOS_SECCION[o.seccion] || "carpeta";
+        a.append(Object.assign(nodo("span", "buscador-icono buscador-icono-" + icono), { ariaHidden: "true" }));
         if (o.accion) {
           a.append(nodo("span", "buscador-que", o.titulo), nodo("small", "buscador-pagina", o.detalle || ""));
           a.addEventListener("click", e => { e.preventDefault(); o.accion(); campo.value = ""; cerrar(); });

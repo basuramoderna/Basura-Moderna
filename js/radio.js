@@ -551,7 +551,10 @@ function iniciarTransmisiones(lista) {
   if (!caja) return;
   const validas = lista.filter(t => t && t.titulo);
   if (!validas.length) {
-    caja.append(nodo("p", "transmisiones-vacio", "Sin transmisiones todavía."));
+    // 13.8: carta de ajuste (barras de color de prueba) mientras no hay transmisiones
+    const carta = nodo("div", "carta-ajuste");
+    carta.append(nodo("p", "transmisiones-vacio", "Sin transmisiones todavía"), nodo("p", "carta-ajuste-pie", "66.6 · PRUEBA DE SEÑAL"));
+    caja.append(carta);
     return;
   }
   const ul = nodo("ul", "transmisiones-lista");

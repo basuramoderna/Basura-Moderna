@@ -332,27 +332,68 @@
     margin: 0;
   }
   .ventanita-icono {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    color: #fff;
-    font: 700 19px/1 Georgia, serif;
-    box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .25), 1px 1px 0 #000;
+    display: block;
+    width: 34px;
+    height: 34px;
+    background: center / contain no-repeat;
   }
-  .ventanita-icono-error { background: #d8261c; }
-  .ventanita-icono-error::before { content: "✕"; font-family: Tahoma, sans-serif; }
-  .ventanita-icono-info { background: #1f63d6; }
-  .ventanita-icono-info::before { content: "i"; }
-  .ventanita-icono-pregunta { background: #1f63d6; }
-  .ventanita-icono-pregunta::before { content: "?"; }
-  .ventanita-icono-alerta { border-radius: 0; background: none; box-shadow: none; color: #000; clip-path: polygon(50% 2%, 100% 96%, 0 96%); background-color: #ffd21f; padding-top: 8px; }
-  .ventanita-icono-alerta::before { content: "!"; }
-  .ventanita-icono-correo { border-radius: 3px; background: #f4f0d8; color: #1f63d6; }
-  .ventanita-icono-correo::before { content: "✉"; font-family: sans-serif; }
-  .ventanita-icono-carpeta { border-radius: 3px 3px 4px 4px; background: linear-gradient(180deg, #ffe27a, #f2b81f); }
-  .ventanita-icono-rata { border-radius: 4px; background: #111 url("../../assets/marcas/bm-inicial-420.webp") center / 120% no-repeat; }
+  /* 13.8: íconos de la carpeta de recursos del colectivo (assets/drive), recortados y sin fondo */
+  .ventanita-icono-info { background-image: url("../../assets/drive/icono-info.webp"); }
+  .ventanita-icono-pregunta { background-image: url("../../assets/drive/icono-pregunta.webp"); }
+  .ventanita-icono-error { background-image: url("../../assets/drive/icono-error.webp"); }
+  .ventanita-icono-alerta { background-image: url("../../assets/drive/icono-biopeligro.webp"); }
+  .ventanita-icono-correo { background-image: url("../../assets/drive/escritorio-arroba.webp"); }
+  .ventanita-icono-carpeta { background-image: url("../../assets/drive/escritorio-carpeta.webp"); }
+  .ventanita-icono-rata { background-image: url("../../assets/drive/icono-sin-gatos.webp"); }
+  .ventanita-icono-avatar { background-image: url("../../assets/drive/icono-avatar.webp"); }
+  .ventanita-icono-espiral { background-image: url("../../assets/drive/icono-espiral.webp"); }
+  .ventanita-icono-sonrisa { background-image: url("../../assets/drive/icono-sonrisa.webp"); }
+  .ventanita-icono-gato { background-image: url("../../assets/drive/icono-gato.webp"); }
+  .ventanita-icono-dientes { background-image: url("../../assets/drive/icono-dientes.webp"); border-radius: 50%; }
+  .ventanita-imagen {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-top: 10px;
+    border: 2px solid;
+    border-color: #716f64 #fff #fff #716f64;
+    background: #fff;
+  }
+  /* Elegir avatar: las caritas recortadas del diálogo original, como botones */
+  .ventanita-boton.boton-avatar {
+    min-width: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 6px;
+    background: url("../../assets/drive/avatares.webp") 0 0 / auto 40px no-repeat, linear-gradient(180deg, #fff, #d6d0c5);
+    background-position: calc(var(--n) * -40px + 1px) 1px, 0 0;
+    font-size: 0;
+  }
+  .avatar-0 { --n: 0; }
+  .avatar-1 { --n: 1; }
+  .avatar-2 { --n: 2; }
+  .avatar-3 { --n: 3; }
+  .avatar-4 { --n: 4; }
+  .avatar-5 { --n: 5; }
+  .avatar-6 { --n: 6; }
+  .avatar-7 { --n: 7; }
+  .avatar-8 { --n: 8; }
+  .avatar-9 { --n: 9; }
+  .avatar-10 { --n: 10; }
+  .avatar-11 { --n: 11; }
+  .avatar-12 { --n: 12; }
+  /* «Enviar zumbido» del Messenger: la ventanita tiembla medio segundo */
+  .ventanita.zumbido {
+    animation: zumbido .5s steps(10);
+  }
+  @keyframes zumbido {
+    0%, 100% { translate: 0 0; }
+    20% { translate: -6px 2px; }
+    40% { translate: 5px -3px; }
+    60% { translate: -4px -2px; }
+    80% { translate: 3px 3px; }
+  }
   .ventanita-botones {
     display: flex;
     flex-wrap: wrap;

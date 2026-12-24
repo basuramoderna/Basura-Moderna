@@ -2,6 +2,23 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 13.8
+
+Pasada por las capas (punk, Y2K, PS2, glitch) usando la carpeta de recursos visuales del colectivo, y rediseño de lo que se veía soso al lado del resto. La rotación semanal de la radio no se tocó.
+
+- **Recursos de la carpeta del colectivo** (assets/drive, 33 archivos, 0,8 MB): recortados, sin fondo, achicados y en WebP; los GIF pasan a WebP animado más liviano. Quedaron fuera los que traen logos de marcas (Spotify, Instagram, YouTube, Windows, iTunes, MSN) y los personajes con dueño.
+- **Ventanitas:** íconos de verdad (info, pregunta, error, biopeligro, «prohibido gatos» para el ratón, sonrisa, espiral, avatar, gato) y 9 chistes nuevos con imágenes: «WARNING fissh» con el pez, «Elige un avatar» con 5 caritas al azar, test de visión con las manos 1 y 2, hipnosis, Messenger con zumbido, caritas escapadas, «no digas eso» con el gatito, fondo de escritorio con los gatos del espacio y una señal desconocida desde el 66.6. Las imágenes solo se descargan si la ventanita aparece.
+- **Buscador:** cada resultado lleva su ícono de escritorio (disco para tocatas y radio, paleta para artistas, globo para el mapa, globo de diálogo para Habla Basura, carpeta para ir a una sección).
+- **Stickers por estilo:** dos stickers animados en cada banner y algunos en los costados de las pantallas anchas: estrellas de colores (Noctan), burbujas y holograma (Frutiger), dragones (Consola y Reactor), globo «weird wide web» (Ventanas), gato brillante (Calico). Se apagan con «Movimiento: no».
+- **Pie:** el globo «weird wide web» al lado de la rata.
+- **404:** lluvia azul de fondo y un escritorio con accesos directos (archivo, radio, fanzine, contacto y reportar el enlace roto).
+- **Próximos eventos:** la próxima fecha se agranda (afiche chueco con cinta y borde blanco, título más grande) y suma una cuenta regresiva en pantallita LCD («FALTAN 16 DÍAS»), calculada en hora de Chile.
+- **Archivo de tocatas:** los años son números enormes en cursiva con contorno y sombra dura; la cantidad va como timbre de boleto.
+- **Tipografías:** cada fuente es una hoja de muestra de fundidora, con un «Aa» grande en un bloque de color y el abecedario debajo (sin las letras que le faltan).
+- **Haz tu fanzine** más compacto: instrucciones y mandos a la izquierda, la mesa de corte a la derecha (en celular, uno debajo del otro).
+- **Estados vacíos:** el registro fotográfico sin fotos es una tira de negativos «SIN REVELAR»; las transmisiones sin nada, una carta de ajuste; el panel del mapa sin local, un radar; los pasos de la Ticketera, talones de entrada.
+- **Revisión** (ponytail-review): la cuenta regresiva no se leía con lector de pantalla (arreglado), dos archivos sin uso borrados y una prueba nueva de la cuenta regresiva (herramientas/test_cuenta.mjs).
+
 ### Versión 13.7
 
 Remaster «meow mix» (webcore, Y2K, datamosh, PhotoMosh, YouTube Poop, juegos de ritmo), sobre lo que ya había. Informe completo con referencias y justificación en el proyecto.

@@ -638,11 +638,16 @@
   .plegar-anio b {
     font-weight: 400;
   }
+  /* 13.8: la cantidad, como timbre de boleto al lado del año */
   .cuenta-anio {
     order: 1;
     flex: none;
+    padding: 4px 8px;
+    border: 2px dashed var(--acido);
+    color: var(--acido);
     font: 700 .8125rem var(--mono);
-    color: var(--ceniza);
+    text-transform: uppercase;
+    rotate: 2deg;
   }
   /* Texto que hay que leer: nunca bajo 13 px */
   .panel-salas,
@@ -711,5 +716,36 @@
     .panel-local.vacio .panel-vacio {
       margin: 0;
     }
+  }
+}
+
+/* 13.8: sin local elegido, el panel del mapa es un radar Y2K que barre (quieto sin movimiento) */
+@layer sitio {
+  .panel-local.vacio {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle, transparent 0 22%, rgba(198, 255, 26, .25) 22.4% 22.8%, transparent 23.2% 44%, rgba(198, 255, 26, .25) 44.4% 44.8%, transparent 45.2% 66%, rgba(198, 255, 26, .25) 66.4% 66.8%, transparent 67.2%),
+      linear-gradient(rgba(198, 255, 26, .18) 1px, transparent 1px) 50% 50% / 100% 50%,
+      linear-gradient(90deg, rgba(198, 255, 26, .18) 1px, transparent 1px) 50% 50% / 50% 100%,
+      #061008;
+    color: var(--acido);
+  }
+  .panel-local.vacio::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(from 0deg, rgba(198, 255, 26, .35), transparent 22%);
+    animation: radar-barre 4s linear infinite;
+    pointer-events: none;
+  }
+  .panel-local.vacio .panel-vacio {
+    position: relative;
+    padding: 6px 10px;
+    background: #061008;
+    border: 1px solid var(--acido);
+  }
+  @keyframes radar-barre {
+    to { rotate: 1turn; }
   }
 }

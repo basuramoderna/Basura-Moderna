@@ -1158,6 +1158,8 @@ function sembrarEstrellasEnBanners() {
       const y = enBorde ? 3 + azar() * 88 : (azar() < .5 ? 2 + azar() * 7 : 88 + azar() * 7);
       estrellaEn(capa, azar, x, y, 14 + Math.round(azar() * 46));
     }
+    // 13.8: dos stickers animados de la carpeta del colectivo (cuál, lo decide el estilo en decoracion.css)
+    capa.append(nodo("span", "sticker-paleta a"), nodo("span", "sticker-paleta b"));
     banner.append(capa);
     // Barrido de señal rota: va en el banner mismo para cruzarlo de borde a borde.
     const barrido = nodo("div", "barrido-senal");
@@ -1176,6 +1178,12 @@ function sembrarEstrellasEnCostados() {
     const x = izquierda ? .3 + azar() * 2.6 : 96.8 + azar() * 2.6;
     const y = (i + azar()) / cantidad * 96 + 1;
     estrellaEn(capa, azar, x, y, 12 + Math.round(azar() * 26));
+    // cada tres estrellas, un sticker del estilo (solo se ve en pantallas anchas, donde sobra costado)
+    if (i % 3 === 1) {
+      const sticker = nodo("span", "sticker-paleta " + (i % 2 ? "b" : "a") + (izquierda ? " izq" : " der"));
+      sticker.style.top = ((i + .5) / cantidad * 96 + 1).toFixed(1) + "%";
+      capa.append(sticker);
+    }
   }
   document.body.append(capa);
 }
