@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 13.9
+# BASURAMODERNA.CL VERSIÓN 14.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -44,6 +44,10 @@ Cortes de pantalla del CSS: 1000 px (tablet), 760 px (celular), 520 px y 365 px 
   archivos a `assets/`. Cada cambio guardado dispara la construcción automática.
 - **Planilla «Archivo de página Basura Moderna»:** las pestañas Artistas, Rotación y Videoteca se pasan
   al sitio con `herramientas/importar_artistas.py`, `importar_rotacion.py` e `importar_videoteca.py`.
+  Inicio va con `importar_inicio.py`; la pestaña DJ (todos los diálogos de La cabina, en bloques «## …»)
+  con `importar_dj.py`; y las pestañas Textos (ventanitas, estilos y mouses, escritorio, tragamonedas,
+  lista del archivo) y Logros con `importar_textos.py`, que escribe `js/textos.js`. La planilla manda:
+  si se cambia en el código un texto que también está ahí, hay que cambiarlo en la planilla.
 - **Tipografías:** todas van bajo la SIL Open Font License 1.1. Subir una al panel es aceptarla.
 
 ## Construcción

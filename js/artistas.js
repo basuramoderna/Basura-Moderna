@@ -14,11 +14,14 @@ function iniciarCartel(artistas) {
   const cartel = document.getElementById("cartel-musicales");
   if (!cartel) return;
   const buscador = document.getElementById("buscar-cartel");
-  const consulta = buscador.elements.consulta;
+  const { consulta, genero: campoGenero, anio: campoAnio } = buscador.elements;
+  // 14.1: el año en que llegó al archivo es el de su primera tocata (o su primer afiche o foto)
+  const llego = a => [...a.tocatas, ...a.afiches, ...a.fotos].map(t => t.fecha.slice(0, 4)).sort()[0] || "";
   const nombre = (a, extra) => {
     const enlaceArtista = enlace(a.nombre, fichaArtistaURL(a.id), "nombre-cartel");
     enlaceArtista.dataset.busqueda = normalizar([a.nombre, ...a.alias, a.ciudad, a.region, ...a.generos].join(" "));
     enlaceArtista.dataset.generos = "|" + a.generos.join("|") + "|";
+    enlaceArtista.dataset.anio = llego(a);
     if (extra) enlaceArtista.title = extra;
     return enlaceArtista;
   };
@@ -72,22 +75,22 @@ function iniciarCartel(artistas) {
 
   const todos = [...document.querySelectorAll("#artistas .nombre-cartel")];
   const cuenta = document.getElementById("cuenta-cartel");
-  // Desde la ficha de artista: artistas/?genero=SHOEGAZE deja solo quienes tienen ese género.
-  const genero = (new URLSearchParams(location.search).get("genero") || "").toUpperCase();
+  const enCartel = [...musicales, ...visuales];
+  const opciones = (campo, valores) => campo.append(...[...new Set(valores)].filter(Boolean).sort((a, b) => a.localeCompare(b, "es")).map(v => Object.assign(nodo("option", "", v), { value: v })));
+  opciones(campoGenero, enCartel.flatMap(a => a.generos));
+  opciones(campoAnio, enCartel.map(llego));
+  // Desde la ficha de artista: artistas/?genero=SHOEGAZE llega con ese género elegido.
+  const pedidoGenero = (new URLSearchParams(location.search).get("genero") || "").toUpperCase();
+  if ([...campoGenero.options].some(o => o.value === pedidoGenero)) campoGenero.value = pedidoGenero;
   const filtrar = () => {
-    const texto = normalizar(consulta.value);
+    const texto = normalizar(consulta.value), genero = campoGenero.value, anio = campoAnio.value;
     let visibles = 0;
     for (const n of todos) {
-      const coincide = (!texto || n.dataset.busqueda.includes(texto)) && (!genero || n.dataset.generos.includes("|" + genero + "|"));
+      const coincide = (!texto || n.dataset.busqueda.includes(texto)) && (!genero || n.dataset.generos.includes("|" + genero + "|")) && (!anio || n.dataset.anio === anio);
       n.classList.toggle("apagado", !coincide);
       if (coincide) visibles++;
     }
-    if (genero) {
-      cuenta.replaceChildren(plural(visibles, "artista", "artistas") + " con [[" + genero + "]] · ", enlace("ver todo el cartel", "artistas/"));
-    } else {
-      cuenta.textContent = texto ? plural(visibles, "coincidencia", "coincidencias")
-        : "Haz clic en un artista para ver su ficha";
-    }
+    cuenta.textContent = texto || genero || anio ? plural(visibles, "coincidencia", "coincidencias") : "Haz clic en un artista para ver su ficha";
   };
   // Desde el buscador del sitio: artistas/?artista=flores llega con el cartel filtrado.
   const pedido = new URLSearchParams(location.search).get("artista");

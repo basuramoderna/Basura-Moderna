@@ -13,12 +13,38 @@ function minutos(segundos) {
 // 13.7: el reproductor es una sola fila compacta (AL AIRE, el tema, su barra de avance y Sintonizar), con
 // un visualizador a todo el ancho y «Lo que sonó» desplegable. El video sale en una ventanita flotante que
 // se puede arrastrar (como en Poolsuite), sin controles: la radio no se pausa desde el video, solo se
-// sintoniza o se apaga desde el reproductor. 13.9: la ventanita es 16:9 (356 × 200) y el video no recibe
-// el mouse.
+// sintoniza o se apaga desde el reproductor. El video no recibe el mouse (13.9) y la ventanita es del
+// mínimo que permite YouTube, 200 × 200 (14.1).
+// 14.1: orden barajado, igual para todxs. El tiempo desde «inicio» se parte en ciclos del largo de la lista
+// entera; en cada ciclo cada tema suena una vez, en un orden sorteado con el número del ciclo como semilla
+// (todos los navegadores sacan el mismo, sin servidor). Los primeros 10 de un ciclo nunca son de los
+// últimos 10 del anterior: así un tema no se repite antes de 10 temas más.
+const SIN_REPETIR = 10;
+function barajado(ciclo, n) {
+  let semilla = (ciclo * 2654435761 + 1013904223) >>> 0;
+  const azar = () => {  // mulberry32
+    semilla = (semilla + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(semilla ^ semilla >>> 15, semilla | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+  const orden = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
+  return orden;
+}
+function ordenDelCiclo(ciclo, n) {
+  const orden = barajado(ciclo, n), m = SIN_REPETIR;
+  // Solo se mueven temas del comienzo, así el final del ciclo anterior es el mismo barajado (hace falta n ≥ 3m)
+  if (n < 3 * m) return orden;
+  const recientes = new Set(barajado(ciclo - 1, n).slice(-m));
+  const primeros = orden.filter(t => !recientes.has(t)).slice(0, m);
+  return [...primeros, ...orden.filter(t => !primeros.includes(t))];
+}
 function enElAire(temas, inicio, ahora = Date.now()) {
   const total = temas.reduce((s, t) => s + t.segundos, 0);
-  let segundo = (((ahora - Date.parse(inicio)) / 1000) % total + total) % total;
-  for (let i = 0; i < temas.length; i++) {
+  const pasado = (ahora - Date.parse(inicio)) / 1000, ciclo = Math.floor(pasado / total);
+  let segundo = pasado - ciclo * total;
+  for (const i of ordenDelCiclo(ciclo, temas.length)) {
     if (segundo < temas[i].segundos) return { i, segundo, queda: temas[i].segundos - segundo };
     segundo -= temas[i].segundos;
   }
@@ -27,13 +53,13 @@ function enElAire(temas, inicio, ahora = Date.now()) {
 
 // Lo que sonó antes del tema actual, con la hora (de Chile) en que empezó cada uno
 function loQueSono(temas, inicio, cuantos = 8, ahora = Date.now()) {
-  const { i, segundo } = enElAire(temas, inicio, ahora);
   const lista = [];
-  let empezo = ahora - segundo * 1000;
+  let t = ahora;
   for (let k = 0; k <= Math.min(cuantos, temas.length - 1); k++) {
-    const j = ((i - k) % temas.length + temas.length) % temas.length;
-    if (k) empezo -= temas[j].segundos * 1000;
-    lista.push({ tema: temas[j], empezo, ahora: k === 0 });
+    const { i, segundo } = enElAire(temas, inicio, t);
+    const empezo = t - segundo * 1000;
+    lista.push({ tema: temas[i], empezo, ahora: k === 0 });
+    t = empezo - 1;
   }
   return lista;
 }
@@ -48,7 +74,11 @@ const horaCL = ms => new Date(ms).toLocaleTimeString("es-CL", { timeZone: "Ameri
 //     bandas saltan a un nivel nuevo, para que se sienta vivo. Solo se mueve cuando el video suena.
 //   · Real (perilla «Visual reactivo»): si la persona comparte esta pestaña con su audio (Chrome o Edge
 //     de computador), se analiza ese sonido en su navegador. No se graba ni se manda a ningún lado.
-const MODOS_VISUAL = [["barras", "Barras"], ["onda", "Onda"], ["led", "LED"], ["vector", "Vector"], ["sol", "Sol"], ["lineas", "Líneas"], ["3d", "3D"]];
+// 14.1: doce modos. LED en horizontal (una fila por banda), vector en todas las direcciones, tres soles
+// (graves, medios y agudos), líneas independientes como sismógrafos, y nuevos: cascada (espectrograma),
+// radial, VU de agujas, estrellas y Lissajous.
+const MODOS_VISUAL = [["barras", "Barras"], ["onda", "Onda"], ["led", "LED"], ["vector", "Vector"], ["sol", "Soles"], ["lineas", "Líneas"], ["3d", "3D"],
+  ["cascada", "Cascada"], ["radial", "Radial"], ["vu", "VU"], ["estrellas", "Estrellas"], ["lissajous", "Lissajous"]];
 const BANDAS = 32;
 function senalDeTema(id = "") {
   let h = 0;
@@ -78,7 +108,10 @@ function senalDeTema(id = "") {
     }
     for (let k = 0; k < 128; k++) {
       const x = k / 128 * Math.PI * 2;
-      onda[k] = (Math.sin(x * 2 + pulso * Math.PI) * bombo * .6 + Math.sin(x * 8 + pulso * 2 * Math.PI) * caja * .3 + Math.sin(x * 21 + pulso * 4 * Math.PI) * charles * .18 + (Math.random() - .5) * .1 * platillo) * energia;
+      // 14.1: además de los golpes, la onda suma un tono por cada parte del espectro, así no queda plana entre golpe y golpe
+      let tonos = 0;
+      for (let t = 0; t < 8; t++) tonos += niveles[t * 4] * Math.sin(x * (t * 2 + 1) + pulso * Math.PI * (t + 1) * .5) / (t + 1);
+      onda[k] = (Math.sin(x * 2 + pulso * Math.PI) * bombo * .6 + Math.sin(x * 8 + pulso * 2 * Math.PI) * caja * .3 + Math.sin(x * 21 + pulso * 4 * Math.PI) * charles * .18 + (Math.random() - .5) * .1 * platillo) * energia + tonos * .45;
     }
     for (let k = 0; k < 96; k++) {
       const a = (Math.random() - .5) * 2, c = (Math.random() - .5) * 2;
@@ -126,7 +159,9 @@ function visualizador(lienzo) {
   let modo = "barras";
   try { modo = localStorage.getItem("bm-visualizador") || modo; } catch {}
   if (!MODOS_VISUAL.some(([m]) => m === modo)) modo = "barras";
-  const picos = new Float32Array(BANDAS), historia = [];
+  const picos = new Float32Array(BANDAS), historia = [], rastro = [], LARGO_RASTRO = 120, aguja = [0, 0];
+  let ganancia = 1, gananciaOnda = 1;  // 14.1: onda, vector y Lissajous se ajustan solos (de a poco) para llenar el lienzo
+  const estrellas = Array.from({ length: 240 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random(), b: Math.floor(Math.random() * BANDAS) }));
   // los colores del estilo se leen una vez, y de nuevo solo si cambia el estilo
   const leer = v => getComputedStyle(lienzo).getPropertyValue(v).trim();
   let colores = {};
@@ -147,6 +182,14 @@ function visualizador(lienzo) {
     for (let b = 0; b < BANDAS; b++) picos[b] = Math.max(niveles[b], picos[b] - .012);
     historia.push(Float32Array.from(niveles));
     if (historia.length > 22) historia.shift();
+    rastro.push(historia[historia.length - 1]);
+    if (rastro.length > LARGO_RASTRO) rastro.shift();
+    let maximo = 0;
+    for (const v of onda) maximo = Math.max(maximo, Math.abs(v));
+    gananciaOnda += (Math.min(5, .9 / Math.max(.06, maximo)) - gananciaOnda) * .08;
+    maximo = 0;
+    for (let k = 0; k < izq.length; k++) maximo = Math.max(maximo, Math.abs(izq[k]), Math.abs(der[k]));
+    ganancia += (Math.min(4, .9 / Math.max(.08, maximo)) - ganancia) * .05;
     if (modo === "barras") {
       const n = 24, ancho = W / n, g = ctx.createLinearGradient(0, H, 0, 0);
       g.addColorStop(0, fuerte); g.addColorStop(1, claro);
@@ -163,55 +206,126 @@ function visualizador(lienzo) {
       ctx.lineJoin = "round";
       for (const [grosor, alfa] of [[7, .18], [2.5, 1]]) {
         ctx.beginPath();
-        onda.forEach((v, k) => { const x = k / (onda.length - 1) * W, y = H / 2 + v * H * .42; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+        onda.forEach((v, k) => { const x = k / (onda.length - 1) * W, y = H / 2 + v * gananciaOnda * H * .46; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
         ctx.strokeStyle = acido; ctx.globalAlpha = alfa; ctx.lineWidth = grosor * (W > 900 ? 1.5 : 1) * (1 + bombo * .8); ctx.stroke();
       }
       ctx.globalAlpha = 1;
-    } else if (modo === "led") {
-      const cols = 40, filas = 8, cw = W / cols, fh = H / filas;
-      for (let c = 0; c < cols; c++) {
-        const nivel = niveles[Math.floor(c * BANDAS / cols)], encendidas = Math.round(nivel * filas), pico = Math.round(picos[Math.floor(c * BANDAS / cols)] * filas);
-        for (let f = 0; f < filas; f++) {
-          const prendida = f < encendidas || f === pico - 1;
-          ctx.fillStyle = !prendida ? "rgba(61,255,110,.08)" : f >= filas - 1 ? "#ff3b30" : f >= filas - 2 ? "#ffffff" : f >= filas - 4 ? "#ffcf26" : "#3dff6e";
-          ctx.fillRect(c * cw + 1.5, H - (f + 1) * fh + 1.5, cw - 3, fh - 3);
+    } else if (modo === "led") {  // horizontal: una fila por banda (graves abajo), encendida de izquierda a derecha
+      const filas = 12, cols = 32, cw = W / cols, fh = H / filas;
+      for (let f = 0; f < filas; f++) {
+        const b = Math.floor(f * BANDAS / filas), encendidas = Math.round(niveles[b] * cols), pico = Math.round(picos[b] * cols);
+        for (let c = 0; c < cols; c++) {
+          const prendida = c < encendidas || c === pico - 1;
+          ctx.fillStyle = !prendida ? "rgba(61,255,110,.08)" : c >= cols - 3 ? "#ff3b30" : c >= cols - 8 ? "#ffcf26" : "#3dff6e";
+          ctx.fillRect(c * cw + 1.5, (filas - 1 - f) * fh + 1.5, cw - 3, fh - 3);
         }
       }
-    } else if (modo === "vector") {
-      ctx.strokeStyle = "rgba(61,255,110,.35)"; ctx.lineWidth = 1;
-      ctx.strokeRect(W / 2 - H * .45, H * .05, H * .9, H * .9);
-      ctx.beginPath(); ctx.moveTo(W / 2, H * .05); ctx.lineTo(W / 2, H * .95); ctx.moveTo(W / 2 - H * .45, H / 2); ctx.lineTo(W / 2 + H * .45, H / 2); ctx.stroke();
-      ctx.fillStyle = acido;
-      for (let k = 0; k < izq.length; k++) {
-        const x = (izq[k] - der[k]) * .7071, y = (izq[k] + der[k]) * .7071;
-        ctx.fillRect(W / 2 + x * H * .4 - 1.5, H / 2 - y * H * .4 - 1.5, 3, 3);
-      }
-      const media = arr => arr.reduce((s, v) => s + Math.abs(v), 0) / arr.length;
-      ctx.fillStyle = "#3dff6e";
-      ctx.fillRect(6, H - media(izq) * H * 1.6, 8, media(izq) * H * 1.6);
-      ctx.fillRect(W - 14, H - media(der) * H * 1.6, 8, media(der) * H * 1.6);
-    } else if (modo === "sol") {  // gira a un cuarto del pulso y el centro late con el bombo
-      const cx = W / 2, cy = H / 2, r0 = H * (.13 + bombo * .07), rayos = 96, giro = pulso / 4 * Math.PI / 6;
-      ctx.strokeStyle = claro; ctx.lineWidth = Math.max(1.5, W / 500);
+    } else if (modo === "vector") {  // cada muestra es un vector desde el centro, repartidos en todas las direcciones
+      const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .46, n = izq.length, giro = pulso * Math.PI / 16;
+      ctx.strokeStyle = "rgba(61,255,110,.25)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R); ctx.stroke();
+      const punta = k => { const a = k / n * Math.PI * 2 + giro, r = Math.min(1, (Math.abs(izq[k]) + Math.abs(der[(k + n / 4) % n])) * ganancia * .6 + bombo * .15) * R; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; };
+      ctx.strokeStyle = acido; ctx.lineWidth = Math.max(1, W / 700);
       ctx.beginPath();
-      for (let k = 0; k < rayos; k++) {
-        const a = k / rayos * Math.PI * 2 + giro, largo = r0 + niveles[(k * 7) % BANDAS] * H * .34;
-        ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * largo, cy + Math.sin(a) * largo);
-      }
+      for (let k = 0; k < n; k++) { const [x, y] = punta(k); ctx.moveTo(cx, cy); ctx.lineTo(x, y); }
       ctx.stroke();
-      ctx.lineWidth = Math.max(3, H * .05); ctx.strokeStyle = fuerte;
-      ctx.beginPath(); ctx.arc(cx, cy, r0 * .8, 0, Math.PI * 2); ctx.stroke();
-    } else if (modo === "lineas") {
-      ctx.lineWidth = Math.max(1, W / 900);
-      for (let l = 0; l < 7; l++) {
+      ctx.strokeStyle = fuerte; ctx.lineWidth = Math.max(1.5, W / 500);
+      ctx.beginPath();
+      for (let k = 0; k <= n; k++) { const [x, y] = punta(k % n); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    } else if (modo === "sol") {  // tres soles: graves, medios y agudos, cada uno a su múltiplo del pulso
+      const R = Math.min(H / 2, W / 6) * .95;
+      [[0, 10, fuerte, 1], [10, 21, claro, 2], [21, BANDAS, acido, 4]].forEach(([desde, hasta, color, vel], s) => {
+        let nivel = 0;
+        for (let b = desde; b < hasta; b++) nivel += niveles[b];
+        nivel /= hasta - desde;
+        const cx = W * (s + .5) / 3, cy = H / 2, r0 = R * (.28 + nivel * .14 + (s ? 0 : bombo * .1)), rayos = 40 + s * 20;
+        const giro = pulso * vel * Math.PI / 24 * (s === 1 ? -1 : 1);
+        ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.5, W / 650);
         ctx.beginPath();
-        for (let b = 0; b < BANDAS; b++) {
-          const x = b / (BANDAS - 1) * W, y = H * .85 - niveles[b] * H * (.45 + l * .06) + Math.sin(b + l * 1.7) * H * .04 * l;
-          b ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        for (let k = 0; k < rayos; k++) {
+          const a = k / rayos * Math.PI * 2 + giro, largo = r0 + niveles[desde + k % (hasta - desde)] * R * .55;
+          ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * largo, cy + Math.sin(a) * largo);
         }
-        ctx.strokeStyle = l % 2 ? claro : fuerte; ctx.globalAlpha = .35 + l * .09; ctx.stroke();
+        ctx.stroke();
+        ctx.fillStyle = color; ctx.globalAlpha = .3 + nivel * .6;
+        ctx.beginPath(); ctx.arc(cx, cy, r0 * .8, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+    } else if (modo === "lineas") {  // siete sismógrafos independientes: cada uno su parte del espectro, su carril y su ritmo
+      const lineas = 7, carril = H / lineas;
+      ctx.lineWidth = Math.max(1.2, W / 800);
+      for (let l = 0; l < lineas; l++) {
+        const desde = Math.floor(l * BANDAS / lineas), hasta = Math.floor((l + 1) * BANDAS / lineas), base = carril * (lineas - l - .5), frec = .35 + l * .29;
+        ctx.beginPath();
+        rastro.forEach((fila, k) => {
+          let v = 0;
+          for (let b = desde; b < hasta; b++) v += fila[b];
+          v /= hasta - desde;
+          const x = W - (rastro.length - 1 - k) / (LARGO_RASTRO - 1) * W, y = base - v * carril * .9 * Math.sin((k + rastro.length) * frec + l * 2.1);
+          k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        });
+        ctx.strokeStyle = [fuerte, claro, acido][l % 3]; ctx.stroke();
       }
+    } else if (modo === "cascada") {  // espectrograma: el tiempo corre hacia la izquierda, los graves abajo
+      const cw = W / LARGO_RASTRO, bh = H / BANDAS;
+      rastro.forEach((fila, k) => {
+        const x = W - (rastro.length - k) * cw;
+        for (let b = 0; b < BANDAS; b++) {
+          const v = fila[b];
+          if (v < .06) continue;
+          ctx.globalAlpha = Math.min(1, v * 1.3);
+          ctx.fillStyle = v > .7 ? acido : v > .4 ? claro : fuerte;
+          ctx.fillRect(x, H - (b + 1) * bh, cw + .5, bh + .5);
+        }
+      });
       ctx.globalAlpha = 1;
+    } else if (modo === "radial") {  // el espectro en círculo y en espejo, girando con el pulso
+      const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .2, n = BANDAS * 2, giro = pulso * Math.PI / 32;
+      ctx.lineWidth = Math.max(2, Math.PI * R / n);
+      for (let k = 0; k < n; k++) {
+        const b = k < BANDAS ? k : n - 1 - k, a = k / n * Math.PI * 2 + giro, largo = R + niveles[b] * Math.min(W, H) * .28;
+        ctx.strokeStyle = k % 2 ? claro : fuerte;
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.lineTo(cx + Math.cos(a) * largo, cy + Math.sin(a) * largo); ctx.stroke();
+      }
+      ctx.strokeStyle = acido; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, R * (.86 + bombo * .12), 0, Math.PI * 2); ctx.stroke();
+    } else if (modo === "vu") {  // dos agujas analógicas, izquierda y derecha, con su luz de pico
+      const rms = arr => Math.sqrt(arr.reduce((t, v) => t + v * v, 0) / arr.length);
+      [izq, der].forEach((canal, c) => {
+        aguja[c] += (Math.min(1, rms(canal) * 2.2) - aguja[c]) * .3;
+        const cx = W * (c * 2 + 1) / 4, cy = H * .94, R = Math.min(W / 4.6, H * .82);
+        ctx.lineWidth = 1;
+        for (let m = 0; m <= 10; m++) {
+          const a = Math.PI * (1.15 + .7 * m / 10);
+          ctx.strokeStyle = m >= 8 ? "#ff3b30" : "rgba(255,255,255,.6)";
+          ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * R * .88, cy + Math.sin(a) * R * .88); ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.stroke();
+        }
+        const a = Math.PI * (1.15 + .7 * aguja[c]);
+        ctx.strokeStyle = acido; ctx.lineWidth = Math.max(2, W / 500);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * R * .95, cy + Math.sin(a) * R * .95); ctx.stroke();
+        ctx.fillStyle = aguja[c] > .8 ? "#ff3b30" : "rgba(255,59,48,.18)";
+        ctx.fillRect(cx + R * .62, cy - R * .3, 10, 10);
+        ctx.fillStyle = claro; ctx.font = Math.round(H * .1) + "px monospace";
+        ctx.fillText(c ? "R" : "L", cx - R * .7, cy - R * .2);
+      });
+    } else if (modo === "estrellas") {  // viaje entre estrellas: la velocidad sigue la energía y el bombo empuja
+      let energia = 0;
+      for (let b = 0; b < BANDAS; b++) energia += niveles[b];
+      const v = .004 + energia / BANDAS * .03 + bombo * .04;
+      for (const e of estrellas) {
+        e.z -= v;
+        if (e.z <= .03) Object.assign(e, { x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: 1 });
+        const lado = .8 + (1 - e.z) * 4.5;
+        ctx.fillStyle = niveles[e.b] > .6 ? acido : e.b < 10 ? fuerte : claro;
+        ctx.fillRect(W / 2 + e.x / e.z * W * .22, H / 2 + e.y / e.z * H * .45, lado, lado);
+      }
+    } else if (modo === "lissajous") {  // osciloscopio XY: izquierda contra derecha, con un cuarto de desfase
+      const cx = W / 2, cy = H / 2, R = Math.min(W, H) * .58, n = izq.length, q = n / 4;
+      ctx.strokeStyle = acido; ctx.lineWidth = Math.max(1.2, W / 700);
+      ctx.beginPath();
+      for (let k = 0; k <= n; k++) { const x = cx + izq[k % n] * ganancia * R, y = cy + der[(k + q) % n] * ganancia * R * .8; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
     } else {  // 3d: el espectro de los últimos segundos como un terreno de alambre que avanza hacia ti
       const fondo = colores.fondo;
       historia.forEach((fila, k) => {  // la cámara salta con el bombo
@@ -301,8 +415,8 @@ function iniciarEnVivo(vivo = {}) {
     b.addEventListener("click", () => {
       visual.poner(m);
       pedirLogro("visual");
-      contarHecho("visuales", m);
-      if (real) contarHecho("sinestesia", m);
+      contarHecho("visuales", m, MODOS_VISUAL.length);
+      if (real) contarHecho("sinestesia", m, MODOS_VISUAL.length);
       modos.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
       dibujarUna();
     });
@@ -398,9 +512,17 @@ function iniciarEnVivo(vivo = {}) {
     let datos;
     try { datos = JSON.parse(e.data); } catch { return; }
     const estado = datos.info?.playerState;
+    if (datos.event === "infoDelivery" || datos.event === "onReady") listo = true;
     if (datos.event === "infoDelivery" && estado !== undefined) {
       reproduciendo = estado === 1;
       if (estado === 2) { mandar("seekTo", [Math.floor(enElAire(temas, vivo.inicio).segundo), true]); mandar("playVideo"); }
+      // 14.1: terminó el video → el siguiente al tiro. El aviso del reproductor llega aunque la pestaña esté
+      // en segundo plano (los relojes ahí se frenan hasta un minuto); se mira 1,5 s adelante por si el
+      // video dura un poco menos que lo anotado.
+      if (estado === 0) {
+        const despues = Date.now() + 1500, { i, queda } = enElAire(temas, vivo.inicio, despues);
+        if (i !== sonando) poner(despues); else setTimeout(() => poner(Date.now() + 1500), queda * 1000);  // terminó antes de lo anotado
+      }
     }
     if (datos.event !== "onError") return;
     // 13.3: si quien tiene los derechos bloquea el tema fuera de YouTube, el reproductor avisa un error;
@@ -415,11 +537,15 @@ function iniciarEnVivo(vivo = {}) {
       externo("Oírlo en YouTube", "https://www.youtube.com/watch?v=" + temas[i].id + "&t=" + Math.floor(segundo) + "s", "boton boton-secundario")
     );
   });
-  const poner = () => {
-    const { i, segundo } = enElAire(temas, vivo.inicio);
+  // 14.1: con el reproductor ya andando, el tema siguiente se carga en el mismo (loadVideoById), como una
+  // lista de YouTube: así sigue sonando con la pestaña en segundo plano. Recargar el iframe ahí no arrancaba.
+  let listo = false;
+  const poner = (ahora = Date.now()) => {
+    const { i, segundo } = enElAire(temas, vivo.inicio, ahora);
     sonando = i;
     marco.hidden = false;
     bloqueado.hidden = true;
+    if (listo) { mandar("loadVideoById", [{ videoId: temas[i].id, startSeconds: Math.floor(segundo) }]); return; }
     reproduciendo = false;
     marco.src = "https://www.youtube-nocookie.com/embed/" + temas[i].id + "?autoplay=1&start=" + Math.floor(segundo) +
       "&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
@@ -436,11 +562,12 @@ function iniciarEnVivo(vivo = {}) {
       return;
     }
     marco = document.createElement("iframe");
+    listo = false;
     marco.title = "66.6 EN VIVO en YouTube";
     marco.allow = "autoplay; encrypted-media";
-    // 13.9: rectangular, 16:9 al mínimo de alto de YouTube (356 × 200), y sin mouse (decisión del colectivo,
-    // 24-12): no se puede tocar ni sale la info de YouTube al pasar encima; la ventanita se mueve por su barra
-    marco.width = 356;
+    // 14.1: del mínimo de YouTube (200 × 200), y sin mouse (decisión del colectivo, 24-12): no se puede tocar
+    // ni sale la info de YouTube al pasar encima; la ventanita se mueve por su barra
+    marco.width = 200;
     marco.height = 200;
     marco.tabIndex = -1;
     marco.addEventListener("load", () => marco?.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));

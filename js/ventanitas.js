@@ -238,6 +238,14 @@
     const [lista, clave] = mostradas % 2 ? [UTILES, "ventanitas-utiles"] : [CHISTES, "ventanitas"];
     const id = sacarDelMazo(clave, lista.map((_, i) => String(i)), "");
     const datos = await lista[Number(id)]();
+    // 14.1: título, texto y botones editables desde la planilla (pestaña «Textos», claves «chiste.N» y «util.N»).
+    // shortcut: la clave es el puesto en la lista; si se reordena la lista, hay que reordenar la planilla.
+    if (datos) {
+      const k = (lista === UTILES ? "util." : "chiste.") + id;
+      datos.titulo = texto(k + ".titulo", datos.titulo);
+      datos.texto = texto(k + ".texto", datos.texto);
+      datos.acciones = datos.acciones.map(([r, ...resto], i) => [texto(k + ".boton" + (i + 1), r), ...resto]);
+    }
     // Los útiles: hacerle caso (su primer botón con acción) es CONSEJO DE ABUELA
     if (datos && lista === UTILES) datos.acciones = datos.acciones.map(([r, f, c]) => [r, f && ((...a) => { pedirLogro("util"); return f(...a); }), c]);
     if (datos && ventanita(datos)) { mostradas++; contarHecho(clave === "ventanitas" ? "chistes" : "utiles", id, lista.length); }

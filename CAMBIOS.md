@@ -2,6 +2,19 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 14.1
+
+- **Archivo de tocatas:** el selector dice «Seleccionar vista:» con «Afiches» y «Lista». La lista ya no muestra aforo: cada sala tiene entre 20 y 100 personas al azar (cambia al recargar) con su barrita, el ping queda igual, y una fila delgada con el año separa cada año.
+- **Artistas:** además de buscar escribiendo, se filtra por género y por año en que llegó al archivo (el de su primera tocata, afiche o foto).
+- **Logros:** las ventanas se llaman logros_DF, DM, DD y DS (fácil, media, difícil y secreta); la de secretos no dice cuántos son ni muestra siluetas, solo los conseguidos. Las medallas que usaban imágenes de la carpeta vuelven a ser dibujos provisorios (las van a hacer a mano). La imagen de perfil va en un marco cuadrado, y sin nombre de partida ya no queda un hueco en la memory card.
+- **BM//OS:** cinco estilos nuevos (Blin-blin, Ola Sinte, Abisal, Cartón y Fotocopia) y ocho mouses nuevos (Bling, Neón, Marea, Kraft, Xerox, Jugador 1, Cachureo y Estuche). El texto de cada estilo se lee en todos (en Reactor quedaba verde sobre negro), la lista ya no elige la fila de arriba al hacer clic, y el dragón de Consola queda en un solo color.
+- **Rata nueva:** la rata low-poly que mandó Noctan, en rojo, más chica, con velocidades de muy lenta a muy rápida y un color distinto en cada pasada.
+- **Explosión:** los 17 cuadros del video de la carpeta con sus mismos tiempos (el tartamudeo del original, 2 s) y su sonido.
+- **66.6 EN VIVO:** el orden es barajado, igual para todxs (sale de la hora, sin servidor), y un tema no se repite antes de 10 temas (prueba en herramientas/test_radio_orden.mjs). Cuando termina un video, el siguiente se carga en el mismo reproductor, así sigue sonando con la pestaña en segundo plano. La ventanita del video es de 200 × 200, el mínimo de YouTube. Doce visualizadores: barras, onda (ahora viva entre golpe y golpe), LED en horizontal, vector en todas las direcciones, tres soles (graves, medios y agudos), líneas independientes como sismógrafos, 3D, cascada, radial, VU de agujas, estrellas y Lissajous.
+- **La cabina:** tu imagen de perfil sale cuadrada, como la del DJ.
+- **Planilla:** los diálogos del DJ (y el del hombre secreto) quedan en una sola pestaña «DJ», en bloques con filas libres para seguir escribiendo (se pasa al sitio con herramientas/importar_dj.py). Pestaña nueva «Textos» para las ventanitas, los estilos y mouses, el escritorio secreto, la tragamonedas y la lista del archivo; la pestaña «Logros» ya no es solo una copia: las dos se pasan al sitio con herramientas/importar_textos.py. Fuera la columna Aforo de Tocatas.
+- **Revisión** (graphify y ponytail-review): sin errores en las páginas ni en las 69 fichas; quedó anotado que, si se cambia en el código un texto que también está en la planilla, hay que cambiarlo allá.
+
 ### Versión 13.9
 
 Una sola versión grande: los recursos de la carpeta del colectivo en más lugares (también los logos de marcas y los memes, por decisión del colectivo), juguetes nuevos, logros rehechos y el celular rehecho.

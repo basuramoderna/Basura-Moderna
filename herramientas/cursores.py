@@ -627,6 +627,85 @@ def hexa(c):
     return (int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16), 255)
 
 
+# ======================================================================
+# 7. Juegos de la 14.1: uno por cada estilo nuevo (Blin-blin, Ola Sinte, Abisal, Cartón y Fotocopia)
+#    y tres temáticos (juego retro, cachureo y estuche de dibujo)
+# ======================================================================
+def lapiz():
+    """Lápiz de palo amarillo apuntando en diagonal: mina, madera, cuerpo, virola y goma."""
+    partes = [
+        ("mina", "k", poligono([(0, -0.5), (1.4, 3.2), (-1.4, 3.2)])),
+        ("madera", "m", poligono([(0, -0.5), (3, 7), (-3, 7)])),
+        ("cuerpo", "y", caja(-3, 3, 7, 19.5)),
+        ("virola", "s", caja(-3.2, 3.2, 19.5, 22)),
+        ("goma", "p", caja(-3, 3, 22, 25.5, 1.4)),
+    ]
+    return armar(partes, 45, pliegues=[("cuerpo", lambda u, v: abs(u) < .35)])
+
+
+def spray():
+    """Lata de spray con su boquilla y una nube de puntos."""
+    puntos = [(-6.5, -10), (-8.5, -7.5), (-5, -12.5), (-9, -11), (-7, -13.8)]
+    partes = [(f"punto{i}", "p", circulo(x, y, .9)) for i, (x, y) in enumerate(puntos)] + [
+        ("boquilla", "k", caja(-1.2, 1.2, -10, -7.5)),
+        ("tapa", "p", caja(-3.4, 3.4, -7.5, -4.2, 1.2)),
+        ("etiqueta", "y", caja(-4.2, 4.2, -1, 4)),
+        ("cuerpo", "s", caja(-4.2, 4.2, -4.2, 10, 1.2)),
+    ]
+    return armar(partes, 0)
+
+
+def goma():
+    """Goma de borrar de dos colores, ladeada."""
+    return armar([("azul", "b", caja(-7, -0.5, -3.2, 3.2, .8)), ("blanca", "o", caja(-0.5, 7, -3.2, 3.2, .8))], 25)
+
+
+def mando():
+    """Control de consola: cruceta a la izquierda y dos botones a la derecha."""
+    partes = [
+        ("cruz1", "X", caja(-7, -3, -.6, .6)), ("cruz2", "X", caja(-5.6, -4.4, -2, 2)),
+        ("b1", "r", circulo(4.2, -.9, 1.15)), ("b2", "r", circulo(6.6, .9, 1.15)),
+        ("cuerpo", "o", lambda u, v: capsula((-6, 0), (6, 0), 4.4)(u, v) or capsula((-6.5, 1), (-8, 5.5), 2.6)(u, v) or capsula((6.5, 1), (8, 5.5), 2.6)(u, v)),
+    ]
+    return armar(partes, 0, {frozenset(("cruz1", "cruz2"))})
+
+
+def cartucho():
+    """Cartucho de consola, con su etiqueta y las ranuras de abajo."""
+    partes = [
+        ("etiqueta", "l", caja(-5, 5, -4.5, 3.5, .5)),
+        ("ranuras", "d", lambda u, v: -5.5 < u < 5.5 and 6.5 < v < 8.5 and abs(u % 2 - 1) < .45),
+        ("cuerpo", "o", lambda u, v: caja(-7, 7, -8, 9, 1)(u, v) and not (u > 4.5 and v < -5.5)),
+    ]
+    return armar(partes, 0)
+
+
+def bolsa():
+    """Bolsa de basura negra amarrada arriba, con un brillo."""
+    partes = [
+        ("brillo", "h", lambda u, v: ((u + 3.2) / 1.3) ** 2 + ((v - 1) / 3.6) ** 2 <= 1),
+        ("nudo", "b", poligono([(-1.6, -4.6), (1.6, -4.6), (3.8, -9), (0, -7.2), (-3.8, -9)])),
+        ("cuerpo", "b", lambda u, v: (u / 7.6) ** 2 + ((v - 2.2) / 7.2) ** 2 <= 1),
+    ]
+    return armar(partes, 0, {frozenset(("nudo", "cuerpo"))})
+
+
+def lata():
+    """Lata aplastada con su franja de color."""
+    partes = [
+        ("boca", "k", lambda u, v: (u / 3.6) ** 2 + ((v + 7.3) / 1) ** 2 <= 1),
+        ("tapa", "w", lambda u, v: (u / 5) ** 2 + ((v + 7.3) / 1.7) ** 2 <= 1),
+        ("franja", "r", lambda u, v: -5 <= u <= 5 and -2 + u * .25 <= v <= 2.5 + u * .25),
+        ("cuerpo", "s", lambda u, v: -5 <= u <= 5 and -7.3 <= v <= 8 - abs(u) * .2),
+    ]
+    return armar(partes, -12)
+
+
+def pixel_flecha():
+    """La flecha de los juegos de antes, sin agrandar: pixeles gordos y borde negro."""
+    return contornear(mascara(13, 20, poligono([(0, 0), (0, 17), (4, 13.5), (7, 19.5), (9.5, 18.5), (6.6, 12.5), (12, 12.5)])))
+
+
 JUEGOS = {
     "basura": {
         "nombre": "Rolinga",
@@ -685,6 +764,82 @@ JUEGOS = {
                     "g": ("#d8f3ff", 150)},
         "luz": "#ffffff", "sombra": "#b98fc9", "proyectada": 110,
         "relleno_por_fila": lambda t: "#ffd0e3" if t < .34 else "#f0cbec" if t < .55 else "#cfd8fb" if t < .72 else "#aee2ff",
+    },
+    # ---- 14.1 ----
+    "bling": {
+        "nombre": "Bling",
+        "dibujos": {"flecha": plata_flecha(), "mano": destello(), "texto": ibeam(), "espera": disco(),
+                    "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
+                    "mira": mira("o", "w", 4), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},
+        "colores": {"X": "#2b1700", "o": "#ffd54f", "d": "#b86e00", "w": "#fffbe6", "e": "#fff3c4", "f": "#ffc83d",
+                    "g": ("#fff0b3", 110), "h": "#ff9f1a", "t": ("#ffffff", 60)},
+        "luz": "#fffbe6", "sombra": "#8a5200", "proyectada": 110,
+        "relleno_por_fila": lambda t: "#fff3c4" if t < .2 else "#ffd54f" if t < .46 else "#e08a00" if t < .58 else "#ffc83d",
+    },
+    "neon": {
+        "nombre": "Neón",
+        "dibujos": {"flecha": rosita_flecha(), "mano": sol_rayado(), "texto": ibeam(), "espera": destello(),
+                    "prohibido": prohibido("p"), "lupa-mas": lupa("+", "b", "g", "p"), "lupa-menos": lupa("-", "b", "g", "p"),
+                    "mira": mira("p", "b", 4), "mapa": alfiler("p", "b"), "arrastrar": cruz_mover("b")},
+        "colores": {"X": "#12002b", "o": "#ff4fd8", "p": "#ff4fd8", "l": "#b14cff", "b": "#35f2ff", "w": "#ffffff",
+                    "d": "#6b1fd1", "g": ("#35f2ff", 120)},
+        "luz": "#ffd1f5", "sombra": "#6b1fd1", "proyectada": 0,
+        "relleno_por_fila": lambda t: "#ff4fd8" if t < .34 else "#d34cf5" if t < .55 else "#9b5cff" if t < .72 else "#35f2ff",
+    },
+    "marea": {
+        "nombre": "Marea",
+        "dibujos": {"flecha": flecha_base(), "mano": disco(), "texto": ibeam(), "espera": destello(),
+                    "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
+                    "mira": mira("o", "w", 4), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},
+        "colores": {"X": "#021c2b", "o": "#3ee6d6", "d": "#0b7f86", "w": "#c9fff7", "e": "#6ff5e6", "f": "#19d3c5",
+                    "g": ("#c9fff7", 110), "h": "#12aeb0", "t": ("#c9fff7", 70)},
+        "luz": "#c9fff7", "sombra": "#075a6b", "proyectada": 110,
+        "relleno_por_fila": lambda t: "#c9fff7" if t < .2 else "#6ff5e6" if t < .45 else "#19d3c5" if t < .7 else "#0b7f86",
+    },
+    "kraft": {
+        "nombre": "Kraft",
+        "dibujos": {"flecha": flecha_base(), "mano": MANO_ROCK, "texto": ibeam(), "espera": agrandar(reloj_arena()),
+                    "prohibido": prohibido(), "lupa-mas": lupa("+"), "lupa-menos": lupa("-"), "mira": mira(),
+                    "mapa": alfiler("r", "o"), "arrastrar": cruz_mover()},
+        "colores": {"X": "#1a0f05", "o": "#cf9f61", "r": "#e8c48f", "w": "#f1dfc0", "s": "#8a5a2b", "k": "#a8733b",
+                    "g": ("#f1dfc0", 90)},
+        "luz": "#f1dfc0", "sombra": "#8a5a2b", "proyectada": 110,
+    },
+    "xerox": {
+        "nombre": "Xerox",
+        "dibujos": {"flecha": halo(flecha_base()), "mano": halo(agrandar(CALAVERA)), "texto": halo(ibeam()), "espera": halo(agrandar(reloj_arena())),
+                    "prohibido": halo(prohibido("o")), "lupa-mas": halo(lupa("+", "o", "g", "o")), "lupa-menos": halo(lupa("-", "o", "g", "o")),
+                    "mira": halo(mira("o", "o", 3)), "mapa": halo(alfiler("o", "W")), "arrastrar": halo(cruz_mover())},
+        "colores": {"X": "#0b0b0b", "W": "#f2f0e8", "o": "#f2f0e8", "r": "#0b0b0b", "s": "#0b0b0b", "k": "#8c8a84",
+                    "b": "#f2f0e8", "c": "#8c8a84", "i": "#0b0b0b", "h": "#0b0b0b", "g": ("#cfcdc4", 120)},
+        "luz": "#ffffff", "sombra": "#8c8a84", "proyectada": 0,
+    },
+    "jugador": {
+        "nombre": "Jugador 1",
+        "dibujos": {"flecha": pixel_flecha(), "mano": mando(), "texto": bloque_texto(), "espera": cartucho(),
+                    "prohibido": prohibido("r"), "lupa-mas": lupa("+", "o", "g", "r"), "lupa-menos": lupa("-", "o", "g", "r"),
+                    "mira": mira("r", "r", 4), "mapa": alfiler("r", "o"), "arrastrar": cruz_mover()},
+        "colores": {"X": "#000000", "o": "#c8c4bc", "r": "#d8231b", "l": "#2f6bff", "d": "#5c5a55", "a": "#c8c4bc",
+                    "n": ("#000000", 150), "b": "#a9a59c", "c": "#8c887f", "e": "#6f6c64", "g": ("#9fe8ff", 100)},
+        "luz": "#ffffff", "sombra": "#7d7a73", "proyectada": 110,
+    },
+    "cachureo": {
+        "nombre": "Cachureo",
+        "dibujos": {"flecha": flecha_base(), "mano": halo(bolsa()), "texto": ibeam(), "espera": lata(),
+                    "prohibido": prohibido("r"), "lupa-mas": lupa("+", "o", "g", "b"), "lupa-menos": lupa("-", "o", "g", "b"),
+                    "mira": mira("r", "o"), "mapa": alfiler("r", "o"), "arrastrar": cruz_mover()},
+        "colores": {"X": "#0b0b0b", "W": "#d9d6cf", "o": "#7c8a3a", "b": "#26282b", "h": "#5d636b", "k": "#0b0b0b", "w": "#d9d6cf",
+                    "r": "#d8231b", "s": "#b8b5ad", "g": ("#d9d6cf", 90)},
+        "luz": "#b6c46a", "sombra": "#4a5520", "proyectada": 110,
+    },
+    "estuche": {
+        "nombre": "Estuche",
+        "dibujos": {"flecha": lapiz(), "mano": spray(), "texto": ibeam(), "espera": goma(),
+                    "prohibido": prohibido("p"), "lupa-mas": lupa("+", "o", "g", "y"), "lupa-menos": lupa("-", "o", "g", "y"),
+                    "mira": mira("p", "o"), "mapa": alfiler("p", "o"), "arrastrar": cruz_mover()},
+        "colores": {"X": "#1b1716", "o": "#f4f1e8", "k": "#3a3a3a", "m": "#f0c98e", "y": "#ffcf26", "s": "#b8b5ad",
+                    "p": "#ff7aa8", "b": "#3a7bd5", "w": "#ffffff", "g": ("#fff3c2", 90)},
+        "luz": "#ffffff", "sombra": "#bdb7a8", "proyectada": 110,
     },
 }
 

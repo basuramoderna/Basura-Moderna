@@ -280,8 +280,8 @@
     left: -130px;
     bottom: 10px;
     z-index: var(--capa-ratita);
-    width: 120px;
-    height: 30px;
+    width: 84px;  /* 14.1: más chica */
+    height: 24px;
     padding: 0;
     border: 0;
     background: none;
@@ -292,9 +292,9 @@
     width: 100%;
     height: 100%;
   }
-  /* La rata low-poly mira a la izquierda: se da vuelta para correr hacia la derecha (con su trote) */
+  /* 14.1: la rata low-poly mira a la derecha; cada pasada con su propio tono (lo sortea logros.js) */
   .ratita img {
-    scale: -1 1;
+    filter: var(--tinte, none);
   }
   .ratita.corriendo {
     animation: ratita-cruza var(--carrera, 5.5s) linear forwards;
@@ -307,7 +307,7 @@
     animation-direction: reverse;
   }
   .ratita.corriendo :is(svg, img) {
-    animation: ratita-trote .18s steps(2) infinite;
+    animation: ratita-trote clamp(.1s, calc(var(--carrera, 5.4s) / 30), .5s) steps(2) infinite;  /* trota a su velocidad */
   }
   .ratita.aplastada {
     animation: none;
@@ -320,22 +320,43 @@
     transition: transform .08s;
   }
   .ratita.asomada {
-    left: -70px;
+    left: -50px;
   }
-  /* 13.9: la explosión (assets/drive/terceros): 13 cuadros de 78 × 106 al doble, sin suavizar */
+  /* La explosión (assets/drive/terceros), al doble y sin suavizar */
+  /* 14.1: los 17 cuadros del video de la carpeta, con los tiempos del original (el «tartamudeo»: cada cuadro
+     dura 1 a 4 cuadros de video a 29,97 por segundo, y el último se queda) y el mismo largo, 2 s */
   .explosion {
     position: fixed;
     z-index: var(--capa-medalla, 90);
-    width: 156px;
-    height: 212px;
-    margin: -150px 0 0 -78px;
-    background: url("../../assets/drive/terceros/explosion-tira.webp") 0 0 / 2028px 212px no-repeat;
+    width: 158px;
+    height: 238px;
+    margin: -170px 0 0 -79px;
+    background: url("../../assets/drive/terceros/explosion-tira.webp") 0 0 / 1700% 100% no-repeat;
     image-rendering: pixelated;
     pointer-events: none;
-    animation: explosion .65s steps(13) forwards;
+    opacity: 0;
+    animation: explosion 2.002s step-end forwards;
   }
   @keyframes explosion {
-    to { background-position: -2028px 0; }
+    0% { opacity: 0; }
+    6.67% { background-position-x: 0.0000%; opacity: 1; }
+    10.00% { background-position-x: 6.2500%; opacity: 1; }
+    15.00% { background-position-x: 12.5000%; opacity: 1; }
+    20.00% { background-position-x: 18.7500%; opacity: 1; }
+    25.00% { background-position-x: 25.0000%; opacity: 1; }
+    31.67% { background-position-x: 31.2500%; opacity: 1; }
+    35.00% { background-position-x: 37.5000%; opacity: 1; }
+    40.00% { background-position-x: 43.7500%; opacity: 1; }
+    41.67% { background-position-x: 50.0000%; opacity: 1; }
+    45.00% { background-position-x: 56.2500%; opacity: 1; }
+    48.33% { background-position-x: 62.5000%; opacity: 1; }
+    55.00% { background-position-x: 68.7500%; opacity: 1; }
+    58.33% { background-position-x: 75.0000%; opacity: 1; }
+    63.33% { background-position-x: 81.2500%; opacity: 1; }
+    68.33% { background-position-x: 87.5000%; opacity: 1; }
+    73.33% { background-position-x: 93.7500%; opacity: 1; }
+    78.33% { background-position-x: 100.0000%; opacity: 1; }
+    100% { background-position-x: 100%; opacity: 1; }
   }
   @media (max-width: 760px) {
     .ratita {

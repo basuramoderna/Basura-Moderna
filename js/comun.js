@@ -694,13 +694,14 @@ const sonido = (() => {
   // 13.6, capa webcore: los sonidos del kit «meow mix» (assets/sonidos, ~30 KB en total, hechos
   // por nosotros). Se bajan con el primer toque o tecla, así el corte entre páginas ya los tiene listos.
   const ARCHIVOS = ["tartamudeo", "cinta_frena", "conexion", "blip", "error"];  // la estática del kit se sacó en 13.7: molestaba
+  const RUTAS = { explosion: "assets/drive/terceros/explosion.mp3" };  // 14.1: el de terceros vive aparte
   const buffers = {};
   let bajando = false;
   function bajar() {
     if (bajando) return;
     const c = ctx(); if (!c) return;
     bajando = true;
-    ARCHIVOS.forEach(n => fetch(new URL("assets/sonidos/" + n + ".mp3", document.baseURI))
+    [...ARCHIVOS, ...Object.keys(RUTAS)].forEach(n => fetch(new URL(RUTAS[n] || "assets/sonidos/" + n + ".mp3", document.baseURI))
       .then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)).then(a => { buffers[n] = a; }).catch(() => {}));
   }
   // largo: corta el sonido antes, con una caída corta (así el corte entre páginas no lo deja a medias)
@@ -977,6 +978,11 @@ function barajar(lista) {
 // se salga de la pantalla. Sirve para las fijas (la del video de la radio) y para las que van en
 // coordenadas de la página (las ventanitas). Devuelve mover(x, y), con la esquina en la pantalla.
 // Avisos para la memory card (js/logros.js): un logro directo, o algo hecho que se cuenta (13.9)
+// 14.1: textos editables desde la planilla (pestañas «Textos» y «Logros», ver herramientas/importar_textos.py).
+// Si la planilla no trae una clave, queda el texto escrito en el código. {nombre} se cambia por datos.nombre.
+// Ojo: la planilla manda. Si cambias aquí un texto que también está en la planilla, cámbialo allá y vuelve a
+// correr el importador, o seguirá saliendo el de la planilla.
+const texto = (clave, porDefecto, datos = {}) => (window.BM_TEXTOS?.textos?.[clave] || porDefecto).replace(/\{(\w+)\}/g, (todo, k) => datos[k] ?? todo);
 const pedirLogro = id => document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id } }));
 const contarHecho = (que, valor, total) => document.dispatchEvent(new CustomEvent("bm:hecho", { detail: { que, valor, total } }));
 
@@ -984,13 +990,14 @@ const contarHecho = (que, valor, total) => document.dispatchEvent(new CustomEven
 // pixel art) como efecto al hacer clic en algunas cosas: la ratita, formatear la memory card, el premio…
 // Es un adorno: no tapa clics y no sale con «Movimiento: no».
 function explotar(x, y) {
+  window.sonidoEfecto?.("explosion", { volumen: .5 });  // 14.1: su sonido, del mismo video
   if (movimientoReducido.matches) return;
   const boom = nodo("span", "explosion");
   boom.setAttribute("aria-hidden", "true");
   Object.assign(boom.style, { left: x + "px", top: y + "px" });
   document.body.append(boom);
   boom.addEventListener("animationend", () => boom.remove(), { once: true });
-  setTimeout(() => boom.remove(), 1500);
+  setTimeout(() => boom.remove(), 2200);
 }
 
 function arrastrable(caja, barra, alSoltar) {

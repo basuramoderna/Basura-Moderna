@@ -100,6 +100,10 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: 10px;
+    /* 14.1: toma el espacio que queda en la fila; antes el «[[Inserta tu nombre aquí]]» largo la mandaba
+       abajo y dejaba un hueco al lado del contador */
+    flex: 1 1 0;
+    min-width: 0;
     margin-left: auto;
     align-self: flex-end;
   }
@@ -189,15 +193,6 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 12px 6px;
   }
-  .logro-vacio {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    border: 2px dashed #3d2a4d;
-    border-radius: 50%;
-    color: #6d4a8a;
-    font: 22px/1 var(--letra-pixel);
-  }
   .logros-flecha {
     align-self: center;
     width: 34px;
@@ -241,21 +236,13 @@
     padding: 0;
     list-style: none;
   }
-  /* Medallas con imagen de la carpeta del colectivo (13.9); bloqueadas, la silueta negra */
-  .logro-medalla .medalla-foto {
-    border-radius: 18%;
-  }
-  .logro-medalla .medalla-foto.bloqueada {
-    filter: brightness(0) var(--aro);
-    opacity: .9;
-  }
   /* Imagen de perfil de la partida, como las cuentas de Windows XP */
   .perfil-partida {
     width: 64px;
     height: 64px;
     padding: 0;
     border: 3px solid #fff;
-    border-radius: 8px;
+    border-radius: 0;  /* 14.1: marco cuadrado, sin esquinas suavizadas */
     background: #2a6ad9;
     box-shadow: 0 0 0 2px #0b3a8f, 3px 3px 0 #000;
     overflow: hidden;
@@ -295,7 +282,7 @@
     height: 64px;
     padding: 0;
     border: 3px solid #fff;
-    border-radius: 6px;
+    border-radius: 0;
     overflow: hidden;
     background: #fff;
     cursor: var(--cursor-mano);

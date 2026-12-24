@@ -1134,14 +1134,14 @@
   }
   /* Ventanita flotante del video (13.7): arrastrable, del tamaño mínimo de YouTube, sin controles */
   /* Arriba a la derecha, bajo el menú: abajo tapaba el visualizador y «Lo que sonó» justo al sintonizar */
-  /* 13.9: rectangular (16:9, 356 × 200), con marco de reproductor de los 2000 inspirado en el Windows Media
-     Player de la carpeta del colectivo: barra azul de vidrio, cuerpo negro y una franja «Listo» abajo */
+  /* 13.9: marco de reproductor de los 2000 inspirado en el Windows Media Player de la carpeta del colectivo:
+     barra azul de vidrio, cuerpo negro y una franja «Listo» abajo. 14.1: del mínimo que deja YouTube, 200 × 200 */
   .senal-flotante {
     position: fixed;
     right: 16px;
     top: 60px;  /* bajo la barra de sistema; ancha como es, más abajo tapaba el menú */
     z-index: var(--capa-volver-arriba, 60);
-    width: 364px;
+    width: 208px;
     padding: 0 2px;
     border: 1px solid #000;
     border-radius: 9px 9px 4px 4px;
@@ -1174,7 +1174,7 @@
   }
   .senal-flotante iframe {
     display: block;
-    width: 356px;
+    width: 200px;
     height: 200px;
     border: 1px solid #000;
     pointer-events: none;  /* solo video: sin mouse sobre YouTube (13.9) */
@@ -1183,7 +1183,7 @@
     display: grid;
     align-content: center;
     gap: 8px;
-    width: 356px;
+    width: 200px;
     height: 200px;
     padding: 12px;
     background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, .05) 3px 4px), #1b1b1b;

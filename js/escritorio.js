@@ -62,7 +62,7 @@
       }],
       ["papelera", "Papelera de reciclaje", D + "win-documentos.webp", c => {
         pedirLogro("secreto14");
-        c.append(nodo("p", "escritorio-nota", tocatas.length + " elementos. Todo lo que se bota vuelve: aquí está el archivo completo."));
+        c.append(nodo("p", "escritorio-nota", tocatas.length + " elementos. " + texto("escritorio.papelera", "Todo lo que se bota vuelve: aquí está el archivo completo.")));
         const lista = nodo("ul", "escritorio-papelera");
         [...tocatas].sort((a, b) => b.fecha.localeCompare(a.fecha)).forEach(t => {
           const li = nodo("li");
@@ -79,7 +79,7 @@
         vaciar.addEventListener("click", () => {
           const r = vaciar.getBoundingClientRect();
           explotar(r.left + r.width / 2, r.top);
-          aviso.textContent = "No se puede vaciar: la basura es eterna.";
+          aviso.textContent = texto("escritorio.vaciar", "No se puede vaciar: la basura es eterna.");
         });
         c.append(lista, vaciar, aviso);
       }],
@@ -94,7 +94,7 @@
           enlaceA("Laucha", "https://www.instagram.com/laucha.editorial/", T + "logo-instagram.webp"), enlaceA("Warén FM", "https://www.instagram.com/66.6warenfm/", T + "logo-instagram.webp"));
       }],
       ["messenger", "Messenger", T + "escritorio-msn.webp", c => {
-        c.append(nodo("p", "escritorio-nota", "Contactos conectados (3):"));
+        c.append(nodo("p", "escritorio-nota", texto("escritorio.contactos", "Contactos conectados (3):")));
         const lista = nodo("ul", "escritorio-contactos");
         for (const [nick, url] of [["basuramoderna.cl", "https://www.instagram.com/basuramoderna.cl/"], ["laucha.editorial", "https://www.instagram.com/laucha.editorial/"], ["66.6warenfm", "https://www.instagram.com/66.6warenfm/"]]) {
           const li = nodo("li");
@@ -109,8 +109,8 @@
       }],
       ["leeme", "leeme.txt", D + "inicio-documentos.webp", c => {
         c.classList.add("escritorio-bloc");
-        c.append(nodo("p", "", "Encontraste el escritorio."), nodo("p", "", "Aquí guardamos lo que botamos: está todo en la papelera."),
-          nodo("p", "", "Autogestión desde 2022. Región de Valparaíso. No al centralismo."), nodo("p", "", "— el colectivo"));
+        const leeme = texto("escritorio.leeme", "Encontraste el escritorio.\nAquí guardamos lo que botamos: está todo en la papelera.\nAutogestión desde 2022. Región de Valparaíso. No al centralismo.\n— el colectivo");
+        c.append(...leeme.split("\n").filter(Boolean).map(l => nodo("p", "", l)));
       }]
     ];
     PROGRAMAS.forEach(([clave, titulo, icono, armar]) => {
@@ -148,7 +148,7 @@
     opcion("Suspender", D + "inicio-suspender.webp", () => cerrarTodo());
     opcion("Apagar el sistema…", D + "inicio-apagar.webp", () => {
       pantalla.classList.add("apagando");
-      pantalla.replaceChildren(nodo("p", "escritorio-apagado", "Ahora puede apagar el equipo con seguridad."));
+      pantalla.replaceChildren(nodo("p", "escritorio-apagado", texto("escritorio.apagar", "Ahora puede apagar el equipo con seguridad.")));
       setTimeout(cerrarTodo, 1800);
     });
     menu.append(opciones);

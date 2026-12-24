@@ -80,7 +80,16 @@
     ["plata", "Polnareff", "Carruaje plateado"],
     ["plaga", "Plaga", "La rata es un cursor"],
     ["tinta", "Amador", "A buen entendedor, pocas palabras"],
-    ["rosita", "Rosita", "Todo va a estar bien"]
+    ["rosita", "Rosita", "Todo va a estar bien"],
+    // 14.1: uno por cada estilo nuevo y tres temáticos
+    ["bling", "Bling", "Pura joya"],
+    ["neon", "Neón", "Outrun"],
+    ["marea", "Marea", "Glu glu"],
+    ["kraft", "Kraft", "Frágil, este lado arriba"],
+    ["xerox", "Xerox", "Copia de la copia"],
+    ["jugador", "Jugador 1", "Insert coin"],
+    ["cachureo", "Cachureo", "Lo que otros botan"],
+    ["estuche", "Estuche", "Sácale punta"]
   ];
   // Estilos (11.1): cada uno cambia el color y la forma de las ventanas. Noctan (el de la casa) es el de
   // «Experiencia» pasado a rojo; Calico reemplaza a Experiencia.
@@ -90,8 +99,19 @@
     ["mate", "Consola", "Se ve mejor después de borrar system32"],
     ["w2k", "Ventanas", "De tiempos mejores"],
     ["calico", "Calico", "Para gatos y hadas por igual"],
-    ["acido", "Reactor", "Hermanito que me diste ando fluorescente"]
+    ["acido", "Reactor", "Hermanito que me diste ando fluorescente"],
+    // 14.1: los colores que faltaban
+    ["oro", "Blin-blin", "Todo lo que brilla es basura"],
+    ["sinte", "Ola Sinte", "1986 nunca terminó"],
+    ["abisal", "Abisal", "Donde no llega la luz"],
+    ["carton", "Cartón", "Hecho a mano con lo que había"],
+    ["fotocopia", "Fotocopia", "Sacada en la librería de la esquina"]
   ];
+  // 14.1: nombres y frases editables desde la planilla (pestaña «Textos»: estilo.X.nombre, mouse.X.frase…)
+  for (const [lista, grupo] of [[PALETAS, "estilo"], [CURSORES, "mouse"]]) for (const fila of lista) {
+    fila[1] = texto(grupo + "." + fila[0] + ".nombre", fila[1]);
+    fila[2] = texto(grupo + "." + fila[0] + ".frase", fila[2]);
+  }
   function leerTema() {
     let tema;
     try { tema = { paleta: "basura", cursor: "basura", ...JSON.parse(localStorage.getItem("bm-tema") || "{}") }; } catch { tema = { paleta: "basura", cursor: "basura" }; }
@@ -164,7 +184,7 @@
           radio.addEventListener("change", () => {
             const tema = leerTema(); tema[clave] = valor; aplicarTema(tema); pintar();
             if (valor !== "basura") pedirLogro(clave === "paleta" ? "estilo" : "mouse");
-            contarHecho(clave === "paleta" ? "estilos" : "mouses", valor);
+            contarHecho(clave === "paleta" ? "estilos" : "mouses", valor, opciones.length);
           });
           fila.append(radio, nodo("span", "", nombre));
           campo.append(fila);

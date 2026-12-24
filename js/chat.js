@@ -1,11 +1,13 @@
 // Sala de chat (13.9): el archivo de tocatas también se puede ver como la tabla «ChatRooms» del video meow mix.
-// Columnas: la tocata, el lugar, el «ping» (días hasta la fecha, o desde que pasó) y el aforo, que es
-// aproximado: el que diga la tocata («aforo» en data/tocatas.json) o, si no dice, unas 100 personas.
+// Columnas: la tocata, el lugar, el «ping» (días hasta la fecha, o desde que pasó) y las personas en la sala:
+// un número al azar entre 20 y 100 que cambia en cada visita (14.1: es ambiente, no un dato). Una fila
+// delgada con el año separa las tocatas de cada año.
 // «Conectar ▶▶▶» abre la sala de esa tocata: una ventanita de chat de solo lectura, armada con los datos de
 // su ficha (quién organiza, dónde, el afiche, las bandas que entran a la sala). No hay mensajes
 // inventados de nadie: las bandas solo «entran a la sala».
 (() => {
-  const AFORO = 100;  // aproximado, por defecto (decisión del colectivo, 24-12-2026)
+  const enSala = new Map();  // id → personas, sorteadas una vez por visita
+  const personas = id => enSala.get(id) ?? enSala.set(id, 20 + Math.floor(Math.random() * 81)).get(id);
   const caja = document.getElementById("sala-chat");
   const muro = document.getElementById("muro-archivo");
   if (!caja || !muro) return;
@@ -26,14 +28,21 @@
   const dias = fecha => Math.round((Date.UTC(...fecha.split("-").map((n, i) => +n - (i === 1))) - Date.UTC(...hoyEnChile().split("-").map((n, i) => +n - (i === 1)))) / 86400000);
   function pintar() {
     const tabla = nodo("table", "chatrooms");
-    tabla.createCaption().textContent = "ChatRooms · " + seleccion.length + (seleccion.length === 1 ? " sala" : " salas");
+    tabla.createCaption().textContent = texto("chat.titulo", "ChatRooms") + " · " + seleccion.length + (seleccion.length === 1 ? " sala" : " salas");
     const cabeza = tabla.createTHead().insertRow();
-    for (const t of ["Sala", "Lugar", "Ping", "Aforo", ""]) cabeza.append(Object.assign(nodo("th", "", t), { scope: "col" }));
+    for (const t of ["Sala", "Lugar", "Ping", "En sala", ""]) cabeza.append(Object.assign(nodo("th", "", t), { scope: "col" }));
     const cuerpo = tabla.createTBody();
+    let anio = "";
     for (const t of seleccion) {
+      if (t.fecha.slice(0, 4) !== anio) {
+        anio = t.fecha.slice(0, 4);
+        const separador = Object.assign(nodo("th", "", anio), { colSpan: 5, scope: "colgroup" });
+        cuerpo.insertRow().append(separador);
+        separador.parentElement.className = "chatrooms-anio";
+      }
       const fila = cuerpo.insertRow();
       const d = dias(t.fecha);
-      const aforo = Number(t.aforo) || AFORO;
+      const gente = personas(t.id);
       const codigo = codigoFicha("tocatas", t.id);
       const nombre = fila.insertCell();
       nombre.append(enlace(t.titulo, fichaURL(t.id), "chatrooms-nombre"), nodo("small", "", (codigo ? codigo + " · " : "") + fechaCL(t.fecha, { day: "numeric", month: "short", year: "numeric" })));
@@ -45,19 +54,19 @@
       const celda = fila.insertCell();
       const barra = nodo("span", "chatrooms-aforo");
       barra.setAttribute("aria-hidden", "true");
-      const llenos = Math.min(4, Math.max(1, Math.ceil(aforo / 75)));
+      const llenos = Math.ceil(gente / 25);  // 20–100 → 1 a 4 rayas
       for (let i = 0; i < 4; i++) barra.append(nodo("i", i < llenos ? "lleno" : ""));
-      celda.append(barra, nodo("span", "", (t.aforo ? "" : "aprox. ") + aforo + " personas"));
-      const conectar = Object.assign(nodo("button", "boton-sistema chatrooms-conectar", "conectar ▶▶▶"), { type: "button" });
+      celda.append(barra, nodo("span", "", gente + " personas"));
+      const conectar = Object.assign(nodo("button", "boton-sistema chatrooms-conectar", texto("chat.conectar", "conectar ▶▶▶")), { type: "button" });
       conectar.setAttribute("aria-label", "Conectar a la sala de chat de " + t.titulo);
-      conectar.addEventListener("click", () => abrirSala(t, aforo));
+      conectar.addEventListener("click", () => abrirSala(t, gente));
       fila.insertCell().append(conectar);
     }
     caja.replaceChildren(tabla);
   }
 
   // La sala de una tocata: ventanita oscura de chat, de solo lectura, que se arrastra (js/comun.js)
-  function abrirSala(t, aforo) {
+  function abrirSala(t, gente) {
     document.querySelector(".sala")?.remove();
     contarHecho("chats", t.id, total);
     const sala = nodo("section", "sala");
@@ -67,7 +76,7 @@
     const cerrar = Object.assign(nodo("button", "ventanita-cerrar", "✕"), { type: "button" });
     cerrar.setAttribute("aria-label", "Salir de la sala");
     const canal = "#" + normalizar(t.titulo).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    barra.append(nodo("span", "", canal + " · aforo " + (t.aforo ? "" : "aprox. ") + aforo), cerrar);
+    barra.append(nodo("span", "", canal + " · " + gente + " personas"), cerrar);
     const mensajes = nodo("ol", "sala-mensajes");
     const hora = t.hora || "20:00";
     const casa = (t.organiza || []).map(o => o?.nombre).filter(Boolean)[0] || "Basura Moderna";

@@ -46,14 +46,6 @@
     background: #1b1a19;
     font: .9rem/1.5 var(--mono);
   }
-  .filtros-cartel {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  @media (max-width: 520px) {
-    .filtros-cartel {
-      grid-template-columns: 1fr;
-    }
-  }
   /* Texto que hay que leer: nunca bajo 13 px */
   .filtros label {
     font: 700 var(--cuerpo-mini)/1.45 var(--mono);
