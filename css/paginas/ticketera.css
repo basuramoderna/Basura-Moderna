@@ -483,3 +483,25 @@
     .pasos-ticketera { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   }
 }
+
+/* 13.8: los pasos son talones de entrada: borde troquelado a la derecha y número grande */
+@layer sitio {
+  .pasos-ticketera li {
+    position: relative;
+    padding: 12px 26px 14px 16px;
+    -webkit-mask: radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) 0 0 / 100% 18px;
+    mask: radial-gradient(circle at 100% 50%, transparent 7px, #000 7.5px) 0 0 / 100% 18px;
+  }
+  .pasos-ticketera li::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    right: 18px;
+    border-right: 2px dashed rgba(0, 0, 0, .45);
+  }
+  .pasos-ticketera li::before {
+    font-size: 2.4rem;
+    -webkit-text-stroke: 1px #000;
+  }
+}

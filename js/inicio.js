@@ -14,6 +14,21 @@ function agendaDe(tocatas) {
   ]);
 }
 
+// 13.8: cuenta regresiva en pantallita LCD para la próxima fecha (días entre hoy en Chile y la fecha)
+function diasHasta(fecha, hoy) {
+  const utc = f => Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10));
+  return Math.round((utc(fecha) - utc(hoy)) / 86400000);
+}
+function cuentaRegresiva(fecha, hoy) {
+  const n = diasHasta(fecha, hoy);
+  const [antes, numero, unidad] = n === 0 ? ["ES", "HOY", ""] : [n === 1 ? "FALTA" : "FALTAN", String(n).padStart(2, "0"), n === 1 ? "DÍA" : "DÍAS"];
+  const lcd = nodo("p", "cuenta-lcd");
+  const cifra = nodo("b", "cuenta-lcd-numero", numero);
+  cifra.dataset.fantasma = "8".repeat(numero.length);  // los segmentos apagados de la pantallita (no se leen)
+  lcd.append(nodo("span", "cuenta-lcd-titulo", antes + " "), cifra, nodo("span", "cuenta-lcd-unidad", " " + unidad));
+  return lcd;
+}
+
 function mostrarCartelera(datos) {
   const lista = document.getElementById("lista-cartelera");
   if (!lista) return;
@@ -78,6 +93,7 @@ function mostrarCartelera(datos) {
         espera.setAttribute("aria-disabled", "true");
         acciones.append(espera);
       }
+      if (fila.classList.contains("ticket-destacado")) acciones.prepend(cuentaRegresiva(evento.fecha, hoy));
       acciones.append(botonCalendario(evento, "accion-peq boton-calendario"));
       fila.append(acciones);
     }

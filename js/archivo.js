@@ -148,8 +148,8 @@ function creditoAfiche(evento, buscarArtista) {
   return pie;
 }
 
-// Un carrusel con las fotos de la tocata (12.8: de vuelta a una sola fila). Sin fotos, cuadros
-// negros de «registro no encontrado», que no se amplían.
+// Un carrusel con las fotos de la tocata (12.8: de vuelta a una sola fila). Sin fotos, una tira de
+// negativos sin revelar, que no se amplían.
 function registroFotografico(evento) {
   const propias = (evento.fotos || []).filter(f => f && f.src);
   const marco = nodo("div", "carrusel-fotos");
@@ -161,10 +161,13 @@ function registroFotografico(evento) {
       grupo.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar fotografía " + (i + 1), pie, foto.mini));
     });
   } else {
+    // 13.8: una tira de negativos sin revelar (cuadros 1A–6A), en vez de seis imágenes iguales
     marco.classList.add("sin-registro");
+    grupo.append(nodo("span", "solo-lector", "Todavía no hay registro fotográfico de esta tocata."));
     for (let i = 0; i < 6; i++) {
       const vacio = nodo("span", "ampliar registro-vacio");
-      vacio.append(imagen("assets/fotos/registro-no-encontrado.webp", i ? "" : "Registro no encontrado"));
+      vacio.setAttribute("aria-hidden", "true");
+      vacio.append(nodo("span", "negativo-numero", (i + 1) + "A"), nodo("span", "negativo-texto", "SIN REVELAR"));
       grupo.append(vacio);
     }
   }

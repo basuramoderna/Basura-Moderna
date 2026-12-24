@@ -1153,3 +1153,48 @@
     }
   }
 }
+
+/* 13.8: sin fotos, una tira de negativos sin revelar: perforaciones arriba y abajo, número de cuadro y la
+   luz roja de cuarto oscuro. Adorno: el aviso real está en texto para lectores de pantalla. */
+@layer sitio {
+  .registro-tocata .sin-registro .grupo-fotos {
+    gap: 0;
+    padding: 14px 0;
+    background:
+      radial-gradient(circle, transparent 3px, #1b120c 3.5px) 0 0 / 18px 14px repeat-x,
+      radial-gradient(circle, transparent 3px, #1b120c 3.5px) 0 100% / 18px 14px repeat-x,
+      #1b120c;
+  }
+  .registro-tocata .sin-registro .grupo-fotos .registro-vacio {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(150px, 17vw, 240px);
+    aspect-ratio: 3 / 2;
+    margin: 0 4px;
+    background: radial-gradient(120% 90% at 50% 50%, rgba(255, 60, 40, .22), transparent 70%), #2a1a10;
+    border: 2px solid #3d2716;
+    cursor: default;
+  }
+  .registro-vacio .negativo-numero,
+  .registro-vacio .negativo-texto {
+    padding: 0;
+    background: none;
+  }
+  .registro-vacio .negativo-numero {
+    position: absolute;
+    left: 6px;
+    right: auto;
+    bottom: 4px;
+    color: #ff9a2e;
+    font: 11px/1 var(--letra-pixel);
+  }
+  .registro-vacio .negativo-texto {
+    position: static;
+    color: #ff6b3d;
+    font: 900 1.1rem/1 var(--display);
+    letter-spacing: .08em;
+    rotate: -8deg;
+    opacity: .75;
+  }
+}

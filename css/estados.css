@@ -15,7 +15,7 @@
     transition: none;
     scroll-behavior: auto;
   }
-  html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .barrido-senal) {
+  html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .barrido-senal, .sticker-paleta) {
     display: none;
   }
   html.quieto :is(.afiche-card, .contacto-enlace, .localidades a, .boton.rojo, .botones-88 a, .boton-88):is(:hover, :focus-visible) {

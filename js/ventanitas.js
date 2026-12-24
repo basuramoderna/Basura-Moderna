@@ -11,6 +11,7 @@
   const capa = document.body;
   const azar = n => Math.floor(Math.random() * n);
   const abiertas = [];
+  const D = "assets/drive/";
 
   // Un hueco donde no tape nada: se prueban posiciones al azar y en cada una se miran 20 puntos; los 20
   // tienen que caer en el fondo de la página (el cuerpo, una sección, el banner, las cintas de los títulos):
@@ -34,7 +35,9 @@
   // La ventanita: barra de título con ✕, un ícono, el texto y sus botones. «acciones» = [[texto, al hacer
   // clic (devuelve true para dejarla abierta)]]. Va en coordenadas de la página: si se hace scroll, se
   // queda sobre el hueco que encontró, sin pasar a tapar otra cosa.
-  function ventanita({ titulo, texto, icono = "info", acciones = [["OK"]], sonido = "error", donde = null, clase = "" }) {
+  // «imagen» = [ruta, texto alternativo, ancho, alto]: con su tamaño escrito, el hueco se mide bien antes
+  // de que la imagen cargue. Las imágenes vienen de la carpeta de recursos del colectivo (assets/drive).
+  function ventanita({ titulo, texto, icono = "info", imagen = null, acciones = [["OK"]], sonido = "error", donde = null, clase = "" }) {
     const caja = nodo("div", "ventanita " + clase);
     caja.setAttribute("role", "dialog");
     caja.setAttribute("aria-label", titulo);
@@ -48,13 +51,25 @@
     ico.setAttribute("aria-hidden", "true");
     const dice = nodo("p", "ventanita-texto");
     dice.textContent = texto;
-    cuerpo.append(ico, dice);
+    const contenido = nodo("div", "ventanita-contenido");
+    contenido.append(dice);
+    const foto = document.createElement("img");
+    foto.className = "ventanita-imagen";
+    foto.decoding = "async";
+    // Cambia (o pone) la imagen; las acciones también la usan
+    const ponerImagen = ([ruta, alt, ancho, alto]) => {
+      Object.assign(foto, { src: ruta, alt, width: ancho, height: alto });
+      if (!foto.isConnected) contenido.append(foto);
+    };
+    if (imagen) ponerImagen(imagen);
+    cuerpo.append(ico, contenido);
     const botones = nodo("div", "ventanita-botones");
     const quitar = () => { caja.remove(); abiertas.splice(abiertas.indexOf(caja), 1); };
-    acciones.forEach(([rotulo, alHacer]) => {
-      const b = nodo("button", "ventanita-boton", rotulo);
+    // Cada acción: [rótulo, al hacer clic, clase del botón (opcional)]
+    acciones.forEach(([rotulo, alHacer, claseBoton = ""]) => {
+      const b = nodo("button", "ventanita-boton " + claseBoton, rotulo);
       b.type = "button";
-      b.addEventListener("click", () => { if (!(alHacer && alHacer({ caja, dice, botones, quitar }))) quitar(); });
+      b.addEventListener("click", () => { if (!(alHacer && alHacer({ caja, dice, botones, quitar, ponerImagen }))) quitar(); });
       botones.append(b);
     });
     cerrar.addEventListener("click", quitar);
@@ -85,7 +100,7 @@
     () => ({ titulo: "Memory card", icono: "info", sonido: "blip", texto: "Tu memory card está casi llena de buenos recuerdos.", acciones: [["Liberar espacio", ({ dice }) => { dice.textContent = "No se puede. Son buenos recuerdos."; return true; }], ["OK"]] }),
     () => ({ titulo: "Alerta de centralismo", icono: "alerta", texto: "Esta página se hace en la V Región. Santiago no es Chile.", acciones: [["Entendido, compadre"]] }),
     () => ({ titulo: "Contador de visitas", icono: "info", sonido: "blip", texto: "¡Felicidades! Eres lx visitante número… no sabemos: este sitio no cuenta visitas.", acciones: [["Reclamar premio", ({ dice }) => { dice.textContent = "El premio es la autogestión."; return true; }]] }),
-    () => ({ titulo: "Error 666", icono: "error", texto: "Demasiada buena onda detectada en este equipo.", acciones: [["Reintentar"], ["Bajar la onda"]] }),
+    () => ({ titulo: "Error 666", icono: "dientes", texto: "Demasiada buena onda detectada en este equipo.", acciones: [["Reintentar"], ["Bajar la onda"]] }),
     () => ({ titulo: "Complemento requerido", icono: "pregunta", sonido: "conexion", texto: "Para ver esta página necesitas el plugin Flash Basura 6.0.", acciones: [["Instalar", ({ dice }) => { dice.textContent = "Flash murió en 2020. Descanse en paz."; return true; }], ["Cancelar"]] }),
     () => ({ titulo: "Recordatorio", icono: "info", sonido: "blip", texto: "Toma agüita.", acciones: [["Ya tomé"], ["Voy"]] }),
     () => ({ titulo: "Ventana", icono: "info", texto: "Esta ventana no hace nada.", acciones: [["OK"], ["OK pero con mayúscula"]] }),
@@ -93,6 +108,46 @@
     () => ({ titulo: "Archivo encontrado", icono: "carpeta", texto: "tocata_perdida_2023.avi (0 KB)", acciones: [["Abrir", ({ dice }) => { dice.textContent = "Está vacío. Como la billetera después de la tocata."; return true; }], ["Dejarlo ahí"]] }),
     () => ({ titulo: "Cuestionario", icono: "pregunta", texto: "¿Hiciste la cama hoy?", acciones: [["No"], ["Tampoco"]] }),
     () => ({ titulo: "Antivirus", icono: "alerta", texto: "Se encontraron 3 amenazas: el centralismo, el fascismo y la entrada a $15.000.", acciones: [["Eliminar todo"]] }),
+    // Con imágenes de la carpeta del colectivo
+    () => ({ titulo: "WARNING", icono: "error", texto: "fissh", imagen: [D + "pez.webp", "Un pez verde azulado.", 180, 85],
+      acciones: [["ok"], ["ok"], ["dont", ({ dice }) => { dice.textContent = "demasiado tarde. el pez ya está en tu computador."; return true; }]] }),
+    () => {
+      // Cinco caritas al azar de las 13 del recorte; cualquiera es la correcta
+      const caras = barajar([...Array(13).keys()]).slice(0, 5);
+      return { titulo: "Elige un avatar", icono: "avatar", texto: "Haz clic en el avatar que te represente:",
+        acciones: caras.map(n => ["Carita " + (n + 1), ({ dice, botones }) => {
+          dice.textContent = "Elegiste la carita número " + (n + 1) + ". Te representa perfectamente.";
+          botones.replaceChildren(boton("OK"));
+          return true;
+        }, "boton-avatar avatar-" + n]) };
+    },
+    () => ({ titulo: "Test de visión", icono: "pregunta", texto: "¿Cuántos dedos ves?", imagen: [D + "mano-2.webp", "Una mano con un dedo arriba y un 2 en la palma.", 87, 120],
+      acciones: ["1", "2"].map(n => [n, ({ dice, botones, ponerImagen }) => {
+        dice.textContent = "Correcto. Las dos respuestas son correctas.";
+        ponerImagen([D + "mano-1.webp", "Una mano con un dedo arriba y un 1 en la palma.", 87, 120]);
+        botones.replaceChildren(boton("Pasar a la siguiente pregunta"));
+        return true;
+      }]) }),
+    () => ({ titulo: "hipnosis.exe", icono: "espiral", texto: "Mira fijo la carita. Vas a sentir unas ganas incontrolables de ir a la próxima tocata.", acciones: [["Despertar"], ["Seguir mirando"]] }),
+    () => ({ titulo: "Messenger", icono: "avatar", sonido: "conexion", texto: "Noctan_666 acaba de iniciar sesión.",
+      acciones: [["Enviar zumbido", ({ caja, dice }) => {
+        dice.textContent = "Zumbido enviado. Noctan_666 aparece como «ausente».";
+        if (!movimientoReducido.matches) { caja.classList.remove("zumbido"); void caja.offsetWidth; caja.classList.add("zumbido"); }
+        window.sonidoEfecto?.("tartamudeo", { volumen: .25, largo: .4 });
+        return true;
+      }], ["Cerrar"]] }),
+    () => ({ titulo: "caritas.exe", icono: "sonrisa", texto: "Se escaparon las caritas del Messenger. Estamos trabajando para atraparlas.",
+      imagen: [D + "caritas.webp", "Caritas amarillas flotando.", 100, 100], acciones: [["Ayudar"], ["Dejarlas libres"]] }),
+    () => ({ titulo: "Pregunta", icono: "gato", texto: "¿Te aburriste de la página?",
+      // La respuesta sale en otra ventanita, con su propio hueco: crecer aquí podría tapar algo
+      acciones: [["Sí", () => { setTimeout(() => ventanita({ titulo: "Pregunta", icono: "gato", texto: "no digas eso", acciones: [["Perdón"]],
+        imagen: [D + "gato-llorar.webp", "Un gatito a punto de llorar, con el texto «No digas eso, me vas a hacer llorar».", 160, 142] })); }], ["No"]] }),
+    () => ({ titulo: "Fondo de escritorio", icono: "pregunta", texto: "¿Quieres usar esta imagen como fondo de escritorio?",
+      imagen: [D + "gatos-espacio.webp", "Dos gatos abrazados flotando en el espacio.", 150, 137],
+      acciones: [["Sí", ({ dice }) => { dice.textContent = "No podemos cambiar tu fondo. Pero imagínalo."; return true; }], ["Obvio"]] }),
+    () => ({ titulo: "Señal desconocida", icono: "info", sonido: "conexion", texto: "Se recibió una transmisión desde el 66.6. Origen: desconocido.",
+      imagen: [D + "cabeza-alien.webp", "Una cabeza verde de alien con una pantalla azul en la frente.", 70, 80],
+      acciones: [["Sintonizar", () => { location.href = "radio#en-vivo"; }], ["Ignorar"]] }),
     // «neofetch» del colectivo: la ficha del sistema, con datos reales del archivo
     async () => {
       const { tocatas = [], artistas = [], sitio = {} } = await window.datosListos;

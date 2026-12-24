@@ -146,6 +146,52 @@
     height: 48px;
     margin-left: auto;
   }
+  /* 13.8: el globo «weird wide web» de la carpeta del colectivo, al lado de la rata */
+  .pie-globo {
+    width: 56px;
+    height: 56px;
+    margin-left: auto;
+    mix-blend-mode: screen;
+  }
+  .pie-globo + .pie-gif {
+    margin-left: 0;
+  }
+  /* 13.8: stickers animados de la carpeta de recursos del colectivo (assets/drive). Dos por banner, en los
+     huecos de arriba y abajo al medio, y algunos en los costados de las pantallas anchas. Cada estilo
+     tiene los suyos (solo se descargan los del estilo puesto). Adorno: no se tocan. */
+  .sticker-paleta {
+    position: absolute;
+    width: clamp(64px, 8vw, 120px);
+    aspect-ratio: 1;
+    background: center / contain no-repeat;
+    pointer-events: none;
+  }
+  .capa-estrellas .sticker-paleta.a { left: 44%; top: 12%; }
+  .capa-estrellas .sticker-paleta.b { left: 30%; bottom: 5%; }
+  .estrellas-costados .sticker-paleta { width: min(96px, (100vw - var(--ancho)) / 2 - 24px); }
+  .estrellas-costados .izq { left: 10px; }
+  .estrellas-costados .der { right: 10px; }
+  @media (max-width: 1559px) {
+    .estrellas-costados .sticker-paleta { display: none; }
+  }
+  @media (max-width: 760px) {
+    .sticker-paleta { display: none; }
+  }
+  :root:not([data-paleta]) .sticker-paleta.a { background-image: url("../../assets/drive/estrella-colores.webp"); }
+  :root:not([data-paleta]) .sticker-paleta.b { background-image: url("../../assets/drive/estrella-rayos.webp"); }
+  :root[data-paleta="aero"] .sticker-paleta.a { background-image: url("../../assets/drive/burbujas.webp"); }
+  :root[data-paleta="aero"] .sticker-paleta.b { background-image: url("../../assets/drive/holograma.webp"); }
+  :root[data-paleta="mate"] .sticker-paleta.a { background-image: url("../../assets/drive/dragon.webp"); }
+  :root[data-paleta="mate"] .sticker-paleta.b { background-image: url("../../assets/drive/dragon-ese.webp"); }
+  :root[data-paleta="w2k"] .sticker-paleta.a { background-image: url("../../assets/drive/globo-web.webp"); }
+  :root[data-paleta="w2k"] .sticker-paleta.b { background-image: url("../../assets/drive/estrella-rayos.webp"); }
+  :root[data-paleta="calico"] .sticker-paleta.a { background-image: url("../../assets/drive/gato-brillo.webp"); }
+  :root[data-paleta="calico"] .sticker-paleta.b { background-image: url("../../assets/drive/estrella-colores.webp"); }
+  :root[data-paleta="acido"] .sticker-paleta.a { background-image: url("../../assets/drive/dragon-ese.webp"); }
+  :root[data-paleta="acido"] .sticker-paleta.b { background-image: url("../../assets/drive/holograma.webp"); }
+  /* los que traen fondo negro se funden con el banner */
+  :root[data-paleta="mate"] .sticker-paleta.a,
+  :root[data-paleta="w2k"] .sticker-paleta.a { mix-blend-mode: screen; }
   @media (max-width: 760px) {
     .caja-frases {
       height: 32px;
@@ -162,7 +208,8 @@
       animation: none;
     }
     .gif-estrella,
-    .pie-gif {
+    .pie-gif,
+    .sticker-paleta {
       display: none;
     }
   }
