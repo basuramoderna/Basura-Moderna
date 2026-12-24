@@ -19,7 +19,7 @@
     // «¡PUEDES GANAR!» con cada letra de otro color, como en el video
     const titulo = nodo("p", "tragamonedas-titulo");
     titulo.setAttribute("aria-hidden", "true");
-    [..."¡PUEDES GANAR!"].forEach((letra, i) => titulo.append(nodo("span", "letra-" + (i % 6), letra)));
+    [...texto("tragamonedas.titulo", "¡PUEDES GANAR!")].forEach((letra, i) => titulo.append(nodo("span", "letra-" + (i % 6), letra)));
     const ventana = nodo("div", "tragamonedas-rodillos");
     ventana.setAttribute("aria-hidden", "true");
     const rodillos = [0, 1, 2].map(() => {
@@ -29,9 +29,9 @@
       ventana.append(r);
       return cinta;
     });
-    const estado = nodo("p", "tragamonedas-estado", "Probabilidad de ir: 0,0000034 %");
+    const estado = nodo("p", "tragamonedas-estado", texto("tragamonedas.probabilidad", "Probabilidad de ir: 0,0000034 %"));
     estado.setAttribute("role", "status");
-    const palanca = Object.assign(nodo("button", "tragamonedas-palanca", "TIRAR LA PALANCA"), { type: "button" });
+    const palanca = Object.assign(nodo("button", "tragamonedas-palanca", texto("tragamonedas.palanca", "TIRAR LA PALANCA")), { type: "button" });
     const cuerpo = nodo("div", "tragamonedas-cuerpo");
     cuerpo.append(titulo, ventana, estado, palanca);
     caja.append(barra, cuerpo);
@@ -77,11 +77,11 @@
         caja.classList.remove("tirando");
         if (jackpot) {
           caja.classList.add("jackpot");
-          estado.textContent = "¡¡JACKPOT!! 777. Igual te vas a «" + destino.titulo + "».";
+          estado.textContent = texto("tragamonedas.jackpot", "¡¡JACKPOT!! 777. Igual te vas a «{tocata}».", { tocata: destino.titulo });
           pedirLogro("jackpot");
           explotar(innerWidth / 2, innerHeight / 2);
           window.pantallaPuntaje?.({ titulo: "TRAGAMONEDAS", filas: [["Ratas en línea", 3], ["Entradas ganadas", 0]], rango: "S", frase: "¡JACKPOT!" });
-        } else estado.textContent = "¡GANASTE! Te vas a «" + destino.titulo + "».";
+        } else estado.textContent = texto("tragamonedas.gano", "¡GANASTE! Te vas a «{tocata}».", { tocata: destino.titulo });
         window.sonidoEfecto?.("conexion", { volumen: .3, largo: .4 });
         setTimeout(() => { quitar(); zappingA(fichaURL(destino.id), canal); }, jackpot ? 2600 : 1300);
       }, quieto ? 300 : (1.1 + 2 * .45) * 1000 + 150);

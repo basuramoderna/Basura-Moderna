@@ -518,7 +518,7 @@
   }
   .tema-pantalla[data-p="basura"] .tema-mascota { background-image: url("../../assets/drive/estrella-colores.webp"); }
   .tema-pantalla[data-p="aero"] .tema-mascota { background-image: url("../../assets/drive/burbujas.webp"); }
-  .tema-pantalla[data-p="mate"] .tema-mascota { background-image: url("../../assets/drive/dragon.webp"); mix-blend-mode: screen; width: 130px; }
+  .tema-pantalla[data-p="mate"] .tema-mascota { background-image: url("../../assets/drive/dragon.webp"); mix-blend-mode: screen; width: 130px; filter: grayscale(1) brightness(1.15); }  /* Consola es monocroma */
   .tema-pantalla[data-p="w2k"] .tema-mascota { background-image: url("../../assets/drive/globo-web.webp"); mix-blend-mode: screen; }
   .tema-pantalla[data-p="calico"] .tema-mascota { background-image: url("../../assets/drive/gato-brillo.webp"); }
   .tema-pantalla[data-p="acido"] .tema-mascota { background-image: url("../../assets/drive/dragon-ese.webp"); }
@@ -568,7 +568,9 @@
   }
   .tema-lista legend {
     margin-bottom: 4px;
-    padding: 0;
+    padding: 0 4px;
+    background: #fff;  /* 14.1: legible en todos los estilos, como el detalle */
+    color: #000;
   }
   .tema-fila {
     display: block;
@@ -589,6 +591,7 @@
   .tema-fila input {
     position: absolute;
     opacity: 0;
+    pointer-events: none;  /* 14.1: el radio invisible tapaba la fila de abajo y el clic elegía la anterior */
   }
   .tema-fila:has(input:checked) {
     background: #0a246a;
@@ -597,8 +600,12 @@
   .tema-fila:has(input:focus-visible) span {
     outline: 1px dotted currentColor;
   }
+  /* 14.1: con su propio fondo, para que se lea en todos los estilos (en Reactor quedaba verde sobre negro) */
   .tema-detalle {
     margin: 0;
+    padding: 4px 6px;
+    background: #fff;
+    color: #000;
     font-style: italic;
   }
   /* Los diez punteros del esquema, con su nombre, como en «Propiedades del mouse» */
@@ -1071,4 +1078,199 @@
   :root.quieto[data-paleta="mate"] .ventana-barra span::after {
     animation: none;
   }
+
+  /* ==========================================================================
+     14.1: cinco estilos nuevos, con los colores que faltaban: Blin-blin (oro), Ola Sinte (morado
+     synthwave), Abisal (turquesa de fondo marino), Cartón (café kraft, hecho a mano) y Fotocopia (blanco
+     y negro de librería). Cada uno define sus rojos y le da su forma a las ventanas y los botones.
+     ========================================================================== */
+  :root[data-paleta="oro"] {
+    --rojo: #ffb300; --rojo-profundo: #c77700; --rojo-sombra: #4a2a00; --rojo-luz: #fff3c4;
+    --rojo-brillo: #ffd54f; --rojo-claro: #ffc83d; --rojo-medio: #f29d00; --rojo-oscuro: #8a5200;
+    --fondo-paleta: radial-gradient(circle, rgba(255, 213, 79, .5) 0 1px, transparent 1.6px) 0 0 / 23px 23px,
+      radial-gradient(circle, rgba(255, 243, 196, .35) 0 1px, transparent 1.4px) 11px 13px / 37px 37px;
+  }
+  :root[data-paleta="sinte"] {
+    --rojo: #b14cff; --rojo-profundo: #6b1fd1; --rojo-sombra: #1d0638; --rojo-luz: #f2d9ff;
+    --rojo-brillo: #e08cff; --rojo-claro: #c779ff; --rojo-medio: #9333ea; --rojo-oscuro: #4c1294;
+    --fondo-paleta: linear-gradient(rgba(255, 79, 216, .14) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgba(53, 242, 255, .1) 1px, transparent 1px) 0 0 / 48px 48px;
+  }
+  :root[data-paleta="abisal"] {
+    --rojo: #19d3c5; --rojo-profundo: #0b7f86; --rojo-sombra: #021c2b; --rojo-luz: #c9fff7;
+    --rojo-brillo: #6ff5e6; --rojo-claro: #3ee6d6; --rojo-medio: #12aeb0; --rojo-oscuro: #075a6b;
+    --fondo-paleta: radial-gradient(circle at 30% 30%, rgba(111, 245, 230, .18) 0 3px, transparent 4px) 0 0 / 71px 83px,
+      radial-gradient(circle at 70% 60%, rgba(111, 245, 230, .1) 0 6px, transparent 7px) 0 0 / 131px 149px;
+  }
+  :root[data-paleta="carton"] {
+    --rojo: #c08a4a; --rojo-profundo: #8a5a2b; --rojo-sombra: #2e1c0c; --rojo-luz: #f1dfc0;
+    --rojo-brillo: #d9b07a; --rojo-claro: #cf9f61; --rojo-medio: #a8733b; --rojo-oscuro: #6b4320;
+    --fondo-paleta: repeating-linear-gradient(90deg, rgba(192, 138, 74, .07) 0 6px, rgba(0, 0, 0, .12) 6px 9px);
+  }
+  :root[data-paleta="fotocopia"] {
+    --rojo: #e8e6df; --rojo-profundo: #4d4c48; --rojo-sombra: #000; --rojo-luz: #ffffff;
+    --rojo-brillo: #f4f2ea; --rojo-claro: #cfcdc4; --rojo-medio: #8c8a84; --rojo-oscuro: #2b2a28;
+    --fondo-paleta: radial-gradient(rgba(242, 240, 232, .1) .6px, transparent 1px) 0 0 / 5px 5px,
+      radial-gradient(rgba(242, 240, 232, .06) 1px, transparent 1.4px) 2px 3px / 13px 11px;
+  }
+  /* Con un acento claro, la franja de boletos cambia sus letras para leerse */
+  :root:is([data-paleta="oro"], [data-paleta="abisal"], [data-paleta="fotocopia"]) .franja-boletos span:nth-child(odd) {
+    color: var(--rojo-sombra);
+  }
+
+  /* Blin-blin: oro pulido con destellos, pastillas redondeadas */
+  :root[data-paleta="oro"] .ventana {
+    box-shadow: inset 0 0 0 2px #fff3c4, inset 0 0 0 4px #c77700, 0 0 22px rgba(255, 179, 0, .35), 6px 6px 0 #4a2a00;
+  }
+  :root[data-paleta="oro"] .ventana-barra {
+    background: radial-gradient(circle, #fff 0 1px, transparent 1.5px) 0 0 / 17px 11px,
+      linear-gradient(#fff3c4, #ffd54f 30%, #f29d00 58%, #b86e00);
+    color: #2b1700;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
+  }
+  :root[data-paleta="oro"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+    border: 1px solid #8a5200;
+    border-radius: 14px;
+    background: linear-gradient(#fff3c4, #ffc83d 45%, #e08a00);
+    color: #2b1700;
+    text-shadow: none;
+  }
+  :root[data-paleta="oro"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: #2b1700;
+    color: #ffd54f;
+  }
+
+  /* Ola Sinte: neón magenta y cian sobre morado, con la grilla del horizonte */
+  :root[data-paleta="sinte"] .ventana {
+    box-shadow: inset 0 0 0 2px #ff4fd8, inset 0 0 0 4px #12002b, inset 0 0 0 5px #35f2ff, 0 0 24px rgba(177, 76, 255, .5), 6px 6px 0 #000;
+  }
+  :root[data-paleta="sinte"] .ventana-barra {
+    background: linear-gradient(90deg, #ff4fd8, #b14cff 50%, #35f2ff);
+    color: #fff;
+    text-shadow: 0 0 6px #ff4fd8;
+    font-style: italic;
+    letter-spacing: .06em;
+  }
+  :root[data-paleta="sinte"] .ventana-cuerpo {
+    background: linear-gradient(transparent 60%, rgba(255, 79, 216, .12)), linear-gradient(rgba(53, 242, 255, .06) 1px, transparent 1px) 0 0 / 100% 22px, #12002b;
+  }
+  :root[data-paleta="sinte"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+    border: 2px solid #ff4fd8;
+    border-radius: 0;
+    background: #12002b;
+    color: #35f2ff;
+    text-shadow: 0 0 6px rgba(53, 242, 255, .8);
+  }
+  :root[data-paleta="sinte"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible),
+  :root[data-paleta="sinte"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: #ff4fd8;
+    color: #12002b;
+    text-shadow: none;
+  }
+
+  /* Abisal: turquesa que brilla en lo oscuro, ventanas redondeadas como burbujas */
+  :root[data-paleta="abisal"] .ventana {
+    border-radius: 14px;
+    box-shadow: inset 0 0 0 2px #3ee6d6, 0 0 26px rgba(25, 211, 197, .35), 6px 6px 0 #021c2b;
+  }
+  :root[data-paleta="abisal"] .ventana-barra {
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(#6ff5e6, #12aeb0 45%, #075a6b);
+    color: #021c2b;
+    text-shadow: 0 1px 0 rgba(201, 255, 247, .5);
+  }
+  :root[data-paleta="abisal"] .ventana-cuerpo {
+    background: radial-gradient(ellipse at 20% 0%, rgba(111, 245, 230, .12), transparent 60%), #03141f;
+  }
+  :root[data-paleta="abisal"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+    border: 1px solid #3ee6d6;
+    border-radius: 18px;
+    background: #03141f;
+    color: #6ff5e6;
+  }
+  :root[data-paleta="abisal"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: #19d3c5;
+    color: #021c2b;
+  }
+
+  /* Cartón: café kraft, esquinas rectas, letras de esténcil y cinta de embalaje */
+  :root[data-paleta="carton"] .ventana {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 2px #1a0f05, 5px 5px 0 #2e1c0c;
+  }
+  :root[data-paleta="carton"] .ventana-barra {
+    border-radius: 0;
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .06) 0 3px, transparent 3px 7px), #c08a4a;
+    color: #1a0f05;
+    text-shadow: none;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+  }
+  :root[data-paleta="carton"] .ventana-cuerpo {
+    background: repeating-linear-gradient(0deg, rgba(192, 138, 74, .05) 0 2px, transparent 2px 5px), #1d140b;
+  }
+  :root[data-paleta="carton"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+    border: 2px solid #1a0f05;
+    border-radius: 0;
+    background: #d9b07a;
+    color: #1a0f05;
+    text-shadow: none;
+    box-shadow: 3px 3px 0 #1a0f05;
+  }
+  :root[data-paleta="carton"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: #1a0f05;
+    color: #d9b07a;
+  }
+
+  /* Fotocopia: blanco y negro duro, borde grueso, sin brillos */
+  :root[data-paleta="fotocopia"] .ventana {
+    border-radius: 0;
+    box-shadow: inset 0 0 0 3px #f2f0e8, 6px 6px 0 #000;
+  }
+  :root[data-paleta="fotocopia"] .ventana-barra {
+    border-radius: 0;
+    background: #f2f0e8;
+    color: #0b0b0b;
+    text-shadow: none;
+    font-weight: 700;
+  }
+  :root[data-paleta="fotocopia"] .ventana-cuerpo {
+    background: radial-gradient(rgba(242, 240, 232, .07) .6px, transparent 1px) 0 0 / 4px 4px, #101010;
+  }
+  :root[data-paleta="fotocopia"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+    border: 2px solid #0b0b0b;
+    border-radius: 0;
+    background: #f2f0e8;
+    color: #0b0b0b;
+    text-shadow: none;
+    box-shadow: 3px 3px 0 #000;
+  }
+  :root[data-paleta="fotocopia"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible),
+  :root[data-paleta="fotocopia"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
+    background: #0b0b0b;
+    color: #f2f0e8;
+    box-shadow: 3px 3px 0 #f2f0e8;
+  }
+
+  /* En propiedades_de_pantalla.exe: la pantalla de muestra, su mascota y la barrita */
+  .tema-pantalla[data-p="oro"] { background-color: #2b1700; }
+  .tema-pantalla[data-p="sinte"] { background-color: #12002b; }
+  .tema-pantalla[data-p="abisal"] { background-color: #03141f; }
+  .tema-pantalla[data-p="carton"] { background-color: #1d140b; }
+  .tema-pantalla[data-p="fotocopia"] { background-color: #101010; }
+  .tema-pantalla[data-p="oro"] .tema-mascota { background-image: url("../../assets/drive/estrella-rayos.webp"); }
+  .tema-pantalla[data-p="sinte"] .tema-mascota { background-image: url("../../assets/drive/holograma.webp"); }
+  .tema-pantalla[data-p="abisal"] .tema-mascota { background-image: url("../../assets/drive/pez.webp"); }
+  .tema-pantalla[data-p="carton"] .tema-mascota { background-image: url("../../assets/drive/perfil/rata.webp"); }
+  .tema-pantalla[data-p="fotocopia"] .tema-mascota { background-image: url("../../assets/drive/perfil/calavera.webp"); filter: grayscale(1) contrast(1.6); }
+  .tema-muestra[data-p="oro"] { background: linear-gradient(#fff3c4, #ffd54f 10%, #f29d00 55%, #8a5200); }
+  .tema-muestra[data-p="oro"] i { background: #ffc83d; }
+  .tema-muestra[data-p="sinte"] { background: linear-gradient(90deg, #ff4fd8, #b14cff, #35f2ff); }
+  .tema-muestra[data-p="sinte"] i { background: #12002b; border-color: #35f2ff; }
+  .tema-muestra[data-p="abisal"] { background: linear-gradient(#6ff5e6, #12aeb0 45%, #075a6b); }
+  .tema-muestra[data-p="abisal"] i { background: #3ee6d6; }
+  .tema-muestra[data-p="carton"] { border-radius: 0; background: #c08a4a; }
+  .tema-muestra[data-p="carton"] i { border-radius: 0; background: #1a0f05; }
+  .tema-muestra[data-p="fotocopia"] { border-radius: 0; background: #f2f0e8; box-shadow: 0 0 0 1px #000; }
+  .tema-muestra[data-p="fotocopia"] i { border-radius: 0; background: #0b0b0b; }
 }

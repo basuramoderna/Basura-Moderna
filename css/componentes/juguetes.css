@@ -366,6 +366,22 @@
     gap: 8px;
     margin: 0 0 16px;
   }
+  .vista-archivo {
+    align-items: center;
+  }
+  .vista-archivo-rotulo {
+    font: 13px/1 var(--letra-pixel);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  /* 14.1: fila delgada con el año entre las tocatas de cada año */
+  .chatrooms .chatrooms-anio th {
+    padding: 3px 12px 2px;
+    border-bottom: 1px solid #c3cde0;
+    background: #e6ebf3;
+    color: #6885b3;
+    font-size: 11px;
+  }
   .vista-archivo button[aria-pressed="true"] {
     background: var(--acido);
     color: #000;
