@@ -749,3 +749,51 @@
     to { rotate: 1turn; }
   }
 }
+
+/* 13.9: la página de Artistas (artistas/index.html): mismo banner que Tocatas, con el título en letras */
+@layer sitio {
+  .titulo-marca.titulo-texto {
+    display: grid;
+    margin: 0;
+    color: #fff;
+    font: italic 900 clamp(3.4rem, 9vw, 7.5rem)/.85 var(--display);
+    letter-spacing: -.05em;
+    -webkit-text-stroke: 3px #000;
+    paint-order: stroke fill;
+    text-shadow: 6px 6px 0 var(--rojo), 12px 12px 0 #000;
+  }
+  .titulo-marca.titulo-texto small {
+    color: var(--acido);
+    font: 400 clamp(1rem, 2vw, 1.4rem)/1.2 var(--letra-pixel);
+    letter-spacing: .08em;
+    -webkit-text-stroke: 0;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .intro-artistas {
+    display: grid;
+    gap: 12px;
+    max-width: 760px;
+    padding: 18px 22px;
+    border: 2px solid #000;
+    background: url("../../assets/drive/holograma.webp") right -20px center / 220px no-repeat, var(--hueso);
+    color: var(--tinta-fotocopia);
+    box-shadow: 6px 6px 0 var(--rojo);
+    font-size: 1.05rem;
+  }
+  .intro-artistas p {
+    margin: 0;
+    max-width: 52ch;
+  }
+  .intro-artistas-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+}
+@layer sitio {
+  .intro-artistas .enlace-linea {
+    color: var(--tinta-fotocopia);
+    border-color: currentColor;
+  }
+}

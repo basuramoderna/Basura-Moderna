@@ -3,43 +3,27 @@
   "manifiesto": [
     {
       "papel": "hueso",
-      "texto": "Un **colectivo artístico** nacido en la ciudad de La Calera."
-    },
-    {
-      "papel": "rojo",
-      "texto": "Músicos, gestores culturales, ilustradores, fotógrafos y periodistas, **todos de la región de Valparaíso**,"
+      "texto": "Un **colectivo artístico** nacido en La Calera: músicos, gestores culturales, ilustradores, fotógrafos y periodistas, **todos de la región de Valparaíso**."
     },
     {
       "papel": "acido",
-      "texto": "padecientes y testigos del abandono institucional, el olvido territorial y la falta de oportunidades en el arte regional."
+      "texto": "Testigos del abandono institucional, el olvido territorial y la falta de oportunidades en el arte regional."
     },
     {
       "papel": "cuaderno",
-      "texto": "Nuestro objetivo es generar movimiento, instancias y oportunidades desde la **autogestión** y el apoyo mutuo."
-    },
-    {
-      "papel": "negro",
-      "texto": "Buscamos forjar un ecosistema movido para nuestros colegas artistas de región, tanto músicos y visuales como poetas o performers: que ninguna disciplina se quede atrás."
+      "texto": "Queremos generar movimiento y oportunidades desde la **autogestión** y el apoyo mutuo, para músicos, visuales, poetas y performers: que ninguna disciplina se quede atrás."
     },
     {
       "papel": "diario",
-      "texto": "No nos parece que el lugar de residencia de un artista o su situación socioeconómica condicionen sus oportunidades para aparecer en escenarios junto a otros proyectos ya establecidos."
+      "texto": "El lugar donde vive un artista o su situación económica no deberían limitar sus oportunidades de compartir escenario con proyectos ya establecidos."
     },
     {
-      "papel": "acido",
-      "texto": "Creemos en la puesta en escena y la exposición del arte como un acto constante de resistencia frente al avance del capitalismo neoliberal."
-    },
-    {
-      "papel": "hueso",
-      "texto": "Insistir en la gestión cultural es insistir en que nuestra identidad como pueblo tenga cabida, público e interés por ser reproducida."
+      "papel": "negro",
+      "texto": "Exponer arte es un acto de resistencia frente al capitalismo neoliberal, e insistir en la gestión cultural es insistir en que nuestra identidad como pueblo tenga cabida."
     },
     {
       "papel": "rojo",
-      "texto": "Pero quedarse en una consigna y una declaración de intenciones no nos basta: **Basura Moderna es nuestra forma de hacer algo al respecto**."
-    },
-    {
-      "papel": "cuaderno",
-      "texto": "Hacemos eventos en donde la música en vivo llena el espacio de emoción y el arte visual se despliega en su máximo esplendor en cada feria gráfica que los acompaña."
+      "texto": "Pero la consigna no basta: **Basura Moderna es nuestra forma de hacer algo al respecto**. Hacemos tocatas donde la música en vivo llena el espacio, con ferias gráficas donde se despliega el arte visual."
     }
   ],
   "fotos": [

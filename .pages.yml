@@ -916,6 +916,10 @@ content:
             collapsed: true
             summary: "{fields.titulo}"
         fields:
+          - name: codigo
+            label: Código (LAU-001, LAU-002…; no se cambia después de publicado)
+            description: Si queda vacío, se usa el número de orden en la lista.
+            type: string
           - name: titulo
             label: Título
             type: string
@@ -968,6 +972,10 @@ content:
             collapsed: true
             summary: "{fields.titulo}"
         fields:
+          - name: codigo
+            label: Código (LAU-001, LAU-002…; no se cambia después de publicado)
+            description: Si queda vacío, se usa el número de orden en la lista.
+            type: string
           - name: titulo
             label: Título
             type: string

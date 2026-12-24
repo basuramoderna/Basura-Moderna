@@ -176,4 +176,79 @@
       animation: none;
     }
   }
+
+  /* ---- 13.9: celular rehecho. Mismas direcciones; menos adorno, botones y cajas más chicos, texto legible ---- */
+  @media (max-width: 760px) {
+    :root {
+      --margen: 14px;
+    }
+    /* Menú de abajo: seis casilleros en una sola fila, rótulo chico */
+    .localidades,
+    .con-buscador .localidades {
+      min-height: 52px;
+      font-size: 10.5px;
+      letter-spacing: 0;
+    }
+    .localidades a {
+      gap: 4px;
+      min-height: 52px;
+      padding: 7px 1px 6px;
+      overflow-wrap: anywhere;
+    }
+    .localidades .nav-icon {
+      font-size: 1.15em;
+    }
+    /* Menos adorno: sin etiquetas HUD bajo los títulos, cintas de peligro más cortas, títulos más chicos */
+    .hud-seccion {
+      display: none;
+    }
+    .seccion {
+      padding-block: 26px 30px;
+    }
+    .titular {
+      margin-bottom: 16px;
+    }
+    .titular-obra .caja-titulo {
+      max-width: 92%;
+      font-size: 1.02rem;
+      box-shadow: 3px 3px 0 var(--rojo);
+    }
+    .titular-obra .cinta-titulo {
+      max-width: 14%;
+    }
+    main > .seccion + .seccion::before {
+      margin-bottom: 20px;
+      transform: scale(.7);
+    }
+    /* Botones y cajas más chicos (sin bajar de 40 px de alto para el dedo) */
+    .boton,
+    .boton-secundario {
+      min-height: 40px;
+      padding: .45em .9em;
+      font-size: .92rem;
+    }
+    .ventana-cuerpo {
+      padding: 12px;
+    }
+    .ventana-barra {
+      min-height: 30px;
+    }
+    /* Texto que se lee: nada de cuerpo bajo 15 px en los papeles del manifiesto */
+    .papel {
+      --giro: 0deg;
+      font-size: max(15px, 1em);
+    }
+    /* Sala de chat: sin la columna de ping; el botón conectar cabe */
+    .chatrooms td:nth-child(3) {
+      display: none;
+    }
+    .chatrooms-conectar {
+      font-size: 13px;
+    }
+    /* Escritorio secreto: el fondo abajo, sin tapar los íconos */
+    .escritorio {
+      background-position: right 12px bottom 56px;
+      background-size: 140px;
+    }
+  }
 }

@@ -14,6 +14,8 @@ import html
 import json
 import re
 import shutil
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageFilter
 
@@ -160,7 +162,28 @@ def generar():
         ficha(plantilla_a, datos["ruta"], a["id"], datos["codigo"], a["nombre"], descripcion, alt, imagen)
         n_fichas += 1
 
-    print(f"compartir: {n_fichas} fichas con dirección propia")
+    # 13.9: cada tocata a la venta (las próximas y la simulada de prueba) tiene su página de entradas,
+    # entradas/<id>.html: una copia de ticketera.html que muestra solo esa tocata (js/ticketera.js).
+    # La Ticketera las abre en otra pestaña. Se rehacen enteras, como las fichas.
+    carpeta = RAIZ / "entradas"
+    if carpeta.is_dir():
+        shutil.rmtree(carpeta)
+    hoy = datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
+    plantilla_v = (RAIZ / "ticketera.html").read_text(encoding="utf-8")
+    plantilla_v = plantilla_v.replace('class="pagina-ticketera', 'class="pagina-ticketera pagina-entradas', 1)
+    n_entradas = 0
+    for t in leer_json("data/tocatas.json").get("tocatas", []):
+        if not t.get("id") or (t.get("fecha", "") < hoy and not t.get("simulada")):
+            continue
+        codigo = f"BMT{codigos['tocatas'][t['id']][0]:03d}" if t["id"] in codigos["tocatas"] else "BMT000"
+        lugar = " · ".join(p for p in [t.get("sala"), t.get("ciudad")] if p)
+        descripcion = f"Entradas para {t['titulo']}, el {'-'.join(reversed(t['fecha'].split('-')))}" + (f" en {lugar}." if lugar else ".")
+        jpg = RAIZ / "assets/compartir" / f"{t['id']}.jpg"
+        imagen = SITIO + f"assets/compartir/{t['id']}.jpg" if jpg.exists() else imagen_general
+        ficha(plantilla_v, "entradas/" + t["id"], t["id"], codigo, "Entradas · " + t["titulo"], descripcion, t.get("alt") or "Afiche de " + t["titulo"], imagen)
+        n_entradas += 1
+
+    print(f"compartir: {n_fichas} fichas con dirección propia y {n_entradas} páginas de entradas")
 
 
 if __name__ == "__main__":

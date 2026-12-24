@@ -111,9 +111,23 @@
     overflow-x: clip;
     background-color: var(--negro);
   }
+  /* 13.9: el texto iba pegado arriba del botón (list-item no centra en alto); flecha propia */
   details.eventos-pasados > summary {
-    display:list-item;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
     cursor: var(--cursor-mano);
+  }
+  details.eventos-pasados > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.eventos-pasados > summary::before {
+    content: "▶";
+    font-size: .75em;
+  }
+  details.eventos-pasados[open] > summary::before {
+    content: "▼";
   }
   h2 {
     letter-spacing: -.055em;

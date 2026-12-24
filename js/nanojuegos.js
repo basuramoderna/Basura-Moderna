@@ -168,7 +168,7 @@
       });
     };
     const resolver = gano => {
-      if (gano) { puntos++; cartel = "¡BIEN!"; window.sonidoEfecto?.("blip", { volumen: .35, velocidad: 1.4 }); }
+      if (gano) { puntos++; cartel = "¡BIEN!"; window.sonidoEfecto?.("blip", { volumen: .35, velocidad: 1.4 }); contarHecho("nanos"); }
       else { vidas--; cartel = "¡NOOO!"; window.sonidoEfecto?.("error", { volumen: .3, largo: .3 }); }
       if (gano && puntos % 4 === 0) { e.vel *= 1.18; mejorVel = e.vel; cartel = "¡MÁS RÁPIDO!"; }
       pintarHud();

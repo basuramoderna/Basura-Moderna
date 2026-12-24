@@ -64,7 +64,8 @@
           "alt": "Logo de Basura Moderna",
           "pie": "Contraportada."
         }
-      ]
+      ],
+      "codigo": "LAU-001"
     },
     {
       "titulo": "Noches de Valpo",
@@ -130,7 +131,8 @@
           "alt": "Logo de Basura Moderna",
           "pie": "Contraportada."
         }
-      ]
+      ],
+      "codigo": "LAU-002"
     },
     {
       "titulo": "Rata de archivo",
@@ -196,7 +198,8 @@
           "alt": "Logo de Basura Moderna",
           "pie": "Contraportada."
         }
-      ]
+      ],
+      "codigo": "LAU-003"
     }
   ],
   "mostrar": false,

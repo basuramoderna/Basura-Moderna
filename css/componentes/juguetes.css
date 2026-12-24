@@ -1,0 +1,533 @@
+/* ==========================================================================
+   Juguetes de la 13.9: la tragamonedas de la tocata al azar (js/tragamonedas.js), el escritorio secreto con
+   su papelera (js/escritorio.js) y la sala de chat de las tocatas (js/chat.js).
+   ========================================================================== */
+@layer sitio {
+
+  /* ---- Tragamonedas: ventana de los 2000 con título arcoíris, tres rodillos de afiches y una palanca ---- */
+  .tragamonedas {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: var(--capa-medalla, 90);
+    width: min(420px, calc(100vw - 20px));
+    translate: -50% -50%;
+    border: 2px solid #000;
+    border-radius: 8px 8px 3px 3px;
+    background: #0f0f20;
+    color: #ebe3c9;
+    box-shadow: 0 0 0 2px #aab0a0, 6px 6px 0 var(--rojo), 0 18px 40px rgba(0, 0, 0, .6);
+  }
+  .tragamonedas[style*="left"] {
+    translate: none;  /* ya la arrastraron: deja de centrarse */
+  }
+  .tragamonedas-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 4px 4px 10px;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, #5a5fd6, #1517b8 55%, #0c0e7a);
+    color: #fff;
+    font: 700 13px/1.2 var(--letra-pixel);
+  }
+  .tragamonedas-cuerpo {
+    display: grid;
+    gap: 12px;
+    padding: 14px 16px 16px;
+    background: linear-gradient(180deg, rgba(15, 15, 32, .75), #0f0f20), url("../../assets/drive/burbujas.webp") right top / 120px no-repeat;
+    text-align: center;
+  }
+  .tragamonedas-titulo {
+    margin: 0;
+    font: 900 italic clamp(1.6rem, 6vw, 2.3rem)/1 var(--display);
+    -webkit-text-stroke: 1.5px #000;
+    paint-order: stroke fill;
+    text-shadow: 3px 3px 0 #000;
+  }
+  .letra-0 { color: #ff3b30; }
+  .letra-1 { color: #ffb020; }
+  .letra-2 { color: #ffe14a; }
+  .letra-3 { color: #3dff6e; }
+  .letra-4 { color: #2ff3ff; }
+  .letra-5 { color: #ff5ec4; }
+  .tragamonedas-rodillos {
+    display: grid;
+    grid-template-columns: repeat(3, 98px);
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    border: 3px solid #000;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #797f6e, #3a3e50);
+    box-shadow: inset 0 0 0 2px #aab0a0;
+  }
+  .rodillo {
+    height: 132px;
+    overflow: hidden;
+    border: 2px solid #000;
+    background: #fff;
+    box-shadow: inset 0 14px 12px -8px rgba(0, 0, 0, .55), inset 0 -14px 12px -8px rgba(0, 0, 0, .55);
+  }
+  .rodillo-cinta img {
+    display: block;
+    width: 98px;
+    height: 132px;
+    object-fit: cover;
+  }
+  .tirando .rodillo-cinta {
+    filter: blur(1.2px);
+  }
+  .tragamonedas-estado {
+    min-height: 2.6em;
+    margin: 0;
+    font: 13px/1.3 var(--letra-pixel);
+    color: var(--acido);
+  }
+  .jackpot .tragamonedas-estado {
+    color: #ffe14a;
+    font-size: 15px;
+  }
+  .jackpot .tragamonedas-cuerpo {
+    background: url("../../assets/drive/estrella-colores.webp") 6px 6px / 70px no-repeat, url("../../assets/drive/estrella-rayos.webp") right 6px bottom 6px / 70px no-repeat, #0f0f20;
+  }
+  .tragamonedas-palanca {
+    justify-self: center;
+    min-height: 46px;
+    padding: 0 22px;
+    border: 2px solid #000;
+    border-radius: 24px;
+    background: radial-gradient(circle at 30% 30%, #ff8c7a, var(--rojo) 50%, #7a0d08);
+    color: #fff;
+    font: 900 1rem/1 var(--display);
+    letter-spacing: .04em;
+    box-shadow: 0 4px 0 #000, inset 0 2px 0 rgba(255, 255, 255, .4);
+    cursor: var(--cursor-mano);
+  }
+  .tragamonedas-palanca:is(:hover, :focus-visible) {
+    outline: 3px solid var(--acido);
+    outline-offset: 2px;
+  }
+  .tragamonedas-palanca:disabled {
+    filter: grayscale(.6);
+    translate: 0 3px;
+    box-shadow: 0 1px 0 #000;
+  }
+}
+
+@layer sitio {
+  /* ---- Escritorio secreto: Windows 95 con la carpeta del colectivo ---- */
+  .con-escritorio {
+    overflow: hidden;
+  }
+  .escritorio {
+    position: fixed;
+    inset: 0;
+    z-index: var(--capa-medalla, 90);
+    background: url("../../assets/drive/smiley-hipnotico.webp") center 42% / 220px no-repeat, #008080;
+    color: #000;
+    font: 13px/1.3 Tahoma, Verdana, "Segoe UI", sans-serif;
+  }
+  .escritorio.apagando {
+    display: grid;
+    place-items: center;
+    background: #000;
+  }
+  .escritorio-apagado {
+    color: #ff8a00;
+    font: 22px/1.3 var(--letra-pixel);
+    text-align: center;
+  }
+  .escritorio-iconos {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(auto-fill, 92px);
+    gap: 6px;
+    height: calc(100% - 44px);
+    margin: 0;
+    padding: 12px;
+    list-style: none;
+  }
+  .escritorio-icono {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    width: 92px;
+    padding: 6px 4px;
+    border: 1px dotted transparent;
+    background: none;
+    color: #fff;
+    font: inherit;
+    text-align: center;
+    text-shadow: 1px 1px 0 #000;
+    cursor: var(--cursor-mano);
+  }
+  .escritorio-icono img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+  }
+  .escritorio-icono:is(:hover, :focus-visible) {
+    border-color: #fff;
+    background: rgba(0, 0, 128, .45);
+    outline: none;
+  }
+  .escritorio-ventana {
+    position: fixed;
+    width: min(420px, calc(100vw - 20px));
+    max-height: calc(100vh - 110px);
+    display: flex;
+    flex-direction: column;
+    border: 2px solid;
+    border-color: #dfdfdf #000 #000 #dfdfdf;
+    background: #c0c0c0;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #808080, 6px 6px 0 rgba(0, 0, 0, .35);
+  }
+  .escritorio-ventana-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 3px 2px 5px;
+    background: linear-gradient(90deg, #000080, #1084d0);
+    color: #fff;
+    font-weight: 700;
+  }
+  .escritorio-ventana-barra span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .escritorio-ventana-barra:focus-visible {
+    outline: 1px dotted #fff;
+    outline-offset: -3px;
+  }
+  .escritorio-cerrar {
+    width: 20px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid;
+    border-color: #fff #000 #000 #fff;
+    background: #c0c0c0;
+    color: #000;
+    font: 700 12px/1 Tahoma, sans-serif;
+    cursor: var(--cursor-mano);
+  }
+  .escritorio-ventana-cuerpo {
+    overflow: auto;
+    padding: 10px;
+    display: grid;
+    gap: 8px;
+  }
+  .escritorio-grilla {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    background: #fff;
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+    margin: 8px;
+  }
+  .escritorio-archivo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    color: #000;
+    text-decoration: none;
+  }
+  .escritorio-grilla .escritorio-archivo {
+    flex-direction: column;
+    text-align: center;
+  }
+  .escritorio-archivo img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+  .escritorio-archivo:is(:hover, :focus-visible) {
+    background: #000080;
+    color: #fff;
+  }
+  .escritorio-archivo small {
+    margin-left: auto;
+    color: inherit;
+    opacity: .75;
+  }
+  .escritorio-papelera,
+  .escritorio-contactos {
+    max-height: 46vh;
+    overflow: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #fff;
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+  }
+  .escritorio-nota {
+    margin: 0;
+  }
+  .escritorio-bloc {
+    background: #fff;
+    font: 14px/1.5 "Courier New", monospace;
+  }
+  .escritorio-bloc p {
+    margin: 0;
+  }
+  .escritorio-captura {
+    justify-self: center;
+    max-width: 100%;
+    height: auto;
+  }
+  .escritorio-tareas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 40px;
+    padding: 4px;
+    border-top: 2px solid #fff;
+    background: #c0c0c0;
+  }
+  .escritorio-inicio {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px 0 6px;
+    border: 2px solid;
+    border-color: #fff #000 #000 #fff;
+    background: #c0c0c0;
+    font: 700 14px/1 Tahoma, sans-serif;
+    cursor: var(--cursor-mano);
+  }
+  .escritorio-inicio img {
+    image-rendering: pixelated;
+  }
+  .escritorio-inicio[aria-expanded="true"] {
+    border-color: #000 #fff #fff #000;
+  }
+  .escritorio-hora {
+    padding: 4px 12px;
+    border: 1px solid;
+    border-color: #808080 #fff #fff #808080;
+  }
+  .escritorio-menu {
+    position: absolute;
+    left: 4px;
+    bottom: 42px;
+    z-index: 999;
+    display: flex;
+    border: 2px solid;
+    border-color: #fff #000 #000 #fff;
+    background: #c0c0c0;
+  }
+  .escritorio-menu[hidden] {
+    display: none;
+  }
+  .escritorio-menu-franja {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    padding: 8px 4px;
+    background: linear-gradient(0deg, #000080, var(--rojo));
+    color: #fff;
+    font: 900 18px/1 var(--display);
+    letter-spacing: .08em;
+  }
+  .escritorio-menu ul {
+    margin: 0;
+    padding: 2px;
+    list-style: none;
+  }
+  .escritorio-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 220px;
+    padding: 6px 10px;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: var(--cursor-mano);
+  }
+  .escritorio-menu button:is(:hover, :focus-visible) {
+    background: #000080;
+    color: #fff;
+    outline: none;
+  }
+}
+
+@layer sitio {
+  /* ---- Sala de chat del archivo: la tabla «ChatRooms» (clara, Y2K) y la sala de cada tocata (oscura) ---- */
+  .vista-archivo {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 16px;
+  }
+  .vista-archivo button[aria-pressed="true"] {
+    background: var(--acido);
+    color: #000;
+  }
+  .sala-chat[hidden],
+  .muro[hidden] {
+    display: none;
+  }
+  .chatrooms {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #6885b3;
+    background: #f3f4f4;
+    color: #1d2633;
+    font: 15px/1.35 var(--letra-texto);
+    box-shadow: 6px 6px 0 #000;
+  }
+  .chatrooms caption {
+    padding: 10px 14px;
+    background: linear-gradient(180deg, #dbecec, #b9c3cb);
+    color: #4676bf;
+    font: 900 1.6rem/1 var(--display);
+    letter-spacing: -.02em;
+    text-align: left;
+    border: 2px solid #6885b3;
+    border-bottom: 0;
+  }
+  .chatrooms th {
+    padding: 8px 12px;
+    border-bottom: 2px solid #6885b3;
+    color: #4676bf;
+    font: 13px/1 var(--letra-pixel);
+    letter-spacing: .08em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .chatrooms td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #b9c3cb;
+    vertical-align: middle;
+  }
+  .chatrooms tbody tr:hover {
+    background: #dbecec;
+  }
+  .chatrooms-nombre {
+    display: block;
+    color: #1e4fa8;
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+  .chatrooms td small {
+    color: #5b6675;
+    font-size: 13px;
+  }
+  .chatrooms-ping {
+    font: 15px/1 var(--letra-pixel);
+    white-space: nowrap;
+  }
+  .chatrooms-ping.viene {
+    color: #1e8b2e;
+  }
+  .chatrooms-ping.paso {
+    color: #6d7682;
+  }
+  .chatrooms-aforo {
+    display: inline-flex;
+    gap: 2px;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  .chatrooms-aforo i {
+    width: 10px;
+    height: 14px;
+    border: 1px solid #6d7682;
+    background: #fff;
+  }
+  .chatrooms-aforo i.lleno:nth-child(1) { background: #3dbf4f; }
+  .chatrooms-aforo i.lleno:nth-child(2) { background: #a6d02d; }
+  .chatrooms-aforo i.lleno:nth-child(3) { background: #f0b320; }
+  .chatrooms-aforo i.lleno:nth-child(4) { background: #e2402f; }
+  .chatrooms-conectar {
+    white-space: nowrap;
+    color: #1e8b2e;
+  }
+  .sala {
+    position: fixed;
+    right: 20px;
+    top: 70px;
+    z-index: var(--capa-medalla, 90);
+    display: flex;
+    flex-direction: column;
+    width: min(440px, calc(100vw - 20px));
+    max-height: calc(100vh - 100px);
+    border: 2px solid #000;
+    border-radius: 8px 8px 3px 3px;
+    background: #191c2a;
+    color: #e6e8ee;
+    box-shadow: 0 0 0 1px #3d4349, 6px 6px 0 #242e79, 0 14px 30px rgba(0, 0, 0, .5);
+  }
+  .sala-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 5px 5px 10px;
+    border-radius: 6px 6px 0 0;
+    background: #303236;
+    color: #a6a42d;
+    font: 13px/1.2 var(--letra-pixel);
+  }
+  .sala-mensajes {
+    overflow: auto;
+    margin: 0;
+    padding: 10px 12px;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+  .sala-linea {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 8px;
+    font: 14px/1.4 var(--letra-texto);
+  }
+  .sala-linea p,
+  .sala-linea figure {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .sala-nick {
+    color: #ff6bd0;
+    font: 13px/1.2 var(--letra-pixel);
+    letter-spacing: .04em;
+  }
+  .sala-linea time {
+    color: #758075;
+    font-size: 13px;
+  }
+  .sala-sistema {
+    color: #8fd400;
+    font: 13px/1.3 var(--letra-pixel);
+  }
+  .sala-afiche img {
+    display: block;
+    max-width: 160px;
+    height: auto;
+    border: 2px solid #000;
+  }
+  .sala-afiche figcaption {
+    color: #a0a8b8;
+    font-size: 13px;
+  }
+  .sala-pie {
+    padding: 8px 12px 10px;
+    border-top: 1px solid #3d4349;
+  }
+  @media (max-width: 760px) {
+    .chatrooms thead,
+    .chatrooms td:nth-child(2) {
+      display: none;
+    }
+    .chatrooms td {
+      padding: 8px 6px;
+    }
+  }
+}

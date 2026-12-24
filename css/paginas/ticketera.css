@@ -505,3 +505,24 @@
     -webkit-text-stroke: 1px #000;
   }
 }
+
+/* 13.9: cada talón lleva su ícono de la carpeta del colectivo: la mano 1, la mano 2, el sobre y el visto */
+@layer sitio {
+  /* :nth-child(n) para ganarle al «background» corto de los talones pares */
+  .pasos-ticketera li:nth-child(n) {
+    background-repeat: no-repeat;
+    background-position: right 30px bottom 8px;
+    background-size: 46px;
+    padding-right: 82px;
+  }
+  .pasos-ticketera li:nth-child(1) { background-image: url("../../assets/drive/mano-1.webp"); }
+  .pasos-ticketera li:nth-child(2) { background-image: url("../../assets/drive/mano-2.webp"); }
+  .pasos-ticketera li:nth-child(3) { background-image: url("../../assets/drive/email.webp"); }
+  .pasos-ticketera li:nth-child(4) { background-image: url("../../assets/drive/win-check-grande.webp"); }
+  @media (max-width: 760px) {
+    .pasos-ticketera li:nth-child(n) {
+      background-size: 34px;
+      padding-right: 64px;
+    }
+  }
+}

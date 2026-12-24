@@ -39,6 +39,7 @@ function iniciarArchivo(tocatas) {
       history.replaceState(null, "", location.pathname + (enLaDireccion.size ? "?" + enLaDireccion : "") + location.hash);
     }
     document.getElementById("cuenta-archivo").textContent = seleccion.length + (seleccion.length === 1 ? " tocata" : " tocatas");
+    document.dispatchEvent(new CustomEvent("bm:archivo", { detail: seleccion }));  // 13.9: la sala de chat (js/chat.js) usa lo mismo
     muro.replaceChildren();
     if (!seleccion.length) muro.append(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra banda, ciudad o año."));
     const filtrando = Boolean(texto || ciudad.value || anio.value);
@@ -129,7 +130,7 @@ function botonTocataAleatoria(orden, actual) {
     const destino = orden.find(t => t.id === id);
     if (!destino) return;
     document.dispatchEvent(new CustomEvent("bm:zapping"));  // logro ZAPPING
-    zappingA(fichaURL(destino.id), canalDe(orden, destino));
+    tocataAlAzar(orden, destino, canalDe(orden, destino));  // 13.9: con tragamonedas (js/comun.js)
   });
   return boton;
 }

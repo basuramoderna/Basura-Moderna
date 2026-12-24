@@ -146,9 +146,12 @@ function montarEstante(obras) {
   lomos.setAttribute("aria-label", "Elegir publicación");
   const escenario = nodo("div", "escenario-publicacion");
   escenario.setAttribute("aria-live", "polite");
-  const codigo = i => "LAU-" + String(i + 1).padStart(3, "0");
+  // 13.9: cada publicación trae su código (data/editorial.json, campo «codigo»), así no cambia si se reordenan;
+  // sin él, el número de orden, como antes
+  const codigo = i => obras[i].codigo || "LAU-" + String(i + 1).padStart(3, "0");
   const mostrar = i => {
     escenario.replaceChildren(montarPublicacion(obras[i], codigo(i)));
+    contarHecho("publicaciones", codigo(i));
     lomos.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
   };
   obras.forEach((obra, i) => {

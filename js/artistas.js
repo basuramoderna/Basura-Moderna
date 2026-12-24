@@ -4,7 +4,7 @@
 const esMusical = a => a.tipo === "musical" || (a.tocatas.length > 0 && a.tipo !== "visual");
 const esVisual = a => a.tipo === "visual" || a.afiches.length > 0 || a.fotos.length > 0;
 
-// Cartel de festival (sección «Artistas del circuito» en colectivo.html): un bloque por región de procedencia,
+// Cartel de festival (13.9: en su propia página, artistas/; antes iba en Tocatas): un bloque por región de procedencia,
 // con los nombres más grandes mientras más tocatas tienen. Los visuales van aparte, como créditos.
 function nivelEnCartel(n) {
   return n >= 10 ? 1 : n >= 5 ? 2 : n >= 3 ? 3 : n === 2 ? 4 : 5;
@@ -72,7 +72,7 @@ function iniciarCartel(artistas) {
 
   const todos = [...document.querySelectorAll("#artistas .nombre-cartel")];
   const cuenta = document.getElementById("cuenta-cartel");
-  // Desde la ficha de artista: tocatas/?genero=SHOEGAZE#artistas deja solo quienes tienen ese género.
+  // Desde la ficha de artista: artistas/?genero=SHOEGAZE deja solo quienes tienen ese género.
   const genero = (new URLSearchParams(location.search).get("genero") || "").toUpperCase();
   const filtrar = () => {
     const texto = normalizar(consulta.value);
@@ -83,13 +83,13 @@ function iniciarCartel(artistas) {
       if (coincide) visibles++;
     }
     if (genero) {
-      cuenta.replaceChildren(plural(visibles, "artista", "artistas") + " con [[" + genero + "]] · ", enlace("ver todo el cartel", "tocatas/#artistas"));
+      cuenta.replaceChildren(plural(visibles, "artista", "artistas") + " con [[" + genero + "]] · ", enlace("ver todo el cartel", "artistas/"));
     } else {
       cuenta.textContent = texto ? plural(visibles, "coincidencia", "coincidencias")
         : "Haz clic en un artista para ver su ficha";
     }
   };
-  // Desde el buscador del sitio: colectivo.html?artista=flores#artistas llega con el cartel filtrado.
+  // Desde el buscador del sitio: artistas/?artista=flores llega con el cartel filtrado.
   const pedido = new URLSearchParams(location.search).get("artista");
   if (pedido) consulta.value = pedido;
   buscador.addEventListener("input", filtrar);
@@ -194,7 +194,7 @@ function tarjetaDisco(disco, artista) {
   const [tipo, red] = tipoDeRed("", disco.url || "");
   const linea = nodo("span", "tarjeta-disco-datos");
   if (disco.anio) linea.append(nodo("time", "", disco.anio));
-  if (url) { linea.insertAdjacentHTML("beforeend", iconoCromo(tipo)); linea.append(nodo("span", "", red)); }
+  if (url) { linea.insertAdjacentHTML("beforeend", iconoRed(tipo)); linea.append(nodo("span", "", red)); }
   texto.append(linea);
   tarjeta.append(portada, texto);
   if (url) tarjeta.setAttribute("aria-label", disco.titulo + (disco.anio ? " (" + disco.anio + ")" : "") + ", de " + artista.nombre + ", en " + red);
@@ -243,7 +243,7 @@ function iniciarFichaArtista(artistas) {
       archivo: "artistas.exe",
       titulo: "No se puede encontrar esta ficha.",
       texto: "Puede que el enlace esté incompleto o que el nombre se escriba distinto en los carteles.",
-      acciones: [["Buscar en el cartel", "tocatas/#artistas", "principal"], ["Cerrar", "./", "secundario"]]
+      acciones: [["Buscar en el cartel", "artistas/", "principal"], ["Cerrar", "./", "secundario"]]
     }));
     return;
   }
@@ -274,7 +274,7 @@ function iniciarFichaArtista(artistas) {
     generos.setAttribute("aria-label", "Géneros");
     for (const g of artista.generos) {
       const li = nodo("li");
-      const a = enlace("[[" + g + "]]", "tocatas/?genero=" + encodeURIComponent(g) + "#artistas", "genero-artista");
+      const a = enlace("[[" + g + "]]", "artistas/?genero=" + encodeURIComponent(g), "genero-artista");
       a.title = "Otros artistas con " + g;
       li.append(a);
       generos.append(li);
@@ -288,7 +288,7 @@ function iniciarFichaArtista(artistas) {
     for (const r of redes) {
       const [tipo, red] = tipoDeRed(r.red, r.url);
       const a = externo("", r.url, "red-cromo");
-      a.insertAdjacentHTML("afterbegin", iconoCromo(tipo));
+      a.insertAdjacentHTML("afterbegin", iconoRed(tipo));
       a.append(nodo("span", "", r.red || red));
       const li = nodo("li");
       li.append(a);
@@ -351,4 +351,9 @@ function iniciarFichaArtista(artistas) {
 window.datosListos.then(datos => {
   iniciarCartel(datos.artistas);
   iniciarFichaArtista(datos.artistas);
+  // 13.9: en la página de Artistas, un botón que lleva a una ficha al azar (sin repetir hasta verlas todas)
+  document.querySelector(".artista-azar")?.addEventListener("click", () => {
+    const id = sacarDelMazo("artistas", (datos.artistas || []).map(a => a.id), "");
+    if (id) zappingA(fichaArtistaURL(id), "CH ?");
+  });
 });

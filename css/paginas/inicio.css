@@ -124,8 +124,32 @@
     transform: rotate(0) scale(1.1);
   }
   .sticker-manifiesto {
-    top: 6.5rem;
-    right: calc(50% - 41rem);
+    top: auto;
+    bottom: 4rem;
+    right: calc(50% - 30rem);
+  }
+  .sticker-manifiesto-2,
+  .sticker-manifiesto-3 {
+    position: absolute;
+    pointer-events: none;
+  }
+  .sticker-manifiesto-2 {
+    bottom: 6rem;
+    right: calc(50% - 14rem);
+    width: 150px;
+    rotate: -12deg;
+  }
+  .sticker-manifiesto-3 {
+    bottom: 3rem;
+    right: calc(50% - 37rem);
+    width: 170px;
+    rotate: 8deg;
+  }
+  @media (max-width: 1200px) {
+    .sticker-manifiesto-2,
+    .sticker-manifiesto-3 {
+      display: none;
+    }
   }
   @media (max-width: 760px) {
     .collage-manifiesto { gap: 30px; }

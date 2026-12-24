@@ -341,8 +341,43 @@
   .ventanita-icono-info { background-image: url("../../assets/drive/icono-info.webp"); }
   .ventanita-icono-pregunta { background-image: url("../../assets/drive/icono-pregunta.webp"); }
   .ventanita-icono-error { background-image: url("../../assets/drive/icono-error.webp"); }
-  .ventanita-icono-alerta { background-image: url("../../assets/drive/icono-biopeligro.webp"); }
-  .ventanita-icono-correo { background-image: url("../../assets/drive/escritorio-arroba.webp"); }
+  .ventanita-icono-alerta { background-image: url("../../assets/drive/win-alerta.webp"); }
+  .ventanita-icono-biopeligro { background-image: url("../../assets/drive/icono-biopeligro.webp"); }
+  .ventanita-icono-correo { background-image: url("../../assets/drive/email.webp"); }
+  /* 13.9: íconos de Windows 95, del set de ventanas viejas, del escritorio y de las marcas (terceros/) */
+  .ventanita-icono-documentos { background-image: url("../../assets/drive/win-documentos.webp"); }
+  .ventanita-icono-cd { background-image: url("../../assets/drive/win-cd.webp"); }
+  .ventanita-icono-pintura { background-image: url("../../assets/drive/escritorio-pintura.webp"); }
+  .ventanita-icono-buscar { background-image: url("../../assets/drive/inicio-buscar.webp"); }
+  .ventanita-icono-configuracion { background-image: url("../../assets/drive/inicio-configuracion.webp"); }
+  .ventanita-icono-ayuda { background-image: url("../../assets/drive/inicio-ayuda.webp"); }
+  .ventanita-icono-itunes { background-image: url("../../assets/drive/terceros/logo-itunes.webp"); }
+  .ventanita-icono-msn { background-image: url("../../assets/drive/terceros/escritorio-msn.webp"); }
+  .ventanita-icono-instagram { background-image: url("../../assets/drive/terceros/logo-instagram.webp"); border-radius: 8px; }
+  .ventanita-icono-youtube { background-image: url("../../assets/drive/terceros/logo-youtube.webp"); border-radius: 8px; }
+  /* «Saving (55%)»: la barra de bloques azules del set de ventanas viejas, detenida para siempre */
+  .ventanita-progreso .ventanita-contenido::after {
+    content: "";
+    display: block;
+    height: 18px;
+    margin-top: 10px;
+    border: 2px solid;
+    border-color: #716f64 #fff #fff #716f64;
+    background: repeating-linear-gradient(90deg, #0a1fa8 0 11px, transparent 11px 13px) 2px 2px / 55% calc(100% - 4px) no-repeat, #fff;
+  }
+  .ventanita-aviso-os {
+    outline: 3px solid var(--acido);
+    outline-offset: 2px;
+  }
+  /* 13.9: las ventanas se arrastran por la barra */
+  .se-arrastra {
+    cursor: var(--cursor-mapa, grab);
+    touch-action: none;
+    user-select: none;
+  }
+  .se-arrastra:active {
+    cursor: var(--cursor-arrastrar, grabbing);
+  }
   .ventanita-icono-carpeta { background-image: url("../../assets/drive/escritorio-carpeta.webp"); }
   .ventanita-icono-rata { background-image: url("../../assets/drive/icono-sin-gatos.webp"); }
   .ventanita-icono-avatar { background-image: url("../../assets/drive/icono-avatar.webp"); }
@@ -350,11 +385,20 @@
   .ventanita-icono-sonrisa { background-image: url("../../assets/drive/icono-sonrisa.webp"); }
   .ventanita-icono-gato { background-image: url("../../assets/drive/icono-gato.webp"); }
   .ventanita-icono-dientes { background-image: url("../../assets/drive/icono-dientes.webp"); border-radius: 50%; }
+  .ventanita.ventanita-larga {
+    width: min(400px, calc(100vw - 24px));
+  }
+  .ventanita.con-imagen {
+    width: min(340px, calc(100vw - 24px));
+  }
+  .ventanita.con-imagen .ventanita-cuerpo {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
   .ventanita-imagen {
     display: block;
-    max-width: 100%;
-    height: auto;
-    margin-top: 10px;
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
     border: 2px solid;
     border-color: #716f64 #fff #fff #716f64;
     background: #fff;
