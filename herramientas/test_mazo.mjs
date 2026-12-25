@@ -36,3 +36,13 @@ test("al rebarajar, lo último no sale primero", () => {
 test("con un catálogo vacío no se cae", () => {
   assert.equal(sacarDelMazo("vacio", [], ""), undefined);
 });
+
+test("RANDOM (15.1): tocatas, artistas y entradas pesan como una página cada grupo", () => {
+  const inicio = codigo.indexOf("const PAGINAS_AZAR"), fin = codigo.indexOf("];", inicio) + 2;
+  const { destinosAlAzar } = new Function("hoyEnChile", "fichaURL", "fichaArtistaURL",
+    codigo.slice(inicio, fin) + funcion("destinosAlAzar") + "return { destinosAlAzar };")(() => "2026-12-25", id => "t/" + id, id => "a/" + id);
+  const grupos = destinosAlAzar({ tocatas: [{ id: 1, titulo: "x" }, { id: 2, titulo: "y" }], artistas: Array.from({ length: 200 }, (_, i) => ({ id: i, nombre: "n" })), cartelera: [] });
+  assert.equal(grupos.artista.length, 200);
+  assert.equal(grupos.entradas, undefined);  // sin entradas a la venta, sin casilla
+  assert.equal(Object.keys(grupos).length, 12 + 2);  // las 12 páginas, «una tocata» y «un artista»
+});

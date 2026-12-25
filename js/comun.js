@@ -530,10 +530,13 @@ function iniciarBotonesPie() {
   azar.title = "RANDOM: la tragamonedas te lleva a cualquier página";
   azar.setAttribute("aria-label", "RANDOM: abrir la tragamonedas que lleva a una página al azar");
   azar.addEventListener("click", async () => {
-    const destinos = destinosAlAzar(await (window.datosListos || Promise.resolve({})));
-    const url = sacarDelMazo("random", destinos.map(d => d.url), "");  // sin repetir hasta pasar por todas
-    const destino = destinos.find(d => d.url === url);
+    const grupos = destinosAlAzar(await (window.datosListos || Promise.resolve({})));
+    const clave = sacarDelMazo("random", Object.keys(grupos), "");  // sin repetir hasta pasar por todas
+    const grupo = grupos[clave] || [];
+    const url = grupo.length > 1 ? sacarDelMazo("random:" + clave, grupo.map(d => d.url), "") : grupo[0]?.url;
+    const destino = grupo.find(d => d.url === url);
     if (!destino) return;
+    const destinos = Object.values(grupos).map(g => g[Math.floor(Math.random() * g.length)]);  // casillas de los rodillos
     cargarScript("js/tragamonedas.js").then(() => window.tragamonedas({ destinos, destino }), () => zappingA(destino.url, "CH ?"));
   });
   // 14.2: BASURAWARE (antes «NANOJUEGO») tiene su propia página y se abre en otra pestaña, como NOISAAC
@@ -557,12 +560,14 @@ const PAGINAS_AZAR = [
 function destinosAlAzar({ tocatas = [], artistas = [], cartelera = [] }) {
   const icono = nombre => "assets/drive/" + nombre + ".webp";
   const hoy = hoyEnChile();
-  return [
-    ...PAGINAS_AZAR.map(([url, nombre, i]) => ({ url, nombre, icono: icono(i), tipo: "pagina" })),
-    ...tocatas.map(t => ({ url: fichaURL(t.id), nombre: t.titulo, icono: t.mini || t.afiche || icono("escritorio-carpeta"), tipo: t.mini || t.afiche ? "afiche" : "pagina" })),
-    ...artistas.map(a => ({ url: fichaArtistaURL(a.id), nombre: a.nombre, icono: icono("icono-avatar"), tipo: "pagina" })),
-    ...cartelera.filter(t => t.fecha >= hoy && !t.simulada).map(t => ({ url: "entradas/" + t.id + ".html", nombre: "las entradas de " + t.titulo, icono: icono("win-check"), tipo: "pagina" }))
-  ];
+  // 15.1: cada página es una casilla, pero «una tocata», «un artista» y «unas entradas» son una casilla cada
+  // grupo (antes cada ficha contaba aparte y 9 de cada 10 tiradas caían en un artista)
+  const grupos = Object.fromEntries(PAGINAS_AZAR.map(([url, nombre, i]) => [url, [{ url, nombre, icono: icono(i), tipo: "pagina" }]]));
+  grupos.tocata = tocatas.map(t => ({ url: fichaURL(t.id), nombre: t.titulo, icono: t.mini || t.afiche || icono("escritorio-carpeta"), tipo: t.mini || t.afiche ? "afiche" : "pagina" }));
+  grupos.artista = artistas.map(a => ({ url: fichaArtistaURL(a.id), nombre: a.nombre, icono: icono("icono-avatar"), tipo: "pagina" }));
+  grupos.entradas = cartelera.filter(t => t.fecha >= hoy && !t.simulada).map(t => ({ url: "entradas/" + t.id + ".html", nombre: "las entradas de " + t.titulo, icono: icono("win-check"), tipo: "pagina" }));
+  for (const clave in grupos) if (!grupos[clave].length) delete grupos[clave];
+  return grupos;
 }
 // Carga un script del sitio una sola vez, cuando hace falta (los juegos y extras pesados)
 const scriptsCargados = {};

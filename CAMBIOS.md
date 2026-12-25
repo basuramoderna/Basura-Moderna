@@ -2,6 +2,14 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 15.1
+
+- **RANDOM:** cada tocata y cada artista ya no cuentan por separado. «Una tocata», «un artista» y «unas entradas» son una casilla cada uno, igual que cada página; antes 9 de cada 10 tiradas caían en la ficha de un artista.
+- **Ventanitas:** fuera las tres reacciones más molestas: la de subir el mouse hasta arriba («¿Te vas?»), la de llegar al final de la página y la de «te fuiste X minutos». También salen de la planilla.
+- **Banners:** logos nuevos de Noctan: «Amigos, vecinos, parientes» en Artistas y «Basura Tickets» en la Ticketera (también en las páginas de entradas). La bajada de la Ticketera queda encima de los chorros del logo, para que se lea.
+- **Festival No Somos Indies 2:** afiche actualizado. Donde Rompe la Ola y Tinta China no tocaron: en su lugar van Yakuza3000 y La Chica de Las Camelias, de Concepción, con sus fichas nuevas.
+- **Artistas:** Pablo «Ojo Disperso» Bañados, fotógrafo, de Valparaíso. Se pasaron también las redes y discografías nuevas que estaban en la planilla.
+
 ### Versión 14.2
 
 Revisión completa del código y del peso de cada página (sin quitar funciones), y la lista de cambios del 25-12.
