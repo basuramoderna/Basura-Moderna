@@ -77,8 +77,13 @@ const horaCL = ms => new Date(ms).toLocaleTimeString("es-CL", { timeZone: "Ameri
 // 14.1: doce modos. LED en horizontal (una fila por banda), vector en todas las direcciones, tres soles
 // (graves, medios y agudos), líneas independientes como sismógrafos, y nuevos: cascada (espectrograma),
 // radial, VU de agujas, estrellas y Lissajous.
+// 14.2: doce más, cada uno con su idea (y todos con la señal real si se activa): túnel, lluvia de
+// caracteres, fuego y plasma de la demoscene, cohetes, gotas, espirógrafo, ciudad de noche, pista de baile,
+// monitor de latidos, un ojo y un radar.
 const MODOS_VISUAL = [["barras", "Barras"], ["onda", "Onda"], ["led", "LED"], ["vector", "Vector"], ["sol", "Soles"], ["lineas", "Líneas"], ["3d", "3D"],
-  ["cascada", "Cascada"], ["radial", "Radial"], ["vu", "VU"], ["estrellas", "Estrellas"], ["lissajous", "Lissajous"]];
+  ["cascada", "Cascada"], ["radial", "Radial"], ["vu", "VU"], ["estrellas", "Estrellas"], ["lissajous", "Lissajous"],
+  ["tunel", "Túnel"], ["matriz", "Matriz"], ["fuego", "Fuego"], ["plasma", "Plasma"], ["cohetes", "Cohetes"], ["gotas", "Gotas"],
+  ["espiral", "Espiral"], ["ciudad", "Ciudad"], ["disco", "Disco"], ["latido", "Latido"], ["ojo", "Ojo"], ["radar", "Radar"]];
 const BANDAS = 32;
 function senalDeTema(id = "") {
   let h = 0;
@@ -176,9 +181,14 @@ function visualizador(lienzo) {
   }
   if ("ResizeObserver" in window) new ResizeObserver(medir).observe(lienzo);
   medir();
-  function dibujar({ niveles, onda, izq, der, bombo = 0, pulso = 0 }) {
+  const mas = modosNuevos(ctx, () => ({ W, H, colores }));
+  let bomboAntes = 0;
+  function dibujar(senal) {
+    const { niveles, onda, izq, der, bombo = 0, pulso = 0 } = senal;
     const { claro, fuerte, acido } = colores;
     ctx.clearRect(0, 0, W, H);
+    senal.golpe = bombo > .55 && bomboAntes <= .55;  // el bombo recién entró (cohetes, gotas, latido)
+    bomboAntes = bombo;
     for (let b = 0; b < BANDAS; b++) picos[b] = Math.max(niveles[b], picos[b] - .012);
     historia.push(Float32Array.from(niveles));
     if (historia.length > 22) historia.shift();
@@ -190,7 +200,8 @@ function visualizador(lienzo) {
     maximo = 0;
     for (let k = 0; k < izq.length; k++) maximo = Math.max(maximo, Math.abs(izq[k]), Math.abs(der[k]));
     ganancia += (Math.min(4, .9 / Math.max(.08, maximo)) - ganancia) * .05;
-    if (modo === "barras") {
+    if (mas[modo]) mas[modo](senal);
+    else if (modo === "barras") {
       const n = 24, ancho = W / n, g = ctx.createLinearGradient(0, H, 0, 0);
       g.addColorStop(0, fuerte); g.addColorStop(1, claro);
       for (let k = 0; k < n; k++) {
@@ -346,6 +357,322 @@ function visualizador(lienzo) {
   };
 }
 
+// 14.2: los doce modos nuevos del visualizador. Cada uno guarda su propio estado; reciben la señal (simulada
+// o real) igual que los de antes: niveles (32 bandas, graves primero), onda, izq/der, bombo, pulso y golpe.
+// Los de píxeles gruesos (fuego, plasma) se dibujan en un lienzo chico y se agrandan sin suavizar. Nada
+// destella: lo que se prende se apaga de a poco (máximo 3 destellos por segundo, WCAG 2.3.1).
+function modosNuevos(ctx, medida) {
+  const media = (v, desde = 0, hasta = v.length) => { let t = 0; for (let k = desde; k < hasta; k++) t += v[k]; return t / (hasta - desde); };
+  const rgb = color => { const m = /^#?([\da-f]{6})$/i.exec(color || ""); const n = parseInt(m ? m[1] : "ff372f", 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+  const mezclar = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const azar = n => Math.floor(Math.random() * n);
+  const chico = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d"), c.getContext("2d").createImageData(w, h)]; };
+  const agrandar = (c, W, H) => { ctx.imageSmoothingEnabled = false; ctx.drawImage(c, 0, 0, W, H); ctx.imageSmoothingEnabled = true; };
+  // paleta de 256 tonos con los colores del estilo (de transparente a fuerte, claro, ácido y blanco)
+  let paleta = null, paletaDe = "";
+  const tonos = colores => {
+    const clave = colores.fuerte + colores.claro + colores.acido;
+    if (clave === paletaDe) return paleta;
+    paletaDe = clave;
+    const pasos = [[0, [0, 0, 0], 0], [.3, rgb(colores.fuerte), 210], [.62, rgb(colores.claro), 255], [.86, rgb(colores.acido), 255], [1, [255, 255, 255], 255]];
+    paleta = Array.from({ length: 256 }, (_, k) => {
+      const t = k / 255, j = pasos.findIndex(p => p[0] >= t), [t1, c1, a1] = pasos[Math.max(1, j)], [t0, c0, a0] = pasos[Math.max(0, j - 1)];
+      const f = (t - t0) / (t1 - t0 || 1);
+      return [...mezclar(c0, c1, f), Math.round(a0 + (a1 - a0) * f)];
+    });
+    return paleta;
+  };
+  const [lienzoFuego, ctxFuego, imgFuego] = chico(128, 24), calor = new Uint8Array(128 * 26);
+  const [lienzoPlasma, ctxPlasma, imgPlasma] = chico(96, 16);
+  let tPlasma = 0;
+  const anillos = Array.from({ length: 16 }, (_, k) => ({ z: (k + 1) / 16, c: k % 3 }));
+  let lluvia = [], lluviaDe = "";
+  const GLIFOS = "0123456789ABCDEF$#@%&*+=<>?/\\|";
+  const cohetes = [], chispas = [], ondas = [];
+  let kEsp = .4, lEsp = .6;
+  const edificios = [];
+  let estrellasCiudad = null;
+  const pista = new Float32Array(16);
+  const trazo = new Float32Array(260), latidos = [];
+  let faseLatido = -1, ahoraLatido = 0;
+  const QRS = [0, .08, .14, .06, 0, -.16, 1, -.38, 0, .04, .1, .18, .24, .18, .08, 0];
+  let mirada = 0, parpado = 0, proximoPestaneo = 90, cuadroOjo = 0;
+  const ecos = [];
+  let barridoAntes = 0;
+  return {
+    tunel({ niveles, bombo, pulso }) {  // anillos que vienen hacia ti, deformados por el espectro
+      const { W, H, colores } = medida(), cx = W / 2, cy = H / 2, v = .004 + media(niveles) * .02 + bombo * .012;
+      for (const a of anillos) { a.z -= v; if (a.z <= .06) { a.z += 1; a.c = (a.c + 1) % 3; } }
+      [...anillos].sort((p, q) => q.z - p.z).forEach(a => {
+        const f = .09 / a.z, rx = W * .5 * f, ry = H * .55 * f;
+        ctx.beginPath();
+        for (let j = 0; j <= 48; j++) {
+          const ang = j / 48 * Math.PI * 2 + pulso * Math.PI / 48, b = j % 48 < 24 ? j % 48 : 47 - j % 48, r = 1 + niveles[Math.floor(b * BANDAS / 24)] * .3;
+          const x = cx + Math.cos(ang) * rx * r, y = cy + Math.sin(ang) * ry * r;
+          j ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.strokeStyle = [colores.fuerte, colores.claro, colores.acido][a.c];
+        ctx.globalAlpha = Math.min(1, (1 - a.z) * 1.5);
+        ctx.lineWidth = Math.max(1, 2.5 * f);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+    },
+    matriz({ niveles }) {  // lluvia de caracteres: cada columna cae al ritmo de su banda
+      const { W, H, colores } = medida(), tam = Math.max(10, Math.round(H / 8)), cw = Math.round(tam * .72), cols = Math.ceil(W / cw), filas = Math.ceil(H / tam) + 1;
+      if (lluviaDe !== W + "x" + H) {
+        lluviaDe = W + "x" + H;
+        lluvia = Array.from({ length: cols }, () => ({ y: Math.random() * filas, glifos: Array.from({ length: filas }, () => azar(GLIFOS.length)) }));
+      }
+      ctx.font = "700 " + tam + "px monospace";
+      ctx.textBaseline = "top";
+      lluvia.forEach((col, c) => {
+        const nivel = niveles[Math.floor(c / cols * BANDAS)], largo = 2 + nivel * filas * 1.2;
+        col.y += .06 + nivel * .45;
+        if (col.y - largo > filas) col.y = -Math.random() * 4;
+        if (Math.random() < .08) col.glifos[azar(filas)] = azar(GLIFOS.length);
+        for (let f = Math.max(0, Math.floor(col.y - largo)); f <= Math.min(filas - 1, Math.floor(col.y)); f++) {
+          const d = col.y - f;
+          ctx.globalAlpha = Math.max(0, 1 - d / largo);
+          ctx.fillStyle = d < 1 ? "#fff" : d < 3 ? colores.acido : colores.claro;
+          ctx.fillText(GLIFOS[col.glifos[f]], c * cw, f * tam);
+        }
+      });
+      ctx.globalAlpha = 1;
+    },
+    fuego({ niveles, bombo }) {  // el fuego de los demos de los 90: el calor entra por abajo según cada banda
+      const { W, H, colores } = medida(), w = 128, h = 24, lut = tonos(colores);
+      for (let x = 0; x < w; x++) {
+        const nivel = niveles[Math.floor(x / w * BANDAS)];
+        calor[(h + 1) * w + x] = calor[h * w + x] = Math.min(255, nivel * 300 * (.7 + bombo * .5) + azar(40));
+      }
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const abajo = (y + 1) * w, i = (x + w - 1) % w, d = (x + 1) % w;
+        const v = (calor[abajo + i] + calor[abajo + x] + calor[abajo + d] + calor[(y + 2) * w + x]) / 4.04 - .3;
+        calor[y * w + x] = v > 0 ? v : 0;
+      }
+      const px = imgFuego.data;
+      for (let k = 0; k < w * h; k++) { const c = lut[calor[k]]; px[k * 4] = c[0]; px[k * 4 + 1] = c[1]; px[k * 4 + 2] = c[2]; px[k * 4 + 3] = c[3]; }
+      ctxFuego.putImageData(imgFuego, 0, 0);
+      agrandar(lienzoFuego, W, H);
+    },
+    plasma({ niveles, bombo }) {  // plasma de la demoscene: anda más rápido con la energía; el bombo lo ondula
+      const { W, H, colores } = medida(), w = 96, h = 16, lut = tonos(colores), medios = media(niveles, 8, 20);
+      tPlasma += .03 + media(niveles) * .12;
+      const px = imgPlasma.data;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const dx = x - w / 2, dy = (y - h / 2) * 3;
+        const v = Math.sin(x * .13 + tPlasma) + Math.sin(y * .5 - tPlasma * 1.3) + Math.sin((x + y * 2) * .07 + tPlasma * .7) + Math.sin(Math.sqrt(dx * dx + dy * dy) * (.25 + bombo * .2) - tPlasma * 2);
+        const c = lut[Math.max(0, Math.min(255, Math.round((v + 4) / 8 * 200 + medios * 55)))], k = (y * w + x) * 4;
+        px[k] = c[0]; px[k + 1] = c[1]; px[k + 2] = c[2]; px[k + 3] = Math.round(c[3] * (.45 + medios * .55));
+      }
+      ctxPlasma.putImageData(imgPlasma, 0, 0);
+      agrandar(lienzoPlasma, W, H);
+    },
+    cohetes({ niveles, bombo, golpe }) {  // con cada bombo sube un cohete; revienta en chispas de su color
+      const { W, H, colores } = medida(), energia = media(niveles), paleta = [colores.fuerte, colores.claro, colores.acido];
+      if ((golpe || Math.random() < energia * .04) && cohetes.length < 6) cohetes.push({ x: W * (.1 + Math.random() * .8), y: H, vy: -H * (.045 + energia * .03), c: paleta[azar(3)] });
+      for (let k = cohetes.length - 1; k >= 0; k--) {
+        const q = cohetes[k];
+        q.y += q.vy; q.vy += H * .0018;
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(q.x - 1, q.y, 3, H * .05);
+        if (q.vy >= 0) {
+          cohetes.splice(k, 1);
+          const n = Math.min(80, 24 + Math.round(energia * 60 + bombo * 20));
+          for (let j = 0; j < n && chispas.length < 500; j++) {
+            const a = Math.random() * Math.PI * 2, v = H * (.008 + Math.random() * .022);
+            chispas.push({ x: q.x, y: q.y, vx: Math.cos(a) * v * 1.6, vy: Math.sin(a) * v, vida: 1, c: q.c });
+          }
+        }
+      }
+      const lado = Math.max(2, H / 70);
+      for (let k = chispas.length - 1; k >= 0; k--) {
+        const c = chispas[k];
+        c.x += c.vx; c.y += c.vy; c.vy += H * .0007; c.vida -= .022;
+        if (c.vida <= 0) { chispas.splice(k, 1); continue; }
+        ctx.globalAlpha = c.vida;
+        ctx.fillStyle = c.c;
+        ctx.fillRect(c.x, c.y, lado, lado);
+      }
+      ctx.globalAlpha = 1;
+    },
+    gotas({ niveles, golpe }) {  // cada bombo es una gota que cae en el agua; los agudos, gotitas
+      const { W, H, colores } = medida();
+      if (golpe) ondas.push({ x: W * Math.random(), y: H * (.3 + Math.random() * .5), r: 0, v: H * .025, a: 1, c: colores.claro, g: 2.5 });
+      if (media(niveles, 24) > .45 && Math.random() < .3) ondas.push({ x: W * Math.random(), y: H * (.2 + Math.random() * .7), r: 0, v: H * .012, a: .8, c: colores.acido, g: 1.2 });
+      if (media(niveles, 0, 6) > .5 && Math.random() < .1) ondas.push({ x: W * Math.random(), y: H * .6, r: 0, v: H * .035, a: .7, c: colores.fuerte, g: 3 });
+      for (let k = ondas.length - 1; k >= 0; k--) {
+        const o = ondas[k];
+        o.r += o.v; o.a -= .02;
+        if (o.a <= 0 || ondas.length > 60) { ondas.splice(k, 1); continue; }
+        ctx.globalAlpha = o.a;
+        ctx.strokeStyle = o.c;
+        ctx.lineWidth = Math.max(1, o.g * H / 150);
+        for (const f of [1, .7]) { ctx.beginPath(); ctx.ellipse(o.x, o.y, o.r * f * 1.8, o.r * f * .4, 0, 0, Math.PI * 2); ctx.stroke(); }
+      }
+      ctx.globalAlpha = 1;
+    },
+    espiral({ niveles, bombo, pulso }) {  // espirógrafo: los medios cambian la rueda; los agudos, el lápiz
+      const { W, H, colores } = medida(), cx = W / 2, cy = H / 2, R = H * .46, estirar = Math.min(3, W / H / 2);
+      kEsp += (.22 + media(niveles, 8, 20) * .5 - kEsp) * .05;
+      lEsp += (.35 + media(niveles, 20) * .9 - lEsp) * .05;
+      const giro = pulso * Math.PI / 24, escala = 1 + bombo * .12;
+      ctx.lineWidth = Math.max(1, W / 900);
+      [[colores.fuerte, 0], [colores.acido, Math.PI]].forEach(([color, desfase]) => {
+        ctx.strokeStyle = color;
+        ctx.beginPath();
+        for (let j = 0; j <= 720; j++) {
+          const t = j / 720 * Math.PI * 14, q = (1 - kEsp) / kEsp * t;
+          const x = (1 - kEsp) * Math.cos(t + giro + desfase) + lEsp * kEsp * Math.cos(q - giro), y = (1 - kEsp) * Math.sin(t + giro + desfase) - lEsp * kEsp * Math.sin(q - giro);
+          j ? ctx.lineTo(cx + x * R * escala * estirar, cy + y * R * escala) : ctx.moveTo(cx + x * R * escala * estirar, cy + y * R * escala);
+        }
+        ctx.stroke();
+      });
+    },
+    ciudad({ niveles, bombo }) {  // ciudad de noche que pasa: la altura de cada edificio sale de los graves
+      const { W, H, colores } = medida(), v = W * (.0015 + media(niveles) * .006);
+      estrellasCiudad ||= Array.from({ length: 40 }, () => [Math.random(), Math.random() * .55]);
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      for (const [x, y] of estrellasCiudad) ctx.fillRect(x * W, y * H, 2, 2);
+      ctx.fillStyle = colores.claro;
+      ctx.globalAlpha = .85;
+      ctx.beginPath(); ctx.arc(W * .86, H * .24, H * .12 * (1 + bombo * .15), 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      for (const e of edificios) e.x -= v;
+      while (edificios.length && edificios[0].x + edificios[0].w < 0) edificios.shift();
+      let borde = edificios.length ? edificios[edificios.length - 1].x + edificios[edificios.length - 1].w : 0;
+      while (borde < W) {
+        const w = W * (.03 + Math.random() * .045), banda = azar(BANDAS);
+        edificios.push({ x: borde + W * .004, w, h: H * (.22 + media(niveles, 0, 8) * .5 + Math.random() * .22), banda, semilla: azar(9999) });
+        borde += w + W * .004;
+      }
+      const vw = Math.max(3, H / 30);
+      for (const e of edificios) {
+        ctx.fillStyle = "#0a0f0c";
+        ctx.fillRect(e.x, H - e.h, e.w, e.h);
+        ctx.strokeStyle = colores.fuerte;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(e.x + .5, H - e.h + .5, e.w - 1, e.h);
+        const nivel = niveles[e.banda];
+        for (let y = H - e.h + vw; y < H - vw; y += vw * 2) for (let x = e.x + vw; x < e.x + e.w - vw; x += vw * 2) {
+          const h = (e.semilla * 31 + Math.round(x - e.x) * 7 + Math.round(y) * 13) % 100;
+          if (h < nivel * 90) { ctx.fillStyle = h % 3 ? colores.acido : colores.claro; ctx.fillRect(x, y, vw, vw); }
+        }
+      }
+    },
+    disco({ niveles, pulso }) {  // pista de baile: cada columna es una banda y sus baldosas se encienden y se apagan de a poco
+      const { W, H } = medida(), cols = 16, filas = 5, gw = W / cols, gh = H / filas;
+      for (let c = 0; c < cols; c++) pista[c] = Math.max(media(niveles, c * 2, c * 2 + 2), pista[c] - .03);
+      for (let c = 0; c < cols; c++) for (let f = 0; f < filas; f++) {
+        const prendida = pista[c] * filas * 1.15 > filas - 1 - f, matiz = (c * 23 + f * 40 + pulso * 8) % 360;
+        ctx.fillStyle = prendida ? `hsl(${matiz},95%,${45 + pista[c] * 20}%)` : `hsl(${matiz},40%,10%)`;
+        ctx.fillRect(c * gw + 2, f * gh + 2, gw - 4, gh - 4);
+        if (prendida) { ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(c * gw + 4, f * gh + 4, gw * .3, gh * .18); }
+      }
+    },
+    latido({ niveles, bombo, golpe }) {  // monitor de latidos: cada bombo es un latido; arriba, las pulsaciones por minuto
+      const { W, H, colores } = medida(), ahora = performance.now();
+      if (golpe) { faseLatido = 0; latidos.push(ahora); ahoraLatido = bombo; }
+      while (latidos.length && ahora - latidos[0] > 6000) latidos.shift();
+      for (let paso = 0; paso < 2; paso++) {
+        trazo.copyWithin(0, 1);
+        let v = (Math.random() - .5) * media(niveles, 24) * .08;
+        if (faseLatido >= 0) { v += QRS[faseLatido] * (.55 + ahoraLatido * .45); if (++faseLatido >= QRS.length) faseLatido = -1; }
+        trazo[trazo.length - 1] = v;
+      }
+      ctx.strokeStyle = "rgba(61,255,110,.12)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let x = 0; x < W; x += H / 6) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+      for (let y = 0; y < H; y += H / 6) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+      ctx.stroke();
+      ctx.strokeStyle = colores.acido;
+      ctx.lineWidth = Math.max(1.5, H / 90);
+      ctx.beginPath();
+      trazo.forEach((v, k) => { const x = k / (trazo.length - 1) * W, y = H * .6 - v * H * .5; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke();
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(W - 4, H * .6 - trazo[trazo.length - 1] * H * .5 - 3, 6, 6);
+      ctx.fillStyle = colores.claro;
+      ctx.font = Math.round(H * .16) + "px monospace";
+      ctx.textBaseline = "top";
+      ctx.fillText("♥ " + String(latidos.length * 10).padStart(3, "0") + " LPM", H * .08, H * .06);
+    },
+    ojo({ niveles, izq, der, bombo }) {  // un ojo que escucha: la pupila con el bombo, el iris con el espectro, mira hacia el canal más fuerte
+      const { W, H, colores } = medida(), cx = W / 2, cy = H / 2, w = Math.min(W * .3, H * 1.6), h = H * .44;
+      const rms = a => Math.sqrt(a.reduce((t, v) => t + v * v, 0) / a.length);
+      mirada += (Math.max(-1, Math.min(1, (rms(izq) - rms(der)) * 4)) - mirada) * .1;
+      if (++cuadroOjo >= proximoPestaneo) { parpado = 1; proximoPestaneo = cuadroOjo + 100 + azar(80); }
+      parpado = Math.max(0, parpado - .18);
+      const abierto = 1 - Math.sin(parpado * Math.PI);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx - w, cy);
+      ctx.quadraticCurveTo(cx, cy - h * 2 * abierto, cx + w, cy);
+      ctx.quadraticCurveTo(cx, cy + h * 2 * abierto, cx - w, cy);
+      ctx.fillStyle = "#f4efe6";
+      ctx.fill();
+      ctx.clip();
+      const ix = cx - mirada * w * .45, ri = h * .95;
+      for (let b = 0; b < BANDAS; b++) {
+        const a = b / BANDAS * Math.PI * 2;
+        ctx.strokeStyle = b % 2 ? colores.fuerte : colores.claro;
+        ctx.lineWidth = Math.max(2, ri / 10);
+        ctx.beginPath(); ctx.moveTo(ix + Math.cos(a) * ri * .45, cy + Math.sin(a) * ri * .45); ctx.lineTo(ix + Math.cos(a) * ri * (.75 + niveles[b] * .35), cy + Math.sin(a) * ri * (.75 + niveles[b] * .35)); ctx.stroke();
+      }
+      ctx.fillStyle = "#050505";
+      ctx.beginPath(); ctx.arc(ix, cy, ri * (.3 + bombo * .2), 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(ix - ri * .2, cy - ri * .25, ri * .1, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = colores.acido;
+      ctx.lineWidth = Math.max(2, H / 60);
+      ctx.beginPath();
+      ctx.moveTo(cx - w, cy);
+      ctx.quadraticCurveTo(cx, cy - h * 2 * abierto, cx + w, cy);
+      ctx.quadraticCurveTo(cx, cy + h * 2 * abierto, cx - w, cy);
+      ctx.stroke();
+    },
+    radar({ niveles, pulso }) {  // radar: el barrido da una vuelta cada 8 tiempos y marca las bandas encendidas
+      const { W, H, colores } = medida(), cx = W / 2, cy = H / 2, R = H * .46, barrido = pulso * Math.PI / 4 % (Math.PI * 2);
+      ctx.strokeStyle = "rgba(61,255,110,.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (const f of [.33, .66, 1]) { ctx.moveTo(cx + R * f, cy); ctx.arc(cx, cy, R * f, 0, Math.PI * 2); }
+      ctx.moveTo(cx - R, cy); ctx.lineTo(cx + R, cy); ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy + R);
+      ctx.moveTo(0, cy); ctx.lineTo(cx - R - 8, cy); ctx.moveTo(cx + R + 8, cy); ctx.lineTo(W, cy);
+      ctx.stroke();
+      const desde = barridoAntes, hasta = barrido < desde ? barrido + Math.PI * 2 : barrido;
+      for (let b = 0; b < BANDAS; b++) {
+        let a = b / BANDAS * Math.PI * 2;
+        if (a < desde) a += Math.PI * 2;
+        if (a <= hasta && niveles[b] > .3) ecos.push({ a, r: R * (.15 + (1 - niveles[b]) * .8), vida: 1, b });
+      }
+      barridoAntes = barrido;
+      for (let k = 0; k < 14; k++) {  // la estela del barrido
+        ctx.fillStyle = `rgba(61,255,110,${.22 * (1 - k / 14)})`;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, barrido - (k + 1) * .06, barrido - k * .06); ctx.closePath(); ctx.fill();
+      }
+      ctx.strokeStyle = colores.acido;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(barrido) * R, cy + Math.sin(barrido) * R); ctx.stroke();
+      for (let k = ecos.length - 1; k >= 0; k--) {
+        const e = ecos[k];
+        e.vida -= .012;
+        if (e.vida <= 0 || ecos.length > 120) { ecos.splice(k, 1); continue; }
+        ctx.globalAlpha = e.vida;
+        ctx.fillStyle = e.b < 10 ? colores.fuerte : e.b < 21 ? colores.claro : colores.acido;
+        const lado = Math.max(3, H / 40);
+        ctx.fillRect(cx + Math.cos(e.a) * e.r - lado / 2, cy + Math.sin(e.a) * e.r - lado / 2, lado, lado);
+        // a los lados, el eco de cada banda como una lectura en la escala
+        ctx.fillRect(e.b < BANDAS / 2 ? (cx - R - 8) * e.b / (BANDAS / 2) : cx + R + 8 + (W - cx - R - 8) * (e.b - BANDAS / 2) / (BANDAS / 2), cy - lado * 2 * e.vida, lado, lado * 4 * e.vida);
+      }
+      ctx.globalAlpha = 1;
+    }
+  };
+}
+
 // Ventanita flotante del video, que se arrastra por la barra (con el mouse, el dedo o las flechas)
 function ventanaFlotante(titulo) {
   const caja = nodo("div", "senal-flotante");
@@ -366,6 +693,127 @@ function ventanaFlotante(titulo) {
   });
   addEventListener("resize", () => { if (caja.style.left) { const r = caja.getBoundingClientRect(); mover(r.left, r.top); } });
   return { caja, cuerpo };
+}
+
+// 14.2: una sola cosa suena a la vez en Warén FM (66.6 en vivo, su ventana suelta, frecuencia modulada,
+// rotación semanal y su archivo, videoteca): la que empieza avisa y las demás se callan. Entre pestañas y
+// ventanas del sitio el aviso va por BroadcastChannel (lo que llega de otra ventana siempre es «otro»).
+const canalRadio = "BroadcastChannel" in window ? new BroadcastChannel("bm-radio") : null;
+function avisarSonando(quien) {
+  document.dispatchEvent(new CustomEvent("bm:sonando", { detail: quien }));
+  canalRadio?.postMessage(quien);
+}
+function alSonarOtro(yo, callar) {
+  document.addEventListener("bm:sonando", e => { if (e.detail !== yo) callar(); });
+  canalRadio?.addEventListener("message", () => callar());
+}
+
+// Volumen como el de los discos: VOL silencia, la barra sube y baja y la cifra lo dice. En iPhone y iPad no
+// aparece (Safari no deja que una página cambie el volumen: lo mandan los botones del teléfono).
+function perillaVolumen(nombre, aplicar) {
+  const caja = nodo("div", "disco-volumen");
+  const silenciar = Object.assign(nodo("button", "disco-silenciar", "VOL"), { type: "button" });
+  const perilla = Object.assign(nodo("input", "disco-nivel"), { type: "range", min: 0, max: 100, step: 1, value: VOLUMEN_INICIAL });
+  const cifra = nodo("span", "disco-tiempo disco-cifra");
+  caja.append(silenciar, perilla, cifra);
+  const sonido = { nivel: VOLUMEN_INICIAL, mudo: false };
+  const pintar = () => {
+    perilla.value = sonido.nivel;
+    perilla.style.setProperty("--lleno", (sonido.mudo ? 0 : sonido.nivel) + "%");
+    silenciar.setAttribute("aria-pressed", String(sonido.mudo));
+    cifra.textContent = sonido.mudo ? "MUDO" : String(sonido.nivel).padStart(3, "0");
+    aplicar(sonido.nivel, sonido.mudo);
+  };
+  perilla.addEventListener("input", () => { sonido.nivel = Number(perilla.value); sonido.mudo = false; pintar(); });
+  silenciar.addEventListener("click", () => { sonido.mudo = !sonido.mudo; pintar(); });
+  caja.rotular = titulo => { silenciar.setAttribute("aria-label", "Silenciar " + titulo); perilla.setAttribute("aria-label", "Volumen de " + titulo); };
+  caja.rotular(nombre);
+  caja.aplicar = () => aplicar(sonido.nivel, sonido.mudo);
+  if (esIOS) caja.hidden = true;
+  pintar();
+  return caja;
+}
+
+// 14.2: el reproductor de la señal en vivo, aparte, para la página de la radio y para su ventana suelta
+// (senal.html). El reloj manda (enElAire): todxs oyen el mismo segundo. El video va recortado a 200 × 113
+// (14.2): el reproductor sigue de 200 × 200, el mínimo de YouTube, pero solo se ve el rectángulo del video.
+function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
+  const recorte = nodo("div", "senal-recorte");
+  const bloqueado = nodo("div", "en-vivo-bloqueado");
+  bloqueado.hidden = true;
+  recorte.append(bloqueado);
+  let marco = null, sonando = -1, listo = false, reproduciendo = false, nivel = VOLUMEN_INICIAL, mudo = false;
+  const mandar = (func, args = []) => marco?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  const volumen = () => { mandar("setVolume", [nivel]); mandar(mudo ? "mute" : "unMute"); };
+  // 14.1: con el reproductor ya andando, el tema siguiente se carga en el mismo (loadVideoById), como una
+  // lista de YouTube: así sigue sonando con la pestaña en segundo plano. Recargar el iframe ahí no arrancaba.
+  const poner = (ahora = Date.now()) => {
+    const { i, segundo } = enElAire(temas, inicio, ahora);
+    sonando = i;
+    marco.hidden = false;
+    bloqueado.hidden = true;
+    if (listo) { mandar("loadVideoById", [{ videoId: temas[i].id, startSeconds: Math.floor(segundo) }]); return; }
+    reproduciendo = false;
+    marco.src = "https://www.youtube-nocookie.com/embed/" + temas[i].id + "?autoplay=1&start=" + Math.floor(segundo) +
+      "&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+  };
+  // Mensajes del reproductor (con «listening» YouTube los manda): estado (para que el visualizador se
+  // mueva solo cuando suena), pausa desde el video (se retoma: la radio no se pausa) y errores.
+  addEventListener("message", e => {
+    if (!marco || e.source !== marco.contentWindow) return;
+    let datos;
+    try { datos = JSON.parse(e.data); } catch { return; }
+    const estado = datos.info?.playerState;
+    if ((datos.event === "infoDelivery" || datos.event === "onReady") && !listo) { listo = true; volumen(); }
+    if (datos.event === "infoDelivery" && estado !== undefined) {
+      reproduciendo = estado === 1;
+      alCambiar();
+      if (estado === 2) { mandar("seekTo", [Math.floor(enElAire(temas, inicio).segundo), true]); mandar("playVideo"); }
+      // 14.1: terminó el video → el siguiente al tiro. El aviso del reproductor llega aunque la pestaña esté
+      // en segundo plano (los relojes ahí se frenan hasta un minuto); se mira 1,5 s adelante por si el
+      // video dura un poco menos que lo anotado.
+      if (estado === 0) {
+        const despues = Date.now() + 1500, { i, queda } = enElAire(temas, inicio, despues);
+        if (i !== sonando) poner(despues); else setTimeout(() => poner(Date.now() + 1500), queda * 1000);  // terminó antes de lo anotado
+      }
+    }
+    if (datos.event !== "onError") return;
+    // 13.3: si quien tiene los derechos bloquea el tema fuera de YouTube, el reproductor avisa un error;
+    // la señal no se salta (todos deben ir al mismo segundo): se tapa con un aviso hasta el tema siguiente.
+    const { i, segundo, queda } = enElAire(temas, inicio);
+    marco.hidden = true;
+    bloqueado.hidden = false;
+    window.sonidoEfecto?.("error");
+    bloqueado.replaceChildren(
+      nodo("p", "meta", "Señal interrumpida"),
+      nodo("p", "", "«" + temas[i].titulo + "» está bloqueado fuera de YouTube. Sigue en " + minutos(queda) + "."),
+      externo("Oírlo en YouTube", "https://www.youtube.com/watch?v=" + temas[i].id + "&t=" + Math.floor(segundo) + "s", "boton boton-secundario")
+    );
+  });
+  return {
+    recorte,
+    get encendido() { return !!marco; },
+    get reproduciendo() { return !!marco && reproduciendo; },
+    encender() {
+      marco = document.createElement("iframe");
+      listo = false;
+      marco.title = "66.6 EN VIVO en YouTube";
+      marco.allow = "autoplay; encrypted-media";
+      // del mínimo de YouTube (200 × 200), y sin mouse (decisión del colectivo, 24-12): no se puede tocar ni
+      // sale la info de YouTube al pasar encima
+      marco.width = 200;
+      marco.height = 200;
+      marco.tabIndex = -1;
+      marco.addEventListener("load", () => marco?.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
+      recorte.prepend(marco);
+      poner();
+      avisarSonando("envivo");
+    },
+    apagar() { marco?.remove(); marco = null; reproduciendo = false; bloqueado.hidden = true; alCambiar(); },
+    // cada segundo: si el tema cambió (terminó, o el navegador se quedó dormido), se carga el que toca
+    revisar(i) { if (marco && i !== sonando) poner(); if (!marco) sonando = i; },
+    volumen(n, m) { nivel = n; mudo = m; volumen(); }
+  };
 }
 
 function iniciarEnVivo(vivo = {}) {
@@ -396,8 +844,12 @@ function iniciarEnVivo(vivo = {}) {
   avance.setAttribute("aria-label", "Avance del tema");
   avance.setAttribute("aria-valuemin", "0");
   avance.setAttribute("aria-valuemax", "100");
-  const sintonizar = nodo("button", "boton rojo en-vivo-sintonizar", "Sintonizar");
+  // 14.2: Sintonizar es el botón de encendido de un equipo: tecla gruesa con su luz y el símbolo de encender
+  const sintonizar = nodo("button", "en-vivo-sintonizar");
   sintonizar.type = "button";
+  const rotuloSintonizar = nodo("span", "en-vivo-sintonizar-rotulo", "Sintonizar");
+  sintonizar.append(nodo("span", "en-vivo-sintonizar-luz"), nodo("span", "en-vivo-sintonizar-icono", "⏻"), rotuloSintonizar);
+  sintonizar.querySelectorAll(".en-vivo-sintonizar-luz, .en-vivo-sintonizar-icono").forEach(e => e.setAttribute("aria-hidden", "true"));
   texto.append(ahora, avance);
   // Visualizador a todo el ancho, con sus modos abajo
   const pantallaVisual = nodo("div", "en-vivo-visual");
@@ -467,13 +919,22 @@ function iniciarEnVivo(vivo = {}) {
   historial.append(nodo("summary", "", "Lo que sonó"), lista);
   const pie = nodo("div", "en-vivo-pie");
   pie.append(modos, perilla, historial);
-  caja.append(letrero, texto, sintonizar, pantallaVisual, pie);
 
-  let marco = null, sonando = -1, energia = 0, reproduciendo = false, senal = senalDeTema(temas[0].id);
+  let sonando = -1, energia = 0, senal = senalDeTema(temas[0].id);
+  const reproductor = reproductorEnVivo(temas, vivo.inicio);
+  const volumen = perillaVolumen("66.6 en vivo", (n, m) => reproductor.volumen(n, m));
+  volumen.classList.add("en-vivo-volumen");
+  const mandosVivo = nodo("div", "en-vivo-mandos");
+  mandosVivo.append(sintonizar, volumen);
+  caja.append(letrero, texto, mandosVivo, pantallaVisual, pie);
   const flotante = ventanaFlotante("señal_66.6.exe");
-  const bloqueado = nodo("div", "en-vivo-bloqueado");
-  bloqueado.hidden = true;
-  flotante.cuerpo.append(bloqueado);
+  // 14.2: sacar la señal a una ventana aparte (senal.html), que sigue sonando al cambiar de página
+  const sacar = Object.assign(nodo("button", "senal-flotante-sacar", "⧉"), { type: "button", title: "Sacar a una ventana aparte (sigue sonando al cambiar de página)" });
+  sacar.setAttribute("aria-label", "Sacar la señal a una ventana aparte");
+  // Aquí sigue sonando hasta que se sintoniza allá (entonces avisa y esta se apaga sola)
+  sacar.addEventListener("click", () => open("senal.html", "senal666", "popup,width=236,height=280"));
+  flotante.caja.querySelector(".senal-flotante-barra").append(sacar);
+  flotante.cuerpo.append(reproductor.recorte);
 
   const pintarHistorial = () => lista.replaceChildren(...loQueSono(temas, vivo.inicio).map(({ tema, empezo, ahora: es }) => {
     const li = nodo("li", es ? "sonando" : "");
@@ -487,103 +948,50 @@ function iniciarEnVivo(vivo = {}) {
       ahora.textContent = temas[i].titulo;
       senal = senalDeTema(temas[i].id);
       pintarHistorial();
+      sonando = i;
     }
     relleno.style.width = pct.toFixed(2) + "%";
     avance.setAttribute("aria-valuenow", String(Math.round(pct)));
-    // El reloj manda: si el tema cambió (terminó, o el navegador se quedó dormido), se carga el que toca.
-    if (marco && i !== sonando) poner();
-    if (!marco) sonando = i;
+    reproductor.revisar(i);
   };
   const dibujarUna = () => {
     const { segundo } = enElAire(temas, vivo.inicio);
-    visual.dibujar(real ? real.leer(segundo) : senal(segundo, marco ? Math.max(energia, .5) : .15));
+    visual.dibujar(real ? real.leer(segundo) : senal(segundo, reproductor.encendido ? Math.max(energia, .5) : .15));
   };
   bucleVisible(pantallaVisual, 24, () => {
     const { segundo } = enElAire(temas, vivo.inicio);
-    energia += ((marco && reproduciendo ? 1 : marco ? .12 : .06) - energia) * .08;
+    energia += ((reproductor.reproduciendo ? 1 : reproductor.encendido ? .12 : .06) - energia) * .08;
     visual.dibujar(real ? real.leer(segundo) : senal(segundo, energia));
   });
 
-  // Mensajes del reproductor (con «listening» YouTube los manda): estado (para que el visualizador se
-  // mueva solo cuando suena), pausa desde el video (se retoma: la radio no se pausa) y errores.
-  const mandar = (func, args = []) => marco?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-  addEventListener("message", e => {
-    if (!marco || e.source !== marco.contentWindow) return;
-    let datos;
-    try { datos = JSON.parse(e.data); } catch { return; }
-    const estado = datos.info?.playerState;
-    if (datos.event === "infoDelivery" || datos.event === "onReady") listo = true;
-    if (datos.event === "infoDelivery" && estado !== undefined) {
-      reproduciendo = estado === 1;
-      if (estado === 2) { mandar("seekTo", [Math.floor(enElAire(temas, vivo.inicio).segundo), true]); mandar("playVideo"); }
-      // 14.1: terminó el video → el siguiente al tiro. El aviso del reproductor llega aunque la pestaña esté
-      // en segundo plano (los relojes ahí se frenan hasta un minuto); se mira 1,5 s adelante por si el
-      // video dura un poco menos que lo anotado.
-      if (estado === 0) {
-        const despues = Date.now() + 1500, { i, queda } = enElAire(temas, vivo.inicio, despues);
-        if (i !== sonando) poner(despues); else setTimeout(() => poner(Date.now() + 1500), queda * 1000);  // terminó antes de lo anotado
-      }
-    }
-    if (datos.event !== "onError") return;
-    // 13.3: si quien tiene los derechos bloquea el tema fuera de YouTube, el reproductor avisa un error;
-    // la señal no se salta (todos deben ir al mismo segundo): se tapa con un aviso hasta el tema siguiente.
-    const { i, segundo, queda } = enElAire(temas, vivo.inicio);
-    marco.hidden = true;
-    bloqueado.hidden = false;
-    window.sonidoEfecto?.("error");
-    bloqueado.replaceChildren(
-      nodo("p", "meta", "Señal interrumpida"),
-      nodo("p", "", "«" + temas[i].titulo + "» está bloqueado fuera de YouTube. Sigue en " + minutos(queda) + "."),
-      externo("Oírlo en YouTube", "https://www.youtube.com/watch?v=" + temas[i].id + "&t=" + Math.floor(segundo) + "s", "boton boton-secundario")
-    );
-  });
-  // 14.1: con el reproductor ya andando, el tema siguiente se carga en el mismo (loadVideoById), como una
-  // lista de YouTube: así sigue sonando con la pestaña en segundo plano. Recargar el iframe ahí no arrancaba.
-  let listo = false;
-  const poner = (ahora = Date.now()) => {
-    const { i, segundo } = enElAire(temas, vivo.inicio, ahora);
-    sonando = i;
-    marco.hidden = false;
-    bloqueado.hidden = true;
-    if (listo) { mandar("loadVideoById", [{ videoId: temas[i].id, startSeconds: Math.floor(segundo) }]); return; }
-    reproduciendo = false;
-    marco.src = "https://www.youtube-nocookie.com/embed/" + temas[i].id + "?autoplay=1&start=" + Math.floor(segundo) +
-      "&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+  const apagar = () => {
+    if (!reproductor.encendido) return;
+    reproductor.apagar();
+    flotante.caja.remove();
+    rotuloSintonizar.textContent = "Sintonizar";
+    sintonizar.setAttribute("aria-pressed", "false");
+    caja.classList.remove("sintonizada");
+    document.querySelector("#en-vivo .modelo-3d")?.setAttribute("data-rapidez", "1");  // el CD gira lento apagado
+    window.sonidoEfecto?.("cinta_frena");
   };
+  sintonizar.setAttribute("aria-pressed", "false");
   sintonizar.addEventListener("click", () => {
-    if (marco) {  // segunda vez: apagar
-      marco.remove();
-      marco = null;
-      flotante.caja.remove();
-      sintonizar.textContent = "Sintonizar";
-      caja.classList.remove("sintonizada");
-      document.querySelector("#en-vivo .modelo-3d")?.setAttribute("data-rapidez", "1");  // el CD gira lento apagado
-      window.sonidoEfecto?.("cinta_frena");
-      return;
-    }
-    marco = document.createElement("iframe");
-    listo = false;
-    marco.title = "66.6 EN VIVO en YouTube";
-    marco.allow = "autoplay; encrypted-media";
-    // 14.1: del mínimo de YouTube (200 × 200), y sin mouse (decisión del colectivo, 24-12): no se puede tocar
-    // ni sale la info de YouTube al pasar encima; la ventanita se mueve por su barra
-    marco.width = 200;
-    marco.height = 200;
-    marco.tabIndex = -1;
-    marco.addEventListener("load", () => marco?.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"));
-    flotante.cuerpo.prepend(marco);
+    if (reproductor.encendido) return apagar();  // segunda vez: apagar
     document.body.append(flotante.caja);
-    sintonizar.textContent = "Apagar";
+    reproductor.encender();
+    volumen.aplicar();
+    rotuloSintonizar.textContent = "Apagar";
+    sintonizar.setAttribute("aria-pressed", "true");
     caja.classList.add("sintonizada");
     document.querySelector("#en-vivo .modelo-3d")?.setAttribute("data-rapidez", "3");  // y rápido sonando
     window.sonidoEfecto?.("conexion");
     pedirLogro("sintonia");
-    poner();
   });
+  alSonarOtro("envivo", apagar);
   // OYENTE DE FONDO: media hora seguida con la radio en vivo sonando (se cuenta de a un segundo)
   let segundosOyendo = 0;
   setInterval(() => {
-    segundosOyendo = marco && reproduciendo ? segundosOyendo + 1 : 0;
+    segundosOyendo = reproductor.reproduciendo ? segundosOyendo + 1 : 0;
     if (segundosOyendo === 1800) pedirLogro("oyente30");
   }, 1000);
   pintar();
@@ -625,14 +1033,7 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
   const avance = Object.assign(nodo("input", "disco-avance"), { type: "range", min: 0, max: 1000, value: 0, step: 1 });
   const reloj = nodo("span", "disco-tiempo", "0:00 / --:--");
   progreso.append(avance, reloj);
-  const volumen = nodo("div", "disco-volumen");
-  const silenciar = nodo("button", "disco-silenciar", "VOL");
-  silenciar.type = "button";
-  silenciar.setAttribute("aria-pressed", "false");
-  const perilla = Object.assign(nodo("input", "disco-nivel"), { type: "range", min: 0, max: 100, step: 1, value: 80 });
-  const cifra = nodo("span", "disco-tiempo disco-cifra");
-  volumen.append(silenciar, perilla, cifra);
-  if (esIOS) volumen.hidden = true;  // en iPhone el volumen lo mandan los botones del teléfono
+  const volumen = perillaVolumen("la frecuencia modulada", (nivel, mudo) => { audio.volume = nivel / 100; audio.muted = mudo; });
   const estadoAudio = nodo("p", "subdato estado-fm");
   estadoAudio.setAttribute("role", "status");
   frente.append(pantalla, audio, progreso, volumen, estadoAudio);
@@ -652,18 +1053,6 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
     arrastrando = false;
     if (isFinite(audio.duration)) audio.currentTime = audio.duration * avance.value / 1000;
   });
-  const sonido = { nivel: 80, mudo: false };
-  const pintarVolumen = () => {
-    perilla.value = sonido.nivel;
-    perilla.style.setProperty("--lleno", (sonido.mudo ? 0 : sonido.nivel) + "%");
-    silenciar.setAttribute("aria-pressed", String(sonido.mudo));
-    cifra.textContent = sonido.mudo ? "MUDO" : String(sonido.nivel).padStart(3, "0");
-    audio.volume = sonido.nivel / 100;
-    audio.muted = sonido.mudo;
-  };
-  pintarVolumen();
-  perilla.addEventListener("input", () => { sonido.nivel = Number(perilla.value); sonido.mudo = false; pintarVolumen(); });
-  silenciar.addEventListener("click", () => { sonido.mudo = !sonido.mudo; pintarVolumen(); });
   // Teclas de casetera: la que está sonando queda hundida
   const pintarTeclas = () => {
     const sonando = !audio.paused && !audio.ended;
@@ -683,10 +1072,11 @@ function iniciarRadio(radio, tocatas, datosRadio = {}) {
     play.setAttribute("aria-label", "Reproducir " + programa.titulo);
     pausa.setAttribute("aria-label", "Pausar " + programa.titulo);
     avance.setAttribute("aria-label", "Avance de " + programa.titulo);
-    silenciar.setAttribute("aria-label", "Silenciar " + programa.titulo);
-    perilla.setAttribute("aria-label", "Volumen de " + programa.titulo);
+    volumen.rotular(programa.titulo);
   }
   audio.addEventListener("playing", () => { equipo.classList.add("suena"); estadoAudio.textContent = ""; });
+  audio.addEventListener("play", () => avisarSonando("fm"));  // 14.2: una cosa a la vez
+  alSonarOtro("fm", () => audio.pause());
   for (const evento of ["pause", "ended", "emptied", "error"]) {
     audio.addEventListener(evento, () => equipo.classList.remove("suena"));
   }
@@ -743,6 +1133,7 @@ function iniciarVideoteca(radio) {
     mostrar.hidden = false;
   };
   botones.forEach(b => b.addEventListener("click", () => elegir(b.dataset.tele)));
+  alSonarOtro("tele", () => [bm, xm].forEach(c => c?.querySelector(".tele")?.apagar?.()));  // 14.2: una cosa a la vez
   // Enlaces de antes de la 11.5: Warén XM tenía su propia sección
   if (/^#(waren-xm|xm)$/.test(location.hash)) {
     elegir("xm");
@@ -806,6 +1197,7 @@ function videoYoutube(video) {
   miniatura.loading = "lazy";
   boton.append(miniatura, nodo("span", "video-play", "▶"));
   boton.addEventListener("click", () => {
+    avisarSonando("tele");  // 14.2: una cosa a la vez
     const marco = document.createElement("iframe");
     marco.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
     marco.title = video.titulo || "Video de YouTube";
@@ -1137,12 +1529,14 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
     const mandar = (orden, args = []) => marco?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: orden, args }), "*");
     // estado: "parado" (las dos teclas arriba), "sonando" (play hundida) o "pausado" (pausa hundida)
     const poner = estado => {
+      if (estado === "sonando" && !ficha.classList.contains("girando")) avisarSonando("rotacion");  // 14.2: una cosa a la vez
       play.setAttribute("aria-pressed", String(estado === "sonando"));
       pausa.setAttribute("aria-pressed", String(estado === "pausado"));
       ficha.classList.toggle("girando", estado === "sonando");
       girar(estado === "sonando");
       if (estado === "sonando" && discoSonando && discoSonando !== control) discoSonando.pausar();
       if (estado === "sonando") discoSonando = control;
+      control.sonando = estado === "sonando";
       eventos.alCambiar?.(control, estado);
     };
     const mostrarTiempo = (actual, total) => {
@@ -1325,6 +1719,7 @@ const autoriaEnTexto = disco => {
 function iniciarRotacion(radio, artistas) {
   const caja = document.getElementById("rotaciones");
   if (!caja) return;
+  alSonarOtro("rotacion", () => { if (discoSonando?.sonando) discoSonando.pausar(); });  // 14.2: una cosa a la vez (también el archivo semanal)
   const semanas = semanasDeRotacion(radio);
   if (!semanas.length) { caja.append(nodo("p", "transmisiones-vacio", "La selección de la semana se anunciará aquí.")); return; }
   // Arriba, solo la semana al aire (las que vienen son sorpresa); las anteriores bajan al archivo (9.10)
@@ -1726,24 +2121,17 @@ function iniciarCodec(codec, datos = {}) {
       document.dispatchEvent(new CustomEvent("bm:anotar", { detail: { lista: "pistas", valor: secreto.id } }));
       return [...inicio, { texto: "«" + secreto.pista + "»", nivel: secreto.nivel || 5 }];
     },
+    // 14.2: siempre un artista y algo de su discografía (solo entran lxs que tienen discos anotados)
     recomendacion() {
-      const musicales = (datos.artistas || []).filter(a => (a.tipo || "musical") === "musical" && (a.tocatas || []).length);
-      const conDiscos = musicales.filter(a => (a.discografia || []).some(d => d.titulo));
-      const artista = conDiscos.length && Math.random() < .5 ? elegirUna(conDiscos) : elegirUna(musicales);
+      const conDiscos = (datos.artistas || []).filter(a => (a.tipo || "musical") === "musical" && (a.discografia || []).some(d => d.titulo));
+      const artista = elegirUna(conDiscos);
       if (!artista) return [una("recomendacionInicio", ["¡UNA RECOMENDACIÓN!!!"]), "...EL ARCHIVO ESTÁ VACÍO. ¡ANDA A UNA TOCATA Y DESPUÉS ME CUENTAS!!!"];
-      const fichaArtista = fichaArtistaURL(artista.id);
       const nombre = artista.nombre.toUpperCase();
-      const discos = (artista.discografia || []).filter(d => d.titulo);
-      let linea;
-      if (discos.length && Math.random() < .7) {
-        const disco = elegirUna(discos);
-        const titulo = disco.titulo.toUpperCase();
-        const enlaces = { [nombre]: fichaArtista };
-        if (disco.url) enlaces[titulo] = disco.url;
-        linea = { texto: "[[" + titulo + "]]" + (disco.anio ? " (" + disco.anio + ")" : "") + ", ¡DE [[" + nombre + "]]!!!", enlaces };
-      } else {
-        linea = { texto: "¡[[" + nombre + "]]!!!", enlaces: { [nombre]: fichaArtista } };
-      }
+      const disco = elegirUna(artista.discografia.filter(d => d.titulo));
+      const titulo = disco.titulo.toUpperCase();
+      const enlaces = { [nombre]: fichaArtistaURL(artista.id) };
+      if (disco.url) enlaces[titulo] = disco.url;
+      const linea = { texto: "[[" + titulo + "]]" + (disco.anio ? " (" + disco.anio + ")" : "") + ", ¡DE [[" + nombre + "]]!!!", enlaces };
       return [una("recomendacionInicio", ["¡UNA RECOMENDACIÓN!!!"]), una("recomendacionPresenta", ["TE PRESENTO A..."]), linea];
     },
     personal: () => [una("personalInicio", ["¡UNA PREGUNTA PERSONAL!!!"]), una("personal", ["TRANSMITO DESDE EL SUBSUELO."])],
@@ -1834,4 +2222,4 @@ function iniciarCodec(codec, datos = {}) {
   transmisionPendiente();
 }
 
-window.datosListos.then(datos => iniciarRadio(datos.radio, datos.tocatas, datos));
+window.datosListos?.then(datos => iniciarRadio(datos.radio, datos.tocatas, datos));  // senal.html no carga datos.js

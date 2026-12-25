@@ -1,10 +1,10 @@
 // ==========================================================================
-// THE BOLSING OF NOISAC — versión 10.1
+// NOISAAC — versión 10.1 (14.2: antes «The Bolsing of Noisac»)
 // El juego del sitio: un roguelike de salas al estilo The Binding of Isaac,
 // con Pequeño Noise (del futuro cómic de Laucha) limpiando piezas del basural.
 // Diseño: «TBON MASTERDOC» (Google Docs del colectivo).
 //
-// 10.1: tiene su propia página, The_Bolsing_Of_Noisac.html (basuramoderna.cl/The_Bolsing_Of_Noisac),
+// 10.1: tiene su propia página, noisaac.html (14.2; la dirección vieja The_Bolsing_Of_Noisac lleva ahí),
 // que el botón [[GAMER]] y el buscador abren en una pestaña nueva. Ya no es el juego de cuando se
 // corta internet: ese volvió a ser la rata que salta (Sin señal, en js/juegos.js).
 // No descarga nada más: los dibujos, la música y los sonidos se hacen con código.
@@ -467,6 +467,8 @@
   //    El tema es propio: lento, grave y lúgubre, en re menor (re · si bemol · sol · la).
   //    En los jefes se suma una batería hardcore punk con doble bombo.
   // ------------------------------------------------------------------
+  // 14.2: la explosión de Deltarune (assets/drive/terceros), dibujada en el lienzo del juego
+  const TIRA_EXPLOSION = Object.assign(new Image(), { src: "assets/drive/terceros/explosion-tira.webp" });
   const Sonido = (() => {
     let ctx = null, maestro = null, musica = null, reloj = 0, siguiente = 0, paso16 = 0, conBateria = false, sonando = false;
     let activado = true;
@@ -683,17 +685,17 @@
     // --- Ventana ---
     ventana = nodo("div", "ventana sin-senal noisac" + (pagina ? " en-pagina" : ""));
     ventana.setAttribute("role", "dialog");
-    ventana.setAttribute("aria-label", "The Bolsing of Noisac");
+    ventana.setAttribute("aria-label", "NOISAAC");
     ventana.setAttribute("aria-modal", "true");
     const barra = nodo("div", "ventana-barra");
-    barra.append(nodo("span", "", "the_bolsing_of_noisac.exe"));
+    barra.append(nodo("span", "", "noisaac.exe"));
     const cuerpo = nodo("div", "ventana-cuerpo");
     const aviso = nodo("p", "noisac-aviso", porCorte ? "Se cortó internet. Mientras vuelve la señal, limpia el basural." : "Limpia el basural, pieza por pieza.");
     aviso.setAttribute("aria-live", "polite");
     const lienzo = nodo("canvas");
     lienzo.width = W; lienzo.height = H;
     lienzo.tabIndex = 0;
-    lienzo.setAttribute("aria-label", "The Bolsing of Noisac: " + (tactil ? "palanca izquierda para moverse, derecha para disparar" : "WASD para moverse, flechas para disparar, E bomba, Q ítem activo, M sonido"));
+    lienzo.setAttribute("aria-label", "NOISAAC: " + (tactil ? "palanca izquierda para moverse, derecha para disparar" : "WASD para moverse, flechas para disparar, E bomba, Q ítem activo, M sonido"));
     const pie = nodo("div", "sin-senal-pie");
     const marcador = nodo("span", "", "PIEZA 0 · PUNTOS 0");
     const botonSonido = nodo("button", "boton-sistema", Sonido.activado ? "Sonido: sí" : "Sonido: no");
@@ -759,7 +761,7 @@
         pieza: 0, puntos: 0, j: nuevoJugador(), sala: null, guardada: null,
         orden: barajar(PISOS), vuelta: 0, jefesCola: barajar(Object.keys(JEFES)), jefesVencidos: 0,
         bombas: 1, activo: null, recientes: [], hackeado: false, glitch: 0,
-        lagrimas: [], balas: [], peligros: [], part: [], bombasPuestas: [], rayos: [], ondas: [], caidas: [],
+        lagrimas: [], balas: [], peligros: [], part: [], bombasPuestas: [], rayos: [], ondas: [], caidas: [], explosiones: [],
         mensaje: null, vs: null, muerte: 0, nivel: 0
       };
       for (const id of opciones.items || []) tomarPasivo(id, true);
@@ -776,7 +778,7 @@
 
     // --- Salas ---
     function crearSala(tipo, entradaLado) {
-      const sala = { tipo, entrada: entradaLado, salida: null, secreta: null, limpia: false, cerrada: false, rocas: [], enemigos: [], cosas: [], marcas: [] };
+      const sala = { tipo, entrada: entradaLado, salida: null, secreta: null, limpia: false, cerrada: false, rocas: [], pozos: [], enemigos: [], cosas: [], marcas: [] };
       const libres = LADOS.filter(l => l !== entradaLado);
       if (tipo === "tutorial") { sala.salida = "arriba"; sala.limpia = true; return sala; }
       if (tipo === "secreta") return sala;
@@ -786,13 +788,66 @@
       if (tipo === "normal") ponerRocas(sala);
       return sala;
     }
+    // 14.2: salas de plantilla, como en The Binding of Isaac: un repertorio de formas (rocas «#», pozos «o»)
+    // que se da vuelta al azar. Se prueba hasta que se pueda caminar de la puerta de entrada a la de salida
+    // (y a la secreta) sin bombas; si ninguna sirve, la sala queda vacía. Los pozos no tienen fondo: nadie
+    // camina por encima (Noise no se cae: son como paredes), pero las lágrimas, las balas y lo que vuela pasan.
+    // A veces una roca va marcada con una X: con una bomba suelta algo (bomba, medio corazón o un ítem).
+    const PLANTILLAS = [
+      ["...............", "...............", "..#.........#..", "...............", "...............", "...............", "..#.........#..", "...............", "..............."],
+      ["...............", "...............", "....ooo.ooo....", "....o.....o....", "...............", "....o.....o....", "....ooo.ooo....", "...............", "..............."],
+      ["...............", ".......#.......", ".......#.......", "...............", ".###.......###.", "...............", ".......#.......", ".......#.......", "..............."],
+      ["oo...........oo", "o.............o", "...............", "......###......", "......#.#......", "......###......", "...............", "o.............o", "oo...........oo"],
+      ["...............", ".#...........#.", "..#.........#..", "...#.......#...", "...............", "...#.......#...", "..#.........#..", ".#...........#.", "..............."],
+      ["...............", ".ooooo...ooooo.", "...............", "...............", "...............", "...............", "...............", ".ooooo...ooooo.", "..............."],
+      ["...............", "...............", ".....#####.....", "....#.....#....", "...............", "....#.....#....", ".....#####.....", "...............", "..............."],
+      ["...............", ".##.##...##.##.", "...............", ".#...........#.", ".#...........#.", ".#...........#.", "...............", ".##.##...##.##.", "..............."],
+      ["...............", "...ooooooooo...", "...o.......o...", "...o.......o...", "...............", "...o.......o...", "...o.......o...", "...ooooooooo...", "..............."],
+      ["...............", "...............", "..#..#...#..#..", "...............", "...............", "...............", "..#..#...#..#..", "...............", "..............."],
+      ["...............", "..oo.......oo..", ".o...........o.", "...............", "...............", "...............", ".o...........o.", "..oo.......oo..", "..............."],
+      ["...............", "..##.......##..", "..##.......##..", "...............", "......###......", "...............", "..##.......##..", "..##.......##..", "..............."],
+      ["...............", "..###..........", "....###........", "......###......", "...............", "........###....", "..........###..", "...............", "..............."],
+      ["...............", "...............", "...............", "ooooooo.ooooooo", "...............", "...............", "...............", "...............", "..............."],
+      ["...............", ".#.#.#...#.#.#.", "...............", "..o.o.....o.o..", "...............", "..o.o.....o.o..", "...............", ".#.#.#...#.#.#.", "..............."],
+      ["...............", "...............", "...............", "...............", "...............", "...............", "...............", "...............", "..............."]
+    ];
+    const CELDA_PUERTA = { arriba: [7, 0], abajo: [7, 8], izq: [0, 4], der: [14, 4] };
     function ponerRocas(sala) {
-      const pares = Math.floor(azar(0, 3.6));
-      for (let i = 0; i < pares; i++) {
-        const c = Math.floor(azar(1, 6)), f = Math.floor(azar(1, 8));
-        if (f === 4) continue;
-        for (const col of [c, 14 - c]) sala.rocas.push({ x: IZQ + col * 16, y: ARR + f * 16, w: 16, h: 16 });
+      const destinos = [sala.salida, sala.secreta?.lado].filter(Boolean);
+      for (const plantilla of barajar(PLANTILLAS.slice(0, -1)).concat([PLANTILLAS[PLANTILLAS.length - 1]])) {
+        const volteoX = Math.random() < .5, volteoY = Math.random() < .5;
+        const grilla = (volteoY ? [...plantilla].reverse() : plantilla).map(f => [...(volteoX ? [...f].reverse().join("") : f)]);
+        for (const [c, f] of Object.values(CELDA_PUERTA)) {  // frente a cada puerta, dos casillas libres
+          grilla[f][c] = ".";
+          grilla[f + (f === 0 ? 1 : f === 8 ? -1 : 0)][c + (c === 0 ? 1 : c === 14 ? -1 : 0)] = ".";
+        }
+        const alcanzable = caminable(grilla, CELDA_PUERTA[sala.entrada]);
+        if (!destinos.every(l => alcanzable.has(CELDA_PUERTA[l].join(",")))) continue;
+        sala.alcanzable = alcanzable;
+        grilla.forEach((fila, f) => fila.forEach((letra, c) => {
+          const celda = { x: IZQ + c * 16, y: ARR + f * 16, w: 16, h: 16 };
+          if (letra === "#") sala.rocas.push(celda);
+          else if (letra === "o") sala.pozos.push(celda);
+        }));
+        // una roca marcada a lo más por sala, y solo si se puede llegar a su lado
+        const marcables = sala.rocas.filter(k => [[-1, 0], [1, 0], [0, -1], [0, 1]].some(([dc, df]) => alcanzable.has(((k.x - IZQ) / 16 + dc) + "," + ((k.y - ARR) / 16 + df))));
+        if (marcables.length && Math.random() < .35) elegir(marcables).marca = true;
+        return;
       }
+    }
+    // Casillas a las que se llega caminando desde «inicio» (sin pasar por rocas ni pozos)
+    function caminable(grilla, inicio) {
+      const vistas = new Set([inicio.join(",")]), cola = [inicio];
+      while (cola.length) {
+        const [c, f] = cola.shift();
+        for (const [dc, df] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const nc = c + dc, nf = f + df, k = nc + "," + nf;
+          if (nc < 0 || nc > 14 || nf < 0 || nf > 8 || vistas.has(k) || grilla[nf][nc] !== ".") continue;
+          vistas.add(k);
+          cola.push([nc, nf]);
+        }
+      }
+      return vistas;
     }
     // Un lugar sin rocas y lejos de Noisac (o de la puerta por donde va a entrar, si la sala es nueva)
     function puntoDeEntrada(lado) {
@@ -803,7 +858,8 @@
       const desde = sala === J.sala ? J.j : puntoDeEntrada(sala.entrada);
       for (let i = 0; i < 60; i++) {
         const p = { x: azar(IZQ + 14, DER - 14), y: azar(ARR + 14, ABA - 14) };
-        if (!chocaRoca(p.x, p.y, r + 4, sala) && dist(p, desde) > lejos) return p;
+        const celda = Math.floor((p.x - IZQ) / 16) + "," + Math.floor((p.y - ARR) / 16);
+        if (!chocaRoca(p.x, p.y, r + 4, sala) && !chocaPozo(p.x, p.y, r + 2, sala) && (!sala.alcanzable || sala.alcanzable.has(celda)) && dist(p, desde) > lejos) return p;
       }
       return { x: CX, y: ARR + 24 };
     }
@@ -836,7 +892,7 @@
     }
     function entrarSala(sala) {
       J.sala = sala;
-      J.lagrimas = []; J.balas = []; J.peligros = []; J.bombasPuestas = []; J.caidas = []; J.rayos = []; J.ondas = [];
+      J.lagrimas = []; J.balas = []; J.peligros = []; J.bombasPuestas = []; J.caidas = []; J.rayos = []; J.ondas = []; J.explosiones = [];
       const d = puntoDeEntrada(sala.entrada);
       J.j.x = d.x; J.j.y = d.y;
       J.j.historial = [];
@@ -849,6 +905,9 @@
     function chocaRoca(x, y, r = 0, sala = J.sala) {
       return sala.rocas.some(k => x + r > k.x && x - r < k.x + k.w && y + r > k.y && y - r < k.y + k.h);
     }
+    function chocaPozo(x, y, r = 0, sala = J.sala) {
+      return (sala.pozos || []).some(k => x + r > k.x && x - r < k.x + k.w && y + r > k.y && y - r < k.y + k.h);
+    }
     function puertaAbierta(lado) {
       const s = J.sala;
       if (lado === s.entrada && s.tipo === "secreta") return true;
@@ -859,9 +918,9 @@
     function mover(o, dx, dy, r, { rocas = true, puertas = false } = {}) {
       let pared = "";
       o.x += dx;
-      if (rocas && chocaRoca(o.x, o.y, r)) { o.x -= dx; pared = "roca"; }
+      if (rocas && (chocaRoca(o.x, o.y, r) || chocaPozo(o.x, o.y, r))) { o.x -= dx; pared = "roca"; }
       o.y += dy;
-      if (rocas && chocaRoca(o.x, o.y, r)) { o.y -= dy; pared = "roca"; }
+      if (rocas && (chocaRoca(o.x, o.y, r) || chocaPozo(o.x, o.y, r))) { o.y -= dy; pared = "roca"; }
       const enPuertaH = Math.abs(o.x - CX) < 9, enPuertaV = Math.abs(o.y - CY) < 9;
       const minX = IZQ + r - (puertas && enPuertaV && puertaAbierta("izq") ? 14 : 0), maxX = DER - r + (puertas && enPuertaV && puertaAbierta("der") ? 14 : 0);
       const minY = ARR + r - (puertas && enPuertaH && puertaAbierta("arriba") ? 14 : 0), maxY = ABA - r + (puertas && enPuertaH && puertaAbierta("abajo") ? 14 : 0);
@@ -873,7 +932,7 @@
 
     // --- Enemigos comunes ---
     function crearEnemigo(tipo, lugar, sala = J.sala) {
-      const b = ENEMIGOS[tipo], m = 1 + J.nivel * .12, vida = b.vida * (1 + J.nivel * .3);
+      const b = ENEMIGOS[tipo], m = 1 + J.nivel * .12, vida = b.vida * .7 * (1 + J.nivel * .2);  // 14.2: aguantan menos
       let p = lugar;
       if (!p && tipo === "mancha") {
         const lado = elegir(LADOS);
@@ -891,8 +950,26 @@
       const a = angulo(e, J.j);
       return mover(e, Math.cos(a) * vel, Math.sin(a) * vel, e.r, { rocas });
     }
+    // 14.2: nadie empieza a disparar sin avisar. La primera bala de una ráfaga arma el aviso («!» y parpadeo,
+    // medio segundo quieto); las de ese mismo cuadro se guardan y salen juntas al terminar, y las que se pidan
+    // durante el aviso se pierden. Una ráfaga que sigue (balas a menos de 45 cuadros de la anterior) no vuelve a
+    // avisar. Lo que no es un enemigo vivo (lo que cae del techo, una explosión al morir) dispara de una.
     function disparar(e, a, vel, extra = {}) {
+      const avisa = !e.soltando && e.vida > 0 && reloj - (e.ultimaBala ?? -999) >= 45;
+      if (avisa) {
+        if (e.aviso > 0 && e.avisoDesde !== reloj) return;
+        if (e.avisoDesde !== reloj) { e.aviso = e.jefe ? 34 : 26; e.avisoDesde = reloj; e.cola = []; }
+        e.cola.push([a, vel, extra]);
+        return;
+      }
+      if (e.vida > 0) e.ultimaBala = reloj;
       J.balas.push({ x: e.x, y: e.y, vx: Math.cos(a) * vel, vy: Math.sin(a) * vel, r: 2, vida: 360, color: PALETA.p, ...extra });
+    }
+    function soltarCola(e) {
+      e.soltando = true;
+      for (const [a, vel, extra] of e.cola || []) disparar(e, a, vel, extra);
+      e.soltando = false;
+      e.cola = [];
     }
     function anillo(e, n, vel, desfase = 0, extra = {}) { for (let i = 0; i < n; i++) disparar(e, desfase + i * Math.PI * 2 / n, vel, extra); }
     function abanico(e, n, vel, apertura, extra = {}) {
@@ -926,10 +1003,12 @@
         case "paloma":
           if (e.estado === "picada") {
             if (mover(e, e.vx, e.vy, e.r) || --e.cuenta <= 0) e.estado = "";
+          } else if (e.estado === "apunta") {  // 14.2: medio segundo de aviso antes de lanzarse
+            if (--e.cuenta <= 0) { const a = angulo(e, j); e.estado = "picada"; e.vx = Math.cos(a) * 2.4; e.vy = Math.sin(a) * 2.4; e.cuenta = 40; }
           } else {
             if (e.t % 90 === 0) { e.vx = azar(-.5, .5); e.vy = azar(-.5, .5); }
             mover(e, e.vx * e.vel, e.vy * e.vel, e.r);
-            if (e.t % 200 === 199) { const a = angulo(e, j); e.estado = "picada"; e.vx = Math.cos(a) * 2.6; e.vy = Math.sin(a) * 2.6; e.cuenta = 40; }
+            if (e.t % 200 === 199) { e.estado = "apunta"; e.cuenta = 26; }
           }
           break;
         case "gaviota":
@@ -938,7 +1017,8 @@
           if (e.estado === "alto") {
             e.alto = true;
             const a = e.t / 40; mover(e, Math.cos(a) * e.vel, Math.sin(a * 1.3) * e.vel, e.r, { rocas: false });
-            if (--e.cuenta <= 0) { e.estado = "baja"; e.meta = { x: j.x, y: j.y }; e.cuenta = 50; }
+            if (e.cuenta === 36) e.meta = { x: j.x, y: j.y };  // 14.2: marca el lugar antes de bajar
+            if (--e.cuenta <= 0) { e.estado = "baja"; e.cuenta = 50; }
           } else if (e.estado === "baja") {
             const a = angulo(e, e.meta); mover(e, Math.cos(a) * 2.2, Math.sin(a) * 2.2, e.r, { rocas: false });
             if (dist(e, e.meta) < 3 || --e.cuenta <= 0) { e.estado = "suelo"; e.alto = false; e.cuenta = 70; }
@@ -1353,7 +1433,16 @@
       chispas(b.x, b.y, PALETA.o, 16); chispas(b.x, b.y, PALETA.y, 10);
       for (const e of J.sala.enemigos) if (dist(e, b) < R + (e.r || 0)) danar(e, 8 + J.nivel * 2);
       if (dist(J.j, b) < R) herir(2);
-      J.sala.rocas = J.sala.rocas.filter(k => Math.hypot(k.x + 8 - b.x, k.y + 8 - b.y) > R);
+      J.sala.rocas = J.sala.rocas.filter(k => {
+        if (Math.hypot(k.x + 8 - b.x, k.y + 8 - b.y) > R) return true;
+        if (k.marca) {  // 14.2: la roca marcada suelta algo
+          const r = Math.random(), x = k.x + 8, y = k.y + 8;
+          J.sala.cosas.push(r < .12 ? { tipo: "pasivo", id: elegir(Object.keys(PASIVOS)), x, y } : r < .56 ? { tipo: "bomba", x, y } : { tipo: "medio", x, y });
+          J.mensaje = { texto: "¡ROCA MARCADA!", t: 70 };
+        }
+        return false;
+      });
+      J.explosiones.push({ x: b.x, y: b.y, t: 0 });  // 14.2: la explosión de Deltarune, también dentro del juego
       J.balas = J.balas.filter(x => dist(x, b) > R);
       const s = J.sala;
       if (s.secreta && !s.secreta.abierta && s.limpia && dist(b, PUERTA[s.secreta.lado]) < 38) {
@@ -1528,6 +1617,7 @@
         if (e.golpe > 0) e.golpe--;
         if (e.espera > 0) { e.espera--; continue; }
         if (e.aturdido > 0) { e.aturdido--; e.t--; continue; }
+        if (e.aviso > 0) { if (--e.aviso === 0) soltarCola(e); continue; }  // 14.2: quieto mientras avisa
         if (J.afiche && !e.jefe && !e.quieto && !e.nucleo && e.tipo !== "parlante") {
           const a = angulo(e, J.afiche); mover(e, Math.cos(a) * (e.vel || .5), Math.sin(a) * (e.vel || .5), e.r, { rocas: !e.vuela });
         } else if (e.jefe || e.nucleo || e.tipo === "parlante") pasoJefe(e);
@@ -1542,7 +1632,8 @@
         if (e.vida > 0 || e.muerto) continue;
         e.muerto = true;
         chispas(e.x, e.y, e.jefe ? PALETA.r : PALETA.g, e.jefe ? 30 : 8);
-        if (e.tipo === "lata") { anillo(e, 6, 1.4, 0, { color: PALETA.o }); if (dist(e, j) < 18) herir(1); J.ondas.push({ x: e.x, y: e.y, r: 3, max: 18, color: PALETA.o }); Sonido.efecto("explosion"); }
+        if (e.tipo === "lata") { anillo(e, 6, 1.4, 0, { color: PALETA.o }); if (dist(e, j) < 18) herir(1); J.ondas.push({ x: e.x, y: e.y, r: 3, max: 18, color: PALETA.o }); J.explosiones.push({ x: e.x, y: e.y, t: 0 }); Sonido.efecto("explosion"); }
+        if (e.jefe) J.explosiones.push({ x: e.x, y: e.y, t: 0, grande: true });
         if (e.tipo === "buho") for (const x of s.enemigos) if (x.duenio === e) { x.vida = 0; x.invulnerable = false; }
         if (e.jefe) Sonido.efecto("muere");
       }
@@ -1586,6 +1677,8 @@
       J.part = J.part.filter(p => p.t > 0);
       for (const o of J.ondas) o.r += 2.2;
       J.ondas = J.ondas.filter(o => o.r < o.max);
+      for (const x of J.explosiones) x.t++;
+      J.explosiones = J.explosiones.filter(x => x.t < 17 * 3);
       for (const r of J.rayos) r.t--;
       J.rayos = J.rayos.filter(r => r.t > 0);
     }
@@ -1667,7 +1760,7 @@
       // Suelo tallado de la primera sala
       if (s.tipo === "tutorial") {
         const tallado = "rgba(0,0,0,.45)";
-        letras("THE BOLSING OF NOISAC", CX, ARR + 12, tallado, 1, "centro", "");
+        letras("NOISAAC", CX, ARR + 12, tallado, 1, "centro", "");
         if (tactil) {
           letras("PALANCA IZQ: MOVERSE", CX, CY - 22, tallado, 1, "centro", "");
           letras("PALANCA DER: DISPARAR", CX, CY - 12, tallado, 1, "centro", "");
@@ -1679,7 +1772,25 @@
         }
         letras("^ SALIDA ^", CX, ARR + 24, tallado, 1, "centro", "");
       }
-      for (const k of s.rocas) sprite("roca", k.x + 8, k.y + 8);
+      // 14.2: los pozos sin fondo (negro con borde de tierra y un brillo de estática al fondo) y la roca marcada
+      for (const k of s.pozos || []) {
+        ctx.fillStyle = "#050406"; ctx.fillRect(k.x, k.y, 16, 16);
+        ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(k.x, k.y, 16, 3);
+        ctx.fillStyle = "rgba(255,255,255,.07)"; ctx.fillRect(k.x + 4 + (k.x * 7 + reloj / 9 | 0) % 8, k.y + 6 + (k.y * 3) % 7, 1, 1);
+        const vecino = (dx, dy) => (s.pozos || []).some(o => o.x === k.x + dx && o.y === k.y + dy);
+        ctx.fillStyle = "#6d5a44";
+        if (!vecino(0, -16)) ctx.fillRect(k.x, k.y, 16, 1);
+        if (!vecino(0, 16)) ctx.fillRect(k.x, k.y + 15, 16, 1);
+        if (!vecino(-16, 0)) ctx.fillRect(k.x, k.y, 1, 16);
+        if (!vecino(16, 0)) ctx.fillRect(k.x + 15, k.y, 1, 16);
+      }
+      for (const k of s.rocas) {
+        sprite("roca", k.x + 8, k.y + 8);
+        if (k.marca) {  // la X de las rocas que sueltan algo
+          ctx.strokeStyle = PALETA.y; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(k.x + 9, k.y + 8); ctx.lineTo(k.x + 14, k.y + 13); ctx.moveTo(k.x + 14, k.y + 8); ctx.lineTo(k.x + 9, k.y + 13); ctx.stroke();
+        }
+      }
     }
     function dibujarEnemigo(e) {
       if (e.invisible && e.tipo !== "micro") return;
@@ -1722,6 +1833,18 @@
       }
       if (e.aura) { ctx.strokeStyle = PALETA.o; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(e.x, e.y, 44, 0, Math.PI * 2); ctx.stroke(); }
       if (e.aturdido > 0 && !e.jefe) letras("*", e.x, e.y - e.r - 8, PALETA.y, 1, "centro");
+      // 14.2: el aviso antes de cada ataque: «!» sobre la cabeza (como el que ve a Snake) y un anillo que se cierra
+      const avisando = e.aviso > 0 || (e.tipo === "paloma" && e.estado === "apunta");
+      if (avisando) {
+        const t = e.aviso > 0 ? e.aviso / (e.jefe ? 34 : 26) : e.cuenta / 26;
+        letras("!", e.x, e.y - (e.r || 6) - 12 - (e.alto ? 10 : 0), Math.floor(reloj / 4) % 2 ? PALETA.r : PALETA.y, e.jefe ? 2 : 1, "centro");
+        ctx.strokeStyle = PALETA.r; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(e.x, e.y, (e.r || 6) + 2 + t * 10, 0, Math.PI * 2); ctx.stroke();
+      }
+      if (e.tipo === "gaviota" && e.estado === "alto" && e.meta && e.cuenta <= 36) {  // dónde va a bajar
+        ctx.strokeStyle = PALETA.r; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(e.meta.x, e.meta.y, 4 + e.cuenta / 6, 0, Math.PI * 2); ctx.stroke();
+      }
     }
     function dibujarNoisac() {
       const j = J.j;
@@ -1805,6 +1928,11 @@
       }
       for (const p of J.part) { ctx.fillStyle = p.color; ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
       for (const o of J.ondas) { ctx.strokeStyle = o.color; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.stroke(); }
+      // 14.2: la explosión de la carpeta del colectivo (17 cuadros de 79 × 119), en chico
+      if (TIRA_EXPLOSION.complete && TIRA_EXPLOSION.naturalWidth) for (const x of J.explosiones) {
+        const k = Math.min(16, Math.floor(x.t / 3)), esc = x.grande ? .5 : .32;
+        ctx.drawImage(TIRA_EXPLOSION, k * 79, 0, 79, 119, Math.round(x.x - 39.5 * esc), Math.round(x.y - 100 * esc), Math.round(79 * esc), Math.round(119 * esc));
+      }
       for (const r of J.rayos) {
         ctx.strokeStyle = PALETA.y; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(r.x1, r.y1);
         ctx.lineTo((r.x1 + r.x2) / 2 + azar(-4, 4), (r.y1 + r.y2) / 2 + azar(-4, 4)); ctx.lineTo(r.x2, r.y2); ctx.stroke();
@@ -1818,8 +1946,13 @@
     function dibujarTitulo() {
       ctx.fillStyle = "#121014"; ctx.fillRect(0, 0, W, H);
       ruidoFondo(500, "#2a272c"); ruidoFondo(200, "#3c3940");
-      letras("THE BOLSING", CX, 26, PALETA.w, 3, "centro");
-      letras("OF NOISAC", CX, 48, PALETA.y, 3, "centro");
+      // 14.2: NOISAAC, con las letras que tiemblan un poco, como escritas a mano
+      [..."NOISAAC"].forEach((letra, i) => {
+        const x = CX - 6 * 16 / 2 * 1.05 + i * 17, y = 30 + Math.round(Math.sin(i * 1.7 + reloj / 40) * 2);
+        letras(letra, x + 1, y + 1, "#5a0d08", 4, "centro");
+        letras(letra, x, y, i % 3 === 1 ? PALETA.y : PALETA.w, 4, "centro");
+      });
+      letras("LIMPIA EL BASURAL", CX, 56, PALETA.g, 1, "centro");
       sprite("noisac", CX, 98, { esc: 3, cuadro: Math.floor(reloj / 20) % 2 });
       for (let i = 0; i < 20; i++) { ctx.fillStyle = Math.random() < .5 ? PALETA.w : PALETA.G; ctx.fillRect(Math.round(CX - 12 + Math.random() * 24), Math.round(98 - 24 + Math.random() * 6), 3, 3); }
       sprite("bolsa", CX - 50, 106, { esc: 2 }); sprite("raton", CX + 50, 108, { esc: 2, cuadro: Math.floor(reloj / 15) % 2 });

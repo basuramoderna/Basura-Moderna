@@ -63,12 +63,12 @@
   .boleto-b { top: 38%; left: 24%; background: var(--rojo); transform: rotate(5deg); }
   .boleto-c { top: 66%; left: 2%; background: var(--acido); transform: rotate(-3deg); }
 
-  /* ---- Cómo funciona: lo primero, sin titular, cuatro papelitos en fila ---- */
+  /* ---- Cómo funciona (14.2: después de lo que está a la venta, con su titular), cuatro papelitos en fila ---- */
   .pasos-ticketera {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
-    margin-block: clamp(28px, 5vw, 48px) 0;
+    margin-block: 0;
     padding: 0;
     list-style: none;
     counter-reset: paso;
@@ -137,6 +137,122 @@
     color: var(--tinta-acento);
     font: var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
     box-shadow: 3px 3px 0 #050505;
+  }
+  /* 14.2: el talón bajo el afiche: papel hueso, troquelado arriba, lo justo para decidir y el botón */
+  .afiche-venta-talon {
+    position: relative;
+    display: grid;
+    gap: 4px;
+    padding: 14px 14px 12px;
+    background: var(--hueso);
+    color: #050505;
+    font: var(--cuerpo-sistema)/1.25 var(--letra-sistema);
+    text-align: left;
+  }
+  .afiche-venta-talon::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 8px;
+    background: radial-gradient(circle at 50% 0, #050505 3.5px, transparent 4px) 0 0 / 14px 8px repeat-x;
+  }
+  .afiche-venta-titulo {
+    font: 900 1.1rem/1.1 var(--display);
+    text-transform: uppercase;
+  }
+  .afiche-venta-precio {
+    margin-top: 2px;
+    color: var(--rojo-profundo, #b3100a);
+    font-weight: 700;
+  }
+  .afiche-venta-boton {
+    margin-top: 6px;
+    padding: 8px 10px 7px;
+    border: 2px solid #050505;
+    background: var(--rojo);
+    color: #fff;
+    font: 700 var(--cuerpo-sistema)/1 var(--letra-sistema);
+    letter-spacing: .06em;
+    text-align: center;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 #050505;
+  }
+  .afiche-venta:is(:hover, :focus-visible) .afiche-venta-boton {
+    background: var(--acido);
+    color: #050505;
+  }
+  .afiche-venta-prueba {
+    position: absolute;
+    right: -8px;
+    top: 14px;
+    padding: 4px 8px;
+    border: 2px solid #050505;
+    background: #ffe14a;
+    color: #050505;
+    font: 700 13px/1 var(--letra-pixel);
+    text-transform: uppercase;
+    transform: rotate(4deg);
+  }
+
+  /* ---- 14.2: Preguntas frecuentes: carpetas de un clic, como las del explorador viejo ---- */
+  .dudas-ticketera {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+    align-items: start;
+  }
+  .dudas-ticketera details {
+    border: 2px solid #050505;
+    background: var(--hueso);
+    color: #050505;
+    box-shadow: 4px 4px 0 #050505;
+  }
+  .dudas-ticketera summary {
+    padding: 10px 12px 9px 40px;
+    background: url("../../assets/drive/win-carpeta.webp") 10px 50% / 20px no-repeat, linear-gradient(180deg, #fff, #e4dfd2);
+    font: 700 var(--cuerpo-sistema)/1.3 var(--letra-sistema);
+    cursor: var(--cursor-mano);
+  }
+  .dudas-ticketera details[open] summary {
+    background-image: url("../../assets/drive/win-documentos.webp"), linear-gradient(180deg, var(--acido), #a8db12);
+    border-bottom: 2px solid #050505;
+  }
+  .dudas-ticketera summary:focus-visible {
+    outline: 3px solid var(--rojo);
+    outline-offset: 2px;
+  }
+  .dudas-ticketera p {
+    margin: 0;
+    padding: 10px 14px 12px;
+    font: var(--cuerpo-texto)/1.45 var(--letra-texto);
+  }
+  .dudas-ticketera a {
+    color: var(--rojo-profundo, #b3100a);
+    font-weight: 700;
+  }
+  /* ---- 14.2: para quien organiza: un aviso de poste, chico, al final ---- */
+  .nota-organiza {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px 20px 18px;
+    border: 3px solid #050505;
+    background: var(--acido);
+    color: #050505;
+    box-shadow: 6px 6px 0 var(--rojo);
+    transform: rotate(-.8deg);
+  }
+  .nota-organiza h2 {
+    margin: 0 0 6px;
+    font: 900 clamp(1.3rem, 2.6vw, 1.8rem)/1 var(--display);
+    text-transform: uppercase;
+  }
+  .nota-organiza p {
+    margin: 0;
+    font: var(--cuerpo-texto)/1.4 var(--letra-texto);
+  }
+  .nota-organiza a {
+    color: #050505;
+    font-weight: 700;
   }
 
   /* ---- La ficha de venta: se abre bajo los afiches ---- */
@@ -481,6 +597,7 @@
     .ea-qr { grid-row: span 2; }
     .ea-sello { right: 14px; top: 132px; }
     .pasos-ticketera { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .dudas-ticketera { grid-template-columns: minmax(0, 1fr); }
   }
 }
 

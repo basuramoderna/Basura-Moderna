@@ -64,4 +64,4 @@
 
 @keyframes ratita-cruza { from { left: -130px; } to { left: calc(100vw + 20px); } }
 
-@keyframes ratita-trote { 50% { transform: translateY(-2px) rotate(-3deg); } }
+@keyframes ratita-patas { 0%, 50% { background-position-x: 0; } 25% { background-position-x: 50%; } 75% { background-position-x: 100%; } }

@@ -130,7 +130,7 @@ function botonTocataAleatoria(orden, actual) {
     const destino = orden.find(t => t.id === id);
     if (!destino) return;
     document.dispatchEvent(new CustomEvent("bm:zapping"));  // logro ZAPPING
-    tocataAlAzar(orden, destino, canalDe(orden, destino));  // 13.9: con tragamonedas (js/comun.js)
+    zappingA(fichaURL(destino.id), canalDe(orden, destino));  // 14.2: la tragamonedas quedó solo para RANDOM
   });
   return boton;
 }

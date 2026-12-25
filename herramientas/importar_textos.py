@@ -1,11 +1,13 @@
-"""Pasa las pestañas «Textos» y «Logros» de la planilla de Google a js/textos.js (14.1): los textos del sitio
-que se pueden editar sin tocar el código (ventanitas, estilos y mouses de BM//OS, escritorio secreto,
-tragamonedas, la lista del archivo, y el nombre, cómo, frase y pista de cada logro).
+"""Pasa las pestañas de textos y «Logros» de la planilla de Google a js/textos.js (14.1): los textos del sitio
+que se pueden editar sin tocar el código, y el nombre, cómo, frase y pista de cada logro. 14.2: los textos
+vienen en tres pestañas: «Ventanitas» (chistes, avisos útiles y reacciones), «Estilos y mouses» (BM//OS) y
+«Textos» (tragamonedas de RANDOM y la lista del archivo).
 
-    python3 herramientas/importar_textos.py Textos.csv Logros.csv
+    python3 herramientas/importar_textos.py Textos.csv Ventanitas.csv "Estilos y mouses.csv" Logros.csv
 
-«Textos»: columnas «Clave», «Dónde sale» y «Texto». Una celda vacía deja el texto de siempre (el del
-código). En los textos con {tocata}, eso se cambia por el nombre de la tocata.
+Se reconoce cada archivo por sus columnas, en cualquier orden. Pestañas de textos: «Clave», «Dónde sale» y
+«Texto». Una celda vacía deja el texto de siempre (el del código). Lo que va entre llaves ({destino},
+{dato}…) lo cambia el sitio por su valor.
 «Logros»: se leen «ID», «Logro», «Cómo se consigue», «Frase» y «Pista»; el ID y el color no se cambian.
 js/textos.js se carga antes que todo en cada página (herramientas/paginas.py).
 """
@@ -42,8 +44,16 @@ def logros(filas):
 
 
 def main():
-    datos = {"textos": textos(leer(sys.argv[1])), "logros": logros(leer(sys.argv[2])) if len(sys.argv) > 2 else {}}
-    cuerpo = json.dumps(datos, ensure_ascii=False, indent=1)
+    datos = {"textos": {}, "logros": {}}
+    for ruta in sys.argv[1:]:
+        filas = leer(ruta)
+        if filas and any(k and k.startswith("Clave") for k in filas[0]):
+            datos["textos"].update(textos(filas))
+        elif filas and any(k and k.startswith("ID") for k in filas[0]):
+            datos["logros"].update(logros(filas))
+        else:
+            sys.exit(f"{ruta}: no tiene la columna «Clave» ni «ID»")
+    cuerpo = json.dumps(datos, ensure_ascii=False, separators=(",", ":"))  # 14.2: sin espacios (va en todas las páginas)
     (RAIZ / "js/textos.js").write_text("// Lo escribe herramientas/importar_textos.py desde la planilla: no editar a mano.\n"
                                        f"window.BM_TEXTOS = {cuerpo};\n", encoding="utf-8")
     print(f"textos: {len(datos['textos'])} textos y {len(datos['logros'])} logros en js/textos.js")

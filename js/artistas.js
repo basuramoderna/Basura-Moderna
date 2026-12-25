@@ -300,10 +300,7 @@ function iniciarFichaArtista(artistas) {
     texto.append(lista);
   }
   const acciones = nodo("div", "acciones-ficha");
-  acciones.append(botonCompartir({ ...artista, titulo: artista.nombre }, {
-    url: new URL(fichaArtistaURL(artista.id), document.baseURI).href,
-    texto: artista.nombre + " en el archivo de Basura Moderna"
-  }));
+  acciones.append(botonCompartir({ ...artista, titulo: artista.nombre }, { url: new URL(fichaArtistaURL(artista.id), document.baseURI).href }));
   texto.append(acciones);
 
   // HUD con lo que hay en el archivo (capa PS2): solo lo que no es cero.

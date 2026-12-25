@@ -991,8 +991,72 @@
     background: repeating-linear-gradient(90deg, var(--rojo) 0 6px, var(--rojo-claro, #ff8c7a) 6px 8px);
     transition: width 1s linear;
   }
+  /* 14.2: Sintonizar es la tecla de encendido de un equipo: gruesa, con el símbolo ⏻ y una luz que se
+     prende sonando; el volumen de la señal va justo debajo */
+  .en-vivo-mandos {
+    display: grid;
+    gap: 6px;
+    justify-items: stretch;
+  }
   .en-vivo-sintonizar {
-    min-width: 9.5em;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 8px;
+    min-width: 11em;
+    min-height: 48px;
+    padding: 6px 14px 6px 10px;
+    border: 2px solid #000;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #4a4a4a, #1c1c1c 48%, #0c0c0c 52%, #262626);
+    color: #f4efe6;
+    font: 700 var(--cuerpo-sistema)/1 var(--letra-sistema);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -2px 0 rgba(0, 0, 0, .6), 0 4px 0 #000, 0 0 0 2px #5e211d;
+    cursor: var(--cursor-mano);
+  }
+  .en-vivo-sintonizar-luz {
+    width: 10px;
+    height: 10px;
+    border: 1px solid #000;
+    border-radius: 50%;
+    background: #3a0b09;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, .25);
+  }
+  .en-vivo-sintonizar-icono {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff8c7a, var(--rojo) 55%, #6d0d08);
+    color: #fff;
+    font: 18px/1 var(--mono);
+    text-shadow: 0 1px 0 #000;
+  }
+  .en-vivo-sintonizar:is(:hover, :focus-visible) {
+    background: linear-gradient(180deg, #5a5a5a, #262626 48%, #121212 52%, #303030);
+    outline: 2px solid var(--acido);
+    outline-offset: 2px;
+  }
+  .en-vivo-sintonizar:active,
+  .en-vivo-sintonizar[aria-pressed="true"] {
+    translate: 0 3px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .7), 0 1px 0 #000, 0 0 0 2px var(--rojo);
+  }
+  .en-vivo-sintonizar[aria-pressed="true"] .en-vivo-sintonizar-luz {
+    background: #3dff6e;
+    box-shadow: 0 0 8px #3dff6e, inset 0 1px 1px rgba(255, 255, 255, .6);
+  }
+  .en-vivo-sintonizar[aria-pressed="true"] .en-vivo-sintonizar-icono {
+    background: radial-gradient(circle at 35% 30%, #d9ffe0, #3dff6e 55%, #0e6b25);
+    color: #000;
+    text-shadow: none;
+  }
+  .en-vivo-volumen {
+    color: #d8d4cc;
   }
   /* Visualizador: vidrio oscuro con el brillo de arriba, como las pantallas de los reproductores de antes */
   .en-vivo-visual {
@@ -1022,18 +1086,32 @@
     background: linear-gradient(180deg, rgba(255, 255, 255, .12), transparent);
     pointer-events: none;
   }
+  /* 14.2: modos en 2 filas de 12 botones chicos (todos a la vista), la perilla al lado, y «Lo que sonó»
+     siempre abajo a la derecha, cerrado o abierto */
   .en-vivo-pie {
     grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "modos perilla" "historial historial";
+    align-items: start;
     gap: 10px 18px;
   }
   .en-vivo-modos {
-    display: flex;
-    flex-wrap: wrap;
+    grid-area: modos;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 4px;
+  }
+  .perilla-visual {
+    grid-area: perilla;
+  }
+  .en-vivo-historial {
+    grid-area: historial;
+    justify-self: end;
+    max-width: 100%;
+  }
+  .en-vivo-historial summary {
+    text-align: right;
   }
   /* 13.9: perilla «Visual reactivo»: SIMULADO ◐ REAL, una perilla de radio vieja que gira 90° */
   .perilla-visual {
@@ -1095,13 +1173,17 @@
     outline-offset: 2px;
   }
   .en-vivo-modo {
-    min-height: 32px;
-    padding: 4px 10px 3px;
+    min-width: 0;
+    min-height: 28px;
+    padding: 3px 2px 2px;
     border: 2px solid #000;
     border-radius: 3px;
     background: linear-gradient(180deg, #3a3a3a, #1d1d1d);
     color: #bdbdbd;
-    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
+    font: 13px/1 var(--letra-sistema);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     cursor: var(--cursor-mano);
   }
   .en-vivo-modo[aria-pressed="true"] {
@@ -1150,8 +1232,12 @@
     animation: senal-aparece .22s steps(4) both;
   }
   .senal-flotante-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
     margin: 0 -2px;
-    padding: 6px 10px 5px;
+    padding: 6px 4px 5px 10px;
     border-radius: 8px 8px 0 0;
     background: linear-gradient(180deg, #9cc0ff, #2f63e6 45%, #1a3fb3 55%, #3a74f0);
     color: #fff;
@@ -1172,25 +1258,60 @@
   .senal-flotante-cuerpo {
     padding: 3px 1px 0;
   }
-  .senal-flotante iframe {
+  /* 14.2: «sacar a una ventana» (senal.html), en la barra como los botones de una ventana de los 2000 */
+  .senal-flotante-sacar {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #6f9cff, #1f4fd0);
+    color: #fff;
+    font: 13px/1 var(--mono);
+    cursor: var(--cursor-mano);
+  }
+  .senal-flotante-sacar:is(:hover, :focus-visible) {
+    background: var(--acido);
+    color: #000;
+    outline: none;
+  }
+  /* 14.2: solo el rectángulo del video (200 × 112): el reproductor sigue de 200 × 200, el mínimo de
+     YouTube, y las franjas negras de arriba y abajo quedan fuera del recorte */
+  .senal-recorte {
+    position: relative;
+    width: 200px;
+    height: 112px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 0 1px #000;
+  }
+  .senal-recorte iframe {
     display: block;
     width: 200px;
     height: 200px;
-    border: 1px solid #000;
+    margin-top: -44px;
+    border: 0;
     pointer-events: none;  /* solo video: sin mouse sobre YouTube (13.9) */
   }
   .en-vivo-bloqueado {
     display: grid;
     align-content: center;
-    gap: 8px;
+    gap: 4px;
     width: 200px;
-    height: 200px;
-    padding: 12px;
+    height: 112px;
+    padding: 8px 10px;
     background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, .05) 3px 4px), #1b1b1b;
     color: #d8d4cc;
-    font-size: 13px;
+    font-size: 12px;
   }
-  .senal-flotante iframe[hidden],
+  .en-vivo-bloqueado .boton {
+    min-height: 28px;
+    padding: 2px 8px;
+    font-size: 12px;
+  }
+  .senal-recorte iframe[hidden],
   .en-vivo-bloqueado[hidden] {
     display: none;
   }
@@ -1206,6 +1327,26 @@
     from { clip-path: inset(0 0 100% 0); }
     to { clip-path: inset(0); }
   }
+  /* 14.2: bajo 1280 px los 12 modos no caben al lado de la perilla: van a todo el ancho (hasta 1000 px, de 6
+     en 6) y la perilla baja, a la izquierda de «Lo que sonó», que sigue abajo a la derecha */
+  @media (max-width: 1279px) {
+    .en-vivo-pie {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "modos modos" "perilla historial";
+      align-items: center;
+    }
+    .en-vivo-modos {
+      gap: 3px;
+    }
+    .perilla-visual {
+      justify-self: start;
+    }
+  }
+  @media (max-width: 1000px) {
+    .en-vivo-modos {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 760px) {
     .en-vivo.al-aire {
       grid-template-columns: minmax(0, 1fr) auto;
@@ -1218,6 +1359,73 @@
       bottom: calc(80px + env(safe-area-inset-bottom));
       right: 10px;
     }
+    /* 14.2: en celular, la perilla y «Lo que sonó» abajo, a la derecha */
+    .en-vivo-pie {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "modos" "perilla" "historial";
+    }
+    .perilla-visual {
+      justify-self: end;
+    }
+    .en-vivo-sintonizar {
+      min-width: 0;
+    }
+  }
+  /* en celulares angostos, 6 filas de 4: con 6 por fila no cabían «Estrellas» ni «Lissajous» */
+  @media (max-width: 520px) {
+    .en-vivo-modos {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* 14.2: la ventana aparte de la señal (senal.html): la misma ventanita, quieta y a la medida de la ventana */
+  .pagina-senal {
+    margin: 0;
+    min-height: 100vh;
+    background: #05070f;
+  }
+  .senal-suelta {
+    position: static;
+    width: auto;
+    min-height: 100vh;
+    box-shadow: none;
+    border-radius: 0;
+    animation: none;
+  }
+  .senal-suelta .senal-flotante-barra {
+    border-radius: 0;
+  }
+  .senal-suelta .senal-flotante-cuerpo {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 6px 8px 0;
+  }
+  .senal-tema {
+    width: 100%;
+    margin: 0;
+    color: #fff;
+    font: 13px/1.2 var(--letra-sistema);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+  .senal-suelta .en-vivo-mandos {
+    width: 100%;
+  }
+  .senal-suelta .en-vivo-sintonizar {
+    min-width: 0;
+    min-height: 36px;
+    padding-block: 3px;
+  }
+  .senal-suelta .en-vivo-sintonizar-icono {
+    width: 24px;
+    height: 24px;
+    font-size: 15px;
+  }
+  .senal-suelta .disco-volumen {
+    color: #d8d4cc;
   }
 
   /* Frecuencia modulada: el reproductor a la izquierda, las transmisiones a la derecha */

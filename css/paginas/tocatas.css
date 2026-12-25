@@ -769,31 +769,4 @@
     -webkit-text-stroke: 0;
     text-shadow: 2px 2px 0 #000;
   }
-  .intro-artistas {
-    display: grid;
-    gap: 12px;
-    max-width: 760px;
-    padding: 18px 22px;
-    border: 2px solid #000;
-    background: url("../../assets/drive/holograma.webp") right -20px center / 220px no-repeat, var(--hueso);
-    color: var(--tinta-fotocopia);
-    box-shadow: 6px 6px 0 var(--rojo);
-    font-size: 1.05rem;
-  }
-  .intro-artistas p {
-    margin: 0;
-    max-width: 52ch;
-  }
-  .intro-artistas-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-  }
-}
-@layer sitio {
-  .intro-artistas .enlace-linea {
-    color: var(--tinta-fotocopia);
-    border-color: currentColor;
-  }
 }

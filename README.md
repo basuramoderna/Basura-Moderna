@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 14.1
+# BASURAMODERNA.CL VERSIÓN 14.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -26,12 +26,13 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `registro.html` | «Manda tu registro»: formulario para mandar fotos de una tocata (.zip o enlace), con condiciones de crédito y curatoría. Se abre desde cada ficha. |
 | `privacidad.html` | Privacidad y uso de datos: qué se guarda, para qué y cuándo se borra. La abre el botón «Sin rastreo» del pie. |
 | `404.html` | Página de error. También reconoce enlaces viejos y códigos (BMT1, bma3) y manda a la ficha. |
-| `The_Bolsing_Of_Noisac.html`, `no_me_olvides.html` | Juego y página secreta. |
+| `noisaac.html`, `basuraware.html` | Los dos juegos: NOISAAC y BASURAWARE. `The_Bolsing_Of_Noisac.html` solo lleva a `noisaac.html`. |
+| `senal.html` | 66.6 EN VIVO en una ventanita aparte (botón ⧉ de la radio), para seguir oyendo mientras se recorre el sitio. |
 | `colectivo.html`, `editorial-laucha.html`, `waren-fm.html`, `foro.html`, `artistas/index.html` | Redirecciones de direcciones antiguas, para que los enlaces viejos sigan funcionando. |
 | `data/` | Todo el contenido en JSON: tocatas, artistas, radio, editorial, frases, códigos. Se edita desde el panel. |
 | `js/` | Un archivo por página (`inicio`, `archivo`, `artistas`, `editorial`, `fanzine`, `radio`, `mapa`) más los compartidos: `datos` (carga data/), `comun` (utilidades), `y2k` (barra de sistema, buscador, sub-barra, temas), `ps2` (HUD y efectos), `logros`, `juegos`. |
-| `css/sitio.css` | Hoja principal: importa todo en orden. `base/` (fuentes, variables, reglas base), `componentes/` (piezas que se repiten), `paginas/` (lo propio de cada página), `movil.css` y `estados.css` (movimiento reducido, impresión). |
-| `assets/` | Imágenes, afiches, fotos, audio, fuentes, cursores, medallas y tipografías para descargar. `assets/drive/` son los recursos visuales de la carpeta del colectivo, recortados y livianos (íconos de las ventanitas, del buscador y de las barras de ventana, imágenes de perfil, la ratita low-poly, la 404). `assets/drive/terceros/` guarda lo que trae logos de marcas o personajes con dueño (Spotify, Instagram, YouTube, Windows, iTunes, MSN, Trollface, Tails…), usado por decisión del colectivo; está aparte para poder sacarlo rápido si alguien lo pide. `assets/compartir/` y `assets/espejo/` los genera la construcción. |
+| `css/sitio.css` | Hoja principal: importa todo en orden. `base/` (fuentes, variables, reglas base), `componentes/` (piezas que se repiten), `paginas/` (lo propio de cada página), `movil.css` y `estados.css` (movimiento reducido, impresión). Las páginas cargan `css/todo.css`, que la construcción arma con todas esas partes juntas y sin comentarios: se edita en las partes, nunca en `todo.css`. |
+| `assets/` | Imágenes, afiches, fotos, audio, fuentes, cursores, medallas y tipografías para descargar. `assets/drive/` son los recursos visuales de la carpeta del colectivo, recortados y livianos (íconos de las ventanitas, del buscador y de las barras de ventana, imágenes de perfil, la ratita y sus patitas, la 404). `assets/drive/terceros/` guarda lo que trae logos de marcas o personajes con dueño (Spotify, Instagram, YouTube, Windows, iTunes, MSN, Trollface, Tails…), usado por decisión del colectivo; está aparte para poder sacarlo rápido si alguien lo pide. `assets/compartir/` y `assets/espejo/` los genera la construcción. |
 | `herramientas/` | Scripts en Python que construyen lo generado (ver abajo) y el servidor de prueba. |
 | `vendor/leaflet/` | Copia local de Leaflet, la librería del mapa. |
 | `.pages.yml` | Configuración del panel de edición (Pages CMS). |
@@ -45,8 +46,10 @@ Cortes de pantalla del CSS: 1000 px (tablet), 760 px (celular), 520 px y 365 px 
 - **Planilla «Archivo de página Basura Moderna»:** las pestañas Artistas, Rotación y Videoteca se pasan
   al sitio con `herramientas/importar_artistas.py`, `importar_rotacion.py` e `importar_videoteca.py`.
   Inicio va con `importar_inicio.py`; la pestaña DJ (todos los diálogos de La cabina, en bloques «## …»)
-  con `importar_dj.py`; y las pestañas Textos (ventanitas, estilos y mouses, escritorio, tragamonedas,
-  lista del archivo) y Logros con `importar_textos.py`, que escribe `js/textos.js`. La planilla manda:
+  con `importar_dj.py`; y las pestañas Textos (tragamonedas, lista del archivo), Ventanitas (chistes,
+  útiles y reacciones), Estilos y mouses, y Logros con `importar_textos.py`: se baja cada una como CSV
+  y se le pasan todas juntas, en cualquier orden (`python3 herramientas/importar_textos.py Textos.csv
+  Ventanitas.csv "Estilos y mouses.csv" Logros.csv`), y escribe `js/textos.js`. La planilla manda:
   si se cambia en el código un texto que también está ahí, hay que cambiarlo en la planilla.
 - **Tipografías:** todas van bajo la SIL Open Font License 1.1. Subir una al panel es aceptarla.
 

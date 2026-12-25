@@ -83,7 +83,7 @@
     }
   }
 
-  // Pequeño Noise (el mismo de The Bolsing of Noisac, provisorio hasta el sprite dibujado)
+  // Pequeño Noise (el mismo de NOISAAC, provisorio hasta el sprite dibujado)
   const PALETA = { k: "#0d0b10", w: "#f2efe4", G: "#55524b", v: "#c6ff1a" };
   const NOISE = [[
     "...kkkkkk...", "..kwwwwwwk..", ".kwwwwwwwwk.", ".kwkkwwkkwk.", ".kwkvwwkvwk.", ".kwwwwwwwwk.", ".kwwwkkwwwk.",

@@ -1,0 +1,40 @@
+// 14.2: la ventana aparte de la señal (senal.html). Arma el mismo reproductor de la radio
+// (reproductorEnVivo y perillaVolumen, en js/radio.js) con el tema que suena, Sintonizar y el volumen.
+// js/comun.js no se carga aquí: estas dos son sus versiones mínimas.
+function nodo(etiqueta, clase, texto) {
+  const elemento = document.createElement(etiqueta);
+  if (clase) elemento.className = clase;
+  if (texto !== undefined) elemento.textContent = texto;
+  return elemento;
+}
+function externo(texto, destino, clase) {
+  return Object.assign(nodo("a", clase, texto), { href: destino, target: "_blank", rel: "noopener noreferrer" });
+}
+
+addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.json()).then(({ enVivo: vivo = {} }) => {
+  const cuerpo = document.querySelector(".senal-flotante-cuerpo");
+  const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0);
+  if (!temas.length || !Date.parse(vivo.inicio)) { cuerpo.append(nodo("p", "senal-tema", "Sin señal por ahora.")); return; }
+  const reproductor = reproductorEnVivo(temas, vivo.inicio);
+  const tema = nodo("p", "senal-tema");
+  tema.setAttribute("aria-live", "polite");
+  const boton = Object.assign(nodo("button", "en-vivo-sintonizar"), { type: "button" });
+  const rotulo = nodo("span", "en-vivo-sintonizar-rotulo", "Sintonizar");
+  boton.append(nodo("span", "en-vivo-sintonizar-luz"), nodo("span", "en-vivo-sintonizar-icono", "⏻"), rotulo);
+  boton.querySelectorAll(".en-vivo-sintonizar-luz, .en-vivo-sintonizar-icono").forEach(e => e.setAttribute("aria-hidden", "true"));
+  boton.setAttribute("aria-pressed", "false");
+  const volumen = perillaVolumen("66.6 en vivo", (n, m) => reproductor.volumen(n, m));
+  const mandos = nodo("div", "en-vivo-mandos");
+  mandos.append(boton, volumen);
+  cuerpo.append(reproductor.recorte, tema, mandos);
+  const pintar = () => { rotulo.textContent = reproductor.encendido ? "Apagar" : "Sintonizar"; boton.setAttribute("aria-pressed", String(reproductor.encendido)); };
+  boton.addEventListener("click", () => {
+    if (reproductor.encendido) reproductor.apagar();
+    else { reproductor.encender(); volumen.aplicar(); }
+    pintar();
+  });
+  alSonarOtro("envivo", () => { reproductor.apagar(); pintar(); });  // sonó otra cosa en el sitio
+  const revisar = () => { const { i } = enElAire(temas, vivo.inicio); tema.textContent = temas[i].titulo; reproductor.revisar(i); };
+  revisar();
+  setInterval(revisar, 1000);
+}).catch(() => document.querySelector(".senal-flotante-cuerpo")?.append(nodo("p", "senal-tema", "No se pudo cargar la señal."))));

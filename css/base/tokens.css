@@ -88,11 +88,11 @@
     --capa-avisos-logro: 95;
     --capa-aviso-huevos: 96;
     --capa-hud-mapa: 800;
-    --capa-dialogo: 9980;         /* «Sin señal» y The Bolsing of Noisac */
+    --capa-dialogo: 9980;         /* «Sin señal» y NOISAAC */
     --capa-medalla: 9985;         /* medalla ampliada */
     --capa-zapping: 9990;         /* nieve entre páginas */
     --capa-arranque: 9998;        /* pantalla BM//OS al entrar */
-    --capa-juego: 10000;          /* The Bolsing of Noisac a pantalla completa en pantallas táctiles */
+    --capa-juego: 10000;          /* NOISAAC a pantalla completa en pantallas táctiles */
 
     /* Medidas. Cortes de pantalla (no caben en variables de CSS; ver css/sitio.css): 1000 px tablet,
        760 px celular (CELULAR en js/y2k.js), 520 px y 365 px celulares chicos. Pantallas táctiles:

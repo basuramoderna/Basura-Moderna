@@ -264,7 +264,7 @@
     -webkit-user-select: none;
   }
 
-  /* The Bolsing of Noisac (9.11): la misma ventana, más grande, y con palancas en pantallas táctiles */
+  /* NOISAAC (9.11): la misma ventana, más grande, y con palancas en pantallas táctiles */
   .sin-senal.noisac {
     width: min(760px, calc(100vw - 16px));
     max-height: calc(100dvh - 16px);
@@ -326,7 +326,7 @@
     touch-action: none;
   }
 
-  /* 10.1: en su página (The_Bolsing_Of_Noisac.html), a pantalla completa en computador y celular.
+  /* 10.1: en su página (noisaac.html), a pantalla completa en computador y celular.
      El ancho del lienzo lo calcula js/noisac.js (escala entera de píxeles cuando se puede). */
   .sin-senal.noisac.en-pagina {
     inset: 0;
@@ -339,6 +339,8 @@
     display: flex;
     flex-direction: column;
   }
+  /* 14.2: alrededor del juego, un escritorio de internet viejo con recursos de la carpeta del colectivo
+     (los mismos de BASURAWARE): estrellas, el globo «weird wide web», las caritas y un tablero oscuro */
   .noisac.en-pagina .ventana-cuerpo {
     flex: 1;
     display: flex;
@@ -346,6 +348,9 @@
     align-items: center;
     padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
     overflow: auto;
+    background: url("../../assets/drive/estrella-colores.webp") 3% 14% / 80px no-repeat, url("../../assets/drive/globo-web.webp") 97% 10% / 100px no-repeat,
+      url("../../assets/drive/caritas.webp") 4% 92% / 110px no-repeat, url("../../assets/drive/smiley-hipnotico.webp") 96% 90% / 70px no-repeat,
+      repeating-conic-gradient(#0c0a10 0 25%, #15111c 0 50%) 0 0 / 36px 36px;
   }
   .noisac.en-pagina canvas {
     flex: none;

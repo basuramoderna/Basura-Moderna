@@ -250,6 +250,8 @@ window.datosListos.then(({ cartelera, sitio }) => {
   const detalle = document.getElementById("detalle-venta");
   // 13.9: la página propia de una tocata (entradas/<id>.html, la arma herramientas/compartir.py): solo su venta
   const propia = document.documentElement.dataset.ficha;
+  // 14.2: en la página de entradas de una tocata no van las dudas ni la nota para quien organiza
+  if (propia) document.querySelectorAll(".seccion-como, .seccion-dudas, .seccion-organiza").forEach(s => s.remove());
   if (propia) {
     const evento = (cartelera || []).find(t => t.id === propia);
     document.getElementById("titulo-venta").textContent = "ENTRADAS";
@@ -268,12 +270,12 @@ window.datosListos.then(({ cartelera, sitio }) => {
     return;
   }
   fila.classList.toggle("es-una", proximas.length === 1);
-  // 13.9: cada afiche abre la página de entradas de su tocata en otra pestaña
+  // 13.9: cada afiche abre la página de entradas de su tocata en otra pestaña. 14.2: bajo el afiche, un talón
+  // con lo que hay que saber antes de abrirla: título, cuándo, dónde, desde cuánto y el botón
   proximas.forEach(evento => {
     const boton = enlace("", "entradas/" + evento.id, "afiche-venta");
     boton.target = "_blank";
     boton.rel = "noopener";
-    boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + ": comprar entradas (se abre en otra pestaña)");
     pintarTonos(boton, evento);
     if (evento.afiche) {
       const img = imagen(evento.medio || evento.afiche, evento.alt || "");
@@ -281,6 +283,18 @@ window.datosListos.then(({ cartelera, sitio }) => {
       boton.append(img);
     } else boton.append(aficheTipografico(evento));
     boton.append(nodo("span", "afiche-venta-fecha", fechaCL(evento.fecha, { day: "numeric", month: "short" }).toUpperCase()));
+    if (evento.simulada) boton.append(nodo("span", "afiche-venta-prueba", "De prueba"));
+    const disponibles = (evento.tramos || []).filter(t => !t.agotado).map(t => t.precio);
+    const precio = urlExterna(evento.entrada) || evento.ventaEntradas ? "Venta vía " + (evento.ventaEntradas || "otra boletería")
+      : disponibles.length ? "Desde " + pesos(Math.min(...disponibles)) : evento.tramos?.length ? "Agotada" : "Entradas por anunciar";
+    const talon = nodo("span", "afiche-venta-talon");
+    talon.setAttribute("aria-hidden", "true");  // lo dice la etiqueta del enlace; aquí es para ver
+    talon.append(nodo("b", "afiche-venta-titulo", evento.titulo),
+      nodo("span", "", fechaCL(evento.fecha, { weekday: "short", day: "numeric", month: "short" }) + (evento.hora ? " · " + evento.hora + " h" : "")),
+      nodo("span", "", [evento.sala, evento.ciudad].filter(Boolean).join(" · ")),
+      nodo("span", "afiche-venta-precio", precio), nodo("span", "afiche-venta-boton", "Comprar entradas ↗"));
+    boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + (evento.sala ? ", " + evento.sala : "") + ". " + precio + ". Comprar entradas (se abre en otra pestaña)");
+    boton.append(talon);
     fila.append(boton);
   });
 });

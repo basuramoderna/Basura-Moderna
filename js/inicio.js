@@ -63,7 +63,7 @@ function mostrarCartelera(datos) {
     dia.setAttribute("aria-label", (vigente ? "Próxima tocata, " : "Tocata pasada, ") + fechaBoleto(evento.fecha));
     dia.append(nodo("span", "", MESES[Number(evento.fecha.slice(5, 7)) - 1].slice(0, 3)),
       nodo("b", "", evento.fecha.slice(8)), nodo("span", "", evento.fecha.slice(0, 4)));
-    // La cartelera no lleva al archivo: la miniatura es solo imagen.
+    // La miniatura es solo imagen (la fila entera es el enlace).
     const miniatura = nodo("div", "mini-cartelera");
     if (evento.afiche) {
       const img = imagen(evento.mini || evento.afiche, evento.alt || "");
@@ -73,7 +73,15 @@ function mostrarCartelera(datos) {
       miniatura.append(aficheTipografico(evento));
     }
     const info = nodo("div", "ticket-info");
-    info.append(nodo("div", "meta", [evento.sala, evento.ciudad].filter(Boolean).join(" / ")), nodo("h3", "", evento.titulo));
+    // 14.2: las pasadas llevan a su ficha (toda la fila, como las próximas a sus entradas)
+    const conFicha = !vigente && !evento.simulada;  // las simuladas (de prueba) no tienen ficha
+    const tituloFila = nodo("h3");
+    tituloFila.append(conFicha ? enlace(evento.titulo, fichaURL(evento.id)) : evento.titulo);
+    info.append(nodo("div", "meta", [evento.sala, evento.ciudad].filter(Boolean).join(" / ")), tituloFila);
+    if (conFicha) {
+      fila.classList.add("ticket-clic");
+      fila.addEventListener("click", e => { if (!e.target.closest("a, button")) tituloFila.querySelector("a").click(); });
+    }
     if (evento.bandas?.length) info.append(nodo("p", "", evento.bandas.join(" · ")));
     info.append(nodo("p", "subdato", [evento.hora && evento.hora + " h", evento.direccion].filter(Boolean).join(" · ")));
     fila.append(dia, miniatura, info);

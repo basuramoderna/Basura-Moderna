@@ -432,30 +432,6 @@
     mostrar();
   }
 
-  // ---- Combo de scroll (13.7), como el puntaje de un juego de skate ----
-  // En el archivo de tocatas, si bajas rápido, abajo a la derecha aparece «12 345 × 3» (los píxeles
-  // recorridos y un multiplicador por velocidad); se apaga al parar. Adorno: no tapa clics.
-  if (document.getElementById("archivo")) {
-    const combo = nodo("span", "combo-scroll");
-    combo.setAttribute("aria-hidden", "true");
-    document.body.append(combo);
-    let antesY = scrollY, antesT = performance.now(), suma = 0, apagar = 0;
-    addEventListener("scroll", () => {
-      if (quieto()) return;
-      const t = performance.now(), v = Math.abs(scrollY - antesY) / Math.max(1, t - antesT) * 1000;
-      suma += Math.abs(scrollY - antesY);
-      antesY = scrollY; antesT = t;
-      if (v > 1800) {
-        const por = Math.min(9, 1 + Math.floor(v / 1500));
-        combo.textContent = Math.round(suma).toLocaleString("es-CL") + " × " + por;
-        if (por === 9) pedirLogro("combo9");
-        combo.classList.add("andando");
-      }
-      clearTimeout(apagar);
-      apagar = setTimeout(() => { combo.classList.remove("andando"); suma = 0; }, 450);
-    }, { passive: true });
-  }
-
   // ---- 4. CAPTCHA «No soy una rata» (404) ----
   const captcha = document.querySelector(".captcha-rata input");
   if (captcha) {

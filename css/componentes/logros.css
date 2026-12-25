@@ -149,7 +149,7 @@
   .lista-logros {
     display: grid;
     grid-template-columns: 34px minmax(0, 1fr) 34px;
-    grid-template-areas: "izq vista der" "puntos puntos puntos" "platino platino platino";
+    grid-template-areas: "izq vista der" "platino platino platino";
     align-items: center;
     gap: 12px 10px;
   }
@@ -211,23 +211,6 @@
     background: var(--acido);
     color: #000;
   }
-  .logros-puntos {
-    grid-area: puntos;
-    display: flex;
-    justify-content: center;
-    gap: 14px;
-    font: 13px/1 var(--letra-pixel);
-    color: #6f6c66;
-  }
-  .logros-puntos .actual {
-    color: #fff;
-    text-decoration: underline 2px;
-    text-underline-offset: 4px;
-  }
-  .logros-puntos .punto-verde.actual { text-decoration-color: var(--nivel-1, #35e05a); }
-  .logros-puntos .punto-azul.actual { text-decoration-color: var(--nivel-2, #3a7bff); }
-  .logros-puntos .punto-rojo.actual { text-decoration-color: var(--nivel-3, #ff2b2b); }
-  .logros-puntos .punto-morado.actual { text-decoration-color: var(--nivel-5, #a944ff); }
   .logros-platino {
     grid-area: platino;
     justify-self: center;

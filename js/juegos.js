@@ -16,16 +16,16 @@
 //        más alto, como en Chrome;
 //      · seguía corriendo con la pestaña escondida: ahora se pausa.
 //
-// 2. The Bolsing of Noisac (js/noisac.js) tiene su propia página, The_Bolsing_Of_Noisac.html.
-//    El botón [[GAMER]] del pie y el buscador («The Bolsing of Noisac», evento «bm:noisac») la abren
-//    en una pestaña nueva; la pestaña del sitio queda abierta. La memory card es la misma.
+// 2. NOISAAC (js/noisac.js; hasta la 14.1 «The Bolsing of Noisac») tiene su propia página, noisaac.html.
+//    El botón NOISAAC del pie y el buscador («noisaac», evento «bm:noisac») la abren en una pestaña nueva;
+//    la pestaña del sitio queda abierta. La memory card es la misma.
 // ==========================================================================
 (() => {
   // ------------------------------------------------------------------
-  // The Bolsing of Noisac: en otra pestaña
+  // NOISAAC: en otra pestaña
   // ------------------------------------------------------------------
-  // Sin «.html» (10.3): GitHub Pages y herramientas/servidor.py sirven igual The_Bolsing_Of_Noisac.html
-  const PAGINA_NOISAC = "The_Bolsing_Of_Noisac";
+  // Sin «.html» (10.3): GitHub Pages y herramientas/servidor.py sirven igual noisaac.html
+  const PAGINA_NOISAC = "noisaac";
   function abrirNoisac() {
     const pestana = window.open(PAGINA_NOISAC, "_blank");
     if (!pestana) location.href = PAGINA_NOISAC;  // si el navegador bloquea pestañas nuevas, va en la misma
@@ -33,11 +33,18 @@
   document.addEventListener("bm:noisac", abrirNoisac);
   const fila = document.querySelector(".botones-88");
   if (fila) {
-    const gamer = nodo("button", "boton-88 boton-gamer");
+    // 14.2: el botón dice NOISAAC con letras de cuento de terror dibujadas a mano (como el título de The
+    // Binding of Isaac): serifas de libro viejo, cada letra torcida a su manera, papel sucio y tinta corrida
+    const gamer = nodo("button", "boton-88 boton-gamer boton-noisaac");
     gamer.type = "button";
-    gamer.setAttribute("aria-label", "Jugar The Bolsing of Noisac en una pestaña nueva");
-    gamer.title = "The Bolsing of Noisac";
-    gamer.append(nodo("span", "", "[[GAMER]]"));
+    gamer.setAttribute("aria-label", "Jugar NOISAAC en una pestaña nueva");
+    gamer.title = "NOISAAC";
+    const giros = [-7, 4, -3, 6, -5, 3, -6], bajadas = [1, -1, 2, 0, 1, -2, 1];
+    gamer.innerHTML = '<svg viewBox="0 0 88 31" width="88" height="31" aria-hidden="true">' +
+      '<rect width="88" height="31" fill="#120b08"/><rect x="1" y="1" width="86" height="29" fill="#2b1a12" stroke="#5a3b26"/>' +
+      '<path d="M4 25 q20 -3 40 0 t40 -1" stroke="#4a2a1a" stroke-width="2" fill="none"/>' +
+      [..."NOISAAC"].map((l, i) => `<text x="${9 + i * 11.6}" y="${21 + bajadas[i]}" transform="rotate(${giros[i]} ${9 + i * 11.6} ${17 + bajadas[i]})" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="${i === 0 ? 17 : 14}" fill="#efe3c8" stroke="#000" stroke-width="1.4" paint-order="stroke">${l}</text>`).join("") +
+      '<circle cx="80" cy="7" r="1.4" fill="#8a0c0c"/><circle cx="83" cy="10" r=".9" fill="#8a0c0c"/></svg>';
     gamer.addEventListener("click", abrirNoisac);
     fila.append(gamer);
   }
