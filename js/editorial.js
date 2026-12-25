@@ -20,6 +20,7 @@ function montarPublicacion(obra, codigo) {
   const anterior = nodo("button", "tecla-copiadora", "◀");
   const siguiente = nodo("button", "tecla-copiadora", "▶");
   anterior.type = siguiente.type = "button";
+  anterior.dataset.sonidoPropio = siguiente.dataset.sonidoPropio = "";  // la luz de la copiadora ya suena
   anterior.setAttribute("aria-label", "Página anterior");
   siguiente.setAttribute("aria-label", "Página siguiente");
   const pantalla = nodo("span", "pantalla-lcd");
@@ -63,7 +64,10 @@ function montarPublicacion(obra, codigo) {
       const b = nodo("button", "miniatura-pagina");
       b.type = "button";
       b.setAttribute("aria-label", "Página " + (i + 1));
-      b.append(imagen(p.imagen, ""), nodo("span", "", String(i + 1)));
+      // 14.2: la hoja de contacto usa la miniatura de cada afiche (antes bajaba el original, de 1 a 2 MB, para 50 px)
+      const mini = imagen(String(p.imagen).replace(/(assets\/afiches\/[^/]+?)(?<!-mini|-medio)\.webp$/, "$1-mini.webp"), "");
+      mini.loading = "lazy";
+      b.append(mini, nodo("span", "", String(i + 1)));
       b.addEventListener("click", () => pagina(i));
       contacto.append(b);
     });

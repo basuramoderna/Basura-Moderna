@@ -87,12 +87,12 @@
     // 8.5: logros nuevos de Noctan (planilla «Logros»)
     { id: "guardar", nivel: 2, nombre: "CTRL + S", como: "Guarda tu memory card en un archivo .sav.", texto: "En caso de accidentes.", pista: "Las memory cards se pierden. Por eso existe el .sav: guárdalo en un lugar seguro.", forma: "copia", color: "cromo", icono: "S" },
     { id: "bestia", nivel: 2, nombre: "LA MARCA DE LA BESTIA", como: "Busca 666 en el buscador y hazle clic.", texto: "La rata es un ángel caído.", pista: "El número de la bestia te revelará un nuevo camino.", forma: "diablo", color: "rojo", icono: "6" },
-    { id: "offline", nivel: 2, nombre: "NOOB", como: "Consigue 30 puntos o más en The Bolsing of Noisac.", texto: "Vibe-coded BasuraSlop.", pista: "Con treinta salas limpias, la cosa se empieza a poner seria.", forma: "pantalla", color: "acido", icono: "30" },
+    { id: "offline", nivel: 2, nombre: "NOOB", como: "Consigue 30 puntos o más en NOISAAC.", texto: "Vibe-coded BasuraSlop.", pista: "Con treinta salas limpias, la cosa se empieza a poner seria.", forma: "pantalla", color: "acido", icono: "30" },
     { id: "konami", nivel: 2, nombre: "CÓDIGO RATAMI", como: "↑ ↑ ↓ ↓ ← → ← → B A", texto: "Por supuesto que sí.", pista: "Arriba, arriba, abajo, abajo, izquierda, derecha, izquierda, derecha, B, A.", forma: "estrella", color: "magenta", icono: "BA" },
     { id: "aplastar", nivel: 1, nombre: "NOOOOOO", como: "Aplasta una ratita.", texto: "¡LLAMEN A UNA AMBULANCIA!!!!!!", pista: "Pobrecitas... no las aplastes.", forma: "rata", color: "rojo", icono: "x1" },
     { id: "error", nivel: 2, nombre: "PARTIDA CORRUPTA", como: "Llega a una página rota.", texto: "01000011 01001000 01010101 01010000 01000001 01001100 01001111", pista: "Hay páginas que no existen, pero que igual se pueden alcanzar. Vete a saber tú cómo.", forma: "hex", color: "cromo", icono: "404" },
     { id: "pedido", nivel: 2, nombre: "LOGRO AL DENTE", como: "Pídele un logro al buscador.", texto: "¿Para servir o llevar?", pista: "Si te falta un logro, quizás solo tienes que pedirlo.", forma: "globo", color: "oro", icono: "?" },
-    { id: "offline2", nivel: 3, nombre: "PRO", como: "Consigue 60 puntos o más en The Bolsing of Noisac.", texto: "Official Basura Moment #37", pista: "Como mínimo sesenta salas, y ya estaremos hablando de un experto.", forma: "pantalla", color: "oro", icono: "60" },
+    { id: "offline2", nivel: 3, nombre: "PRO", como: "Consigue 60 puntos o más en NOISAAC.", texto: "Official Basura Moment #37", pista: "Como mínimo sesenta salas, y ya estaremos hablando de un experto.", forma: "pantalla", color: "oro", icono: "60" },
     { id: "dj", nivel: 1, nombre: "DJ TOLOZA", como: "Llama al DJ.", texto: "¡DJ TOLOZA SINTONIZANDO EN VIVO!!!", pista: "DJ TOLOZA atiende llamadas en La cabina de Warén FM. Llámalo, no muerde.", forma: "casete", color: "cian", icono: "DJ" },
     { id: "zapping", nivel: 1, nombre: "ZAPPING", como: "Haz clic en «Tocata aleatoria» 5 veces.", texto: "Podría hacer esto todo el día.", pista: "Cinco veces seguidas yendo hacia donde sea y ya estás haciendo zapping.", forma: "pantalla", color: "cian", icono: "CH" },
     { id: "impaciente", nivel: 1, nombre: "IMPACIENTE", como: "Sáltate la pantalla de arranque.", texto: "Ey, ey, más despacio, cerebrito.", pista: "La pantalla de arranque se puede saltar. Para los que no tienen tiempo que perder.", forma: "rayo", color: "acido", icono: ">>" },
@@ -103,9 +103,9 @@
     { id: "cerrar3", nivel: 1, nombre: "NO, GRACIAS", como: "Cierra 3 ventanitas.", texto: "Bloqueador de ventanas emergentes, nivel 1.", pista: "Las ventanitas se cierran con la X, con su botón o con Esc. Tres y ya eres alguien.", forma: "pantalla", color: "rojo", icono: "X", nuevo: "13.9" },
     { id: "estilo", nivel: 1, nombre: "REDECORANDO", como: "Cambia el estilo del sitio en BM//OS.", texto: "Se ve distinto. Es la misma basura.", pista: "Arriba a la izquierda está BM//OS: ahí se cambian los colores.", forma: "pantalla", color: "acido", icono: "OS", nuevo: "13.9" },
     { id: "mouse", nivel: 1, nombre: "RATÓN NUEVO", como: "Cambia el mouse en BM//OS.", texto: "Clic, clic.", pista: "En BM//OS hay una pestaña «Mouse» con catorce esquemas.", forma: "rata", color: "cromo", icono: "M", nuevo: "13.9" },
-    { id: "visual", nivel: 1, nombre: "OJOS QUE NO VEN", como: "Cambia el modo del visualizador de 66.6 EN VIVO.", texto: "Corazón que siente.", pista: "Debajo del visualizador de la radio en vivo hay doce modos.", forma: "ojo", color: "acido", icono: "~", nuevo: "13.9" },
+    { id: "visual", nivel: 1, nombre: "OJOS QUE NO VEN", como: "Cambia el modo del visualizador de 66.6 EN VIVO.", texto: "Corazón que siente.", pista: "Debajo del visualizador de la radio en vivo hay veinticuatro modos.", forma: "ojo", color: "acido", icono: "~", nuevo: "13.9" },
     { id: "sintonia", nivel: 1, nombre: "66.6", como: "Sintoniza 66.6 EN VIVO.", texto: "Estás escuchando Warén FM.", pista: "La radio en vivo suena para todxs a la vez. Solo hay que sintonizarla.", forma: "parlante", color: "rojo", icono: "66", nuevo: "13.9" },
-    { id: "tragamonedas", nivel: 1, nombre: "TRAGAMONEDAS", como: "Tira la palanca de la tocata al azar.", texto: "Todas las tocatas ganan.", pista: "El botón «AL AZAR» del pie ahora es una tragamonedas. Tírale la palanca.", forma: "ticket", color: "oro", icono: "7", nuevo: "13.9" },
+    { id: "tragamonedas", nivel: 1, nombre: "TRAGAMONEDAS", como: "Tira la palanca de RANDOM.", texto: "Todas las páginas ganan.", pista: "El botón RANDOM del pie es una tragamonedas. Tírale la palanca.", forma: "ticket", color: "oro", icono: "7", nuevo: "13.9" },
     { id: "chat", nivel: 1, nombre: "ENTRÓ AL CHAT", como: "Entra a la sala de chat de una tocata.", texto: "a/s/l?", pista: "En el archivo, cada tocata tiene su sala de chat.", forma: "globo", color: "cian", icono: "ASL", nuevo: "13.9" },
     { id: "artistas", nivel: 1, nombre: "PLAZA DE ARMAS", como: "Visita la página de Artistas.", texto: "Aquí está todo el circuito.", pista: "Lxs artistas se mudaron a su propia página. Está en el menú.", forma: "afiche", color: "acido", icono: "☻", nuevo: "13.9" },
     { id: "tipografia", nivel: 1, nombre: "TIPÓGRAFX", como: "Descarga una tipografía de Laucha.", texto: "Úsala con cariño (y con crédito).", pista: "En la Editorial hay tipografías para descargar, gratis.", forma: "copia", color: "acido", icono: "Aa", nuevo: "13.9" },
@@ -113,43 +113,41 @@
     { id: "nombre", nivel: 1, nombre: "INSERTE NOMBRE", como: "Ponle nombre a tu partida.", texto: "Mucho gusto.", pista: "La memory card no sabe cómo te llamas. Díselo.", forma: "casete", color: "cian", icono: "Aa", nuevo: "13.9" },
     { id: "estilos6", nivel: 2, nombre: "CAMALEÓN", como: "Prueba todos los estilos de BM//OS.", texto: "Ninguno te queda mal.", pista: "Once estilos en BM//OS. Pruébatelos todos, no hay probador.", forma: "estrella", color: "magenta", icono: "11", nuevo: "13.9" },
     { id: "mouses6", nivel: 2, nombre: "COLECCIÓN DE PUNTEROS", como: "Prueba todos los mouses de BM//OS.", texto: "El cursor es el mensaje.", pista: "Catorce esquemas de mouse. Uno por cada personalidad.", forma: "rata", color: "oro", icono: "14", nuevo: "13.9" },
-    { id: "visuales7", nivel: 2, nombre: "VJ", como: "Usa todos los visualizadores de 66.6 EN VIVO.", texto: "Proyecciones en vivo.", pista: "Barras, onda, LED, vector, soles, líneas, 3D, cascada, radial, VU, estrellas y Lissajous. Un buen VJ los usa todos.", forma: "pantalla", color: "acido", icono: "VJ", nuevo: "13.9" },
+    { id: "visuales7", nivel: 2, nombre: "VJ", como: "Usa todos los visualizadores de 66.6 EN VIVO.", texto: "Proyecciones en vivo.", pista: "Veinticuatro modos, de las barras al radar. Un buen VJ los usa todos.", forma: "pantalla", color: "acido", icono: "VJ", nuevo: "13.9" },
     { id: "reactivo", nivel: 2, nombre: "SEÑAL REAL", como: "Pon la perilla del visualizador en «Real».", texto: "Ahora sí se mueve con la música.", pista: "La perilla «Visual reactivo» tiene dos posiciones. La segunda escucha de verdad.", forma: "parlante", color: "cian", icono: "RL", nuevo: "13.9" },
     { id: "popups10", nivel: 2, nombre: "BLOQUEADOR DE POP-UPS", como: "Cierra 10 ventanitas.", texto: "Diez menos, infinitas por venir.", pista: "Las ventanitas siguen llegando. Ciérralas: alguien lleva la cuenta.", forma: "pantalla", color: "cromo", icono: "10", nuevo: "13.9" },
     { id: "util", nivel: 2, nombre: "CONSEJO DE ABUELA", como: "Hazle caso a un aviso útil.", texto: "Hay que escuchar a los mayores.", pista: "No todas las ventanitas son chistes: algunas dicen cosas útiles. Hazles caso.", forma: "globo", color: "cian", icono: "!", nuevo: "13.9" },
     { id: "chats5", nivel: 2, nombre: "OPINÓLOGX", como: "Entra a la sala de chat de 5 tocatas.", texto: "Opinas de todo.", pista: "Cinco salas de chat distintas en el archivo y ya tienes opinión de todo.", forma: "globo", color: "cian", icono: "5", nuevo: "13.9" },
-    { id: "nano5", nivel: 2, nombre: "MICROGAMER", como: "Gana 5 nanojuegos.", texto: "Tus reflejos son de otro siglo.", pista: "El botón NANOJUEGO del pie da cinco segundos por juego. Gana cinco.", forma: "rayo", color: "acido", icono: "5", nuevo: "13.9" },
+    { id: "nano5", nivel: 2, nombre: "MICROGAMER", como: "Gana 5 microjuegos de BASURAWARE.", texto: "Tus reflejos son de otro siglo.", pista: "El botón BASURAWARE del pie abre microjuegos de cuatro segundos. Cinco ganados y ya eres de aquí.", forma: "rayo", color: "acido", icono: "5", nuevo: "13.9" },
     { id: "ticket", nivel: 2, nombre: "EN LA PUERTA", como: "Abre la página de entradas de una tocata.", texto: "Nos vemos allá.", pista: "Cada tocata a la venta tiene su propia página de entradas, en la Ticketera.", forma: "ticket", color: "cian", icono: "IN", nuevo: "13.9" },
     { id: "photomosh", nivel: 2, nombre: "PHOTOMOSH", como: "Prueba los siete tratamientos de Haz tu fanzine.", texto: "Arte digital, sin tóner.", pista: "Haz tu fanzine tiene siete tratamientos para las imágenes. Pruébalos todos.", forma: "copia", color: "magenta", icono: "7", nuevo: "13.9" },
     { id: "bibliofilx", nivel: 2, nombre: "BIBLIÓFILX", como: "Abre 3 publicaciones de Laucha.", texto: "Lees más que el promedio nacional.", pista: "En Publicaciones hay lomos que se sacan del estante. Saca tres.", forma: "afiche", color: "cromo", icono: "LAU", nuevo: "13.9" },
     { id: "caraacara", nivel: 2, nombre: "CARA A CARA", como: "Llama al DJ con tu imagen de perfil puesta.", texto: "El DJ te reconoció.", pista: "Con imagen de perfil, el DJ te ve la cara cuando llamas a la cabina.", forma: "casete", color: "acido", icono: ":)", nuevo: "13.9" },
     { id: "esteyo", nivel: 2, nombre: "ESTE SOY YO", como: "Elige un avatar en la ventanita «Elige un avatar».", texto: "Te representa perfectamente.", pista: "Una ventanita te pregunta qué carita te representa. Contéstale.", forma: "circulo", color: "cian", icono: "YO", nuevo: "13.9" },
     { id: "backup", nivel: 2, nombre: "BACKUP", como: "Carga una memory card desde un .sav.", texto: "Recuperaste tu partida.", pista: "Un .sav guardado se puede cargar en otro navegador. Pruébalo.", forma: "copia", color: "oro", icono: "SAV", nuevo: "13.9" },
-    { id: "jackpot", nivel: 3, nombre: "777", como: "Saca tres iguales en la tragamonedas.", texto: "¡JACKPOT!", pista: "La tragamonedas paga cuando salen tres iguales. Es pura suerte... o insistencia.", forma: "ticket", color: "oro", icono: "777", nuevo: "13.9" },
+    { id: "jackpot", nivel: 3, nombre: "777", como: "Saca tres iguales en la tragamonedas.", texto: "¡JACKPOT!", pista: "La tragamonedas paga con tres ratas: no te lleva a ninguna parte, pero explota. Es pura suerte... o insistencia.", forma: "ticket", color: "oro", icono: "777", nuevo: "13.9" },
     { id: "chatstodas", nivel: 3, nombre: "MODERADORX", como: "Entra a la sala de chat de todas las tocatas.", texto: "Baneaste a todxs.", pista: "Cada tocata del archivo tiene su sala. Quien modera las recorre todas.", forma: "globo", color: "rojo", icono: "MOD", nuevo: "13.9" },
     { id: "popups50", nivel: 3, nombre: "CERRAJERX", como: "Cierra 50 ventanitas.", texto: "Cincuenta X.", pista: "Cincuenta ventanitas cerradas. Nadie llega a tanto... ¿o sí?", forma: "pantalla", color: "rojo", icono: "50", nuevo: "13.9" },
     { id: "utilestodos", nivel: 3, nombre: "SABELOTODO", como: "Lee todos los avisos útiles.", texto: "Ya no hay nada que enseñarte.", pista: "Los avisos útiles se van turnando. Léelos todos.", forma: "lupa", color: "cian", icono: "?!", nuevo: "13.9" },
     { id: "chistestodos", nivel: 3, nombre: "HUMOR DE OFICINA", como: "Ve todos los chistes de las ventanitas.", texto: "Ninguno te dio risa.", pista: "Las ventanitas tienen un repertorio de chistes. Velos todos, aunque duela.", forma: "globo", color: "magenta", icono: "jaj", nuevo: "13.9" },
-    { id: "nano20", nivel: 3, nombre: "WARIOWARE", como: "Gana 20 nanojuegos.", texto: "Cinco segundos de gloria, veinte veces.", pista: "Veinte nanojuegos ganados. Las manos tiemblan.", forma: "rayo", color: "oro", icono: "20", nuevo: "13.9" },
+    { id: "nano20", nivel: 3, nombre: "WARIOWARE", como: "Gana 20 microjuegos de BASURAWARE.", texto: "Cuatro segundos de gloria, veinte veces.", pista: "Veinte microjuegos ganados en BASURAWARE. Las manos tiemblan.", forma: "rayo", color: "oro", icono: "20", nuevo: "13.9" },
     { id: "dias7", nivel: 3, nombre: "PARROQUIANX", como: "Visita el sitio en 7 días distintos.", texto: "Siempre en la misma mesa.", pista: "Siete días distintos visitando el sitio. Ya te conocen.", forma: "puerta", color: "cian", icono: "7", nuevo: "13.9" },
     { id: "dias30", nivel: 3, nombre: "VIVO AQUÍ", como: "Visita el sitio en 30 días distintos.", texto: "Paga arriendo.", pista: "Treinta días distintos. Ya vives aquí.", forma: "puerta", color: "oro", icono: "30", nuevo: "13.9" },
     { id: "enciclopedia", nivel: 3, nombre: "ENCICLOPEDIA", como: "Abre la ficha de todxs lxs artistas.", texto: "Sabes más que el colectivo.", pista: "Todxs lxs artistas del archivo tienen ficha. Todxs.", forma: "afiche", color: "oro", icono: "ALL", nuevo: "13.9" },
     { id: "seisseis", nivel: 3, nombre: "SEIS SEIS", como: "Entra al sitio a las 6:06 (de la mañana o de la tarde).", texto: "Casi.", pista: "Hay un minuto del día que casi es la marca de la bestia. Pasa dos veces al día.", forma: "diablo", color: "rojo", icono: "606", nuevo: "13.9" },
-    { id: "combo9", nivel: 3, nombre: "COMBO ×9", como: "Llega al multiplicador ×9 bajando el archivo de tocatas.", texto: "¡SUGOI!", pista: "Bajando rápido el archivo de tocatas aparece un combo. Llévalo al máximo.", forma: "estrella", color: "acido", icono: "x9", nuevo: "13.9" },
+    { id: "accidental", nivel: 3, nombre: "TURISTA ACCIDENTAL", como: "Deja que RANDOM te lleve a 13 páginas.", texto: "No sabías adónde ibas, pero llegaste.", pista: "El botón RANDOM del pie lleva a cualquier parte. Trece viajes y ya eres de aquí.", forma: "estrella", color: "oro", icono: "13", nuevo: "14.2" },
     { id: "oyente30", nivel: 3, nombre: "OYENTE DE FONDO", como: "Deja sonando 66.6 EN VIVO 30 minutos seguidos.", texto: "Gracias por la compañía.", pista: "Media hora con la radio en vivo sonando, sin apagarla.", forma: "parlante", color: "cian", icono: "30'", nuevo: "13.9" },
     { id: "imprenta5", nivel: 3, nombre: "IMPRENTA", como: "Genera 5 fanzines.", texto: "La fotocopiadora te ama.", pista: "Cinco fanzines hechos en Haz tu fanzine. Para repartir.", forma: "copia", color: "acido", icono: "x5", nuevo: "13.9" },
     { id: "fundidora", nivel: 3, nombre: "FUNDIDORA", como: "Descarga todas las tipografías.", texto: "Coleccionista de letras.", pista: "Todas las tipografías de la Editorial. Todas.", forma: "afiche", color: "magenta", icono: "Aa", nuevo: "13.9" },
     { id: "codigo10", nivel: 3, nombre: "CÓDIGO FUENTE", como: "Busca 10 códigos BMT distintos en el buscador.", texto: "Hablas en código.", pista: "Cada tocata tiene su código, de BMT001 en adelante. Escribe diez en el buscador.", forma: "hex", color: "cromo", icono: "BMT", nuevo: "13.9" },
     { id: "plaga50", nivel: 3, nombre: "PLAGA BÍBLICA", como: "Aplasta 50 ratitas.", texto: "Moisés estaría orgulloso.", pista: "Cincuenta ratitas. Ya no es un accidente.", forma: "rata", color: "rojo", icono: "50", nuevo: "13.9" },
     { id: "maraton", nivel: 3, nombre: "VIDEOCLUB", como: "Mira 10 videos distintos de la videoteca.", texto: "Rebobina antes de devolver.", pista: "Diez videos distintos en la videoteca. Trae cabritas.", forma: "pantalla", color: "rojo", icono: "VHS", nuevo: "13.9" },
-    { id: "sinestesia", nivel: 3, nombre: "SINESTESIA", como: "Usa todos los visualizadores con la señal real.", texto: "Ves la música.", pista: "Con la perilla en «Real», prueba todos los visualizadores.", forma: "ojo", color: "magenta", icono: "7", nuevo: "13.9" },
+    { id: "sinestesia", nivel: 3, nombre: "SINESTESIA", como: "Usa todos los visualizadores con la señal real.", texto: "Ves la música.", pista: "Con la perilla en «Real», prueba todos los visualizadores.", forma: "ojo", color: "magenta", icono: "24", nuevo: "13.9" },
     { id: "mudanza", nivel: 3, nombre: "MUDANZA", como: "Arrastra ventanitas 50 veces.", texto: "Ya te sabes el camino.", pista: "Cincuenta arrastres de ventanitas. Las mueves más que tus muebles.", forma: "globo", color: "oro", icono: "50", nuevo: "13.9" },
     { id: "milcaras", nivel: 3, nombre: "MIL CARAS", como: "Usa las veinte imágenes de perfil.", texto: "No sabes quién eres. Está bien.", pista: "Hay veinte imágenes de perfil. Una persona puede ser muchas.", forma: "corazon", color: "magenta", icono: "20", nuevo: "13.9" },
     { id: "feriado", nivel: 3, nombre: "FERIADO", como: "Visita el sitio en Navidad o en Año Nuevo.", texto: "Feliz basura.", pista: "Hay días en que nadie debería estar navegando. Navidad, por ejemplo.", forma: "estrella", color: "oro", icono: "*", nuevo: "13.9" },
     { id: "aniversario", nivel: 3, nombre: "ANIVERSARIO", como: "Visita el sitio un 10 de febrero.", texto: "Desde 2023 emanando.", pista: "El 10 de febrero de 2023 emanó la Basura Moderna. Ven a soplar las velas.", forma: "corona", color: "rojo", icono: "10.2", nuevo: "13.9" },
     { id: "insomne", nivel: 3, nombre: "INSOMNE", como: "Visita el sitio de madrugada en 5 días distintos.", texto: "Ojeras de cromo.", pista: "Cinco madrugadas distintas, entre las 00:00 y las 05:00.", forma: "luna", color: "cian", icono: "zZ", nuevo: "13.9" },
-    { id: "secreto13", nivel: 5, nombre: "ESCRITORIO LIMPIO", como: "Encuentra el escritorio secreto.", texto: "C:\\BASURA\\", pista: "El reloj de la barra esconde un escritorio. El buscador también, si sabes la palabra.", forma: "pantalla", color: "magenta", icono: "C:", nuevo: "13.9" },
-    { id: "secreto14", nivel: 5, nombre: "VACIAR PAPELERA", como: "Abre la papelera del escritorio secreto.", texto: "Todo lo que se bota vuelve.", pista: "En el escritorio secreto hay una papelera. Adentro está todo el archivo.", forma: "copia", color: "magenta", icono: "R", nuevo: "13.9" },
     { id: "secreto15", nivel: 5, nombre: "PROBLEM?", como: "Reclama el premio del visitante un millón.", texto: "U mad?", pista: "A veces alguien gana un premio. Siempre es el mismo premio.", forma: "estrella", color: "magenta", icono: "?!", nuevo: "13.9" },
     { id: "secreto16", nivel: 5, nombre: "FISSH", como: "Dile «dont» al pez.", texto: "demasiado tarde.", pista: "Cuando aparezca el pez, no le digas ok.", forma: "ojo", color: "magenta", icono: "><>", nuevo: "13.9" },
     { id: "secreto17", nivel: 5, nombre: "ZUMBIDO", como: "Envía un zumbido por Messenger.", texto: "Noctan_666 aparece como ausente.", pista: "Messenger avisa cuando alguien inicia sesión. Mándale un zumbido.", forma: "rayo", color: "magenta", icono: "BZZ", nuevo: "13.9" },
@@ -160,7 +158,7 @@
     { id: "secreto3", nivel: 5, nombre: "NEW GAME+", como: "Formatea la memory card después de conseguir el platino.", texto: "Un verdadero GAMER.", pista: "Para empezar de nuevo, primero hay que terminarlo todo.", forma: "corona", color: "platino", icono: "+" },
     { id: "secreto4", nivel: 5, nombre: "WINGDINGS", como: "Encuentra un huevo en un espacio intermedio.", texto: "El hombre que habla en Gang Signs.", pista: "Había una vez un hombre... pero no recuerdo nada de él.", forma: "huevo", color: "magenta", icono: "?" },
     { id: "secreto5", nivel: 5, nombre: "CUARTA PARED", como: "Imprime la ficha de una tocata.", texto: "Interacciones ya consideradas.", pista: "Este archivo también existe en papel. Una ficha impresa nunca se pierde.", forma: "copia", color: "cromo", icono: "P" },
-    { id: "secreto6", nivel: 5, nombre: "HACKER", como: "Termina The Bolsing of Noisac en la pieza 666.", texto: "giveitem c118\nrepeat 50", pista: "La sala número seiscientos sesenta y seis es la última.", forma: "pantalla", color: "rojo", icono: "666" },
+    { id: "secreto6", nivel: 5, nombre: "HACKER", como: "Termina NOISAAC en la pieza 666.", texto: "giveitem c118\nrepeat 50", pista: "La sala número seiscientos sesenta y seis es la última.", forma: "pantalla", color: "rojo", icono: "666" },
     { id: "secreto7", nivel: 5, nombre: "RUTA RARA", como: "Aplasta 666 ratitas.", texto: "Ella se hizo más fuerte.", pista: "Seiscientas sesenta y seis vidas inocentes. Ella se acuerda de todas.", forma: "rata", color: "magenta", icono: "666" },
     { id: "secreto8", nivel: 5, nombre: "NOCLIP", como: "LAT 66 LNG 666", texto: "La ubicación del objeto.", pista: "Al norte del norte, donde el mapa da la vuelta: 66 y 666.", forma: "estrella", color: "cian", icono: "?" },
     { id: "secreto9", nivel: 5, nombre: "ALQUIMIA RATÓNICA", como: "Haz clic en el logro de platino desbloqueado 66 veces.", texto: "BASURA DE AMATISTA", pista: "El platino se transmuta a fuerza de insistir. Toca y toca y toca...", forma: "corona", color: "magenta", icono: "66" },
@@ -185,7 +183,7 @@
   try { estado = { ...estado, ...JSON.parse(localStorage.getItem(CLAVE) || "{}") }; } catch {}
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(estado)); } catch {} };
   // 10.1: varias pestañas, una sola memory card. Cada pestaña guarda la memoria completa, así que si otra
-  // pestaña (por ejemplo The Bolsing of Noisac) la cambió, esta la vuelve a leer antes de seguir; si no,
+  // pestaña (por ejemplo NOISAAC) la cambió, esta la vuelve a leer antes de seguir; si no,
   // al guardar pisaría lo nuevo con su copia vieja. El navegador avisa con «storage» a las demás pestañas.
   const alCambiarEnOtraPestana = new Set();
   addEventListener("storage", e => {
@@ -415,7 +413,7 @@
     agregarA(e.detail.lista, e.detail.valor);
     if (e.detail.lista === "frecuencias") revisarFrecuencias();
     if (e.detail.lista === "salasSinSenal") revisarSinSenal();
-    // HACKER (9.11): salir de The Bolsing of Noisac con la partida corrupta de la pieza 666
+    // HACKER (9.11): salir de NOISAAC con la partida corrupta de la pieza 666
     if (e.detail.lista === "noisac" && e.detail.valor === "hackeado") desbloquear("secreto6");
   });
   // ARG / TENEMOS QUE IR MÁS PROFUNDO: frecuencias impresas encontradas (son 6, ver herramientas/frecuencias.mjs).
@@ -424,7 +422,7 @@
     if (encontradas >= 1) desbloquear("secreto1");
     if (encontradas >= 6) desbloquear("secreto2");
   }
-  // NOOB / PRO: mejor puntaje de The Bolsing of Noisac en piezas (js/noisac.js; antes, Sin señal).
+  // NOOB / PRO: mejor puntaje de NOISAAC en piezas (js/noisac.js; antes, Sin señal).
   // La lista «sinSenal» es del corredor de antes de la 8.5, con otros puntos: no cuenta.
   function revisarSinSenal() {
     const mejor = Math.max(0, ...(estado.salasSinSenal || []).map(Number).filter(Number.isFinite));
@@ -446,12 +444,11 @@
       const lista = [];
       // LA MARCA DE LA BESTIA: no lleva a ningún lado y desaparece una vez conseguido.
       if (t === "666" && !estado.logros.bestia) lista.push({ titulo: "666", detalle: "▒▒▒ ▒▒▒▒▒▒ ▒▒▒▒▒", accion: () => desbloquear("bestia") });
-      // The Bolsing of Noisac (9.11): escribiendo su nombre completo se abre el juego
-      if (t === "the bolsing of noisac") lista.push({ titulo: "The Bolsing of Noisac", detalle: "Jugar en otra pestaña", accion: () => document.dispatchEvent(new CustomEvent("bm:noisac")) });
+      // NOISAAC (9.11; antes «The Bolsing of Noisac»): escribiendo su nombre se abre el juego
+      if (t === "basuraware" || t === "nanojuego" || t === "microjuegos") lista.push({ titulo: "BASURAWARE", detalle: "Jugar en otra pestaña", accion: () => { if (!open("basuraware", "_blank")) location.href = "basuraware"; } });
+      if (t === "noisaac" || t === "noisac" || t === "the bolsing of noisac") lista.push({ titulo: "NOISAAC", detalle: "Jugar en otra pestaña", accion: () => document.dispatchEvent(new CustomEvent("bm:noisac")) });
       // Sin señal (10.1): el juego de cuando se corta internet, también a pedido
       if (t === "sin senal") lista.push({ titulo: "sin_señal.exe", detalle: "Jugar", accion: () => document.dispatchEvent(new CustomEvent("bm:sin-senal")) });
-      // ESCRITORIO LIMPIO (13.9): el escritorio secreto también se abre desde aquí
-      if (t === "escritorio" || t === "mi pc") lista.push({ titulo: "C:\\ESCRITORIO", detalle: "Abrir", accion: () => abrirEscritorio() });
       // LOGRO AL DENTE: hay que escribir la frase completa.
       if (t === "quiero un logro") lista.push(estado.logros.pedido
         ? { titulo: "Lo siento, es solo uno por persona." }
@@ -537,23 +534,19 @@
     const flecha = (dir, etiqueta) => {
       const b = Object.assign(nodo("button", "logros-flecha logros-flecha-" + (dir < 0 ? "izq" : "der"), dir < 0 ? "◀" : "▶"), { type: "button" });
       b.setAttribute("aria-label", etiqueta);
+      b.dataset.sonidoPropio = "";
       b.addEventListener("click", () => {
         slidePanel = (slidePanel + dir + tandas.length) % tandas.length;
         pista.style.setProperty("--slide", slidePanel);
-        pintarPuntos();
         window.sonidoEfecto?.("blip", { volumen: .3, velocidad: dir < 0 ? .9 : 1.2 });
       });
       return b;
     };
-    const puntos = nodo("div", "logros-puntos");
-    puntos.setAttribute("aria-hidden", "true");
-    const pintarPuntos = () => puntos.replaceChildren(...tandas.map(([, color, nombre], i) => nodo("span", "punto-" + color + (i === slidePanel ? " actual" : ""), nombre)));
-    pintarPuntos();
     const vista = nodo("div", "logros-vista");
     vista.append(pista);
     const platino = nodo("ul", "logros-platino");
     platino.append(item(porId("platino")));
-    lista.replaceChildren(flecha(-1, "Ver los logros del color anterior"), vista, flecha(1, "Ver los logros del color siguiente"), puntos, platino);
+    lista.replaceChildren(flecha(-1, "Ver los logros del color anterior"), vista, flecha(1, "Ver los logros del color siguiente"), platino);
   }
   // 1 verde · 2 azul · 3 rojo · 5 morado (secretos); el slide que se ve sobrevive a los repintados.
   // 14.1: en pantalla, rótulos crípticos (DF, DM, DD, DS); el lector de pantalla oye la dificultad.
@@ -918,7 +911,8 @@
     tipografias: [[1, "tipografia"], ["todos", "fundidora"]],
     perfiles: [[1, "avatar"], ["todos", "milcaras"]],
     codigos: [[10, "codigo10"]],
-    tiradas: [[1, "tragamonedas"]]
+    tiradas: [[1, "tragamonedas"]],
+    random: [[13, "accidental"]]
   };
   document.addEventListener("bm:hecho", e => {
     const { que, valor, total } = e.detail || {};
@@ -1138,7 +1132,7 @@
     const ratita = nodo("button", "ratita");
     ratita.type = "button";
     ratita.setAttribute("aria-label", "Aplastar a la ratita");
-    ratita.innerHTML = '<img src="assets/drive/ratita-lowpoly.webp" alt="" width="84" height="24" decoding="async">';  // 14.1: la rata low-poly de Noctan, en rojo
+    ratita.innerHTML = '<span class="ratita-cuerpo"></span>';  // 14.2: la rata de Noctan, recta, con tres cuadros de patitas (CSS)
     let vuelta = 0;
     // 9.6: pasa menos seguido y sin ritmo fijo (entre 45 s y 3 min), a veces de derecha a izquierda.
     // 14.1: cada pasada con su velocidad, de muy rápida (1,2 s) a muy lenta (26 s), y su color: roja
@@ -1156,13 +1150,10 @@
     };
     ratita.addEventListener("click", () => {
       clearTimeout(vuelta);
-      const caja = ratita.getBoundingClientRect(), x = caja.left;
+      // 14.2: la rata no se aplasta: en su lugar queda la explosión
+      const caja = ratita.getBoundingClientRect();
       explotar(caja.left + caja.width / 2, caja.top + caja.height / 2);
-      ratita.classList.remove("corriendo");
-      ratita.classList.add("aplastada");
-      ratita.style.left = x + "px";
-      ratita.disabled = true;
-      setTimeout(() => ratita.remove(), 2500);
+      ratita.remove();
       estado.aplastadas = (estado.aplastadas || 0) + 1;
       guardar();
       if (estado.aplastadas >= 1) desbloquear("aplastar");

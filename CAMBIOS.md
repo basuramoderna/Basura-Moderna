@@ -2,6 +2,29 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 14.2
+
+Revisión completa del código y del peso de cada página (sin quitar funciones), y la lista de cambios del 25-12.
+
+- **Rata:** ya no se aplasta: al hacerle clic queda solo la explosión, sin el marco de puntas (venía de un choque de nombres con la estrella del banner). Corre recta y solo mueve las patitas (tres cuadros).
+- **Warén FM, una cosa a la vez:** 66.6 EN VIVO (también en su ventana aparte), la frecuencia modulada, la rotación semanal (y su archivo) y la videoteca: la que empieza a sonar calla a las otras, también entre pestañas. La rotación se ve igual que antes; solo cambió que se calla.
+- **66.6 EN VIVO:** doce visualizadores nuevos (túnel, matriz, fuego, plasma, cohetes, gotas, espiral, ciudad, disco, latido, ojo y radar), todos reactivos; los 24 modos en dos filas de 12 botones (en pantallas más angostas, de 6 o de 4 por fila, para que cada nombre se lea entero). Sintonizar/Apagar es una tecla de encendido con su luz, con volumen propio al lado (en iPhone lo mandan los botones del teléfono). El video se ve en 200 × 113, sin las franjas negras. «Lo que sonó» queda siempre abajo a la derecha, cerrado o abierto. El botón ⧉ de la ventanita saca la señal a una ventana aparte que sigue sonando mientras recorres el sitio.
+- **La cabina:** la recomendación del DJ es siempre un artista con algo de su discografía.
+- **RANDOM** (antes «AL AZAR»), con letras de colores: abre la tragamonedas, que ahora lleva a cualquier página pública (secciones, fichas, entradas a la venta, juegos, privacidad, la 404), con casillas según el tipo de página (las tocatas, con su afiche). Con tres ratas (JACKPOT) no se va a ninguna parte: explota y da el logro 777. «Tocata aleatoria» y «Artista al azar» van directo, con la estática.
+- **Fuera:** el escritorio secreto (quedan 14 secretos) y el contador de combo del archivo. COMBO ×9 se cambia por TURISTA ACCIDENTAL (rojo): deja que RANDOM te lleve a 13 páginas.
+- **Logros:** sin la fila de puntos bajo DF, DM, DD y DS; las flechas sonaban dos veces (arreglado).
+- **Movimiento: no** también apaga el chorreo de los banners.
+- **Inicio:** cada evento pasado lleva a su ficha. En contacto, Instagram y YouTube se abren en otra pestaña y el correo se copia al portapapeles (también el de la Ticketera). **Compartir**, en las fichas, copia el enlace.
+- **Ventanitas:** cinco chistes nuevos que saben que son ventanitas, y 14 reacciones a lo que haces (muchos clics, clics donde no hay nada, seleccionar texto, subir y bajar sin parar, irte, volver, cambiar el tamaño de la ventana, dudar encima de un botón, clic derecho, teclear a la nada, quedarte quietx, arrastrar una imagen, llegar al final, sacar una captura). Cada una sale a lo más una vez por visita, con 25 s entre una y otra y un máximo de cuatro; nunca mientras escribes o juegas.
+- **Juegos:** The Bolsing of Noisac pasa a llamarse **NOISAAC** (noisaac.html; la dirección vieja lleva ahí) y el nanojuego, **BASURAWARE** (basuraware.html, se abre en otra pestaña), con botones del pie con letras de videojuego. BASURAWARE: 76 microjuegos y 3 jefes, una palabra antes de cada uno, 4 vidas, más rápido cada 5 juegos y un jefe cada 15 (que devuelve una vida). NOISAAC: 16 formas de sala que se dan vuelta al azar, con rocas y pozos sin fondo que hacen de paredes (Noise no se cae), siempre recorribles de puerta a puerta; a veces una roca marcada con una X suelta algo si la revientas con una bomba. Los enemigos aguantan menos y siempre avisan («!») antes de atacar. La explosión de Deltarune sale en las bombas y al morir los jefes.
+- **BM//OS:** Blin-blin, Ola Sinte, Abisal, Cartón y Fotocopia ya no son solo colores: cada uno tiene su fondo, sus ventanas, títulos, cintas y ventanitas. Los mouses Bling, Neón, Marea, Kraft y Xerox, dibujados de nuevo con su propia forma (anillo y medallón, palmera y casete, pez, ancla y medusa, tijeras y cinta, clip, hoja y marcas de registro), todos de 32 px o menos.
+- **Ticketera:** primero lo que está a la venta, cada afiche con su talón (fecha, lugar, precio o estado y botón de compra; «De prueba» en la tocata simulada); después cómo funciona, las preguntas frecuentes y la nota para quien organiza una tocata.
+- **Artistas:** sin el texto de introducción; «Artista al azar» pasa junto a los filtros.
+- **Peso:** las páginas bajan una sola hoja de estilos (css/todo.css, la arma la construcción sin comentarios: 1 archivo de 395 KB en vez de 36) y Publicaciones usa las miniaturas de los afiches (de 5,8 MB a 2,4 MB). El inicio pasó de 136 a unos 100 recursos.
+- **Planilla:** pestañas nuevas «Ventanitas» (chistes, útiles y reacciones) y «Estilos y mouses»; «Textos» queda para la tragamonedas y la lista del archivo. Artistas con los tres colores alternados de Tocatas, DJ con un color por bloque y Logros con el color de cada nivel. herramientas/importar_textos.py lee todas las pestañas juntas.
+- **Privacidad:** dice que la memory card también guarda los viajes de RANDOM y los mejores puntajes de los juegos, y que el mazo al azar guarda direcciones de páginas.
+- **Revisión** (graphify y ponytail-review): la captura de pantalla del Mac no se detectaba (arreglado) y privacidad no nombraba lo nuevo que guarda la memory card (arreglado). Barrido de 27 direcciones en escritorio y celular sin errores ni recursos rotos, las 69 fichas sin problemas, los 79 juegos de BASURAWARE jugados al azar sin errores, y las pruebas de siempre.
+
 ### Versión 14.1
 
 - **Archivo de tocatas:** el selector dice «Seleccionar vista:» con «Afiches» y «Lista». La lista ya no muestra aforo: cada sala tiene entre 20 y 100 personas al azar (cambia al recargar) con su barrita, el ping queda igual, y una fila delgada con el año separa cada año.

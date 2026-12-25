@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es-CL" class="js" data-version="14.2">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101010">
+    <meta name="robots" content="noindex">
+    <title>señal_66.6.exe — Warén FM</title>
+    <!--
+      14.2: la señal de 66.6 EN VIVO en una ventana aparte. La abre el botón ⧉ de la ventanita del video en
+      radio.html, y sigue sonando aunque la página de atrás cambie. Usa el reproductor de js/radio.js; al
+      sintonizar aquí, la radio de la página se apaga sola (y al revés).
+    -->
+    <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
+    <link rel="preload" href="assets/fuentes/dotgothic16-gruesa.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      // El estilo elegido en BM//OS (paleta y mouse), como en el resto del sitio; solo en este navegador.
+      try {
+        var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
+        if (tema && tema.paleta && tema.paleta !== "basura") document.documentElement.setAttribute("data-paleta", tema.paleta);
+        if (tema && tema.cursor && tema.cursor !== "basura") document.documentElement.setAttribute("data-cursor", tema.cursor);
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/todo.css?v=14.2">
+    <script src="js/senal.js?v=14.2" defer></script>
+    <script src="js/radio.js?v=14.2" defer></script>
+  </head>
+  <body class="pagina-senal">
+    <main class="senal-flotante senal-suelta" id="senal" aria-label="66.6 en vivo">
+      <div class="senal-flotante-barra">señal_66.6.exe</div>
+      <div class="senal-flotante-cuerpo"></div>
+    </main>
+  </body>
+</html>

@@ -6,7 +6,7 @@
 //      cierran (✕, su botón o Esc) y se arrastran por la barra, como en Poolsuite.
 //   2. Algunos huevos de pascua (logros secretos y raros) abren además su propia ventanita.
 //   3. Pantallas de puntaje como las de los juegos de ritmo, con números reales (window.pantallaPuntaje,
-//      también la usan los nanojuegos).
+//      también la usan los juegos).
 // Respetan el sonido apagado (sonidoEfecto ya lo hace) y, con «Movimiento: no», aparecen sin animación.
 (() => {
   const capa = document.body;
@@ -88,7 +88,7 @@
   }
   // Esc cierra la última, salvo que haya otro diálogo abierto (ese se cierra primero)
   addEventListener("keydown", e => {
-    if (e.key !== "Escape" || !abiertas.length || document.querySelector("dialog[open], .nanojuegos")) return;
+    if (e.key !== "Escape" || !abiertas.length || document.querySelector("dialog[open]")) return;
     abiertas.pop().remove();
     contarHecho("cerradas");
   });
@@ -181,7 +181,13 @@
       acciones: [["Cancel", ({ dice }) => { dice.textContent = "No se puede cancelar. Sigue en 55%. Para siempre."; return true; }]] }),
     () => ({ titulo: "SYSTEM ERROR", icono: "alerta", texto: "ERROR_NOT_ENOUGH_BASURA. Agrega más basura e intenta otra vez.", acciones: [["OK"]] }),
     () => ({ titulo: "iTunes", icono: "itunes", sonido: "blip", texto: "iTunes quiere sincronizar tu biblioteca con Warén FM.",
-      acciones: [["Sincronizar", ({ dice }) => { dice.textContent = "Sincronizado: 0 canciones compradas, 666 escuchadas a lo pirata."; return true; }], ["No"]] })
+      acciones: [["Sincronizar", ({ dice }) => { dice.textContent = "Sincronizado: 0 canciones compradas, 666 escuchadas a lo pirata."; return true; }], ["No"]] }),
+    // 14.2: las que saben que son una ventanita (al final de la lista: la planilla las conoce por su puesto)
+    () => ({ titulo: "Ventana emergente", icono: "alerta", texto: "Aparecí justo cuando ibas a leer algo, ¿cierto? Es mi talento.", acciones: [["Es un don"]] }),
+    () => ({ titulo: "Estadística", icono: "info", sonido: "blip", texto: "El 87 % de la gente cierra esta ventana sin leerla. Tú la estás leyendo. Te queremos.", acciones: [["Ahora la cierro"]] }),
+    () => ({ titulo: "Diagnóstico", icono: "info", sonido: "blip", texto: "Llevas " + Math.max(1, Math.round(performance.now() / 60000)) + " minuto(s) en esta página. Es lo que dura un disco entero de grindcore.", acciones: [["Uno más"]] }),
+    () => ({ titulo: "Spoiler", icono: "pregunta", texto: "Esta ventana se va a cerrar cuando aprietes el botón. Perdón por el spoiler.", acciones: [["Lo sabía"]] }),
+    () => ({ titulo: "Página web", icono: "sonrisa", sonido: "blip", texto: "Hola, soy la página. Gracias por pasar. A veces me siento sola entre tantas pestañas.", acciones: [["Abrazo"], ["Yo también"]] })
   ];
   // Avisos útiles (13.9), que se turnan con los chistes: lo que se puede hacer en el sitio, con enlaces reales
   const UTILES = [
@@ -254,6 +260,99 @@
   }
   function programar(ms) { setTimeout(alAzar, ms); }
   programar(20000 + Math.random() * 20000);
+
+  // ---- 1b. Reacciones (14.2): ventanitas que contestan a lo que hace la persona, como si la página la
+  // estuviera mirando (no mira nada: todo pasa en este navegador y no se guarda). Cada una sale a lo más una
+  // vez por página, con 25 s o más entre una y otra y 4 como máximo; nunca mientras se escribe, se juega o hay
+  // otra ventana abierta, y nunca encima de algo que se pueda tocar (sin hueco, no sale). No dan logros.
+  // Título, texto y botones se pueden cambiar en la planilla (claves «reaccion.<nombre>.titulo/texto/botonN»).
+  const recorte = t => (t.length > 34 ? t.slice(0, 33) + "…" : t);
+  const REACCIONES = {
+    clics: () => ({ titulo: "Sensor de clics", icono: "rata", texto: "Clic, clic, clic, clic. El mouse tiene sentimientos, ¿sabías?", acciones: [["Perdón, mouse"]] }),
+    nada: () => ({ titulo: "Aviso", icono: "pregunta", texto: "Hiciste clic cinco veces donde no hay nada. Lo revisamos: no hay nada.", acciones: [["Seguir buscando"], ["Confiar"]] }),
+    seleccion: t => ({ titulo: "Portapapeles", icono: "documentos", sonido: "blip", texto: "Estás seleccionando «" + recorte(t) + "». ¿Nos vas a citar? Pon la fuente.", acciones: [["Lo prometo"]] }),
+    mareo: () => ({ titulo: "Mareo", icono: "espiral", texto: "Llevas un rato subiendo y bajando. ¿Buscas algo o solo te gusta el viaje?", acciones: [["El viaje"], ["Busco algo"]] }),
+    salida: () => ({ titulo: "¿Te vas?", icono: "gato", texto: "Vimos el mouse irse para arriba. Las ratas no se despiden: solo desaparecen.", acciones: [["Me quedo"], ["Igual me voy"]] }),
+    vuelta: minutos => ({ titulo: "De vuelta", icono: "info", sonido: "blip", texto: "Te fuiste " + minutos + " minuto(s). ¿Había algo más importante que esta página? (No existe.)", acciones: [["Nada es más importante"]] }),
+    tamano: () => ({ titulo: "Ventana", icono: "configuracion", texto: "Cambiaste el tamaño de la ventana. Todo se reacomodó. Con cariño, eso sí.", acciones: [["Gracias"]] }),
+    duda: rotulo => ({ titulo: "Indecisión detectada", icono: "pregunta", texto: "Llevas rato encima de «" + recorte(rotulo) + "». Si lo aprietas no pasa nada malo. Casi nunca.", acciones: [["Me decido"]] }),
+    derecho: () => ({ titulo: "Clic derecho", icono: "buscar", texto: "¿Vas a inspeccionar el código? Pasa nomás: aquí todo está a la vista (casi todo).", acciones: [["Seguir mirando"]] }),
+    teclas: () => ({ titulo: "Teclado", icono: "alerta", texto: "Estás tecleando a la nada. La nada no responde. Lo intentamos.", acciones: [["Seguir tecleando"], ["Parar"]] }),
+    quieto: () => ({ titulo: "¿Sigues ahí?", icono: "dientes", texto: "Hace rato que no te mueves. La página te está mirando.", acciones: [["Sigo aquí"]] }),
+    imagen: () => ({ titulo: "Arrastre", icono: "carpeta", texto: "¿Te llevas la imagen? Llévatela, pero di de dónde la sacaste.", acciones: [["Lo diré"]] }),
+    final: () => ({ titulo: "Fin", icono: "info", sonido: "blip", texto: "Llegaste al final de la página. Más abajo no hay nada. Bueno, el pie.",
+      acciones: [["Volver a subir", () => scrollTo({ top: 0, behavior: movimientoReducido.matches ? "auto" : "smooth" })], ["Quedarme aquí"]] }),
+    captura: () => ({ titulo: "Captura de pantalla", icono: "sonrisa", sonido: "blip", texto: "¿Captura de pantalla? Ojalá hayas salido bonitx.", acciones: [["Salí bonitx"]] })
+  };
+  const yaReacciono = new Set();
+  let ultimaReaccion = -Infinity;
+  function reaccionar(nombre, ...datos) {
+    if (yaReacciono.has(nombre) || yaReacciono.size >= 4 || performance.now() - ultimaReaccion < 25000) return;
+    if (document.hidden || abiertas.length || document.documentElement.classList.contains("jugando") || document.querySelector("dialog[open], .visor-imagen,  .nieve-zapping, .tragamonedas, .puntaje")) return;
+    if (document.activeElement?.matches("input, textarea, select")) return;
+    const v = REACCIONES[nombre](...datos), k = "reaccion." + nombre;
+    v.titulo = texto(k + ".titulo", v.titulo);
+    v.texto = texto(k + ".texto", v.texto, { dato: typeof datos[0] === "string" ? recorte(datos[0]) : datos[0] });  // en la planilla, {dato}
+    v.acciones = v.acciones.map(([r, ...resto], i) => [texto(k + ".boton" + (i + 1), r), ...resto]);
+    if (!ventanita(v)) return;
+    yaReacciono.add(nombre);
+    ultimaReaccion = performance.now();
+  }
+  // cuenta cuántas veces pasó algo en los últimos «ms» milisegundos
+  const racha = ms => { const veces = []; return () => { const t = performance.now(); veces.push(t); while (t - veces[0] > ms) veces.shift(); return veces.length; }; };
+  const clics = racha(2500), clicsNada = racha(4000), giros = racha(4000), teclas = racha(4000);
+  addEventListener("pointerdown", e => {
+    if (clics() >= 10) reaccionar("clics");
+    if (e.target.matches?.(LIBRE) && clicsNada() >= 5) reaccionar("nada");
+  }, { passive: true });
+  let haciaAbajo = null, antesY = scrollY, hastaElFinal = false;
+  addEventListener("scroll", () => {
+    const abajo = scrollY > antesY;
+    if (haciaAbajo !== null && abajo !== haciaAbajo && giros() >= 8) reaccionar("mareo");
+    haciaAbajo = abajo; antesY = scrollY;
+    if (!hastaElFinal && innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > innerHeight * 3) { hastaElFinal = true; setTimeout(() => reaccionar("final"), 1200); }
+  }, { passive: true });
+  let esperaSeleccion = 0;
+  document.addEventListener("selectionchange", () => {
+    clearTimeout(esperaSeleccion);
+    esperaSeleccion = setTimeout(() => {
+      const t = String(getSelection() || "").trim().replace(/\s+/g, " ");
+      if (t.length >= 25 && !document.activeElement?.matches("input, textarea")) reaccionar("seleccion", t);
+    }, 1500);
+  });
+  const conMouse = matchMedia("(pointer: fine)");
+  document.addEventListener("pointerout", e => { if (conMouse.matches && !e.relatedTarget && e.clientY <= 0) reaccionar("salida"); });
+  let escondida = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { escondida = Date.now(); return; }
+    const minutos = Math.round((Date.now() - escondida) / 60000);
+    if (escondida && minutos >= 1) setTimeout(() => reaccionar("vuelta", minutos), 1500);
+  });
+  let anchoAntes = innerWidth, esperaTamano = 0;
+  addEventListener("resize", () => {
+    clearTimeout(esperaTamano);
+    esperaTamano = setTimeout(() => { if (conMouse.matches && Math.abs(innerWidth - anchoAntes) > 120) reaccionar("tamano"); anchoAntes = innerWidth; }, 900);
+  });
+  let esperaDuda = 0;
+  document.addEventListener("pointerover", e => {
+    const b = e.target.closest?.("a, button");
+    clearTimeout(esperaDuda);
+    if (!b || !conMouse.matches) return;
+    const rotulo = (b.getAttribute("aria-label") || b.textContent || "").trim();
+    if (rotulo) esperaDuda = setTimeout(() => { if (b.matches(":hover")) reaccionar("duda", rotulo); }, 5000);
+  });
+  document.addEventListener("pointerdown", () => clearTimeout(esperaDuda), { passive: true });
+  document.addEventListener("contextmenu", e => { if (!e.target.closest("input, textarea")) setTimeout(() => reaccionar("derecho"), 800); });
+  addEventListener("keydown", e => {
+    if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (/^(PrintScreen)$/.test(e.key) || (e.metaKey && e.shiftKey && /^Digit[345]$/.test(e.code))) return setTimeout(() => reaccionar("captura"), 1200);
+    if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && teclas() >= 12) reaccionar("teclas");
+  });
+  addEventListener("keyup", e => { if (e.key === "PrintScreen") setTimeout(() => reaccionar("captura"), 1200); });
+  document.addEventListener("dragstart", e => { if (e.target.matches?.("img")) setTimeout(() => reaccionar("imagen"), 600); });
+  let ultimoMovimiento = performance.now();
+  for (const tipo of ["pointermove", "keydown", "scroll", "touchstart"]) addEventListener(tipo, () => { ultimoMovimiento = performance.now(); }, { passive: true });
+  setInterval(() => { if (!document.hidden && performance.now() - ultimoMovimiento > 90000) reaccionar("quieto"); }, 5000);
 
   // 13.9: la primera vez que alguien entra, un aviso al lado de BM//OS para que sepa que ahí cambia el estilo.
   // Se guarda en este navegador que ya lo vio (bm-aviso-estilos, ver /privacidad), para no repetirlo.

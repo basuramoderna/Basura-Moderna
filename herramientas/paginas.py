@@ -19,7 +19,7 @@ import re
 from comun import RAIZ, leer_json
 
 PLANTILLAS = RAIZ / "herramientas/plantillas"
-PAGINAS = ["index.html", "tocatas/index.html", "artistas/index.html", "tocata.html", "artista.html", "editorial.html", "radio.html", "ticketera.html", "privacidad.html", "feedback.html", "registro.html", "404.html", "The_Bolsing_Of_Noisac.html", "no_me_olvides.html", "portero.html"]
+PAGINAS = ["index.html", "tocatas/index.html", "artistas/index.html", "tocata.html", "artista.html", "editorial.html", "radio.html", "ticketera.html", "privacidad.html", "feedback.html", "registro.html", "404.html", "noisaac.html", "basuraware.html", "no_me_olvides.html", "portero.html", "senal.html"]
 SECCIONES = ["inicio", "tocatas", "artistas", "editorial", "radio", "ticketera"]
 SCRIPTS_ANTES = ["textos", "datos", "comun"]  # 14.1: js/textos.js lo escribe importar_textos.py desde la planilla
 SCRIPTS_DESPUES = ["y2k", "ps2", "webcore", "ventanitas", "poligonos", "logros", "juegos"]
@@ -50,6 +50,29 @@ def bloque(nombre, args, version):
 
 def sangrar(texto, sangria):
     return "".join(sangria + linea if linea.strip() else linea for linea in texto.splitlines(True))
+
+
+def juntar_css():
+    """14.2: css/todo.css es css/sitio.css con sus @import ya pegados, en el mismo orden: el navegador baja una
+    hoja en vez de 36. Las fuentes siguen siendo los archivos sueltos (se edita en ellos, nunca en todo.css).
+    Las rutas «../../» de las hojas de las subcarpetas pasan a «../», para seguir apuntando a lo mismo."""
+    hoja = (RAIZ / "css/sitio.css").read_text(encoding="utf-8")
+    partes = []
+    for ruta in re.findall(r'@import url\("([^"?]+)(?:\?[^"]*)?"\);', hoja):
+        archivo = RAIZ / "css" / ruta
+        texto = archivo.read_text(encoding="utf-8")
+        if archivo.parent != RAIZ / "css":
+            texto = re.sub(r'url\((["\']?)\.\./\.\./', r'url(\1../', texto)
+        partes.append(texto)
+    # sin los comentarios (se leen en las fuentes) ni las líneas vacías: un 15 % menos que bajar
+    cuerpo = re.sub(r"\n\s*\n+", "\n", re.sub(r"/\*.*?\*/", "", "\n".join(partes), flags=re.S))
+    destino = RAIZ / "css/todo.css"
+    capas = re.search(r"@layer [^;{]+;", hoja).group(0)  # el orden de las capas, como en css/sitio.css
+    nuevo = "/* Lo arma herramientas/paginas.py desde css/sitio.css y sus partes: no editar a mano. */\n" + capas + "\n" + cuerpo
+    if not destino.exists() or destino.read_text(encoding="utf-8") != nuevo:
+        destino.write_text(nuevo, encoding="utf-8")
+        return True
+    return False
 
 
 def generar():
@@ -84,6 +107,8 @@ def generar():
         if despues != antes:
             hoja.write_text(despues, encoding="utf-8")
             cambiadas.append("css/componentes/cursores.css")
+    if juntar_css():
+        cambiadas.append("css/todo.css")
     print(f"páginas: versión {version}" + (f", actualizadas: {', '.join(cambiadas)}" if cambiadas else ", sin cambios"))
 
 

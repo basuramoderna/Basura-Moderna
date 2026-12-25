@@ -1274,3 +1274,269 @@
   .tema-muestra[data-p="fotocopia"] { border-radius: 0; background: #f2f0e8; box-shadow: 0 0 0 1px #000; }
   .tema-muestra[data-p="fotocopia"] i { border-radius: 0; background: #0b0b0b; }
 }
+
+/* ==========================================================================
+   14.2: los cinco estilos de la 14.1 dejan de ser solo colores. Cada uno insiste en su idea en todo el
+   sitio: el fondo, las ventanas, los titulares (las letras de recorte), las cintas y las ventanitas.
+     Blin-blin  joyería: placa de diamante, pedrería en las esquinas, titulares chapados en oro, cadenas
+     Ola Sinte  synthwave: sol rayado y grilla en el horizonte, aberración de color, letras de cromo
+     Abisal     fondo marino: nieve marina y rayos de luz, ventanas de escotilla con remaches, olas
+     Cartón     hecho a mano: cajas con cinta de embalaje, timbre de FRÁGIL, letras de plumón
+     Fotocopia  fotocopia de librería: todo en blanco y negro (también las fotos), corchetes y copia corrida
+   Nada de esto se mueve (sin animaciones nuevas) y ningún texto pierde contraste.
+   ========================================================================== */
+@layer sitio {
+  /* ---- Blin-blin ---- */
+  :root[data-paleta="oro"] body::before {
+    background: repeating-linear-gradient(45deg, rgba(255, 213, 79, .05) 0 2px, transparent 2px 16px),
+      repeating-linear-gradient(-45deg, rgba(255, 213, 79, .05) 0 2px, transparent 2px 16px),
+      var(--fondo-paleta), radial-gradient(ellipse at 50% 0%, #2b1700, #0b0700 70%);
+  }
+  :root[data-paleta="oro"] .ventana::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    z-index: 3;
+    pointer-events: none;
+    --piedra: radial-gradient(circle, #fff 0 2px, #9ff3ff 2.5px 3.6px, #ffd54f 4px 5.4px, #8a5200 5.8px 6.6px, transparent 7px);
+    background: var(--piedra) 0 0 / 15px 15px no-repeat, var(--piedra) 100% 0 / 15px 15px no-repeat,
+      var(--piedra) 0 100% / 15px 15px no-repeat, var(--piedra) 100% 100% / 15px 15px no-repeat;
+  }
+  :root[data-paleta="oro"] .titular-obra .caja-titulo {
+    border: 3px double #2b1700;
+    background: linear-gradient(160deg, #fff3c4, #ffd54f 30%, #c77700 60%, #ffe08a 85%, #b86e00);
+    box-shadow: 0 0 0 3px #ffd54f, 7px 7px 0 #4a2a00, 0 0 24px rgba(255, 200, 60, .55);
+  }
+  :root[data-paleta="oro"] .titular-obra .recorte {
+    background: linear-gradient(#fffbe6, #ffd54f 45%, #e08a00 55%, #ffc83d);
+    color: #2b1700;
+    box-shadow: 0 0 0 1px #8a5200, 1px 2px 0 #2b1700;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
+  }
+  :root[data-paleta="oro"] .cinta-titulo {
+    border-block: 0;
+    background: radial-gradient(ellipse 7px 4.5px at 50% 50%, transparent 3.2px, #ffd54f 3.6px 5.2px, #8a5200 5.6px 6px, transparent 6.4px) 0 50% / 13px 100% repeat-x,
+      radial-gradient(ellipse 4.5px 7px at 50% 50%, transparent 2.4px, #ffc83d 2.8px 4.2px, transparent 4.6px) 6.5px 50% / 13px 100% repeat-x;
+    animation: none;
+  }
+  :root[data-paleta="oro"] .ventanita {
+    border-radius: 14px;
+    box-shadow: 0 0 0 3px #ffd54f, 0 0 0 5px #8a5200, 6px 6px 0 6px #2b1700, 0 0 30px rgba(255, 200, 60, .5);
+  }
+
+  /* ---- Ola Sinte ---- */
+  :root[data-paleta="sinte"] body::before {
+    background:
+      repeating-linear-gradient(#12002b 0 7px, transparent 7px 12px) 50% calc(100% - 26vh) / 34vh 15vh no-repeat,
+      radial-gradient(circle closest-side, #ffe14a, #ff4fd8 60%, #b14cff 99%, transparent 100%) 50% calc(100% - 26vh + 9vh) / 34vh 34vh no-repeat,
+      repeating-conic-gradient(from 90deg at 50% 0, rgba(255, 79, 216, .4) 0 .35deg, transparent .35deg 7deg) 0 100% / 100% 30vh no-repeat,
+      linear-gradient(transparent 0 2%, rgba(53, 242, 255, .4) 2% 2.6%, transparent 2.6% 9%, rgba(53, 242, 255, .35) 9% 9.8%, transparent 9.8% 20%, rgba(53, 242, 255, .3) 20% 21%, transparent 21% 36%, rgba(53, 242, 255, .3) 36% 37.4%, transparent 37.4% 58%, rgba(53, 242, 255, .28) 58% 60%, transparent 60% 86%, rgba(53, 242, 255, .25) 86% 89%, transparent 89%) 0 100% / 100% 30vh no-repeat,
+      linear-gradient(#12002b, #12002b) 0 100% / 100% 30vh no-repeat,
+      var(--fondo-paleta), linear-gradient(#05000f, #2a0b52 70%, #12002b);
+  }
+  :root[data-paleta="sinte"] .ventana {
+    box-shadow: inset 0 0 0 2px #ff4fd8, inset 0 0 0 4px #12002b, inset 0 0 0 5px #35f2ff, -4px 0 0 rgba(53, 242, 255, .7), 4px 0 0 rgba(255, 79, 216, .7), 0 0 26px rgba(177, 76, 255, .55);
+  }
+  :root[data-paleta="sinte"] .ventana-barra {
+    background: repeating-linear-gradient(transparent 0 5px, rgba(18, 0, 43, .45) 5px 6px), linear-gradient(90deg, #ff4fd8, #b14cff 50%, #35f2ff);
+  }
+  :root[data-paleta="sinte"] .titular-obra .caja-titulo {
+    border: 2px solid #35f2ff;
+    background: linear-gradient(transparent 0 50%, rgba(255, 79, 216, .25) 50%), repeating-linear-gradient(90deg, rgba(53, 242, 255, .2) 0 1px, transparent 1px 18px), #12002b;
+    box-shadow: 0 0 0 2px #ff4fd8, 0 0 22px rgba(255, 79, 216, .7), 6px 6px 0 #000;
+    transform: skewX(-8deg);
+  }
+  :root[data-paleta="sinte"] .titular-obra .recorte {
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+    color: #fff;
+    font-style: italic;
+    text-shadow: 0 0 2px #fff, 0 0 8px #35f2ff, 2px 2px 0 #ff4fd8;
+  }
+  :root[data-paleta="sinte"] .cinta-titulo {
+    border-block: 2px solid #ff4fd8;
+    background: repeating-linear-gradient(90deg, #12002b 0 10px, #35f2ff 10px 12px), #12002b;
+    box-shadow: 0 0 10px rgba(53, 242, 255, .6);
+    animation: none;
+  }
+  :root[data-paleta="sinte"] .ventanita {
+    box-shadow: 0 0 0 2px #ff4fd8, -4px 0 0 2px rgba(53, 242, 255, .8), 4px 0 0 2px rgba(255, 79, 216, .8), 0 0 28px rgba(177, 76, 255, .6);
+  }
+
+  /* ---- Abisal ---- */
+  :root[data-paleta="abisal"] body::before {
+    background:
+      linear-gradient(105deg, transparent 0 38%, rgba(111, 245, 230, .06) 40% 44%, transparent 47% 52%, rgba(111, 245, 230, .05) 55% 57%, transparent 60%) 0 0 / 100% 70vh no-repeat,
+      radial-gradient(circle, rgba(201, 255, 247, .55) 0 1px, transparent 1.5px) 0 0 / 97px 89px,
+      radial-gradient(circle, rgba(201, 255, 247, .35) 0 1px, transparent 1.4px) 31px 47px / 61px 73px,
+      radial-gradient(circle, rgba(201, 255, 247, .25) 0 1.5px, transparent 2px) 13px 7px / 151px 131px,
+      var(--fondo-paleta), linear-gradient(#073246, #021c2b 35%, #00070c);
+  }
+  :root[data-paleta="abisal"] .ventana {
+    outline: 3px dotted rgba(111, 245, 230, .75);
+    outline-offset: 4px;
+  }
+  :root[data-paleta="abisal"] .ventana-barra::after {
+    content: "";
+    inset: auto 46px auto auto;
+    top: 50%;
+    width: 30px;
+    height: 12px;
+    margin-top: -6px;
+    border-radius: 0;
+    background: radial-gradient(circle, transparent 2px, #c9fff7 2.4px 3.2px, transparent 3.6px) 0 100% / 10px 8px no-repeat,
+      radial-gradient(circle, transparent 1.4px, #c9fff7 1.8px 2.4px, transparent 2.8px) 12px 30% / 8px 7px no-repeat,
+      radial-gradient(circle, transparent 1px, #c9fff7 1.3px 1.9px, transparent 2.2px) 22px 0 / 6px 6px no-repeat;
+  }
+  :root[data-paleta="abisal"] .titular-obra .caja-titulo {
+    border: 2px solid #3ee6d6;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at 30% 20%, rgba(201, 255, 247, .35), transparent 50%), #03141f;
+    box-shadow: 0 0 0 4px #021c2b, 0 0 0 6px #19d3c5, 0 0 26px rgba(25, 211, 197, .45);
+  }
+  :root[data-paleta="abisal"] .titular-obra .recorte {
+    border-radius: 999px;
+    clip-path: none;
+    background: radial-gradient(circle at 30% 25%, #c9fff7, #3ee6d6 45%, #0b7f86);
+    color: #021c2b;
+    box-shadow: inset -2px -3px 0 rgba(2, 28, 43, .35), 0 0 6px rgba(111, 245, 230, .5);
+  }
+  :root[data-paleta="abisal"] .cinta-titulo {
+    border-block: 0;
+    background: radial-gradient(circle at 50% 100%, transparent 6px, #19d3c5 6.5px 8px, transparent 8.5px) 0 0 / 18px 13px repeat-x,
+      radial-gradient(circle at 50% 0, transparent 6px, #0b7f86 6.5px 8px, transparent 8.5px) 9px 100% / 18px 13px repeat-x;
+    animation: none;
+  }
+  :root[data-paleta="abisal"] .ventanita {
+    border-radius: 16px;
+    outline: 3px dotted rgba(111, 245, 230, .8);
+    outline-offset: 3px;
+  }
+
+  /* ---- Cartón ---- */
+  :root[data-paleta="carton"] body::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='360'%3E%3Cg transform='rotate(-14 260 180)' fill='none' stroke='%23d8231b' stroke-opacity='.16' stroke-width='4'%3E%3Crect x='90' y='120' width='340' height='110' rx='8'/%3E%3Ctext x='260' y='198' fill='%23d8231b' fill-opacity='.16' stroke='none' font-family='Impact,Arial Black,sans-serif' font-size='64' text-anchor='middle' letter-spacing='10'%3EFR%C3%81GIL%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 520px 360px,
+      var(--fondo-paleta), radial-gradient(ellipse at 50% 30%, #2e1c0c, #140c05 75%);
+  }
+  :root[data-paleta="carton"] .ventana::before,
+  :root[data-paleta="carton"] .ventana::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    z-index: 3;
+    width: 74px;
+    height: 22px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .12) 0 2px, transparent 2px 6px), rgba(236, 214, 160, .78);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    pointer-events: none;
+  }
+  :root[data-paleta="carton"] .ventana::before {
+    left: -16px;
+    transform: rotate(-32deg);
+  }
+  :root[data-paleta="carton"] .ventana::after {
+    right: -16px;
+    transform: rotate(32deg);
+  }
+  :root[data-paleta="carton"] .ventana-barra::after {
+    content: "FRÁGIL";
+    inset: auto 44px auto auto;
+    top: 50%;
+    padding: 1px 6px;
+    border: 2px solid #b3100a;
+    border-radius: 2px;
+    background: none;
+    color: #b3100a;
+    font: 700 11px/1.2 Impact, "Arial Black", sans-serif;
+    letter-spacing: .14em;
+    transform: translateY(-50%) rotate(-4deg);
+    opacity: .85;
+  }
+  :root[data-paleta="carton"] .titular-obra .caja-titulo {
+    border: 0;
+    background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 3px, transparent 3px 8px), #d9b07a;
+    box-shadow: 5px 5px 0 #2e1c0c;
+    transform: rotate(-1deg);
+  }
+  :root[data-paleta="carton"] .titular-obra .recorte {
+    background: none;
+    box-shadow: none;
+    clip-path: none;
+    color: #1a0f05;
+    font: 700 1.05em/1 "Comic Sans MS", "Chalkboard SE", "Marker Felt", var(--mono);
+    text-transform: uppercase;
+  }
+  :root[data-paleta="carton"] .titular-obra .caja-titulo::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: .18em;
+    height: 6px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4 C 20 1, 35 6, 52 3 S 80 1, 99 4' fill='none' stroke='%23b3100a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  :root[data-paleta="carton"] .titular-obra .caja-titulo {
+    position: relative;
+  }
+  :root[data-paleta="carton"] .cinta-titulo {
+    border-block: 0;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0 2px, transparent 2px 7px), rgba(214, 186, 120, .85);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    animation: none;
+  }
+  :root[data-paleta="carton"] .ventanita {
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #2e1c0c;
+  }
+
+  /* ---- Fotocopia: el sitio entero sale de la fotocopiadora, hasta las fotos ---- */
+  :root[data-paleta="fotocopia"] body::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='300'%3E%3Ctext x='210' y='170' transform='rotate(-22 210 150)' fill='%23f2f0e8' fill-opacity='.05' font-family='Arial Black,Arial,sans-serif' font-size='70' text-anchor='middle' letter-spacing='12'%3ECOPIA%3C/text%3E%3C/svg%3E") 0 0 / 420px 300px,
+      radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, .55)),
+      var(--fondo-paleta), #101010;
+  }
+  :root[data-paleta="fotocopia"] img:not([src*="/cursores/"]) {
+    filter: grayscale(1) contrast(1.3);
+  }
+  :root[data-paleta="fotocopia"] .ventana {
+    box-shadow: inset 0 0 0 3px #f2f0e8, 6px 6px 0 #000, 10px 3px 0 rgba(242, 240, 232, .16);
+  }
+  :root[data-paleta="fotocopia"] .ventana::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: -3px;
+    z-index: 3;
+    width: 26px;
+    height: 5px;
+    border: 1px solid #000;
+    background: linear-gradient(#e6e6e6, #8a8a8a);
+    transform: rotate(-38deg);
+    pointer-events: none;
+  }
+  :root[data-paleta="fotocopia"] .titular-obra .caja-titulo {
+    border: 3px solid #f2f0e8;
+    background: radial-gradient(rgba(242, 240, 232, .14) .7px, transparent 1px) 0 0 / 4px 4px, #000;
+    box-shadow: 6px 6px 0 #f2f0e8, 9px 4px 0 rgba(242, 240, 232, .25);
+  }
+  /* los recortes, fotocopiados: papel con grano y tinta negra (los que eran negros siguen negros) */
+  :root[data-paleta="fotocopia"] .titular-obra .recorte {
+    background: radial-gradient(rgba(0, 0, 0, .2) .6px, transparent 1px) 0 0 / 3px 3px, #f2f0e8;
+    color: #0b0b0b;
+  }
+  :root[data-paleta="fotocopia"] .titular-obra .recorte.r2 {
+    background: #0b0b0b;
+    color: #f2f0e8;
+  }
+  :root[data-paleta="fotocopia"] .cinta-titulo {
+    background-image: linear-gradient(45deg, #0b0b0b 25%, #f2f0e8 25% 50%, #0b0b0b 50% 75%, #f2f0e8 75%);
+    filter: contrast(1.4);
+  }
+  :root[data-paleta="fotocopia"] .ventanita {
+    filter: grayscale(1) contrast(1.15);
+  }
+}

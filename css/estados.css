@@ -15,8 +15,12 @@
     transition: none;
     scroll-behavior: auto;
   }
-  html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .barrido-senal) {
+  /* 14.2: sin movimiento, sin chorreo: el logo del banner vuelve a verse quieto y entero */
+  html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .barrido-senal, .con-chorreo > .chorreo) {
     display: none;
+  }
+  html.quieto .con-chorreo > img.derretida {
+    opacity: 1;
   }
   html.quieto :is(.afiche-card, .contacto-enlace, .localidades a, .boton.rojo, .botones-88 a, .boton-88):is(:hover, :focus-visible) {
     transform: none;
@@ -31,6 +35,12 @@
     }
     :is(.afiche-card, .contacto-enlace, .localidades a, .boton.rojo, .botones-88 a, .boton-88):is(:hover, :focus-visible) {
       transform: none;
+    }
+    html:not(.movimiento-elegido) .con-chorreo > .chorreo {
+      display: none;
+    }
+    html:not(.movimiento-elegido) .con-chorreo > img.derretida {
+      opacity: 1;
     }
   }
 

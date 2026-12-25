@@ -512,47 +512,58 @@ function iniciarBotonMovimiento() {
 }
 
 // Los dos botones nuevos de la fila del pie (13.7), donde antes iban sonido y movimiento:
-// «AL AZAR» lleva a una ficha cualquiera (tocata o artista, sin repetir) y «NANOJUEGO» abre un
-// microjuego de 5 segundos (js/nanojuegos.js, que se baja recién al primer clic).
-const SVG_DADO = '<g fill="#050505"><rect x="8" y="7" width="17" height="17"/></g><g fill="#fff"><rect x="9" y="8" width="15" height="15"/></g><g fill="#050505"><rect x="11" y="10" width="3" height="3"/><rect x="19" y="10" width="3" height="3"/><rect x="15" y="14" width="3" height="3"/><rect x="11" y="18" width="3" height="3"/><rect x="19" y="18" width="3" height="3"/></g>' +
-  '<text x="57" y="20" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#050505">AL AZAR</text>';
-const SVG_NANO = '<g fill="#050505"><rect x="8" y="9" width="20" height="13"/></g><g fill="#ffe14a"><rect x="9" y="10" width="18" height="11"/></g><g fill="#050505"><rect x="11" y="14" width="6" height="2"/><rect x="13" y="12" width="2" height="6"/><rect x="21" y="12" width="2" height="2"/><rect x="24" y="15" width="2" height="2"/></g>' +
-  '<text x="58" y="20" text-anchor="middle" font-family="monospace" font-weight="700" font-size="10" fill="#050505">NANOJUEGO</text>';
+// «RANDOM» (14.2; antes «AL AZAR») abre la tragamonedas, que lleva a cualquier página pública, y
+// «BASURAWARE» (antes «NANOJUEGO») abre en otra pestaña los microjuegos de 4 segundos (basuraware.html).
+// 14.2: «RANDOM», cada letra de otro color (los mismos seis de la tragamonedas), sobre negro
+const SVG_RANDOM = '<rect x="3" y="3" width="82" height="25" fill="#0f0f20"/>' + [..."RANDOM"].map((letra, i) =>
+  `<text x="${12 + i * 13}" y="22" text-anchor="middle" font-family="monospace" font-weight="900" font-size="15" fill="${["#ff3b30", "#ffb020", "#ffe14a", "#3dff6e", "#2ff3ff", "#ff5ec4"][i]}" stroke="#000" stroke-width=".8" paint-order="stroke">${letra}</text>`).join("");
+// 14.2: BASURAWARE con letras de microjuego (como las de WarioWare): gordas, en cursiva, una más arriba que
+// otra, amarillas y blancas con un contorno negro grueso sobre un fondo de rayos
+const SVG_BASURAWARE = '<rect x="3" y="3" width="82" height="25" fill="#ff3b30"/><path d="M44 15.5 L0 0 H18 Z M44 15.5 L40 0 H58 Z M44 15.5 L88 4 V18 Z M44 15.5 L70 31 H52 Z M44 15.5 L20 31 H2 Z" fill="#ffb020"/>' +
+  [..."BASURAWARE"].map((l, i) => `<text x="${8.5 + i * 7.9}" y="${21 + [0, -2, 1, -1, 2, -2, 0, 2, -1, 1][i]}" text-anchor="middle" font-family="'Arial Black', Arial, sans-serif" font-style="italic" font-weight="900" font-size="${i < 6 ? 12 : 11}" fill="${i < 6 ? "#ffe14a" : "#ffffff"}" stroke="#000" stroke-width="2.2" paint-order="stroke">${l}</text>`).join("");
 function iniciarBotonesPie() {
   const fila = document.querySelector(".botones-88");
   if (!fila) return;
   const azar = nodo("button", "boton-88 boton-icono boton-azar");
   azar.type = "button";
-  azar.innerHTML = boton88("#ff5ec4", SVG_DADO);
-  azar.title = "Al azar: una tocata o artista del archivo";
-  azar.setAttribute("aria-label", "Ir a una tocata o artista al azar");
+  azar.innerHTML = boton88("#ff5ec4", SVG_RANDOM);
+  azar.title = "RANDOM: la tragamonedas te lleva a cualquier página";
+  azar.setAttribute("aria-label", "RANDOM: abrir la tragamonedas que lleva a una página al azar");
   azar.addEventListener("click", async () => {
-    const { tocatas = [], artistas = [] } = await (window.datosListos || Promise.resolve({}));
-    const fichas = [...tocatas.map(t => "t:" + t.id), ...artistas.map(a => "a:" + a.id)];
-    const elegida = sacarDelMazo("fichas", fichas, "");
-    if (!elegida) return;
-    const [tipo, id] = [elegida.slice(0, 1), elegida.slice(2)];
-    if (tipo === "t") return tocataAlAzar(tocatas, tocatas.find(t => t.id === id), "CH ?");
-    zappingA(fichaArtistaURL(id), "CH ?");
+    const destinos = destinosAlAzar(await (window.datosListos || Promise.resolve({})));
+    const url = sacarDelMazo("random", destinos.map(d => d.url), "");  // sin repetir hasta pasar por todas
+    const destino = destinos.find(d => d.url === url);
+    if (!destino) return;
+    cargarScript("js/tragamonedas.js").then(() => window.tragamonedas({ destinos, destino }), () => zappingA(destino.url, "CH ?"));
   });
+  // 14.2: BASURAWARE (antes «NANOJUEGO») tiene su propia página y se abre en otra pestaña, como NOISAAC
   const nano = nodo("button", "boton-88 boton-icono boton-nano");
   nano.type = "button";
-  nano.innerHTML = boton88("#3dff6e", SVG_NANO);
-  nano.title = "Nanojuego: un microjuego de 5 segundos";
-  nano.setAttribute("aria-label", "Jugar un nanojuego de 5 segundos");
-  nano.addEventListener("click", () => cargarScript("js/nanojuegos.js").then(() => window.nanojuego?.(), () => {
-    delete scriptsCargados["js/nanojuegos.js"];  // sin conexión: se puede reintentar
-    window.ventanita?.({ titulo: "nanojuegos.exe", icono: "error", texto: "No se pudo cargar el juego. ¿Hay conexión?", acciones: [["OK"]], donde: { x: scrollX + 16, y: scrollY + innerHeight - 200 } });
-  }));
+  nano.innerHTML = boton88("#000", SVG_BASURAWARE);
+  nano.title = "BASURAWARE: microjuegos de 4 segundos";
+  nano.setAttribute("aria-label", "Jugar BASURAWARE en una pestaña nueva");
+  nano.addEventListener("click", () => { if (!open("basuraware", "_blank")) location.href = "basuraware"; });
   fila.prepend(azar, nano);
 }
-// 13.9: la tocata al azar sale de la tragamonedas (js/tragamonedas.js, se baja al primer uso); sin ella, zapping
-function tocataAlAzar(tocatas, destino, canal) {
-  if (!destino) return;
-  cargarScript("js/tragamonedas.js").then(() => window.tragamonedas({ tocatas, destino, canal }), () => zappingA(fichaURL(destino.id), canal));
+// 14.2: RANDOM puede llevar a cualquier página pública: las del menú y el pie, cada ficha, las entradas a la
+// venta, los juegos, privacidad y hasta el 404. Cada una lleva su casilla en la tragamonedas (íconos de la
+// carpeta del colectivo; las tocatas, su afiche).
+const PAGINAS_AZAR = [
+  ["./", "el inicio", "globo-web"], ["tocatas/", "el archivo de tocatas", "escritorio-carpeta"], ["artistas/", "el cartel de artistas", "cabeza-alien"],
+  ["editorial.html", "Publicaciones", "inicio-ayuda"], ["radio.html", "Warén FM", "escritorio-disco"], ["ticketera.html", "la Ticketera", "win-check-grande"],
+  ["feedback.html", "Feedback", "email"], ["registro.html", "Manda tu registro", "escritorio-pintura"], ["privacidad.html", "Privacidad", "win-llave"],
+  ["404.html", "la página 404", "win-x-grande"], ["noisaac.html", "NOISAAC", "icono-biopeligro"], ["basuraware.html", "BASURAWARE", "icono-espiral"]
+];
+function destinosAlAzar({ tocatas = [], artistas = [], cartelera = [] }) {
+  const icono = nombre => "assets/drive/" + nombre + ".webp";
+  const hoy = hoyEnChile();
+  return [
+    ...PAGINAS_AZAR.map(([url, nombre, i]) => ({ url, nombre, icono: icono(i), tipo: "pagina" })),
+    ...tocatas.map(t => ({ url: fichaURL(t.id), nombre: t.titulo, icono: t.mini || t.afiche || icono("escritorio-carpeta"), tipo: t.mini || t.afiche ? "afiche" : "pagina" })),
+    ...artistas.map(a => ({ url: fichaArtistaURL(a.id), nombre: a.nombre, icono: icono("icono-avatar"), tipo: "pagina" })),
+    ...cartelera.filter(t => t.fecha >= hoy && !t.simulada).map(t => ({ url: "entradas/" + t.id + ".html", nombre: "las entradas de " + t.titulo, icono: icono("win-check"), tipo: "pagina" }))
+  ];
 }
-// 13.9: el escritorio secreto (js/escritorio.js): doble clic en el reloj de la barra o «escritorio» en el buscador
-const abrirEscritorio = () => cargarScript("js/escritorio.js").then(() => window.escritorio());
 // Carga un script del sitio una sola vez, cuando hace falta (los juegos y extras pesados)
 const scriptsCargados = {};
 function cargarScript(ruta) {
@@ -747,7 +758,8 @@ const sonido = (() => {
     pintar();
     controles().prepend(boton);
     document.addEventListener("pointerdown", e => {
-      if (e.target.closest("a,button,summary,select,label,.ampliar,.leaflet-marker-icon") && !e.target.closest(".boton-sonido")) clic();  // también los locales del mapa (9.6)
+      // 14.2: lo que trae su propio sonido (data-sonido-propio) no suma el clic general: sonaban dos
+      if (e.target.closest("a,button,summary,select,label,.ampliar,.leaflet-marker-icon") && !e.target.closest(".boton-sonido, [data-sonido-propio]")) clic();  // también los locales del mapa (9.6)
       else ctx();
       bajar();
     }, { passive: true });
@@ -992,7 +1004,7 @@ const contarHecho = (que, valor, total) => document.dispatchEvent(new CustomEven
 function explotar(x, y) {
   window.sonidoEfecto?.("explosion", { volumen: .5 });  // 14.1: su sonido, del mismo video
   if (movimientoReducido.matches) return;
-  const boom = nodo("span", "explosion");
+  const boom = nodo("span", "explosion-deltarune");  // 14.2: nombre propio; «explosion» es la estrella del banner
   boom.setAttribute("aria-hidden", "true");
   Object.assign(boom.style, { left: x + "px", top: y + "px" });
   document.body.append(boom);
@@ -1095,16 +1107,31 @@ function iniciarMarquesina(sitio, extra = []) {
 function enlaceParaCompartir(evento) {
   return new URL(fichaURL(evento.id), document.baseURI).href;
 }
-function botonCompartir(evento, { url = enlaceParaCompartir(evento), texto = evento.titulo + " · " + fechaCL(evento.fecha) } = {}) {
+// 14.2: compartir copia el enlace al portapapeles (antes abría el menú del celular o WhatsApp)
+function botonCompartir(evento, { url = enlaceParaCompartir(evento) } = {}) {
   const boton = nodo("button", "boton boton-secundario boton-compartir", "Compartir");
   boton.type = "button";
-  boton.addEventListener("click", async () => {
-    if (navigator.share) {
-      try { await navigator.share({ title: evento.titulo || evento.nombre, text: texto, url }); return; } catch (e) { if (e.name === "AbortError") return; }
-    }
-    window.open("https://wa.me/?text=" + encodeURIComponent(texto + " " + url), "_blank", "noopener");
-  });
+  boton.setAttribute("aria-label", "Copiar el enlace de " + (evento.titulo || evento.nombre));
+  boton.addEventListener("click", () => copiar(url, boton, "¡Enlace copiado!"));
   return boton;
+}
+// Copia un texto y avisa con un globito junto a lo que se apretó (también para lectores de pantalla).
+// Sin permiso del portapapeles (páginas viejas, http), usa el método antiguo con un campo invisible.
+async function copiar(texto, junto, aviso) {
+  try { await navigator.clipboard.writeText(texto); }
+  catch {
+    const campo = Object.assign(nodo("textarea"), { value: texto, readOnly: true });
+    campo.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.append(campo);
+    campo.select();
+    try { document.execCommand("copy"); } finally { campo.remove(); }
+  }
+  const caja = junto.getBoundingClientRect();
+  const globo = nodo("span", "globo-copiado", aviso);
+  globo.setAttribute("role", "status");
+  Object.assign(globo.style, { left: Math.max(8, caja.left) + "px", top: Math.max(8, caja.top - 34) + "px" });
+  document.body.append(globo);
+  setTimeout(() => globo.remove(), 1800);
 }
 
 // Agregar al calendario: descarga un .ics que abren Google Calendar, Apple, Outlook y los celulares.
@@ -1284,11 +1311,19 @@ function iniciarVolverArriba() {
 }
 iniciarVolverArriba();
 
-// Contacto del inicio: cada enlace lleva el ícono de cromo de su red (9.1).
+// 14.2: el correo de la Ticketera (dudas y nota para quien organiza) también se copia
+document.querySelectorAll(".copiar-correo").forEach(a => a.addEventListener("click", e => { e.preventDefault(); copiar(a.pathname, a, "¡Correo copiado!"); }));
+
+// Contacto del inicio: cada enlace lleva el ícono de cromo de su red (9.1). 14.2: las redes se abren en
+// otra pestaña (en el HTML) y el correo se copia al portapapeles en vez de abrir el programa de correo.
 document.querySelectorAll(".contacto-enlace").forEach(enlaceRed => {
   const [tipo] = tipoDeRed(enlaceRed.querySelector("span")?.textContent, enlaceRed.href);
   enlaceRed.insertAdjacentHTML("afterbegin", iconoRed(tipo));
   enlaceRed.classList.add("con-cromo");
+  if (enlaceRed.protocol === "mailto:") {
+    enlaceRed.setAttribute("aria-label", "Copiar el correo " + enlaceRed.pathname);
+    enlaceRed.addEventListener("click", e => { e.preventDefault(); copiar(enlaceRed.pathname, enlaceRed, "¡Correo copiado!"); });
+  }
 });
 
 // 13.9: la barra de cada ventana fija lleva el ícono de Windows de su tipo de archivo (.exe, .txt…).
@@ -1373,7 +1408,7 @@ sembrarEstrellasEnBanners();
 iniciarBotonesPie();
 sonido.iniciar();
 iniciarBotonMovimiento();
-// (la página de The Bolsing of Noisac no carga js/datos.js: ahí no hay banner ni frases)
+// (la página de NOISAAC no carga js/datos.js: ahí no hay banner ni frases)
 window.datosListos?.then(datos => {
   iniciarFondo(datos.sitio.canales);
   setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página

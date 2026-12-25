@@ -1,17 +1,24 @@
-// Tragamonedas (13.9): la «tocata aleatoria» como la «SUPAH SLOTZ MACHINE» del video meow mix. Se baja recién
-// al primer uso (cargarScript, js/comun.js). Tres rodillos de afiches giran y frenan, uno tras otro, en la
-// tocata que eligió la bolsa barajada (sacarDelMazo): siempre se gana la misma tocata en los tres. Una de
-// cada 25 tiradas los tres frenan en la rata: JACKPOT (logro 777), y después se va igual a la tocata.
+// Tragamonedas (13.9). 14.2: es el botón RANDOM del pie y puede llevar a cualquier página pública (la lista
+// la arma js/comun.js). Se baja recién al primer uso (cargarScript). Tres rodillos de casillas (una por tipo
+// de página: el afiche si es una tocata, una carpeta para el archivo, un disco para la radio…) giran y frenan,
+// uno tras otro, en el destino que eligió la bolsa barajada (sacarDelMazo): siempre se gana el mismo destino
+// en los tres. Una de cada 25 tiradas los tres frenan en la rata: JACKPOT. Ahí no se va a ninguna parte:
+// explota, da el logro 777 y la palanca queda lista para otra tirada.
 // Se tira con la palanca (o con la barra espaciadora); con «Movimiento: no», los rodillos no giran.
 (() => {
-  const ALTO = 132;  // alto de cada afiche en el rodillo (igual que en juguetes.css)
-  const RATA = "assets/decoracion/sticker-rata-roja.webp";
-  window.tragamonedas = ({ tocatas, destino, canal }) => {
+  const ALTO = 98;  // alto de cada casilla del rodillo (igual que en juguetes.css)
+  const RATA = { icono: "assets/decoracion/sticker-rata-roja.webp", tipo: "rata" };
+  const casilla = d => {
+    const c = nodo("span", "rodillo-casilla casilla-" + d.tipo);
+    c.append(Object.assign(nodo("img"), { src: d.icono, alt: "", decoding: "async" }));
+    return c;
+  };
+  window.tragamonedas = ({ destinos, destino }) => {
     document.querySelector(".tragamonedas")?.remove();
     const volverA = document.activeElement;
     const caja = nodo("div", "tragamonedas");
     caja.setAttribute("role", "dialog");
-    caja.setAttribute("aria-label", "Súper tragamonedas: tira la palanca para ir a una tocata al azar");
+    caja.setAttribute("aria-label", "Súper tragamonedas: tira la palanca para ir a una página al azar");
     const barra = nodo("div", "tragamonedas-barra");
     const cerrar = Object.assign(nodo("button", "ventanita-cerrar", "✕"), { type: "button" });
     cerrar.setAttribute("aria-label", "Cerrar la tragamonedas");
@@ -39,14 +46,13 @@
     arrastrable(caja, barra);
     palanca.focus();
 
-    const afiche = t => t.mini || t.afiche || RATA;
     const llenar = (cinta, final) => {
-      const azar = Array.from({ length: 11 }, () => afiche(tocatas[Math.floor(Math.random() * tocatas.length)]));
-      cinta.replaceChildren(...[...azar, final].map(src => Object.assign(nodo("img"), { src, alt: "", width: 98, height: ALTO, decoding: "async" })));
+      const azar = Array.from({ length: 11 }, () => destinos[Math.floor(Math.random() * destinos.length)]);
+      cinta.replaceChildren(...[...azar, final].map(casilla));
       cinta.style.transition = "none";
       cinta.style.transform = "translateY(0)";
     };
-    rodillos.forEach(c => llenar(c, afiche(destino)));
+    rodillos.forEach(c => llenar(c, destino));
     let tirada = false;
     const quitar = () => { caja.remove(); removeEventListener("keydown", tecla, true); volverA?.focus?.(); };
     cerrar.addEventListener("click", quitar);
@@ -61,10 +67,11 @@
       if (tirada) return;
       tirada = true;
       palanca.disabled = true;
+      caja.classList.remove("jackpot");
       caja.classList.add("tirando");
       contarHecho("tiradas");
       const jackpot = Math.random() < 1 / 25;
-      rodillos.forEach(c => llenar(c, jackpot ? RATA : afiche(destino)));
+      rodillos.forEach(c => llenar(c, jackpot ? RATA : destino));
       const quieto = movimientoReducido.matches;
       window.sonidoEfecto?.("cinta_frena", { volumen: .25, velocidad: 1.6 });
       rodillos.forEach((cinta, i) => {
@@ -77,13 +84,17 @@
         caja.classList.remove("tirando");
         if (jackpot) {
           caja.classList.add("jackpot");
-          estado.textContent = texto("tragamonedas.jackpot", "¡¡JACKPOT!! 777. Igual te vas a «{tocata}».", { tocata: destino.titulo });
+          estado.textContent = texto("tragamonedas.jackpot", "¡¡JACKPOT!! 777. Esta vez no te vas a ninguna parte.");
           pedirLogro("jackpot");
           explotar(innerWidth / 2, innerHeight / 2);
-          window.pantallaPuntaje?.({ titulo: "TRAGAMONEDAS", filas: [["Ratas en línea", 3], ["Entradas ganadas", 0]], rango: "S", frase: "¡JACKPOT!" });
-        } else estado.textContent = texto("tragamonedas.gano", "¡GANASTE! Te vas a «{tocata}».", { tocata: destino.titulo });
+          window.pantallaPuntaje?.({ titulo: "TRAGAMONEDAS", filas: [["Ratas en línea", 3], ["Páginas visitadas", 0]], rango: "S", frase: "¡JACKPOT!" });
+          setTimeout(() => { tirada = false; palanca.disabled = false; }, 2400);
+          return;
+        }
+        estado.textContent = texto("tragamonedas.gano", "¡GANASTE! Te vas a «{destino}».", { destino: destino.nombre, tocata: destino.nombre });
         window.sonidoEfecto?.("conexion", { volumen: .3, largo: .4 });
-        setTimeout(() => { quitar(); zappingA(fichaURL(destino.id), canal); }, jackpot ? 2600 : 1300);
+        contarHecho("random");  // TURISTA ACCIDENTAL
+        setTimeout(() => { quitar(); zappingA(destino.url, "CH ?"); }, 1300);
       }, quieto ? 300 : (1.1 + 2 * .45) * 1000 + 150);
     }
   };

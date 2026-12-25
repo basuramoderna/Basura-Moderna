@@ -245,10 +245,5 @@
     .chatrooms-conectar {
       font-size: 13px;
     }
-    /* Escritorio secreto: el fondo abajo, sin tapar los íconos */
-    .escritorio {
-      background-position: right 12px bottom 56px;
-      background-size: 140px;
-    }
   }
 }

@@ -63,7 +63,6 @@
       Object.assign(nodo("span", "barra-sistema-senal"), { innerHTML: "<i></i><i></i><i></i><i></i>", ariaHidden: "true" }),
       Object.assign(nodo("span", "barra-sistema-bateria"), { innerHTML: "<i></i>", ariaHidden: "true" }), reloj);
     reloj.setAttribute("aria-hidden", "true");
-    reloj.addEventListener("dblclick", () => abrirEscritorio());  // 13.9: el escritorio secreto
     interior.append(izquierda, derecha);
     franja.replaceChildren(interior);
     // En celular la barra se pega arriba: la barra de anclas necesita saber su alto.

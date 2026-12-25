@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cursores del sitio: pixel art de verdad, un pixel del dibujo = un pixel de la pantalla.
 
-Seis juegos de mouse, cada uno con su propia idea (no son el mismo dibujo pintado de otro color).
+Catorce juegos de mouse, cada uno con su propia idea (no son el mismo dibujo pintado de otro color).
 Todos tienen los 8 cursores: normal, enlace, texto, espera, prohibido, lupa +, lupa − y mira.
 
   basura   Rolinga             guante que apunta con nudillos suaves, mano rockera en los enlaces
@@ -11,6 +11,12 @@ Todos tienen los 8 cursores: normal, enlace, texto, espera, prohibido, lupa +, l
   tinta    Amador              flash de tatuaje: daga, corazón, calavera, aguja (antes «Tinta y aguja»)
   rosita   Rosita              vaporwave floral (11.1): flecha rosa pálido a celeste, un sol de atardecer
                                rayado en los enlaces, una flor de espera (reemplaza a «Horario de oficina»)
+  bling    Bling               joyería (14.2): flecha tallada con pedrería, anillo con brillante, medallón
+  neon     Neón                synthwave (14.2): flecha de tubo de neón hueco, palmera, casete
+  marea    Marea               fondo marino (14.2): un pez que apunta, ancla, medusa
+  kraft    Kraft               cartón (14.2): flecha corrugada con cinta de embalaje, tijeras, rollo de cinta
+  xerox    Xerox               fotocopia (14.2): flecha en trama de puntos, clip, hoja impresa, marca de registro
+  jugador, cachureo, estuche   (14.1) consola retro, cachureo de la calle y estuche de dibujo
 
 Todos siguen la línea de los cursores de Windows 2000: pixel art sin suavizar, contorno oscuro de
 1 pixel, flecha de unos 25 a 29 pixeles de alto y el resto de 20 a 28 (revisado en la 11.1).
@@ -701,6 +707,196 @@ def lata():
     return armar(partes, -12)
 
 
+# 14.2: los juegos de la 14.1 que eran otro dibujo pintado de otro color tienen ahora sus propias formas
+def bling_flecha():
+    """Flecha de joyería: tres caras talladas (clara, dorada y oscura) y pedrería en el eje."""
+    dentro = poligono(FLECHA_PUNTOS)
+    piedras = [(2.2, 6.5), (3.4, 10.5), (4.7, 14.2)]
+    def d(x, y):
+        if not dentro(x, y):
+            return None
+        if any(math.hypot(x - px, y - py) <= .95 for px, py in piedras):
+            return "e"
+        ang = math.degrees(math.atan2(y, x + 1e-9))
+        return "d" if ang < 58 else "o" if ang < 75 else "w"
+    return contornear(mascara(16, 25, d))
+
+
+def anillo():
+    """Anillo de oro con un brillante tallado encima."""
+    partes = [
+        ("brillo", "e", poligono([(0, -11), (3.6, -7.8), (0, -4.4), (-3.6, -7.8)])),
+        ("engaste", "d", caja(-2.6, 2.6, -5, -3.2)),
+        ("aro", "o", lambda u, v: 4.4 <= math.hypot(u, v + 2 - 5) <= 7.4),
+    ]
+    return armar(partes, 0, pliegues=[("brillo", lambda u, v: abs(u) < .3 or abs(v + 7.8) < .3)])
+
+
+def medallon():
+    """Medallón de oro con una estrella grabada y su argolla."""
+    partes = [
+        ("estrella", "e", lambda u, v: abs(u) ** (2 / 3) + abs(v - 2) ** (2 / 3) <= 4.6 ** (2 / 3)),
+        ("disco", "o", circulo(0, 2, 8.6)),
+        ("argolla", "d", lambda u, v: 1.2 <= math.hypot(u, v + 8.4) <= 2.7),
+    ]
+    return armar(partes, 0)
+
+
+def neon_flecha():
+    """Tubo de neón con forma de flecha: borde de color, alma blanca y el centro vacío."""
+    dentro, lados = poligono(FLECHA_PUNTOS), list(zip(FLECHA_PUNTOS, FLECHA_PUNTOS[1:] + FLECHA_PUNTOS[:1]))
+    def al_borde(x, y):
+        def tramo(x1, y1, x2, y2):
+            dx, dy = x2 - x1, y2 - y1
+            t = max(0, min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)))
+            return math.hypot(x - (x1 + t * dx), y - (y1 + t * dy))
+        return min(tramo(*a, *b) for a, b in lados)
+    def d(x, y):
+        if not dentro(x, y):
+            return None
+        r = al_borde(x, y)
+        return "p" if r < 1.3 else "w" if r < 2.5 else None
+    return contornear(mascara(16, 25, d))
+
+
+def palmera():
+    """Palmera de atardecer: tronco curvo y cinco hojas que caen."""
+    copa = (2, -6.5)
+    hojas = [(-7.5, -3.2), (-5.8, -10.2), (1.6, -12.2), (8.4, -9.6), (9.4, -3.4)]
+    nombres = [f"hoja{i}" for i in range(len(hojas))]
+    partes = [(n, "p", capsula(copa, h, 1.6)) for n, h in zip(nombres, hojas)] + [
+        ("coco", "l", circulo(1, -4.6, 1.4)),
+        ("tronco", "b", lambda u, v: -6.5 <= v <= 9 and abs(u - 2 * ((9 - v) / 15.5) ** 2) <= 1.2 + (v + 6.5) * .035),
+    ]
+    return armar(partes, 0, {frozenset((a, b)) for a in nombres for b in nombres})
+
+
+def casete():
+    """Casete: dos carretes con su cinta, la ventana, la etiqueta y la base."""
+    partes = [
+        ("carrete1", "w", lambda u, v: 1 <= math.hypot(u + 4.2, v + .6) <= 2.3),
+        ("carrete2", "w", lambda u, v: 1 <= math.hypot(u - 4.2, v + .6) <= 2.3),
+        ("ventana", "d", caja(-7.4, 7.4, -3.4, 2.2, .6)),
+        ("etiqueta", "b", caja(-9.2, 9.2, -6.6, -4)),
+        ("base", "l", poligono([(-6.2, 7.6), (6.2, 7.6), (4.6, 4.6), (-4.6, 4.6)])),
+        ("cuerpo", "p", caja(-10.6, 10.6, -7.6, 7.6, 1)),
+    ]
+    return armar(partes, 0)
+
+
+def pez_flecha():
+    """Pez que nada hacia arriba a la izquierda: la punta de la cabeza hace de flecha."""
+    cuerpo = lambda u, v: (u / 4.4) ** 2 + (v / 10.5) ** 2 <= 1 or poligono([(0, -13), (2.8, -8), (-2.8, -8)])(u, v)
+    partes = [
+        ("ojo", "X", circulo(-1.3, -7.2, .8)),
+        ("aleta", "d", poligono([(0, 7), (6, 15), (0, 12), (-6, 15)])),
+        ("panza", "w", lambda u, v: u > 1 and cuerpo(u, v)),
+        ("cuerpo", "o", cuerpo),
+    ]
+    return armar(partes, 45, {frozenset(("panza", "cuerpo"))}, pliegues=[("cuerpo", lambda u, v: abs(v + 4.6) < .35 and abs(u) < 3.8)])
+
+
+def ancla():
+    """Ancla: argolla, cepo, caña y los brazos con sus uñas."""
+    piezas = {
+        "argolla": lambda u, v: 1.1 <= math.hypot(u, v + 9.8) <= 2.6,
+        "cepo": caja(-5.8, 5.8, -6.8, -5.1),
+        "cana": caja(-1.15, 1.15, -7.4, 9),
+        "brazos": lambda u, v: 6.3 <= math.hypot(u, v - 1.2) <= 8.2 and v > 3.4,
+        "unas": lambda u, v: poligono([(-10, 2.6), (-5.6, 5.2), (-8.8, 8)])(u, v) or poligono([(10, 2.6), (5.6, 5.2), (8.8, 8)])(u, v),
+    }
+    return armar([(n, "o", f) for n, f in piezas.items()], 0, {frozenset((a, b)) for a in piezas for b in piezas})
+
+
+def medusa():
+    """Medusa: campana con puntos que brillan y tentáculos ondulados."""
+    tentaculos = lambda u, v: 1 <= v <= 11.5 and any(abs(u - (x0 + math.sin(v * .9 + x0) * 1.2)) <= .6 for x0 in (-5, -2.4, .2, 2.8, 5.4))
+    partes = [
+        ("puntos", "w", lambda u, v: any(math.hypot(u - px, v - py) <= .85 for px, py in ((-3.6, -3), (0, -6), (3.6, -3.4), (-1, -1.6), (2.2, -.8)))),
+        ("campana", "o", lambda u, v: v <= 1 and (u / 8.2) ** 2 + ((v - 1) / 9.2) ** 2 <= 1),
+        ("tentaculos", "d", tentaculos),
+    ]
+    return armar(partes, 0, {frozenset(("puntos", "campana"))})
+
+
+def kraft_flecha():
+    """Flecha cortada de una caja: cartón corrugado a rayas y una cinta de embalaje cruzada."""
+    dentro = poligono(FLECHA_PUNTOS)
+    def d(x, y):
+        if not dentro(x, y):
+            return None
+        if 9.5 <= y + x * .45 <= 13:
+            return "t"
+        return "k" if int(x * ESCALA) % 3 == 0 else "o"
+    return contornear(mascara(16, 25, d))
+
+
+def tijeras():
+    """Tijeras abiertas: dos hojas de acero cruzadas y los mangos de colores."""
+    partes = [
+        ("eje", "k", circulo(0, 0, 1.1)),
+        ("hoja1", "s", poligono([(-1.6, 1.2), (1.2, -1.2), (-6.6, -11.5), (-8.2, -10.4)])),
+        ("hoja2", "s", poligono([(1.6, 1.2), (-1.2, -1.2), (6.6, -11.5), (8.2, -10.4)])),
+        ("mango1", "r", lambda u, v: 1.5 <= math.hypot(u - 4.6, v - 7) <= 3.4),
+        ("mango2", "r", lambda u, v: 1.5 <= math.hypot(u + 4.6, v - 7) <= 3.4),
+        ("brazo1", "r", capsula((.6, 1), (3.2, 4.6), 1.05)),
+        ("brazo2", "r", capsula((-.6, 1), (-3.2, 4.6), 1.05)),
+    ]
+    return armar(partes, 0, {frozenset(("mango1", "brazo1")), frozenset(("mango2", "brazo2"))})
+
+
+def cinta_rollo():
+    """Rollo de cinta de embalaje con la punta suelta colgando."""
+    partes = [
+        ("carton", "o", lambda u, v: 3.2 <= math.hypot(u, v) <= 4.6),
+        ("cinta", "y", lambda u, v: 4.6 < math.hypot(u, v) <= 9.2 or (7.4 <= u <= 9.2 and 0 <= v <= 12.5)),
+    ]
+    return armar(partes, 0)
+
+
+def xerox_flecha():
+    """Flecha fotocopiada: trama de puntos y una copia corrida en gris detrás, como cuando la hoja se mueve."""
+    chica = [(x * .9, y * .9) for x, y in FLECHA_PUNTOS]  # con la copia corrida y el halo no pasa de 32 px
+    dentro = poligono(chica)
+    corrida = poligono([(x + 1.8, y + 1.2) for x, y in chica])
+    def d(x, y):
+        if dentro(x, y):
+            return "k" if (round(x * ESCALA) % 3 == 1 and round(y * ESCALA) % 3 == 1) else "o"
+        return "c" if corrida(x, y) else None
+    return contornear(mascara(17, 23.5, d))
+
+
+def clip():
+    """Clip de oficina: el alambre doblado en dos vueltas."""
+    estadio = lambda cx, cy, r, h: (lambda u, v: abs(math.hypot(u - cx, max(abs(v - cy) - h, 0)) - r) <= .75)
+    afuera, adentro = estadio(0, 0, 4.2, 6.6), estadio(.4, -1.8, 2.4, 5.2)
+    def d(u, v):
+        return (afuera(u, v) and not (u < 0 and 1.5 < v < 9)) or (adentro(u, v) and not (u > 0 and v > 1.5))
+    return armar([("alambre", "o", d)], 30)
+
+
+def hoja_impresa():
+    """Hoja recién salida de la fotocopiadora, con su texto y la esquina doblada."""
+    partes = [
+        ("esquina", "c", poligono([(3, -10), (7.6, -5.4), (3, -5.4)])),
+        ("texto", "k", lambda u, v: -5.2 <= u <= 4.6 and any(abs(v - y0) <= .45 for y0 in (-2.8, -.2, 2.4, 5)) and not (v > 4 and u > 1)),
+        ("titulo", "k", caja(-5.2, 0.6, -7, -5.6)),
+        ("hoja", "o", lambda u, v: caja(-7.6, 7.6, -10, 10)(u, v) and u - v <= 13),
+    ]
+    return armar(partes, 0, {frozenset(("texto", "hoja")), frozenset(("titulo", "hoja"))})
+
+
+def registro():
+    """Marca de registro de imprenta: círculo, cruz que lo atraviesa y el centro lleno."""
+    n, c = 23, 11.5
+    def d(x, y):
+        r = math.hypot(x - c, y - c)
+        if r <= 2.2 or 5.3 <= r <= 6.5 or ((abs(x - c) <= .55 or abs(y - c) <= .55) and r <= 10.6):
+            return "o"
+        return None
+    return contornear(mascara(n, n, d))
+
+
 def pixel_flecha():
     """La flecha de los juegos de antes, sin agrandar: pixeles gordos y borde negro."""
     return contornear(mascara(13, 20, poligono([(0, 0), (0, 17), (4, 13.5), (7, 19.5), (9.5, 18.5), (6.6, 12.5), (12, 12.5)])))
@@ -768,27 +964,27 @@ JUEGOS = {
     # ---- 14.1 ----
     "bling": {
         "nombre": "Bling",
-        "dibujos": {"flecha": plata_flecha(), "mano": destello(), "texto": ibeam(), "espera": disco(),
+        "dibujos": {"flecha": bling_flecha(), "mano": anillo(), "texto": ibeam(), "espera": medallon(),
                     "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
-                    "mira": mira("o", "w", 4), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},
-        "colores": {"X": "#2b1700", "o": "#ffd54f", "d": "#b86e00", "w": "#fffbe6", "e": "#fff3c4", "f": "#ffc83d",
+                    "mira": mira("o", "e", 4), "mapa": alfiler("o", "e"), "arrastrar": cruz_mover()},
+        "colores": {"X": "#2b1700", "o": "#ffd54f", "d": "#b86e00", "w": "#fffbe6", "e": "#e9fcff", "f": "#ffc83d",
                     "g": ("#fff0b3", 110), "h": "#ff9f1a", "t": ("#ffffff", 60)},
         "luz": "#fffbe6", "sombra": "#8a5200", "proyectada": 110,
         "relleno_por_fila": lambda t: "#fff3c4" if t < .2 else "#ffd54f" if t < .46 else "#e08a00" if t < .58 else "#ffc83d",
     },
     "neon": {
         "nombre": "Neón",
-        "dibujos": {"flecha": rosita_flecha(), "mano": sol_rayado(), "texto": ibeam(), "espera": destello(),
+        "dibujos": {"flecha": halo(neon_flecha(), "g"), "mano": halo(palmera(), "g"), "texto": ibeam(), "espera": casete(),
                     "prohibido": prohibido("p"), "lupa-mas": lupa("+", "b", "g", "p"), "lupa-menos": lupa("-", "b", "g", "p"),
                     "mira": mira("p", "b", 4), "mapa": alfiler("p", "b"), "arrastrar": cruz_mover("b")},
         "colores": {"X": "#12002b", "o": "#ff4fd8", "p": "#ff4fd8", "l": "#b14cff", "b": "#35f2ff", "w": "#ffffff",
-                    "d": "#6b1fd1", "g": ("#35f2ff", 120)},
+                    "d": "#2a0b52", "g": ("#35f2ff", 120)},
         "luz": "#ffd1f5", "sombra": "#6b1fd1", "proyectada": 0,
         "relleno_por_fila": lambda t: "#ff4fd8" if t < .34 else "#d34cf5" if t < .55 else "#9b5cff" if t < .72 else "#35f2ff",
     },
     "marea": {
         "nombre": "Marea",
-        "dibujos": {"flecha": flecha_base(), "mano": disco(), "texto": ibeam(), "espera": destello(),
+        "dibujos": {"flecha": pez_flecha(), "mano": ancla(), "texto": ibeam(), "espera": medusa(),
                     "prohibido": prohibido("o"), "lupa-mas": lupa("+", "o", "g", "d"), "lupa-menos": lupa("-", "o", "g", "d"),
                     "mira": mira("o", "w", 4), "mapa": alfiler("o", "w"), "arrastrar": cruz_mover()},
         "colores": {"X": "#021c2b", "o": "#3ee6d6", "d": "#0b7f86", "w": "#c9fff7", "e": "#6ff5e6", "f": "#19d3c5",
@@ -798,19 +994,19 @@ JUEGOS = {
     },
     "kraft": {
         "nombre": "Kraft",
-        "dibujos": {"flecha": flecha_base(), "mano": MANO_ROCK, "texto": ibeam(), "espera": agrandar(reloj_arena()),
+        "dibujos": {"flecha": kraft_flecha(), "mano": tijeras(), "texto": ibeam(), "espera": cinta_rollo(),
                     "prohibido": prohibido(), "lupa-mas": lupa("+"), "lupa-menos": lupa("-"), "mira": mira(),
                     "mapa": alfiler("r", "o"), "arrastrar": cruz_mover()},
-        "colores": {"X": "#1a0f05", "o": "#cf9f61", "r": "#e8c48f", "w": "#f1dfc0", "s": "#8a5a2b", "k": "#a8733b",
-                    "g": ("#f1dfc0", 90)},
+        "colores": {"X": "#1a0f05", "o": "#cf9f61", "r": "#d8231b", "w": "#f1dfc0", "s": "#c9ccd1", "k": "#8a5a2b",
+                    "t": ("#f4e7c0", 215), "y": "#e3b05a", "g": ("#f1dfc0", 90)},
         "luz": "#f1dfc0", "sombra": "#8a5a2b", "proyectada": 110,
     },
     "xerox": {
         "nombre": "Xerox",
-        "dibujos": {"flecha": halo(flecha_base()), "mano": halo(agrandar(CALAVERA)), "texto": halo(ibeam()), "espera": halo(agrandar(reloj_arena())),
+        "dibujos": {"flecha": halo(xerox_flecha()), "mano": halo(clip()), "texto": halo(ibeam()), "espera": halo(hoja_impresa()),
                     "prohibido": halo(prohibido("o")), "lupa-mas": halo(lupa("+", "o", "g", "o")), "lupa-menos": halo(lupa("-", "o", "g", "o")),
-                    "mira": halo(mira("o", "o", 3)), "mapa": halo(alfiler("o", "W")), "arrastrar": halo(cruz_mover())},
-        "colores": {"X": "#0b0b0b", "W": "#f2f0e8", "o": "#f2f0e8", "r": "#0b0b0b", "s": "#0b0b0b", "k": "#8c8a84",
+                    "mira": halo(registro()), "mapa": halo(alfiler("o", "W")), "arrastrar": halo(cruz_mover())},
+        "colores": {"X": "#0b0b0b", "W": "#f2f0e8", "o": "#f2f0e8", "r": "#0b0b0b", "s": "#0b0b0b", "k": "#0b0b0b",
                     "b": "#f2f0e8", "c": "#8c8a84", "i": "#0b0b0b", "h": "#0b0b0b", "g": ("#cfcdc4", 120)},
         "luz": "#ffffff", "sombra": "#8c8a84", "proyectada": 0,
     },

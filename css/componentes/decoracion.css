@@ -274,6 +274,20 @@
     opacity: 0;
     transition: transform .5s, opacity .5s;
   }
+  /* 14.2: el globito de «¡Copiado!» (correo del contacto, compartir): sobre todo, sin tapar clics */
+  .globo-copiado {
+    position: fixed;
+    z-index: var(--capa-aviso-huevos);
+    padding: 6px 10px;
+    border: 2px solid #000;
+    background: var(--acido);
+    color: #000;
+    font: 700 14px/1 var(--letra-pixel);
+    box-shadow: 3px 3px 0 #000;
+    pointer-events: none;
+    animation: globo-copiado 1.8s steps(6) forwards;
+  }
+  @keyframes globo-copiado { 80% { opacity: 1; } 100% { opacity: 0; } }
   /* CONTROL DE PLAGAS: la ratita que cruza la pantalla */
   .ratita {
     position: fixed;
@@ -287,13 +301,13 @@
     background: none;
     cursor: var(--cursor-mira);
   }
-  .ratita :is(svg, img) {
+  /* 14.2: la rata low-poly (tira de 3 cuadros: quieta y con las patas hacia cada lado). El cuerpo avanza
+     recto y solo se mueven las patitas; cada pasada con su propio tono (lo sortea logros.js) */
+  .ratita-cuerpo {
     display: block;
     width: 100%;
     height: 100%;
-  }
-  /* 14.1: la rata low-poly mira a la derecha; cada pasada con su propio tono (lo sortea logros.js) */
-  .ratita img {
+    background: url("../../assets/drive/ratita-patas.webp") 0 0 / 300% 100% no-repeat;
     filter: var(--tinte, none);
   }
   .ratita.corriendo {
@@ -306,18 +320,8 @@
   .ratita.al-reves.corriendo {
     animation-direction: reverse;
   }
-  .ratita.corriendo :is(svg, img) {
-    animation: ratita-trote clamp(.1s, calc(var(--carrera, 5.4s) / 30), .5s) steps(2) infinite;  /* trota a su velocidad */
-  }
-  .ratita.aplastada {
-    animation: none;
-    cursor: var(--cursor-flecha);
-  }
-  .ratita.aplastada :is(svg, img) {
-    transform: scaleY(.25) scaleX(1.25);
-    transform-origin: bottom;
-    filter: saturate(.4);
-    transition: transform .08s;
+  .ratita.corriendo .ratita-cuerpo {
+    animation: ratita-patas clamp(.18s, calc(var(--carrera, 5.4s) / 22), .7s) step-end infinite;  /* a su velocidad */
   }
   .ratita.asomada {
     left: -50px;
@@ -325,7 +329,7 @@
   /* La explosión (assets/drive/terceros), al doble y sin suavizar */
   /* 14.1: los 17 cuadros del video de la carpeta, con los tiempos del original (el «tartamudeo»: cada cuadro
      dura 1 a 4 cuadros de video a 29,97 por segundo, y el último se queda) y el mismo largo, 2 s */
-  .explosion {
+  .explosion-deltarune {
     position: fixed;
     z-index: var(--capa-medalla, 90);
     width: 158px;
@@ -335,9 +339,9 @@
     image-rendering: pixelated;
     pointer-events: none;
     opacity: 0;
-    animation: explosion 2.002s step-end forwards;
+    animation: explosion-deltarune 2.002s step-end forwards;
   }
-  @keyframes explosion {
+  @keyframes explosion-deltarune {
     0% { opacity: 0; }
     6.67% { background-position-x: 0.0000%; opacity: 1; }
     10.00% { background-position-x: 6.2500%; opacity: 1; }
