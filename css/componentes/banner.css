@@ -715,6 +715,11 @@
       width: min(100%, 860px);
       max-height: 22rem;
     }
+    /* 15.1: los logos de Artistas y Ticketera son más altos que anchos de lo normal: más bajos, para no chocar con el BM-SCAN ni con la bajada */
+    .cab-seccion .titulo-marca .logo-alto {
+      width: auto;  /* el chorreo copia el ancho de la caja: sin esto, el logo se estira */
+      max-height: 13rem;
+    }
     .banner-arte {
       align-self: center;
       width: min(100%, 720px);

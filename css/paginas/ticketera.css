@@ -11,13 +11,16 @@
     --tinta-otro: #050505;
   }
 
-  /* ---- Banner: título en Rata Recorta y tres boletos gigantes ---- */
-  .titulo-ticketera {
-    color: var(--hueso);
-    font: clamp(3.2rem, 10vw, 8rem)/.95 "Rata Recorta", var(--display);
-    text-shadow: 4px 4px 0 var(--rojo), 7px 7px 0 #050505;
+  /* ---- Banner: logo «Basura Tickets» (15.1) y tres boletos gigantes ---- */
+  .cab-seccion .titulo-marca .logo-alto {
+    max-height: 9rem;  /* deja la bajada arriba del BM-SCAN */
   }
   .bajada-ticketera {
+    position: relative;  /* 15.1: por encima de los chorros del logo, que si no tapaban el texto */
+    z-index: 1;
+    width: fit-content;
+    padding: .25em .5em;
+    background: rgba(10, 10, 10, .88);
     max-width: 34rem;
     margin: .8rem 0 0;
     color: var(--hueso);

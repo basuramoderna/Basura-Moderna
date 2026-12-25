@@ -263,7 +263,7 @@
 
   // ---- 1b. Reacciones (14.2): ventanitas que contestan a lo que hace la persona, como si la página la
   // estuviera mirando (no mira nada: todo pasa en este navegador y no se guarda). Cada una sale a lo más una
-  // vez por página, con 25 s o más entre una y otra y 4 como máximo; nunca mientras se escribe, se juega o hay
+  // vez por página (15.1: fuera las de irse, volver y llegar al final, que molestaban), con 25 s o más entre una y otra y 4 como máximo; nunca mientras se escribe, se juega o hay
   // otra ventana abierta, y nunca encima de algo que se pueda tocar (sin hueco, no sale). No dan logros.
   // Título, texto y botones se pueden cambiar en la planilla (claves «reaccion.<nombre>.titulo/texto/botonN»).
   const recorte = t => (t.length > 34 ? t.slice(0, 33) + "…" : t);
@@ -272,16 +272,12 @@
     nada: () => ({ titulo: "Aviso", icono: "pregunta", texto: "Hiciste clic cinco veces donde no hay nada. Lo revisamos: no hay nada.", acciones: [["Seguir buscando"], ["Confiar"]] }),
     seleccion: t => ({ titulo: "Portapapeles", icono: "documentos", sonido: "blip", texto: "Estás seleccionando «" + recorte(t) + "». ¿Nos vas a citar? Pon la fuente.", acciones: [["Lo prometo"]] }),
     mareo: () => ({ titulo: "Mareo", icono: "espiral", texto: "Llevas un rato subiendo y bajando. ¿Buscas algo o solo te gusta el viaje?", acciones: [["El viaje"], ["Busco algo"]] }),
-    salida: () => ({ titulo: "¿Te vas?", icono: "gato", texto: "Vimos el mouse irse para arriba. Las ratas no se despiden: solo desaparecen.", acciones: [["Me quedo"], ["Igual me voy"]] }),
-    vuelta: minutos => ({ titulo: "De vuelta", icono: "info", sonido: "blip", texto: "Te fuiste " + minutos + " minuto(s). ¿Había algo más importante que esta página? (No existe.)", acciones: [["Nada es más importante"]] }),
     tamano: () => ({ titulo: "Ventana", icono: "configuracion", texto: "Cambiaste el tamaño de la ventana. Todo se reacomodó. Con cariño, eso sí.", acciones: [["Gracias"]] }),
     duda: rotulo => ({ titulo: "Indecisión detectada", icono: "pregunta", texto: "Llevas rato encima de «" + recorte(rotulo) + "». Si lo aprietas no pasa nada malo. Casi nunca.", acciones: [["Me decido"]] }),
     derecho: () => ({ titulo: "Clic derecho", icono: "buscar", texto: "¿Vas a inspeccionar el código? Pasa nomás: aquí todo está a la vista (casi todo).", acciones: [["Seguir mirando"]] }),
     teclas: () => ({ titulo: "Teclado", icono: "alerta", texto: "Estás tecleando a la nada. La nada no responde. Lo intentamos.", acciones: [["Seguir tecleando"], ["Parar"]] }),
     quieto: () => ({ titulo: "¿Sigues ahí?", icono: "dientes", texto: "Hace rato que no te mueves. La página te está mirando.", acciones: [["Sigo aquí"]] }),
     imagen: () => ({ titulo: "Arrastre", icono: "carpeta", texto: "¿Te llevas la imagen? Llévatela, pero di de dónde la sacaste.", acciones: [["Lo diré"]] }),
-    final: () => ({ titulo: "Fin", icono: "info", sonido: "blip", texto: "Llegaste al final de la página. Más abajo no hay nada. Bueno, el pie.",
-      acciones: [["Volver a subir", () => scrollTo({ top: 0, behavior: movimientoReducido.matches ? "auto" : "smooth" })], ["Quedarme aquí"]] }),
     captura: () => ({ titulo: "Captura de pantalla", icono: "sonrisa", sonido: "blip", texto: "¿Captura de pantalla? Ojalá hayas salido bonitx.", acciones: [["Salí bonitx"]] })
   };
   const yaReacciono = new Set();
@@ -305,12 +301,11 @@
     if (clics() >= 10) reaccionar("clics");
     if (e.target.matches?.(LIBRE) && clicsNada() >= 5) reaccionar("nada");
   }, { passive: true });
-  let haciaAbajo = null, antesY = scrollY, hastaElFinal = false;
+  let haciaAbajo = null, antesY = scrollY;
   addEventListener("scroll", () => {
     const abajo = scrollY > antesY;
     if (haciaAbajo !== null && abajo !== haciaAbajo && giros() >= 8) reaccionar("mareo");
     haciaAbajo = abajo; antesY = scrollY;
-    if (!hastaElFinal && innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && scrollY > innerHeight * 3) { hastaElFinal = true; setTimeout(() => reaccionar("final"), 1200); }
   }, { passive: true });
   let esperaSeleccion = 0;
   document.addEventListener("selectionchange", () => {
@@ -321,13 +316,6 @@
     }, 1500);
   });
   const conMouse = matchMedia("(pointer: fine)");
-  document.addEventListener("pointerout", e => { if (conMouse.matches && !e.relatedTarget && e.clientY <= 0) reaccionar("salida"); });
-  let escondida = 0;
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { escondida = Date.now(); return; }
-    const minutos = Math.round((Date.now() - escondida) / 60000);
-    if (escondida && minutos >= 1) setTimeout(() => reaccionar("vuelta", minutos), 1500);
-  });
   let anchoAntes = innerWidth, esperaTamano = 0;
   addEventListener("resize", () => {
     clearTimeout(esperaTamano);

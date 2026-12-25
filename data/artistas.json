@@ -540,13 +540,6 @@
           "url": "https://on.soundcloud.com/Ak9PcXse8WEKh5UGTe"
         }
       ],
-      "discografia": [
-        {
-          "titulo": "Luz de Mis Ojos",
-          "anio": "2026",
-          "url": "https://open.spotify.com/intl-es/album/1mPxwFTLqMcveBQzcKcuxE?si=9Vcm3qtYTG2HTuLiMoiS2Q"
-        }
-      ],
       "id": "caos-en-el-plan"
     },
     {
@@ -585,6 +578,13 @@
         {
           "red": "YouTube",
           "url": "https://www.youtube.com/@casasvieja"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Luz de Mis Ojos",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/1mPxwFTLqMcveBQzcKcuxE?si=9Vcm3qtYTG2HTuLiMoiS2Q"
         }
       ],
       "id": "casas-viejas"
@@ -1497,12 +1497,6 @@
       "id": "distorsionados"
     },
     {
-      "nombre": "Donde Rompe la Ola",
-      "tipo": "musical",
-      "region": "Región Metropolitana",
-      "id": "donde-rompe-la-ola"
-    },
-    {
       "nombre": "Duerme & Cae",
       "tipo": "musical",
       "region": "Región de Coquimbo",
@@ -2263,6 +2257,16 @@
       "generos": [
         "ALT-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/frisbee.banda/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/4win9hQxOkHXKvfev8LDEz?si=NmPNIu_hTP-R6N1iE-2z_Q"
+        }
+      ],
       "id": "frisbee"
     },
     {
@@ -2273,6 +2277,16 @@
       "generos": [
         "INDIE-ROCK",
         "POP-ROCK"
+      ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/frucolafrappe/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/4ZLUNtFI5oNh5xiEew8X2v?si=KYH3mup9RlSk3oR3nmpueQ"
+        }
       ],
       "discografia": [
         {
@@ -2306,6 +2320,16 @@
         "ALT-ROCK",
         "INDIE-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/fueradetoque/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/59AyNCWHKUfzWq90dAfqfx?si=VjdAIFTpRC-NnGikunnwDg"
+        }
+      ],
       "id": "fuera-de-toque"
     },
     {
@@ -2313,6 +2337,16 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gabriela_arcos/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/3SdRPRuSNLp9lj06iZuQlx"
+        }
+      ],
       "discografia": [
         {
           "titulo": "quién llama a esta hora",
@@ -2347,6 +2381,16 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gaianemusica/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/artist/7bSCwIXhgjHDl0HAj3RlQW"
+        }
+      ],
       "id": "gaiane"
     },
     {
@@ -2356,6 +2400,16 @@
       "generos": [
         "GRUNGE"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gamaa4____/"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@Gama4-f4p"
+        }
+      ],
       "id": "gama4"
     },
     {
@@ -2363,6 +2417,20 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Villa Alemana",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gastoncereceda/"
+        },
+        {
+          "red": "Bandcamp",
+          "url": "https://cereceda.bandcamp.com/music"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@losalmacigosmusic"
+        }
+      ],
       "id": "gaston-cereceda-y-los-almacigos"
     },
     {
@@ -2370,6 +2438,20 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gatajazzmusica/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/artist/456CUJ02Q0tdM0WcJppxYf"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/channel/UCIVcTdCW1xNkD89OaFgxS_w"
+        }
+      ],
       "discografia": [
         {
           "titulo": "oleaje",
@@ -2389,6 +2471,20 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Curicó",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gemeleste_/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/artist/4KnrcxxZDYpNsesygL08qQ"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@gemeleste"
+        }
+      ],
       "id": "gemeleste"
     },
     {
@@ -2422,6 +2518,28 @@
       "generos": [
         "INDIE-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gomitasacidasband/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/6q7wZHn3kDxlRLOADXM2Qt"
+        },
+        {
+          "red": "SoundCloud",
+          "url": "https://soundcloud.com/gomitas-acidas?ref=clipboard&p=i&c=1&si=716D296962FF4757B531C395B174A4EF&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@gomitasacidas"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://music.apple.com/cl/artist/gomitas-ácidas/1739331023"
+        }
+      ],
       "discografia": [
         {
           "titulo": "dulces sueños",
@@ -2435,6 +2553,20 @@
       "nombre": "Gonzalo Traseñalo",
       "tipo": "musical",
       "region": "Región de O'Higgins",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gonzalotrasenalo/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/38CWrNnvFFL0uDj98JCvXQ?si=8eB2J_A7R5G4ZujU_ATNqw"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@gonzalotrasenalo1045"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Mal Genio",
@@ -2486,6 +2618,16 @@
       "ciudad": "Uruguay",
       "generos": [
         "POP-ROCK"
+      ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gonzalo_yanez/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/artist/0IbRsXxQF51TMsTaVNfeqA"
+        }
       ],
       "discografia": [
         {
@@ -2550,6 +2692,24 @@
         "GRUNGE",
         "ALT-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/gotheloficial/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/artist/1PwtuyEYI9C7C66DcNMDNr"
+        },
+        {
+          "red": "Bandcamp",
+          "url": "https://gothelofficial.bandcamp.com"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/channel/UC0ZFEv_cStj0rWH2QEPjqlQ"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Remains of the Curse",
@@ -2576,6 +2736,16 @@
       "generos": [
         "INDIE-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/grannadabanda/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/artist/56EJAa7hyNKJg4KUGZWRMJ"
+        }
+      ],
       "id": "gran-nada"
     },
     {
@@ -2583,6 +2753,16 @@
       "tipo": "musical",
       "region": "Región de Tarapacá",
       "ciudad": "Alto Hospicio",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/haenke.banda/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/0l9wcmvGHWj3hGoLXyQi3q?si=t37Zi1z2TBq_nwXzhkMZVQ"
+        }
+      ],
       "discografia": [
         {
           "titulo": "De alegrias, llantos, roces y demás",
@@ -2597,6 +2777,20 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/_hammuravi_/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/4fR20PG202nwzsG00M0Zf6?si=fPoeog1KRseE5po8tqxxhg"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@hammuravibanda991"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Fuego Negro",
@@ -2620,6 +2814,16 @@
       "nombre": "Heartgaze",
       "tipo": "musical",
       "region": "Fuera de Chile",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/heartgazeclem/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/6r5C5m57jRSpf2xE16ofxH?si=pNgKQ-EcQDKf8wn-KkZb8w"
+        }
+      ],
       "discografia": [
         {
           "titulo": "CASI ANGELES <3",
@@ -2649,6 +2853,28 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/hermanodeporte/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/2vMzDQSMPLNhMsaCA8m60u?si=zn-oucwuQbS2-V34yq8_QA&nd=1&dlsi=8ef2193be7c844e1"
+        },
+        {
+          "red": "SoundCloud",
+          "url": "https://soundcloud.com/sistersport"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/channel/UCGDaOcKhfAJxwEnb7zyJ1IQ"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://spacehey.com/profile?id=48235"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Corey Feldman 80's Demos",
@@ -2674,6 +2900,20 @@
         "JAZZ-ROCK",
         "SPOKEN-WORD"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/hessekasselhk/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/5H88ECGf9hb6CqElLAKgld?si=yGKJ-_zCRGqzExBmCqxlOA&nd=1&dlsi=8a67f38e1d994f95"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@hessekassel"
+        }
+      ],
       "discografia": [
         {
           "titulo": "La Brea",
@@ -2696,6 +2936,20 @@
       "generos": [
         "POST-HARDCORE"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/hijofracaso/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/3Y16CdNZdHtr8cBt6HWTIQ"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@HIJOFRACASO"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Ensayo Y Error",
@@ -2709,6 +2963,16 @@
       "nombre": "Histriónicos",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/histrionicos_banda/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/3wsarRc6ap4QcD8sCzUglU?si=PU6TR3avRFO1R805gLrdsQ"
+        }
+      ],
       "id": "histrionicos"
     },
     {
@@ -2722,6 +2986,16 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/huellasdepapel._/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/72b86cRgsBlWWlPorBa1VH?si=-CgNXq4KTFug5Gdly2mThw"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Tempranas Reflexiones (Demo Versions)",
@@ -2739,6 +3013,20 @@
         "INDIE-ROCK",
         "SLACKER-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/hunmungosauriosbanda/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/70MpnRM7BLrgVP7tB2Mijw?si=RJFSi9kNQDmNBUHfsi82ug&utm_medium=share&utm_source=linktree&nd=1&dlsi=6ff01c675cbb48e2"
+        },
+        {
+          "red": "Bandcamp",
+          "url": "https://hunmungosaurios.bandcamp.com/album/demos-hunmungosaurios"
+        }
+      ],
       "id": "hunmungosaurios"
     },
     {
@@ -2749,6 +3037,28 @@
       "generos": [
         "POST-HARDCORE",
         "EMO-POP"
+      ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/hvnvbi.band/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/5bS7vw3gg9q4wNwBp99W3I"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@hvnvbi"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://music.apple.com/cl/search?term=hvnvbi"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://www.bandsintown.com/es/a/15603512-hvnvbi?came_from=257&utm_medium=web&utm_source=home&utm_campaign=search_bar"
+        }
       ],
       "discografia": [
         {
@@ -2769,6 +3079,16 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/ignacioredard/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/3rL83sO0ilg7wmUY67IJqm?si=FKmOF9ibRUqs_wcPUdgA4Q"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Hijo Único",
@@ -2823,6 +3143,24 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valdivia",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/incendio_intencional/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/6Arl7YxBTlKhqehIUvwgZp?si=dsnpHsrATdOPQlc0jxjW2A"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@incendio_intencional"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://beacons.ai/incendiointencional?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaemEmLIfL6MfgXK46g7Z0TGcVToCJsQCRf-UfwzempNL9hLNomxh-p2rCBhkQ_aem_j0nVsEZxosf0MmaOEoAFgg"
+        }
+      ],
       "discografia": [
         {
           "titulo": "En las aguas, mi memoria",
@@ -2842,12 +3180,32 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "La Calera",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/inquietosdelachingada/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/1z7rAp8gen3OABtRyX9GZu?si=5nIUEpnTSs2GwJGXpKC0qQ"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@inquietosdelachingada"
+        }
+      ],
       "id": "inquietos-de-la-chingada"
     },
     {
       "nombre": "Ishi",
       "tipo": "musical",
       "region": "Región de Tarapacá",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/ishi_banda/"
+        }
+      ],
       "discografia": [
         {
           "titulo": "quiero que me quieras por un dia",
@@ -2865,6 +3223,20 @@
       "generos": [
         "BEDROOM-POP",
         "INDIETRONICA"
+      ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/itamaldita/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/1h00Cz6xDsu2M4V5U26S8r?si=mozGmKtJSTWXLeuzenlLuw"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@itamaldita9219"
+        }
       ],
       "discografia": [
         {
@@ -2885,6 +3257,64 @@
         "POP-EXPERIMENTAL",
         "AVANT-GARDE"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/javieraelectra/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/7c2QpfLeD8s647evep6Mbp?si=IzUk4froSnqKb-pdKgw7Fw"
+        },
+        {
+          "red": "Bandcamp",
+          "url": "https://javieraelectra.bandcamp.com/music"
+        },
+        {
+          "red": "SoundCloud",
+          "url": "https://soundcloud.com/javieraelectra"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@JavieraElectra"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://javieraelectra.com"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://www.tiktok.com/@javieraelectra"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://www.bandsintown.com/a/15553684?_ga=2.165320828.2111852646.1746147815-1866367346.1721667798"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://www.pandora.com/artist/javiera-electra/ARV6fn44tj26cfw"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://music.apple.com/cl/artist/javiera-electra/1639979838"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://music.youtube.com/channel/UCLmbhCMUhlXjlqPwVevXRbg"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://tidal.com/artist/javiera-electra/33858329"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://www.deezer.com/es/artist/180000477"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://play.anghami.com/artist/15649886"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Helíade",
@@ -2904,12 +3334,44 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/juana.acido/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/17NeDhdFqsvLE8uux2S1lM?si=aVurkh7JRgCY3Pvb_oR7KA"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@juanaacido"
+        }
+      ],
       "id": "juana-acido"
     },
     {
       "nombre": "Kietapina y los Ansiolíticos",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/ketiapinabanda/"
+        },
+        {
+          "red": "SoundCloud",
+          "url": "https://soundcloud.com/ketiapina-ansioliticos"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@ketiapinabanda"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://tr.ee/7WdokC7ww9"
+        }
+      ],
       "id": "kietapina-y-los-ansioliticos"
     },
     {
@@ -2917,6 +3379,32 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/humodeunarbol/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/4lfbckka4VlMvoayZnLvoE?si=YGVd5BbzQlmBn3O2tifwSg&nd=1&dlsi=196c7df269444559"
+        },
+        {
+          "red": "SoundCloud",
+          "url": "https://soundcloud.com/koe-610058434"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/c/KOEuwu"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://www.tiktok.com/@humodeunarbol?lang=es&fbclid=IwAR0Oo2cx8-zJs4KL3Oem2E2EtACOPft36KmSPZ3iAtlzcROrC6bux3Pd6Dw"
+        },
+        {
+          "red": "Enlace",
+          "url": "https://www.deezer.com/en/artist/103151?fbclid=IwAR3PnUWdM57uGs6YyMApiF0dkoBDz_2nUglOKuw7kaoqta1EEkdlDYWRm-k"
+        }
+      ],
       "id": "koe"
     },
     {
@@ -2928,6 +3416,20 @@
         "HARDCORE-PUNK",
         "PUNK-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/kortakarton/"
+        },
+        {
+          "red": "Bandcamp",
+          "url": "https://kortakarton.bandcamp.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAafE-sk9MKkni_ckXyK9nUypceGB20JA5LaqE34ANjgPMyFjeXwgeDtPXdLNMg_aem_m93HEryU0qkin42n707NQA"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@kortakarton"
+        }
+      ],
       "id": "kortakarton"
     },
     {
@@ -2935,6 +3437,20 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Quillota",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/kupula__/"
+        },
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/3h6qBMTHXKXsQBw1MrQVmz?si=H7_6lMWyQyeBheCfZUInSg&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacHUpe-Fp5AWOZQhTIeVC-GEu2btEvVMXnFGcFlj2RI7-z7E462W4HLlziWww_aem_vX8H345l7RfqemhldcvP5Q&nd=1&dlsi=dd66a67cf98349f1"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@Kúpula"
+        }
+      ],
       "discografia": [
         {
           "titulo": "Mañana caerán",
@@ -2962,6 +3478,20 @@
       "generos": [
         "RIOT-GRRL",
         "HARDCORE-PUNK"
+      ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/_kutraa_/"
+        },
+        {
+          "red": "SoundCloud",
+          "url": "https://soundcloud.com/kutra-293478955?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
+        },
+        {
+          "red": "YouTube",
+          "url": "https://www.youtube.com/@kutrayt"
+        }
       ],
       "id": "kutra"
     },
@@ -3723,6 +4253,11 @@
       "generos": [
         "RAP-FUSIÓN"
       ],
+      "discografia": [
+        {
+          "titulo": "n/a"
+        }
+      ],
       "id": "paila-submarina"
     },
     {
@@ -3767,6 +4302,19 @@
         "HARDCORE-PUNK",
         "METALCORE"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/3A3ZopxtsQhePezs0Y3RJy?si=UsEnCso3TYS3himGtHfttg"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Pareidolia",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/6FASrUmCvSmwqfsTtkm2b2?si=9EstfuAaSIeXgbmCDxhdOg"
+        }
+      ],
       "id": "pareidolia"
     },
     {
@@ -3778,16 +4326,91 @@
         "ANTIFOLK",
         "TROVA-PUNK"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/2pnSpCfRVmP863HKTgBXEC?si=k6owZVBISdC_tMaSxj711Q"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Sobre el alambre",
+          "anio": "2010",
+          "url": "https://open.spotify.com/album/0CQlVsa6Yvc2T92HylQ4bk?si=OrSrUYBzQcuUrszK7PQD9g"
+        },
+        {
+          "titulo": "Afilando el humor",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/6CQoFlnYLFLNHETr72RQSw?si=Q14nd0cEToG_KHGla3Fz6A"
+        },
+        {
+          "titulo": "Viaje Adentro split",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/4o55Rm5bvhR4vJGV38xZDY?si=P6QSkxMWRAWMSagM1ofyCQ"
+        },
+        {
+          "titulo": "Split",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/05NUxjA9D8LdpvA1fHBXdn?si=N7HCkuzLRzm3fUxEoNwtRQ"
+        },
+        {
+          "titulo": "Fósforo / Limpiar",
+          "url": "https://open.spotify.com/album/2JrtW0BBgCfANThtRuOw0a?si=e_3hinnIQxijbq_8Lvqo8Q"
+        }
+      ],
       "id": "pato-patin"
     },
     {
       "nombre": "Phuyu y la Fantasma",
       "tipo": "musical",
       "region": "Región del Biobío",
-      "ciudad": "Concepción",
+      "ciudad": "Concepción y Chillán",
       "generos": [
         "ANTICUECA",
         "NOISE-ROCK"
+      ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/5CfGxPnJI6v2I76sJO1WqB?si=kWjoxvrPQLilmMG5_5yhGw"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "El Patio de los Calla'os",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/4tEpI8OOFX1wRg2Fc26yG6?si=btoj55EVRZmORhRSy6dSdQ"
+        },
+        {
+          "titulo": "Anticuecas Subterráneas",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/3r1hDJhq6nXdrl7TB56t9b?si=XuLUZuQ8RF6BL-SIPPihlw"
+        },
+        {
+          "titulo": "El Pacífico Albergará Nuestros Huesos",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/13GaM4TJNyCQVzpU1UpcvC?si=T9wWrD2YSuuqmooCvDJw-g"
+        },
+        {
+          "titulo": "A|Tetralogía de Bichos y Setas",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/3dCWBB3N6zaX0M97k0Nm23?si=aM_z_3i4Qna3_pA23IbIwg"
+        },
+        {
+          "titulo": "B|Décimas de Phuyu y la fantasma",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/5ihu10prYzsPyZfMCCHo68?si=VywIz-YVQHexjm5pvjKnfw"
+        },
+        {
+          "titulo": "Cantata del Desierto Verde",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/2MlnZedS85rNwzbPJnqhAr?si=dXv6ztzjQmawB-HEtyDSGg"
+        },
+        {
+          "titulo": "Anticuecas Subterráneas (Reconstruidas)",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/0JN8oq9WxqZE2PKwAQk8vv?si=ngFabgdlQgiPvWRlrVH1Cw"
+        }
       ],
       "id": "phuyu-y-la-fantasma"
     },
@@ -3800,6 +4423,24 @@
         "DANCE-PUNK",
         "INDIE-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/1l4eyzytKntvPlHMCyPkKz?si=72tZnsXwTq2smNxeABdyQA"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Amigurumi",
+          "anio": "2018",
+          "url": "https://open.spotify.com/album/0pAPvHsHL3af3YA1dFTT7x?si=8epoII27S02jqIp4Epo_yw"
+        },
+        {
+          "titulo": "CADABRA",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/365qZq4SEe0zXNX2r0yWWW?si=Z_zFkhPvQRG8CO_2Tb9XKg"
+        }
+      ],
       "id": "playa-gotica"
     },
     {
@@ -3809,6 +4450,11 @@
       "ciudad": "Valparaíso",
       "generos": [
         "SCREAMO"
+      ],
+      "discografia": [
+        {
+          "titulo": "n/a"
+        }
       ],
       "id": "playme"
     },
@@ -3822,6 +4468,17 @@
         "JANGLE-POP",
         "INDIETRONICA"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/4gfziU8KCzbCNfXd02GVvs?si=sjfL9-C0SbqlKIKUvHcZwA"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "aún sin ningún EP o Álbum"
+        }
+      ],
       "id": "posidonia-girl"
     },
     {
@@ -3831,6 +4488,19 @@
       "ciudad": "Quilpué",
       "generos": [
         "ROCK"
+      ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/65t2eie1wvpxDvztTaL2dy?si=42KS1f3nRq208XS33n42bg"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "si es chileno... es bueno",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/5ntvVdMaa8eBQ3YhOvX6hH?si=tBEOUPNZQ_WSDOu_KxHuxQ"
+        }
       ],
       "id": "producto-chileno"
     },
@@ -3845,6 +4515,29 @@
         "MIDWEST-EMO",
         "SCREAMO"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/6rUakyfYTck6wDoZnSHi2Q?si=jiHNOhmkQlyKUtVOniNpSA"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Ushuaia",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/1deFsnLsI9K0JJznPg3n07?si=41BxN-_rQF-4pkGdW3YlZg"
+        },
+        {
+          "titulo": "serafín",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/1hEYRBs5MN6dG9MTukNHcJ?si=IkplVekcRLufHWjpqrw45w"
+        },
+        {
+          "titulo": "si me toma la vida (Live)",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/4O5r5A1HfxDSgxiNrznyDW?si=RXMQ5L4TQRKpIagsOMe8HQ"
+        }
+      ],
       "id": "protozoo"
     },
     {
@@ -3854,6 +4547,11 @@
       "ciudad": "La Calera",
       "generos": [
         "THRASH-METAL"
+      ],
+      "discografia": [
+        {
+          "titulo": "n/a"
+        }
       ],
       "id": "quasarax"
     },
@@ -3866,6 +4564,29 @@
         "ART-POP",
         "SLACKER-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/2S3SKKq2P73VujkHGyoEgt?si=0m8Cs3Z_S-i2AZcrLmyPtg"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Tonteras",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/0mWoXY03ZnL4dC1s5DEFLN?si=_rmHTR51TKu6sxAHm0mZ7w"
+        },
+        {
+          "titulo": "Maldades",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/6QFlfBGOzvZPAZA8Zn58Q1?si=XVGwCcLKRBqg1zkYvao6Fg"
+        },
+        {
+          "titulo": "En vivo en la Prisión de Carne",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/6x4rgoQILeHesJIm8N8HF5?si=_kH0CRyQS2mTuQCREYWIKg"
+        }
+      ],
       "id": "ratarro-y-los-roedores"
     },
     {
@@ -3876,6 +4597,11 @@
       "generos": [
         "SKA-FUSIÓN",
         "SKA-PUNK"
+      ],
+      "discografia": [
+        {
+          "titulo": "n/a"
+        }
       ],
       "id": "refugio-ambulante"
     },
@@ -3889,6 +4615,19 @@
         "SHOEGAZE",
         "ROCK-INSTRUMENTAL"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/36lQFgQEiPDrRKIEgZuMxx?si=IuwIyfUYR0OZ-ByOjlvSbA"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Respuestas Negativas",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/4v45bGq36fuZAKprNDXa0I?si=gihKUQ5XROioW2J1-gQJTQ"
+        }
+      ],
       "id": "respuestas-negativas"
     },
     {
@@ -3899,6 +4638,19 @@
         "LATINCORE",
         "ELECTROCLASH"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/6omt5zwxv5zCrkakdDP0Sn?si=bgMVNphcSv6sdp3gn6wSBw"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Mi Cuerpo (Justicia)",
+          "anio": "2021",
+          "url": "https://open.spotify.com/album/5L7Sszsn6LHpRMUrOet1TF?si=j59QmuZOQnO4wKnZwPqfMw"
+        }
+      ],
       "id": "rocky-rambo"
     },
     {
@@ -3908,6 +4660,19 @@
       "generos": [
         "J-ROCK",
         "INDIE-FUSIÓN"
+      ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/7GUcGZfgb0IOvvxOClXgjP?si=5016H32JTreWMTfysKPYGQ"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Vida a Color",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/5Pbs9qcwrHqXKRAaEGOiHv?si=kSKREXw_T-SE4MDBAoYb0Q"
+        }
       ],
       "id": "rojo-coral"
     },
@@ -3920,6 +4685,29 @@
         "HARD-BLUES",
         "PROG-ROCK"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/0RZxe6eYDH335SjyPPrass?si=mp-NiCCIR4yMMj2gXy4wSQ"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "52",
+          "anio": "2019",
+          "url": "https://open.spotify.com/album/58hshRUxeufQszbgFJGkZn?si=fUI5AlF-SRSMy5AZS_l7_g"
+        },
+        {
+          "titulo": "Rosa Moribunda en Circuito Nacional",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/36gPvV2O7w5oye2Bdkyr8d?si=xgrwkF6EQjWI1t9fOIJuyA"
+        },
+        {
+          "titulo": "Los Nuevos Años 20",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/2munGSbbzTRM0GCvyVxzY7?si=-JF6Wa6BQNC_5-CytoRIpg"
+        }
+      ],
       "id": "rosa-moribunda"
     },
     {
@@ -3931,6 +4719,38 @@
         "NEO-SOUL",
         "ART-POP"
       ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/5KVweZGHaGL33rMipFdqTt?si=z8JkVBzkRymgHn3Iqw6wTQ"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Trascender el Caos",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/4e6hZMTTNEbipyxB33LzHm?si=nL_X1Kk6Tc-WGILv_f0tQA"
+        },
+        {
+          "titulo": "Reconstruyendo Desde el  Vientre",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/0vcZvfSbNYZJXKXdw8s4z7?si=1xbH-XPZRJ61QY1po89wHw"
+        },
+        {
+          "titulo": "Creatividark y Destrucción: Ansiedark 001",
+          "url": "https://open.spotify.com/album/5GlEuTkul37xKoUc63RDbj?si=CRtyoEiASICsmLsZgsdr-w"
+        },
+        {
+          "titulo": "Todavía Keda Ansiedark",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/6ECg8zfY36gnzRBVcasdsV?si=CNEGFWyNRbigLo4O7QkuXA"
+        },
+        {
+          "titulo": "NEO SOUL XILENO",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/0NoxxxGcDqkZM6WTq2I8Qk?si=Iz0flgW6TUqTsiJvZU49aw"
+        }
+      ],
       "id": "rosita-pelua"
     },
     {
@@ -3941,6 +4761,24 @@
       "generos": [
         "HARDCORE-PUNK",
         "RAP-METAL"
+      ],
+      "redes": [
+        {
+          "red": "Spotify",
+          "url": "https://open.spotify.com/intl-es/artist/0degl9caw48ArPiBgzR6Bg?si=W8qmBy5PRt-lRjUElp2yZw"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Ruido de Rabia Sudaka",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/5yAoAs1yYVFFKokWh21Tis?si=NwNp36gkSxq30gTPxMtmog"
+        },
+        {
+          "titulo": "Humano = Basura",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/6Ark96T5lgc4Pas6PLtqv1?si=GvvCUsuXTmivrM50xJJ9Iw"
+        }
       ],
       "id": "ruido-de-rabia-sudaka"
     },
@@ -3959,6 +4797,11 @@
         {
           "red": "Spotify",
           "url": "https://open.spotify.com/intl-es/artist/5ydLHUhBB4j9K9p90qKRbf?si=yIjndPCkRD2au9bGiBijCw"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "aún sin ningún EP o Álbum"
         }
       ],
       "id": "ruth"
@@ -3987,6 +4830,13 @@
         {
           "red": "YouTube",
           "url": "https://www.youtube.com/@sabalesmusic"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Dar Y Mirar",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/4EaHfjk49fBs8ouejtz0KR?si=eOU794u6Q5-3G7Nn3yXDkQ"
         }
       ],
       "id": "sabales"
@@ -4022,6 +4872,23 @@
           "url": "https://www.youtube.com/@SangredelAconcagua"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Sangre del Aconcagua",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/4KLggzlwaXfCCFva3Y9LnO?si=GxC6q_ofQeO3YTMxrY5MMQ"
+        },
+        {
+          "titulo": "Suicidando (En Vivo)",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/4h64tllbic92SutLJFxGB6?si=9fb2iZCtTcWAuxHCGtDTcg"
+        },
+        {
+          "titulo": "El orden de las cosas por derribar",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/6DTGyH97XEqac9LDuFjmyN?si=r1U3I7BaTFC0-_22j3zDwA"
+        }
+      ],
       "id": "sangre-del-aconcagua"
     },
     {
@@ -4049,6 +4916,18 @@
         {
           "red": "YouTube",
           "url": "https://www.youtube.com/@sebayelmonstruo"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "Indie Resurrección (En Vivo)",
+          "anio": "2023",
+          "url": "https://open.spotify.com/album/0VhI9e9xcrC17hEkuohBvP?si=UYIcGYT4QDm5AMXVpdZSmg"
+        },
+        {
+          "titulo": "Lleno de 97",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/3USD6ZYjRDiTCZpmiIVoGK?si=bB8-B33oSg--BCBujQmCeQ"
         }
       ],
       "id": "seba-y-el-monstruo"
@@ -4081,6 +4960,53 @@
           "url": "https://www.youtube.com/@sebaencina6845"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "¿PREGUNTAS?",
+          "anio": "2025",
+          "url": "https://open.spotify.com/album/7zp3sL2OiVQ3YloHz6QM8Y?si=PchYqzOhSq6QkDtbwXoNfg"
+        },
+        {
+          "titulo": "Seba Encina y Los Perros de la Calle (SEsiones La Vagoneta) [En Vivo]",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/3XKO6UOmAsNLanQYKX0OGK?si=tkkna_JoTvK2gyNZLIUnKg"
+        },
+        {
+          "titulo": "Corazón Sano",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/3Fd1r5IgGkBkBb2i5EFeC5?si=SufszYz1QQeEszjrkhq1NQ"
+        },
+        {
+          "titulo": "Reir y Llorar",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/5xkrqJXrQ5ARgWv57uFhZa?si=mRswUvdLSVmf3T-wVlixJg"
+        },
+        {
+          "titulo": "Inéditas",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/6kFCRwq0Y6MPI7toVgRbwa?si=YJXsLpBER3i-j1L2C_84gA"
+        },
+        {
+          "titulo": "Oe Yapu",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/4OIsGunnE9KL1pglfGBNKz?si=vnlczxgRS-iOkHPA1keqDQ"
+        },
+        {
+          "titulo": "Mentes Extrañas (Deluxe)",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/1cLe6pGaKwkv1JtoLTAIaN?si=CzmgQe9LTxi9MrSoSSOgGA"
+        },
+        {
+          "titulo": "Algo Poco",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/5jBPRt95Z6HNPOL8g0HpXR?si=aDAAgl8sR1SRunxA5eoUJg"
+        },
+        {
+          "titulo": "Bien y Mal",
+          "anio": "2026",
+          "url": "https://open.spotify.com/album/4aEuo7YcxT8Hvf4C8g55je?si=kMpjvfV5Rsay5Zjsto6T5Q"
+        }
+      ],
       "id": "seba-encina"
     },
     {
@@ -4108,6 +5034,18 @@
           "url": "https://soundcloud.com/sebastian-mi-o-2"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Semana 1",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/6j60lPHx7qrifMhvCDNzqy?si=spQWvyFQQqKLE4sT_5xu4Q"
+        },
+        {
+          "titulo": "8/7/99",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/5lA24BN96bmneG7wDYDEJz?si=93sc1aUvR7KkK5GFGesSZQ"
+        }
+      ],
       "id": "sebastian-mino"
     },
     {
@@ -4130,6 +5068,11 @@
         {
           "red": "YouTube",
           "url": "https://www.youtube.com/@PrincipiosdefuegoRuidxs"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "n/a"
         }
       ],
       "id": "secuela"
@@ -4162,6 +5105,11 @@
           "url": "https://www.youtube.com/channel/UCxBay-m0EQzWKqFfbfoiOqA"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "n/a"
+        }
+      ],
       "id": "shampv"
     },
     {
@@ -4180,6 +5128,11 @@
         {
           "red": "YouTube",
           "url": "https://www.youtube.com/@SigmaBanda"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "n/a"
         }
       ],
       "id": "sigma"
@@ -4207,6 +5160,28 @@
           "url": "https://soundcloud.com/siniestra_pandora"
         }
       ],
+      "discografia": [
+        {
+          "titulo": "Arquetipo",
+          "anio": "2020",
+          "url": "https://open.spotify.com/album/4mYFyX2cqYtuxy6VP24IR3?si=zUD4zP4-RjabTCkBBtdIkw"
+        },
+        {
+          "titulo": "Sesión Esmeralda",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/7c9p4cTj5RZCguP47TgZ0n?si=GSXI7gS1RrSLnXcPyBedJg"
+        },
+        {
+          "titulo": "V",
+          "anio": "2022",
+          "url": "https://open.spotify.com/album/1IPgtNoZo6Lp0cbXQ3hIod?si=7RT8ua6jRuytDV2C7opVrw"
+        },
+        {
+          "titulo": "Elegía",
+          "anio": "2024",
+          "url": "https://open.spotify.com/album/73KcN0lf7VjlxcHljWMsqW?si=sRQThDuNQSiMSZv9XcjiGA"
+        }
+      ],
       "id": "siniestra-pandora"
     },
     {
@@ -4222,6 +5197,11 @@
         {
           "red": "Instagram",
           "url": "https://www.instagram.com/spectral_chile/"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "n/a"
         }
       ],
       "id": "spectral"
@@ -4277,6 +5257,11 @@
       "region": "Región de Valparaíso",
       "generos": [
         "SCREAMO"
+      ],
+      "discografia": [
+        {
+          "titulo": "n/a"
+        }
       ],
       "id": "taller-de-suenos"
     },
@@ -4356,23 +5341,6 @@
       "id": "templada"
     },
     {
-      "nombre": "Tinta China",
-      "tipo": "musical",
-      "region": "Región del Biobío",
-      "ciudad": "Concepción",
-      "redes": [
-        {
-          "red": "Instagram",
-          "url": "https://www.instagram.com/tintachinv/"
-        },
-        {
-          "red": "Spotify",
-          "url": "https://open.spotify.com/artist/5QIkFTv1UBzV4tIvM87mG8"
-        }
-      ],
-      "id": "tinta-china"
-    },
-    {
       "nombre": "Tito Castro",
       "tipo": "musical",
       "region": "Región de Valparaíso",
@@ -4442,6 +5410,13 @@
         {
           "red": "YouTube",
           "url": "https://www.youtube.com/@trajinduo"
+        }
+      ],
+      "discografia": [
+        {
+          "titulo": "No, Nunca Más",
+          "anio": "2026",
+          "url": "https://open.spotify.com/intl-es/album/22So7fkuoRttr7CfBqR8ms?si=pYPcOa9NRz-ria-bAArwDw"
         }
       ],
       "id": "trajin"
@@ -4903,7 +5878,7 @@
       "id": "raul-wtv-castro"
     },
     {
-      "nombre": "Vicente \"Vroppet\" Bravo",
+      "nombre": "Vicente \"vroppet\" Bravo",
       "tipo": "visual",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
@@ -4982,6 +5957,27 @@
         "MIDWEST-EMO"
       ],
       "id": "honey-pot"
+    },
+    {
+      "nombre": "Pablo \"Ojo Disperso\" Bañados",
+      "tipo": "visual",
+      "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "id": "pablo-ojo-disperso-banados"
+    },
+    {
+      "nombre": "Yakuza3000",
+      "tipo": "musical",
+      "region": "Región del Biobío",
+      "ciudad": "Concepción",
+      "id": "yakuza3000"
+    },
+    {
+      "nombre": "La Chica de Las Camelias",
+      "tipo": "musical",
+      "region": "Región del Biobío",
+      "ciudad": "Concepción",
+      "id": "la-chica-de-las-camelias"
     }
   ]
 }
