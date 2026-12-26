@@ -2,6 +2,19 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.7
+
+Pulido del inicio (solo el inicio; las demás páginas no cambian):
+
+- **Títulos:** el recortado queda solo en «Oye pero… ¿qué es Basura Moderna?». Cartelera, Contáctanos, Nuestros colegas y Logros van en cinta Dymo (letras en relieve, puntas cortadas, mal registro de color que se corre a saltos al pasar el mouse). La cinta de peligro queda solo en la cartelera; en el resto, un riel punteado. El rótulo «SEC» queda solo en Logros (`data-sin-hud`).
+- **Cartelera:** boletos con talón, muescas, código de barras, trama y sombra dura. Solo el botón «Entradas» lleva a la venta, más grande; «+ calendario» es un detalle chico. Cada tocata pasada tiene su tono fijo del color del estilo (de más claro a más oscuro), con el afiche teñido y el timbre «SE HIZO» más grande, que se ve entero en lo que asoma cada carta.
+- **Estrellas:** todas con la silueta pintada del color del estilo y girando igual, a saltos.
+- **Acento:** el verde limón del inicio cambia con cada estilo y se usa en rieles, separador y la cinta de Logros.
+- **Separador y espacios:** un solo separador (punteado con estrella) y aire fijo entre secciones.
+- **Silencio:** el saludo va sobre una franja lisa, en Comic Neue donde no hay Comic Sans (Android, Linux).
+- **Banner:** los mismos elementos; el BM-SCAN y el aviso un poco más chicos.
+- **Accesibilidad:** en el inicio, «Saltar al contenido» lleva a la cartelera.
+
 ### Versión 16.6
 
 - **Fondo de Noctan:** capas 1, 2 y 3 revisadas por Noctan (la 1 ahora es una sombra negra a media opacidad).

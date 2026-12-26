@@ -1,6 +1,15 @@
 /* ==========================================================================
    Fuentes del sitio (@font-face): Roboto, BM Sistema, DejaVu Mono BM y Basura Pixel. Licencias en assets/fuentes/.
    ========================================================================== */
+/* 16.7: el saludo del inicio en letra cómica también donde no hay Comic Sans (Android, Linux). SIL OFL. */
+@font-face {
+  font-family: "Comic Neue";
+  src: url("../../assets/fuentes/comic-neue.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: Roboto;
   src: url("../../assets/fuentes/roboto-negra.woff2") format("woff2");

@@ -33,6 +33,8 @@ function cuentaRegresiva(fecha, hoy) {
 // celular vuelve al principio del contenido, después del banner, como antes.
 const CELULAR = matchMedia("(max-width: 760px)");
 let irAlInicio = () => {};
+// 16.7: en el inicio, «Saltar al contenido» lleva a la cartelera (en computador queda antes del main)
+document.querySelector(".saltar")?.setAttribute("href", "#cartelera");
 (() => {
   const cartelera = document.getElementById("cartelera"), techo = document.querySelector(".techo-inicio");
   const principal = document.getElementById("principal");
@@ -94,10 +96,15 @@ function mostrarCartelera(datos) {
   lista.replaceChildren();
   if (!eventos.length) { lista.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar")); return; }
 
-  let primera = true;
+  let primera = true, pasadas = 0;
   const cartas = eventos.map(evento => {
     const vigente = evento.fecha >= hoy;
     const fila = nodo("article", "ticket ticket-destacado" + (vigente ? "" : " pasada"));
+    // 16.7: cada tocata pasada tiene su tono fijo del color del estilo, de más claro a más oscuro
+    if (!vigente) {
+      fila.style.setProperty("--tono", pasadas);
+      if (pasadas++ >= 2) fila.classList.add("tono-oscuro");  // desde el tercer tono, letra blanca
+    }
     if (vigente && primera) {
       fila.classList.add("ticket-proxima");
       const sello = imagen("assets/decoracion/proxima.gif", "", "sello-proxima");
@@ -133,7 +140,7 @@ function mostrarCartelera(datos) {
     if (evento.bandas?.length) info.append(nodo("p", "", evento.bandas.join(" · ")));
     info.append(nodo("p", "subdato", [evento.hora && evento.hora + " h", evento.direccion].filter(Boolean).join(" · ")));
     fila.append(dia, miniatura, info);
-    // Cada próxima fecha lleva su botón de entradas, y toda la fila funciona como ese enlace.
+    // Cada próxima fecha lleva su botón de entradas (16.7: solo el botón lleva a la venta, no la fila).
     // Sin enlace todavía: el botón queda gris y deshabilitado, como en Windows.
     if (vigente) {
       const acciones = nodo("div", "ticket-acciones");
@@ -141,8 +148,6 @@ function mostrarCartelera(datos) {
         const boton = externo("Entradas", evento.entrada, "boton rojo enlace-ticket");
         boton.setAttribute("aria-label", "Entradas para " + evento.titulo + " (se abre en otra pestaña)");
         acciones.append(boton);
-        fila.classList.add("ticket-clic");
-        fila.addEventListener("click", e => { if (!e.target.closest("a, button")) boton.click(); });
       } else {
         // Venta en otra boletería sin enlace todavía (12.3): se dice dónde, en vez de «por anunciar»
         const espera = nodo("span", "boton rojo deshabilitado", evento.ventaEntradas ? "Entradas vía " + evento.ventaEntradas : "Entradas por anunciar");
@@ -150,7 +155,11 @@ function mostrarCartelera(datos) {
         acciones.append(espera);
       }
       if (fila.classList.contains("ticket-proxima")) acciones.prepend(cuentaRegresiva(evento.fecha, hoy));
-      acciones.append(botonCalendario(evento, "accion-peq boton-calendario"));
+      // 16.7: el calendario es un detalle chico; el lector oye el nombre completo
+      const calendario = botonCalendario(evento, "boton-calendario calendario-mini");
+      calendario.textContent = "+ calendario";
+      calendario.setAttribute("aria-label", "Agregar " + evento.titulo + " al calendario");
+      acciones.append(calendario);
       fila.append(acciones);
     }
     return fila;

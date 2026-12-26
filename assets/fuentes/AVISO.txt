@@ -6,5 +6,8 @@ Copyright 2011 Google Inc. Distribuidas bajo Apache License 2.0. Véase Apache-2
 DejaVu Sans Mono (regular y negrita), en versión reducida a caracteres latinos
 Licencia libre de Bitstream Vera y DejaVu. Véase DejaVu-LICENCIA.txt.
 
+Comic Neue (regular, caracteres latinos)
+Copyright 2014 The Comic Neue Project Authors. Licencia SIL OFL 1.1. Véase comic-neue-OFL.txt.
+
 Basura Pixel
 Fuente original creada para el sitio de Basura Moderna en 2026. Pertenece al colectivo.
