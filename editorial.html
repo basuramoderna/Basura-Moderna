@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="17.0">
+<html lang="es-CL" data-version="17.1">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -52,21 +52,22 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=17.0">
+    <link rel="stylesheet" href="css/todo.css?v=17.1">
     <!-- /comun -->
-    <!-- comun:scripts editorial fanzine -->
-    <script src="js/textos.js?v=17.0" defer></script>
-    <script src="js/datos.js?v=17.0" defer></script>
-    <script src="js/comun.js?v=17.0" defer></script>
-    <script src="js/editorial.js?v=17.0" defer></script>
-    <script src="js/fanzine.js?v=17.0" defer></script>
-    <script src="js/y2k.js?v=17.0" defer></script>
-    <script src="js/ps2.js?v=17.0" defer></script>
-    <script src="js/webcore.js?v=17.0" defer></script>
-    <script src="js/ventanitas.js?v=17.0" defer></script>
-    <script src="js/poligonos.js?v=17.0" defer></script>
-    <script src="js/logros.js?v=17.0" defer></script>
-    <script src="js/juegos.js?v=17.0" defer></script>
+    <!-- comun:scripts editorial fanzine paint -->
+    <script src="js/textos.js?v=17.1" defer></script>
+    <script src="js/datos.js?v=17.1" defer></script>
+    <script src="js/comun.js?v=17.1" defer></script>
+    <script src="js/editorial.js?v=17.1" defer></script>
+    <script src="js/fanzine.js?v=17.1" defer></script>
+    <script src="js/paint.js?v=17.1" defer></script>
+    <script src="js/y2k.js?v=17.1" defer></script>
+    <script src="js/ps2.js?v=17.1" defer></script>
+    <script src="js/webcore.js?v=17.1" defer></script>
+    <script src="js/ventanitas.js?v=17.1" defer></script>
+    <script src="js/poligonos.js?v=17.1" defer></script>
+    <script src="js/logros.js?v=17.1" defer></script>
+    <script src="js/juegos.js?v=17.1" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-editorial">
@@ -74,28 +75,6 @@
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <!-- /comun -->
-    <section class="cab-seccion banner">
-      <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas></div>
-      <div class="ancho interior-cab">
-        <div class="nombre-banner">
-          <div class="caja-frases" aria-hidden="true"></div>
-          <h1 class="titulo-marca"><img src="assets/marcas/laucha-letras-blanco.webp" alt="Laucha"></h1>
-        </div>
-        <div class="banner-arte collage collage-laucha" aria-hidden="true">
-          <div class="plancha">
-            <span class="polvo"></span>
-            <span class="explosion"></span>
-            <span class="libro"><i></i></span>
-            <span class="orbita o-uno"></span>
-            <span class="orbita o-dos"></span>
-            <span class="rata-grabado"></span>
-            <i class="destello sol-uno"></i>
-            <i class="destello sol-tres"></i>
-          </div>
-          <img class="gif-estrella" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
-        </div>
-      </div>
-    </section>
     <!-- comun:menu editorial -->
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
@@ -113,42 +92,82 @@
       </nav>
     </header>
     <!-- /comun -->
-    <main id="principal">
+    <!-- 17.1: en pantallas grandes (y por ahora solo en Noctan) la Editorial es un Paint de Windows 98: los botones
+         de la izquierda cambian lo que muestra el lienzo y abajo hay herramientas y colores para dibujar encima, en
+         capas (js/paint.js). En celular y en los otros estilos sigue siendo una página con scroll. -->
+    <main id="principal" class="paint">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <section class="ancho seccion" id="publicaciones" aria-labelledby="titulo-publicaciones">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-publicaciones">PUBLICACIONES</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div id="estante" class="estante-publicaciones"></div>
-      </section>
-      <section class="ancho seccion" id="habla-basura" aria-labelledby="titulo-habla">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-habla">HABLA BASURA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana">
-          <div class="ventana-barra"><span>habla_basura.txt</span></div>
-          <div class="ventana-cuerpo" id="habla-contenido"></div>
-        </div>
-      </section>
-      <section class="ancho seccion" id="haz-tu-fanzine" aria-labelledby="titulo-taller">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-taller">HAZ TU FANZINE</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana ventana-taller">
-          <div class="ventana-barra"><span>haz_tu_fanzine.exe</span></div>
-          <div class="ventana-cuerpo">
-            <div id="taller-fanzine" class="taller-fanzine"></div>
+      <div class="paint-barra-titulo" aria-hidden="true"><span>laucha.bmp - Paint</span></div>
+      <nav class="paint-secciones" aria-label="Secciones de la Editorial">
+        <img class="paint-logo" src="assets/marcas/laucha-negro.webp" alt="" width="160" height="160">
+        <a class="paint-boton" href="#editorial">Editorial</a>
+        <a class="paint-boton" href="#publicaciones">Publicaciones</a>
+        <a class="paint-boton" href="#habla-basura">Habla Basura</a>
+        <a class="paint-boton" href="#haz-tu-fanzine">Haz tu fanzine</a>
+        <a class="paint-boton" href="#tipografias">Tipografías</a>
+      </nav>
+      <div class="paint-lienzo">
+        <div class="paint-hoja">
+        <section class="cab-seccion banner" id="editorial" aria-label="Editorial Laucha">
+          <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas></div>
+          <div class="ancho interior-cab">
+            <div class="nombre-banner">
+              <div class="caja-frases" aria-hidden="true"></div>
+              <h1 class="titulo-marca"><img src="assets/marcas/laucha-letras-blanco.webp" alt="Laucha"></h1>
+            </div>
+            <div class="banner-arte collage collage-laucha" aria-hidden="true">
+              <div class="plancha">
+                <span class="polvo"></span>
+                <span class="explosion"></span>
+                <span class="libro"><i></i></span>
+                <span class="orbita o-uno"></span>
+                <span class="orbita o-dos"></span>
+                <span class="rata-grabado"></span>
+                <i class="destello sol-uno"></i>
+                <i class="destello sol-tres"></i>
+              </div>
+              <img class="gif-estrella" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
+            </div>
           </div>
-        </div>
-      </section>
-      <section class="ancho seccion" id="tipografias" aria-labelledby="titulo-tipografias">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-tipografias">TIPOGRAFÍAS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana ventana-tipografias">
-          <div class="ventana-barra"><span>tipografias.exe</span></div>
-          <div class="ventana-cuerpo">
-            <p class="tipos-intro">Todas las tipografías utilizan la licencia <span class="corchetes">[[SIL OPEN FONT LICENSE]]</span>: úsalas en lo que quieras, también en trabajos que vendas, lo único que no se puede es vender la fuente sola.</p>
-            <label class="probar-tipos">
-              <span>Escribe algo para probarlas</span>
-              <input id="probar-texto" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Escribe aquí…">
-            </label>
-            <ul id="lista-tipografias" class="lista-tipografias"></ul>
+        </section>
+        <section class="ancho seccion" id="publicaciones" aria-labelledby="titulo-publicaciones">
+          <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-publicaciones">PUBLICACIONES</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+          <div id="estante" class="estante-publicaciones"></div>
+        </section>
+        <section class="ancho seccion" id="habla-basura" aria-labelledby="titulo-habla">
+          <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-habla">HABLA BASURA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+          <div class="ventana">
+            <div class="ventana-barra"><span>habla_basura.txt</span></div>
+            <div class="ventana-cuerpo" id="habla-contenido"></div>
           </div>
+        </section>
+        <section class="ancho seccion" id="haz-tu-fanzine" aria-labelledby="titulo-taller">
+          <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-taller">HAZ TU FANZINE</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+          <div class="ventana ventana-taller">
+            <div class="ventana-barra"><span>haz_tu_fanzine.exe</span></div>
+            <div class="ventana-cuerpo">
+              <div id="taller-fanzine" class="taller-fanzine"></div>
+            </div>
+          </div>
+        </section>
+        <section class="ancho seccion" id="tipografias" aria-labelledby="titulo-tipografias">
+          <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-tipografias">TIPOGRAFÍAS</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+          <div class="ventana ventana-tipografias">
+            <div class="ventana-barra"><span>tipografias.exe</span></div>
+            <div class="ventana-cuerpo">
+              <p class="tipos-intro">Todas las tipografías utilizan la licencia <span class="corchetes">[[SIL OPEN FONT LICENSE]]</span>: úsalas en lo que quieras, también en trabajos que vendas, lo único que no se puede es vender la fuente sola.</p>
+              <label class="probar-tipos">
+                <span>Escribe algo para probarlas</span>
+                <input id="probar-texto" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Escribe aquí…">
+              </label>
+              <ul id="lista-tipografias" class="lista-tipografias"></ul>
+            </div>
+          </div>
+        </section>
         </div>
-      </section>
+      </div>
+      <div class="paint-herramientas" id="paint-herramientas"></div>
+      <p class="paint-estado" id="paint-estado" aria-hidden="true"></p>
     </main>
     <!-- comun:pie -->
     <footer class="pie">
