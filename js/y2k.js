@@ -538,7 +538,7 @@
   // banner (fichas, 404) la muestran cuando sale la barra de sistema, aunque sea solo con el buscador.
   // ------------------------------------------------------------------
   const CORTOS = {
-    "QUÉ $%&! ES BASURA MODERNA": "QUÉ ES", "CONTÁCTANOS": "CONTACTO", "MAPA DEL CIRCUITO": "MAPA",
+    "QUÉ $%&! ES BASURA MODERNA": "QUÉ ES", "NUESTROS COLEGAS": "COLEGAS", "CONTÁCTANOS": "CONTACTO", "MAPA DEL CIRCUITO": "MAPA",
     "ARCHIVO DE TOCATAS": "ARCHIVO", "PUBLICACIONES": "PUBLICADO", "HABLA BASURA": "HABLA", "TIPOGRAFÍAS": "TIPOS",
     "HAZ TU FANZINE": "FANZINE", "66.6 EN VIVO": "EN VIVO", "FRECUENCIA MODULADA": "FM", "LA CABINA": "CABINA", "ROTACIÓN SEMANAL": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
   };

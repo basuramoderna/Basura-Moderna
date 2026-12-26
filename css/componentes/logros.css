@@ -256,11 +256,18 @@
     text-align: center;
     text-transform: uppercase;
   }
+  /* 16.2: los nodos son chips de memoria sobre una placa: patitas de cobre arriba y abajo, luces que se
+     prenden con brillo cuando el logro está conseguido y un rótulo con la cuenta */
   .panel-logros.memoria .lista-logros {
     display: block;
     margin: 0 4%;
-    padding: 6px;
-    background: #111;
+    padding: 10px 8px 6px;
+    border: 2px solid #000;
+    background:
+      linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 12px 12px,
+      linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 12px 12px,
+      #0e1410;
+    box-shadow: inset 0 0 0 1px #2b3a2f;
   }
   .logros-nodos {
     display: flex;
@@ -271,35 +278,67 @@
   .logros-nodo {
     --color-nodo: var(--nivel-1, #35e05a);
     flex: 6 1 0;
+    display: grid;
+    gap: 5px;
     padding: 0;
     border: 0;
     background: none;
     cursor: var(--cursor-mano);
+    transition: transform .12s steps(2);
   }
   .nodo-azul { --color-nodo: var(--nivel-2, #2ff3ff); }
   .nodo-rojo { --color-nodo: var(--nivel-3, #ff2b2b); }
   .nodo-morado { --color-nodo: var(--nivel-5, #a944ff); flex: 2 1 0; }
   .logros-nodo-celdas {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 3px;
+    padding: 5px;
+    border-radius: 2px;
+    background: linear-gradient(#262626, #111);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 1px #000, 2px 2px 0 rgba(0, 0, 0, .6);
   }
+  /* patitas del chip */
+  .logros-nodo-celdas::before,
+  .logros-nodo-celdas::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, #c9a24a 0 3px, transparent 3px 7px);
+  }
+  .logros-nodo-celdas::before { top: -4px; }
+  .logros-nodo-celdas::after { bottom: -4px; }
   .nodo-morado .logros-nodo-celdas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .logros-nodo-celdas i {
     aspect-ratio: 1;
-    background: #d6d6d6;
+    border-radius: 1px;
+    background: #2c2c2c;
+    box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .6);
   }
   .logros-nodo-celdas i.prendido {
-    background: var(--color-nodo);
+    background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--color-nodo) 45%, color-mix(in srgb, var(--color-nodo) 60%, #000));
+    box-shadow: 0 0 4px var(--color-nodo);
   }
   .logros-nodo-celdas i.pronto {
-    background: repeating-linear-gradient(45deg, #d6d6d6 0 2px, #7d7d7d 2px 4px);
+    background: repeating-linear-gradient(45deg, #2c2c2c 0 2px, #4a4a4a 2px 4px);
+  }
+  .logros-nodo-rotulo {
+    color: var(--color-nodo);
+    font: 400 11px/1 var(--letra-pixel);
+    letter-spacing: .04em;
+    text-align: left;
+    white-space: nowrap;
+    text-shadow: 0 0 4px color-mix(in srgb, var(--color-nodo) 60%, transparent);
   }
   .logros-nodo:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
     outline: 2px solid var(--acido);
-    outline-offset: 3px;
+    outline-offset: 5px;
   }
   .sd-banda {
     display: flex;
@@ -377,23 +416,17 @@
     border-width: 7px;
     box-shadow: 0 0 0 2px var(--rojo-sombra), 6px 6px 0 #000;
   }
-  /* 16.1: el selector de fotos se abre encima del hueco bajo los datos (no empuja la página ni el pie) */
-  .lugar-perfiles {
-    position: absolute;
-    z-index: 15;
-    right: 0;
-    bottom: 0;
-    left: calc(440px + clamp(18px, 3vw, 40px));  /* justo después de la tarjeta (su columna mide 440 px) */
+  /* 16.2: el selector de fotos va en su ventana (cambiar_imagen.exe), que se arrastra */
+  .ventana-movil.ventana-perfiles {
+    width: min(480px, 100%);
   }
-  .lugar-perfiles:empty {
-    display: none;
-  }
-  .lugar-perfiles .perfil-grilla {
+  .ventana-perfiles .perfil-grilla {
     margin: 0;
     gap: 6px;
-    box-shadow: 6px 6px 0 #000;
+    border: 0;
+    border-radius: 0;
   }
-  .lugar-perfiles .perfil-opcion {
+  .ventana-perfiles .perfil-opcion {
     width: 52px;
     height: 52px;
   }
@@ -443,9 +476,6 @@
     .panel-logros.memoria {
       grid-template-columns: minmax(260px, 360px) minmax(0, 1fr) clamp(160px, 15vw, 220px);
     }
-    .lugar-perfiles {
-      left: calc(360px + clamp(18px, 3vw, 40px));
-    }
     .memoria .logros-cabeza {
       flex-wrap: wrap;
     }
@@ -456,15 +486,11 @@
   @media (max-width: 1000px) {
     .panel-logros.memoria {
       grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
-      grid-template-areas: "sd datos" "sd foto" "perfiles perfiles";
+      grid-template-areas: "sd datos" "sd foto";
     }
     .memoria-foto {
       justify-self: end;
       width: 180px;
-    }
-    .lugar-perfiles {
-      position: static;
-      grid-area: perfiles;
     }
     .memoria .logros-cabeza {
       flex-wrap: wrap;
@@ -473,7 +499,7 @@
   @media (max-width: 760px) {
     .panel-logros.memoria {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "sd" "datos" "foto" "perfiles";
+      grid-template-areas: "sd" "datos" "foto";
     }
     .tarjeta-sd-marco {
       justify-self: center;

@@ -549,7 +549,8 @@
       celdas.setAttribute("aria-hidden", "true");
       LOGROS.filter(l => l.nivel === nivel && (nivel !== 5 || estado.logros[l.id]))
         .forEach(l => celdas.append(nodo("i", estado.logros[l.id] ? "prendido" : l.proximamente ? "pronto" : "")));
-      b.append(celdas);
+      // 16.2: el nodo es un chip de memoria: luces que se prenden, patitas y su rótulo abajo
+      b.append(celdas, Object.assign(nodo("span", "logros-nodo-rotulo", nombre + (nivel === 5 ? "" : " " + hechos + "/" + cuentan)), { ariaHidden: "true" }));
       b.addEventListener("click", () => abrirVentanaNivel(nivel, color, nombre, dificultad));
       nodos.append(b);
       // Si su ventana está abierta, se pone al día sin moverla
@@ -752,9 +753,11 @@
       botonPerfil.querySelector("img").src = ruta || "assets/drive/perfil/rata.webp";
       botonPerfil.classList.toggle("sin-elegir", !ruta);
     };
+    // 16.2: el selector se abre en una ventana que se arrastra, se minimiza y se cierra (cambiar_imagen.exe)
+    let ventanaPerfil = null;
+    const cerrarPerfil = () => { ventanaPerfil?.remove(); ventanaPerfil = null; botonPerfil.setAttribute("aria-expanded", "false"); };
     botonPerfil?.addEventListener("click", () => {
-      const abierta = panel.querySelector(".perfil-grilla");
-      if (abierta) { abierta.remove(); botonPerfil.setAttribute("aria-expanded", "false"); return; }
+      if (ventanaPerfil?.isConnected) { cerrarPerfil(); return; }
       const grilla = nodo("div", "perfil-grilla");
       grilla.setAttribute("role", "group");
       grilla.setAttribute("aria-label", "Elige tu imagen de perfil");
@@ -769,14 +772,18 @@
           guardar();
           document.dispatchEvent(new CustomEvent("bm:hecho", { detail: { que: "perfiles", valor: id, total: PERFILES.length } }));
           pintarPerfil();
-          grilla.remove();
-          botonPerfil.setAttribute("aria-expanded", "false");
+          cerrarPerfil();
           botonPerfil.focus();
         });
         grilla.append(b);
       }
-      const lugarPerfiles = panel.querySelector(".lugar-perfiles");  // 16.0: bajo los datos y la foto
-      if (lugarPerfiles) lugarPerfiles.append(grilla); else botonPerfil.after(grilla);
+      // Junto a la foto: a su izquierda si cabe, si no debajo
+      const padre = panel.querySelector(".ventanas-logros") || panel;
+      const caja = padre.getBoundingClientRect(), foto = botonPerfil.getBoundingClientRect();
+      const ancho = Math.min(480, caja.width);
+      const x = foto.left - caja.left - ancho - 16 >= 0 ? foto.left - caja.left - ancho - 16 : Math.max(0, Math.min(foto.left - caja.left, caja.width - ancho));
+      const y = foto.left - caja.left - ancho - 16 >= 0 ? foto.top - caja.top : foto.bottom - caja.top + 12;
+      ventanaPerfil = ventanaMovil({ titulo: "cambiar_imagen.exe", clase: "ventana-perfiles", contenido: [grilla], padre, x: Math.round(x), y: Math.round(y), alCerrar: cerrarPerfil });
       botonPerfil.setAttribute("aria-expanded", "true");
       grilla.querySelector("button")?.focus();
     });

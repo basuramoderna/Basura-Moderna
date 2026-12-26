@@ -16,7 +16,7 @@
     scroll-behavior: auto;
   }
   /* 14.2: sin movimiento, sin chorreo: el logo del banner vuelve a verse quieto y entero */
-  html.quieto :is(.gif-estrella, .sello-proxima, .pie-gif, .barrido-senal, .con-chorreo > .chorreo) {
+  html.quieto :is(.gif-estrella, .sello-proxima, .barrido-senal, .con-chorreo > .chorreo) {
     display: none;
   }
   html.quieto .con-chorreo > img.derretida {

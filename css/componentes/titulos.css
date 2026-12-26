@@ -149,6 +149,10 @@
     justify-content: center;
     gap: .22em .5em;
   }
+  .corte-recorte {
+    flex-basis: 100%;
+    height: 0;
+  }
   .palabra-recorte {
     display: inline-flex;
     gap: .07em;

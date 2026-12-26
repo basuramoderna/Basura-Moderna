@@ -200,8 +200,9 @@ window.datosListos.then(datos => {
 // Cada ventana trae su nombre de archivo y su ícono de la planilla (16.1).
 // Dónde sale cada ventana: [% del ancho del escritorio, px desde arriba]; los textos como en el boceto, y las
 // fotos en los huecos, sin tapar el botón.
-const LUGARES_TEXTOS = [[6, 47], [10, 316], [38.5, 24], [33, 432], [60.5, 17], [76, 270], [78, 533]];
-const LUGARES_FOTOS = [[27, 0], [83, 20], [2, 520], [55, 520]];
+// 16.2: más juntas y encimadas, como un escritorio lleno
+const LUGARES_TEXTOS = [[5, 34], [12, 206], [36, 0], [21, 336], [60, 14], [73, 196], [48, 364]];
+const LUGARES_FOTOS = [[26, 18], [84, 40], [3, 318], [64, 330]];
 const PASO_MANIFIESTO = 1300;
 async function montarManifiesto() {
   const escritorio = document.getElementById("escritorio-manifiesto");

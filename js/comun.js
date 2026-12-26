@@ -1299,7 +1299,9 @@ function recortar(elemento) {
   letras.setAttribute("aria-hidden", "true");
   let semilla = [...texto].reduce((suma, c) => suma + c.charCodeAt(0), 7);
   let anteriorEstilo = 0;
-  for (const palabra of texto.split(/\s+/)) {
+  // 16.2: data-corte="N" corta la línea después de la palabra N (en el inicio: «OYE PERO…» arriba)
+  texto.split(/\s+/).forEach((palabra, i) => {
+    if (i && i === +elemento.dataset.corte) letras.append(nodo("span", "corte-recorte"));
     const grupo = nodo("span", "palabra-recorte");
     for (const letra of palabra) {
       semilla = (semilla * 9301 + 49297) % 233280;
@@ -1313,7 +1315,7 @@ function recortar(elemento) {
       grupo.append(pieza);
     }
     letras.append(grupo);
-  }
+  });
   elemento.replaceChildren(lector, letras);
 }
 
