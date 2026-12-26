@@ -564,6 +564,9 @@
     width: min(480px, 100%);
   }
   .ventana-perfiles .perfil-grilla {
+    display: grid;
+    grid-template-columns: repeat(7, 52px);  /* 16.5: filas de 7 */
+    justify-content: center;
     margin: 0;
     gap: 6px;
     border: 0;
@@ -584,7 +587,7 @@
     pointer-events: auto;
   }
   .panel-logros .ventana-movil.ventana-nivel {
-    width: min(690px, 100%);
+    width: min(900px, 100%);
     border: 2px solid #000;
     border-radius: 7px 7px 3px 3px;
     background: #0b0b0b;
@@ -693,6 +696,7 @@
   }
   .perfil-grilla-titulo {
     flex-basis: 100%;
+    grid-column: 1 / -1;
     margin: 0 0 4px;
     color: #fff;
     font: 13px/1.3 Tahoma, Verdana, sans-serif;
@@ -937,6 +941,23 @@
   }
   .logro:not(.hecho) .logro-info strong {
     color: #9d9a92;
+  }
+  /* 16.5: en las ventanas de nivel la pista va en una copia flotante sobre todo (js/logros.js), no cortada */
+  .logro-flotante {
+    position: fixed;
+    z-index: 9000;
+    pointer-events: none;
+  }
+  .logro-flotante .logro-info {
+    position: static;
+    display: grid;
+    gap: 3px;
+    transform: none;
+  }
+  @media (min-width: 761px) {
+    .ventana-nivel .logro:is(:hover, :focus-within) .logro-info {
+      display: none;
+    }
   }
   /* Aviso «LOGRO DESBLOQUEADO»: arriba a la derecha, bajo las barras, para no tapar contenido */
   .avisos-logro {

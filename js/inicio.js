@@ -32,6 +32,7 @@ function cuentaRegresiva(fecha, hoy) {
 // 16.0: en computador y tablet la cartelera va arriba, bajo la barra negra y antes del menú y el banner; en
 // celular vuelve al principio del contenido, después del banner, como antes.
 const CELULAR = matchMedia("(max-width: 760px)");
+let irAlInicio = () => {};
 (() => {
   const cartelera = document.getElementById("cartelera"), techo = document.querySelector(".techo-inicio");
   const principal = document.getElementById("principal");
@@ -39,7 +40,8 @@ const CELULAR = matchMedia("(max-width: 760px)");
   const ubicar = () => (CELULAR.matches ? (principal.querySelector("noscript") || principal.firstChild).after(cartelera) : techo.append(cartelera));
   ubicar();
   CELULAR.addEventListener("change", ubicar);
-  // 16.4: la barra negra baja con la página justo cuando la blanca (bajo el banner) toca a la roja
+  // 16.4: la barra negra se va justo cuando la blanca (bajo el banner) toca a la roja (16.5: de una pasada
+  // rápida, con transición en css/paginas/inicio.css, y no al ritmo de la rueda del mouse)
   const lugar = document.querySelector(".lugar-anclas"), sistema = document.querySelector(".cabecera-identidad");
   const menu = document.querySelector(".franja-localidades"), raiz = document.documentElement;
   let pendiente = false;
@@ -47,11 +49,24 @@ const CELULAR = matchMedia("(max-width: 760px)");
     pendiente = false;
     if (CELULAR.matches || !lugar || !sistema || !menu) { raiz.style.removeProperty("--desliz"); return; }
     const negra = sistema.offsetHeight, encima = lugar.getBoundingClientRect().top - negra - menu.offsetHeight;
-    raiz.style.setProperty("--desliz", Math.max(-negra, Math.min(0, encima)) + "px");
+    raiz.style.setProperty("--desliz", (encima < 0 ? -negra : 0) + "px");
   };
   addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(deslizar); } }, { passive: true });
   addEventListener("resize", deslizar);
   deslizar();
+  // 16.5: «Inicio» en el menú (./#inicio) lleva al banner con la barra roja encima; la cartelera queda arriba
+  const portada = document.querySelector(".portada");
+  irAlInicio = suave => {
+    if (location.hash !== "#inicio" || !portada || !sistema || !menu) return;
+    const encima = CELULAR.matches ? 12 : sistema.offsetHeight + menu.offsetHeight;
+    scrollTo({ top: portada.getBoundingClientRect().top + scrollY - encima, behavior: suave && !movimientoReducido.matches ? "smooth" : "instant" });
+  };
+  document.querySelector('.localidades a[href="./#inicio"]')?.addEventListener("click", e => {
+    if (location.hash !== "#inicio") history.replaceState(null, "", "#inicio");
+    e.preventDefault();
+    irAlInicio(true);
+  });
+  irAlInicio(false);
   // 16.1: tras 5 s mirando la cartelera aparece un difuminado abajo, para mostrar que la página sigue
   if (!("IntersectionObserver" in window)) return;
   let espera;
@@ -159,8 +174,24 @@ function mostrarCartelera(datos) {
     if (enMazo && cartas[actual].classList.contains("pasada")) pedirLogro("fomo");  // FOMO: la persona pasó a una ya hecha
     estado.textContent = "Tocata " + (actual + 1) + " de " + cartas.length + ": " + eventos[actual].titulo;
   };
+  // 16.5: la carta que cruza de adelante hacia atrás (o al revés) sube, pasa por encima de todas y baja a su lugar
+  const VUELTA = 650;
+  const barajar = (carta, desde, hasta) => {
+    if (CELULAR.matches || movimientoReducido.matches || !carta.animate) return;
+    carta.style.transition = "none";  // si no, la transición de css le gana a la animación
+    const alto = -Math.min(carta.offsetHeight * .45, 220);
+    carta.animate([
+      { transform: `translateY(${desde}px)`, zIndex: 6 },
+      { transform: `translateY(${alto}px) rotate(-2.5deg)`, zIndex: 6, offset: .45 },
+      { transform: `translateY(${alto}px) rotate(-2.5deg)`, zIndex: hasta ? 0 : 6, offset: .5 },
+      { transform: `translateY(${hasta}px)`, zIndex: hasta ? 0 : 6 }
+    ], { duration: VUELTA, easing: "ease-in-out" }).finished.then(() => { carta.style.transition = ""; }, () => {});
+  };
   const pasar = paso => {
-    actual = (actual + paso + cartas.length) % cartas.length;
+    const antes = actual, n = cartas.length;
+    actual = (actual + paso + n) % n;
+    if (paso > 0) barajar(cartas[antes], 0, (antes - actual + n) % n * ASOMA);
+    else barajar(cartas[actual], (actual - antes + n) % n * ASOMA, 0);
     ordenar(true);
     window.sonidoEfecto?.("blip", { volumen: .3, velocidad: paso < 0 ? .9 : 1.2 });
   };
@@ -205,6 +236,7 @@ window.datosListos.then(datos => {
     iniciarMarquesina(datos.sitio, aviso);
   };
   pintar();
+  irAlInicio(false);  // la cartelera recién armada cambió el alto de lo que hay sobre el banner
   alCambiarElDia(pintar);
 });
 

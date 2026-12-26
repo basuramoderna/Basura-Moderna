@@ -66,6 +66,20 @@
   :root {
     --fondo-paleta: url("../../assets/decoracion/fondos/noctan-ojos.svg") 0 0 / 600px 560px;
   }
+  /* Noctan en capas (16.5, dibujadas por Noctan): la capa 0 queda quieta pegada abajo; la 1, 2 y 3 suben al
+     bajar la página (js/webcore.js). Reemplazan a los ojos y a los cuadritos de los lados. */
+  :root:is(:not([data-paleta]), [data-paleta="noctan"]) {
+    --fondo-paleta: url("../../assets/decoracion/fondos/noctan-capa0.webp") center bottom / auto max(1440px, 100vh) no-repeat;
+    --fondo-capa1: url("../../assets/decoracion/fondos/noctan-capa1.webp");
+    --fondo-capa2: url("../../assets/decoracion/fondos/noctan-capa2.webp");
+    --fondo-capa3: url("../../assets/decoracion/fondos/noctan-capa3.webp");
+  }
+  :root:is(:not([data-paleta]), [data-paleta="noctan"]) .fondo-capa {
+    display: block;
+  }
+  .fondo-webcore[data-paleta="noctan"] {
+    display: none;
+  }
   /* Frutiger: burbujas */
   :root[data-paleta="aero"] {
     --fondo-paleta: url("../../assets/decoracion/fondos/aero-burbujas.svg") 0 0 / 520px 520px;

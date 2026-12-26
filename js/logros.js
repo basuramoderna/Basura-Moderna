@@ -102,7 +102,7 @@
     { id: "reactivo", nivel: 2, nombre: "WEÓN REAL", como: "Pon la perilla del visualizador en «Real».", texto: "vo soi de verdad hno vo no soi dementira como los demás.", pista: "La perilla «Visual reactivo» tiene dos posiciones. La segunda escucha de verdad.", forma: "parlante", color: "cian", icono: "RL" },
     { id: "popups10", nivel: 2, nombre: "ADBLOCKER", como: "Cierra 10 ventanitas.", texto: "HDP TE VAMOS A BOMBARDEAR CON 50MIL POPUPS MÁS PREPÁRATE AQUI VIENEN.", pista: "Las ventanitas siguen llegando. Ciérralas: alguien lleva la cuenta.", forma: "pantalla", color: "cromo", icono: "10" },
     { id: "fichas30", nivel: 2, imagen: true, nombre: "YO SOY ARCHIVO", como: "Abre la ficha de 30 tocatas distintas.", texto: "MAMÁ, SOY ARCHIVO.", pista: "A la ficha número treinta, el archivo te empieza a leer a ti.", forma: "afiche", color: "oro", icono: "30" },
-    { id: "milcaras", nivel: 2, nombre: "SKINWALKER", como: "Usa todas las imágenes de perfil.", texto: "Yapo decídete que tenemos que salir rápido.", pista: "Hay veinte imágenes de perfil. Una persona puede ser muchas.", forma: "corazon", color: "magenta", icono: "20" },
+    { id: "milcaras", nivel: 2, nombre: "SKINWALKER", como: "Usa todas las imágenes de perfil.", texto: "Yapo decídete que tenemos que salir rápido.", pista: "Hay veintiocho imágenes de perfil. Una persona puede ser muchas.", forma: "corazon", color: "magenta", icono: "20" },
     { id: "nano5", nivel: 2, nombre: "GUATÓN AMARILLO", como: "Gana 10 microjuegos seguidos de BASURAWARE.", texto: "EN MOTO.", pista: "El botón BASURAWARE del pie abre microjuegos de cuatro segundos. Diez seguidos sin perder.", forma: "rayo", color: "acido", icono: "5" },
     { id: "colegas", nivel: 2, nombre: "RELACIONES LABORALES", como: "Abre la ficha de todos nuestros colegas", texto: "Relaciones sentimentales...?", pista: "En el inicio desfilan los logos de nuestros colegas. Abre la ficha de cada uno.", forma: "rombo", color: "cian", icono: "RE" },
     { id: "photomosh", nivel: 2, nombre: "EL TERROR DE LA RISO", como: "Genera un fanzine con cada uno de los tratamientos distintos.", texto: "Yapo telken te juro que esto si se puede imprimir asi tal cual no le cambiemos nada.", pista: "Haz tu fanzine tiene siete tratamientos para las imágenes. Pruébalos todos.", forma: "copia", color: "magenta", icono: "7" },
@@ -165,7 +165,8 @@
   const porId = id => LOGROS.find(l => l.id === id);
   // 13.9: imágenes de perfil de la memory card, como las de Windows XP (assets/drive/perfil, de la carpeta del colectivo)
   const PERFILES = ["rata", "gatos-espacio", "gatito", "uwu", "calavera", "alien", "gato-boca", "trollface", "epic-face", "dientes",
-    "hipnosis", "tails", "gato-glitter", "pez", "dragon", "globo", "biopeligro", "sonrisa", "sin-gatos", "avatar-verde"];
+    "hipnosis", "tails", "gato-glitter", "pez", "dragon", "globo", "biopeligro", "sonrisa", "sin-gatos", "avatar-verde",
+    "pinguino", "gato-flechas", "planta-pucho", "blingee", "rockero", "mundo-audifonos", "gato-v", "gato-amor"];  // 16.5: filas de 7
   // 14.1: nombre, cómo, frase y pista editables desde la pestaña «Logros» de la planilla (js/textos.js)
   for (const l of LOGROS) Object.assign(l, window.BM_TEXTOS?.logros?.[l.id]);
   const secreto = l => l.nivel === 5;
@@ -583,6 +584,7 @@
   const NIVELES_PANEL = [[1, "verde", "DF", "dificultad fácil"], [2, "azul", "DM", "dificultad media"], [3, "rojo", "DD", "dificultad difícil"], [5, "morado", "DS", "dificultad secreta"]];
   // Dónde se abre cada ventana, como en una cascada: [x, y] en px desde la esquina de la memory card
   const LUGAR_VENTANA = { 1: [300, -90], 2: [550, 14], 3: [855, 142], 5: [515, 266] };
+  const ANCHO_NIVEL = 900;  // 16.5: más grandes, para que se vean bien las medallas (también en css/componentes/logros.css)
   const ventanasNivel = new Map();
   let grillaPanel = () => nodo("ul"), cuentaPanel = () => [0, 0];
   function abrirVentanaNivel(nivel, color, nombre, dificultad) {
@@ -596,13 +598,41 @@
     const angosto = ancho < 900, sd = padre.parentElement.querySelector(".tarjeta-sd");
     const debajo = angosto && sd ? sd.offsetTop + sd.offsetHeight + 12 : 0;
     const ventana = ventanaMovil({ titulo: "LOGROS_" + nombre + ".SAV", clase: "ventana-nivel slide-" + color, contenido: [grillaPanel(nivel)], padre,
-      x: angosto ? 0 : Math.max(0, Math.min(x, ancho - 690)), y: angosto ? debajo + [1, 2, 3, 5].indexOf(nivel) * 40 : y });
+      x: angosto ? 0 : Math.max(0, Math.min(x, ancho - ANCHO_NIVEL)), y: angosto ? debajo + [1, 2, 3, 5].indexOf(nivel) * 40 : y });
     ventana.setAttribute("aria-label", "Logros de " + dificultad);
     if (nivel !== 5) ventana.querySelector(".ventanita-barra > span").after(nodo("span", "logros-slide-cuenta", hechos + " / " + cuentan));
     ventanasNivel.set(nivel, ventana);
     window.sonidoEfecto?.("blip", { volumen: .3 });
     ventana.querySelector(".ventanita-barra").focus({ preventScroll: true });
   }
+
+  // 16.5: en las ventanas de nivel la pista sale flotando sobre todo, sin quedar cortada por su ventana.
+  // Es una copia solo para la vista: el lector de pantalla sigue leyendo la original (aria-describedby).
+  const ESCRITORIO = matchMedia("(min-width: 761px)");
+  let flotante = null, pistaDe = null;
+  const soltarPista = () => { flotante?.remove(); flotante = pistaDe = null; };
+  const mostrarPista = li => {
+    if (li === pistaDe) return;
+    soltarPista();
+    const info = li.querySelector(".logro-info");
+    if (!ESCRITORIO.matches || !info) return;
+    pistaDe = li;
+    flotante = nodo("div", "logro logro-flotante" + (li.classList.contains("hecho") ? " hecho" : ""));
+    flotante.setAttribute("aria-hidden", "true");
+    const copia = info.cloneNode(true);
+    copia.removeAttribute("id");
+    copia.removeAttribute("role");
+    flotante.append(copia);
+    document.body.append(flotante);
+    const m = li.getBoundingClientRect(), w = flotante.offsetWidth, h = flotante.offsetHeight, arriba = m.top - h - 6;
+    flotante.style.left = Math.max(8, Math.min(m.left + m.width / 2 - w / 2, innerWidth - w - 8)) + "px";
+    flotante.style.top = (arriba >= 8 ? arriba : m.bottom + 6) + "px";
+  };
+  const pistaPara = e => { const li = e.target.closest?.(".ventana-nivel .logro"); if (li) mostrarPista(li); else soltarPista(); };
+  document.addEventListener("pointerover", pistaPara);
+  document.addEventListener("focusin", pistaPara);
+  document.addEventListener("click", soltarPista);
+  document.addEventListener("scroll", soltarPista, { passive: true, capture: true });
 
   // 9.2: clic en una medalla del panel → la página se oscurece y la medalla crece desde su lugar,
   // con el crédito del dibujante abajo. Un clic en cualquier parte (o Escape) la devuelve.
@@ -1122,7 +1152,7 @@
 
   // ROGUELIKE: llegar al inicio por tres caminos distintos (menú, logo del pie, botón 88×31, página 404...).
   document.addEventListener("click", e => {
-    const enlaceInicio = e.target.closest?.('a[href="./"], a[href="./"], a[href="/"]');
+    const enlaceInicio = e.target.closest?.('a[href="./"], a[href="./#inicio"], a[href="/"]');
     if (!enlaceInicio) return;
     const camino = enlaceInicio.closest("nav") ? "menu"
       : enlaceInicio.closest(".botones-88") ? "boton"
