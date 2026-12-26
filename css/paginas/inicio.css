@@ -2,28 +2,14 @@
    Inicio (16.0: con su propia interfaz): la cartelera en mazo bajo la barra negra, el manifiesto en ventanas,
    el afiche de contacto con tiritas que se arrancan (12.2) y la memory card de los logros.
    ========================================================================== */
-/* 16.5: registrada para poder animarla (va fuera de la capa) */
-@property --desliz {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
 @layer sitio {
   /* ---- 16.0: techo del inicio (computador y tablet) ----
      La barra negra queda pegada arriba mientras se ve la cartelera, que llena la pantalla entre ella y la
      barra roja. Al llegar al banner la barra negra se va con la cartelera y la roja queda pegada arriba; la
      barra de anclas va bajo el banner y se pega bajo la roja. En celular todo sigue como antes. */
-  /* 16.4: la barra negra queda pegada arriba hasta que la barra de anclas (blanca) toca a la roja; desde ahí
-     se va con la página y las otras dos suben con ella (--desliz, js/inicio.js). Entonces el buscador pasa
-     a la barra blanca (js/y2k.js). */
+  /* 16.9: la barra negra no se va nunca: negra, roja y blanca quedan apiladas arriba y el buscador sigue en la negra. */
   .techo-inicio {
     display: contents;
-  }
-  /* 16.5: --desliz se anima (sale de una pasada en vez de cortarse); sin movimiento, cambia de golpe */
-  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-    html:not(.quieto) {
-      transition: --desliz .22s ease-out;
-    }
   }
   .lugar-anclas {
     height: 0;
@@ -31,10 +17,10 @@
   @media (min-width: 761px) {
     .techo-inicio .barra-sistema {
       position: sticky;
-      top: var(--desliz, 0px);
+      top: 0;
     }
     .pagina-inicio .franja-localidades {
-      top: calc(var(--alto-barra-sistema, 53px) + var(--desliz, 0px));
+      top: var(--alto-barra-sistema, 53px);
     }
     .techo-inicio .cartelera {
       display: flex;
@@ -72,7 +58,7 @@
     }
     .barra-anclas.fija {
       position: sticky;
-      top: calc(var(--alto-barra-sistema, 53px) + var(--alto-menu, 50px) + var(--desliz, 0px));
+      top: calc(var(--alto-barra-sistema, 53px) + var(--alto-menu, 50px));
       z-index: 11;
       max-height: none;
       overflow: visible;
@@ -462,22 +448,32 @@
     }
   }
   /* 16.0: la tira que se arranca cae (una copia, fija en la pantalla) y en su lugar crece otra */
-  .tira-cayendo {
+  .tira-cayendo.tira.contacto-enlace {  /* 16.9: le gana al fondo transparente de la tira: cae el papel, no solo la letra */
     position: fixed;
     z-index: 90;
     background: linear-gradient(rgba(241, 240, 233, .96), rgba(241, 240, 233, .96)), var(--hueso);
     box-shadow: 3px 3px 0 rgba(0, 0, 0, .5);
     pointer-events: none;
     transform-origin: 50% 0;
-    animation: tira-cae 1.1s cubic-bezier(.55, 0, .9, .55) forwards;
+    /* 16.9: se trizó arriba: la tira entera cae con el borde roto en diagonales */
+    clip-path: polygon(0 3%, 9% 0, 17% 4%, 28% .5%, 39% 5%, 50% 1%, 61% 4.5%, 72% .5%, 83% 4%, 92% 1%, 100% 3.5%, 100% 100%, 0 100%);
+    animation: tira-cae 1.3s cubic-bezier(.55, 0, .9, .55) forwards;
   }
   @keyframes tira-cae {
     0% { transform: none; }
-    18% { transform: translateY(8px) rotate(-5deg); }
+    8% { transform: translateY(2px) rotate(-1.5deg); }
+    16% { transform: translateY(3px) rotate(2deg); }
+    26% { transform: translateY(10px) rotate(-5deg); }
     100% { transform: translateY(105vh) rotate(26deg); }
   }
   .tiras-contacto li.arrancada .tira {
     visibility: hidden;
+  }
+  /* mientras no hay tira se ve el hueco: lo de atrás del afiche, con el borde de papel trizado arriba */
+  .tiras-contacto li.arrancada {
+    background: #0c0c0c;
+    box-shadow: inset 0 10px 14px rgba(0, 0, 0, .7);
+    clip-path: polygon(0 3%, 9% 6%, 17% 2%, 28% 6.5%, 39% 1.5%, 50% 5.5%, 61% 2%, 72% 6.5%, 83% 2.5%, 92% 6%, 100% 3%, 100% 100%, 0 100%);
   }
   .tiras-contacto li.creciendo .tira {
     animation: tira-crece .7s steps(7);
@@ -562,17 +558,9 @@
     }
   }
 
-  /* ---- Separador único y ritmo fijo: 64 px de aire, el separador y 32 px hasta el título ---- */
+  /* ---- Ritmo fijo entre secciones. 16.9: sin separador; los rótulos .DAT bastan para marcar el cambio ---- */
   .pagina-inicio main > .seccion + .seccion:nth-of-type(n)::before {
-    width: min(560px, 78%);
-    height: 18px;
-    margin: 0 auto 32px;
-    background: var(--acido);
-    --estrellas: url("../../assets/decoracion/estrella-8.svg") center / 18px 18px no-repeat, url("../../assets/decoracion/estrella-4.svg") calc(50% - 34px) center / 11px 11px no-repeat, url("../../assets/decoracion/estrella-4.svg") calc(50% + 34px) center / 11px 11px no-repeat, linear-gradient(90deg, #000 50%, transparent 0) 0 50% / 12px 2px repeat-x;
-    -webkit-mask: var(--estrellas);
-    mask: var(--estrellas);
-    filter: none;
-    animation: none;
+    content: none;
   }
   .pagina-inicio main > .seccion + .seccion {
     padding-top: 64px;
@@ -580,9 +568,6 @@
   @media (max-width: 760px) {
     .pagina-inicio main > .seccion + .seccion {
       padding-top: 40px;
-    }
-    .pagina-inicio main > .seccion + .seccion:nth-of-type(n)::before {
-      margin-bottom: 22px;
     }
   }
 
@@ -933,8 +918,8 @@
   }
   /* colegas: el globo de la weird wide web y el letrero del webring sobre el riel */
   .pegatina-globo {
-    top: 30px;
-    left: 1.5%;
+    top: 4px;
+    left: -6px;
     width: 96px;
     rotate: -8deg;
   }
@@ -968,6 +953,157 @@
     html:not(.movimiento-elegido) .pagina-inicio .bienvenida::before,
     html:not(.movimiento-elegido) .pagina-inicio .bienvenida::after {
       display: none;
+    }
+  }
+
+  /* ==========================================================================
+     16.9: el instalador del manifiesto, más instalador: ventana con relieve del color del estilo, botones
+     de ventana falsos, un CD que gira, «DESCUBRIRLO» con desfase de color y la barra a tirones.
+     ========================================================================== */
+  .pagina-inicio .boton-descubrir {
+    border: 3px solid;
+    border-color: var(--rojo-luz) var(--rojo-sombra) var(--rojo-sombra) var(--rojo-luz);
+    background:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px),
+      radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--rojo) 30%, transparent), transparent 62%),
+      #0b0b0b;
+    box-shadow: 0 0 0 2px #000, 9px 9px 0 2px var(--rojo), 0 0 34px color-mix(in srgb, var(--acido) 16%, transparent);
+  }
+  .pagina-inicio .boton-descubrir-barra::after {
+    content: "_ □ ✕" / "";
+    float: right;
+    letter-spacing: .55em;
+  }
+  .pagina-inicio .boton-descubrir-texto {
+    grid-template-columns: auto auto;
+    align-items: center;
+    justify-content: center;
+    column-gap: 18px;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    letter-spacing: .14em;
+    color: var(--acido);
+    text-shadow: 3px 0 0 var(--magenta), -3px 0 0 var(--cian);
+  }
+  .pagina-inicio .boton-descubrir .boton-descubrir-texto::before {
+    content: "";
+    width: 56px;
+    height: 56px;
+    background: url("../../assets/drive/win-cd.webp") center / contain no-repeat;
+    filter: drop-shadow(2px 2px 0 #000);
+    animation: cd-gira 2.4s steps(8) infinite;
+  }
+  .pagina-inicio .boton-descubrir[data-estado="cargando"] .boton-descubrir-texto {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    letter-spacing: .04em;
+    color: var(--hueso);
+    text-shadow: none;
+  }
+  .pagina-inicio .boton-descubrir[data-estado="cargando"] .boton-descubrir-texto::before {
+    animation-duration: .8s;
+  }
+  .boton-descubrir-archivo {
+    overflow: hidden;
+    font: 400 .85em/1.2 var(--mono);
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-transform: none;
+  }
+  .pagina-inicio .boton-descubrir[data-estado="listo"] .boton-descubrir-texto {
+    grid-template-columns: auto auto auto;
+  }
+  @keyframes cd-gira { to { rotate: 360deg; } }
+  .pagina-inicio .boton-descubrir:is(:hover, :focus-visible):not([data-estado="cargando"]) .boton-descubrir-texto {
+    color: var(--amarillo);
+    animation: descubrir-registro .4s steps(2) 1;
+  }
+  @keyframes descubrir-registro {
+    0% { text-shadow: -4px 1px 0 var(--magenta), 4px -1px 0 var(--cian); }
+    100% { text-shadow: 3px 0 0 var(--magenta), -3px 0 0 var(--cian); }
+  }
+
+  /* ---- 16.9: los colegas como video: controles de reproductor de lado a lado bajo la fila ---- */
+  .colegas-controles {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    margin: 4px 10px 0 4px;
+    padding: 7px 12px;
+    border: 2px solid #000;
+    background: linear-gradient(#262626, #0b0b0b);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 5px 5px 0 var(--rojo);
+  }
+  .colegas-controles[hidden] {
+    display: none;
+  }
+  .colegas-play {
+    width: 40px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background: linear-gradient(var(--rojo-brillo), var(--rojo-medio) 55%, var(--rojo-profundo));
+    color: #fff;
+    font: 700 14px/1 var(--mono);
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
+    box-shadow: inset 0 1px 0 var(--rojo-luz);
+    cursor: var(--cursor-mano);
+  }
+  .colegas-play:focus-visible {
+    outline: 2px dotted var(--acido);
+    outline-offset: 3px;
+  }
+  .colegas-tiempo {
+    min-width: 15ch;
+    color: var(--acido);
+    font: 12px/1 var(--letra-pixel);
+    letter-spacing: .08em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .colegas-controles .deslizador-colegas {
+    width: 100%;
+    height: 22px;
+    margin: 0;
+  }
+  .colegas-controles input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border: 0;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--rojo) var(--lleno), #5a5a5a var(--lleno));
+  }
+  .colegas-controles input[type="range"]::-moz-range-track {
+    height: 6px;
+    border: 0;
+    border-radius: 3px;
+    background: #5a5a5a;
+  }
+  .colegas-controles input[type="range"]::-moz-range-progress {
+    height: 6px;
+    background: var(--rojo);
+  }
+  .colegas-controles input[type="range"]::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    margin-top: -5px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--rojo);
+    box-shadow: 0 0 0 2px #000;
+  }
+  .colegas-controles input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--rojo);
+  }
+  @media (max-width: 520px) {
+    .colegas-tiempo {
+      min-width: 0;
+      font-size: 10px;
     }
   }
 }
