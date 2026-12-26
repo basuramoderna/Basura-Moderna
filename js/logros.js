@@ -1227,24 +1227,37 @@
     lienzo.innerHTML = '<filter id="tinte-rata" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>';
     document.body.append(lienzo);
     const matriz = lienzo.querySelector("feColorMatrix");
+    // 16.9: diez colores saturados o más por estilo; el primero es el del estilo y se pone apenas se elige
     const COLORES_RATA = {
-      basura: ["#b3b3b3", "#8b0000", "#ffffff", "#ff6f61", "#4a4a4a", "#c6ff1a", "#c4001a", "#7a7a7a", "#ff372f"],
-      aero: ["#7fd3ff", "#3cb043", "#00e5ff", "#8ee000", "#36b4ff", "#5fd35f", "#00c2c7", "#b8f0ff"],
-      mate: ["#ffffff", "#444444", "#cccccc", "#111111", "#999999", "#666666", "#eeeeee", "#222222"],
-      w2k: ["#3a6ea5", "#a0a0a0", "#5f8f7a", "#c0c0c0", "#6d8fb3", "#808080", "#7a9e87", "#5a6e8c"],
-      calico: ["#ffb6c1", "#a8d8ff", "#fdfd96", "#ff8fb8", "#b5ead7", "#c3b1e1", "#8ecae6", "#f7a8d8"],
-      acido: ["#39ff14", "#ffd600", "#00c853", "#fff176", "#7cfc00", "#ffeb3b", "#b2ff59", "#ccff00"]
+      basura: ["#ff372f", "#ff0080", "#c6ff1a", "#00e5ff", "#ffd400", "#ff6a00", "#b400ff", "#00ff6a", "#ff2bd6", "#2f6bff"],
+      aero: ["#2fb4ff", "#7dff1a", "#00e5ff", "#00c853", "#1a8cff", "#b6ff00", "#00ffd0", "#3d5afe", "#64ffda", "#ff2bd6"],
+      mate: ["#39ff14", "#00ff9c", "#ffb000", "#00e5ff", "#ff3d00", "#76ff03", "#18ffff", "#ffea00", "#00e676", "#ff1744"],
+      w2k: ["#0a5cff", "#00a2e8", "#ff0000", "#00b050", "#ffc000", "#7030a0", "#00ffff", "#ff00ff", "#0078d7", "#ffd700"],
+      calico: ["#ff4fa3", "#ff1493", "#00e5ff", "#b388ff", "#69f0ae", "#ffd740", "#ff80ab", "#40c4ff", "#ea80fc", "#ff6e40"],
+      acido: ["#b4f01a", "#39ff14", "#ffea00", "#ff36d8", "#00ffea", "#76ff03", "#ff9100", "#c6ff00", "#00e676", "#f50057"],
+      oro: ["#ffb300", "#ffd700", "#ff8f00", "#ffea00", "#ff6f00", "#e040fb", "#00e5ff", "#ff1744", "#ffc400", "#ff3d00"],
+      sinte: ["#b14cff", "#ff2bd6", "#2bfdff", "#ff6ec7", "#7b2bff", "#ff9e00", "#00f0ff", "#ff0055", "#d500f9", "#ffe600"],
+      abisal: ["#19d3c5", "#00e5ff", "#1de9b6", "#2979ff", "#ff7ad9", "#651fff", "#00b8d4", "#76ff03", "#ff4081", "#18ffff"],
+      carton: ["#ff8c1a", "#ff3d00", "#ffd000", "#e65100", "#2962ff", "#00c853", "#d50000", "#ffab00", "#6200ea", "#00b8d4"],
+      fotocopia: ["#f2ff2e", "#ff2e9a", "#00e5ff", "#39ff14", "#ff6a00", "#b400ff", "#ff1744", "#2979ff", "#00e676", "#ffd600"]
     };
     const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
-    let vuelta = 0;
-    rata.classList.add("rata-tocable");
-    rata.addEventListener("click", () => {
-      const lista = COLORES_RATA[document.documentElement.dataset.paleta] || COLORES_RATA.basura;
-      vuelta++;
-      const [r, g, b] = rgb(lista[vuelta % lista.length]);
+    const listaRata = () => COLORES_RATA[document.documentElement.dataset.paleta] || COLORES_RATA.basura;
+    const tenir = color => {
+      const [r, g, b] = rgb(color);
       // Salida = gris de entrada (canal G) + (R − G) × color: el rojo puro pasa a ser el color, los grises no cambian.
       matriz.setAttribute("values", `${r} ${1 - r} 0 0 0  ${g} ${1 - g} 0 0 0  ${b} ${1 - b} 0 0 0  0 0 0 1 0`);
       rata.parentElement.style.filter = "url(#tinte-rata)";  // en el contenedor: la imagen ya anima su propio filtro
+    };
+    let vuelta = 0;
+    tenir(listaRata()[0]);
+    new MutationObserver(() => { vuelta = 0; tenir(listaRata()[0]); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["data-paleta"] });
+    rata.classList.add("rata-tocable");
+    rata.addEventListener("click", () => {
+      const lista = listaRata();
+      vuelta++;
+      tenir(lista[vuelta % lista.length]);
       sonar([300 + (vuelta % 30) * 12, 500 + (vuelta % 30) * 12], "triangle", .05);
       estado.colores = (estado.colores || 0) + 1;
       guardar();

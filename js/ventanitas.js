@@ -290,9 +290,9 @@
   }
   // cuenta cuántas veces pasó algo en los últimos «ms» milisegundos
   const racha = ms => { const veces = []; return () => { const t = performance.now(); veces.push(t); while (t - veces[0] > ms) veces.shift(); return veces.length; }; };
-  const clics = racha(2500), clicsNada = racha(4000), giros = racha(4000), teclas = racha(4000);
+  const clics = racha(4000), clicsNada = racha(4000), giros = racha(4000), teclas = racha(4000);
   addEventListener("pointerdown", e => {
-    if (clics() >= 10) reaccionar("clics");
+    if (clics() >= 30) reaccionar("clics");  // 16.9: 30 clics muy seguidos (antes salía con 10)
     if (e.target.matches?.(LIBRE) && clicsNada() >= 5) reaccionar("nada");
   }, { passive: true });
   let haciaAbajo = null, antesY = scrollY;

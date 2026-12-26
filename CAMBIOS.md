@@ -2,6 +2,18 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.9
+
+- **Fondo de Frutiger:** capas corregidas por Noctan.
+- **Sensor de clics:** sale después de 30 clics muy seguidos (en 4 s), no con 10.
+- **Rata del banner:** toma el color del estilo apenas se elige, y cada estilo tiene diez colores saturados para cambiarla con clics (antes solo seis estilos tenían los suyos, algunos apagados).
+- **Inicio:**
+  - La barra negra ya no se va: negra, roja y blanca quedan apiladas arriba, como barras de herramientas viejas, y el buscador sigue en la negra.
+  - Fuera los separadores entre secciones: los rótulos .DAT marcan el cambio.
+  - Las tiras del contacto se trizan arriba, cae la tira entera con el borde roto y queda el hueco (lo de atrás del afiche) hasta que vuelve a crecer.
+  - El manifiesto abre sus ventanas a intervalos al azar; la barra de carga va a tirones por su cuenta («Copiando ruido.sys… 37 %»), se atasca en 97 % y llega a 100 % con la última ventana. El botón dice solo «DESCUBRIRLO» (las manos ya señalan), con relieve del color del estilo, botones de ventana falsos, un CD que gira y desfase de color.
+  - Nuestros colegas corre sola como un video, en loop: al final se rebobina («◄◄ REBOBINANDO») y parte de nuevo. Debajo, controles de reproductor del ancho de la fila: play/pausa, barra (arrastrarla pausa y deja navegar libre) y contador. Con el mouse encima espera; sin movimiento parte en pausa.
+
 ### Versión 16.8
 
 - **Fondo de Frutiger en capas (parallax):** cielo quieto y tres capas de Noctan (burbujas verdes, ondas con paloma y globo, burbujas celestes) al 10, 30 y 60 %. Reemplazan al mosaico de burbujas y al horizonte dibujado.

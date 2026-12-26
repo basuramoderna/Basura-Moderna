@@ -42,20 +42,8 @@ document.querySelector(".saltar")?.setAttribute("href", "#cartelera");
   const ubicar = () => (CELULAR.matches ? (principal.querySelector("noscript") || principal.firstChild).after(cartelera) : techo.append(cartelera));
   ubicar();
   CELULAR.addEventListener("change", ubicar);
-  // 16.4: la barra negra se va justo cuando la blanca (bajo el banner) toca a la roja (16.5: de una pasada
-  // rápida, con transición en css/paginas/inicio.css, y no al ritmo de la rueda del mouse)
-  const lugar = document.querySelector(".lugar-anclas"), sistema = document.querySelector(".cabecera-identidad");
-  const menu = document.querySelector(".franja-localidades"), raiz = document.documentElement;
-  let pendiente = false;
-  const deslizar = () => {
-    pendiente = false;
-    if (CELULAR.matches || !lugar || !sistema || !menu) { raiz.style.removeProperty("--desliz"); return; }
-    const negra = sistema.offsetHeight, encima = lugar.getBoundingClientRect().top - negra - menu.offsetHeight;
-    raiz.style.setProperty("--desliz", (encima < 0 ? -negra : 0) + "px");
-  };
-  addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(deslizar); } }, { passive: true });
-  addEventListener("resize", deslizar);
-  deslizar();
+  // 16.9: la barra negra ya no se va: negra, roja y blanca quedan apiladas arriba, como barras de herramientas viejas
+  const sistema = document.querySelector(".cabecera-identidad"), menu = document.querySelector(".franja-localidades");
   // 16.5: «Inicio» en el menú (./#inicio) lleva al banner con la barra roja encima; la cartelera queda arriba
   const portada = document.querySelector(".portada");
   irAlInicio = suave => {
@@ -258,7 +246,9 @@ window.datosListos.then(datos => {
 // 16.2: más juntas y encimadas, como un escritorio lleno
 const LUGARES_TEXTOS = [[5, 23], [12, 140], [36, 0], [21, 229], [60, 10], [73, 134], [48, 247]];
 const LUGARES_FOTOS = [[26, 12], [84, 27], [3, 216], [64, 225]];
-const PASO_MANIFIESTO = 1300;
+// 16.9: las ventanas salen a intervalos al azar (0,65–2,15 s) y la barra de carga va a tirones por su cuenta:
+// se queda pegada, salta, se atasca en 97 % y recién llega a 100 % con la última ventana. Es un decorado.
+const ARCHIVOS_FALSOS = ["manifiesto.dll", "collage32.ocx", "ruido.sys", "rata.drv", "autogestion.inf", "tocatas.cab", "basura.bin", "v_region.dat", "fotocopia.vxd", "punk.ini"];
 async function montarManifiesto() {
   const escritorio = document.getElementById("escritorio-manifiesto");
   if (!escritorio) return;
@@ -320,16 +310,26 @@ async function montarManifiesto() {
     escritorio.classList.toggle("en-fila", enFila);
     corriendo = true;
     boton.setAttribute("aria-disabled", "true");
-    poner("Cargando… 0/" + piezas.length, "cargando", 0);
     aviso.textContent = "Abriendo el manifiesto en " + piezas.length + " ventanas.";
+    let falso = 0, listo = false;
+    const tiron = () => {
+      if (listo) return;
+      const r = Math.random();
+      falso = Math.min(.97, falso + (r < .25 ? 0 : r < .85 ? Math.random() * .05 : .08 + Math.random() * .12));
+      poner([nodo("span", "boton-descubrir-archivo", "Copiando " + ARCHIVOS_FALSOS[Math.floor(Math.random() * ARCHIVOS_FALSOS.length)]), Math.floor(falso * 100) + " %"], "cargando", falso);
+      setTimeout(tiron, 120 + Math.random() * 520);
+    };
+    tiron();
+    let t = 0;
     piezas.forEach((pieza, n) => setTimeout(() => {
       abrirPieza(pieza, enFila);
-      if (n < piezas.length - 1) { poner("Cargando… " + (n + 1) + "/" + piezas.length, "cargando", (n + 1) / piezas.length); return; }
+      if (n < piezas.length - 1) return;
+      listo = true;
       corriendo = false;
       boton.removeAttribute("aria-disabled");
-      poner([nodo("span", "boton-descubrir-fin", "Carga completa"), "Presiona aquí para reiniciar"], "listo", 1);
+      poner([nodo("span", "boton-descubrir-fin", "Carga completa"), "Reiniciar"], "listo", 1);
       aviso.textContent = "Carga completa.";
-    }, (n + 1) * PASO_MANIFIESTO));
+    }, t += 650 + Math.random() * 1500));
   });
 }
 montarManifiesto();
@@ -347,12 +347,12 @@ document.querySelectorAll(".tiras-contacto .tira").forEach(tira => tira.addEvent
   Object.assign(pedazo.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
   document.body.append(pedazo);
   li.classList.add("arrancada");
-  setTimeout(() => pedazo.remove(), 1100);
-  setTimeout(() => li.classList.replace("arrancada", "creciendo"), 1400);
-  setTimeout(() => li.classList.remove("creciendo"), 2100);
+  setTimeout(() => pedazo.remove(), 1300);
+  setTimeout(() => li.classList.replace("arrancada", "creciendo"), 2200);  // 16.9: el hueco se alcanza a ver
+  setTimeout(() => li.classList.remove("creciendo"), 2900);
 }));
 
-// 15.3: Colegas: sellos, colectivos y productoras amigas (16.4: en una fila con deslizador) (data/colegas.json, pestaña
+// 15.3: Colegas: sellos, colectivos y productoras amigas (16.9: una fila que corre como video) (data/colegas.json, pestaña
 // «Colegas» de la planilla). Al tocar uno se abre su mini-ficha, del tamaño de una sala de chat: el logo en
 // grande, el nombre, la región y sus redes.
 async function montarColegas() {
@@ -369,22 +369,60 @@ async function montarColegas() {
     b.append(logo);
     return b;
   });
-  // 16.4: una fila quieta con un deslizador abajo; sus topes son el primer y el último colega
+  // 16.9: la fila corre sola como un video, en loop: al llegar al final se rebobina y parte de nuevo.
+  // Abajo, controles de reproductor del ancho de la fila: play/pausa, la barra (arrastrarla pausa y deja
+  // navegar libre) y un contador. Con el mouse encima espera; sin movimiento parte en pausa.
   const fila = nodo("div", "fila-colegas");
   fila.append(...botones);
   fila.addEventListener("click", e => { const b = e.target.closest(".colega"); if (b) abrirColega(colegas[b.dataset.colega], colegas.length); });
   const deslizador = Object.assign(nodo("input", "deslizador-colegas"), { type: "range", min: 0, max: 1000, value: 0 });
   deslizador.setAttribute("aria-label", "Mover la fila de colegas");
+  const play = Object.assign(nodo("button", "colegas-play"), { type: "button" });
+  const contador = nodo("span", "colegas-tiempo");
+  contador.setAttribute("aria-hidden", "true");
+  const controles = nodo("div", "colegas-controles");
+  controles.append(play, deslizador, contador);
   const sobra = () => fila.scrollWidth - fila.clientWidth;
   const llenar = () => deslizador.style.setProperty("--lleno", deslizador.value / 10 + "%");  // el riel se pinta hasta la perilla
-  deslizador.addEventListener("input", () => { fila.scrollLeft = deslizador.value / 1000 * sobra(); llenar(); });
-  fila.addEventListener("scroll", () => { deslizador.value = sobra() > 0 ? Math.round(fila.scrollLeft / sobra() * 1000) : 0; llenar(); }, { passive: true });
-  const medir = () => { deslizador.hidden = sobra() <= 1; };
+  let andando = !movimientoReducido.matches, encima = false, visible = false, fase = "avanza", espera = 0, pos = 0, antes = 0, pedido = 0;
+  const pintarPlay = () => {
+    play.textContent = andando ? "❚❚" : "▶";
+    play.setAttribute("aria-label", andando ? "Pausar la fila de colegas" : "Reproducir la fila de colegas");
+  };
+  const pintarContador = () => {
+    const n = colegas.length, i = sobra() > 0 ? Math.round(fila.scrollLeft / sobra() * (n - 1)) + 1 : 1;
+    contador.textContent = fase === "rebobina" && andando ? "◄◄ REBOBINANDO" : `${andando ? "▶" : "❚❚"} ${String(i).padStart(2, "0")}/${String(n).padStart(2, "0")}`;
+  };
+  const cuadro = t => {
+    pedido = 0;
+    const dt = Math.min(64, t - (antes || t)) / 1000;
+    antes = t;
+    if (andando && !encima && sobra() > 1) {
+      if (espera > 0) espera -= dt;
+      else if (fase === "avanza" && (pos += 42 * dt) >= sobra()) { pos = sobra(); fase = "rebobina"; espera = 1.2; }
+      else if (fase === "rebobina" && (pos -= Math.max(600, sobra() * 1.6) * dt) <= 0) { pos = 0; fase = "avanza"; espera = .8; }
+      fila.scrollLeft = pos;
+    }
+    pintarContador();
+    if (visible && andando) pedido = requestAnimationFrame(cuadro);
+  };
+  const seguir = () => { if (!pedido && visible && andando) { antes = 0; pedido = requestAnimationFrame(cuadro); } };
+  const pausar = () => { andando = false; pintarPlay(); pintarContador(); };
+  play.addEventListener("click", () => { andando = !andando; pos = fila.scrollLeft; fase = "avanza"; espera = 0; pintarPlay(); pintarContador(); seguir(); });
+  deslizador.addEventListener("input", () => { pausar(); fila.scrollLeft = deslizador.value / 1000 * sobra(); llenar(); });
+  for (const ev of ["wheel", "pointerdown", "touchstart", "keydown", "focusin"]) fila.addEventListener(ev, pausar, { passive: true });
+  fila.addEventListener("mouseenter", () => { encima = true; });
+  fila.addEventListener("mouseleave", () => { encima = false; pos = fila.scrollLeft; });
+  fila.addEventListener("scroll", () => { deslizador.value = sobra() > 0 ? Math.round(fila.scrollLeft / sobra() * 1000) : 0; llenar(); if (!andando) pintarContador(); }, { passive: true });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; seguir(); }).observe(fila);
+  const medir = () => { controles.hidden = sobra() <= 1; };
   new ResizeObserver(medir).observe(fila);
   const contenedor = nodo("div", "colegas-fila");
-  contenedor.append(fila, deslizador);
+  contenedor.append(fila, controles);
   caja.replaceWith(contenedor);
   medir();
+  pintarPlay();
+  pintarContador();
 }
 function abrirColega(c, total) {
   const cuerpo = nodo("div", "ficha-colega");
