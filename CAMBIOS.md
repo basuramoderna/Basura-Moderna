@@ -2,6 +2,10 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.6
+
+- **Fondo de Noctan:** capas 1, 2 y 3 revisadas por Noctan (la 1 ahora es una sombra negra a media opacidad).
+
 ### Versión 16.5
 
 - **Fondo de Noctan en capas (parallax):** cuatro capas dibujadas por Noctan. La 0 queda quieta pegada abajo; la 1, la 2 y la 3 se repiten hacia abajo y suben al bajar la página al 10, 30 y 60 % (`js/webcore.js`, `--fondo-capa1..3` en `temas.css`). Reemplazan a los ojos, al ruido y a los cuadritos de los lados en ese estilo. Con movimiento apagado se quedan quietas. Los otros estilos pueden sumar las suyas con las mismas variables.
