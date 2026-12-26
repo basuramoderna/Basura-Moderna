@@ -206,6 +206,7 @@
     "disco:https://open.spotify.com/album/5pqjh9aj1I9XxDYAXO092Z?si=YZZLKXXzTeWwurpgBRTShQ": "assets/espejo/fc143cca5dedcbee.webp",
     "disco:https://open.spotify.com/album/5vtK7HUNY0ZaxhVsm1y4Sb?si=QM3Q7Zc0ShuEJSvnmKfiXg": "assets/espejo/885e057618884170.webp",
     "disco:https://open.spotify.com/album/5wItKQGauHlZvO046PUR9X?si=EN9FToZNSByGq6MOWxArOQ": "assets/espejo/e38e947dd0a2d536.webp",
+    "disco:https://open.spotify.com/album/5xkrqJXrQ5ARgWv57uFhZa?si=mRswUvdLSVmf3T-wVlixJg": "assets/espejo/c81e6d6e8694a291.webp",
     "disco:https://open.spotify.com/album/5yAoAs1yYVFFKokWh21Tis?si=NwNp36gkSxq30gTPxMtmog": "assets/espejo/166a18cd1bcf4997.webp",
     "disco:https://open.spotify.com/album/5yc11mniYEfHbzwlfSpBos?si=WLL5tbBhTg6m_M5RVXecMA": "assets/espejo/84a572caf5838ae0.webp",
     "disco:https://open.spotify.com/album/5zPn4HOsUL18FBno5oExYN?si=lVoA383NRieTkydBBSh4ww": "assets/espejo/fb0b5d44f4d2837c.webp",
@@ -1255,6 +1256,10 @@
     },
     "disco:https://open.spotify.com/album/5wItKQGauHlZvO046PUR9X?si=EN9FToZNSByGq6MOWxArOQ": {
       "fondo": "#e0952b",
+      "texto": "#050505"
+    },
+    "disco:https://open.spotify.com/album/5xkrqJXrQ5ARgWv57uFhZa?si=mRswUvdLSVmf3T-wVlixJg": {
+      "fondo": "#e0bb70",
       "texto": "#050505"
     },
     "disco:https://open.spotify.com/album/5yAoAs1yYVFFKokWh21Tis?si=NwNp36gkSxq30gTPxMtmog": {
