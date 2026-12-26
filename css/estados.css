@@ -75,6 +75,7 @@
       display: none;
     }
     html::after,
+    .fondo-capa,
     body::before,
     body::after {
       display: none;

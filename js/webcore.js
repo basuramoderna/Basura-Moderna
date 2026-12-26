@@ -291,6 +291,27 @@
   let esperaFondo = 0;
   addEventListener("resize", () => { clearTimeout(esperaFondo); esperaFondo = setTimeout(pintarFondo, 300); });
 
+  // Fondo en capas (16.5): tres capas que se repiten hacia abajo y suben a distinta velocidad al bajar la página.
+  // Las imágenes las pone cada estilo en CSS (--fondo-capa1..3, ver temas.css); sin imagen, la capa no se ve.
+  // Con movimiento apagado se quedan quietas.
+  const ALTO_CAPA = 1440, VELOCIDAD = [.1, .3, .6];
+  let antes = fondo;
+  const capas = VELOCIDAD.map((_, i) => {
+    const c = document.createElement("div");
+    c.className = `fondo-capa fondo-capa${i + 1}`;
+    c.setAttribute("aria-hidden", "true");
+    antes.after(c);  // en orden: la más cercana queda encima
+    return antes = c;
+  });
+  let pidioCapas = 0;
+  const moverCapas = () => {
+    pidioCapas = 0;
+    capas.forEach((c, i) => { c.style.transform = quieto() ? "" : `translate3d(0, ${-(scrollY * VELOCIDAD[i] % ALTO_CAPA)}px, 0)`; });
+  };
+  addEventListener("scroll", () => { pidioCapas ||= requestAnimationFrame(moverCapas); }, { passive: true });
+  movimientoReducido.addEventListener("change", moverCapas);
+  moverCapas();  // por si la página abre ya bajada (recarga a media página)
+
   // ---- 3. Corte duro entre páginas ----
   // Tiempo fijo y corto: la página se funde a macrobloques en 120 ms, a los 150 ms se cambia de página, y
   // la nueva parte con esos mismos bloques (la cabeza de cada página los pone antes del primer cuadro) y

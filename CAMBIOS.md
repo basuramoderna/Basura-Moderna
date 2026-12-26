@@ -2,6 +2,15 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.5
+
+- **Fondo de Noctan en capas (parallax):** cuatro capas dibujadas por Noctan. La 0 queda quieta pegada abajo; la 1, la 2 y la 3 se repiten hacia abajo y suben al bajar la página al 10, 30 y 60 % (`js/webcore.js`, `--fondo-capa1..3` en `temas.css`). Reemplazan a los ojos, al ruido y a los cuadritos de los lados en ese estilo. Con movimiento apagado se quedan quietas. Los otros estilos pueden sumar las suyas con las mismas variables.
+- **Cartelera:** el barajeo es suave, y la carta de adelante sube, pasa por encima del mazo y baja a su lugar (y al revés con ▲).
+- **Barra negra del inicio:** se va de una pasada rápida (transición de `--desliz`) en vez de cortarse con la rueda del mouse.
+- **«Inicio» en el menú** lleva a `./#inicio`: el banner con la barra roja encima, con la cartelera arriba. ROGUELIKE lo sigue contando como camino del menú.
+- **Ventanas de logros** más anchas (900 px), con medallas más grandes; la pista de cada medalla sale flotando sobre todo y ya no la corta su ventana.
+- **Fotos de perfil:** 8 nuevas (28 en total), en filas de 7. La pista de SKINWALKER dice veintiocho (también en la planilla).
+
 ### Versión 16.4
 
 - **Cartelera:** las tocatas que vienen se ven a todo color también detrás en el mazo; solo las que ya pasaron quedan en blanco y negro con el tono del estilo. Las flechas toman la forma y el estilo de cada estilo de BM//OS (pastillas de vidrio en Frutiger, relieve gris en Ventanas, neón en Ola Sinte…).

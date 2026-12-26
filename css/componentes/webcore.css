@@ -59,6 +59,20 @@
     image-rendering: pixelated;
     pointer-events: none;
   }
+  /* Fondo en capas (16.5, js/webcore.js): cada estilo que tenga capas las prende en temas.css */
+  .fondo-capa {
+    display: none;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: calc(100vh + 1440px);
+    background: center top / auto 1440px repeat-y;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .fondo-capa1 { background-image: var(--fondo-capa1, none); }
+  .fondo-capa2 { background-image: var(--fondo-capa2, none); }
+  .fondo-capa3 { background-image: var(--fondo-capa3, none); }
   .fondo-webcore:is([data-paleta="aero"], [data-paleta="w2k"]) {
     background: linear-gradient(180deg, rgba(120, 200, 255, .10), transparent 45%, rgba(160, 230, 255, .06) 78%, transparent);
   }

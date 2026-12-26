@@ -2,6 +2,12 @@
    Inicio (16.0: con su propia interfaz): la cartelera en mazo bajo la barra negra, el manifiesto en ventanas,
    el afiche de contacto con tiritas que se arrancan (12.2) y la memory card de los logros.
    ========================================================================== */
+/* 16.5: registrada para poder animarla (va fuera de la capa) */
+@property --desliz {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
 @layer sitio {
   /* ---- 16.0: techo del inicio (computador y tablet) ----
      La barra negra queda pegada arriba mientras se ve la cartelera, que llena la pantalla entre ella y la
@@ -12,6 +18,12 @@
      a la barra blanca (js/y2k.js). */
   .techo-inicio {
     display: contents;
+  }
+  /* 16.5: --desliz se anima (sale de una pasada en vez de cortarse); sin movimiento, cambia de golpe */
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    html:not(.quieto) {
+      transition: --desliz .22s ease-out;
+    }
   }
   .lugar-anclas {
     height: 0;
@@ -103,7 +115,7 @@
     .mazo-cartas > .ticket {
       grid-area: 1 / 1;
       margin: 0;
-      transition: transform .3s steps(5);
+      transition: transform .45s cubic-bezier(.2, .8, .2, 1);
     }
     .mazo-cartas > [data-pos="0"] { z-index: 5; }
     /* 16.2: un solo color, el del estilo, más oscuro mientras más atrás */
