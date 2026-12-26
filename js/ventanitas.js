@@ -263,7 +263,7 @@
 
   // ---- 1b. Reacciones (14.2): ventanitas que contestan a lo que hace la persona, como si la página la
   // estuviera mirando (no mira nada: todo pasa en este navegador y no se guarda). Cada una sale a lo más una
-  // vez por página (15.1: fuera las de irse, volver y llegar al final, que molestaban), con 25 s o más entre una y otra y 4 como máximo; nunca mientras se escribe, se juega o hay
+  // vez por página (15.1: fuera las de irse, volver y llegar al final, que molestaban; 15.3: fuera «¿Sigues ahí?»), con 25 s o más entre una y otra y 4 como máximo; nunca mientras se escribe, se juega o hay
   // otra ventana abierta, y nunca encima de algo que se pueda tocar (sin hueco, no sale). No dan logros.
   // Título, texto y botones se pueden cambiar en la planilla (claves «reaccion.<nombre>.titulo/texto/botonN»).
   const recorte = t => (t.length > 34 ? t.slice(0, 33) + "…" : t);
@@ -276,7 +276,6 @@
     duda: rotulo => ({ titulo: "Indecisión detectada", icono: "pregunta", texto: "Llevas rato encima de «" + recorte(rotulo) + "». Si lo aprietas no pasa nada malo. Casi nunca.", acciones: [["Me decido"]] }),
     derecho: () => ({ titulo: "Clic derecho", icono: "buscar", texto: "¿Vas a inspeccionar el código? Pasa nomás: aquí todo está a la vista (casi todo).", acciones: [["Seguir mirando"]] }),
     teclas: () => ({ titulo: "Teclado", icono: "alerta", texto: "Estás tecleando a la nada. La nada no responde. Lo intentamos.", acciones: [["Seguir tecleando"], ["Parar"]] }),
-    quieto: () => ({ titulo: "¿Sigues ahí?", icono: "dientes", texto: "Hace rato que no te mueves. La página te está mirando.", acciones: [["Sigo aquí"]] }),
     imagen: () => ({ titulo: "Arrastre", icono: "carpeta", texto: "¿Te llevas la imagen? Llévatela, pero di de dónde la sacaste.", acciones: [["Lo diré"]] }),
     captura: () => ({ titulo: "Captura de pantalla", icono: "sonrisa", sonido: "blip", texto: "¿Captura de pantalla? Ojalá hayas salido bonitx.", acciones: [["Salí bonitx"]] })
   };
@@ -321,14 +320,14 @@
     clearTimeout(esperaTamano);
     esperaTamano = setTimeout(() => { if (conMouse.matches && Math.abs(innerWidth - anchoAntes) > 120) reaccionar("tamano"); anchoAntes = innerWidth; }, 900);
   });
+  // 15.3: solo después de 5 minutos con el mouse quieto encima de un botón o enlace
   let esperaDuda = 0;
-  document.addEventListener("pointerover", e => {
-    const b = e.target.closest?.("a, button");
+  document.addEventListener("pointermove", e => {
     clearTimeout(esperaDuda);
-    if (!b || !conMouse.matches) return;
-    const rotulo = (b.getAttribute("aria-label") || b.textContent || "").trim();
-    if (rotulo) esperaDuda = setTimeout(() => { if (b.matches(":hover")) reaccionar("duda", rotulo); }, 5000);
-  });
+    const b = conMouse.matches && e.target.closest?.("a, button");
+    const rotulo = b && (b.getAttribute("aria-label") || b.textContent || "").trim();
+    if (rotulo) esperaDuda = setTimeout(() => { if (b.matches(":hover")) reaccionar("duda", rotulo); }, 300000);
+  }, { passive: true });
   document.addEventListener("pointerdown", () => clearTimeout(esperaDuda), { passive: true });
   document.addEventListener("contextmenu", e => { if (!e.target.closest("input, textarea")) setTimeout(() => reaccionar("derecho"), 800); });
   addEventListener("keydown", e => {
@@ -338,9 +337,6 @@
   });
   addEventListener("keyup", e => { if (e.key === "PrintScreen") setTimeout(() => reaccionar("captura"), 1200); });
   document.addEventListener("dragstart", e => { if (e.target.matches?.("img")) setTimeout(() => reaccionar("imagen"), 600); });
-  let ultimoMovimiento = performance.now();
-  for (const tipo of ["pointermove", "keydown", "scroll", "touchstart"]) addEventListener(tipo, () => { ultimoMovimiento = performance.now(); }, { passive: true });
-  setInterval(() => { if (!document.hidden && performance.now() - ultimoMovimiento > 90000) reaccionar("quieto"); }, 5000);
 
   // 13.9: la primera vez que alguien entra, un aviso al lado de BM//OS para que sepa que ahí cambia el estilo.
   // Se guarda en este navegador que ya lo vio (bm-aviso-estilos, ver /privacidad), para no repetirlo.

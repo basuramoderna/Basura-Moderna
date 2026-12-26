@@ -2,6 +2,18 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 15.3
+
+- **Banners parejos:** todos los títulos llenan la misma caja que LAUCHA (se estiran si hace falta, también el chorreo) y todos los dibujos de la derecha llenan el mismo cuadrado que la rata del inicio, incluidos Artistas y Ticketera. En la Ticketera se fue «Entradas para las tocatas… EN CONSTRUCCIÓN».
+- **Ticketera:** «A la venta» muestra siempre 4 tocatas. Si hay menos a la venta, se completa con las últimas que ya pasaron, en blanco y negro, con una cinta «REALIZADA» y un enlace a su ficha.
+- **Colegas:** nueva sección del inicio, entre Contáctanos y Logros: un carrusel infinito con los logos de Wareba Records, 130DB, A Pulso Records, Genérico Producciones, Sello Lardiza, Sello Leviatán, Sello Invisible y Unísono Records. Al tocar uno se abre su mini-ficha (logo en grande, nombre, región y redes). Se edita en la nueva pestaña «Colegas» de la planilla (`herramientas/importar_colegas.py`, que además les quita los rastreadores a los enlaces).
+- **Salas de chat:** ahora tienen el marco de las ventanas del sitio (cambia con el estilo de BM//OS) y adentro el gris de Windows 98, como propiedades_de_pantalla.exe.
+- **Juegos en su ventana:** NOISAAC y BASURAWARE se abren en una ventana aparte, como 66.6 EN VIVO.
+- **Ventanitas:** «Indecisión detectada» sale solo después de 5 minutos con el mouse quieto encima de algo. «¿Sigues ahí?» se fue.
+- **Ratitas:** explotan al apretarlas, en el mismo instante y en el mismo lugar (la explosión ya está cargada).
+- **Radar del mapa:** la línea ahora va adelante y la estela atrás.
+- **Plantillas para dibujar NOISAAC:** `herramientas/plantillas_noisaac.py` arma una plantilla de Photoshop por personaje (Noise y los 15 jefes), con capas de referencia, cuadrícula, guías e instrucciones, y después pasa lo dibujado al juego. Están en la carpeta «The Bolsing of Noisac» del Drive.
+
 ### Versión 15.2
 
 NOISAAC hecho de nuevo, entero. Se estudió cómo está armado The Binding of Isaac (cómo se generan sus pisos, sus salas especiales, sus fórmulas de disparo y daño, la API de mods y lo que ha dicho Edmund McMillen sobre su diseño) para usarlo de punto de partida, sin copiar nada: el código, los dibujos, la música y los textos son propios. El repositorio «tboi-recomp» resultó ser solo un adaptador para Android que lee el juego comprado: no trae nada que estudiar ni usar.

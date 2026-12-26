@@ -513,7 +513,7 @@ function iniciarBotonMovimiento() {
 
 // Los dos botones nuevos de la fila del pie (13.7), donde antes iban sonido y movimiento:
 // «RANDOM» (14.2; antes «AL AZAR») abre la tragamonedas, que lleva a cualquier página pública, y
-// «BASURAWARE» (antes «NANOJUEGO») abre en otra pestaña los microjuegos de 4 segundos (basuraware.html).
+// «BASURAWARE» (antes «NANOJUEGO») abre en una ventana aparte los microjuegos de 4 segundos (basuraware.html).
 // 14.2: «RANDOM», cada letra de otro color (los mismos seis de la tragamonedas), sobre negro
 const SVG_RANDOM = '<rect x="3" y="3" width="82" height="25" fill="#0f0f20"/>' + [..."RANDOM"].map((letra, i) =>
   `<text x="${12 + i * 13}" y="22" text-anchor="middle" font-family="monospace" font-weight="900" font-size="15" fill="${["#ff3b30", "#ffb020", "#ffe14a", "#3dff6e", "#2ff3ff", "#ff5ec4"][i]}" stroke="#000" stroke-width=".8" paint-order="stroke">${letra}</text>`).join("");
@@ -539,13 +539,13 @@ function iniciarBotonesPie() {
     const destinos = Object.values(grupos).map(g => g[Math.floor(Math.random() * g.length)]);  // casillas de los rodillos
     cargarScript("js/tragamonedas.js").then(() => window.tragamonedas({ destinos, destino }), () => zappingA(destino.url, "CH ?"));
   });
-  // 14.2: BASURAWARE (antes «NANOJUEGO») tiene su propia página y se abre en otra pestaña, como NOISAAC
+  // 14.2: BASURAWARE (antes «NANOJUEGO») tiene su propia página y se abre en una ventana aparte, como NOISAAC (15.3)
   const nano = nodo("button", "boton-88 boton-icono boton-nano");
   nano.type = "button";
   nano.innerHTML = boton88("#000", SVG_BASURAWARE);
   nano.title = "BASURAWARE: microjuegos de 4 segundos";
-  nano.setAttribute("aria-label", "Jugar BASURAWARE en una pestaña nueva");
-  nano.addEventListener("click", () => { if (!open("basuraware", "_blank")) location.href = "basuraware"; });
+  nano.setAttribute("aria-label", "Jugar BASURAWARE en una ventana aparte");
+  nano.addEventListener("click", () => abrirJuego("basuraware"));
   fila.prepend(azar, nano);
 }
 // 14.2: RANDOM puede llevar a cualquier página pública: las del menú y el pie, cada ficha, las entradas a la
@@ -1184,7 +1184,72 @@ function botonCalendario(evento, clase = "boton boton-secundario boton-calendari
   return boton;
 }
 
+// 15.3: los juegos se abren en su propia ventana, como 66.6 EN VIVO (si el navegador la bloquea, en esta misma)
+const VENTANAS_JUEGO = { noisaac: [1140, 820], basuraware: [760, 700] };
+function abrirJuego(pagina) {
+  const [ancho, alto] = VENTANAS_JUEGO[pagina];
+  if (!open(pagina, "juego-" + pagina, `popup,width=${ancho},height=${alto}`)) location.href = pagina;
+}
+
 // ---- 7. Letras recortadas, carrusel y estrellas ----
+// Carrusel que pasa solo y en loop: el grupo original se copia hasta cubrir el ancho.
+// 15.3: vive aquí (antes en artistas.js) porque también lo usa «Colegas» del inicio. Con un solo elemento no se mueve. Se detiene al pasar el mouse o al tocarlo.
+function carruselInfinito(elementos, clase = "") {
+  const carrusel = nodo("div", "carrusel-artista " + clase);
+  const pista = nodo("div", "carrusel-artista-pista");
+  const grupo = nodo("ul", "carrusel-artista-grupo");
+  elementos.forEach(el => { const li = nodo("li"); li.append(el); grupo.append(li); });
+  pista.append(grupo);
+  carrusel.append(pista);
+  const llenar = () => {
+    pista.querySelectorAll(".copia").forEach(c => c.remove());
+    carrusel.classList.remove("en-loop");
+    if (movimientoReducido.matches || elementos.length < 2) return;
+    const ancho = grupo.getBoundingClientRect().width;
+    if (!ancho) return;
+    const copias = Math.ceil(carrusel.clientWidth / ancho) + 1;
+    for (let i = 0; i < copias; i++) {
+      const copia = grupo.cloneNode(true);
+      copia.classList.add("copia");
+      copia.setAttribute("aria-hidden", "true");
+      copia.querySelectorAll("a, button").forEach(x => { x.tabIndex = -1; });
+      pista.append(copia);
+    }
+    pista.style.setProperty("--desplazar", (-ancho) + "px");
+    pista.style.setProperty("--duracion", Math.max(8, ancho / 40).toFixed(1) + "s");
+    carrusel.classList.add("en-loop");
+  };
+  carrusel.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") carrusel.classList.toggle("en-pausa"); });
+  let espera;
+  addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(llenar, 200); });
+  movimientoReducido.addEventListener("change", llenar);
+  requestAnimationFrame(() => requestAnimationFrame(llenar));
+  return carrusel;
+}
+
+// 13.9: ventanita flotante de solo lectura (la sala de chat; 15.3: también la ficha de un colega). Desde la
+// 15.3 lleva el marco de las ventanas del sitio (cambia con el estilo de BM//OS) y adentro el gris de Windows 98.
+// Se arrastra por la barra y se cierra con ✕ o Esc. Hay una sola a la vez.
+function ventanaFlotante(etiqueta, titulo, ...contenido) {
+  document.querySelector(".sala")?.remove();
+  const sala = nodo("section", "ventana sala");
+  sala.setAttribute("role", "dialog");
+  sala.setAttribute("aria-label", etiqueta);
+  const barra = nodo("div", "ventana-barra sala-barra");
+  const cerrar = Object.assign(nodo("button", "tema-cerrar", "✕"), { type: "button" });
+  cerrar.setAttribute("aria-label", "Cerrar");
+  barra.append(nodo("span", "", titulo), cerrar);
+  sala.append(barra, ...contenido);
+  document.body.append(sala);
+  arrastrable(sala, barra);
+  const quitar = () => { sala.remove(); removeEventListener("keydown", tecla, true); };
+  const tecla = e => { if (e.key === "Escape" && sala.isConnected) { e.preventDefault(); quitar(); } };
+  cerrar.addEventListener("click", quitar);
+  addEventListener("keydown", tecla, true);
+  barra.focus();
+  return sala;
+}
+
 // Letras recortadas tipo carta de rescate. Quien usa lector de pantalla oye la palabra completa.
 function recortar(elemento) {
   const texto = elemento.textContent.trim();

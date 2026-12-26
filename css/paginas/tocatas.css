@@ -735,7 +735,7 @@
     content: "";
     position: absolute;
     inset: -40%;
-    background: conic-gradient(from 0deg, rgba(198, 255, 26, .35), transparent 22%);
+    background: conic-gradient(from 0deg, transparent 78%, rgba(198, 255, 26, .35));  /* gira a la derecha: la línea va delante y la estela queda atrás */
     animation: radar-barre 4s linear infinite;
     pointer-events: none;
   }

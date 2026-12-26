@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 15.2
+// CAPA PS2 — versión 15.3
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -200,7 +200,7 @@
     tocatas: { textos: ["REVISA NUESTRA TRAYECTORIA", "COLABORACIÓN, GESTIÓN Y ORGANIZACIÓN DE TOCATAS"], caja: "left:4%;bottom:97%", linea: [10, 3, 40, 50] },
     editorial: { textos: ["EDITORIAL INDEPENDIENTE", "DISTRIBUCIÓN PRESENCIAL"], caja: "right:76%;bottom:94%", linea: [24, 6, 56, 40] },
     radio: { textos: ["ESTACIÓN [[AUTORIZADA]] 66.6", "ORIGEN: [[DESCONOCIDO]]"], caja: "left:58%;bottom:96%", linea: [64, 4, 46, 42] },
-    artistas: { textos: ["DIRECTORIO DEL CIRCUITO", "MÚSICA Y GRÁFICA DE LA REGIÓN"], caja: "right:91%;top:60%", linea: [9, 66, 44, 46] },
+    artistas: { textos: ["DIRECTORIO DEL CIRCUITO", "MÚSICA Y GRÁFICA DE LA REGIÓN"], caja: "left:4%;bottom:97%", linea: [10, 3, 40, 50] },  // 15.3: arriba, el título ahora llega hasta el dibujo
     ticketera: { textos: ["PASE [[FIRMADO]]", "UNA ENTRADA, UNA PERSONA"], caja: "left:62%;top:78%", linea: [64, 82, 40, 52] }
   };
   // Pasa «[[texto]]» a la letra pixelada verde, igual que en los textos de los banners.

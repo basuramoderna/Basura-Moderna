@@ -265,17 +265,22 @@ window.datosListos.then(({ cartelera, sitio }) => {
     detalle.hidden = false;
     return;
   }
-  if (!proximas.length) {
-    fila.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar."));
-    return;
-  }
-  fila.classList.toggle("es-una", proximas.length === 1);
+  // 15.3: siempre 4 afiches: si hay menos tocatas a la venta, se completan con las últimas que ya pasaron,
+  // en blanco y negro y con una cinta «REALIZADA» (llevan a su ficha en el archivo, no a comprar)
+  if (!proximas.length) fila.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar."));
+  const pasadas = (cartelera || []).filter(t => t.fecha < hoy && !t.simulada && t.visibleCartelera !== false)
+    .sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const muestra = [...proximas, ...pasadas].slice(0, Math.max(4, proximas.length));
+  fila.classList.toggle("es-una", muestra.length === 1);
   // 13.9: cada afiche abre la página de entradas de su tocata en otra pestaña. 14.2: bajo el afiche, un talón
   // con lo que hay que saber antes de abrirla: título, cuándo, dónde, desde cuánto y el botón
-  proximas.forEach(evento => {
-    const boton = enlace("", "entradas/" + evento.id, "afiche-venta");
-    boton.target = "_blank";
-    boton.rel = "noopener";
+  muestra.forEach(evento => {
+    const realizada = evento.fecha < hoy && !evento.simulada;
+    const boton = enlace("", realizada ? fichaURL(evento.id) : "entradas/" + evento.id, realizada ? "afiche-venta realizada" : "afiche-venta");
+    if (!realizada) {
+      boton.target = "_blank";
+      boton.rel = "noopener";
+    }
     pintarTonos(boton, evento);
     if (evento.afiche) {
       const img = imagen(evento.medio || evento.afiche, evento.alt || "");
@@ -284,14 +289,27 @@ window.datosListos.then(({ cartelera, sitio }) => {
     } else boton.append(aficheTipografico(evento));
     boton.append(nodo("span", "afiche-venta-fecha", fechaCL(evento.fecha, { day: "numeric", month: "short" }).toUpperCase()));
     if (evento.simulada) boton.append(nodo("span", "afiche-venta-prueba", "De prueba"));
+    const cuando = fechaCL(evento.fecha, { weekday: "short", day: "numeric", month: "short" }) + (evento.hora ? " · " + evento.hora + " h" : "");
+    const donde = [evento.sala, evento.ciudad].filter(Boolean).join(" · ");
+    if (realizada) {
+      const cinta = nodo("span", "afiche-venta-cinta", "REALIZADA ★ REALIZADA ★ REALIZADA");
+      cinta.setAttribute("aria-hidden", "true");
+      const talon = nodo("span", "afiche-venta-talon");
+      talon.setAttribute("aria-hidden", "true");
+      talon.append(nodo("b", "afiche-venta-titulo", evento.titulo), nodo("span", "", cuando), nodo("span", "", donde),
+        nodo("span", "afiche-venta-precio", "Realizada"), nodo("span", "afiche-venta-boton", "Ver la ficha →"));
+      boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + (evento.sala ? ", " + evento.sala : "") + ". Realizada. Ver su ficha en el archivo");
+      boton.append(cinta, talon);
+      fila.append(boton);
+      return;
+    }
     const disponibles = (evento.tramos || []).filter(t => !t.agotado).map(t => t.precio);
     const precio = urlExterna(evento.entrada) || evento.ventaEntradas ? "Venta vía " + (evento.ventaEntradas || "otra boletería")
       : disponibles.length ? "Desde " + pesos(Math.min(...disponibles)) : evento.tramos?.length ? "Agotada" : "Entradas por anunciar";
     const talon = nodo("span", "afiche-venta-talon");
     talon.setAttribute("aria-hidden", "true");  // lo dice la etiqueta del enlace; aquí es para ver
     talon.append(nodo("b", "afiche-venta-titulo", evento.titulo),
-      nodo("span", "", fechaCL(evento.fecha, { weekday: "short", day: "numeric", month: "short" }) + (evento.hora ? " · " + evento.hora + " h" : "")),
-      nodo("span", "", [evento.sala, evento.ciudad].filter(Boolean).join(" · ")),
+      nodo("span", "", cuando), nodo("span", "", donde),
       nodo("span", "afiche-venta-precio", precio), nodo("span", "afiche-venta-boton", "Comprar entradas ↗"));
     boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + (evento.sala ? ", " + evento.sala : "") + ". " + precio + ". Comprar entradas (se abre en otra pestaña)");
     boton.append(talon);

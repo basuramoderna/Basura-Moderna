@@ -110,41 +110,6 @@ function iniciarCartel(artistas) {
 // en el archivo; después «Sobre», la discografía en tarjetas (portada y color complementario) y las
 // tocatas, afiches y fotos en carruseles infinitos. Cada dato aparece una sola vez.
 
-// Carrusel que pasa solo y en loop: el grupo original se copia hasta cubrir el ancho.
-// Con un solo elemento no se mueve. Se detiene al pasar el mouse o al tocarlo.
-function carruselInfinito(elementos, clase = "") {
-  const carrusel = nodo("div", "carrusel-artista " + clase);
-  const pista = nodo("div", "carrusel-artista-pista");
-  const grupo = nodo("ul", "carrusel-artista-grupo");
-  elementos.forEach(el => { const li = nodo("li"); li.append(el); grupo.append(li); });
-  pista.append(grupo);
-  carrusel.append(pista);
-  const llenar = () => {
-    pista.querySelectorAll(".copia").forEach(c => c.remove());
-    carrusel.classList.remove("en-loop");
-    if (movimientoReducido.matches || elementos.length < 2) return;
-    const ancho = grupo.getBoundingClientRect().width;
-    if (!ancho) return;
-    const copias = Math.ceil(carrusel.clientWidth / ancho) + 1;
-    for (let i = 0; i < copias; i++) {
-      const copia = grupo.cloneNode(true);
-      copia.classList.add("copia");
-      copia.setAttribute("aria-hidden", "true");
-      copia.querySelectorAll("a, button").forEach(x => { x.tabIndex = -1; });
-      pista.append(copia);
-    }
-    pista.style.setProperty("--desplazar", (-ancho) + "px");
-    pista.style.setProperty("--duracion", Math.max(8, ancho / 40).toFixed(1) + "s");
-    carrusel.classList.add("en-loop");
-  };
-  carrusel.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") carrusel.classList.toggle("en-pausa"); });
-  let espera;
-  addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(llenar, 200); });
-  movimientoReducido.addEventListener("change", llenar);
-  requestAnimationFrame(() => requestAnimationFrame(llenar));
-  return carrusel;
-}
-
 // Tarjeta de tocata para los carruseles: afiche entero, nombre, fecha y lugar.
 function tarjetaTocata(tocata, detalle) {
   const a = enlace("", fichaURL(tocata.id), "tarjeta-tocata-artista");

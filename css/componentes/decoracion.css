@@ -298,7 +298,7 @@
     height: 24px;
     padding: 0;
     border: 0;
-    background: none;
+    background: url("../../assets/drive/terceros/explosion-tira.webp") -999px -999px / 1px 1px no-repeat;  /* 15.3: deja la explosión ya cargada */
     cursor: var(--cursor-mira);
   }
   /* 14.2: la rata low-poly (tira de 3 cuadros: quieta y con las patas hacia cada lado). El cuerpo avanza
@@ -342,8 +342,7 @@
     animation: explosion-deltarune 2.002s step-end forwards;
   }
   @keyframes explosion-deltarune {
-    0% { opacity: 0; }
-    6.67% { background-position-x: 0.0000%; opacity: 1; }
+    0% { background-position-x: 0.0000%; opacity: 1; }  /* 15.3: sale en el mismo instante del clic */
     10.00% { background-position-x: 6.2500%; opacity: 1; }
     15.00% { background-position-x: 12.5000%; opacity: 1; }
     20.00% { background-position-x: 18.7500%; opacity: 1; }

@@ -182,7 +182,9 @@
       marco.classList.add("con-chorreo");
       img.classList.add("derretida");
       marco.append(hecho.lienzo);
-      const calzar = () => Object.assign(hecho.lienzo.style, { width: img.offsetWidth + "px", left: img.offsetLeft + "px", top: img.offsetTop + "px" });
+      // 15.3: el logo puede ir estirado para llenar su caja: el chorreo se estira igual (alto del logo × lo que agrega abajo)
+      const sobra = hecho.lienzo.height / (hecho.lienzo.width * img.naturalHeight / img.naturalWidth);
+      const calzar = () => Object.assign(hecho.lienzo.style, { width: img.offsetWidth + "px", height: img.offsetHeight * sobra + "px", left: img.offsetLeft + "px", top: img.offsetTop + "px" });
       calzar();
       // se recalza si cambia el logo o lo que lo rodea (en la portada, la cinta de arriba carga después)
       if ("ResizeObserver" in window) { const ro = new ResizeObserver(calzar); ro.observe(img); ro.observe(marco); }

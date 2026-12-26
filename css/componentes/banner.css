@@ -781,4 +781,42 @@
     }
 
   }
+
+  /* 15.3: todos los títulos llenan la misma caja que LAUCHA (se estiran si hace falta) y todos los dibujos de
+     la derecha llenan el mismo cuadrado que la rata del inicio. Cada collage se escala para llenarlo (--escala,
+     --dx, --dy: medidos sobre lo que se ve del dibujo, sin la explosión ni las órbitas). */
+  .portada, .cab-seccion { --lado-dibujo: clamp(240px, 29vw, 430px); }
+  .cab-seccion .titulo-marca img,
+  .cab-seccion .titulo-marca .logo-alto,
+  .logo-portada img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1450 / 519;
+    object-fit: fill;
+  }
+  .raton-portada > img:first-child,
+  .banner-arte {
+    width: var(--lado-dibujo);
+  }
+  .banner-arte {
+    aspect-ratio: 1;
+    min-height: 0;
+  }
+  .banner-arte .plancha {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: 140%;
+    aspect-ratio: 1.68;
+    translate: calc(-50% + var(--dx, 0%)) calc(-50% + var(--dy, 0%));
+    scale: var(--escala, 1);
+  }
+  .collage-colectivo { --escala: 1.19; --dx: -4.7%; --dy: -.4%; }
+  .collage-laucha { --escala: 1; --dx: -5.5%; --dy: -1.1%; }
+  .collage-waren { --escala: 1.06; --dx: -3%; --dy: 3.2%; }
+  .arte-ticketera { --escala: 1.11; --dx: 18.2%; --dy: 7.6%; }
+  @media (max-width: 760px) {
+    .portada, .cab-seccion { --lado-dibujo: min(100%, 150px); }
+  }
 }

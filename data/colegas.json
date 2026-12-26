@@ -1,0 +1,113 @@
+{
+  "_ayuda": "Sellos, colectivos y productoras del carrusel «Colegas» del inicio. Se editan en la pestaña «Colegas» de la planilla y se pasan con herramientas/importar_colegas.py. Logo: archivo en assets/colegas/.",
+  "colegas": [
+    {
+      "nombre": "Wareba Records",
+      "region": "Región de Valparaíso",
+      "logo": "assets/colegas/wareba-records.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/warebarecords/"
+        }
+      ]
+    },
+    {
+      "nombre": "130DB",
+      "region": "Región de Valparaíso",
+      "logo": "assets/colegas/130db.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/130decibeles/"
+        }
+      ]
+    },
+    {
+      "nombre": "A Pulso Records",
+      "region": "Región de Valparaíso",
+      "logo": "assets/colegas/a-pulso-records.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/apulso_records/"
+        }
+      ]
+    },
+    {
+      "nombre": "Genérico Producciones",
+      "region": "Región de Valparaíso",
+      "logo": "assets/colegas/generico-producciones.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/genericoproducciones/"
+        },
+        {
+          "nombre": "Linktree",
+          "url": "https://linktr.ee/genericoproducciones"
+        }
+      ]
+    },
+    {
+      "nombre": "Sello Lardiza",
+      "region": "Región Metropolitana",
+      "logo": "assets/colegas/sello-lardiza.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/sellolardiza/"
+        },
+        {
+          "nombre": "Página web",
+          "url": "https://lardiza.cl/"
+        }
+      ]
+    },
+    {
+      "nombre": "Sello Leviatán",
+      "region": "Región de Valparaíso",
+      "logo": "assets/colegas/sello-leviatan.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/selloleviatan/"
+        },
+        {
+          "nombre": "Beacons",
+          "url": "https://beacons.ai/selloleviatan"
+        }
+      ]
+    },
+    {
+      "nombre": "Sello Invisible",
+      "region": "Región de Valparaíso",
+      "logo": "assets/colegas/sello-invisible.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/selloinvisible.cl/"
+        },
+        {
+          "nombre": "Bandcamp",
+          "url": "https://selloinvisible.bandcamp.com/"
+        }
+      ]
+    },
+    {
+      "nombre": "Unísono Records",
+      "region": "Región Metropolitana",
+      "logo": "assets/colegas/unisono-records.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/unisono.records/"
+        },
+        {
+          "nombre": "Beacons",
+          "url": "https://beacons.ai/unisonorecords.htm"
+        }
+      ]
+    }
+  ]
+}
