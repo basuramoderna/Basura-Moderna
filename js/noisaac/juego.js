@@ -220,6 +220,7 @@
   function recompensaJefe(M) {
     const run = M.run, est = run.estadoSala(M.id), c = { x: M.s.W * T / 2, y: M.s.H * T / 2 };
     album.jefes[run.piso.jefeId] = 1; albumSucio = true;
+    if (Object.keys(NZ.JEFES).every(j => j === "daemon" || album.jefes[j])) anotar("noisac", "jefes");  // HARSH NOISE (15.4)
     if (run.prof >= NZ.PISOS.length) { M.victoria = 150; return; }
     NZ.pedestal(M, NZ.sacarObjeto(run, "jefe"), c.x, c.y - 44);
     NZ.soltar(M, "corazon", c.x + 44, c.y);

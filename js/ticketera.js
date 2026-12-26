@@ -137,6 +137,9 @@ function formularioDeCompra(evento, resultado) {
   form.append(campo("Entrada", tipo), campo("Cantidad", cantidad), campo("Nombre", nombre), campo("Correo", correo), total, privacidad, pagar);
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    // 15.4: VERDADERO BASURA y BASURA MÁXIMA SUPREMA cuentan solo aquí, en la Ticketera de la casa (no en
+    // otras boleterías) y no con las tocatas de prueba
+    if (!evento.simulada) contarHecho("compras", evento.id);
     if (vendeDeVerdad(evento)) {
       pagar.disabled = true;
       pagar.textContent = "Abriendo el pago…";

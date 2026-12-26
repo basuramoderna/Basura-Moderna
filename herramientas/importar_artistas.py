@@ -21,7 +21,7 @@ import re
 import sys
 
 from artistas import slug
-from comun import escribir_json
+from comun import escribir_json, sin_rastreo
 
 # Variantes escritas distinto en la planilla → una sola forma (12.9)
 GENEROS_IGUALES = {
@@ -34,7 +34,8 @@ REDES = ["Instagram", "Spotify", "Bandcamp", "SoundCloud", "YouTube"]
 
 
 def partes(texto):
-    return [p.strip() for p in re.split(r"\s*;\s*|\n", texto or "") if p.strip()]
+    # 15.4: «n/a» en la planilla quiere decir que no hay
+    return [p.strip() for p in re.split(r"\s*;\s*|\n", texto or "") if p.strip() and p.strip().lower() != "n/a"]
 
 
 def otras_redes(texto):
@@ -43,7 +44,7 @@ def otras_redes(texto):
         nombre, _, url = p.partition(":")
         if url.strip().startswith("//"):  # escribieron solo el enlace, sin nombre
             nombre, url = "Enlace", p
-        redes.append({"red": nombre.strip(), "url": url.strip()})
+        redes.append({"red": nombre.strip(), "url": sin_rastreo(url.strip())})
     return redes
 
 
@@ -58,7 +59,7 @@ def discos(texto):
         if m["anio"]:
             disco["anio"] = m["anio"]
         if m["url"]:
-            disco["url"] = m["url"]
+            disco["url"] = sin_rastreo(m["url"])
         lista.append(disco)
     return lista
 
@@ -92,7 +93,7 @@ def fila_a_artista(f):
         a["descripcion"] = descripcion
     if lista:
         a["generos"] = lista
-    redes = [{"red": r, "url": f[r].strip()} for r in REDES if (f.get(r) or "").strip()]
+    redes = [{"red": r, "url": sin_rastreo(f[r])} for r in REDES if (f.get(r) or "").strip().lower() not in ("", "n/a")]
     redes += otras_redes(f.get("Otras redes"))
     if redes:
         a["redes"] = redes

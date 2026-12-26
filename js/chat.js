@@ -11,9 +11,8 @@
   const caja = document.getElementById("sala-chat");
   const muro = document.getElementById("muro-archivo");
   if (!caja || !muro) return;
-  let seleccion = [], vista = "afiches", total = 0;
+  let seleccion = [], vista = "afiches";
   window.datosListos?.then(d => {
-    total = (d.tocatas || []).length;
     if (!seleccion.length) seleccion = [...(d.tocatas || [])].sort((a, b) => b.fecha.localeCompare(a.fecha));  // por si el archivo pintó antes
   });
   document.addEventListener("bm:archivo", e => { seleccion = e.detail || []; if (vista === "chat") pintar(); });
@@ -67,7 +66,6 @@
 
   // La sala de una tocata: ventanita de chat de solo lectura, que se arrastra (ventanaFlotante, js/comun.js)
   function abrirSala(t, gente) {
-    contarHecho("chats", t.id, total);
     const canal = "#" + normalizar(t.titulo).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const mensajes = nodo("ol", "sala-mensajes");
     const hora = t.hora || "20:00";

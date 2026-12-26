@@ -474,6 +474,11 @@
     border-color: #fff #404040;
     padding-inline: 14px;
   }
+  /* 15.4: en pantallas bajas el monitor se achica, para que la ventana quepa entera sin barra de desplazamiento */
+  @media (max-height: 760px) {
+    .dialogo-tema .tema-monitor { padding-block: 8px 6px; }
+    .dialogo-tema .tema-pantalla { width: 150px; }
+  }
   .tema-panel {
     display: grid;
     gap: 10px;
@@ -588,8 +593,11 @@
   .tema-fila:last-child {
     border-bottom: 2px solid #fff;
   }
-  .tema-fila input {
+  .tema-fila input[type="radio"] {
     position: absolute;
+    width: 1px;  /* 15.4: medía lo mismo que la lista y le salían barras de desplazamiento a la ventana */
+    height: 1px;
+    margin: 0;
     opacity: 0;
     pointer-events: none;  /* 14.1: el radio invisible tapaba la fila de abajo y el clic elegía la anterior */
   }

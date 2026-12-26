@@ -183,7 +183,6 @@
           radio.addEventListener("change", () => {
             const tema = leerTema(); tema[clave] = valor; aplicarTema(tema); pintar();
             if (valor !== "basura") pedirLogro(clave === "paleta" ? "estilo" : "mouse");
-            contarHecho(clave === "paleta" ? "estilos" : "mouses", valor, opciones.length);
           });
           fila.append(radio, nodo("span", "", nombre));
           campo.append(fila);
