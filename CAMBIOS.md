@@ -2,6 +2,14 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.2
+
+- **Cartelera:** cada estilo de BM//OS tiene su propio fondo de collage (Frutiger, Consola, Ventanas, Calico, Reactor, Blin-blin, Ola Sinte, Abisal, Cartón y Fotocopia). Las cartas de atrás ya no son de colores distintos: son el color del estilo, más oscuro mientras más atrás.
+- **¿Qué es?:** «Bienvenidx…» queda justo al medio entre la barra de anclas y el titular. El titular se corta siempre en dos líneas («OYE PERO…» / «QUÉ #$%!&$ ES BASURA MODERNA?», con el atributo nuevo `data-corte`). Las ventanas salen más juntas y encimadas, y hay menos espacio vacío antes de Contáctanos.
+- **NUESTROS COLEGAS** en vez de COLEGAS.
+- **Pie de página:** se fue la franja del logo, «Autogestión desde 2022 · Región de Valparaíso, Chile», el globo y la rata que baila, en todas las páginas.
+- **Memory card:** los nodos son chips de memoria sobre una placa, con patitas, luces que se prenden con brillo y un rótulo con la cuenta (DF 27/34…). El selector de foto ahora es una ventana que se arrastra, se minimiza y se cierra (cambiar_imagen.exe).
+
 ### Versión 16.1
 
 Correcciones al inicio nuevo y estilos más parejos.

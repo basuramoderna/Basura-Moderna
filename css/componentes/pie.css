@@ -4,11 +4,6 @@
 @layer sitio {
 
   /* ---- Base ---- */
-  .pie-interior p {
-    font: 700 var(--cuerpo-mini)/1.45 var(--mono);
-    letter-spacing: .065em;
-    text-transform: uppercase;
-  }
   .pie nav a {
     font: 700 var(--cuerpo-chico)/1.25 var(--mono);
   }
@@ -21,21 +16,6 @@
     border-top: 1px solid var(--borde);
     background: #151515;
   }
-  .pie-interior {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    padding-block: 30px;
-  }
-  .pie-marca img {
-    width: 130px;
-    height: auto;
-  }
-  .pie-interior p {
-    font-weight: 400;
-    font-size: .76rem;
-    color: #bbb8b0;
-  }
   .pie nav {
     margin-left: auto;
     display: flex;
@@ -45,23 +25,11 @@
     color: var(--hueso);
   }
   @media (max-width: 760px) {
-    .pie-interior {
-      flex-wrap: wrap;
-      gap: 18px;
-    }
     .pie nav {
       gap: 15px;
     }
   }
   @media (max-width: 520px) {
-    .pie-interior {
-      display: grid;
-      grid-template-columns: max-content minmax(0,1fr);
-      gap: 16px 19px;
-    }
-    .pie-marca img {
-      width: 100px;
-    }
     .pie nav {
       margin: 0;
       grid-column: 1/-1;
@@ -88,15 +56,6 @@
   .pie {
     margin-top: 20px;
   }
-  .pie-interior {
-    align-items: center;
-    padding-block: 14px 10px;
-    gap: 20px;
-  }
-  .pie-marca img {
-    width: 110px;
-    height: auto;
-  }
   /* Aviso cuando los datos no cargan */
   .aviso-datos {
     margin: 1rem var(--margen);
@@ -109,10 +68,6 @@
 
   /* ---- Capa punk: contenido ---- */
 
-  /* Texto que hay que leer: nunca bajo 13 px */
-  .pie-interior p {
-    font-size: .8125rem !important;
-  }
 
   /* ---- Capa PS2: juego ---- */
   /* --------------------------------------------------------------------------
@@ -141,13 +96,5 @@
   .franja-boletos span:nth-child(even) {
     background: var(--rojo);
     color: #fff;
-  }
-
-  /* ---- Pantallas angostas ---- */
-
-  @media (max-width: 760px) {
-    .pie-interior {
-      padding-block: 16px 12px;
-    }
   }
 }

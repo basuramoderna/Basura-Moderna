@@ -39,7 +39,6 @@
   /* ---- Capa Y2K: herramientas ---- */
   /* Las piezas pixeladas no se suavizan al escalar */
   .caja-frases,
-  .pie-gif,
   .gif-estrella {
     image-rendering: pixelated;
   }
@@ -141,28 +140,10 @@
     height: 48px;
     pointer-events: none;
   }
-  .pie-gif {
-    width: 48px;
-    height: 48px;
-    margin-left: auto;
-  }
-  /* 13.8: el globo «weird wide web» de la carpeta del colectivo, al lado de la rata */
-  .pie-globo {
-    width: 56px;
-    height: 56px;
-    margin-left: auto;
-    mix-blend-mode: screen;
-  }
-  .pie-globo + .pie-gif {
-    margin-left: 0;
-  }
   @media (max-width: 760px) {
     .caja-frases {
       height: 32px;
       margin-left: 0;
-    }
-    .pie-gif {
-      display: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -172,9 +153,6 @@
       animation: none;
     }
     .gif-estrella,
-    .pie-gif {
-      display: none;
-    }
   }
 
   /* ---- Capa punk: contenido ---- */

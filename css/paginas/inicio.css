@@ -21,6 +21,17 @@
       padding-block: 28px 44px;
       background: url("../../assets/decoracion/fondos/cartelera-noctan.webp") center / cover, #050505;
     }
+    /* 16.2: cada estilo con su fondo de collage */
+    :root[data-paleta="aero"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-aero.webp"); }
+    :root[data-paleta="mate"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-mate.webp"); }
+    :root[data-paleta="w2k"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-w2k.webp"); }
+    :root[data-paleta="calico"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-calico.webp"); }
+    :root[data-paleta="acido"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-acido.webp"); }
+    :root[data-paleta="oro"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-oro.webp"); }
+    :root[data-paleta="sinte"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-sinte.webp"); }
+    :root[data-paleta="abisal"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-abisal.webp"); }
+    :root[data-paleta="carton"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-carton.webp"); }
+    :root[data-paleta="fotocopia"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-fotocopia.webp"); }
     /* 16.1: un difuminado corto abajo, que aparece tras 5 s mirando la cartelera (js/inicio.js): invita a bajar */
     .techo-inicio .cartelera::after {
       content: "";
@@ -88,17 +99,18 @@
       transition: transform .3s steps(5);
     }
     .mazo-cartas > [data-pos="0"] { z-index: 5; }
-    .mazo-cartas > [data-pos="1"] { z-index: 4; --tinte: #2f6bff; transform: translateY(58px); }
-    .mazo-cartas > [data-pos="2"] { z-index: 3; --tinte: #19b83a; transform: translateY(116px); }
-    .mazo-cartas > [data-pos="3"] { z-index: 2; --tinte: #a6a113; transform: translateY(174px); }
-    .mazo-cartas > [data-pos="4"] { z-index: 1; --tinte: #7417c9; transform: translateY(232px); }
+    /* 16.2: un solo color, el del estilo, más oscuro mientras más atrás */
+    .mazo-cartas > [data-pos="1"] { z-index: 4; --tinte: color-mix(in srgb, var(--rojo) 82%, #000); transform: translateY(58px); }
+    .mazo-cartas > [data-pos="2"] { z-index: 3; --tinte: color-mix(in srgb, var(--rojo) 62%, #000); transform: translateY(116px); }
+    .mazo-cartas > [data-pos="3"] { z-index: 2; --tinte: color-mix(in srgb, var(--rojo) 44%, #000); transform: translateY(174px); }
+    .mazo-cartas > [data-pos="4"] { z-index: 1; --tinte: color-mix(in srgb, var(--rojo) 28%, #000); transform: translateY(232px); }
     .mazo-cartas > .ticket:not([data-pos="0"])::after {
       content: "";
       position: absolute;
       z-index: 3;
       inset: -1px;
-      border-top: 3px solid var(--tinte);
-      background: color-mix(in srgb, var(--tinte) 72%, transparent);
+      border-top: 3px solid color-mix(in srgb, var(--tinte) 70%, #fff);
+      background: color-mix(in srgb, var(--tinte) 86%, transparent);
       pointer-events: none;
     }
     .mazo-cartas > .ticket:not([data-pos="0"]) .sello-proxima {
@@ -151,8 +163,14 @@
   /* ---- 16.0: ¿Qué es? El manifiesto en ventanas ----
      Un escritorio casi del ancho de la pantalla: el botón al medio y las ventanas en su lugar (js/inicio.js). */
   /* 16.1: en Comic Sans, como las páginas personales de los 2000 */
+  /* 16.2: justo al medio entre la barra de anclas y el titular */
+  @media (min-width: 761px) {
+    .seccion.manifiesto {
+      padding-block: 0 16px;
+    }
+  }
   .bienvenida {
-    margin: 0 0 22px;
+    margin: 30px 0;
     color: #e8e5de;
     font: 400 clamp(1.05rem, 1.6vw, 1.4rem)/1.3 "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
     text-align: center;
@@ -162,11 +180,11 @@
     font-weight: 700;
   }
   .escritorio-manifiesto {
-    --ancho-escritorio: min(1720px, calc(100vw - 32px));
+    --ancho-escritorio: min(1500px, calc(100vw - 32px));
     position: relative;
     isolation: isolate;  /* las ventanas quedan bajo las barras pegadas arriba */
     width: var(--ancho-escritorio);
-    min-height: 720px;
+    min-height: 540px;
     margin-inline: calc(50% - var(--ancho-escritorio) / 2);
   }
   /* 16.1: el botón es un instalador del sitio: barra de ventana (la del estilo), el texto y una barra de carga
