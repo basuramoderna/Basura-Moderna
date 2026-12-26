@@ -168,10 +168,12 @@
     position: relative;
     isolation: isolate;  /* las ventanas quedan bajo las barras pegadas arriba */
     display: grid;
-    grid-template-columns: minmax(280px, 440px) minmax(0, 1fr) clamp(180px, 18vw, 294px);
-    grid-template-areas: "sd datos foto";
+    /* 16.4: proporciones del boceto. Centro/derecha = 1,8, el mismo ancho/alto del sticker: así el sticker y la
+       foto (cuadrada) quedan del mismo alto, y abajo se alinean el contador y el último logro */
+    grid-template-columns: minmax(0, 30fr) minmax(0, 36fr) minmax(0, 20fr);
+    grid-template-areas: "sd sticker foto" "sd datos ultimo";
     align-items: start;
-    gap: 26px clamp(18px, 3vw, 40px);
+    gap: 24px clamp(18px, 2.4vw, 34px);
     padding: 0;
     border: 0;
     background: none;
@@ -185,6 +187,7 @@
   /* 16.1: más del sitio: sombra roja corrida, cinta adhesiva arriba, sticker de la rata y etiqueta fotocopiada */
   .tarjeta-sd-marco {
     grid-area: sd;
+    align-self: stretch;
     position: relative;
     filter: drop-shadow(7px 7px 0 var(--rojo));
   }
@@ -252,11 +255,18 @@
   .sd-etiqueta > * {
     flex: none;
   }
+  /* 16.4: el título es el nombre de la memory card ([[MEMORYCARD]] o el que se escriba): se toca para cambiarlo */
   .sd-titulo {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: var(--cursor-texto);
     margin: 0;
     padding: 0 4% 0 6%;
     color: var(--tinta-fotocopia);
-    font: 400 11.5cqi/1.1 var(--letra-pixel);
+    font: 400 min(11.5cqi, calc(118cqi / var(--largo, 14)))/1.1 var(--letra-pixel);
     letter-spacing: -.05em;
     white-space: nowrap;
     text-shadow: 3px 0 var(--rojo), -2px 0 var(--cian, #2ff3ff), 4px 4px 0 rgba(0, 0, 0, .25);
@@ -380,19 +390,35 @@
     padding: 0;
     list-style: none;
   }
+  .sd-titulo:is(:hover, :focus-visible) .etiqueta-texto {
+    text-decoration: underline wavy var(--rojo) 2px;
+    text-underline-offset: 3px;
+  }
+  .sd-etiqueta .campo-nombre-partida {
+    width: 90%;
+    max-width: none;
+    margin: 4% 5% 2%;
+    padding: 4px 8px;
+    border: 2px solid var(--tinta-fotocopia);
+    background: #fff;
+    color: var(--tinta-fotocopia);
+    font: 400 clamp(1.1rem, 2vw, 1.6rem)/1.2 var(--letra-pixel);
+  }
   .memoria-datos {
     grid-area: datos;
+    align-self: end;
     display: grid;
     justify-items: center;
-    gap: 22px;
+    gap: 16px;
   }
   /* 16.3: sticker «Hola, mi nombre es» (en el color del estilo). El lienzo lo cubre entero para rayarlo */
   .etiqueta-nombre {
     position: relative;
     display: grid;
     grid-template-rows: auto auto 1fr;
-    width: min(100%, 420px);
-    aspect-ratio: 2 / 1;
+    grid-area: sticker;
+    width: 100%;
+    aspect-ratio: 1.8;
     overflow: hidden;
     padding: 4% 0 7%;
     border-radius: 18px;
@@ -417,36 +443,7 @@
     letter-spacing: .1em;
   }
   .etiqueta-blanco {
-    display: grid;
-    place-items: center;
-    padding: 0 6%;
     background: #fff;
-  }
-  .etiqueta-blanco .nombre-partida {
-    max-width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: #111;
-    font: 700 clamp(1.4rem, 2.4vw, 2.3rem)/1.1 "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
-    text-align: center;
-    overflow-wrap: anywhere;
-  }
-  .etiqueta-blanco .nombre-partida.sin-nombre {
-    color: #9a9a9a;
-    font-size: clamp(1.1rem, 1.7vw, 1.6rem);
-  }
-  .etiqueta-blanco .campo-nombre-partida {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    padding: 2px 4px;
-    border: 0;
-    border-bottom: 2px dashed #111;
-    background: transparent;
-    color: #111;
-    font: 700 clamp(1.4rem, 2.4vw, 2.3rem)/1.1 "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
-    text-align: center;
   }
   .etiqueta-dibujo {
     position: absolute;
@@ -456,9 +453,6 @@
     height: 100%;
     cursor: crosshair;
     touch-action: none;
-  }
-  .etiqueta-nombre.escribiendo .etiqueta-dibujo {
-    pointer-events: none;
   }
   .etiqueta-borrar {
     position: absolute;
@@ -492,9 +486,6 @@
   }
   .memoria-foto {
     grid-area: foto;
-    display: grid;
-    align-content: start;
-    gap: 18px;
   }
   /* 16.3: al pasar el mouse la foto se oscurece y dice qué hacer (en pantallas táctiles, siempre abajo) */
   .perfil-ayuda {
@@ -524,6 +515,8 @@
   }
   /* 16.3: ventanita fija con el último logro conseguido */
   .ultimo-logro.ventanita {
+    grid-area: ultimo;
+    align-self: end;
     position: relative;
     z-index: auto;
     width: auto;
@@ -622,48 +615,40 @@
     min-height: 60px;
   }
   /* Computador chico: tarjeta y foto más angostas, y el contador baja si no cabe */
+  /* Computador chico: el contador baja de fila si no cabe */
   @media (max-width: 1400px) {
-    .panel-logros.memoria {
-      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr) clamp(210px, 19vw, 260px);
-    }
     .memoria .logros-cabeza {
       flex-wrap: wrap;
     }
   }
+  /* Tablet: la tarjeta a la izquierda y, al lado, sticker y foto; abajo el contador y el último logro */
   @media (max-width: 1000px) {
     .panel-logros.memoria {
-      grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
-      grid-template-areas: "sd datos" "sd foto";
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: "sd sticker" "sd foto" "datos ultimo";
     }
     .memoria-foto {
-      justify-self: end;
-      width: 240px;
-    }
-    .memoria .logros-cabeza {
-      flex-wrap: wrap;
+      justify-self: center;
+      width: min(100%, 220px);
     }
   }
   @media (max-width: 760px) {
     .panel-logros.memoria {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "sd" "datos" "foto";
+      grid-template-areas: "sd" "sticker" "foto" "datos" "ultimo";
     }
     .tarjeta-sd-marco {
       justify-self: center;
       width: min(100%, 360px);
     }
-    .memoria-datos {
-      justify-items: center;
+    .etiqueta-nombre {
+      justify-self: center;
+      width: min(100%, 380px);
     }
     .memoria .logros-cabeza {
-      flex-wrap: wrap;
       justify-content: center;
     }
     .memoria-foto {
-      justify-self: center;
-      width: min(100%, 320px);
-    }
-    .memoria .perfil-partida {
       justify-self: center;
       width: 160px;
     }

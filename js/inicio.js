@@ -39,6 +39,19 @@ const CELULAR = matchMedia("(max-width: 760px)");
   const ubicar = () => (CELULAR.matches ? (principal.querySelector("noscript") || principal.firstChild).after(cartelera) : techo.append(cartelera));
   ubicar();
   CELULAR.addEventListener("change", ubicar);
+  // 16.4: la barra negra baja con la página justo cuando la blanca (bajo el banner) toca a la roja
+  const lugar = document.querySelector(".lugar-anclas"), sistema = document.querySelector(".cabecera-identidad");
+  const menu = document.querySelector(".franja-localidades"), raiz = document.documentElement;
+  let pendiente = false;
+  const deslizar = () => {
+    pendiente = false;
+    if (CELULAR.matches || !lugar || !sistema || !menu) { raiz.style.removeProperty("--desliz"); return; }
+    const negra = sistema.offsetHeight, encima = lugar.getBoundingClientRect().top - negra - menu.offsetHeight;
+    raiz.style.setProperty("--desliz", Math.max(-negra, Math.min(0, encima)) + "px");
+  };
+  addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(deslizar); } }, { passive: true });
+  addEventListener("resize", deslizar);
+  deslizar();
   // 16.1: tras 5 s mirando la cartelera aparece un difuminado abajo, para mostrar que la página sigue
   if (!("IntersectionObserver" in window)) return;
   let espera;
@@ -155,7 +168,8 @@ function mostrarCartelera(datos) {
   if (cartas.length > 1) {
     const flechas = nodo("div", "mazo-flechas");
     for (const [paso, signo, rotulo] of [[-1, "▲", "Ver la tocata anterior"], [1, "▼", "Ver la tocata siguiente"]]) {
-      const b = Object.assign(nodo("button", "mazo-flecha", signo), { type: "button" });
+      const b = Object.assign(nodo("button", "mazo-flecha"), { type: "button" });
+      b.append(Object.assign(nodo("span", "", signo), { ariaHidden: "true" }));
       b.setAttribute("aria-label", rotulo);
       b.dataset.sonidoPropio = "";
       b.addEventListener("click", () => pasar(paso));
@@ -201,8 +215,8 @@ window.datosListos.then(datos => {
 // Dónde sale cada ventana: [% del ancho del escritorio, px desde arriba]; los textos como en el boceto, y las
 // fotos en los huecos, sin tapar el botón.
 // 16.2: más juntas y encimadas, como un escritorio lleno
-const LUGARES_TEXTOS = [[5, 34], [12, 206], [36, 0], [21, 336], [60, 14], [73, 196], [48, 364]];
-const LUGARES_FOTOS = [[26, 18], [84, 40], [3, 318], [64, 330]];
+const LUGARES_TEXTOS = [[5, 23], [12, 140], [36, 0], [21, 229], [60, 10], [73, 134], [48, 247]];
+const LUGARES_FOTOS = [[26, 12], [84, 27], [3, 216], [64, 225]];
 const PASO_MANIFIESTO = 1300;
 async function montarManifiesto() {
   const escritorio = document.getElementById("escritorio-manifiesto");
@@ -297,7 +311,7 @@ document.querySelectorAll(".tiras-contacto .tira").forEach(tira => tira.addEvent
   setTimeout(() => li.classList.remove("creciendo"), 2100);
 }));
 
-// 15.3: Colegas: sellos, colectivos y productoras amigas en un carrusel infinito (data/colegas.json, pestaña
+// 15.3: Colegas: sellos, colectivos y productoras amigas (16.4: en una fila con deslizador) (data/colegas.json, pestaña
 // «Colegas» de la planilla). Al tocar uno se abre su mini-ficha, del tamaño de una sala de chat: el logo en
 // grande, el nombre, la región y sus redes.
 async function montarColegas() {
@@ -314,10 +328,22 @@ async function montarColegas() {
     b.append(logo);
     return b;
   });
-  const carrusel = carruselInfinito(botones, "carrusel-colegas");
-  // las copias del carrusel no traen los oyentes: se escucha en el carrusel entero
-  carrusel.addEventListener("click", e => { const b = e.target.closest(".colega"); if (b) abrirColega(colegas[b.dataset.colega], colegas.length); });
-  caja.replaceWith(carrusel);
+  // 16.4: una fila quieta con un deslizador abajo; sus topes son el primer y el último colega
+  const fila = nodo("div", "fila-colegas");
+  fila.append(...botones);
+  fila.addEventListener("click", e => { const b = e.target.closest(".colega"); if (b) abrirColega(colegas[b.dataset.colega], colegas.length); });
+  const deslizador = Object.assign(nodo("input", "deslizador-colegas"), { type: "range", min: 0, max: 1000, value: 0 });
+  deslizador.setAttribute("aria-label", "Mover la fila de colegas");
+  const sobra = () => fila.scrollWidth - fila.clientWidth;
+  const llenar = () => deslizador.style.setProperty("--lleno", deslizador.value / 10 + "%");  // el riel se pinta hasta la perilla
+  deslizador.addEventListener("input", () => { fila.scrollLeft = deslizador.value / 1000 * sobra(); llenar(); });
+  fila.addEventListener("scroll", () => { deslizador.value = sobra() > 0 ? Math.round(fila.scrollLeft / sobra() * 1000) : 0; llenar(); }, { passive: true });
+  const medir = () => { deslizador.hidden = sobra() <= 1; };
+  new ResizeObserver(medir).observe(fila);
+  const contenedor = nodo("div", "colegas-fila");
+  contenedor.append(fila, deslizador);
+  caja.replaceWith(contenedor);
+  medir();
 }
 function abrirColega(c, total) {
   const cuerpo = nodo("div", "ficha-colega");
