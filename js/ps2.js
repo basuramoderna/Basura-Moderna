@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 15.4
+// CAPA PS2 — versión 16.0
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -369,7 +369,7 @@
       if (e.isIntersecting) { e.target.classList.add("cargada"); cargar.unobserve(e.target); }
     }), { threshold: .6 })
     : null;
-  document.querySelectorAll("main .titular").forEach((titular, i) => {
+  document.querySelectorAll(":is(main, .techo-inicio) .titular").forEach((titular, i) => {  // 16.0: la cartelera del inicio va antes del main
     const h2 = titular.querySelector("h1, h2");
     // el recorte de letras duplica el texto: se lee la copia para lectores de pantalla
     const nombre = (h2?.querySelector(".solo-lector")?.textContent || h2?.textContent || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")

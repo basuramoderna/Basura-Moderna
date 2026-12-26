@@ -1,110 +1,214 @@
 /* ==========================================================================
-   Inicio: el manifiesto en papeles de collage con fotos entremedio, y el afiche de contacto con
-   tiritas para arrancar (12.2).
+   Inicio (16.0: con su propia interfaz): la cartelera en mazo bajo la barra negra, el manifiesto en ventanas,
+   el afiche de contacto con tiritas que se arrancan (12.2) y la memory card de los logros.
    ========================================================================== */
 @layer sitio {
-  /* ---- Manifiesto (12.5; orden de lectura claro en 12.7) ----
-     Una grilla que se lee de izquierda a derecha y de arriba abajo. Los papeles van un poco girados
-     y las fotos prendidas a la esquina de abajo de algunos, montadas sobre el borde. */
-  .collage-manifiesto {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    align-items: start;
-    gap: 34px 26px;
-    max-width: 1240px;
-    margin: 0 auto;
+  /* ---- 16.0: techo del inicio (computador y tablet) ----
+     La barra negra queda pegada arriba mientras se ve la cartelera, que llena la pantalla entre ella y la
+     barra roja. Al llegar al banner la barra negra se va con la cartelera y la roja queda pegada arriba; la
+     barra de anclas va bajo el banner y se pega bajo la roja. En celular todo sigue como antes. */
+  @media (min-width: 761px) {
+    .techo-inicio .barra-sistema {
+      position: sticky;
+      top: 0;
+    }
+    .techo-inicio .cartelera {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100svh - var(--alto-barra-sistema, 53px) - var(--alto-menu, 50px));
+      padding-block: 28px 44px;
+      background:
+        linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--rojo) 55%, transparent) 100%),
+        url("../../assets/decoracion/fondos/cartelera-noctan.webp") center / cover,
+        #050505;
+    }
+    .barra-anclas.fija {
+      position: sticky;
+      top: var(--alto-menu, 50px);
+      z-index: 11;
+      max-height: none;
+      overflow: visible;
+      visibility: visible;
+      border-block: 1px solid var(--tinta-fotocopia);
+      animation: none;
+    }
   }
-  .papel {
-    position: relative;
-    margin: 0;
-    padding: 16px 20px;
-    font: 700 var(--cuerpo-texto)/1.4 var(--letra-texto);
-    box-shadow: 5px 5px 0 rgba(0, 0, 0, .55);
-    transform: rotate(var(--giro, 0deg)) translateY(var(--salto, 0));
+  @media (max-width: 760px) {
+    .techo-inicio {
+      display: contents;
+    }
   }
-  .papel p { margin: 0; }
-  .papel:nth-of-type(4n + 1) { --giro: -1.6deg; --salto: 4px; --cinta-x: 18%; }
-  .papel:nth-of-type(4n + 2) { --giro: 1.3deg; --salto: -6px; --cinta-x: 62%; }
-  .papel:nth-of-type(4n + 3) { --giro: -.8deg; --salto: 8px; --cinta-x: 38%; }
-  .papel:nth-of-type(4n) { --giro: 2deg; --salto: -2px; --cinta-x: 70%; }
-  .papel:first-of-type {
-    font-size: clamp(1.1rem, 1.8vw, 1.45rem);
-    line-height: 1.2;
+
+  /* ---- 16.0: cartelera en mazo ----
+     La carta de adelante en grande; las de atrás asoman 58 px cada una (ASOMA en js/inicio.js), teñidas. */
+  .ticket.pasada > :not(.timbre-se-hizo) {
+    filter: grayscale(1);
   }
-  /* Con foto: deja lugar abajo a la derecha para la foto, que se monta sobre el borde */
-  .papel.con-foto {
-    padding-bottom: 110px;
+  .timbre-se-hizo {
+    position: absolute;
     z-index: 2;
+    top: 50%;
+    right: 14%;
+    padding: .08em .4em;
+    border: 5px double currentColor;
+    color: var(--rojo);
+    font: 900 clamp(1.5rem, 3vw, 2.6rem)/1 var(--display);
+    letter-spacing: .06em;
+    transform: translateY(-50%) rotate(-14deg);
+    opacity: .88;
+    mix-blend-mode: multiply;
+    pointer-events: none;
   }
-  /* Trozo de cinta adhesiva arriba de cada papel */
-  .papel::before {
-    content: "";
+  @media (min-width: 761px) {
+    .mazo-cartelera {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(56px, 5vw, 72px);
+      gap: clamp(18px, 3vw, 56px);
+    }
+    .mazo-cartas {
+      display: grid;
+      padding-bottom: calc((var(--cartas) - 1) * 58px);
+    }
+    .mazo-cartas > .ticket {
+      grid-area: 1 / 1;
+      margin: 0;
+      transition: transform .3s steps(5);
+    }
+    .mazo-cartas > [data-pos="0"] { z-index: 5; }
+    .mazo-cartas > [data-pos="1"] { z-index: 4; --tinte: #2f6bff; transform: translateY(58px); }
+    .mazo-cartas > [data-pos="2"] { z-index: 3; --tinte: #19b83a; transform: translateY(116px); }
+    .mazo-cartas > [data-pos="3"] { z-index: 2; --tinte: #a6a113; transform: translateY(174px); }
+    .mazo-cartas > [data-pos="4"] { z-index: 1; --tinte: #7417c9; transform: translateY(232px); }
+    .mazo-cartas > .ticket:not([data-pos="0"])::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      inset: -1px;
+      border-top: 3px solid var(--tinte);
+      background: color-mix(in srgb, var(--tinte) 72%, transparent);
+      pointer-events: none;
+    }
+    .mazo-cartas > .ticket:not([data-pos="0"]) .sello-proxima {
+      display: none;
+    }
+    .mazo-flechas {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: clamp(16px, 3vh, 34px);
+    }
+    .mazo-flecha {
+      border: 0;
+      background: var(--rojo);
+      color: #000;
+      font: 900 clamp(2rem, 3vw, 3rem)/1 var(--display);
+      box-shadow: 5px 5px 0 #000;
+      cursor: var(--cursor-mano);
+    }
+    .mazo-flecha:is(:hover, :focus-visible) {
+      background: var(--acido);
+    }
+    .mazo-flecha:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 #000;
+    }
+    .mazo-cartas:has(> [data-pos="1"]) {
+      cursor: var(--cursor-mano);
+    }
+  }
+  @media (max-width: 760px) {
+    .mazo-flechas {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mazo-cartas > .ticket {
+      transition: none;
+    }
+  }
+
+  /* ---- 16.0: ¿Qué es? El manifiesto en ventanas ----
+     Un escritorio casi del ancho de la pantalla: el botón al medio y las ventanas en su lugar (js/inicio.js). */
+  .bienvenida {
+    margin: 0 0 22px;
+    color: #e8e5de;
+    font: 400 clamp(1rem, 1.5vw, 1.35rem)/1.3 var(--letra-texto);
+    text-align: center;
+    text-shadow: 0 0 6px #000;
+  }
+  .bienvenida strong {
+    font-weight: 700;
+  }
+  .escritorio-manifiesto {
+    --ancho-escritorio: min(1720px, calc(100vw - 32px));
+    position: relative;
+    isolation: isolate;  /* las ventanas quedan bajo las barras pegadas arriba */
+    width: var(--ancho-escritorio);
+    min-height: 660px;
+    margin-inline: calc(50% - var(--ancho-escritorio) / 2);
+  }
+  .boton-descubrir {
     position: absolute;
-    top: -10px;
-    left: var(--cinta-x, 40%);
-    width: 64px;
-    height: 18px;
-    background: rgba(241, 240, 233, .7);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
-    transform: rotate(var(--cinta-giro, -4deg));
-  }
-  .papel-hueso {
-    background: linear-gradient(rgba(241, 240, 233, .93), rgba(241, 240, 233, .93)), url("../../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
-    color: var(--tinta-fotocopia);
-  }
-  .papel-rojo {
-    background: linear-gradient(color-mix(in srgb, var(--rojo-profundo) 86%, transparent), color-mix(in srgb, var(--rojo-profundo) 86%, transparent)), url("../../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo-profundo);
-    color: #fff;
-  }
-  .papel-acido {
-    background: var(--acido);
-    color: var(--tinta-fotocopia);
-    font: var(--cuerpo-sistema)/1.2 var(--letra-pixel);
+    z-index: 1;
+    top: 170px;
+    left: 50%;
+    display: grid;
+    place-content: center;
+    gap: .5em;
+    width: min(660px, 90%);
+    min-height: 165px;
+    padding: 18px 24px;
+    border: 3px solid;
+    border-color: #fff #404040 #404040 #fff;
+    background: #c0c0c0;
+    color: #000;
+    font: 700 clamp(1.3rem, 2vw, 2rem)/1.2 Arial, Helvetica, sans-serif;
     text-transform: uppercase;
+    box-shadow: 4px 4px 0 #000;
+    transform: translateX(-50%);
+    cursor: var(--cursor-mano);
   }
-  .papel-cuaderno {
-    background:
-      linear-gradient(90deg, transparent 30px, rgba(255, 55, 47, .55) 30px 32px, transparent 32px),
-      repeating-linear-gradient(transparent 0 24px, rgba(80, 140, 220, .35) 24px 25px),
-      #f6f3ea;
-    padding-left: 42px;
-    color: #1d2a44;
-    font: 400 var(--cuerpo-texto)/25px var(--mono);
+  .boton-descubrir:is(:hover, :focus-visible) {
+    background: #d4d4d4;
   }
-  .papel-negro {
-    background: radial-gradient(#ffffff10 1px, transparent 1.2px) 0 0 / 3px 3px, #111;
-    color: #f4efe6;
-    border: 2px solid #f4efe6;
-    font-family: var(--mono);
+  .boton-descubrir:focus-visible {
+    outline: 3px dotted #000;
+    outline-offset: -10px;
   }
-  .papel-diario {
-    background: linear-gradient(rgba(232, 226, 210, .95), rgba(232, 226, 210, .95)), url("../../assets/decoracion/fotocopia.webp") center/260px, #e8e2d2;
-    color: #1b1a17;
-    font: 400 clamp(1.05rem, 1.6vw, 1.3rem)/1.3 Georgia, "Times New Roman", serif;
-    clip-path: polygon(0 3%, 6% 0, 15% 2%, 27% 0, 41% 3%, 58% 0, 72% 2%, 88% 0, 100% 3%, 99% 52%, 100% 97%, 84% 100%, 66% 97%, 47% 100%, 31% 98%, 14% 100%, 0 97%, 1% 48%);
+  .boton-descubrir:active,
+  .boton-descubrir[data-estado] {
+    border-color: #404040 #fff #fff #404040;
+    background: #6e6e6e;
   }
-  .papel-diario::before { display: none; }
-  .papel-diario.con-foto { clip-path: none; }  /* el recorte de diario cortaría la foto prendida */
-  .papel mark {
-    padding: 0 .15em;
-    background: linear-gradient(transparent 12%, rgba(255, 55, 47, .85) 12% 88%, transparent 88%);
-    color: #fff;
+  .boton-descubrir[data-estado="cargando"] {
+    cursor: var(--cursor-espera, progress);
   }
-  /* Fotos chicas, impresas con borde blanco y prendidas al papel; al tocarlas se amplían con su crédito */
-  .collage-foto {
-    position: absolute;
-    right: -12px;
-    bottom: -14px;
-    z-index: 3;
-    width: 104px;
-    margin: 0;
-    padding: 5px 5px 14px;
-    background: #f4f1e8;
-    box-shadow: 4px 5px 0 rgba(0, 0, 0, .55);
-    transform: rotate(var(--giro-foto, 6deg));
+  .boton-descubrir-fin {
+    display: block;
   }
-  .papel:nth-of-type(odd) .collage-foto { --giro-foto: -5deg; }
-  .collage-foto .ampliar {
+  .ventana-manifiesto {
+    width: 355px;
+  }
+  .ventana-manifiesto .ventanita-cuerpo {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 18px 20px;
+  }
+  .ventana-manifiesto .ventanita-icono {
+    width: 52px;
+    height: 52px;
+  }
+  .ventana-manifiesto .ventanita-texto {
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .ventana-foto {
+    width: 230px;
+  }
+  .ventana-foto .ventana-movil-cuerpo {
+    padding: 6px;
+  }
+  .ventana-foto .ampliar {
     display: block;
     width: 100%;
     padding: 0;
@@ -112,49 +216,52 @@
     background: none;
     cursor: zoom-in;
   }
-  .collage-foto img {
+  .ventana-foto .ampliar img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    filter: contrast(1.1) saturate(.85);
   }
-  .collage-foto:is(:hover, :focus-within) {
-    z-index: 5;
-    transform: rotate(0) scale(1.1);
+  /* Sin movimiento o en celular: de a una, en fila, sin taparse */
+  .escritorio-manifiesto.en-fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    width: auto;
+    min-height: 0;
+    margin-inline: 0;
   }
-  .sticker-manifiesto {
-    top: auto;
-    bottom: 4rem;
-    right: calc(50% - 30rem);
+  .en-fila .boton-descubrir {
+    position: static;
+    max-width: 660px;
+    margin-inline: calc(50% - min(330px, 50%));  /* centrado y solo en su fila */
+    transform: none;
   }
-  .sticker-manifiesto-2,
-  .sticker-manifiesto-3 {
-    position: absolute;
-    pointer-events: none;
-  }
-  .sticker-manifiesto-2 {
-    bottom: 6rem;
-    right: calc(50% - 14rem);
-    width: 150px;
-    rotate: -12deg;
-  }
-  .sticker-manifiesto-3 {
-    bottom: 3rem;
-    right: calc(50% - 37rem);
-    width: 170px;
-    rotate: 8deg;
-  }
-  @media (max-width: 1200px) {
-    .sticker-manifiesto-2,
-    .sticker-manifiesto-3 {
-      display: none;
-    }
+  .en-fila .ventana-movil {
+    position: static;
+    max-width: 100%;
   }
   @media (max-width: 760px) {
-    .collage-manifiesto { gap: 30px; }
-    .papel { padding: 12px 14px; }
-    .papel.con-foto { padding-bottom: 104px; }
+    .escritorio-manifiesto {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      width: auto;
+      min-height: 0;
+      margin-inline: 0;
+    }
+    .boton-descubrir {
+      position: static;
+      width: 100%;
+      min-height: 120px;
+      transform: none;
+    }
+    .ventana-manifiesto .ventanita-texto {
+      font-size: max(15px, 1rem);
+    }
   }
 
   /* ---- Contacto: afiche de poste con tiritas para arrancar ---- */
@@ -267,6 +374,31 @@
     .tira-arrancada {
       display: none;
     }
+  }
+  /* 16.0: la tira que se arranca cae (una copia, fija en la pantalla) y en su lugar crece otra */
+  .tira-cayendo {
+    position: fixed;
+    z-index: 90;
+    background: linear-gradient(rgba(241, 240, 233, .96), rgba(241, 240, 233, .96)), var(--hueso);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, .5);
+    pointer-events: none;
+    transform-origin: 50% 0;
+    animation: tira-cae 1.1s cubic-bezier(.55, 0, .9, .55) forwards;
+  }
+  @keyframes tira-cae {
+    0% { transform: none; }
+    18% { transform: translateY(8px) rotate(-5deg); }
+    100% { transform: translateY(105vh) rotate(26deg); }
+  }
+  .tiras-contacto li.arrancada .tira {
+    visibility: hidden;
+  }
+  .tiras-contacto li.creciendo .tira {
+    animation: tira-crece .7s steps(7);
+  }
+  @keyframes tira-crece {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
   }
   @media (prefers-reduced-motion: reduce) {
     .tira.contacto-enlace {

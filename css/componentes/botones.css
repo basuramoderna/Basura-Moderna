@@ -58,8 +58,7 @@
     background: transparent;
     color: var(--hueso);
   }
-  .boton.boton-secundario,
-  details.eventos-pasados > summary {
+  .boton.boton-secundario {
     min-height: 40px;
     padding: 0 16px;
     border: 1px solid var(--rojo-sombra);
@@ -69,7 +68,7 @@
     font: 700 var(--cuerpo-sistema)/1 var(--letra-sistema);
     box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 3px 3px 0 rgba(0, 0, 0, .55);
   }
-  :is(.boton.boton-secundario, details.eventos-pasados > summary):is(:hover, :focus-visible) {
+  .boton.boton-secundario:is(:hover, :focus-visible) {
     background: linear-gradient(#ffffff, #fff2b8);
     color: var(--tinta-fotocopia);
     transform: translate(-1px, -1px);

@@ -242,12 +242,6 @@
       max-height: 110px;
     }
   }
-  .corte-cartelera::after {
-    height: 1px;
-    flex: 1;
-    background: var(--borde);
-    content:none;
-  }
   .mini-cartelera {
     height:auto;
     background:transparent;
@@ -270,14 +264,6 @@
     .ticket {
       grid-template-columns:47px minmax(0,1fr) 81px;
     }
-  }
-  .eventos-proximos > .corte-cartelera {
-    color: var(--rojo);
-    font-size: .9rem;
-    gap: .55rem;
-  }
-  .eventos-proximos .estrella {
-    flex: none;
   }
 
   /* ---- Capa Y2K: herramientas ---- */
@@ -302,21 +288,6 @@
     height: 34px;
     transform: rotate(3deg);
     pointer-events: none;
-  }
-  .corte-cartelera {
-    display: flex;
-    gap: 1em;
-    align-items: center;
-    color: #c2bfb8;
-    text-transform: uppercase;
-    border-top:1px solid var(--borde);
-    padding-block:10px 6px;
-    margin:8px 0;
-    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
-    letter-spacing: 0;
-  }
-  .eventos-proximos > .corte-cartelera {
-    font-size: 20px;
   }
   @media (max-width: 760px) {
     .sello-proxima {

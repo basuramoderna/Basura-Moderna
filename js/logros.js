@@ -525,52 +525,76 @@
       li.append(boton, info);
       return li;
     };
+    // 16.0: en la memory card, un nodo por color: un cuadrito por logro, prendido si ya lo tienes. Al tocarlo
+    // se abre la ventana .SAV de ese color con sus medallas (en cascada; se mueven, se minimizan y se cierran).
+    // Los secretos no dicen cuántos son: su nodo sale con el primero y solo tiene los conseguidos.
     const hayPorVer = LOGROS.some(l => secreto(l) && estado.logros[l.id]);
     const tandas = NIVELES_PANEL.filter(([nivel]) => nivel !== 5 || hayPorVer);
-    if (slidePanel >= tandas.length) slidePanel = 0;
-    const pista = nodo("div", "logros-pista");
-    tandas.forEach(([nivel, color, nombre, dificultad]) => {
-      const propios = LOGROS.filter(l => l.nivel === nivel);
-      const hechos = propios.filter(l => estado.logros[l.id]).length;
-      const cuentan = propios.filter(l => !l.proximamente).length;
-      const ventana = nodo("section", "logros-slide slide-" + color);
-      const barra = nodo("div", "logros-slide-barra");
-      barra.append(nodo("span", "", "logros_" + nombre + ".sav"));
+    const nodos = nodo("div", "logros-nodos");
+    const grillaDe = nivel => {
       const grilla = nodo("ul", "logros-grilla");
-      // 14.1: los secretos no dicen cuántos son: solo se ven los conseguidos, sin conteo ni siluetas
-      if (nivel === 5) {
-        ventana.setAttribute("aria-label", "Logros de " + dificultad);
-        propios.filter(l => estado.logros[l.id]).forEach(l => grilla.append(item(l)));
-      } else {
-        ventana.setAttribute("aria-label", "Logros de " + dificultad + ": " + hechos + " de " + cuentan);
-        barra.append(nodo("span", "logros-slide-cuenta", hechos + " / " + cuentan));
-        propios.forEach(l => grilla.append(item(l)));
-      }
-      ventana.append(barra, grilla);
-      pista.append(ventana);
-    });
-    pista.style.setProperty("--slide", slidePanel);
-    const flecha = (dir, etiqueta) => {
-      const b = Object.assign(nodo("button", "logros-flecha logros-flecha-" + (dir < 0 ? "izq" : "der"), dir < 0 ? "◀" : "▶"), { type: "button" });
-      b.setAttribute("aria-label", etiqueta);
-      b.dataset.sonidoPropio = "";
-      b.addEventListener("click", () => {
-        slidePanel = (slidePanel + dir + tandas.length) % tandas.length;
-        pista.style.setProperty("--slide", slidePanel);
-        window.sonidoEfecto?.("blip", { volumen: .3, velocidad: dir < 0 ? .9 : 1.2 });
-      });
-      return b;
+      LOGROS.filter(l => l.nivel === nivel && (nivel !== 5 || estado.logros[l.id])).forEach(l => grilla.append(item(l)));
+      return grilla;
     };
-    const vista = nodo("div", "logros-vista");
-    vista.append(pista);
+    const cuentaDe = nivel => {
+      const propios = LOGROS.filter(l => l.nivel === nivel);
+      return [propios.filter(l => estado.logros[l.id]).length, propios.filter(l => !l.proximamente).length];
+    };
+    tandas.forEach(([nivel, color, nombre, dificultad]) => {
+      const [hechos, cuentan] = cuentaDe(nivel);
+      const b = Object.assign(nodo("button", "logros-nodo nodo-" + color), { type: "button" });
+      b.setAttribute("aria-label", "Logros de " + dificultad + (nivel === 5 ? "" : ": " + hechos + " de " + cuentan) + ". Abrir su ventana");
+      b.dataset.sonidoPropio = "";
+      const celdas = nodo("span", "logros-nodo-celdas");
+      celdas.setAttribute("aria-hidden", "true");
+      LOGROS.filter(l => l.nivel === nivel && (nivel !== 5 || estado.logros[l.id]))
+        .forEach(l => celdas.append(nodo("i", estado.logros[l.id] ? "prendido" : l.proximamente ? "pronto" : "")));
+      b.append(celdas);
+      b.addEventListener("click", () => abrirVentanaNivel(nivel, color, nombre, dificultad));
+      nodos.append(b);
+      // Si su ventana está abierta, se pone al día sin moverla
+      const abierta = ventanasNivel.get(nivel);
+      if (abierta?.isConnected) {
+        abierta.querySelector(".logros-grilla").replaceWith(grillaDe(nivel));
+        const cuenta = abierta.querySelector(".logros-slide-cuenta");
+        if (cuenta) cuenta.textContent = hechos + " / " + cuentan;
+      }
+    });
+    grillaPanel = grillaDe;
+    cuentaPanel = cuentaDe;
     const platino = nodo("ul", "logros-platino");
     platino.append(item(porId("platino")));
-    lista.replaceChildren(flecha(-1, "Ver los logros del color anterior"), vista, flecha(1, "Ver los logros del color siguiente"), platino);
+    lista.replaceChildren(nodos);
+    // El platino va en la franja roja de la tarjeta (sin tarjeta, debajo de los nodos)
+    const banda = lista.closest(".tarjeta-sd")?.querySelector(".sd-banda");
+    banda?.querySelector(".logros-platino")?.remove();
+    if (banda) banda.prepend(platino); else lista.append(platino);
   }
-  // 1 verde · 2 azul · 3 rojo · 5 morado (secretos); el slide que se ve sobrevive a los repintados.
+  // 1 verde · 2 azul · 3 rojo · 5 morado (secretos).
   // 14.1: en pantalla, rótulos crípticos (DF, DM, DD, DS); el lector de pantalla oye la dificultad.
   const NIVELES_PANEL = [[1, "verde", "DF", "dificultad fácil"], [2, "azul", "DM", "dificultad media"], [3, "rojo", "DD", "dificultad difícil"], [5, "morado", "DS", "dificultad secreta"]];
-  let slidePanel = 0;
+  // Dónde se abre cada ventana, como en una cascada: [x, y] en px desde la esquina de la memory card
+  const LUGAR_VENTANA = { 1: [300, -90], 2: [550, 14], 3: [855, 142], 5: [515, 266] };
+  const ventanasNivel = new Map();
+  let grillaPanel = () => nodo("ul"), cuentaPanel = () => [0, 0];
+  function abrirVentanaNivel(nivel, color, nombre, dificultad) {
+    const abierta = ventanasNivel.get(nivel);
+    if (abierta?.isConnected) { abierta.restaurar(); return; }
+    const padre = document.querySelector("#panel-logros .ventanas-logros");
+    if (!padre) return;
+    const [hechos, cuentan] = cuentaPanel(nivel);
+    const ancho = padre.clientWidth, [x, y] = LUGAR_VENTANA[nivel];
+    // En pantallas angostas van bajo la tarjeta, para no tapar los nodos
+    const angosto = ancho < 900, sd = padre.parentElement.querySelector(".tarjeta-sd");
+    const debajo = angosto && sd ? sd.offsetTop + sd.offsetHeight + 12 : 0;
+    const ventana = ventanaMovil({ titulo: "LOGROS_" + nombre + ".SAV", clase: "ventana-nivel slide-" + color, contenido: [grillaPanel(nivel)], padre,
+      x: angosto ? 0 : Math.max(0, Math.min(x, ancho - 690)), y: angosto ? debajo + [1, 2, 3, 5].indexOf(nivel) * 40 : y });
+    ventana.setAttribute("aria-label", "Logros de " + dificultad);
+    if (nivel !== 5) ventana.querySelector(".ventanita-barra > span").after(nodo("span", "logros-slide-cuenta", hechos + " / " + cuentan));
+    ventanasNivel.set(nivel, ventana);
+    window.sonidoEfecto?.("blip", { volumen: .3 });
+    ventana.querySelector(".ventanita-barra").focus({ preventScroll: true });
+  }
 
   // 9.2: clic en una medalla del panel → la página se oscurece y la medalla crece desde su lugar,
   // con el crédito del dibujante abajo. Un clic en cualquier parte (o Escape) la devuelve.
@@ -634,7 +658,7 @@
     });
   }
   document.addEventListener("click", e => {
-    const boton = e.target.closest?.("#lista-logros .logro-medalla");
+    const boton = e.target.closest?.("#panel-logros .logro-medalla");
     if (boton) ampliarMedalla(boton);
   });
 
@@ -751,7 +775,8 @@
         });
         grilla.append(b);
       }
-      botonPerfil.closest(".tarjeta-acciones").after(grilla);
+      const lugarPerfiles = panel.querySelector(".lugar-perfiles");  // 16.0: bajo los datos y la foto
+      if (lugarPerfiles) lugarPerfiles.append(grilla); else botonPerfil.after(grilla);
       botonPerfil.setAttribute("aria-expanded", "true");
       grilla.querySelector("button")?.focus();
     });
@@ -863,7 +888,6 @@
     if (agregarA("dudas", e.target.querySelector("summary")?.textContent || "") >= todas.length) desbloquear("pregunton");
   }, true);
   document.addEventListener("copy", () => { if (String(getSelection()).trim().length >= 3) desbloquear("copion"); });
-  document.addEventListener("toggle", e => { if (e.target.matches?.(".eventos-pasados") && e.target.open) desbloquear("fomo"); }, true);
   document.addEventListener("input", e => { if (e.target.name === "consulta" && e.target.value.trim().length >= 3) desbloquear("detective"); });
   document.addEventListener("bm:local", e => {
     desbloquear("pin");

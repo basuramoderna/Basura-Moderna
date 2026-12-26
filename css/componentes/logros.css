@@ -145,45 +145,240 @@
   .tarjeta-estado:empty {
     display: none;
   }
-  /* 13.9: una ventana por color, que se pasan con flechas; el platino abajo, siempre a la vista */
-  .lista-logros {
+  /* ---- 16.0: memory card del inicio ----
+     A la izquierda la tarjeta SD con un nodo por color (un cuadrito por logro); al medio el nombre, el
+     contador y los botones; a la derecha la foto. Cada nodo abre su ventana .SAV en cascada. */
+  .panel-logros.memoria {
+    position: relative;
+    isolation: isolate;  /* las ventanas quedan bajo las barras pegadas arriba */
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) 34px;
-    grid-template-areas: "izq vista der" "platino platino platino";
-    align-items: center;
-    gap: 12px 10px;
-  }
-  .logros-vista {
-    grid-area: vista;
-    overflow: hidden;
-    padding: 6px 4px 10px;
-  }
-  .logros-pista {
-    display: flex;
-    gap: 24px;
-    transform: translateX(calc(var(--slide, 0) * (-100% - 24px)));
-    transition: transform .35s steps(7);
-  }
-  .logros-slide {
-    flex: 0 0 100%;
-    border: 2px solid #000;
-    border-radius: 7px 7px 3px 3px;
-    background: #0b0b0b;
-    box-shadow: 0 0 0 2px var(--color-slide), 4px 4px 0 #000;
+    grid-template-columns: minmax(280px, 440px) minmax(0, 1fr) clamp(180px, 18vw, 294px);
+    grid-template-areas: "sd datos foto" "sd perfiles perfiles";
+    align-items: start;
+    gap: 26px clamp(18px, 3vw, 40px);
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
   }
   .slide-verde { --color-slide: var(--nivel-1, #35e05a); }
   .slide-azul { --color-slide: var(--nivel-2, #3a7bff); }
   .slide-rojo { --color-slide: var(--nivel-3, #ff2b2b); }
   .slide-morado { --color-slide: var(--nivel-5, #a944ff); }
-  .logros-slide-barra {
+  /* La tarjeta: carcasa gris con la esquina cortada, etiqueta clara y franja roja abajo */
+  .tarjeta-sd {
+    grid-area: sd;
+    position: relative;
+    padding: 11% 6.5% 12%;
+    border-radius: 14px 0 12px 12px;
+    background: linear-gradient(135deg, #4a4a4a, #262626 60%, #1c1c1c);
+    clip-path: polygon(0 0, 80% 0, 100% 13%, 100% 100%, 0 100%);
+    box-shadow: inset 0 0 0 3px #111, inset 4px 4px 0 rgba(255, 255, 255, .12);
+  }
+  .tarjeta-sd::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 24%;
+    width: 9px;
+    height: 46px;
+    border-radius: 0 3px 3px 0;
+    background: #9b9b9b;
+    box-shadow: inset -2px 0 0 #555;
+  }
+  .tarjeta-sd::after {
+    content: "";
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 3.5%;
+    height: 9px;
+    border: 2px solid #111;
+    border-radius: 6px;
+    background: #2c2c2c;
+  }
+  .sd-etiqueta {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    padding-top: 9%;
+    border-radius: 18px 18px 6px 6px;
+    background: linear-gradient(#ececec, #cdcdcd);
+  }
+  .sd-etiqueta > * {
+    flex: none;
+  }
+  .sd-titulo {
+    margin: 0;
+    padding: 0 4% 0 6%;
+    color: #f2efc4;
+    font: 400 11.5cqi/1.1 var(--letra-pixel);
+    letter-spacing: -.05em;
+    white-space: nowrap;
+    text-shadow: 3px 0 #9d9d9d, -2px 0 #fff, 4px 4px 0 #8a8a8a, 0 0 1px #555;
+    transform: skewX(-6deg) scaleY(1.9);
+    transform-origin: 50% 0;
+    margin-bottom: 1em;  /* el estirón no ocupa lugar: se lo reserva aquí */
+  }
+  .sd-ayuda {
+    margin: 6px 0 8px;
+    padding-inline: 4%;
+    color: #111;
+    font: 700 max(13px, 3.7cqi)/1.2 Arial, Helvetica, sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .panel-logros.memoria .lista-logros {
+    display: block;
+    margin: 0 4%;
+    padding: 6px;
+    background: #111;
+  }
+  .logros-nodos {
     display: flex;
     justify-content: space-between;
-    padding: 5px 10px 4px;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .logros-nodo {
+    --color-nodo: var(--nivel-1, #35e05a);
+    flex: 6 1 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: var(--cursor-mano);
+  }
+  .nodo-azul { --color-nodo: var(--nivel-2, #2ff3ff); }
+  .nodo-rojo { --color-nodo: var(--nivel-3, #ff2b2b); }
+  .nodo-morado { --color-nodo: var(--nivel-5, #a944ff); flex: 2 1 0; }
+  .logros-nodo-celdas {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .nodo-morado .logros-nodo-celdas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .logros-nodo-celdas i {
+    aspect-ratio: 1;
+    background: #d6d6d6;
+  }
+  .logros-nodo-celdas i.prendido {
+    background: var(--color-nodo);
+  }
+  .logros-nodo-celdas i.pronto {
+    background: repeating-linear-gradient(45deg, #d6d6d6 0 2px, #7d7d7d 2px 4px);
+  }
+  .logros-nodo:is(:hover, :focus-visible) {
+    outline: 2px solid var(--acido);
+    outline-offset: 3px;
+  }
+  .sd-banda {
+    display: flex;
+    align-items: center;
+    gap: 6%;
+    min-height: 19%;
+    margin-top: 10px;
+    padding: 6px 6%;
+    background: var(--rojo);
+  }
+  .sd-banda img {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-height: 64px;
+    object-fit: contain;
+    object-position: left center;
+    filter: brightness(0);
+  }
+  .sd-banda .logros-platino {
+    flex: none;
+    width: clamp(46px, 4.4vw, 64px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .memoria-datos {
+    grid-area: datos;
+    display: grid;
+    justify-items: end;
+    gap: 18px;
+  }
+  .memoria .nombre-partida {
+    max-width: 100%;
+    text-align: right;
+  }
+  .memoria .nombre-partida .corchetes {
+    color: var(--acido);
+    font: clamp(1.4rem, 2.2vw, 2.3rem)/1.1 var(--letra-sistema);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--acido) 70%, transparent);
+    overflow-wrap: anywhere;
+  }
+  .memoria .campo-nombre-partida {
+    flex: none;
+    width: min(420px, 100%);
+  }
+  .memoria .logros-cabeza {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    margin: 0;
+  }
+  .memoria .tarjeta-acciones {
+    flex: none;
+    justify-content: flex-end;
+    margin: 0;
+    align-self: auto;
+  }
+  .memoria .tarjeta-estado {
+    margin: 0;
+  }
+  .memoria .perfil-partida {
+    grid-area: foto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-width: 7px;
+    box-shadow: 0 0 0 2px #0b3a8f, 6px 6px 0 #000;
+  }
+  .lugar-perfiles {
+    grid-area: perfiles;
+  }
+  .lugar-perfiles:empty {
+    display: none;
+  }
+  .lugar-perfiles .perfil-grilla {
+    margin: 0;
+  }
+  /* Las ventanas de cada color: encima de la memory card, en cascada, y se mueven por toda la pantalla */
+  .ventanas-logros {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .ventanas-logros > * {
+    pointer-events: auto;
+  }
+  .panel-logros .ventana-movil.ventana-nivel {
+    width: min(690px, 100%);
+    border: 2px solid #000;
+    border-radius: 7px 7px 3px 3px;
+    background: #0b0b0b;
+    color: #e8e5de;
+    box-shadow: 0 0 0 2px var(--color-slide), 5px 5px 0 #000;
+  }
+  .ventana-nivel .ventanita-barra {
     border-radius: 5px 5px 0 0;
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-slide) 70%, #fff), var(--color-slide) 50%, color-mix(in srgb, var(--color-slide) 60%, #000));
-    color: #fff;
     font: 700 13px/1.2 var(--letra-pixel);
     text-shadow: 1px 1px 0 #000;
+  }
+  .ventana-nivel .ventanita-barra > span:first-child {
+    flex: 1;
+  }
+  .logros-slide-cuenta {
+    color: #fff;
   }
   .logros-grilla {
     list-style: none;
@@ -193,31 +388,45 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 12px 6px;
   }
-  .logros-flecha {
-    align-self: center;
-    width: 34px;
-    height: 64px;
-    border: 2px solid #000;
-    border-radius: 6px;
-    background: linear-gradient(180deg, #4a4a4a, #151515);
-    color: var(--acido);
-    font: 18px/1 var(--letra-pixel);
-    box-shadow: 0 3px 0 #000;
-    cursor: var(--cursor-mano);
+  .ventana-nivel .logros-grilla {
+    min-height: 60px;
   }
-  .logros-flecha-izq { grid-area: izq; }
-  .logros-flecha-der { grid-area: der; }
-  .logros-flecha:is(:hover, :focus-visible) {
-    background: var(--acido);
-    color: #000;
+  @media (max-width: 1000px) {
+    .panel-logros.memoria {
+      grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+      grid-template-areas: "sd datos" "sd foto" "perfiles perfiles";
+    }
+    .memoria .perfil-partida {
+      justify-self: end;
+      width: 160px;
+    }
+    .memoria .logros-cabeza {
+      flex-wrap: wrap;
+    }
   }
-  .logros-platino {
-    grid-area: platino;
-    justify-self: center;
-    width: clamp(96px, 10vw, 128px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  @media (max-width: 760px) {
+    .panel-logros.memoria {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "sd" "datos" "foto" "perfiles";
+    }
+    .tarjeta-sd {
+      justify-self: center;
+      width: min(100%, 360px);
+    }
+    .memoria-datos {
+      justify-items: center;
+    }
+    .memoria .nombre-partida {
+      text-align: center;
+    }
+    .memoria .logros-cabeza {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .memoria .perfil-partida {
+      justify-self: center;
+      width: 120px;
+    }
   }
   /* Imagen de perfil de la partida, como las cuentas de Windows XP */
   .perfil-partida {

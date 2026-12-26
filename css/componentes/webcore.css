@@ -321,6 +321,37 @@
     font: 700 13px/1 Tahoma, sans-serif;
     cursor: var(--cursor-mano);
   }
+  /* 16.0: ventanas que se mueven (js/comun.js ventanaMovil): «_» azul junto a la ✕, y minimizadas quedan
+     solo en su barra */
+  .ventanita-botones-barra {
+    display: flex;
+    flex: none;
+    gap: 3px;
+  }
+  .ventanita-minimizar {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0 0 6px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #7fa6f7, #2d5fd6 55%, #1d47b0);
+    color: #fff;
+    font: 700 13px/1 Tahoma, sans-serif;
+    cursor: var(--cursor-mano);
+  }
+  .ventanita-minimizar:focus-visible,
+  .ventana-movil .ventanita-cerrar:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+  }
+  .ventana-movil {
+    width: min(355px, calc(100vw - 24px));
+  }
+  .ventana-movil.minimizada {
+    padding-bottom: 0;
+  }
   .ventanita-cuerpo {
     display: grid;
     grid-template-columns: 34px minmax(0, 1fr);

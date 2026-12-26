@@ -161,172 +161,172 @@
 }
 @layer sitio {
   :root {
-    --cursor-flecha: url("/assets/cursores/basura/flecha.png?v=15.4") 1 1, default;
-    --cursor-mano: url("/assets/cursores/basura/mano.png?v=15.4") 6 0, pointer;
-    --cursor-texto: url("/assets/cursores/basura/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/basura/espera.png?v=15.4") 8 11, wait;
-    --cursor-prohibido: url("/assets/cursores/basura/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/basura/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/basura/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/basura/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/basura/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/basura/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/basura/flecha.png?v=16.0") 1 1, default;
+    --cursor-mano: url("/assets/cursores/basura/mano.png?v=16.0") 6 0, pointer;
+    --cursor-texto: url("/assets/cursores/basura/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/basura/espera.png?v=16.0") 8 11, wait;
+    --cursor-prohibido: url("/assets/cursores/basura/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/basura/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/basura/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/basura/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/basura/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/basura/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="fosforo"] {
-    --cursor-flecha: url("/assets/cursores/fosforo/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/fosforo/mano.png?v=15.4") 11 11, pointer;
-    --cursor-texto: url("/assets/cursores/fosforo/texto.png?v=15.4") 4 10, text;
-    --cursor-espera: url("/assets/cursores/fosforo/espera.png?v=15.4") 11 11, wait;
-    --cursor-prohibido: url("/assets/cursores/fosforo/prohibido.png?v=15.4") 10 10, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/fosforo/lupa-mas.png?v=15.4") 11 11, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/fosforo/lupa-menos.png?v=15.4") 11 11, zoom-out;
-    --cursor-mira: url("/assets/cursores/fosforo/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/fosforo/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/fosforo/arrastrar.png?v=15.4") 13 13, grabbing;
+    --cursor-flecha: url("/assets/cursores/fosforo/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/fosforo/mano.png?v=16.0") 11 11, pointer;
+    --cursor-texto: url("/assets/cursores/fosforo/texto.png?v=16.0") 4 10, text;
+    --cursor-espera: url("/assets/cursores/fosforo/espera.png?v=16.0") 11 11, wait;
+    --cursor-prohibido: url("/assets/cursores/fosforo/prohibido.png?v=16.0") 10 10, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/fosforo/lupa-mas.png?v=16.0") 11 11, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/fosforo/lupa-menos.png?v=16.0") 11 11, zoom-out;
+    --cursor-mira: url("/assets/cursores/fosforo/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/fosforo/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/fosforo/arrastrar.png?v=16.0") 13 13, grabbing;
   }
   :root[data-cursor="plata"] {
-    --cursor-flecha: url("/assets/cursores/plata/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/plata/mano.png?v=15.4") 13 13, pointer;
-    --cursor-texto: url("/assets/cursores/plata/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/plata/espera.png?v=15.4") 11 11, wait;
-    --cursor-prohibido: url("/assets/cursores/plata/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/plata/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/plata/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/plata/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/plata/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/plata/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/plata/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/plata/mano.png?v=16.0") 13 13, pointer;
+    --cursor-texto: url("/assets/cursores/plata/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/plata/espera.png?v=16.0") 11 11, wait;
+    --cursor-prohibido: url("/assets/cursores/plata/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/plata/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/plata/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/plata/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/plata/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/plata/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="plaga"] {
-    --cursor-flecha: url("/assets/cursores/plaga/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/plaga/mano.png?v=15.4") 12 11, pointer;
-    --cursor-texto: url("/assets/cursores/plaga/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/plaga/espera.png?v=15.4") 12 8, wait;
-    --cursor-prohibido: url("/assets/cursores/plaga/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/plaga/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/plaga/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/plaga/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/plaga/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/plaga/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/plaga/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/plaga/mano.png?v=16.0") 12 11, pointer;
+    --cursor-texto: url("/assets/cursores/plaga/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/plaga/espera.png?v=16.0") 12 8, wait;
+    --cursor-prohibido: url("/assets/cursores/plaga/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/plaga/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/plaga/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/plaga/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/plaga/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/plaga/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="tinta"] {
-    --cursor-flecha: url("/assets/cursores/tinta/flecha.png?v=15.4") 2 0, default;
-    --cursor-mano: url("/assets/cursores/tinta/mano.png?v=15.4") 11 11, pointer;
-    --cursor-texto: url("/assets/cursores/tinta/texto.png?v=15.4") 2 10, text;
-    --cursor-espera: url("/assets/cursores/tinta/espera.png?v=15.4") 11 10, wait;
-    --cursor-prohibido: url("/assets/cursores/tinta/prohibido.png?v=15.4") 12 12, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/tinta/lupa-mas.png?v=15.4") 10 10, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/tinta/lupa-menos.png?v=15.4") 10 10, zoom-out;
-    --cursor-mira: url("/assets/cursores/tinta/mira.png?v=15.4") 14 14, crosshair;
-    --cursor-mapa: url("/assets/cursores/tinta/mapa.png?v=15.4") 9 25, grab;
-    --cursor-arrastrar: url("/assets/cursores/tinta/arrastrar.png?v=15.4") 13 13, grabbing;
+    --cursor-flecha: url("/assets/cursores/tinta/flecha.png?v=16.0") 2 0, default;
+    --cursor-mano: url("/assets/cursores/tinta/mano.png?v=16.0") 11 11, pointer;
+    --cursor-texto: url("/assets/cursores/tinta/texto.png?v=16.0") 2 10, text;
+    --cursor-espera: url("/assets/cursores/tinta/espera.png?v=16.0") 11 10, wait;
+    --cursor-prohibido: url("/assets/cursores/tinta/prohibido.png?v=16.0") 12 12, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/tinta/lupa-mas.png?v=16.0") 10 10, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/tinta/lupa-menos.png?v=16.0") 10 10, zoom-out;
+    --cursor-mira: url("/assets/cursores/tinta/mira.png?v=16.0") 14 14, crosshair;
+    --cursor-mapa: url("/assets/cursores/tinta/mapa.png?v=16.0") 9 25, grab;
+    --cursor-arrastrar: url("/assets/cursores/tinta/arrastrar.png?v=16.0") 13 13, grabbing;
   }
   :root[data-cursor="rosita"] {
-    --cursor-flecha: url("/assets/cursores/rosita/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/rosita/mano.png?v=15.4") 12 11, pointer;
-    --cursor-texto: url("/assets/cursores/rosita/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/rosita/espera.png?v=15.4") 12 11, wait;
-    --cursor-prohibido: url("/assets/cursores/rosita/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/rosita/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/rosita/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/rosita/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/rosita/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/rosita/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/rosita/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/rosita/mano.png?v=16.0") 12 11, pointer;
+    --cursor-texto: url("/assets/cursores/rosita/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/rosita/espera.png?v=16.0") 12 11, wait;
+    --cursor-prohibido: url("/assets/cursores/rosita/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/rosita/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/rosita/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/rosita/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/rosita/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/rosita/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="bling"] {
-    --cursor-flecha: url("/assets/cursores/bling/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/bling/mano.png?v=15.4") 10 13, pointer;
-    --cursor-texto: url("/assets/cursores/bling/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/bling/espera.png?v=15.4") 11 13, wait;
-    --cursor-prohibido: url("/assets/cursores/bling/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/bling/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/bling/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/bling/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/bling/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/bling/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/bling/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/bling/mano.png?v=16.0") 10 13, pointer;
+    --cursor-texto: url("/assets/cursores/bling/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/bling/espera.png?v=16.0") 11 13, wait;
+    --cursor-prohibido: url("/assets/cursores/bling/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/bling/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/bling/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/bling/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/bling/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/bling/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="neon"] {
-    --cursor-flecha: url("/assets/cursores/neon/flecha.png?v=15.4") 2 0, default;
-    --cursor-mano: url("/assets/cursores/neon/mano.png?v=15.4") 13 15, pointer;
-    --cursor-texto: url("/assets/cursores/neon/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/neon/espera.png?v=15.4") 13 10, wait;
-    --cursor-prohibido: url("/assets/cursores/neon/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/neon/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/neon/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/neon/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/neon/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/neon/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/neon/flecha.png?v=16.0") 2 0, default;
+    --cursor-mano: url("/assets/cursores/neon/mano.png?v=16.0") 13 15, pointer;
+    --cursor-texto: url("/assets/cursores/neon/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/neon/espera.png?v=16.0") 13 10, wait;
+    --cursor-prohibido: url("/assets/cursores/neon/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/neon/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/neon/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/neon/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/neon/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/neon/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="marea"] {
-    --cursor-flecha: url("/assets/cursores/marea/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/marea/mano.png?v=15.4") 12 13, pointer;
-    --cursor-texto: url("/assets/cursores/marea/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/marea/espera.png?v=15.4") 10 12, wait;
-    --cursor-prohibido: url("/assets/cursores/marea/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/marea/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/marea/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/marea/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/marea/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/marea/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/marea/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/marea/mano.png?v=16.0") 12 13, pointer;
+    --cursor-texto: url("/assets/cursores/marea/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/marea/espera.png?v=16.0") 10 12, wait;
+    --cursor-prohibido: url("/assets/cursores/marea/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/marea/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/marea/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/marea/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/marea/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/marea/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="kraft"] {
-    --cursor-flecha: url("/assets/cursores/kraft/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/kraft/mano.png?v=15.4") 10 13, pointer;
-    --cursor-texto: url("/assets/cursores/kraft/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/kraft/espera.png?v=15.4") 12 13, wait;
-    --cursor-prohibido: url("/assets/cursores/kraft/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/kraft/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/kraft/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/kraft/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/kraft/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/kraft/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/kraft/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/kraft/mano.png?v=16.0") 10 13, pointer;
+    --cursor-texto: url("/assets/cursores/kraft/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/kraft/espera.png?v=16.0") 12 13, wait;
+    --cursor-prohibido: url("/assets/cursores/kraft/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/kraft/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/kraft/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/kraft/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/kraft/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/kraft/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="xerox"] {
-    --cursor-flecha: url("/assets/cursores/xerox/flecha.png?v=15.4") 2 0, default;
-    --cursor-mano: url("/assets/cursores/xerox/mano.png?v=15.4") 11 14, pointer;
-    --cursor-texto: url("/assets/cursores/xerox/texto.png?v=15.4") 4 12, text;
-    --cursor-espera: url("/assets/cursores/xerox/espera.png?v=15.4") 11 14, wait;
-    --cursor-prohibido: url("/assets/cursores/xerox/prohibido.png?v=15.4") 12 12, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/xerox/lupa-mas.png?v=15.4") 10 10, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/xerox/lupa-menos.png?v=15.4") 10 10, zoom-out;
-    --cursor-mira: url("/assets/cursores/xerox/mira.png?v=15.4") 14 14, crosshair;
-    --cursor-mapa: url("/assets/cursores/xerox/mapa.png?v=15.4") 9 25, grab;
-    --cursor-arrastrar: url("/assets/cursores/xerox/arrastrar.png?v=15.4") 13 13, grabbing;
+    --cursor-flecha: url("/assets/cursores/xerox/flecha.png?v=16.0") 2 0, default;
+    --cursor-mano: url("/assets/cursores/xerox/mano.png?v=16.0") 11 14, pointer;
+    --cursor-texto: url("/assets/cursores/xerox/texto.png?v=16.0") 4 12, text;
+    --cursor-espera: url("/assets/cursores/xerox/espera.png?v=16.0") 11 14, wait;
+    --cursor-prohibido: url("/assets/cursores/xerox/prohibido.png?v=16.0") 12 12, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/xerox/lupa-mas.png?v=16.0") 10 10, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/xerox/lupa-menos.png?v=16.0") 10 10, zoom-out;
+    --cursor-mira: url("/assets/cursores/xerox/mira.png?v=16.0") 14 14, crosshair;
+    --cursor-mapa: url("/assets/cursores/xerox/mapa.png?v=16.0") 9 25, grab;
+    --cursor-arrastrar: url("/assets/cursores/xerox/arrastrar.png?v=16.0") 13 13, grabbing;
   }
   :root[data-cursor="jugador"] {
-    --cursor-flecha: url("/assets/cursores/jugador/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/jugador/mano.png?v=15.4") 13 8, pointer;
-    --cursor-texto: url("/assets/cursores/jugador/texto.png?v=15.4") 4 10, text;
-    --cursor-espera: url("/assets/cursores/jugador/espera.png?v=15.4") 9 10, wait;
-    --cursor-prohibido: url("/assets/cursores/jugador/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/jugador/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/jugador/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/jugador/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/jugador/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/jugador/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/jugador/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/jugador/mano.png?v=16.0") 13 8, pointer;
+    --cursor-texto: url("/assets/cursores/jugador/texto.png?v=16.0") 4 10, text;
+    --cursor-espera: url("/assets/cursores/jugador/espera.png?v=16.0") 9 10, wait;
+    --cursor-prohibido: url("/assets/cursores/jugador/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/jugador/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/jugador/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/jugador/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/jugador/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/jugador/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="cachureo"] {
-    --cursor-flecha: url("/assets/cursores/cachureo/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/cachureo/mano.png?v=15.4") 11 12, pointer;
-    --cursor-texto: url("/assets/cursores/cachureo/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/cachureo/espera.png?v=15.4") 8 10, wait;
-    --cursor-prohibido: url("/assets/cursores/cachureo/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/cachureo/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/cachureo/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/cachureo/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/cachureo/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/cachureo/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/cachureo/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/cachureo/mano.png?v=16.0") 11 12, pointer;
+    --cursor-texto: url("/assets/cursores/cachureo/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/cachureo/espera.png?v=16.0") 8 10, wait;
+    --cursor-prohibido: url("/assets/cursores/cachureo/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/cachureo/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/cachureo/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/cachureo/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/cachureo/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/cachureo/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   :root[data-cursor="estuche"] {
-    --cursor-flecha: url("/assets/cursores/estuche/flecha.png?v=15.4") 1 0, default;
-    --cursor-mano: url("/assets/cursores/estuche/mano.png?v=15.4") 9 15, pointer;
-    --cursor-texto: url("/assets/cursores/estuche/texto.png?v=15.4") 3 11, text;
-    --cursor-espera: url("/assets/cursores/estuche/espera.png?v=15.4") 10 7, wait;
-    --cursor-prohibido: url("/assets/cursores/estuche/prohibido.png?v=15.4") 11 11, not-allowed;
-    --cursor-lupa-mas: url("/assets/cursores/estuche/lupa-mas.png?v=15.4") 9 9, zoom-in;
-    --cursor-lupa-menos: url("/assets/cursores/estuche/lupa-menos.png?v=15.4") 9 9, zoom-out;
-    --cursor-mira: url("/assets/cursores/estuche/mira.png?v=15.4") 13 13, crosshair;
-    --cursor-mapa: url("/assets/cursores/estuche/mapa.png?v=15.4") 8 23, grab;
-    --cursor-arrastrar: url("/assets/cursores/estuche/arrastrar.png?v=15.4") 12 12, grabbing;
+    --cursor-flecha: url("/assets/cursores/estuche/flecha.png?v=16.0") 1 0, default;
+    --cursor-mano: url("/assets/cursores/estuche/mano.png?v=16.0") 9 15, pointer;
+    --cursor-texto: url("/assets/cursores/estuche/texto.png?v=16.0") 3 11, text;
+    --cursor-espera: url("/assets/cursores/estuche/espera.png?v=16.0") 10 7, wait;
+    --cursor-prohibido: url("/assets/cursores/estuche/prohibido.png?v=16.0") 11 11, not-allowed;
+    --cursor-lupa-mas: url("/assets/cursores/estuche/lupa-mas.png?v=16.0") 9 9, zoom-in;
+    --cursor-lupa-menos: url("/assets/cursores/estuche/lupa-menos.png?v=16.0") 9 9, zoom-out;
+    --cursor-mira: url("/assets/cursores/estuche/mira.png?v=16.0") 13 13, crosshair;
+    --cursor-mapa: url("/assets/cursores/estuche/mapa.png?v=16.0") 8 23, grab;
+    --cursor-arrastrar: url("/assets/cursores/estuche/arrastrar.png?v=16.0") 12 12, grabbing;
   }
   @media (pointer: fine) {
     html {
@@ -4792,8 +4792,7 @@
     background: transparent;
     color: var(--hueso);
   }
-  .boton.boton-secundario,
-  details.eventos-pasados > summary {
+  .boton.boton-secundario {
     min-height: 40px;
     padding: 0 16px;
     border: 1px solid var(--rojo-sombra);
@@ -4803,7 +4802,7 @@
     font: 700 var(--cuerpo-sistema)/1 var(--letra-sistema);
     box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 3px 3px 0 rgba(0, 0, 0, .55);
   }
-  :is(.boton.boton-secundario, details.eventos-pasados > summary):is(:hover, :focus-visible) {
+  .boton.boton-secundario:is(:hover, :focus-visible) {
     background: linear-gradient(#ffffff, #fff2b8);
     color: var(--tinta-fotocopia);
     transform: translate(-1px, -1px);
@@ -5772,12 +5771,6 @@
       max-height: 110px;
     }
   }
-  .corte-cartelera::after {
-    height: 1px;
-    flex: 1;
-    background: var(--borde);
-    content:none;
-  }
   .mini-cartelera {
     height:auto;
     background:transparent;
@@ -5801,14 +5794,6 @@
       grid-template-columns:47px minmax(0,1fr) 81px;
     }
   }
-  .eventos-proximos > .corte-cartelera {
-    color: var(--rojo);
-    font-size: .9rem;
-    gap: .55rem;
-  }
-  .eventos-proximos .estrella {
-    flex: none;
-  }
   .ticket {
     position: relative;
   }
@@ -5826,21 +5811,6 @@
     height: 34px;
     transform: rotate(3deg);
     pointer-events: none;
-  }
-  .corte-cartelera {
-    display: flex;
-    gap: 1em;
-    align-items: center;
-    color: #c2bfb8;
-    text-transform: uppercase;
-    border-top:1px solid var(--borde);
-    padding-block:10px 6px;
-    margin:8px 0;
-    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
-    letter-spacing: 0;
-  }
-  .eventos-proximos > .corte-cartelera {
-    font-size: 20px;
   }
   @media (max-width: 760px) {
     .sello-proxima {
@@ -6157,44 +6127,235 @@
   .tarjeta-estado:empty {
     display: none;
   }
-  .lista-logros {
+  .panel-logros.memoria {
+    position: relative;
+    isolation: isolate;  
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr) 34px;
-    grid-template-areas: "izq vista der" "platino platino platino";
-    align-items: center;
-    gap: 12px 10px;
-  }
-  .logros-vista {
-    grid-area: vista;
-    overflow: hidden;
-    padding: 6px 4px 10px;
-  }
-  .logros-pista {
-    display: flex;
-    gap: 24px;
-    transform: translateX(calc(var(--slide, 0) * (-100% - 24px)));
-    transition: transform .35s steps(7);
-  }
-  .logros-slide {
-    flex: 0 0 100%;
-    border: 2px solid #000;
-    border-radius: 7px 7px 3px 3px;
-    background: #0b0b0b;
-    box-shadow: 0 0 0 2px var(--color-slide), 4px 4px 0 #000;
+    grid-template-columns: minmax(280px, 440px) minmax(0, 1fr) clamp(180px, 18vw, 294px);
+    grid-template-areas: "sd datos foto" "sd perfiles perfiles";
+    align-items: start;
+    gap: 26px clamp(18px, 3vw, 40px);
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
   }
   .slide-verde { --color-slide: var(--nivel-1, #35e05a); }
   .slide-azul { --color-slide: var(--nivel-2, #3a7bff); }
   .slide-rojo { --color-slide: var(--nivel-3, #ff2b2b); }
   .slide-morado { --color-slide: var(--nivel-5, #a944ff); }
-  .logros-slide-barra {
+  .tarjeta-sd {
+    grid-area: sd;
+    position: relative;
+    padding: 11% 6.5% 12%;
+    border-radius: 14px 0 12px 12px;
+    background: linear-gradient(135deg, #4a4a4a, #262626 60%, #1c1c1c);
+    clip-path: polygon(0 0, 80% 0, 100% 13%, 100% 100%, 0 100%);
+    box-shadow: inset 0 0 0 3px #111, inset 4px 4px 0 rgba(255, 255, 255, .12);
+  }
+  .tarjeta-sd::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 24%;
+    width: 9px;
+    height: 46px;
+    border-radius: 0 3px 3px 0;
+    background: #9b9b9b;
+    box-shadow: inset -2px 0 0 #555;
+  }
+  .tarjeta-sd::after {
+    content: "";
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 3.5%;
+    height: 9px;
+    border: 2px solid #111;
+    border-radius: 6px;
+    background: #2c2c2c;
+  }
+  .sd-etiqueta {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    padding-top: 9%;
+    border-radius: 18px 18px 6px 6px;
+    background: linear-gradient(#ececec, #cdcdcd);
+  }
+  .sd-etiqueta > * {
+    flex: none;
+  }
+  .sd-titulo {
+    margin: 0;
+    padding: 0 4% 0 6%;
+    color: #f2efc4;
+    font: 400 11.5cqi/1.1 var(--letra-pixel);
+    letter-spacing: -.05em;
+    white-space: nowrap;
+    text-shadow: 3px 0 #9d9d9d, -2px 0 #fff, 4px 4px 0 #8a8a8a, 0 0 1px #555;
+    transform: skewX(-6deg) scaleY(1.9);
+    transform-origin: 50% 0;
+    margin-bottom: 1em;  
+  }
+  .sd-ayuda {
+    margin: 6px 0 8px;
+    padding-inline: 4%;
+    color: #111;
+    font: 700 max(13px, 3.7cqi)/1.2 Arial, Helvetica, sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .panel-logros.memoria .lista-logros {
+    display: block;
+    margin: 0 4%;
+    padding: 6px;
+    background: #111;
+  }
+  .logros-nodos {
     display: flex;
     justify-content: space-between;
-    padding: 5px 10px 4px;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .logros-nodo {
+    --color-nodo: var(--nivel-1, #35e05a);
+    flex: 6 1 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: var(--cursor-mano);
+  }
+  .nodo-azul { --color-nodo: var(--nivel-2, #2ff3ff); }
+  .nodo-rojo { --color-nodo: var(--nivel-3, #ff2b2b); }
+  .nodo-morado { --color-nodo: var(--nivel-5, #a944ff); flex: 2 1 0; }
+  .logros-nodo-celdas {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .nodo-morado .logros-nodo-celdas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .logros-nodo-celdas i {
+    aspect-ratio: 1;
+    background: #d6d6d6;
+  }
+  .logros-nodo-celdas i.prendido {
+    background: var(--color-nodo);
+  }
+  .logros-nodo-celdas i.pronto {
+    background: repeating-linear-gradient(45deg, #d6d6d6 0 2px, #7d7d7d 2px 4px);
+  }
+  .logros-nodo:is(:hover, :focus-visible) {
+    outline: 2px solid var(--acido);
+    outline-offset: 3px;
+  }
+  .sd-banda {
+    display: flex;
+    align-items: center;
+    gap: 6%;
+    min-height: 19%;
+    margin-top: 10px;
+    padding: 6px 6%;
+    background: var(--rojo);
+  }
+  .sd-banda img {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-height: 64px;
+    object-fit: contain;
+    object-position: left center;
+    filter: brightness(0);
+  }
+  .sd-banda .logros-platino {
+    flex: none;
+    width: clamp(46px, 4.4vw, 64px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .memoria-datos {
+    grid-area: datos;
+    display: grid;
+    justify-items: end;
+    gap: 18px;
+  }
+  .memoria .nombre-partida {
+    max-width: 100%;
+    text-align: right;
+  }
+  .memoria .nombre-partida .corchetes {
+    color: var(--acido);
+    font: clamp(1.4rem, 2.2vw, 2.3rem)/1.1 var(--letra-sistema);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--acido) 70%, transparent);
+    overflow-wrap: anywhere;
+  }
+  .memoria .campo-nombre-partida {
+    flex: none;
+    width: min(420px, 100%);
+  }
+  .memoria .logros-cabeza {
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    margin: 0;
+  }
+  .memoria .tarjeta-acciones {
+    flex: none;
+    justify-content: flex-end;
+    margin: 0;
+    align-self: auto;
+  }
+  .memoria .tarjeta-estado {
+    margin: 0;
+  }
+  .memoria .perfil-partida {
+    grid-area: foto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-width: 7px;
+    box-shadow: 0 0 0 2px #0b3a8f, 6px 6px 0 #000;
+  }
+  .lugar-perfiles {
+    grid-area: perfiles;
+  }
+  .lugar-perfiles:empty {
+    display: none;
+  }
+  .lugar-perfiles .perfil-grilla {
+    margin: 0;
+  }
+  .ventanas-logros {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+  .ventanas-logros > * {
+    pointer-events: auto;
+  }
+  .panel-logros .ventana-movil.ventana-nivel {
+    width: min(690px, 100%);
+    border: 2px solid #000;
+    border-radius: 7px 7px 3px 3px;
+    background: #0b0b0b;
+    color: #e8e5de;
+    box-shadow: 0 0 0 2px var(--color-slide), 5px 5px 0 #000;
+  }
+  .ventana-nivel .ventanita-barra {
     border-radius: 5px 5px 0 0;
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-slide) 70%, #fff), var(--color-slide) 50%, color-mix(in srgb, var(--color-slide) 60%, #000));
-    color: #fff;
     font: 700 13px/1.2 var(--letra-pixel);
     text-shadow: 1px 1px 0 #000;
+  }
+  .ventana-nivel .ventanita-barra > span:first-child {
+    flex: 1;
+  }
+  .logros-slide-cuenta {
+    color: #fff;
   }
   .logros-grilla {
     list-style: none;
@@ -6204,31 +6365,45 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 12px 6px;
   }
-  .logros-flecha {
-    align-self: center;
-    width: 34px;
-    height: 64px;
-    border: 2px solid #000;
-    border-radius: 6px;
-    background: linear-gradient(180deg, #4a4a4a, #151515);
-    color: var(--acido);
-    font: 18px/1 var(--letra-pixel);
-    box-shadow: 0 3px 0 #000;
-    cursor: var(--cursor-mano);
+  .ventana-nivel .logros-grilla {
+    min-height: 60px;
   }
-  .logros-flecha-izq { grid-area: izq; }
-  .logros-flecha-der { grid-area: der; }
-  .logros-flecha:is(:hover, :focus-visible) {
-    background: var(--acido);
-    color: #000;
+  @media (max-width: 1000px) {
+    .panel-logros.memoria {
+      grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+      grid-template-areas: "sd datos" "sd foto" "perfiles perfiles";
+    }
+    .memoria .perfil-partida {
+      justify-self: end;
+      width: 160px;
+    }
+    .memoria .logros-cabeza {
+      flex-wrap: wrap;
+    }
   }
-  .logros-platino {
-    grid-area: platino;
-    justify-self: center;
-    width: clamp(96px, 10vw, 128px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  @media (max-width: 760px) {
+    .panel-logros.memoria {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "sd" "datos" "foto" "perfiles";
+    }
+    .tarjeta-sd {
+      justify-self: center;
+      width: min(100%, 360px);
+    }
+    .memoria-datos {
+      justify-items: center;
+    }
+    .memoria .nombre-partida {
+      text-align: center;
+    }
+    .memoria .logros-cabeza {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .memoria .perfil-partida {
+      justify-self: center;
+      width: 120px;
+    }
   }
   .perfil-partida {
     width: 64px;
@@ -7656,6 +7831,35 @@
     color: #fff;
     font: 700 13px/1 Tahoma, sans-serif;
     cursor: var(--cursor-mano);
+  }
+  .ventanita-botones-barra {
+    display: flex;
+    flex: none;
+    gap: 3px;
+  }
+  .ventanita-minimizar {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    padding: 0 0 6px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #7fa6f7, #2d5fd6 55%, #1d47b0);
+    color: #fff;
+    font: 700 13px/1 Tahoma, sans-serif;
+    cursor: var(--cursor-mano);
+  }
+  .ventanita-minimizar:focus-visible,
+  .ventana-movil .ventanita-cerrar:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 1px;
+  }
+  .ventana-movil {
+    width: min(355px, calc(100vw - 24px));
+  }
+  .ventana-movil.minimizada {
+    padding-bottom: 0;
   }
   .ventanita-cuerpo {
     display: grid;
@@ -12472,102 +12676,202 @@
   }
 }
 @layer sitio {
-  .collage-manifiesto {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    align-items: start;
-    gap: 34px 26px;
-    max-width: 1240px;
-    margin: 0 auto;
+  @media (min-width: 761px) {
+    .techo-inicio .barra-sistema {
+      position: sticky;
+      top: 0;
+    }
+    .techo-inicio .cartelera {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: calc(100svh - var(--alto-barra-sistema, 53px) - var(--alto-menu, 50px));
+      padding-block: 28px 44px;
+      background:
+        linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--rojo) 55%, transparent) 100%),
+        url("../assets/decoracion/fondos/cartelera-noctan.webp") center / cover,
+        #050505;
+    }
+    .barra-anclas.fija {
+      position: sticky;
+      top: var(--alto-menu, 50px);
+      z-index: 11;
+      max-height: none;
+      overflow: visible;
+      visibility: visible;
+      border-block: 1px solid var(--tinta-fotocopia);
+      animation: none;
+    }
   }
-  .papel {
-    position: relative;
-    margin: 0;
-    padding: 16px 20px;
-    font: 700 var(--cuerpo-texto)/1.4 var(--letra-texto);
-    box-shadow: 5px 5px 0 rgba(0, 0, 0, .55);
-    transform: rotate(var(--giro, 0deg)) translateY(var(--salto, 0));
+  @media (max-width: 760px) {
+    .techo-inicio {
+      display: contents;
+    }
   }
-  .papel p { margin: 0; }
-  .papel:nth-of-type(4n + 1) { --giro: -1.6deg; --salto: 4px; --cinta-x: 18%; }
-  .papel:nth-of-type(4n + 2) { --giro: 1.3deg; --salto: -6px; --cinta-x: 62%; }
-  .papel:nth-of-type(4n + 3) { --giro: -.8deg; --salto: 8px; --cinta-x: 38%; }
-  .papel:nth-of-type(4n) { --giro: 2deg; --salto: -2px; --cinta-x: 70%; }
-  .papel:first-of-type {
-    font-size: clamp(1.1rem, 1.8vw, 1.45rem);
-    line-height: 1.2;
+  .ticket.pasada > :not(.timbre-se-hizo) {
+    filter: grayscale(1);
   }
-  .papel.con-foto {
-    padding-bottom: 110px;
+  .timbre-se-hizo {
+    position: absolute;
     z-index: 2;
+    top: 50%;
+    right: 14%;
+    padding: .08em .4em;
+    border: 5px double currentColor;
+    color: var(--rojo);
+    font: 900 clamp(1.5rem, 3vw, 2.6rem)/1 var(--display);
+    letter-spacing: .06em;
+    transform: translateY(-50%) rotate(-14deg);
+    opacity: .88;
+    mix-blend-mode: multiply;
+    pointer-events: none;
   }
-  .papel::before {
-    content: "";
+  @media (min-width: 761px) {
+    .mazo-cartelera {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(56px, 5vw, 72px);
+      gap: clamp(18px, 3vw, 56px);
+    }
+    .mazo-cartas {
+      display: grid;
+      padding-bottom: calc((var(--cartas) - 1) * 58px);
+    }
+    .mazo-cartas > .ticket {
+      grid-area: 1 / 1;
+      margin: 0;
+      transition: transform .3s steps(5);
+    }
+    .mazo-cartas > [data-pos="0"] { z-index: 5; }
+    .mazo-cartas > [data-pos="1"] { z-index: 4; --tinte: #2f6bff; transform: translateY(58px); }
+    .mazo-cartas > [data-pos="2"] { z-index: 3; --tinte: #19b83a; transform: translateY(116px); }
+    .mazo-cartas > [data-pos="3"] { z-index: 2; --tinte: #a6a113; transform: translateY(174px); }
+    .mazo-cartas > [data-pos="4"] { z-index: 1; --tinte: #7417c9; transform: translateY(232px); }
+    .mazo-cartas > .ticket:not([data-pos="0"])::after {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      inset: -1px;
+      border-top: 3px solid var(--tinte);
+      background: color-mix(in srgb, var(--tinte) 72%, transparent);
+      pointer-events: none;
+    }
+    .mazo-cartas > .ticket:not([data-pos="0"]) .sello-proxima {
+      display: none;
+    }
+    .mazo-flechas {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: clamp(16px, 3vh, 34px);
+    }
+    .mazo-flecha {
+      border: 0;
+      background: var(--rojo);
+      color: #000;
+      font: 900 clamp(2rem, 3vw, 3rem)/1 var(--display);
+      box-shadow: 5px 5px 0 #000;
+      cursor: var(--cursor-mano);
+    }
+    .mazo-flecha:is(:hover, :focus-visible) {
+      background: var(--acido);
+    }
+    .mazo-flecha:active {
+      transform: translate(2px, 2px);
+      box-shadow: 3px 3px 0 #000;
+    }
+    .mazo-cartas:has(> [data-pos="1"]) {
+      cursor: var(--cursor-mano);
+    }
+  }
+  @media (max-width: 760px) {
+    .mazo-flechas {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mazo-cartas > .ticket {
+      transition: none;
+    }
+  }
+  .bienvenida {
+    margin: 0 0 22px;
+    color: #e8e5de;
+    font: 400 clamp(1rem, 1.5vw, 1.35rem)/1.3 var(--letra-texto);
+    text-align: center;
+    text-shadow: 0 0 6px #000;
+  }
+  .bienvenida strong {
+    font-weight: 700;
+  }
+  .escritorio-manifiesto {
+    --ancho-escritorio: min(1720px, calc(100vw - 32px));
+    position: relative;
+    isolation: isolate;  
+    width: var(--ancho-escritorio);
+    min-height: 660px;
+    margin-inline: calc(50% - var(--ancho-escritorio) / 2);
+  }
+  .boton-descubrir {
     position: absolute;
-    top: -10px;
-    left: var(--cinta-x, 40%);
-    width: 64px;
-    height: 18px;
-    background: rgba(241, 240, 233, .7);
-    box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
-    transform: rotate(var(--cinta-giro, -4deg));
-  }
-  .papel-hueso {
-    background: linear-gradient(rgba(241, 240, 233, .93), rgba(241, 240, 233, .93)), url("../assets/decoracion/fotocopia.webp") center/300px, var(--hueso);
-    color: var(--tinta-fotocopia);
-  }
-  .papel-rojo {
-    background: linear-gradient(color-mix(in srgb, var(--rojo-profundo) 86%, transparent), color-mix(in srgb, var(--rojo-profundo) 86%, transparent)), url("../assets/decoracion/fotocopia-oscura.webp") center/300px, var(--rojo-profundo);
-    color: #fff;
-  }
-  .papel-acido {
-    background: var(--acido);
-    color: var(--tinta-fotocopia);
-    font: var(--cuerpo-sistema)/1.2 var(--letra-pixel);
+    z-index: 1;
+    top: 170px;
+    left: 50%;
+    display: grid;
+    place-content: center;
+    gap: .5em;
+    width: min(660px, 90%);
+    min-height: 165px;
+    padding: 18px 24px;
+    border: 3px solid;
+    border-color: #fff #404040 #404040 #fff;
+    background: #c0c0c0;
+    color: #000;
+    font: 700 clamp(1.3rem, 2vw, 2rem)/1.2 Arial, Helvetica, sans-serif;
     text-transform: uppercase;
+    box-shadow: 4px 4px 0 #000;
+    transform: translateX(-50%);
+    cursor: var(--cursor-mano);
   }
-  .papel-cuaderno {
-    background:
-      linear-gradient(90deg, transparent 30px, rgba(255, 55, 47, .55) 30px 32px, transparent 32px),
-      repeating-linear-gradient(transparent 0 24px, rgba(80, 140, 220, .35) 24px 25px),
-      #f6f3ea;
-    padding-left: 42px;
-    color: #1d2a44;
-    font: 400 var(--cuerpo-texto)/25px var(--mono);
+  .boton-descubrir:is(:hover, :focus-visible) {
+    background: #d4d4d4;
   }
-  .papel-negro {
-    background: radial-gradient(#ffffff10 1px, transparent 1.2px) 0 0 / 3px 3px, #111;
-    color: #f4efe6;
-    border: 2px solid #f4efe6;
-    font-family: var(--mono);
+  .boton-descubrir:focus-visible {
+    outline: 3px dotted #000;
+    outline-offset: -10px;
   }
-  .papel-diario {
-    background: linear-gradient(rgba(232, 226, 210, .95), rgba(232, 226, 210, .95)), url("../assets/decoracion/fotocopia.webp") center/260px, #e8e2d2;
-    color: #1b1a17;
-    font: 400 clamp(1.05rem, 1.6vw, 1.3rem)/1.3 Georgia, "Times New Roman", serif;
-    clip-path: polygon(0 3%, 6% 0, 15% 2%, 27% 0, 41% 3%, 58% 0, 72% 2%, 88% 0, 100% 3%, 99% 52%, 100% 97%, 84% 100%, 66% 97%, 47% 100%, 31% 98%, 14% 100%, 0 97%, 1% 48%);
+  .boton-descubrir:active,
+  .boton-descubrir[data-estado] {
+    border-color: #404040 #fff #fff #404040;
+    background: #6e6e6e;
   }
-  .papel-diario::before { display: none; }
-  .papel-diario.con-foto { clip-path: none; }  
-  .papel mark {
-    padding: 0 .15em;
-    background: linear-gradient(transparent 12%, rgba(255, 55, 47, .85) 12% 88%, transparent 88%);
-    color: #fff;
+  .boton-descubrir[data-estado="cargando"] {
+    cursor: var(--cursor-espera, progress);
   }
-  .collage-foto {
-    position: absolute;
-    right: -12px;
-    bottom: -14px;
-    z-index: 3;
-    width: 104px;
-    margin: 0;
-    padding: 5px 5px 14px;
-    background: #f4f1e8;
-    box-shadow: 4px 5px 0 rgba(0, 0, 0, .55);
-    transform: rotate(var(--giro-foto, 6deg));
+  .boton-descubrir-fin {
+    display: block;
   }
-  .papel:nth-of-type(odd) .collage-foto { --giro-foto: -5deg; }
-  .collage-foto .ampliar {
+  .ventana-manifiesto {
+    width: 355px;
+  }
+  .ventana-manifiesto .ventanita-cuerpo {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 18px 20px;
+  }
+  .ventana-manifiesto .ventanita-icono {
+    width: 52px;
+    height: 52px;
+  }
+  .ventana-manifiesto .ventanita-texto {
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .ventana-foto {
+    width: 230px;
+  }
+  .ventana-foto .ventana-movil-cuerpo {
+    padding: 6px;
+  }
+  .ventana-foto .ampliar {
     display: block;
     width: 100%;
     padding: 0;
@@ -12575,49 +12879,51 @@
     background: none;
     cursor: zoom-in;
   }
-  .collage-foto img {
+  .ventana-foto .ampliar img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    filter: contrast(1.1) saturate(.85);
   }
-  .collage-foto:is(:hover, :focus-within) {
-    z-index: 5;
-    transform: rotate(0) scale(1.1);
+  .escritorio-manifiesto.en-fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    width: auto;
+    min-height: 0;
+    margin-inline: 0;
   }
-  .sticker-manifiesto {
-    top: auto;
-    bottom: 4rem;
-    right: calc(50% - 30rem);
+  .en-fila .boton-descubrir {
+    position: static;
+    max-width: 660px;
+    margin-inline: calc(50% - min(330px, 50%));  
+    transform: none;
   }
-  .sticker-manifiesto-2,
-  .sticker-manifiesto-3 {
-    position: absolute;
-    pointer-events: none;
-  }
-  .sticker-manifiesto-2 {
-    bottom: 6rem;
-    right: calc(50% - 14rem);
-    width: 150px;
-    rotate: -12deg;
-  }
-  .sticker-manifiesto-3 {
-    bottom: 3rem;
-    right: calc(50% - 37rem);
-    width: 170px;
-    rotate: 8deg;
-  }
-  @media (max-width: 1200px) {
-    .sticker-manifiesto-2,
-    .sticker-manifiesto-3 {
-      display: none;
-    }
+  .en-fila .ventana-movil {
+    position: static;
+    max-width: 100%;
   }
   @media (max-width: 760px) {
-    .collage-manifiesto { gap: 30px; }
-    .papel { padding: 12px 14px; }
-    .papel.con-foto { padding-bottom: 104px; }
+    .escritorio-manifiesto {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      width: auto;
+      min-height: 0;
+      margin-inline: 0;
+    }
+    .boton-descubrir {
+      position: static;
+      width: 100%;
+      min-height: 120px;
+      transform: none;
+    }
+    .ventana-manifiesto .ventanita-texto {
+      font-size: max(15px, 1rem);
+    }
   }
   .afiche-contacto {
     position: relative;
@@ -12723,6 +13029,30 @@
     .tira-arrancada {
       display: none;
     }
+  }
+  .tira-cayendo {
+    position: fixed;
+    z-index: 90;
+    background: linear-gradient(rgba(241, 240, 233, .96), rgba(241, 240, 233, .96)), var(--hueso);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, .5);
+    pointer-events: none;
+    transform-origin: 50% 0;
+    animation: tira-cae 1.1s cubic-bezier(.55, 0, .9, .55) forwards;
+  }
+  @keyframes tira-cae {
+    0% { transform: none; }
+    18% { transform: translateY(8px) rotate(-5deg); }
+    100% { transform: translateY(105vh) rotate(26deg); }
+  }
+  .tiras-contacto li.arrancada .tira {
+    visibility: hidden;
+  }
+  .tiras-contacto li.creciendo .tira {
+    animation: tira-crece .7s steps(7);
+  }
+  @keyframes tira-crece {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
   }
   @media (prefers-reduced-motion: reduce) {
     .tira.contacto-enlace {
@@ -14432,10 +14762,6 @@
     }
     .ventana-barra {
       min-height: 30px;
-    }
-    .papel {
-      --giro: 0deg;
-      font-size: max(15px, 1em);
     }
     .chatrooms td:nth-child(3) {
       display: none;

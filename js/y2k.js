@@ -268,7 +268,7 @@
   // navegador: no consulta ningún servicio.
   // ------------------------------------------------------------------
   const SUBTITULOS = [
-    ["Próximos eventos", "Inicio", "./#cartelera"],
+    ["Cartelera", "Inicio", "./#cartelera"],
     ["Qué es Basura Moderna", "Inicio", "./#que-es-bm"],
     ["Contáctanos", "Inicio", "./#contacto-titulo"],
     ["Logros", "Inicio", "./#logros"],
@@ -552,7 +552,7 @@
       if (!seccion || seccion.hidden) return null;
       const id = seccion.id || h2.id;
       if (!id) return null;
-      const nombre = (h2.querySelector(".solo-lector")?.textContent || h2.textContent).trim();
+      const nombre = (h2.dataset.ancla || h2.querySelector(".solo-lector")?.textContent || h2.textContent).trim();  // 16.0: data-ancla, si el título es largo
       return { id, nombre, seccion };
     }).filter(Boolean);
     const conAnclas = destinos.length >= 2;
@@ -575,19 +575,28 @@
     cabecera.append(barra);
     barra.inert = true;
     // En celular el menú vive abajo: la barra se monta bajo la barra de sistema, en el body.
+    // 16.0: en el inicio, en computador y tablet va fija bajo el banner (.lugar-anclas) y se pega bajo la
+    // barra roja al bajar; el buscador pasa a ella cuando la barra negra sale de la pantalla.
     const celular = matchMedia(CELULAR);
-    const ubicar = () => (celular.matches ? document.body.append(barra) : cabecera.append(barra));
+    const lugar = document.querySelector(".lugar-anclas");
+    const ubicar = () => {
+      const fija = !!lugar && !celular.matches;
+      barra.classList.toggle("fija", fija);
+      if (fija) barra.inert = false;
+      if (celular.matches) document.body.append(barra); else if (lugar) lugar.after(barra); else cabecera.append(barra);
+    };
     ubicar();
     celular.addEventListener("change", ubicar);
+    new ResizeObserver(() => raiz.style.setProperty("--alto-menu", cabecera.offsetHeight + "px")).observe(cabecera);
     // Con banner, la sub-barra sale cuando el banner pasa bajo la barra roja ya pegada arriba
     new IntersectionObserver(([e]) => {
       const mostrar = !e.isIntersecting;
       cabecera.classList.toggle("con-anclas", mostrar);
       barra.classList.toggle("visible", mostrar);
       raiz.classList.toggle("anclas-visibles", mostrar && conAnclas);
-      barra.inert = !mostrar;
+      barra.inert = !mostrar && !barra.classList.contains("fija");
       reubicarBuscador();
-    }, { rootMargin: banner ? "-52px 0px 0px 0px" : "0px" }).observe(vigia);
+    }, { rootMargin: banner && !lugar ? "-52px 0px 0px 0px" : "0px" }).observe(lugar && barraSistema && !celular.matches ? barraSistema : vigia);
     if (!conAnclas) return;
     const visibles = new Map();
     const observador = new IntersectionObserver(entradas => {
