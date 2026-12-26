@@ -404,7 +404,6 @@ export default {
       try { return await venta(request, env, ruta, origen); }
       catch (e) { console.error(e); return json({ error: "Algo falló de nuestro lado." }, 500, origen); }
     }
-    if (request.method === "OPTIONS") return respuesta(null, 204, origen);
     if (request.method !== "POST") return respuesta("Solo POST", 405, origen);
     if (!ORIGENES.includes(origen)) return respuesta("Origen no permitido", 403, origen);
     const esRegistro = ruta === "/registro";

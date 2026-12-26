@@ -64,11 +64,6 @@
     font-size: var(--cuerpo-base);
     line-height: 1.4;
   }
-  .ticket-info .subdato {
-    font-size: .84rem;
-    line-height: 1.5;
-    color: #56534e;
-  }
   .ticket-acciones {
     display: flex;
     align-items: center;
@@ -198,8 +193,7 @@
     .ticket-info {
       padding: 12px;
     }
-    .ticket-info .meta,
-    .ticket-info .subdato {
+    .ticket-info .meta {
       font-size: .75rem;
     }
     .ticket-info p {

@@ -239,6 +239,7 @@
     fondo.dataset.paleta = paleta;
     const x = fondo.getContext("2d");
     x.clearRect(0, 0, W, H);
+    if (paleta === "w2k") return;  // 17.0: Ventanas es verde azulado liso (temas.css), sin lienzo
     const lado = W < 100 ? .2 : .16;  // ancho de cada borde, en proporción
     for (let k = 0; k < W * H / 9; k++) {
       const bx = Math.random() * W, by = Math.random() * H;
@@ -261,27 +262,19 @@
       x.fillStyle = colores[azar(colores.length)];
       x.fillRect(desde, fy, largo, 1);
     }
-    if (paleta === "aero" || paleta === "w2k") {
-      // horizonte Y2K: grilla en perspectiva abajo, y burbujas (Frutiger) o cerros de polígonos (Ventanas)
+    if (paleta === "aero") {
+      // horizonte Y2K: grilla en perspectiva abajo y burbujas (Frutiger)
       const hy = Math.round(H * .78);
       x.globalAlpha = .16;
       x.strokeStyle = colores[2] || "#7fd8ff";
       x.lineWidth = .5;
       for (let k = -12; k <= 12; k++) { x.beginPath(); x.moveTo(W / 2 + k * 2, hy); x.lineTo(W / 2 + k * W / 10, H); x.stroke(); }
       for (let k = 0; k < 6; k++) { const yy = hy + (H - hy) * (k / 6) ** 1.8; x.beginPath(); x.moveTo(0, yy); x.lineTo(W, yy); x.stroke(); }
-      if (paleta === "aero") {
-        for (let k = 0; k < 14; k++) {
-          const bx = Math.random() < .5 ? Math.random() * W * lado : W - Math.random() * W * lado, by = Math.random() * H * .75, r = 1.5 + Math.random() * 4;
-          x.globalAlpha = .22;
-          x.beginPath(); x.arc(bx, by, r, 0, Math.PI * 2); x.strokeStyle = "#e8fbff"; x.stroke();
-          x.globalAlpha = .3; x.fillStyle = "#ffffff"; x.fillRect(bx - r * .4, by - r * .5, Math.max(.6, r * .3), Math.max(.6, r * .2));
-        }
-      } else {
-        x.globalAlpha = .14;
-        x.fillStyle = colores[4] || "#2c6e3f";
-        x.beginPath(); x.moveTo(0, hy);
-        for (let k = 0; k <= 10; k++) x.lineTo(k * W / 10, hy - 2 - Math.abs(Math.sin(k * 1.7)) * H * .1);
-        x.lineTo(W, hy); x.closePath(); x.fill();
+      for (let k = 0; k < 14; k++) {
+        const bx = Math.random() < .5 ? Math.random() * W * lado : W - Math.random() * W * lado, by = Math.random() * H * .75, r = 1.5 + Math.random() * 4;
+        x.globalAlpha = .22;
+        x.beginPath(); x.arc(bx, by, r, 0, Math.PI * 2); x.strokeStyle = "#e8fbff"; x.stroke();
+        x.globalAlpha = .3; x.fillStyle = "#ffffff"; x.fillRect(bx - r * .4, by - r * .5, Math.max(.6, r * .3), Math.max(.6, r * .2));
       }
     }
     x.globalAlpha = 1;

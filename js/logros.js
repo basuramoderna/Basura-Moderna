@@ -1227,19 +1227,20 @@
     lienzo.innerHTML = '<filter id="tinte-rata" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>';
     document.body.append(lienzo);
     const matriz = lienzo.querySelector("feColorMatrix");
-    // 16.9: diez colores saturados o más por estilo; el primero es el del estilo y se pone apenas se elige
+    // 17.0: diez colores saturados y propios de cada estilo (ninguno se repite entre estilos); el primero es
+    // el del estilo y se pone apenas se elige
     const COLORES_RATA = {
-      basura: ["#ff372f", "#ff0080", "#c6ff1a", "#00e5ff", "#ffd400", "#ff6a00", "#b400ff", "#00ff6a", "#ff2bd6", "#2f6bff"],
-      aero: ["#2fb4ff", "#7dff1a", "#00e5ff", "#00c853", "#1a8cff", "#b6ff00", "#00ffd0", "#3d5afe", "#64ffda", "#ff2bd6"],
-      mate: ["#39ff14", "#00ff9c", "#ffb000", "#00e5ff", "#ff3d00", "#76ff03", "#18ffff", "#ffea00", "#00e676", "#ff1744"],
-      w2k: ["#0a5cff", "#00a2e8", "#ff0000", "#00b050", "#ffc000", "#7030a0", "#00ffff", "#ff00ff", "#0078d7", "#ffd700"],
-      calico: ["#ff4fa3", "#ff1493", "#00e5ff", "#b388ff", "#69f0ae", "#ffd740", "#ff80ab", "#40c4ff", "#ea80fc", "#ff6e40"],
-      acido: ["#b4f01a", "#39ff14", "#ffea00", "#ff36d8", "#00ffea", "#76ff03", "#ff9100", "#c6ff00", "#00e676", "#f50057"],
-      oro: ["#ffb300", "#ffd700", "#ff8f00", "#ffea00", "#ff6f00", "#e040fb", "#00e5ff", "#ff1744", "#ffc400", "#ff3d00"],
-      sinte: ["#b14cff", "#ff2bd6", "#2bfdff", "#ff6ec7", "#7b2bff", "#ff9e00", "#00f0ff", "#ff0055", "#d500f9", "#ffe600"],
-      abisal: ["#19d3c5", "#00e5ff", "#1de9b6", "#2979ff", "#ff7ad9", "#651fff", "#00b8d4", "#76ff03", "#ff4081", "#18ffff"],
-      carton: ["#ff8c1a", "#ff3d00", "#ffd000", "#e65100", "#2962ff", "#00c853", "#d50000", "#ffab00", "#6200ea", "#00b8d4"],
-      fotocopia: ["#f2ff2e", "#ff2e9a", "#00e5ff", "#39ff14", "#ff6a00", "#b400ff", "#ff1744", "#2979ff", "#00e676", "#ffd600"]
+      basura: ["#ff372f", "#d6001c", "#ff1f6b", "#ff5a1f", "#a8002a", "#c6ff1a", "#ff9100", "#ff0048", "#e4ff3a", "#ff3c00"],
+      aero: ["#2fb4ff", "#00d4ff", "#3ddc84", "#7ae300", "#00b3a4", "#0a84ff", "#59f0c8", "#1fd655", "#4fc3f7", "#00e0b0"],
+      mate: ["#33ff33", "#ffb000", "#00ffcc", "#66ff00", "#ff6600", "#00ff66", "#ccff00", "#ff9933", "#00e5a0", "#b6ff6b"],
+      w2k: ["#0000ff", "#ff0000", "#00ff00", "#ffff00", "#ff00ff", "#00ffff", "#0000aa", "#aa00aa", "#00aa00", "#ff5555"],
+      calico: ["#ff4fa3", "#f72585", "#c77dff", "#ff6fb5", "#4cc9f0", "#b5179e", "#9d4edd", "#ff5d8f", "#ff85e4", "#7b2cbf"],
+      acido: ["#b4f01a", "#39ff14", "#e6ff00", "#00ff9f", "#ff36d8", "#76ff03", "#00ffd5", "#ff00a8", "#d4ff00", "#5dff2a"],
+      oro: ["#ffb300", "#ffd700", "#ff8f00", "#ffc800", "#ff6f00", "#3ef3ff", "#e0115f", "#00c26b", "#a34dff", "#1f5bff"],
+      sinte: ["#b14cff", "#ff2bd6", "#2bfdff", "#ff6ec7", "#7b2bff", "#ff9e00", "#ff0055", "#d500f9", "#ffe600", "#00a8ff"],
+      abisal: ["#19d3c5", "#00e5ff", "#1de9b6", "#2979ff", "#ff7ad9", "#651fff", "#00b8d4", "#7cffcb", "#ff4fd8", "#18a0ff"],
+      carton: ["#ff8c1a", "#ff3d00", "#ffd000", "#e65100", "#2962ff", "#00c853", "#d50000", "#ffab00", "#c2185b", "#0097a7"],
+      fotocopia: ["#f2ff2e", "#ff2e9a", "#29f0ff", "#39ff88", "#ff6a00", "#b400ff", "#ff1744", "#3d7bff", "#00e676", "#ffd600"]
     };
     const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
     const listaRata = () => COLORES_RATA[document.documentElement.dataset.paleta] || COLORES_RATA.basura;
