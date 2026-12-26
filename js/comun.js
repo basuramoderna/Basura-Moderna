@@ -1514,7 +1514,7 @@ async function abrirFrecuencia(texto) {
   return { id: huella.slice(0, 12), ...JSON.parse(new TextDecoder().decode(claro)) };
 }
 
-document.querySelectorAll(".caja-titulo:not(.dymo), .recortes-banner").forEach(recortar);  // 16.7: los .dymo van en cinta Dymo (inicio)
+document.querySelectorAll(".caja-titulo:not(.dymo, .consola), .recortes-banner").forEach(recortar);  // 16.7: los .dymo y .consola del inicio no van recortados
 sembrarEstrellasEnBanners();
 iniciarBotonesPie();
 sonido.iniciar();

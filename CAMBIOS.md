@@ -2,6 +2,20 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.8
+
+- **Fondo de Frutiger en capas (parallax):** cielo quieto y tres capas de Noctan (burbujas verdes, ondas con paloma y globo, burbujas celestes) al 10, 30 y 60 %. Reemplazan al mosaico de burbujas y al horizonte dibujado.
+- **Inicio, más maximalista con jerarquía:**
+  - Nuestros colegas va al final, después de Logros, con el globo de la weird wide web y un letrero de webring.
+  - El contacto ya no tiene título a la vista (queda para lectores de pantalla y la barra de anclas); un sobre de correo y una arroba a los lados del afiche.
+  - Vuelven los rótulos «.DAT» en cada sección, sutiles y en su lugar de siempre.
+  - «Oye pero… ¿qué es Basura Moderna?» en letras de collage sueltas, sin caja y más grandes, en todos los estilos.
+  - El saludo en Comic Sans sin caja, entre dos destellos.
+  - Logros como pantalla de consola: CRT con fósforo del acento, líneas de barrido, prompt «▶» y cursor que parpadean lento.
+  - Dos manos señalan el botón del manifiesto hasta que se aprieta.
+  - El separador lleva tres estrellas.
+  - Las pegatinas animadas se esconden sin movimiento; ninguna tapa algo que se aprieta.
+
 ### Versión 16.7
 
 Pulido del inicio (solo el inicio; las demás páginas no cambian):
