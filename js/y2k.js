@@ -139,7 +139,7 @@
       new Image().src = `/assets/cursores/${juego}/${n}.png?v=${v}`;
     }
   }
-  let dialogoTema = null;
+  let dialogoTema = null, moverTema = null;
   // 13.9: rehecha como las «Propiedades de pantalla» de Windows 98: pestañas «Apariencia» y «Mouse», un
   // monitor que muestra el estilo (su barra de ventana y su mascota, de la carpeta del colectivo), una lista
   // como las de antes y, en «Mouse», los diez punteros del esquema con su nombre, como en Windows.
@@ -235,9 +235,10 @@
       acciones.append(restablecer, cancelar, aceptar);
       cuerpo.append(pestanas, monitor, cajas.apariencia, cajas.mouse, acciones);
       dialogoTema.append(barra, cuerpo);
-      // Clic fuera de la ventana (en el fondo oscuro) también la cierra
-      dialogoTema.addEventListener("click", e => { if (e.target === dialogoTema) dialogoTema.close(); });
+      // 17.0: es una ventana más (no modal): se arrastra desde la barra y se cierra con Esc
+      dialogoTema.addEventListener("keydown", e => { if (e.key === "Escape") { aplicarTema(temaAlAbrir); dialogoTema.close(); } });
       document.body.append(dialogoTema);
+      moverTema = arrastrable(dialogoTema, barra);
       // Lo que cambia con la elección: el monitor, la descripción y los diez punteros
       const pintar = () => {
         const tema = leerTema();
@@ -258,7 +259,9 @@
     }
     temaAlAbrir = leerTema();
     marcar();
-    dialogoTema.showModal();
+    if (dialogoTema.open) return;
+    dialogoTema.show();  // 17.0: fija en pantalla y no modal: abrirla no mueve la página
+    moverTema((innerWidth - dialogoTema.offsetWidth) / 2, Math.min(170, innerHeight - dialogoTema.offsetHeight - 8));
   }
   montarBarraSistema();
 
@@ -271,7 +274,7 @@
     ["Cartelera", "Inicio", "./#cartelera"],
     ["Qué es Basura Moderna", "Inicio", "./#que-es-bm"],
     ["Contáctanos", "Inicio", "./#contacto-titulo"],
-    ["Logros", "Inicio", "./#logros"],
+    ["Perfil basura", "Inicio", "./#logros"],
     ["Mapa del circuito", "Tocatas", "tocatas/#circuito"],
     ["Archivo de tocatas", "Tocatas", "tocatas/#archivo"],
     ["Artistas", "Artistas", "artistas/"],
@@ -295,7 +298,7 @@
   const ALIAS = [
     [/\bvalpo\b/, "valparaiso"], [/\bvina\b/, "vina del mar"], [/^calera$/, "la calera"],
     [/^(laucha|lucha|editorial)$/, "editorial laucha"], [/^(waren|radio|fm|66\.?6)$/, "waren fm"],
-    [/^(xm|tele)$/, "waren xm"], [/^(stgo|santiasco)$/, "santiago"]
+    [/^(xm|tele)$/, "waren xm"], [/^logros?$/, "perfil basura"], [/^(stgo|santiasco)$/, "santiago"]
   ];
   const plano = t => normalizar(t).replace(/^["“«]+|["”»]+$/g, "");
   const conAlias = q => ALIAS.reduce((texto, [patron, valor]) => texto.replace(patron, valor), q);
@@ -538,7 +541,7 @@
   // banner (fichas, 404) la muestran cuando sale la barra de sistema, aunque sea solo con el buscador.
   // ------------------------------------------------------------------
   const CORTOS = {
-    "QUÉ $%&! ES BASURA MODERNA": "QUÉ ES", "NUESTROS COLEGAS": "COLEGAS", "CONTÁCTANOS": "CONTACTO", "MAPA DEL CIRCUITO": "MAPA",
+    "QUÉ $%&! ES BASURA MODERNA": "QUÉ ES", "NUESTROS COLEGAS": "COLEGAS", "CONTÁCTANOS": "CONTACTO", "PERFIL BASURA": "PERFIL", "MAPA DEL CIRCUITO": "MAPA",
     "ARCHIVO DE TOCATAS": "ARCHIVO", "PUBLICACIONES": "PUBLICADO", "HABLA BASURA": "HABLA", "TIPOGRAFÍAS": "TIPOS",
     "HAZ TU FANZINE": "FANZINE", "66.6 EN VIVO": "EN VIVO", "FRECUENCIA MODULADA": "FM", "LA CABINA": "CABINA", "ROTACIÓN SEMANAL": "ROTACIÓN", "VIDEOTECA": "VIDEOS"
   };

@@ -34,7 +34,7 @@
     /* 16.2: cada estilo con su fondo de collage */
     :root[data-paleta="aero"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-aero.webp"); }
     :root[data-paleta="mate"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-mate.webp"); }
-    :root[data-paleta="w2k"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-w2k.webp"); }
+    :root[data-paleta="w2k"] .techo-inicio .cartelera { background: #008080; }  /* 17.0: el escritorio de Windows 98, liso */
     :root[data-paleta="calico"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-calico.webp"); }
     :root[data-paleta="acido"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-acido.webp"); }
     :root[data-paleta="oro"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-oro.webp"); }
@@ -179,6 +179,7 @@
     --ancho-escritorio: min(1500px, calc(100vw - 32px));
     position: relative;
     isolation: isolate;  /* las ventanas quedan bajo las barras pegadas arriba */
+    z-index: 1;  /* 17.0: y sobre el papel de contacto cuando se pasan hacia abajo */
     width: var(--ancho-escritorio);
     min-height: 360px;  /* 16.4: menos aire antes de Contáctanos (las últimas ventanas pueden pasarse un poco) */
     margin-inline: calc(50% - var(--ancho-escritorio) / 2);
@@ -222,9 +223,6 @@
   .boton-descubrir:not([data-estado="cargando"]) .boton-descubrir-texto::before {
     content: "▶ ";
     color: var(--rojo);
-  }
-  .boton-descubrir-fin {
-    color: var(--acido);
   }
   .boton-descubrir-progreso {
     height: 20px;
@@ -498,7 +496,7 @@
   /* ---- Acento: el verde limón del inicio cambia con cada estilo ---- */
   :root[data-paleta="aero"] .pagina-inicio { --acido: #a4ff3d; }
   :root[data-paleta="mate"] .pagina-inicio { --acido: #3dff7a; }
-  :root[data-paleta="w2k"] .pagina-inicio { --acido: #36e8ff; }
+  :root[data-paleta="w2k"] .pagina-inicio { --acido: #ffff00; }
   :root[data-paleta="calico"] .pagina-inicio { --acido: #7dffd0; }
   :root[data-paleta="acido"] .pagina-inicio { --acido: #ff36d8; }
   :root[data-paleta="oro"] .pagina-inicio { --acido: #2ee6ff; }
@@ -735,7 +733,7 @@
       radial-gradient(rgba(0, 0, 0, .2) 1px, transparent 1.4px) 0 0 / 5px 5px,
       var(--papel);
   }
-  .pagina-inicio .ticket.pasada :is(.fecha-boleto, .ticket-info .subdato, .ticket-info .meta, h3 a) {
+  .pagina-inicio .ticket.pasada :is(.fecha-boleto, .ticket-info .meta, .ticket-datos dt, h3 a) {
     color: inherit;
   }
   .pagina-inicio .ticket.pasada .mini-cartelera {
@@ -750,20 +748,12 @@
     right: 7%;
     padding: .02em .35em;
     border-width: 5px;
-    color: inherit;
+    color: #fff;  /* 17.0: siempre blanco, el de alto contraste, y del mismo tamaño adelante y atrás */
+    filter: drop-shadow(2px 2px 0 #000);  /* letra y marco se leen sobre cualquier tono */
     font-size: clamp(1.9rem, 3.2vw, 2.5rem);  /* cabe entero en los 58 px que asoma cada carta */
     transform: rotate(-4deg);
     mix-blend-mode: normal;
     opacity: .92;
-  }
-  /* adelante hay espacio: el timbre se ve en grande */
-  @media (min-width: 761px) {
-    .pagina-inicio .mazo-cartas > .ticket.pasada[data-pos="0"] .timbre-se-hizo {
-      bottom: 20px;
-      font-size: clamp(2.8rem, 5vw, 4.4rem);
-      border-width: 7px;
-      transform: rotate(-7deg);
-    }
   }
   @media (max-width: 760px) {
     .pagina-inicio .ticket {
@@ -1010,9 +1000,6 @@
     white-space: nowrap;
     text-transform: none;
   }
-  .pagina-inicio .boton-descubrir[data-estado="listo"] .boton-descubrir-texto {
-    grid-template-columns: auto auto auto;
-  }
   @keyframes cd-gira { to { rotate: 360deg; } }
   .pagina-inicio .boton-descubrir:is(:hover, :focus-visible):not([data-estado="cargando"]) .boton-descubrir-texto {
     color: var(--amarillo);
@@ -1063,7 +1050,7 @@
     text-align: right;
     white-space: nowrap;
   }
-  .colegas-controles .deslizador-colegas {
+  .colegas-fila .colegas-controles .deslizador-colegas {  /* 17.0: gana al de juguetes.css (720 px): de lado a lado */
     width: 100%;
     height: 22px;
     margin: 0;
@@ -1103,7 +1090,422 @@
   @media (max-width: 520px) {
     .colegas-tiempo {
       min-width: 0;
-      font-size: 10px;
     }
   }
+
+  /* ---- 17.0: boletos con más sazón ----
+     Arriba el número de la tocata en el archivo y la sala; el cartel en fichas (la primera, invertida); abajo
+     los datos del boleto con su rótulo, como en una entrada impresa. En el talón, el día de la semana. */
+  .pagina-inicio .ticket .fecha-dia-semana {
+    margin-bottom: 4px;
+    padding: 3px 6px 2px;
+    background: #000;
+    color: #fff;
+    letter-spacing: .14em;
+  }
+  .pagina-inicio .ticket .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .pagina-inicio .ticket-numero {
+    padding: 3px 7px 2px;
+    background: #000;
+    color: var(--acido);
+    letter-spacing: .1em;
+    rotate: -2deg;
+  }
+  .pagina-inicio .ticket-bandas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 2px 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+  .pagina-inicio .ticket-bandas li {
+    padding: 3px 8px 2px;
+    border: 2px solid currentColor;
+    font: 800 .95rem/1.15 var(--display);
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+  .pagina-inicio .ticket-bandas li:first-child {
+    border-color: #111;
+    background: #111;
+    color: #fff;
+    box-shadow: 3px 3px 0 var(--rojo);
+  }
+  .pagina-inicio .ticket-bandas .ticket-bandas-mas {
+    border-style: dashed;
+    font-family: var(--mono);
+  }
+  .pagina-inicio .ticket-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    margin: 0;
+    padding-top: 9px;
+    border-top: 2px dashed currentColor;
+  }
+  .pagina-inicio .ticket-datos > div {
+    padding: 0 12px 0 0;
+    margin-right: 12px;
+    border-right: 1px solid currentColor;
+  }
+  .pagina-inicio .ticket-datos > div:last-child {
+    border-right: 0;
+  }
+  .pagina-inicio .ticket-datos dt {
+    color: #56534e;
+    font: 700 .8125rem/1.1 var(--mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .pagina-inicio .ticket-datos dd {
+    margin: 2px 0 0;
+    font: 700 1rem/1.25 var(--cuerpo, inherit);
+  }
+  @media (max-width: 760px) {
+    .pagina-inicio .ticket-datos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pagina-inicio .ticket-datos > div {
+      margin: 0;
+      border: 0;
+    }
+    .pagina-inicio .ticket-bandas li {
+      font-size: .8125rem;
+    }
+  }
+  .pagina-inicio .ticket:not(.pasada) .ticket-datos.con-valor > div:last-child dd {
+    color: var(--rojo-profundo);
+    font: 900 1.25rem/1 var(--display);
+  }
+
+  /* ---- 17.0: el reproductor de colegas toma la piel de cada estilo ----
+     Una pantallita LCD con el contador y el nombre del colega que pasa; los colores salen de variables
+     que cada estilo cambia abajo (sin estilo elegido, Noctan: cromo negro y rojo). */
+  .colegas-controles {
+    --rp-fondo: linear-gradient(#2a2a2a, #0b0b0b);
+    --rp-borde: 2px solid #000;
+    --rp-radio: 0;
+    --rp-sombra: inset 0 1px 0 rgba(255, 255, 255, .14), 5px 5px 0 var(--rojo);
+    --rp-lcd: #0d1a08;
+    --rp-lcd-tinta: var(--acido);
+    --rp-boton: linear-gradient(var(--rojo-brillo), var(--rojo-medio) 55%, var(--rojo-profundo));
+    --rp-boton-tinta: #fff;
+    --rp-boton-radio: 4px;
+    --rp-riel: #5a5a5a;
+    --rp-lleno: var(--rojo);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    border: var(--rp-borde);
+    border-radius: var(--rp-radio);
+    background: var(--rp-fondo);
+    box-shadow: var(--rp-sombra);
+  }
+  .colegas-play {
+    border-radius: var(--rp-boton-radio);
+    background: var(--rp-boton);
+    color: var(--rp-boton-tinta);
+  }
+  .colegas-tiempo {
+    display: grid;
+    gap: 3px;
+    min-width: 17ch;
+    padding: 5px 8px;
+    border: 1px solid #000;
+    border-radius: min(var(--rp-radio), 6px);
+    background: var(--rp-lcd);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 0 10px rgba(0, 0, 0, .7);
+    color: var(--rp-lcd-tinta);
+    font-size: 13px;
+    text-shadow: 0 0 6px color-mix(in srgb, var(--rp-lcd-tinta) 60%, transparent);
+    text-align: left;
+  }
+  .colegas-sonando {
+    max-width: 22ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--mono);
+    opacity: .9;
+  }
+  .colegas-controles input[type="range"]::-webkit-slider-runnable-track {
+    background: linear-gradient(90deg, var(--rp-lleno) var(--lleno), var(--rp-riel) var(--lleno));
+  }
+  .colegas-controles input[type="range"]::-moz-range-track { background: var(--rp-riel); }
+  .colegas-controles input[type="range"]::-moz-range-progress { background: var(--rp-lleno); }
+  .colegas-controles input[type="range"]::-webkit-slider-thumb { background: var(--rp-lleno); }
+  .colegas-controles input[type="range"]::-moz-range-thumb { background: var(--rp-lleno); }
+  :root[data-paleta="aero"] .colegas-controles {
+    --rp-fondo: linear-gradient(rgba(235, 248, 255, .92), rgba(150, 210, 248, .82) 50%, rgba(90, 170, 235, .85));
+    --rp-borde: 1px solid rgba(255, 255, 255, .9);
+    --rp-radio: 16px;
+    --rp-sombra: inset 0 1px 0 #fff, 0 6px 18px rgba(0, 60, 120, .35);
+    --rp-lcd: #062b3d;
+    --rp-lcd-tinta: #7ff4ff;
+    --rp-boton: radial-gradient(circle at 50% 30%, #d6ffb0, #4fc81e 55%, #217a08);
+    --rp-boton-radio: 50%;
+    --rp-riel: rgba(255, 255, 255, .6);
+    --rp-lleno: #1d8fe0;
+  }
+  :root[data-paleta="mate"] .colegas-controles {
+    --rp-fondo: #1f1f1e;
+    --rp-borde: 1px solid #3a3a37;
+    --rp-sombra: none;
+    --rp-lcd: #121211;
+    --rp-lcd-tinta: #ffb000;
+    --rp-boton: #2c2c2a;
+    --rp-boton-tinta: #3dff7a;
+    --rp-boton-radio: 0;
+    --rp-riel: #3a3a37;
+    --rp-lleno: #3dff7a;
+  }
+  :root[data-paleta="calico"] .colegas-controles {
+    --rp-fondo: linear-gradient(#ffe3f1, #ffb8dc);
+    --rp-borde: 3px solid #fff;
+    --rp-radio: 22px;
+    --rp-sombra: 0 0 0 2px #ff4fa3, 5px 5px 0 #c77dff;
+    --rp-lcd: #3a0d4d;
+    --rp-lcd-tinta: #ffd1f0;
+    --rp-boton: linear-gradient(#ff9fd0, #ff4fa3);
+    --rp-boton-radio: 50%;
+    --rp-riel: #fff;
+    --rp-lleno: #c77dff;
+  }
+  :root[data-paleta="acido"] .colegas-controles {
+    --rp-fondo: #000;
+    --rp-borde: 3px solid #b4f01a;
+    --rp-sombra: 6px 6px 0 #ff36d8;
+    --rp-lcd: #160014;
+    --rp-lcd-tinta: #ff36d8;
+    --rp-boton: #b4f01a;
+    --rp-boton-tinta: #000;
+    --rp-boton-radio: 0;
+    --rp-riel: #333;
+    --rp-lleno: #b4f01a;
+  }
+  :root[data-paleta="oro"] .colegas-controles {
+    --rp-fondo: linear-gradient(#ffe9a3, #e0a520 45%, #8a5a00);
+    --rp-borde: 2px solid #3d2700;
+    --rp-radio: 6px;
+    --rp-sombra: inset 0 2px 0 #fff6cf, inset 0 -2px 0 #5c3b00, 5px 5px 0 #2a1b00;
+    --rp-lcd: #1a1205;
+    --rp-lcd-tinta: #2ee6ff;
+    --rp-boton: linear-gradient(#fff2bf, #d79a12);
+    --rp-boton-tinta: #3d2700;
+    --rp-riel: #5c3b00;
+    --rp-lleno: #2ee6ff;
+  }
+  :root[data-paleta="sinte"] .colegas-controles {
+    --rp-fondo: linear-gradient(#2a0a4a, #0c0220);
+    --rp-borde: 2px solid #ff2bd6;
+    --rp-radio: 4px;
+    --rp-sombra: 0 0 14px rgba(255, 43, 214, .6), inset 0 0 12px rgba(43, 253, 255, .25);
+    --rp-lcd: #05011a;
+    --rp-lcd-tinta: #2bfdff;
+    --rp-boton: linear-gradient(#ff6ec7, #b14cff);
+    --rp-riel: #3b1766;
+    --rp-lleno: #ff2bd6;
+  }
+  :root[data-paleta="abisal"] .colegas-controles {
+    --rp-fondo: linear-gradient(#0b2a3d, #020c16);
+    --rp-borde: 1px solid #19d3c5;
+    --rp-radio: 10px;
+    --rp-sombra: 0 0 18px rgba(25, 211, 197, .35);
+    --rp-lcd: #00141a;
+    --rp-lcd-tinta: #7cffcb;
+    --rp-boton: radial-gradient(circle at 50% 30%, #7cffcb, #19d3c5 55%, #00606a);
+    --rp-boton-tinta: #002a2e;
+    --rp-boton-radio: 50%;
+    --rp-riel: #12374a;
+    --rp-lleno: #ff7ad9;
+  }
+  :root[data-paleta="carton"] .colegas-controles {
+    --rp-fondo: repeating-linear-gradient(90deg, #b8915f 0 3px, #ad8655 3px 6px);
+    --rp-borde: 2px dashed #3b2a17;
+    --rp-radio: 0;
+    --rp-sombra: 4px 5px 0 #3b2a17;
+    --rp-lcd: #1c1209;
+    --rp-lcd-tinta: #ff8c1a;
+    --rp-boton: #3b2a17;
+    --rp-boton-tinta: #ffd000;
+    --rp-boton-radio: 0;
+    --rp-riel: #6b4f2e;
+    --rp-lleno: #ff3d00;
+  }
+  :root[data-paleta="fotocopia"] .colegas-controles {
+    --rp-fondo: radial-gradient(rgba(0, 0, 0, .22) 1px, transparent 1.4px) 0 0 / 5px 5px, #f3f2ec;
+    --rp-borde: 3px solid #000;
+    --rp-sombra: 6px 6px 0 #000;
+    --rp-lcd: #000;
+    --rp-lcd-tinta: #f2ff2e;
+    --rp-boton: #000;
+    --rp-boton-tinta: #f2ff2e;
+    --rp-boton-radio: 0;
+    --rp-riel: #bbb;
+    --rp-lleno: #000;
+  }
+
+  /* ---- 17.0: Ventanas en el inicio, tal cual Windows 98 (menos el banner) ----
+     Gris #c0c0c0 con relieve (blanco arriba a la izquierda, negro abajo a la derecha), barras de título azul
+     marino a celeste y letra Tahoma. Todo sobre el verde azulado del escritorio. */
+  :root[data-paleta="w2k"] .pagina-inicio {
+    --w98-relieve: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #000, inset 2px 2px 0 #fff, inset -2px -2px 0 #808080;
+    --w98-hundido: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff, inset 2px 2px 0 #000, inset -2px -2px 0 #dfdfdf;
+    --w98-titulo: linear-gradient(90deg, #000080, #1084d0);
+  }
+  /* títulos: una ventana de diálogo con su barra azul y el botón ✕ */
+  :root[data-paleta="w2k"] .pagina-inicio :is(.titular-dymo .caja-titulo.dymo, .titular-consola .caja-titulo.consola) {
+    position: relative;
+    padding: 4px 4px 4px;
+    border: 0;
+    border-radius: 0;
+    background: #c0c0c0;
+    box-shadow: var(--w98-relieve);
+    filter: none;
+    rotate: none;
+    animation: none;
+    text-shadow: none;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .titular-dymo .caja-titulo.dymo {
+    display: flex;
+    align-items: center;
+    padding: 7px 52px 7px 12px;
+    background: var(--w98-titulo) 3px 3px / calc(100% - 6px) calc(100% - 6px) no-repeat, #c0c0c0;
+    color: #fff;
+    font: 700 clamp(1.05rem, 1.7vw, 1.4rem)/1.2 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .titular-dymo .caja-titulo.dymo::after {
+    content: "✕" / "";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    display: grid;
+    place-content: center;
+    width: 26px;
+    height: 22px;
+    translate: 0 -50%;
+    background: #c0c0c0;
+    box-shadow: var(--w98-relieve);
+    color: #000;
+    font: 700 13px/1 Tahoma, Verdana, sans-serif;
+  }
+  /* el perfil: una ventana de MS-DOS (barra azul arriba, pantalla negra con letra gris) */
+  :root[data-paleta="w2k"] .pagina-inicio .titular-consola .caja-titulo.consola {
+    padding: 30px 20px 12px 1.7em;
+    background: var(--w98-titulo) 3px 3px / calc(100% - 6px) 22px no-repeat, linear-gradient(#000, #000) 3px 25px / calc(100% - 6px) calc(100% - 28px) no-repeat, #c0c0c0;
+    color: #c0c0c0;
+    font: 400 clamp(1.5rem, 2.8vw, 2.4rem)/1 var(--mono);
+    letter-spacing: .08em;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .consola-texto {
+    color: #c0c0c0;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .caja-titulo.consola::before {
+    content: "C:\\>" / "";
+    position: static;
+    margin-right: .4em;
+    translate: none;
+    font-size: 1em;
+    animation: none;
+  }
+  /* el instalador del manifiesto: un asistente de instalación gris con su barra de progreso en bloques azules */
+  :root[data-paleta="w2k"] .pagina-inicio .boton-descubrir {
+    padding: 3px 3px 16px;
+    border: 0;
+    background: #c0c0c0;
+    color: #000;
+    box-shadow: var(--w98-relieve), 4px 4px 0 rgba(0, 0, 0, .5);
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .boton-descubrir-barra {
+    background: var(--w98-titulo);
+    text-shadow: none;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .boton-descubrir-texto,
+  :root[data-paleta="w2k"] .pagina-inicio .boton-descubrir[data-estado="cargando"] .boton-descubrir-texto {
+    color: #000;
+    font-family: Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-shadow: none;
+    text-transform: none;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .boton-descubrir:is(:hover, :focus-visible):not([data-estado="cargando"]) {
+    box-shadow: var(--w98-relieve), 4px 4px 0 rgba(0, 0, 0, .5);
+    outline: 1px dotted #000;
+    outline-offset: -8px;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .boton-descubrir:is(:hover, :focus-visible):not([data-estado="cargando"]) .boton-descubrir-texto {
+    color: #000;
+    animation: none;
+    text-shadow: none;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .boton-descubrir-progreso {
+    border: 0;
+    background: repeating-linear-gradient(90deg, #000080 0 10px, transparent 10px 12px) 4px 4px / calc(var(--progreso, 0) * (100% - 8px)) calc(100% - 8px) no-repeat, #fff;
+    box-shadow: var(--w98-hundido);
+  }
+  /* boletos: papel blanco, talón azul marino, botón «Entradas» gris con relieve */
+  :root[data-paleta="w2k"] .pagina-inicio .ticket {
+    --papel: #fff;
+    --tinta-talon: #000080;
+    --sombra-boleto: #000;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .ticket:not(.pasada) .fecha-boleto {
+    color: #fff;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .ticket.pasada {
+    --papel: color-mix(in srgb, #c0c0c0 calc(100% - var(--tono, 0) * 22%), #000);
+    --tinta-talon: color-mix(in srgb, var(--papel) 78%, #000080);
+  }
+  :root[data-paleta="w2k"] .pagina-inicio :is(.ticket-numero, .ticket .fecha-dia-semana, .ticket-bandas li:first-child) {
+    border-color: #000080;
+    background: #000080;
+    color: #fff;
+    box-shadow: none;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .ticket-acciones > .boton.rojo {
+    border: 0;
+    background: #c0c0c0;
+    color: #000;
+    font-family: Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    text-transform: none;
+    box-shadow: var(--w98-relieve);
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .ticket-acciones > .boton.rojo:is(:hover, :focus-visible) {
+    outline: 1px dotted #000;
+    outline-offset: -6px;
+    animation: none;
+  }
+  :root[data-paleta="w2k"] .pagina-inicio .ticket:not(.pasada) .ticket-datos.con-valor > div:last-child dd {
+    color: #000080;
+  }
+  /* contacto y perfil: sombras negras secas en vez del color del estilo */
+  :root[data-paleta="w2k"] .pagina-inicio .afiche-contacto {
+    box-shadow: 5px 5px 0 #000;
+  }
+  /* el reproductor de colegas: el de Windows 98, gris con relieve y pantallita negra */
+  :root[data-paleta="w2k"] .colegas-controles {
+    --rp-fondo: #c0c0c0;
+    --rp-borde: 0;
+    --rp-sombra: inset 1px 1px 0 #dfdfdf, inset -1px -1px 0 #000, inset 2px 2px 0 #fff, inset -2px -2px 0 #808080;
+    --rp-lcd: #000;
+    --rp-lcd-tinta: #00ff00;
+    --rp-boton: #c0c0c0;
+    --rp-boton-tinta: #000;
+    --rp-boton-radio: 0;
+    --rp-riel: #808080;
+    --rp-lleno: #000080;
+  }
+  :root[data-paleta="w2k"] .colegas-play {
+    border: 0;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #000, inset -2px -2px 0 #808080;
+    text-shadow: none;
+  }
 }
+

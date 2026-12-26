@@ -84,6 +84,10 @@ function mostrarCartelera(datos) {
   lista.replaceChildren();
   if (!eventos.length) { lista.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar")); return; }
 
+  // 17.0: el número de cada tocata en el archivo (la primera es la Nº 001) y el día de la semana, datos reales
+  const numero = new Map((datos.tocatas || []).filter(t => !t.simulada).sort((a, b) => a.fecha.localeCompare(b.fecha)).map((t, i) => [t.id, i + 1]));
+  const DIAS = ["DOM", "LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB"];
+  const diaSemana = f => DIAS[new Date(Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10))).getUTCDay()];
   let primera = true, pasadas = 0;
   const cartas = eventos.map(evento => {
     const vigente = evento.fecha >= hoy;
@@ -104,7 +108,7 @@ function mostrarCartelera(datos) {
     const dia = nodo("time", "fecha-boleto");
     dia.dateTime = evento.fecha;
     dia.setAttribute("aria-label", (vigente ? "Próxima tocata, " : "Tocata pasada, ") + fechaBoleto(evento.fecha));
-    dia.append(nodo("span", "", MESES[Number(evento.fecha.slice(5, 7)) - 1].slice(0, 3)),
+    dia.append(nodo("span", "fecha-dia-semana", diaSemana(evento.fecha)), nodo("span", "", MESES[Number(evento.fecha.slice(5, 7)) - 1].slice(0, 3)),
       nodo("b", "", evento.fecha.slice(8)), nodo("span", "", evento.fecha.slice(0, 4)));
     // La miniatura es solo imagen (la fila entera es el enlace).
     const miniatura = nodo("div", "mini-cartelera");
@@ -120,13 +124,41 @@ function mostrarCartelera(datos) {
     const conFicha = !vigente && !evento.simulada;  // las simuladas (de prueba) no tienen ficha
     const tituloFila = nodo("h3");
     tituloFila.append(conFicha ? enlace(evento.titulo, fichaURL(evento.id)) : evento.titulo);
-    info.append(nodo("div", "meta", [evento.sala, evento.ciudad].filter(Boolean).join(" / ")), tituloFila);
+    const meta = nodo("div", "meta");
+    if (numero.has(evento.id)) meta.append(nodo("span", "ticket-numero", "Nº " + String(numero.get(evento.id)).padStart(3, "0")));
+    meta.append(nodo("span", "", [evento.sala, evento.ciudad].filter(Boolean).join(" / ")));
+    info.append(meta, tituloFila);
     if (conFicha) {
       fila.classList.add("ticket-clic");
       fila.addEventListener("click", e => { if (!e.target.closest("a, button")) tituloFila.querySelector("a").click(); });
     }
-    if (evento.bandas?.length) info.append(nodo("p", "", evento.bandas.join(" · ")));
-    info.append(nodo("p", "subdato", [evento.hora && evento.hora + " h", evento.direccion].filter(Boolean).join(" · ")));
+    // 17.0: el cartel en fichas (las seis primeras y «+N») y abajo los datos del boleto con su rótulo
+    if (evento.bandas?.length) {
+      const cartel = nodo("ul", "ticket-bandas");
+      cartel.setAttribute("aria-label", "Cartel");
+      const vistas = evento.bandas.length > 7 ? evento.bandas.slice(0, 6) : evento.bandas;
+      cartel.append(...vistas.map(b => nodo("li", "", b)));
+      if (vistas.length < evento.bandas.length) {
+        const mas = nodo("li", "ticket-bandas-mas", "+" + (evento.bandas.length - vistas.length));
+        mas.title = evento.bandas.slice(6).join(" · ");
+        mas.setAttribute("aria-label", "y " + (evento.bandas.length - vistas.length) + " más: " + mas.title);
+        cartel.append(mas);
+      }
+      info.append(cartel);
+    }
+    const tramo = vigente && evento.tramos?.find(t => !t.agotado);
+    const campos = [["Hora", evento.hora && evento.hora + " h"], ["Lugar", evento.direccion],
+      ["Organiza", (evento.organiza || []).map(o => o.nombre).join(", ")],
+      [tramo && tramo.nombre, tramo && "$" + tramo.precio.toLocaleString("es-CL")]].filter(c => c[0] && c[1]);
+    if (campos.length) {
+      const datosBoleto = nodo("dl", "ticket-datos" + (tramo ? " con-valor" : ""));
+      for (const [rotulo, valor] of campos) {
+        const par = nodo("div");
+        par.append(nodo("dt", "", rotulo), nodo("dd", "", valor));
+        datosBoleto.append(par);
+      }
+      info.append(datosBoleto);
+    }
     fila.append(dia, miniatura, info);
     // Cada próxima fecha lleva su botón de entradas (16.7: solo el botón lleva a la venta, no la fila).
     // Sin enlace todavía: el botón queda gris y deshabilitado, como en Windows.
@@ -327,7 +359,7 @@ async function montarManifiesto() {
       listo = true;
       corriendo = false;
       boton.removeAttribute("aria-disabled");
-      poner([nodo("span", "boton-descubrir-fin", "Carga completa"), "Reiniciar"], "listo", 1);
+      poner("Reiniciar", "listo", 1);  // 17.0: solo «Reiniciar» (con dos textos se desarmaba)
       aviso.textContent = "Carga completa.";
     }, t += 650 + Math.random() * 1500));
   });
@@ -378,7 +410,9 @@ async function montarColegas() {
   const deslizador = Object.assign(nodo("input", "deslizador-colegas"), { type: "range", min: 0, max: 1000, value: 0 });
   deslizador.setAttribute("aria-label", "Mover la fila de colegas");
   const play = Object.assign(nodo("button", "colegas-play"), { type: "button" });
-  const contador = nodo("span", "colegas-tiempo");
+  // 17.0: una pantallita LCD con el contador y el nombre del colega que va pasando
+  const contador = nodo("span", "colegas-tiempo"), pista = nodo("span"), sonando = nodo("span", "colegas-sonando");
+  contador.append(pista, sonando);
   contador.setAttribute("aria-hidden", "true");
   const controles = nodo("div", "colegas-controles");
   controles.append(play, deslizador, contador);
@@ -391,7 +425,11 @@ async function montarColegas() {
   };
   const pintarContador = () => {
     const n = colegas.length, i = sobra() > 0 ? Math.round(fila.scrollLeft / sobra() * (n - 1)) + 1 : 1;
-    contador.textContent = fase === "rebobina" && andando ? "◄◄ REBOBINANDO" : `${andando ? "▶" : "❚❚"} ${String(i).padStart(2, "0")}/${String(n).padStart(2, "0")}`;
+    const texto = fase === "rebobina" && andando ? "◄◄ REBOBINANDO" : `${andando ? "▶" : "❚❚"} ${String(i).padStart(2, "0")}/${String(n).padStart(2, "0")}`;
+    if (texto === contador.dataset.t) return;  // 17.0: la pantallita solo se reescribe cuando cambia
+    contador.dataset.t = texto;
+    pista.textContent = texto;
+    sonando.textContent = "♪ " + colegas[i - 1].nombre;
   };
   const cuadro = t => {
     pedido = 0;

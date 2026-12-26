@@ -70,7 +70,6 @@
   @media (max-width: 760px) {
     /* Hora, lugar y fechas: de 11-12 px a 13-14 px */
     .ticket-info .meta,
-    .ticket-info .subdato,
     .subdato {
       font-size: 14px;
     }

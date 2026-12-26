@@ -2,6 +2,22 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 17.0
+
+- **Propiedades de pantalla (BM//OS):** ahora es una ventana más, que se arrastra desde su barra y se cierra con Esc o ✕. Abrirla ya no tira la página hacia arriba.
+- **Rata:** cada estilo tiene diez colores propios; ningún color se repite entre estilos. Sigue cambiando apenas se elige el estilo.
+- **Ventanitas emergentes:** pasan por debajo de las barras de arriba, nunca encima.
+- **Ventanas (estilo):** tal cual Windows 98, menos el banner. Escritorio verde azulado liso hecho con CSS (sin imagen ni lienzo: −168 KB), barra de tareas gris con BM//OS como botón «Inicio», títulos como diálogos con su ✕, el perfil como ventana de MS-DOS, instalador gris con barra de bloques azules, boletos blancos con talón azul marino y botón «Entradas» con relieve, reproductor y avisos de logro grises.
+- **Inicio:**
+  - El instalador del manifiesto termina diciendo solo «Reiniciar» (antes se desarmaba).
+  - Las ventanas del manifiesto quedan sobre el papel de contacto.
+  - «Logros» pasa a llamarse «Perfil basura» (título, barra de anclas, buscador y rótulo .DAT); buscar «logros» lo sigue encontrando. Un poco más de aire entre sus partes.
+  - «SE HIZO» de un solo tamaño (igual adelante y atrás) y siempre blanco, el de alto contraste.
+  - Boletos con más sazón: número de la tocata en el archivo («Nº 069»), día de la semana en el talón, el cartel en fichas (la primera invertida; desde ocho bandas, seis y «+N») y abajo los datos con su rótulo, como una entrada impresa: hora, lugar, quién organiza y, si hay venta, el tramo vigente con su precio.
+  - El reproductor de colegas toma la piel de cada estilo (cromo negro, vidrio de Frutiger, plano de Cenicero, Windows 98, neón de Ola Sinte, cartón, fotocopia…), con una pantallita LCD que muestra el contador y el nombre del colega que pasa. La barra ahora va de lado a lado.
+- **Sonidos ordenados:** todos los sonidos del sitio (también los hechos con código, pasados a .mp3) quedan en carpetas por uso en la carpeta «efectos de sonido» del Drive, con un LEEME que dice dónde suena cada uno.
+- **Limpieza:** fuera archivos que nada usaba (fondo viejo de Ventanas, dos vistas previas de artistas que ya no están, cuatro imágenes de la carpeta del colectivo y el logo chico del pie: ~0,45 MB), reglas CSS muertas, los cerros dibujados de Ventanas y un chequeo repetido en el Worker. La pista flotante de los logros usa la capa de la escala en vez de z-index 9000.
+
 ### Versión 16.9
 
 - **Fondo de Frutiger:** capas corregidas por Noctan.

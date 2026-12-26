@@ -73,7 +73,7 @@
   .fondo-capa1 { background-image: var(--fondo-capa1, none); }
   .fondo-capa2 { background-image: var(--fondo-capa2, none); }
   .fondo-capa3 { background-image: var(--fondo-capa3, none); }
-  .fondo-webcore:is([data-paleta="aero"], [data-paleta="w2k"]) {
+  .fondo-webcore[data-paleta="aero"] {
     background: linear-gradient(180deg, rgba(120, 200, 255, .10), transparent 45%, rgba(160, 230, 255, .06) 78%, transparent);
   }
 
@@ -297,7 +297,7 @@
 @layer sitio {
   .ventanita {
     position: absolute;
-    z-index: 70;
+    z-index: 10;  /* 17.0: bajo las barras pegadas de arriba (11–13): al hacer scroll pasan por debajo, no encima */
     width: min(290px, calc(100vw - 24px));
     border: 1px solid var(--rojo-profundo);
     border-radius: 8px 8px 3px 3px;

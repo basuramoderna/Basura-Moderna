@@ -173,7 +173,7 @@
     grid-template-columns: minmax(0, 30fr) minmax(0, 36fr) minmax(0, 20fr);
     grid-template-areas: "sd sticker foto" "sd datos ultimo";
     align-items: start;
-    gap: 24px clamp(18px, 2.4vw, 34px);
+    gap: 36px clamp(26px, 3.2vw, 46px);  /* 17.0: un poco más de aire entre cada cosa */
     padding: 0;
     border: 0;
     background: none;
@@ -945,7 +945,7 @@
   /* 16.5: en las ventanas de nivel la pista va en una copia flotante sobre todo (js/logros.js), no cortada */
   .logro-flotante {
     position: fixed;
-    z-index: 9000;
+    z-index: var(--capa-logro-info);
     pointer-events: none;
   }
   .logro-flotante .logro-info {
