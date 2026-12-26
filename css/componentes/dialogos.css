@@ -325,9 +325,14 @@
     font: var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
     touch-action: none;
   }
+  /* 15.2: los botones con palabra (BOMBA, OBJETO, STICKER) llevan letra chica para caber en el círculo */
+  .noisac-boton.palabra {
+    font-size: 11px;
+    letter-spacing: -.02em;
+  }
 
   /* 10.1: en su página (noisaac.html), a pantalla completa en computador y celular.
-     El ancho del lienzo lo calcula js/noisac.js (escala entera de píxeles cuando se puede). */
+     El ancho del lienzo lo calcula js/noisaac/juego.js (escala entera de píxeles cuando se puede). */
   .sin-senal.noisac.en-pagina {
     inset: 0;
     z-index: var(--capa-juego);

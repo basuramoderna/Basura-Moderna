@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 15.1
+# BASURAMODERNA.CL VERSIÓN 15.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -26,7 +26,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `registro.html` | «Manda tu registro»: formulario para mandar fotos de una tocata (.zip o enlace), con condiciones de crédito y curatoría. Se abre desde cada ficha. |
 | `privacidad.html` | Privacidad y uso de datos: qué se guarda, para qué y cuándo se borra. La abre el botón «Sin rastreo» del pie. |
 | `404.html` | Página de error. También reconoce enlaces viejos y códigos (BMT1, bma3) y manda a la ficha. |
-| `noisaac.html`, `basuraware.html` | Los dos juegos: NOISAAC y BASURAWARE. `The_Bolsing_Of_Noisac.html` solo lleva a `noisaac.html`. |
+| `noisaac.html`, `basuraware.html` | Los dos juegos: NOISAAC (en `js/noisaac/`, por partes: mapa, salas, mundo, enemigos, jefes, objetos, audio, dibujo, interfaz y juego; los dibujos en `assets/noisaac/atlas.webp`) y BASURAWARE. `The_Bolsing_Of_Noisac.html` solo lleva a `noisaac.html`. |
 | `senal.html` | 66.6 EN VIVO en una ventanita aparte (botón ⧉ de la radio), para seguir oyendo mientras se recorre el sitio. |
 | `colectivo.html`, `editorial-laucha.html`, `waren-fm.html`, `foro.html`, `artistas/index.html` | Redirecciones de direcciones antiguas, para que los enlaces viejos sigan funcionando. |
 | `data/` | Todo el contenido en JSON: tocatas, artistas, radio, editorial, frases, códigos. Se edita desde el panel. |
@@ -47,9 +47,10 @@ Cortes de pantalla del CSS: 1000 px (tablet), 760 px (celular), 520 px y 365 px 
   al sitio con `herramientas/importar_artistas.py`, `importar_rotacion.py` e `importar_videoteca.py`.
   Inicio va con `importar_inicio.py`; la pestaña DJ (todos los diálogos de La cabina, en bloques «## …»)
   con `importar_dj.py`; y las pestañas Textos (tragamonedas, lista del archivo), Ventanitas (chistes,
-  útiles y reacciones), Estilos y mouses, y Logros con `importar_textos.py`: se baja cada una como CSV
-  y se le pasan todas juntas, en cualquier orden (`python3 herramientas/importar_textos.py Textos.csv
-  Ventanitas.csv "Estilos y mouses.csv" Logros.csv`), y escribe `js/textos.js`. La planilla manda:
+  útiles y reacciones), Estilos y mouses, Logros y NOISAAC (textos del juego: solo pasa lo que se escribe
+  en «Texto nuevo») con `importar_textos.py`: se baja cada una como CSV y se le pasan todas juntas, en
+  cualquier orden (`python3 herramientas/importar_textos.py Textos.csv Ventanitas.csv "Estilos y mouses.csv"
+  Logros.csv NOISAAC.csv`), y escribe `js/textos.js`. La planilla manda:
   si se cambia en el código un texto que también está ahí, hay que cambiarlo en la planilla.
 - **Tipografías:** todas van bajo la SIL Open Font License 1.1. Subir una al panel es aceptarla.
 
@@ -69,7 +70,8 @@ Pasos: `paginas` (partes compartidas de los HTML desde `herramientas/plantillas/
 `compartir` (fichas con dirección propia e imágenes para redes), `calendario` (`cartelera.ics`) y
 `tipografias` (versión web, licencia y .zip).
 
-Herramientas que se corren a mano: `cursores.py` (dibuja los cursores), `rata_recorta.py` (genera la
+Herramientas que se corren a mano: `cursores.py` (dibuja los cursores), `sprites_noisaac.py` (dibuja
+el atlas de NOISAAC y escribe `js/noisaac/atlas.js`), `rata_recorta.py` (genera la
 tipografía Rata Recorta) y `frecuencias.mjs` (cifra las transmisiones de las frecuencias impresas a
 partir de un archivo privado que nunca se sube; ver `.gitignore`).
 
