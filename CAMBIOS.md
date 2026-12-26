@@ -2,6 +2,17 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 17.1
+
+- **Editorial Laucha como Paint de Windows 98** (por ahora solo en Noctan y en pantallas de 1000 px o más; en celular y en los otros estilos sigue con scroll):
+  - Una sola pantalla, sin scroll: a la izquierda la rata y un botón por sección (Editorial, Publicaciones, Habla Basura, Haz tu fanzine, Tipografías); al apretar uno, el lienzo muestra esa sección con la pasada de luz y el corte de la fotocopiadora del muestrario. Los enlaces `editorial#tipografias` (buscador) siguen llevando directo.
+  - Cada sección se acomoda al lienzo: el estante de Publicaciones queda parado a la izquierda con los títulos verticales, Haz tu fanzine en tres columnas con la mesa de corte del alto del lienzo, Tipografías en dos columnas. Si la pantalla es muy baja, el lienzo scrollea por dentro, como Paint con una imagen grande.
+  - Abajo, herramientas para dibujar encima: usar la página (la de partida), lápiz, pincel, aerógrafo, borrador, relleno, gotero, texto, línea, rectángulo, elipse y rectángulo redondeado (Shift: cuadrado, círculo o 45°), tres grosores y la paleta de 28 colores de Paint. Esc vuelve a «usar la página»; Ctrl+Z deshace.
+  - «Mostrar capas» abre capas.exe: hasta ocho capas libres para elegir dónde pintar, mostrar u ocultar y borrar; también deshacer, limpiar la capa y «Guardar PNG» con las capas visibles.
+  - Los dibujos se borran al salir: no se guardan en ninguna parte.
+  - Sonido y movimiento bajan a la columna de la izquierda, para que siempre estén a mano.
+- **Imagen de perfil:** la ventana para elegirla ya no se cierra al elegir una: queda abierta para probar otras y se cierra solo con su ✕.
+
 ### Versión 17.0
 
 - **Propiedades de pantalla (BM//OS):** ahora es una ventana más, que se arrastra desde su barra y se cierra con Esc o ✕. Abrirla ya no tira la página hacia arriba.

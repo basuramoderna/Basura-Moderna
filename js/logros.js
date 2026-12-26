@@ -860,7 +860,7 @@
     let ventanaPerfil = null;
     const cerrarPerfil = () => { ventanaPerfil?.remove(); ventanaPerfil = null; botonPerfil.setAttribute("aria-expanded", "false"); };
     botonPerfil?.addEventListener("click", () => {
-      if (ventanaPerfil?.isConnected) { cerrarPerfil(); return; }
+      if (ventanaPerfil?.isConnected) { ventanaPerfil.restaurar(); return; }  // 17.1: solo su ✕ la cierra
       const grilla = nodo("div", "perfil-grilla");
       grilla.setAttribute("role", "group");
       grilla.setAttribute("aria-label", "Elige tu imagen de perfil");
@@ -875,8 +875,8 @@
           guardar();
           document.dispatchEvent(new CustomEvent("bm:hecho", { detail: { que: "perfiles", valor: id, total: PERFILES.length } }));
           pintarPerfil();
-          cerrarPerfil();
-          botonPerfil.focus();
+          // 17.1: la ventana queda abierta para probar otras; se cierra solo con su ✕
+          grilla.querySelectorAll(".perfil-opcion").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
         });
         grilla.append(b);
       }
