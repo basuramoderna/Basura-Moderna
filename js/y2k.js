@@ -596,7 +596,7 @@
       raiz.classList.toggle("anclas-visibles", mostrar && conAnclas);
       barra.inert = !mostrar && !barra.classList.contains("fija");
       reubicarBuscador();
-    }, { rootMargin: banner && !lugar ? "-52px 0px 0px 0px" : "0px" }).observe(lugar && barraSistema && !celular.matches ? barraSistema : vigia);
+    }, { rootMargin: banner && !lugar ? "-52px 0px 0px 0px" : "-1px 0px 0px 0px" }).observe(lugar && barraSistema && !celular.matches ? barraSistema : vigia);
     if (!conAnclas) return;
     const visibles = new Map();
     const observador = new IntersectionObserver(entradas => {

@@ -2,6 +2,15 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.4
+
+- **Cartelera:** las tocatas que vienen se ven a todo color también detrás en el mazo; solo las que ya pasaron quedan en blanco y negro con el tono del estilo. Las flechas toman la forma y el estilo de cada estilo de BM//OS (pastillas de vidrio en Frutiger, relieve gris en Ventanas, neón en Ola Sinte…).
+- **Cabecera:** la barra negra de BM//OS queda pegada arriba hasta que la barra de anclas (blanca, bajo el banner) toca a la roja. Desde ahí se va con la página, y cuando desaparece el buscador pasa a la barra blanca.
+- **¿Qué es?:** menos espacio entre el botón y Contáctanos.
+- **Nuestros colegas:** ya no es un carrusel que avanza solo, sino una fila quieta que se mueve con un deslizador (topes en el primer y el último colega), con la rueda o con el dedo.
+- **Memory card:** las proporciones y alineaciones del boceto. La tarjeta va a la izquierda; arriba, el sticker y la foto del mismo alto; abajo, el contador con los botones y el último logro. El nombre se escribe en la tarjeta, en lugar de MEMORYCARD y entre [[ ]] (la letra se achica si es largo). El sticker «Hola, mi nombre es» es solo para rayar.
+- **Pie:** los botones tienen el mismo aire arriba y abajo.
+
 ### Versión 16.3
 
 - **Memory card:** el nombre va en un sticker «HOLA, MI NOMBRE ES» (en el color del estilo). Se puede rayar encima de todo el sticker, sin salirse de sus bordes, manteniendo el clic y arrastrando. Un clic sin arrastrar sigue abriendo el nombre, y «✕ borrar rayas» limpia el dibujo. El dibujo se guarda en la memory card y viaja en el .sav (se anotó en /privacidad).

@@ -883,7 +883,7 @@
       linear-gradient(90deg, #36b7ff, #7fe0ff 50%, #36b7ff);
     box-shadow: inset 0 1px 0 #fff, 0 3px 12px rgba(0, 140, 255, .45);
   }
-  :root[data-paleta="aero"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="aero"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 1px solid #1a7fc2;
     border-radius: 999px;
     background: linear-gradient(#f2fdff 0%, #b5ecff 48%, #48bdf5 52%, #9be8ff 100%);
@@ -891,7 +891,7 @@
     text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
     box-shadow: inset 0 1px 0 #fff, 0 2px 8px rgba(0, 130, 230, .45);
   }
-  :root[data-paleta="aero"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible) {
+  :root[data-paleta="aero"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha):is(:hover, :focus-visible) {
     background: linear-gradient(#ffffff 0%, #d4f6ff 48%, #6fd6ff 52%, #c6f3ff 100%);
     box-shadow: inset 0 1px 0 #fff, 0 0 0 2px rgba(255, 255, 255, .7), 0 0 14px rgba(0, 190, 255, .75);
   }
@@ -934,7 +934,7 @@
     background: #0c0c0c;
     box-shadow: none;
   }
-  :root[data-paleta="mate"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="mate"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 1px solid #c0c0c0;
     border-radius: 0;
     background: #0c0c0c;
@@ -944,7 +944,7 @@
     text-transform: none;
     box-shadow: none;
   }
-  :root[data-paleta="mate"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible),
+  :root[data-paleta="mate"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha):is(:hover, :focus-visible),
   :root[data-paleta="mate"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
     background: #c0c0c0;
     color: #0c0c0c;
@@ -964,7 +964,7 @@
     color: #000;
     box-shadow: inset 0 1px 0 #fff, inset 0 2px 0 #dfdfdf, inset 0 -1px 0 #404040, inset 0 -2px 0 #808080;
   }
-  :root[data-paleta="w2k"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="w2k"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 0;
     border-radius: 0;
     background: #d4d0c8;
@@ -975,7 +975,7 @@
     text-transform: none;
     box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, inset 2px 2px 0 #dfdfdf, inset -2px -2px 0 #808080;
   }
-  :root[data-paleta="w2k"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible) {
+  :root[data-paleta="w2k"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha):is(:hover, :focus-visible) {
     background: #d4d0c8;
     outline: 1px dotted #000;
     outline-offset: -5px;
@@ -1019,7 +1019,7 @@
       linear-gradient(#ffd3e8, #ff8cc4 50%, #f0509b);
     box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(90, 10, 51, .35);
   }
-  :root[data-paleta="calico"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="calico"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 2px solid #fff;
     border-radius: 999px;
     background: linear-gradient(#ffe6f2, #ffb7d9 55%, #ff8cc4);
@@ -1027,7 +1027,7 @@
     text-shadow: 0 1px 0 rgba(255, 255, 255, .7);
     box-shadow: 0 0 0 1px #d2307f, 2px 3px 0 rgba(90, 10, 51, .35);
   }
-  :root[data-paleta="calico"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible),
+  :root[data-paleta="calico"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha):is(:hover, :focus-visible),
   :root[data-paleta="calico"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
     background: linear-gradient(#ffb0d6, #f0509b 60%, #d2307f);
     color: #fff;
@@ -1062,7 +1062,7 @@
     color: #b4f01a;
     box-shadow: 0 0 18px rgba(180, 240, 26, .35);
   }
-  :root[data-paleta="acido"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="acido"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 2px solid #b4f01a;
     border-radius: 0;
     background: #050805;
@@ -1070,7 +1070,7 @@
     text-shadow: 0 0 6px rgba(180, 240, 26, .8);
     box-shadow: 3px 3px 0 #5f9400;
   }
-  :root[data-paleta="acido"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible),
+  :root[data-paleta="acido"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha):is(:hover, :focus-visible),
   :root[data-paleta="acido"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
     background: #b4f01a;
     color: #050805;
@@ -1136,7 +1136,7 @@
     color: #2b1700;
     text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
   }
-  :root[data-paleta="oro"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="oro"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 1px solid #8a5200;
     border-radius: 14px;
     background: linear-gradient(#fff3c4, #ffc83d 45%, #e08a00);
@@ -1162,14 +1162,14 @@
   :root[data-paleta="sinte"] .ventana-cuerpo {
     background: linear-gradient(transparent 60%, rgba(255, 79, 216, .12)), linear-gradient(rgba(53, 242, 255, .06) 1px, transparent 1px) 0 0 / 100% 22px, #12002b;
   }
-  :root[data-paleta="sinte"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="sinte"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 2px solid #ff4fd8;
     border-radius: 0;
     background: #12002b;
     color: #35f2ff;
     text-shadow: 0 0 6px rgba(53, 242, 255, .8);
   }
-  :root[data-paleta="sinte"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible),
+  :root[data-paleta="sinte"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha):is(:hover, :focus-visible),
   :root[data-paleta="sinte"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
     background: #ff4fd8;
     color: #12002b;
@@ -1190,7 +1190,7 @@
   :root[data-paleta="abisal"] .ventana-cuerpo {
     background: radial-gradient(ellipse at 20% 0%, rgba(111, 245, 230, .12), transparent 60%), #03141f;
   }
-  :root[data-paleta="abisal"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="abisal"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 1px solid #3ee6d6;
     border-radius: 18px;
     background: #03141f;
@@ -1217,7 +1217,7 @@
   :root[data-paleta="carton"] .ventana-cuerpo {
     background: repeating-linear-gradient(0deg, rgba(192, 138, 74, .05) 0 2px, transparent 2px 5px), #1d140b;
   }
-  :root[data-paleta="carton"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="carton"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 2px solid #1a0f05;
     border-radius: 0;
     background: #d9b07a;
@@ -1245,7 +1245,7 @@
   :root[data-paleta="fotocopia"] .ventana-cuerpo {
     background: radial-gradient(rgba(242, 240, 232, .07) .6px, transparent 1px) 0 0 / 4px 4px, #101010;
   }
-  :root[data-paleta="fotocopia"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario) {
+  :root[data-paleta="fotocopia"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha) {
     border: 2px solid #0b0b0b;
     border-radius: 0;
     background: #f2f0e8;
@@ -1253,7 +1253,7 @@
     text-shadow: none;
     box-shadow: 3px 3px 0 #000;
   }
-  :root[data-paleta="fotocopia"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario):is(:hover, :focus-visible),
+  :root[data-paleta="fotocopia"] :is(.boton-sistema, .barra-anclas-botones a, .con-buscador .localidades a, .boton.boton-secundario, .mazo-flecha):is(:hover, :focus-visible),
   :root[data-paleta="fotocopia"] :is(.barra-anclas-botones a.aqui, .con-buscador .localidades a[aria-current]) {
     background: #0b0b0b;
     color: #f2f0e8;

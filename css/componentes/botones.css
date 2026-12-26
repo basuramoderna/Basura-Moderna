@@ -154,7 +154,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    padding-bottom: 16px;
+    padding-block: 16px;  /* 16.4: el mismo aire arriba y abajo */
   }
   .botones-88 > * {
     display: block;

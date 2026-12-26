@@ -734,9 +734,11 @@
     const botonNombre = panel.querySelector(".nombre-partida");
     const pintarNombre = () => {
       if (!botonNombre) return;
-      botonNombre.firstElementChild.textContent = estado.nombre || "Inserta tu nombre aquí";
-      botonNombre.classList.toggle("sin-nombre", !estado.nombre);
-      botonNombre.setAttribute("aria-label", estado.nombre ? "Partida de " + estado.nombre + ". Cambiar el nombre" : "Ponerle nombre a tu partida");
+      // 16.4: el nombre reemplaza a MEMORYCARD en la tarjeta, entre [[ ]]; la letra se achica si es largo
+      const rotulo = "[[" + (estado.nombre || "MEMORYCARD") + "]]";
+      botonNombre.firstElementChild.textContent = rotulo;
+      botonNombre.style.setProperty("--largo", rotulo.length);
+      botonNombre.setAttribute("aria-label", estado.nombre ? "Memory card de " + estado.nombre + ". Cambiar el nombre" : "Ponerle nombre a tu memory card");
     };
     botonNombre?.addEventListener("click", () => {
       const campo = nodo("input", "campo-nombre-partida");
@@ -748,7 +750,6 @@
       campo.autocomplete = "off";
       botonNombre.hidden = true;
       botonNombre.before(campo);
-      panel.querySelector(".etiqueta-nombre")?.classList.add("escribiendo");  // mientras se escribe no se raya encima
       campo.focus();
       let listo = false;
       const terminar = guardarNombre => {
@@ -762,7 +763,6 @@
         }
         campo.remove();
         botonNombre.hidden = false;
-        panel.querySelector(".etiqueta-nombre")?.classList.remove("escribiendo");
         pintarNombre();
         botonNombre.focus();
       };
@@ -774,7 +774,7 @@
     });
     pintarNombre();
     // 16.3: el sticker «Hola, mi nombre es» se raya manteniendo el clic y arrastrando, encima de todo el sticker
-    // (el lienzo lo cubre entero y nada sale de sus bordes). Un clic sin arrastrar sigue abriendo el nombre.
+    // (el lienzo lo cubre entero y nada sale de sus bordes; 16.4: solo dibujo, el nombre va en la tarjeta).
     // El dibujo se guarda en la memory card (y viaja en el .sav).
     const etiqueta = panel.querySelector(".etiqueta-nombre"), lienzoDibujo = panel.querySelector(".etiqueta-dibujo");
     const borrarDibujo = panel.querySelector(".etiqueta-borrar");
@@ -791,37 +791,31 @@
     if (etiqueta && lienzoDibujo) {
       const ctx = lienzoDibujo.getContext("2d");
       const punto = e => [e.offsetX / lienzoDibujo.clientWidth * lienzoDibujo.width, e.offsetY / lienzoDibujo.clientHeight * lienzoDibujo.height];
-      let previo = null, desde = null, rayo = false;
+      let previo = null, rayo = false;
       lienzoDibujo.addEventListener("pointerdown", e => {
         if (e.button) return;
         lienzoDibujo.setPointerCapture(e.pointerId);
-        previo = punto(e); desde = [e.clientX, e.clientY]; rayo = false;
+        previo = punto(e); rayo = false;
       });
       lienzoDibujo.addEventListener("pointermove", e => {
         if (!previo) return;
-        if (!rayo && Math.hypot(e.clientX - desde[0], e.clientY - desde[1]) < 4) return;
         rayo = true;
         const ahora = punto(e);
         Object.assign(ctx, { strokeStyle: "#111", lineWidth: 7, lineCap: "round", lineJoin: "round" });
         ctx.beginPath(); ctx.moveTo(...previo); ctx.lineTo(...ahora); ctx.stroke();
         previo = ahora;
       });
-      const soltar = e => {
+      const soltar = () => {
         if (!previo) return;
         previo = null;
-        if (rayo) {
-          estado.dibujo = lienzoDibujo.toDataURL("image/png");
-          guardar();
-          if (borrarDibujo) borrarDibujo.hidden = false;
-        } else if (e.type === "pointerup") {
-          // clic sin arrastrar: va a lo que está debajo del lienzo (el nombre)
-          const debajo = document.elementsFromPoint(e.clientX, e.clientY).find(el => el !== lienzoDibujo && etiqueta.contains(el));
-          debajo?.closest(".nombre-partida")?.click();
-        }
+        if (!rayo) return;
+        estado.dibujo = lienzoDibujo.toDataURL("image/png");
+        guardar();
+        if (borrarDibujo) borrarDibujo.hidden = false;
       };
       lienzoDibujo.addEventListener("pointerup", soltar);
       lienzoDibujo.addEventListener("pointercancel", soltar);
-      borrarDibujo?.addEventListener("click", () => { delete estado.dibujo; guardar(); pintarDibujo(); botonNombre?.focus(); });
+      borrarDibujo?.addEventListener("click", () => { delete estado.dibujo; guardar(); pintarDibujo(); });
       pintarDibujo();
     }
     // Imagen de perfil (13.9): un cuadro como el de las cuentas de Windows XP; al tocarlo se abre la grilla
