@@ -92,9 +92,6 @@
     "...kkkkkk...", "..kwwwwwwk..", ".kwwwwwwwwk.", ".kwkkwwkkwk.", ".kwkvwwkvwk.", ".kwwwwwwwwk.", ".kwwwkkwwwk.",
     "..kwwwwwwk..", "...kkkkkk...", "..kGGGGGGk..", ".kwkGGGGkwk.", "..kGGGGGGk..", "...kGkkGk...", "...kk..kk..."
   ]];
-  // El huevo de cromo, pero morado
-  const COLORES_HUEVO = { k: "#14031f", l: "#e2c2ff", w: "#ffffff", m: "#a944ff", d: "#3a0c6e" };
-  const DIBUJO_HUEVO = ["..kkk..", ".kllwk.", "kllwllk", "klmmmlk", "kdddddk", "kmmmmmk", "klmmmmk", ".klllk.", "..kkk.."];
   function pixeles(filas, colores) {
     const c = document.createElement("canvas");
     c.width = filas[0].length; c.height = filas.length;
@@ -107,7 +104,14 @@
     return c;
   }
   const spriteNoise = NOISE.map(f => pixeles(f, PALETA));
-  const spriteHuevo = pixeles(DIBUJO_HUEVO, COLORES_HUEVO);
+  // 15.4: el huevo es igual a los de cromo del sitio (no pixelado), pero morado: un botón encima del lienzo
+  const botonHuevo = Object.assign(nodo("button", "huevo-cromo huevo-morado"), { type: "button", hidden: true });
+  botonHuevo.setAttribute("aria-label", "Un huevo morado...");
+  botonHuevo.innerHTML = '<svg viewBox="0 0 40 52" aria-hidden="true"><defs><linearGradient id="cromo-morado" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#c18cff"/><stop offset=".5" stop-color="#3a0c6e"/><stop offset=".58" stop-color="#ecdcff"/><stop offset="1" stop-color="#7a3cc2"/></linearGradient></defs><path d="M20 2C9 2 2 20 2 32a18 18 0 0 0 36 0C38 20 31 2 20 2Z" fill="url(#cromo-morado)" stroke="#050505" stroke-width="2.5"/><ellipse cx="13" cy="18" rx="4" ry="7" fill="#fff" opacity=".8"/></svg>';
+  function ubicarHuevo() {
+    const r = lienzo.getBoundingClientRect(), k = r.width / W;
+    Object.assign(botonHuevo.style, { position: "fixed", left: r.left + (HUEVO.x - 4.5) * k + "px", top: r.top + (HUEVO.y - 11.5) * k + "px", width: 9 * k + "px", height: 11.7 * k + "px" });
+  }
 
   // ------------------------------------------------------------------
   // 3. Lienzo y controles
@@ -128,7 +132,7 @@
   botonE.setAttribute("aria-label", "Mirar");
   mandos.append(palanca, botonE);
   mandos.hidden = !tactil;
-  escena.append(lienzo, mandos);
+  escena.append(lienzo, mandos, botonHuevo);
 
   // Escala entera de píxeles del dispositivo si no se pierde mucho; si no, todo el espacio
   function ajustar() {
@@ -140,6 +144,7 @@
     if (entera >= 1 && (exacta - entera) / exacta <= .15) esc = entera / dpr;
     lienzo.style.width = Math.floor(W * esc) + "px";
     lienzo.style.height = Math.floor(H * esc) + "px";
+    ubicarHuevo();
   }
   ajustar();
   addEventListener("resize", ajustar);
@@ -181,13 +186,8 @@
   botonE.addEventListener("pointerdown", e => { e.preventDefault(); if (cabina.abierta) { if (!seguir.hidden) seguir.click(); } else mirar(); });
 
   // Tocar o hacer clic en el huevo
-  lienzo.addEventListener("pointerdown", e => {
-    lienzo.focus({ preventScroll: true });
-    if (!huevo.visible) return;
-    const caja = lienzo.getBoundingClientRect();
-    const x = (e.clientX - caja.left) * W / caja.width, y = (e.clientY - caja.top) * H / caja.height;
-    if (Math.abs(x - HUEVO.x) <= 7 && Math.abs(y - (HUEVO.y - 4)) <= 8) recogerHuevo();
-  });
+  lienzo.addEventListener("pointerdown", () => lienzo.focus({ preventScroll: true }));
+  botonHuevo.addEventListener("click", () => recogerHuevo());
 
   // ------------------------------------------------------------------
   // 4. Estado y ciclo
@@ -231,17 +231,9 @@
       ctx.fillRect(Math.round(x - 4 + Math.random() * 8), Math.round(y - 15 + Math.random() * 2), 1, 1);
     }
   }
-  function dibujarHuevo(ahora) {
-    if (!huevo.visible) return;
-    ctx.drawImage(spriteHuevo, HUEVO.x - 3, HUEVO.y - 9);
-    // Un brillo que recorre el cromo de vez en cuando
-    const t = Math.floor(ahora / 90) % 40;
-    if (t < 6 && !quieto()) { ctx.fillStyle = "#ffffff"; ctx.fillRect(HUEVO.x - 2 + t, HUEVO.y - 6 + Math.floor(t / 2), 1, 1); }
-  }
   function dibujar(ahora) {
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, W, H);
-    dibujarHuevo(ahora);
     if (noise.y < BASE) { dibujarNoise(); dibujarArbol(); }
     else { dibujarArbol(); dibujarNoise(); }
     chispas = chispas.filter(c => c.vida-- > 0);
@@ -261,6 +253,7 @@
   function recogerHuevo() {
     if (!huevo.visible) return;
     huevo.visible = false;
+    botonHuevo.hidden = true;
     for (let i = 0; i < 14; i++) chispas.push({ x: HUEVO.x, y: HUEVO.y - 4, vx: (Math.random() - .5) * 1.6, vy: -Math.random() * 1.4, vida: 22 + Math.random() * 14 });
     document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "secreto4" } }));
   }
@@ -442,6 +435,8 @@
     ofrecido = true;
     cerrarCabina();
     huevo.visible = true;
+    botonHuevo.hidden = false;
+    ubicarHuevo();
   });
   no.addEventListener("click", cerrarCabina);
   colgar.addEventListener("click", cerrarCabina);

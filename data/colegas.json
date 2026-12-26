@@ -108,6 +108,36 @@
           "url": "https://beacons.ai/unisonorecords.htm"
         }
       ]
+    },
+    {
+      "nombre": "integrales ediciones",
+      "region": "Región de Valparaíso",
+      "logo": "assets/colegas/sin-logo.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/integrales.ed/"
+        },
+        {
+          "nombre": "Gmail",
+          "url": "mailto:hola.integrales@gmail.com"
+        }
+      ]
+    },
+    {
+      "nombre": "TENGO UNA ESPINA",
+      "region": "Región de Valparaíso",
+      "logo": "assets/colegas/sin-logo.webp",
+      "redes": [
+        {
+          "nombre": "Instagram",
+          "url": "https://www.instagram.com/tengounaespina/"
+        },
+        {
+          "nombre": "Página web",
+          "url": "https://tengounaespina.com"
+        }
+      ]
     }
   ]
 }

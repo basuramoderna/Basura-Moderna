@@ -177,10 +177,10 @@ async function montarColegas() {
   });
   const carrusel = carruselInfinito(botones, "carrusel-colegas");
   // las copias del carrusel no traen los oyentes: se escucha en el carrusel entero
-  carrusel.addEventListener("click", e => { const b = e.target.closest(".colega"); if (b) abrirColega(colegas[b.dataset.colega]); });
+  carrusel.addEventListener("click", e => { const b = e.target.closest(".colega"); if (b) abrirColega(colegas[b.dataset.colega], colegas.length); });
   caja.replaceWith(carrusel);
 }
-function abrirColega(c) {
+function abrirColega(c, total) {
   const cuerpo = nodo("div", "ficha-colega");
   const logo = imagen(c.logo, "Logo de " + c.nombre, "ficha-colega-logo");
   Object.assign(logo, { width: 480, height: 480 });
@@ -196,6 +196,7 @@ function abrirColega(c) {
     redes.append(li);
   }
   cuerpo.append(logo, nodo("h3", "ficha-colega-nombre", c.nombre), nodo("p", "ficha-colega-region", c.region), redes);
+  contarHecho("colegas", c.nombre, total);  // RELACIONES LABORALES (15.4)
   ventanaFlotante("Ficha de " + c.nombre, c.nombre.toLowerCase().replace(/\s+/g, "_") + ".exe", cuerpo);
   window.sonidoEfecto?.("blip", { volumen: .3 });
 }

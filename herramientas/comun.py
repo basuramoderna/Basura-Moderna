@@ -1,5 +1,6 @@
 """Rutas y lectura/escritura de los datos, compartidas por todas las herramientas."""
 import json
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import unicodedata
 from pathlib import Path
 
@@ -22,6 +23,22 @@ def nfc(dato):
     if isinstance(dato, dict):
         return {k: nfc(v) for k, v in dato.items()}
     return dato
+
+
+# 15.3/15.4: a los enlaces de las planillas se les quitan los rastreadores (regla de la casa: sin rastreo)
+RASTREO = ("utm_", "fbclid", "igsh", "igshid", "si", "aem_")
+
+
+def sin_rastreo(url):
+    url = (url or "").strip()
+    if not url:
+        return ""
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+    p = urlsplit(url)
+    limpio = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True) if not k.lower().startswith(RASTREO)]
+    return urlunsplit((p.scheme, p.netloc, p.path, urlencode(limpio), ""))
+
 
 
 def escribir_json(ruta, datos):

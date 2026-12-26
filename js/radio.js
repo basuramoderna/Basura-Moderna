@@ -866,9 +866,7 @@ function iniciarEnVivo(vivo = {}) {
     b.setAttribute("aria-pressed", String(visual.modo === m));
     b.addEventListener("click", () => {
       visual.poner(m);
-      pedirLogro("visual");
-      contarHecho("visuales", m, MODOS_VISUAL.length);
-      if (real) contarHecho("sinestesia", m, MODOS_VISUAL.length);
+      contarHecho("visuales", m, MODOS_VISUAL.length);  // ESTIMULACIÓN (5 distintos) y SINESTESIA (todos)
       modos.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
       dibujarUna();
     });
@@ -932,7 +930,7 @@ function iniciarEnVivo(vivo = {}) {
   const sacar = Object.assign(nodo("button", "senal-flotante-sacar", "⧉"), { type: "button", title: "Sacar a una ventana aparte (sigue sonando al cambiar de página)" });
   sacar.setAttribute("aria-label", "Sacar la señal a una ventana aparte");
   // Aquí sigue sonando hasta que se sintoniza allá (entonces avisa y esta se apaga sola)
-  sacar.addEventListener("click", () => open("senal.html", "senal666", "popup,width=236,height=280"));
+  sacar.addEventListener("click", () => { open("senal.html", "senal666", "popup,width=236,height=280"); pedirLogro("magia"); });  // 15.4: SHADOW WIZARD MONEY GANG
   flotante.caja.querySelector(".senal-flotante-barra").append(sacar);
   flotante.cuerpo.append(reproductor.recorte);
 
@@ -993,6 +991,7 @@ function iniciarEnVivo(vivo = {}) {
   setInterval(() => {
     segundosOyendo = reproductor.reproduciendo ? segundosOyendo + 1 : 0;
     if (segundosOyendo === 1800) pedirLogro("oyente30");
+    if (segundosOyendo && segundosOyendo % 60 === 0) document.dispatchEvent(new CustomEvent("bm:minuto-en-vivo"));  // 15.4: las 66 horas
   }, 1000);
   pintar();
   dibujarUna();
@@ -1529,7 +1528,10 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
     const mandar = (orden, args = []) => marco?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: orden, args }), "*");
     // estado: "parado" (las dos teclas arriba), "sonando" (play hundida) o "pausado" (pausa hundida)
     const poner = estado => {
-      if (estado === "sonando" && !ficha.classList.contains("girando")) avisarSonando("rotacion");  // 14.2: una cosa a la vez
+      if (estado === "sonando" && !ficha.classList.contains("girando")) {
+        avisarSonando("rotacion");  // 14.2: una cosa a la vez
+        document.dispatchEvent(new CustomEvent("bm:rotacion"));  // 15.4: logros de la rotación semanal
+      }
       play.setAttribute("aria-pressed", String(estado === "sonando"));
       pausa.setAttribute("aria-pressed", String(estado === "pausado"));
       ficha.classList.toggle("girando", estado === "sonando");

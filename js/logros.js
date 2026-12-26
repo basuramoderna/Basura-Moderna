@@ -32,6 +32,8 @@
   // nivel: el color del borde de la medalla, y el orden en el panel. En el sitio no se nombra nunca:
   //   1 verde · 2 azul · 3 rojo · 4 amarillo (solo el platino) · 5 morado (secretos)
   //   Los de nivel 5 no aparecen hasta desbloquearlos y no cuentan para el total ni para el platino.
+  // proximamente: todavía no se puede conseguir (sale con ese rótulo y no cuenta). 15.4: el catálogo sigue
+  //   el orden y los colores de la pestaña «Logros» de la planilla.
   // imagen: la medalla es un dibujo en assets/logros/<id>.webp (y <id>-bloqueado.webp para la silueta);
   //   sin imagen se dibuja con forma, color e icono.
   // ------------------------------------------------------------------
@@ -39,120 +41,111 @@
     { id: "bienvenida", nivel: 1, imagen: true, nombre: "DONDE EMANA LA BASURA", como: "Entra por primera vez al sitio.", texto: "¡Bienvenidx!!!!!!", pista: "Si alguien te está diciendo esto, es porque ya entraste. Bienvenidx al basural.", forma: "hex", color: "rojo", icono: "BM" },
     { id: "turista", nivel: 1, imagen: true, nombre: "TURISTA DE LA V", como: "Visita las cuatro páginas del menú.", texto: "Desde La Calera hasta Playa Ancha.", pista: "La micro del menú tiene cuatro paradas. Las ratas de verdad se bajan en todas.", forma: "escudo", color: "acido", icono: "V" },
     { id: "archivista", nivel: 1, imagen: true, nombre: "SE HACEN TOCATAS", como: "Abre la ficha de una tocata.", texto: "Esta tocata efectivamente pasó.", pista: "Detrás de cada afiche hay una ficha, y detrás de cada ficha, una noche que nadie recuerda bien.", forma: "ticket", color: "cromo", icono: "01" },
-    { id: "coleccionista", nivel: 2, imagen: true, nombre: "CATADOR DEL UNDER", como: "Abre la ficha de 10 tocatas distintas.", texto: "Larga trayectoria.", pista: "Conozco a una rata que se sabe diez tocatas de memoria. Las leyó en el archivo, una por una.", forma: "afiche", color: "cian", icono: "10" },
-    { id: "fichas20", nivel: 2, imagen: true, nombre: "CÓMO SALGO DE AQUÍ", como: "Abre la ficha de 20 tocatas distintas.", texto: "Hay más cosas en el sitio...", pista: "Veinte fichas leídas y todavía nadie sabe en qué tocata se cortó la luz.", forma: "afiche", color: "magenta", icono: "20" },
-    { id: "fichas30", nivel: 3, imagen: true, nombre: "YO SOY ARCHIVO", como: "Abre la ficha de 30 tocatas distintas.", texto: "MAMÁ, SOY ARCHIVO.", pista: "A la ficha número treinta, el archivo te empieza a leer a ti.", forma: "afiche", color: "oro", icono: "30" },
-    { id: "fichas40", nivel: 3, imagen: true, nombre: "BASURA Y LOS MODERNOS", como: "Abre la ficha de 40 tocatas distintas.", texto: "¿Te gusta esto?", pista: "Cuarenta fichas... ¿quién tiene tanto tiempo? Alguien que ya va en la treinta y nueve.", forma: "afiche", color: "rojo", icono: "40" },
-    { id: "fichas50", nivel: 3, imagen: true, nombre: "ACTIVIDAD OPCIONAL", como: "Abre la ficha de 50 tocatas distintas.", texto: "Bastante tiempo invertido aquí.", pista: "Hay alguien escondido en el archivo que va en la ficha cincuenta y no piensa salir.", forma: "afiche", color: "acido", icono: "50" },
-    { id: "fichastodas", nivel: 3, imagen: true, nombre: "UN RATÓN PARA ACABAR CON TODOS LOS RATONES", como: "Abre todas las fichas del archivo.", texto: "Me he convertido en Basura, el hacedor de tocatas.", pista: "El archivo tiene fondo. Muy pocos lo han tocado: hay que abrir hasta la última ficha.", forma: "rata", color: "oro", icono: "★" },
     { id: "ojo", nivel: 1, imagen: true, nombre: "LA IA NUNCA PODRÁ", como: "Abre un afiche en tamaño completo.", texto: "Pirateen todo lo de Adobe.", pista: "Los afiches se miran en grande, hasta que se vean los puntitos de la fotocopia.", forma: "ojo", color: "magenta", icono: "IA" },
     { id: "detective", nivel: 1, imagen: true, nombre: "FAN REAL", como: "Busca una banda en el archivo.", texto: "Y de antes de que fueran famosos.", pista: "¿Tu banda favorita tocó con nosotros? El buscador del archivo nunca miente.", forma: "lupa", color: "cian", icono: "?!" },
     { id: "primera", nivel: 1, imagen: true, nombre: "BASURA BEGINS", como: "Revisa nuestra primera tocata.", texto: "Al día siguiente nos pusimos nombre.", pista: "Todo empezó en noviembre de 2022, en una tocata que todavía no tenía nombre. Sigue ahí, al fondo del archivo.", forma: "estrella5", color: "cromo", icono: "22" },
     { id: "fomo", nivel: 1, imagen: true, nombre: "FOMO", como: "Revisa las tocatas pasadas.", texto: "La pasamos bien en esa.", pista: "Las tocatas que te perdiste no se borran: se van a «Eventos pasados» a juntar polvo.", forma: "circulo", color: "magenta", icono: "<<" },
-    { id: "entrada", nivel: 1, imagen: true, nombre: "UN VERDADERO BASURA", como: "Ve a comprar una entrada.", texto: "¡Gracias por el apoyo!", pista: "La mejor forma de apañar es con entrada en mano. El botón está en la cartelera.", forma: "ticket", color: "rojo", icono: "$" },
-    { id: "sintonizadx", nivel: 2, imagen: true, nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales salen caro.", pista: "La 66.6 se está filtrando por la frecuencia modulada. Nadie sabe quién subió esa demo.", forma: "casete", color: "acido", icono: "FM" },
-    { id: "pirata", nivel: 1, imagen: true, nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", pista: "En Warén XM pasan videos que no deberían existir. Mejor verlos antes de que los bajen.", forma: "pantalla", color: "rojo", icono: "XM" },
-    { id: "escenero", nivel: 2, imagen: true, nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de buen gusto.", pista: "Con tres videos de la videoteca ya puedes decir que conoces la escena sin salir de la casa.", forma: "pantalla", color: "magenta", icono: "x3" },
+    { id: "calendario", nivel: 1, nombre: "RECORDÁ", como: "agrega una fecha al calendario", texto: "El accidente no fue tu culpá", pista: "Cada tocata que viene se puede anotar en tu calendario. Así no hay excusa para olvidarse.", forma: "escudo", color: "acido", icono: "RE" },
+    { id: "pirata", nivel: 1, imagen: true, proximamente: true, nombre: "LO VI ANTES DE QUE LO BORRARAN", como: "Mira un video de Warén XM.", texto: "Y no me gustó.", pista: "En Warén XM pasan videos que no deberían existir. Mejor verlos antes de que los bajen.", forma: "pantalla", color: "rojo", icono: "XM" },
     { id: "sigilo", nivel: 1, imagen: true, nombre: "CÁLLATE", como: "Silencia el sitio.", texto: "Perdón.", pista: "Hay gente que no aguanta los blips. Para ellos existe la nota musical del pie de página.", forma: "parlante", color: "cromo", icono: "♪" },
-    { id: "roguelike", nivel: 2, imagen: true, nombre: "ROGUELIKE", como: "Llega a la página de inicio de tres formas distintas.", texto: "Redundante pero funcional.", pista: "A la página de inicio se llega por más de un camino: por el menú, por el pie... y por alguno más.", forma: "puerta", color: "oro", icono: "x3" },
-    { id: "huevo", nivel: 2, imagen: true, nombre: "ÉSTER EX", como: "Encuentra un huevo de cromo.", texto: "Para echarle al pan.", pista: "Hay huevos de cromo escondidos en el sitio. Brillan poquito, pero brillan.", forma: "huevo", color: "cromo", icono: "0" },
-    { id: "huevos", nivel: 3, imagen: true, nombre: "VERDADERO HUEVÓN", como: "Encuentra todos los huevos de cromo.", texto: "¡Feliz Pascua!", pista: "Los huevos de cromo son doce: en las páginas, en una ficha de artista y en algunas fichas de tocata. Alguien los contó.", forma: "huevo", color: "cromo", icono: "00" },
     { id: "rastreame", nivel: 1, imagen: true, nombre: "RASTRÉAME", como: "Presiona el botón «Sin rastreo».", texto: "Si insistes...", pista: "Este sitio no rastrea a nadie. Pero en el pie hay un botón que igual te lo ofrece.", forma: "escudo", color: "acido", icono: "!" },
     { id: "contacto", nivel: 1, nombre: "NADA COMO VERNOS LAS CARAS", como: "Abre una de nuestras redes sociales.", texto: "Mándame un zumbido.", pista: "Las redes del colectivo están en el pie de página. Un follow no le hace mal a nadie.", forma: "globo", color: "cian", icono: "@" },
+    { id: "logro", nivel: 1, imagen: true, nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Ah ya.", pista: "Las medallas de la memory card no son solo para mirarlas. Algunas se dejan tocar.", forma: "rombo", color: "acido", icono: "OK" },
+    { id: "recarga", nivel: 1, nombre: "QUÉ QUIERES DE MÍ", como: "Recarga la página 4 veces seguidas.", texto: "Se siente como que te hundan la cabeza en el agua.", pista: "Si una página no te quiere, recárgala. Y después hazlo de nuevo, y de nuevo, y de nuevo, por si acaso.", forma: "circulo", color: "cian", icono: "F5" },
+    { id: "fanzine", nivel: 1, nombre: "D.I.Y", como: "Genera tu propio fanzine en Haz tu fanzine.", texto: "Imprime, reparte y repite.", pista: "Laucha presta la impresora: en Editorial puedes armar tu propio fanzine.", forma: "copia", color: "magenta", icono: "DIY" },
+    { id: "pin", nivel: 1, nombre: "ZONA DE BATALLA", como: "Abre un local en el mapa del circuito.", texto: "De aquí salen duendes.", pista: "En el mapa del circuito, cada punto es un local donde hicimos una tocata.", forma: "globo", color: "rojo", icono: "M1" },
+    { id: "groupie", nivel: 1, nombre: "CAZATALENTOS", como: "Abre la ficha de un artista.", texto: "Oye, yo a ti te he visto en internet...", pista: "Cada banda del cartel tiene su ficha. Ahí está todo: discos, redes y con quién tocó.", forma: "estrella5", color: "cian", icono: "FAN" },
+    { id: "bibliofilx", nivel: 1, nombre: "LITERATUS", como: "Abre 3 publicaciones de Laucha.", texto: "Más lectura que el promedio nacional.", pista: "En Publicaciones hay lomos que se sacan del estante. Saca tres.", forma: "afiche", color: "cromo", icono: "LAU" },
+    { id: "habla", nivel: 1, proximamente: true, nombre: "DÍMELO, BASURA", como: "Haz clic en el formulario de Habla Basura.", texto: "Todxs tienen algo que decir.", pista: "Habla Basura recibe textos de cualquiera que tenga algo que decir. El formulario está ahí mismo.", forma: "globo", color: "cromo", icono: "..." },
+    { id: "quietos", nivel: 1, nombre: "UY, QUIETOS", como: "Desactiva el movimiento del sitio.", texto: "Si no te mueves, no te ve.", pista: "Si tanto movimiento te marea, el semáforo lo para todo.", forma: "ojo", color: "cromo", icono: "||" },
+    { id: "aplastar", nivel: 1, nombre: "NOOOOOO", como: "Aplasta una ratita.", texto: "¡LLAMEN A UNA AMBULANCIA!!!!!!", pista: "Pobrecitas... no las aplastes.", forma: "rata", color: "rojo", icono: "x1" },
+    { id: "dj", nivel: 1, nombre: "TU NUEVO DJ DE CONFIANZA", como: "Llama al DJ.", texto: "¡DJ TOLOZA SINTONIZANDO EN VIVO!!!", pista: "DJ TOLOZA atiende llamadas en La cabina de Warén FM. Llámalo, no muerde.", forma: "casete", color: "cian", icono: "DJ" },
+    { id: "zapping", nivel: 1, nombre: "ZAPPING", como: "Haz clic en «Tocata aleatoria» 5 veces.", texto: "Podría hacer esto todo el día.", pista: "Cinco veces seguidas yendo hacia donde sea y ya estás haciendo zapping.", forma: "pantalla", color: "cian", icono: "CH" },
+    { id: "gamer", nivel: 1, nombre: "GAMER", como: "Encuentra un juego en la página", texto: "En eterno early access", pista: "En este sitio hay más de un juego escondido. El buscador y el pie de página saben dónde.", forma: "escudo", color: "acido", icono: "GA" },
+    { id: "arrastre", nivel: 1, nombre: "ESTÁ VIVO!!!!!!", como: "Arrastra una ventanita por la pantalla.", texto: "Ahora vive donde tú quieras.", pista: "Las ventanitas no están clavadas: tómalas de la barra y llévatelas a pasear.", forma: "globo", color: "cian", icono: "<>" },
+    { id: "cerrar3", nivel: 1, nombre: "NO GRACIAS", como: "Cierra 3 ventanitas.", texto: "vale compita", pista: "Las ventanitas se cierran con la X, con su botón o con Esc. Tres y ya eres alguien.", forma: "pantalla", color: "rojo", icono: "X" },
+    { id: "estilo", nivel: 1, nombre: "OTRO CORTE", como: "Cambia el estilo del sitio en BM//OS.", texto: "Se ve distinto. Es la misma basura.", pista: "Arriba a la izquierda está BM//OS: ahí se cambian los colores.", forma: "pantalla", color: "acido", icono: "OS" },
+    { id: "mouse", nivel: 1, nombre: "RATÓN NUEVO", como: "Cambia el mouse en BM//OS.", texto: "Cualquier ratón aqui.", pista: "En BM//OS hay una pestaña «Mouse» con catorce esquemas.", forma: "rata", color: "cromo", icono: "M" },
+    { id: "visual", nivel: 1, nombre: "ESTIMULACIÓN", como: "Cambia el modo del visualizador de 66.6 EN VIVO 5 veces distintas.", texto: "Cada uno lo siente distinto", pista: "Debajo del visualizador de la radio en vivo hay veinticuatro modos.", forma: "ojo", color: "acido", icono: "~" },
+    { id: "sintonia", nivel: 1, nombre: "TODO EL DÍA, TODOS LOS DÍAS!!!", como: "Sintoniza 66.6 EN VIVO.", texto: "QUERIDO AUDITOR, BIENVENIDO A LA 66.6 EN VIVO!!!!!!", pista: "La radio en vivo suena para todxs a la vez. Solo hay que sintonizarla.", forma: "parlante", color: "rojo", icono: "66" },
+    { id: "tragamonedas", nivel: 1, nombre: "BASURETANO", como: "Tira la palanca de RANDOM.", texto: "Proximamente cobraremos por esto.", pista: "El botón RANDOM del pie es una tragamonedas. Tírale la palanca.", forma: "ticket", color: "oro", icono: "7" },
+    { id: "camaleon1", nivel: 1, nombre: "LA RATA ES UN REPTIL", como: "Cambia de color al ratón 6 veces", texto: "Para ser mas exactos: un pulpo", pista: "La rata del inicio aprecia los cariños, sobre todo cuando son en abundancia.", forma: "escudo", color: "acido", icono: "LA" },
+    { id: "semanal", nivel: 1, nombre: "DIRECTO DEL SEMANERO", como: "Escucha la rotación semanal", texto: "Mira como gira mira como gira ooooo.", pista: "En Warén FM rota una selección nueva cada semana. Dale play a uno de esos temas.", forma: "escudo", color: "acido", icono: "DI" },
+    { id: "tipografia", nivel: 1, nombre: "GRANDE ADASME", como: "Descarga una tipografía de Laucha.", texto: "Te mando mis respetos.", pista: "En la Editorial hay tipografías para descargar, gratis.", forma: "copia", color: "acido", icono: "Aa" },
+    { id: "avatar", nivel: 1, nombre: "BASURITA OFICIAL", como: "Ponle nombre y foto a tu memory card", texto: "Me enamoré de ti.", pista: "En la memory card, al lado de tu nombre, hay un cuadro para tu foto. Como en el computador del cyber.", forma: "escudo", color: "acido", icono: "☺" },
+    { id: "etica", nivel: 1, nombre: "CLASES DE ÉTICA", como: "Revisa nuestra política de privacidad", texto: "Deberías hacerte el habito de leer estas cosas...", pista: "Hay una página donde explicamos qué guardamos de ti (casi nada). Está en el pie, por si alguien la lee.", forma: "escudo", color: "acido", icono: "CL" },
+    { id: "coleccionista", nivel: 2, imagen: true, nombre: "CATADOR DEL UNDER", como: "Abre la ficha de 10 tocatas distintas.", texto: "Larga trayectoria.", pista: "Conozco a una rata que se sabe diez tocatas de memoria. Las leyó en el archivo, una por una.", forma: "afiche", color: "cian", icono: "10" },
+    { id: "fichas20", nivel: 2, imagen: true, nombre: "CÓMO SALGO DE AQUÍ", como: "Abre la ficha de 20 tocatas distintas.", texto: "Hay más cosas en el sitio...", pista: "Veinte fichas leídas y todavía nadie sabe en qué tocata se cortó la luz.", forma: "afiche", color: "magenta", icono: "20" },
+    { id: "sintonizadx", nivel: 2, imagen: true, nombre: "PI-RATA", como: "Escucha la señal filtrada de Warén FM.", texto: "Las oficiales salen caro.", pista: "La 66.6 se está filtrando por la frecuencia modulada. Nadie sabe quién subió esa demo.", forma: "casete", color: "acido", icono: "FM" },
+    { id: "escenero", nivel: 2, imagen: true, nombre: "ESCENERO", como: "Mira 3 videos distintos en la videoteca.", texto: "Pero de buen gusto.", pista: "Con tres videos de la videoteca ya puedes decir que conoces la escena sin salir de la casa.", forma: "pantalla", color: "magenta", icono: "x3" },
+    { id: "roguelike", nivel: 2, imagen: true, nombre: "ROGUELIKE", como: "Llega a la página de inicio de tres formas distintas.", texto: "Redundante pero funcional.", pista: "A la página de inicio se llega por más de un camino: por el menú, por el pie... y por alguno más.", forma: "puerta", color: "oro", icono: "x3" },
+    { id: "huevo", nivel: 2, imagen: true, nombre: "ÉSTER EX", como: "Encuentra un huevo de cromo.", texto: "Para echarle al pan.", pista: "Hay huevos de cromo escondidos en el sitio. Brillan poquito, pero brillan.", forma: "huevo", color: "cromo", icono: "0" },
     { id: "noctambulx", nivel: 2, nombre: "NÓCTULO", como: "Visita el sitio en un horario indecente (entre las 00:00 y las 05:00).", texto: "A esta hora salen mobs.", pista: "Entre las doce y las cinco de la mañana es cuando llegan las buenas ideas.", forma: "luna", color: "cian", icono: "Zz" },
     { id: "habitue", nivel: 2, nombre: "LE BASURE HABITUÉL", como: "Visita el sitio en tres días distintos.", texto: "Mi casa, su casa.", pista: "Las ratas de verdad vuelven a su nido. Tres días distintos y ya eres de la casa.", forma: "corazon", color: "oro", icono: "♥" },
     { id: "obediencia", nivel: 2, nombre: "OBEDIENCIA", como: "Haz clic cuando te lo pidan.", texto: "Preguntas sobre el libre albedrío.", pista: "A veces un botón te pide algo. A veces conviene hacerle caso.", forma: "triangulo", color: "cian", icono: "OK?" },
-    { id: "tas", nivel: 3, nombre: "TAS ANY%", como: "Recorre las cuatro páginas del menú en menos de 5 segundos.", texto: "El rayo macuín.", pista: "Hay una rata que da la vuelta completa al menú en menos de cinco segundos. Inicio, Tocatas, Editorial, Radio... ¡ZAS!", forma: "rayo", color: "oro", icono: "5s" },
-    { id: "plagas", nivel: 3, nombre: "RUTA GENOCIDA", como: "Aplasta 16 ratitas.", texto: "En días como estos... niños como tú...", pista: "Dieciséis ratitas aplastadas. Alguien las contó desde la cabina, con lágrimas en los ojos.", forma: "rata", color: "rojo", icono: "x16" },
-    { id: "newgrounds", nivel: 2, nombre: "ORIGINAL WEB USER", como: "Haz clic en un enlace que lleve a Newgrounds.", texto: "De aquí salieron leyendas.", pista: "Por ahí hay un enlace que lleva al sitio donde nació The Binding of Isaac.", forma: "hex", color: "oro", icono: "NG" },
-    { id: "logro", nivel: 1, imagen: true, nombre: "LOGRO DESBLOQUEADO", como: "Haz clic en esta medalla.", texto: "Logro desbloqueado.", pista: "Las medallas de la memory card no son solo para mirarlas. Algunas se dejan tocar.", forma: "rombo", color: "acido", icono: "OK" },
-    { id: "recarga", nivel: 1, nombre: "QUÉ QUIERES DE MÍ", como: "Recarga la página 4 veces seguidas.", texto: "Se siente como que te hundan la cabeza en el agua.", pista: "Si una página no te quiere, recárgala. Y después hazlo de nuevo, y de nuevo, y de nuevo, por si acaso.", forma: "circulo", color: "cian", icono: "F5" },
-    { id: "diablo", nivel: 3, nombre: "EL DIABLO EN LOS DETALLES", como: "Haz clic en la estrella que gira al revés.", texto: "No se le escapa ni una.", pista: "Por allá hay una estrella que no gira igual que las demás.", forma: "diablo", color: "rojo", icono: "666" },
-    { id: "marisenal", nivel: 3, nombre: "LA RATASEÑAL", como: "Vuelve a la página en el momento justo.", texto: "Problemas de abandono aquí.", pista: "Si te vas un buen rato, este mundo te empieza a llamar de vuelta.", forma: "estrella", color: "magenta", icono: "!!" },
-    { id: "bipolaridad", nivel: 2, nombre: "LA RATA ES UN REPTIL", como: "Cambia al ratón de color 20 veces.", texto: "¿Quién te lo dijo?", pista: "La rata del inicio aprecia los cariños, sobre todo cuando son en abundancia.", forma: "rata", color: "magenta", icono: "20" },
-    { id: "copion", nivel: 1, nombre: "PILLÍN PILLUELO", como: "Copia un texto del sitio.", texto: "Recuerda citar la fuente.", pista: "Llévate un pedazo de texto del sitio. Copiar es gratis, pero citar la fuente es obligatorio.", forma: "copia", color: "cromo", icono: "C+V" },
-    // 7.1: fila de lo nuevo de la 6.x (mapa, artistas, compartir, Laucha, movimiento). Nombres y frases de Noctan.
-    { id: "pin", nivel: 1, nombre: "ZONA DE BATALLA", como: "Abre un local en el mapa del circuito.", texto: "De aquí salen duendes.", pista: "En el mapa del circuito, cada punto es un local donde hicimos una tocata.", forma: "globo", color: "rojo", icono: "M1" },
-    { id: "gira", nivel: 2, nombre: "BASURA WORLD TOUR", como: "Recorre todos los mapas, de M1 a M7.", texto: "Hasta a tu living llegamos si queremos.", pista: "Una gira de verdad pasa por todas las zonas del mapa.", forma: "estrella", color: "acido", icono: "M7" },
-    { id: "locales", nivel: 3, nombre: "FISCALIZACIÓN", como: "Abre todos los locales del mapa.", texto: "Un poco de todo en el abanico de calidad.", pista: "Un buen caminante pasa por cada local, sin excepción.", forma: "puerta", color: "cromo", icono: "✓" },
-    { id: "groupie", nivel: 1, nombre: "CAZATALENTOS", como: "Abre la ficha de un artista.", texto: "Oye, yo a ti te he visto en internet...", pista: "Cada banda del cartel tiene su ficha. Ahí está todo: discos, redes y con quién tocó.", forma: "estrella5", color: "cian", icono: "FAN" },
+    { id: "vroppet", nivel: 2, nombre: "EL CHACAL DE RODELILLO", como: "Metete a la ficha del vroppet", texto: "Adivina con que dibujó este logro.", pista: "El que dibuja estas medallas también tiene su ficha de artista. Búscalo por su apodo.", forma: "rombo", color: "cian", icono: "EL" },
+    { id: "camaleon2", nivel: 2, nombre: "LA RATA ES UN CEFALÓPODO", como: "Cambia al ratón de color 66 veces.", texto: "¿Quién te lo dijo?", pista: "La rata del inicio aprecia los cariños, quizás demasiado... sesenta y seis colores.", forma: "rombo", color: "cian", icono: "LA" },
+    { id: "gira", nivel: 2, nombre: "BASURA WORLD TOUR", como: "Recorre todos los mapas.", texto: "Hasta a tu living llegamos si queremos.", pista: "Una gira de verdad pasa por todas las zonas del mapa.", forma: "estrella", color: "acido", icono: "M7" },
     { id: "porteno", nivel: 2, nombre: "ESTE PUERTO ESCURRE CULTURA", como: "Abre la ficha de 15 artistas de la región de Valparaíso.", texto: "SANTIAGO, NUNCA TE HEMOS NECESITADO.", pista: "En esta región hay muchos artistas talentosos, y bastantes de ellos han pasado por aquí.", forma: "escudo", color: "acido", icono: "V" },
-    { id: "manager", nivel: 3, nombre: "MANAGER", como: "Abre la ficha de 30 artistas distintos.", texto: "Te pagamos con visibilidad.", pista: "Un buen mánager tiene al menos treinta clientes. Treinta, no veintinueve.", forma: "afiche", color: "oro", icono: "30" },
-    { id: "compartir", nivel: 1, nombre: "BOCA A BOCA", como: "Comparte una tocata.", texto: "Como un buen beso.", pista: "Cada tocata tiene un botón para compartirla. Que tu amigo que no fue sepa lo que se perdió.", forma: "globo", color: "acido", icono: "↗" },
-    { id: "fanzine", nivel: 2, nombre: "HAZLO TÚ MISMX", como: "Genera tu propio fanzine en Haz tu fanzine.", texto: "Imprime, reparte y repite.", pista: "Laucha presta la impresora: en Editorial puedes armar tu propio fanzine.", forma: "copia", color: "magenta", icono: "DIY" },
-    { id: "habla", nivel: 1, nombre: "DÍMELO, BASURA", como: "Haz clic en el formulario de Habla Basura.", texto: "Todxs tienen algo que decir.", pista: "Habla Basura recibe textos de cualquiera que tenga algo que decir. El formulario está ahí mismo.", forma: "globo", color: "cromo", icono: "..." },
+    { id: "pregunton", nivel: 2, nombre: "PREGUNTÓN", como: "abre todas las preguntas frecuentes de la ticketera", texto: "se andan cogiendo a los curiosos", pista: "La Ticketera tiene preguntas frecuentes. Ábrelas todas, una por una, como buen curioso.", forma: "rombo", color: "cian", icono: "PR" },
     { id: "sacrilegio", nivel: 2, nombre: "SACRILEGIO", como: "Hojea un fanzine de principio a fin.", texto: "Definitivamente se siente mejor en físico.", pista: "El fanzine de ejemplo se hojea hasta la última página, como los de papel.", forma: "afiche", color: "cian", icono: "1/8" },
     { id: "campeones", nivel: 2, nombre: "CIUDAD DE CAMPEONES", como: "Haz clic en el vagón (está en el mapa).", texto: "Calera querida, siempre en mi corazón.", pista: "Ese vagón nos vio nacer, allá en La Calera.", forma: "corazon", color: "rojo", icono: "LC" },
-    { id: "quietos", nivel: 1, nombre: "UY, QUIETOS", como: "Desactiva el movimiento del sitio.", texto: "Si no te mueves, no te ve.", pista: "Si tanto movimiento te marea, el semáforo lo para todo.", forma: "ojo", color: "cromo", icono: "||" },
-    // 8.5: logros nuevos de Noctan (planilla «Logros»)
     { id: "guardar", nivel: 2, nombre: "CTRL + S", como: "Guarda tu memory card en un archivo .sav.", texto: "En caso de accidentes.", pista: "Las memory cards se pierden. Por eso existe el .sav: guárdalo en un lugar seguro.", forma: "copia", color: "cromo", icono: "S" },
     { id: "bestia", nivel: 2, nombre: "LA MARCA DE LA BESTIA", como: "Busca 666 en el buscador y hazle clic.", texto: "La rata es un ángel caído.", pista: "El número de la bestia te revelará un nuevo camino.", forma: "diablo", color: "rojo", icono: "6" },
     { id: "offline", nivel: 2, nombre: "NOOB", como: "Limpia 30 salas en una partida de NOISAAC.", texto: "Vibe-coded BasuraSlop.", pista: "Con treinta salas limpias, la cosa se empieza a poner seria.", forma: "pantalla", color: "acido", icono: "30" },
-    { id: "konami", nivel: 2, nombre: "CÓDIGO RATAMI", como: "↑ ↑ ↓ ↓ ← → ← → B A", texto: "Por supuesto que sí.", pista: "Arriba, arriba, abajo, abajo, izquierda, derecha, izquierda, derecha, B, A.", forma: "estrella", color: "magenta", icono: "BA" },
-    { id: "aplastar", nivel: 1, nombre: "NOOOOOO", como: "Aplasta una ratita.", texto: "¡LLAMEN A UNA AMBULANCIA!!!!!!", pista: "Pobrecitas... no las aplastes.", forma: "rata", color: "rojo", icono: "x1" },
+    { id: "magia", nivel: 2, nombre: "SHADOW WIZARD MONEY GANG", como: "Escucha la 66.6 EN VIVO en su reproductor externo", texto: "MAGIA NEGRA!!!!!!", pista: "La 66.6 EN VIVO se puede sacar a su propia ventanita y seguir sonando mientras navegas.", forma: "rombo", color: "cian", icono: "SH" },
     { id: "error", nivel: 2, nombre: "PARTIDA CORRUPTA", como: "Llega a una página rota.", texto: "01000011 01001000 01010101 01010000 01000001 01001100 01001111", pista: "Hay páginas que no existen, pero que igual se pueden alcanzar. Vete a saber tú cómo.", forma: "hex", color: "cromo", icono: "404" },
     { id: "pedido", nivel: 2, nombre: "LOGRO AL DENTE", como: "Pídele un logro al buscador.", texto: "¿Para servir o llevar?", pista: "Si te falta un logro, quizás solo tienes que pedirlo.", forma: "globo", color: "oro", icono: "?" },
+    { id: "accidental", nivel: 2, nombre: "LUDOPATÍA", como: "Deja que RANDOM te lleve a 20 páginas.", texto: "Puedo parar cuando yo quiera!!! el tema es que no quiero.", pista: "El botón RANDOM del pie lleva a cualquier parte. Veinte viajes y ya eres de aquí.", forma: "estrella", color: "oro", icono: "13" },
+    { id: "plagas", nivel: 2, nombre: "POSIBLES RASGOS SOCIÓPATAS", como: "Aplasta 16 ratitas.", texto: "Por motivos legales, medicos y morales, no podemos diagnosticarte.", pista: "Dieciséis ratitas aplastadas. Alguien las contó desde la cabina, con lágrimas en los ojos.", forma: "rata", color: "rojo", icono: "x16" },
+    { id: "visuales7", nivel: 2, nombre: "SINESTESIA", como: "Usa todos los visualizadores de 66.6 EN VIVO.", texto: "Hermanito mio yo VEO la música.", pista: "Veinticuatro modos, de las barras al radar. Un buen VJ los usa todos.", forma: "pantalla", color: "acido", icono: "VJ" },
+    { id: "reactivo", nivel: 2, nombre: "WEÓN REAL", como: "Pon la perilla del visualizador en «Real».", texto: "vo soi de verdad hno vo no soi dementira como los demás.", pista: "La perilla «Visual reactivo» tiene dos posiciones. La segunda escucha de verdad.", forma: "parlante", color: "cian", icono: "RL" },
+    { id: "popups10", nivel: 2, nombre: "ADBLOCKER", como: "Cierra 10 ventanitas.", texto: "HDP TE VAMOS A BOMBARDEAR CON 50MIL POPUPS MÁS PREPÁRATE AQUI VIENEN.", pista: "Las ventanitas siguen llegando. Ciérralas: alguien lleva la cuenta.", forma: "pantalla", color: "cromo", icono: "10" },
+    { id: "fichas30", nivel: 2, imagen: true, nombre: "YO SOY ARCHIVO", como: "Abre la ficha de 30 tocatas distintas.", texto: "MAMÁ, SOY ARCHIVO.", pista: "A la ficha número treinta, el archivo te empieza a leer a ti.", forma: "afiche", color: "oro", icono: "30" },
+    { id: "milcaras", nivel: 2, nombre: "SKINWALKER", como: "Usa todas las imágenes de perfil.", texto: "Yapo decídete que tenemos que salir rápido.", pista: "Hay veinte imágenes de perfil. Una persona puede ser muchas.", forma: "corazon", color: "magenta", icono: "20" },
+    { id: "nano5", nivel: 2, nombre: "GUATÓN AMARILLO", como: "Gana 10 microjuegos seguidos de BASURAWARE.", texto: "EN MOTO.", pista: "El botón BASURAWARE del pie abre microjuegos de cuatro segundos. Diez seguidos sin perder.", forma: "rayo", color: "acido", icono: "5" },
+    { id: "colegas", nivel: 2, nombre: "RELACIONES LABORALES", como: "Abre la ficha de todos nuestros colegas", texto: "Relaciones sentimentales...?", pista: "En el inicio desfilan los logos de nuestros colegas. Abre la ficha de cada uno.", forma: "rombo", color: "cian", icono: "RE" },
+    { id: "photomosh", nivel: 2, nombre: "EL TERROR DE LA RISO", como: "Genera un fanzine con cada uno de los tratamientos distintos.", texto: "Yapo telken te juro que esto si se puede imprimir asi tal cual no le cambiemos nada.", pista: "Haz tu fanzine tiene siete tratamientos para las imágenes. Pruébalos todos.", forma: "copia", color: "magenta", icono: "7" },
+    { id: "impaciente", nivel: 2, nombre: "IMPACIENTE", como: "Sáltate la pantalla de arranque.", texto: "Ey, ey, más despacio cerebrito.", pista: "La pantalla de arranque se puede saltar. Para los que no tienen tiempo que perder.", forma: "rayo", color: "acido", icono: ">>" },
+    { id: "compartir", nivel: 2, nombre: "BOCA A BOCA", como: "Haz click en \"compartir\".", texto: "Como un buen beso.", pista: "Cada tocata tiene un botón para compartirla. Que tu amigo que no fue sepa lo que se perdió.", forma: "globo", color: "acido", icono: "↗" },
+    { id: "manager", nivel: 2, nombre: "MANAGER", como: "Abre la ficha de 30 artistas distintos.", texto: "Te pagamos con visibilidad.", pista: "Un buen mánager tiene al menos treinta clientes. Treinta, no veintinueve.", forma: "afiche", color: "oro", icono: "30" },
+    { id: "locales", nivel: 2, nombre: "FISCALIZACIÓN", como: "Abre todos los locales del mapa.", texto: "Un poco de todo en el abanico de calidad.", pista: "Un buen caminante pasa por cada local, sin excepción.", forma: "puerta", color: "cromo", icono: "✓" },
+    { id: "konami", nivel: 3, nombre: "CÓDIGO RATAMI", como: "↑ ↑ ↓ ↓ ← → ← → B A", texto: "Por supuesto que sí.", pista: "Arriba, arriba, abajo, abajo, izquierda, derecha, izquierda, derecha, B, A.", forma: "estrella", color: "magenta", icono: "BA" },
+    { id: "fichas40", nivel: 3, imagen: true, nombre: "BASURA Y LOS MODERNOS", como: "Abre la ficha de 40 tocatas distintas.", texto: "¿Te gusta esto?", pista: "Cuarenta fichas... ¿quién tiene tanto tiempo? Alguien que ya va en la treinta y nueve.", forma: "afiche", color: "rojo", icono: "40" },
+    { id: "copion", nivel: 3, nombre: "TE PILLÉ", como: "Copia un texto del sitio.", texto: "Recuerda citar la fuente.", pista: "Llévate un pedazo de texto del sitio. Copiar es gratis, pero citar la fuente es obligatorio.", forma: "copia", color: "cromo", icono: "C+V" },
+    { id: "calera", nivel: 3, nombre: "SEÑORA YO SOY DEL ROJO DESDE LA CUNA", como: "Pon las coordenadas de calera en el buscador", texto: "Y VAMO A SALIR CAMPEONES NO TENGO DUDA, NINGUNA!!!!!!", pista: "El BM-SCAN de la esquina marca dónde estamos. Copia esas coordenadas en el buscador.", forma: "estrella", color: "rojo", icono: "SE" },
+    { id: "huevos", nivel: 3, imagen: true, nombre: "HUEVÓN", como: "Encuentra todos los huevos de cromo.", texto: "Ostia, buenos huevos broder.", pista: "Los huevos de cromo son dieciséis, repartidos por todo el sitio. Alguien los contó.", forma: "huevo", color: "cromo", icono: "00" },
+    { id: "tas", nivel: 3, nombre: "TAS ANY%", como: "Recorre las cuatro páginas del menú en menos de 5 segundos.", texto: "El rayo macuín.", pista: "Hay una rata que da la vuelta completa al menú en menos de cinco segundos. Inicio, Tocatas, Editorial, Radio... ¡ZAS!", forma: "rayo", color: "oro", icono: "5s" },
+    { id: "newgrounds", nivel: 3, nombre: "ORIGINAL WEB USER", como: "Haz clic en un enlace que lleve a Newgrounds.", texto: "De aquí salieron leyendas.", pista: "Por ahí hay un enlace que lleva al sitio donde nació The Binding of Isaac.", forma: "hex", color: "oro", icono: "NG" },
+    { id: "diablo", nivel: 3, nombre: "EL DIABLO EN LOS DETALLES", como: "Haz clic en la estrella que gira al revés.", texto: "No se le escapa ni una.", pista: "Por allá hay una estrella que no gira igual que las demás.", forma: "diablo", color: "rojo", icono: "666" },
+    { id: "marisenal", nivel: 3, nombre: "LA RATASEÑAL", como: "Vuelve a la página en el momento justo.", texto: "Problemas de abandono aquí.", pista: "Si te vas un buen rato, este mundo te empieza a llamar de vuelta.", forma: "estrella", color: "magenta", icono: "!!" },
+    { id: "profesional", nivel: 3, nombre: "THE INVENTOR OF COITAL RELATIONS", como: "encuentra al profesional", texto: "Tu no lo encuentras a el, el te encuentra a ti", pista: "Hay un profesional que no sale en ningún menú. Dicen que vive en su propia dirección.", forma: "estrella", color: "rojo", icono: "TH" },
+    { id: "fichas50", nivel: 3, imagen: true, nombre: "ACTIVIDAD OPCIONAL", como: "Abre la ficha de 50 tocatas distintas.", texto: "Bastante tiempo invertido aquí.", pista: "Hay alguien escondido en el archivo que va en la ficha cincuenta y no piensa salir.", forma: "afiche", color: "acido", icono: "50" },
     { id: "offline2", nivel: 3, nombre: "PRO", como: "Limpia 60 salas en una partida de NOISAAC.", texto: "Official Basura Moment #37", pista: "Como mínimo sesenta salas, y ya estaremos hablando de un experto.", forma: "pantalla", color: "oro", icono: "60" },
-    { id: "dj", nivel: 1, nombre: "DJ TOLOZA", como: "Llama al DJ.", texto: "¡DJ TOLOZA SINTONIZANDO EN VIVO!!!", pista: "DJ TOLOZA atiende llamadas en La cabina de Warén FM. Llámalo, no muerde.", forma: "casete", color: "cian", icono: "DJ" },
-    { id: "zapping", nivel: 1, nombre: "ZAPPING", como: "Haz clic en «Tocata aleatoria» 5 veces.", texto: "Podría hacer esto todo el día.", pista: "Cinco veces seguidas yendo hacia donde sea y ya estás haciendo zapping.", forma: "pantalla", color: "cian", icono: "CH" },
-    { id: "impaciente", nivel: 1, nombre: "IMPACIENTE", como: "Sáltate la pantalla de arranque.", texto: "Ey, ey, más despacio, cerebrito.", pista: "La pantalla de arranque se puede saltar. Para los que no tienen tiempo que perder.", forma: "rayo", color: "acido", icono: ">>" },
-    { id: "dj2", nivel: 3, nombre: "OYENTE FRECUENTE", como: "Llama al DJ 16 veces.", texto: "¡QUERIDO AUDITOR, LA PROGRAMACIÓN DE HOY ESTÁ DEDICADA A TI!!!", pista: "Los oyentes más fieles llaman a la cabina bien seguido. DJ TOLOZA los anota a todos.", forma: "casete", color: "magenta", icono: "x16" },
-    // 13.9: 36 por color (3 filas de 12) y seis secretos más. «foto»: la medalla es una imagen de la carpeta
-    // del colectivo (bloqueada, su silueta). «nuevo» marca los que se sumaron en esta versión.
-    { id: "arrastre", nivel: 1, nombre: "POOLSUITE", como: "Arrastra una ventanita por la pantalla.", texto: "Ahora vive donde tú quieras.", pista: "Las ventanitas no están clavadas: tómalas de la barra y llévatelas a pasear.", forma: "globo", color: "cian", icono: "<>", nuevo: "13.9" },
-    { id: "cerrar3", nivel: 1, nombre: "NO, GRACIAS", como: "Cierra 3 ventanitas.", texto: "Bloqueador de ventanas emergentes, nivel 1.", pista: "Las ventanitas se cierran con la X, con su botón o con Esc. Tres y ya eres alguien.", forma: "pantalla", color: "rojo", icono: "X", nuevo: "13.9" },
-    { id: "estilo", nivel: 1, nombre: "REDECORANDO", como: "Cambia el estilo del sitio en BM//OS.", texto: "Se ve distinto. Es la misma basura.", pista: "Arriba a la izquierda está BM//OS: ahí se cambian los colores.", forma: "pantalla", color: "acido", icono: "OS", nuevo: "13.9" },
-    { id: "mouse", nivel: 1, nombre: "RATÓN NUEVO", como: "Cambia el mouse en BM//OS.", texto: "Clic, clic.", pista: "En BM//OS hay una pestaña «Mouse» con catorce esquemas.", forma: "rata", color: "cromo", icono: "M", nuevo: "13.9" },
-    { id: "visual", nivel: 1, nombre: "OJOS QUE NO VEN", como: "Cambia el modo del visualizador de 66.6 EN VIVO.", texto: "Corazón que siente.", pista: "Debajo del visualizador de la radio en vivo hay veinticuatro modos.", forma: "ojo", color: "acido", icono: "~", nuevo: "13.9" },
-    { id: "sintonia", nivel: 1, nombre: "66.6", como: "Sintoniza 66.6 EN VIVO.", texto: "Estás escuchando Warén FM.", pista: "La radio en vivo suena para todxs a la vez. Solo hay que sintonizarla.", forma: "parlante", color: "rojo", icono: "66", nuevo: "13.9" },
-    { id: "tragamonedas", nivel: 1, nombre: "TRAGAMONEDAS", como: "Tira la palanca de RANDOM.", texto: "Todas las páginas ganan.", pista: "El botón RANDOM del pie es una tragamonedas. Tírale la palanca.", forma: "ticket", color: "oro", icono: "7", nuevo: "13.9" },
-    { id: "chat", nivel: 1, nombre: "ENTRÓ AL CHAT", como: "Entra a la sala de chat de una tocata.", texto: "a/s/l?", pista: "En el archivo, cada tocata tiene su sala de chat.", forma: "globo", color: "cian", icono: "ASL", nuevo: "13.9" },
-    { id: "artistas", nivel: 1, nombre: "PLAZA DE ARMAS", como: "Visita la página de Artistas.", texto: "Aquí está todo el circuito.", pista: "Lxs artistas se mudaron a su propia página. Está en el menú.", forma: "afiche", color: "acido", icono: "☻", nuevo: "13.9" },
-    { id: "tipografia", nivel: 1, nombre: "TIPÓGRAFX", como: "Descarga una tipografía de Laucha.", texto: "Úsala con cariño (y con crédito).", pista: "En la Editorial hay tipografías para descargar, gratis.", forma: "copia", color: "acido", icono: "Aa", nuevo: "13.9" },
-    { id: "avatar", nivel: 1, nombre: "CARA DE PERFIL", como: "Elige una imagen de perfil en tu memory card.", texto: "Te ves bien.", pista: "En la memory card, al lado de tu nombre, hay un cuadro para tu foto. Como en el computador del cyber.", forma: "escudo", color: "acido", icono: "☺", nuevo: "13.9" },
-    { id: "nombre", nivel: 1, nombre: "INSERTE NOMBRE", como: "Ponle nombre a tu partida.", texto: "Mucho gusto.", pista: "La memory card no sabe cómo te llamas. Díselo.", forma: "casete", color: "cian", icono: "Aa", nuevo: "13.9" },
-    { id: "estilos6", nivel: 2, nombre: "CAMALEÓN", como: "Prueba todos los estilos de BM//OS.", texto: "Ninguno te queda mal.", pista: "Once estilos en BM//OS. Pruébatelos todos, no hay probador.", forma: "estrella", color: "magenta", icono: "11", nuevo: "13.9" },
-    { id: "mouses6", nivel: 2, nombre: "COLECCIÓN DE PUNTEROS", como: "Prueba todos los mouses de BM//OS.", texto: "El cursor es el mensaje.", pista: "Catorce esquemas de mouse. Uno por cada personalidad.", forma: "rata", color: "oro", icono: "14", nuevo: "13.9" },
-    { id: "visuales7", nivel: 2, nombre: "VJ", como: "Usa todos los visualizadores de 66.6 EN VIVO.", texto: "Proyecciones en vivo.", pista: "Veinticuatro modos, de las barras al radar. Un buen VJ los usa todos.", forma: "pantalla", color: "acido", icono: "VJ", nuevo: "13.9" },
-    { id: "reactivo", nivel: 2, nombre: "SEÑAL REAL", como: "Pon la perilla del visualizador en «Real».", texto: "Ahora sí se mueve con la música.", pista: "La perilla «Visual reactivo» tiene dos posiciones. La segunda escucha de verdad.", forma: "parlante", color: "cian", icono: "RL", nuevo: "13.9" },
-    { id: "popups10", nivel: 2, nombre: "BLOQUEADOR DE POP-UPS", como: "Cierra 10 ventanitas.", texto: "Diez menos, infinitas por venir.", pista: "Las ventanitas siguen llegando. Ciérralas: alguien lleva la cuenta.", forma: "pantalla", color: "cromo", icono: "10", nuevo: "13.9" },
-    { id: "util", nivel: 2, nombre: "CONSEJO DE ABUELA", como: "Hazle caso a un aviso útil.", texto: "Hay que escuchar a los mayores.", pista: "No todas las ventanitas son chistes: algunas dicen cosas útiles. Hazles caso.", forma: "globo", color: "cian", icono: "!", nuevo: "13.9" },
-    { id: "chats5", nivel: 2, nombre: "OPINÓLOGX", como: "Entra a la sala de chat de 5 tocatas.", texto: "Opinas de todo.", pista: "Cinco salas de chat distintas en el archivo y ya tienes opinión de todo.", forma: "globo", color: "cian", icono: "5", nuevo: "13.9" },
-    { id: "nano5", nivel: 2, nombre: "MICROGAMER", como: "Gana 5 microjuegos de BASURAWARE.", texto: "Tus reflejos son de otro siglo.", pista: "El botón BASURAWARE del pie abre microjuegos de cuatro segundos. Cinco ganados y ya eres de aquí.", forma: "rayo", color: "acido", icono: "5", nuevo: "13.9" },
-    { id: "ticket", nivel: 2, nombre: "EN LA PUERTA", como: "Abre la página de entradas de una tocata.", texto: "Nos vemos allá.", pista: "Cada tocata a la venta tiene su propia página de entradas, en la Ticketera.", forma: "ticket", color: "cian", icono: "IN", nuevo: "13.9" },
-    { id: "photomosh", nivel: 2, nombre: "PHOTOMOSH", como: "Prueba los siete tratamientos de Haz tu fanzine.", texto: "Arte digital, sin tóner.", pista: "Haz tu fanzine tiene siete tratamientos para las imágenes. Pruébalos todos.", forma: "copia", color: "magenta", icono: "7", nuevo: "13.9" },
-    { id: "bibliofilx", nivel: 2, nombre: "BIBLIÓFILX", como: "Abre 3 publicaciones de Laucha.", texto: "Lees más que el promedio nacional.", pista: "En Publicaciones hay lomos que se sacan del estante. Saca tres.", forma: "afiche", color: "cromo", icono: "LAU", nuevo: "13.9" },
-    { id: "caraacara", nivel: 2, nombre: "CARA A CARA", como: "Llama al DJ con tu imagen de perfil puesta.", texto: "El DJ te reconoció.", pista: "Con imagen de perfil, el DJ te ve la cara cuando llamas a la cabina.", forma: "casete", color: "acido", icono: ":)", nuevo: "13.9" },
-    { id: "esteyo", nivel: 2, nombre: "ESTE SOY YO", como: "Elige un avatar en la ventanita «Elige un avatar».", texto: "Te representa perfectamente.", pista: "Una ventanita te pregunta qué carita te representa. Contéstale.", forma: "circulo", color: "cian", icono: "YO", nuevo: "13.9" },
-    { id: "backup", nivel: 2, nombre: "BACKUP", como: "Carga una memory card desde un .sav.", texto: "Recuperaste tu partida.", pista: "Un .sav guardado se puede cargar en otro navegador. Pruébalo.", forma: "copia", color: "oro", icono: "SAV", nuevo: "13.9" },
-    { id: "jackpot", nivel: 3, nombre: "777", como: "Saca tres iguales en la tragamonedas.", texto: "¡JACKPOT!", pista: "La tragamonedas paga con tres ratas: no te lleva a ninguna parte, pero explota. Es pura suerte... o insistencia.", forma: "ticket", color: "oro", icono: "777", nuevo: "13.9" },
-    { id: "chatstodas", nivel: 3, nombre: "MODERADORX", como: "Entra a la sala de chat de todas las tocatas.", texto: "Baneaste a todxs.", pista: "Cada tocata del archivo tiene su sala. Quien modera las recorre todas.", forma: "globo", color: "rojo", icono: "MOD", nuevo: "13.9" },
-    { id: "popups50", nivel: 3, nombre: "CERRAJERX", como: "Cierra 50 ventanitas.", texto: "Cincuenta X.", pista: "Cincuenta ventanitas cerradas. Nadie llega a tanto... ¿o sí?", forma: "pantalla", color: "rojo", icono: "50", nuevo: "13.9" },
-    { id: "utilestodos", nivel: 3, nombre: "SABELOTODO", como: "Lee todos los avisos útiles.", texto: "Ya no hay nada que enseñarte.", pista: "Los avisos útiles se van turnando. Léelos todos.", forma: "lupa", color: "cian", icono: "?!", nuevo: "13.9" },
-    { id: "chistestodos", nivel: 3, nombre: "HUMOR DE OFICINA", como: "Ve todos los chistes de las ventanitas.", texto: "Ninguno te dio risa.", pista: "Las ventanitas tienen un repertorio de chistes. Velos todos, aunque duela.", forma: "globo", color: "magenta", icono: "jaj", nuevo: "13.9" },
-    { id: "nano20", nivel: 3, nombre: "WARIOWARE", como: "Gana 20 microjuegos de BASURAWARE.", texto: "Cuatro segundos de gloria, veinte veces.", pista: "Veinte microjuegos ganados en BASURAWARE. Las manos tiemblan.", forma: "rayo", color: "oro", icono: "20", nuevo: "13.9" },
-    { id: "dias7", nivel: 3, nombre: "PARROQUIANX", como: "Visita el sitio en 7 días distintos.", texto: "Siempre en la misma mesa.", pista: "Siete días distintos visitando el sitio. Ya te conocen.", forma: "puerta", color: "cian", icono: "7", nuevo: "13.9" },
-    { id: "dias30", nivel: 3, nombre: "VIVO AQUÍ", como: "Visita el sitio en 30 días distintos.", texto: "Paga arriendo.", pista: "Treinta días distintos. Ya vives aquí.", forma: "puerta", color: "oro", icono: "30", nuevo: "13.9" },
-    { id: "enciclopedia", nivel: 3, nombre: "ENCICLOPEDIA", como: "Abre la ficha de todxs lxs artistas.", texto: "Sabes más que el colectivo.", pista: "Todxs lxs artistas del archivo tienen ficha. Todxs.", forma: "afiche", color: "oro", icono: "ALL", nuevo: "13.9" },
-    { id: "seisseis", nivel: 3, nombre: "SEIS SEIS", como: "Entra al sitio a las 6:06 (de la mañana o de la tarde).", texto: "Casi.", pista: "Hay un minuto del día que casi es la marca de la bestia. Pasa dos veces al día.", forma: "diablo", color: "rojo", icono: "606", nuevo: "13.9" },
-    { id: "accidental", nivel: 3, nombre: "TURISTA ACCIDENTAL", como: "Deja que RANDOM te lleve a 13 páginas.", texto: "No sabías adónde ibas, pero llegaste.", pista: "El botón RANDOM del pie lleva a cualquier parte. Trece viajes y ya eres de aquí.", forma: "estrella", color: "oro", icono: "13", nuevo: "14.2" },
-    { id: "oyente30", nivel: 3, nombre: "OYENTE DE FONDO", como: "Deja sonando 66.6 EN VIVO 30 minutos seguidos.", texto: "Gracias por la compañía.", pista: "Media hora con la radio en vivo sonando, sin apagarla.", forma: "parlante", color: "cian", icono: "30'", nuevo: "13.9" },
-    { id: "imprenta5", nivel: 3, nombre: "IMPRENTA", como: "Genera 5 fanzines.", texto: "La fotocopiadora te ama.", pista: "Cinco fanzines hechos en Haz tu fanzine. Para repartir.", forma: "copia", color: "acido", icono: "x5", nuevo: "13.9" },
-    { id: "fundidora", nivel: 3, nombre: "FUNDIDORA", como: "Descarga todas las tipografías.", texto: "Coleccionista de letras.", pista: "Todas las tipografías de la Editorial. Todas.", forma: "afiche", color: "magenta", icono: "Aa", nuevo: "13.9" },
-    { id: "codigo10", nivel: 3, nombre: "CÓDIGO FUENTE", como: "Busca 10 códigos BMT distintos en el buscador.", texto: "Hablas en código.", pista: "Cada tocata tiene su código, de BMT001 en adelante. Escribe diez en el buscador.", forma: "hex", color: "cromo", icono: "BMT", nuevo: "13.9" },
-    { id: "plaga50", nivel: 3, nombre: "PLAGA BÍBLICA", como: "Aplasta 50 ratitas.", texto: "Moisés estaría orgulloso.", pista: "Cincuenta ratitas. Ya no es un accidente.", forma: "rata", color: "rojo", icono: "50", nuevo: "13.9" },
-    { id: "maraton", nivel: 3, nombre: "VIDEOCLUB", como: "Mira 10 videos distintos de la videoteca.", texto: "Rebobina antes de devolver.", pista: "Diez videos distintos en la videoteca. Trae cabritas.", forma: "pantalla", color: "rojo", icono: "VHS", nuevo: "13.9" },
-    { id: "sinestesia", nivel: 3, nombre: "SINESTESIA", como: "Usa todos los visualizadores con la señal real.", texto: "Ves la música.", pista: "Con la perilla en «Real», prueba todos los visualizadores.", forma: "ojo", color: "magenta", icono: "24", nuevo: "13.9" },
-    { id: "mudanza", nivel: 3, nombre: "MUDANZA", como: "Arrastra ventanitas 50 veces.", texto: "Ya te sabes el camino.", pista: "Cincuenta arrastres de ventanitas. Las mueves más que tus muebles.", forma: "globo", color: "oro", icono: "50", nuevo: "13.9" },
-    { id: "milcaras", nivel: 3, nombre: "MIL CARAS", como: "Usa las veinte imágenes de perfil.", texto: "No sabes quién eres. Está bien.", pista: "Hay veinte imágenes de perfil. Una persona puede ser muchas.", forma: "corazon", color: "magenta", icono: "20", nuevo: "13.9" },
-    { id: "feriado", nivel: 3, nombre: "FERIADO", como: "Visita el sitio en Navidad o en Año Nuevo.", texto: "Feliz basura.", pista: "Hay días en que nadie debería estar navegando. Navidad, por ejemplo.", forma: "estrella", color: "oro", icono: "*", nuevo: "13.9" },
-    { id: "aniversario", nivel: 3, nombre: "ANIVERSARIO", como: "Visita el sitio un 10 de febrero.", texto: "Desde 2023 emanando.", pista: "El 10 de febrero de 2023 emanó la Basura Moderna. Ven a soplar las velas.", forma: "corona", color: "rojo", icono: "10.2", nuevo: "13.9" },
-    { id: "insomne", nivel: 3, nombre: "INSOMNE", como: "Visita el sitio de madrugada en 5 días distintos.", texto: "Ojeras de cromo.", pista: "Cinco madrugadas distintas, entre las 00:00 y las 05:00.", forma: "luna", color: "cian", icono: "zZ", nuevo: "13.9" },
-    { id: "secreto15", nivel: 5, nombre: "PROBLEM?", como: "Reclama el premio del visitante un millón.", texto: "U mad?", pista: "A veces alguien gana un premio. Siempre es el mismo premio.", forma: "estrella", color: "magenta", icono: "?!", nuevo: "13.9" },
-    { id: "secreto16", nivel: 5, nombre: "FISSH", como: "Dile «dont» al pez.", texto: "demasiado tarde.", pista: "Cuando aparezca el pez, no le digas ok.", forma: "ojo", color: "magenta", icono: "><>", nuevo: "13.9" },
-    { id: "secreto17", nivel: 5, nombre: "ZUMBIDO", como: "Envía un zumbido por Messenger.", texto: "Noctan_666 aparece como ausente.", pista: "Messenger avisa cuando alguien inicia sesión. Mándale un zumbido.", forma: "rayo", color: "magenta", icono: "BZZ", nuevo: "13.9" },
-    { id: "secreto18", nivel: 5, nombre: "SOPLAR EL CARTUCHO", como: "Sopla el cartucho.", texto: "Siempre funciona.", pista: "Si el sitio no corre como en la Genesis, se sopla.", forma: "casete", color: "magenta", icono: "A+B", nuevo: "13.9" },
-    // Secretos (nivel 5): no se ven hasta conseguirlos y no cuentan para el total ni para el platino.
+    { id: "dj2", nivel: 3, nombre: "OYENTE FRECUENTE", como: "Llama al DJ 66 veces.", texto: "¡QUERIDO AUDITOR, LA PROGRAMACIÓN DE HOY ESTÁ DEDICADA A TI!!!", pista: "Los oyentes más fieles llaman a la cabina bien seguido. DJ TOLOZA los anota a todos.", forma: "casete", color: "magenta", icono: "x16" },
+    { id: "jackpot", nivel: 3, nombre: "0% CUEA 100% HABILIDAD", como: "Saca un JACKPOT en el tragamonedas", texto: "El 99% de los apostadores se retira justo antes de sacar este logro.", pista: "La tragamonedas paga con tres ratas: no te lleva a ninguna parte, pero explota. Es pura suerte... o insistencia.", forma: "ticket", color: "oro", icono: "777" },
+    { id: "mitad", nivel: 3, nombre: "TODO A MEDIAS", como: "Consigue el 50% de todos los logros", texto: "Tssss Ahora regalan logros...", pista: "La mitad de los logros. Ni más ni menos.", forma: "estrella", color: "rojo", icono: "TO" },
+    { id: "popups50", nivel: 3, nombre: "TE ODIO MARCOS SUKERBERG", como: "Cierra 66 ventanitas.", texto: "ESTOY A PUNTO DE COMETER UNA LOCURA.", pista: "Sesenta y seis ventanitas cerradas. Nadie llega a tanto... ¿o sí?", forma: "pantalla", color: "rojo", icono: "50" },
+    { id: "yuri", nivel: 3, nombre: "YURI TIME", como: "Visita la página de sello lardiza", texto: "Yo también tengo una página web... deberíamos besarnos.", pista: "Uno de nuestros colegas tiene página web propia. Pásate a visitarla desde su ficha.", forma: "estrella", color: "rojo", icono: "YU" },
+    { id: "harshnoise", nivel: 3, nombre: "HARSH NOISE", como: "Mata a todos los jefes normales del noisaac almenos 1 vez", texto: "nuevo personaje desbloqueado", pista: "Cada jefe de NOISAAC tiene que caer al menos una vez. Todos menos el último, ese es otra historia.", forma: "estrella", color: "rojo", icono: "HA" },
+    { id: "nano20", nivel: 3, nombre: "FLACO MORAO", como: "Gana 66 microjuegos seguidos de BASURAWARE.", texto: "EN EL PINBOL.", pista: "Sesenta y seis microjuegos seguidos en BASURAWARE, sin perder ni uno. Las manos tiemblan.", forma: "rayo", color: "oro", icono: "20" },
+    { id: "dias7", nivel: 3, nombre: "UNO MÁS DE LA CASA", como: "Visita el sitio en 7 días distintos.", texto: "Su lugar designado en la mesa.", pista: "Siete días distintos visitando el sitio. Ya te conocen.", forma: "puerta", color: "cian", icono: "7" },
+    { id: "warenfmfull", nivel: 3, proximamente: true, nombre: "ABSOLUTE WARÉN", como: "Descarga todas las transmisiones oficiales", texto: "DISFRUTALAS, NUNCA HAREMOS MÁS!!!!!!", pista: "Las transmisiones oficiales de Warén FM se van a poder bajar. Todas.", forma: "estrella", color: "rojo", icono: "AB" },
+    { id: "enciclopedia", nivel: 3, nombre: "BASURICAN PSYCHO", como: "Abre la ficha de todxs lxs artistas.", texto: "Todos fichaos.", pista: "Todxs lxs artistas del archivo tienen ficha. Todxs.", forma: "afiche", color: "oro", icono: "ALL" },
+    { id: "seisseis", nivel: 3, nombre: "CHOLGUAN HOUR", como: "Entra al sitio a las 6:06 (de la mañana o de la tarde).", texto: "Vayan a acostarse que a esta hora sale el Pablo.", pista: "Hay un minuto del día que casi es la marca de la bestia. Pasa dos veces al día.", forma: "diablo", color: "rojo", icono: "606" },
+    { id: "feedback", nivel: 3, nombre: "CRÍTICA DESTRUCTIVA", como: "Mandanos feedback", texto: "Sugerencia: mátense", pista: "En el pie de página hay un buzón para decirnos lo que piensas. Sin filtro.", forma: "estrella", color: "rojo", icono: "CR" },
+    { id: "oyente30", nivel: 3, nombre: "OYENTE PROFESIONAL", como: "Deja sonando 66.6 EN VIVO 30 minutos seguidos.", texto: "QUERIDOS AUDITORES ESTAMOS EN PRESENCIA DE UN WARÉN DE GUSTOS REFINADOS!!!!!!", pista: "Media hora con la radio en vivo sonando, sin apagarla.", forma: "parlante", color: "cian", icono: "30'" },
+    { id: "imprenta5", nivel: 3, nombre: "IMPRENTA", como: "Genera 5 fanzines.", texto: "La fotocopiadora te ama.", pista: "Cinco fanzines hechos en Haz tu fanzine. Para repartir.", forma: "copia", color: "acido", icono: "x5" },
+    { id: "fundidora", nivel: 3, nombre: "TROYANO SANS", como: "Descarga todas las tipografías.", texto: "Descomprimelas todas manito, CONFIÁ", pista: "Todas las tipografías de la Editorial. Todas.", forma: "afiche", color: "magenta", icono: "Aa" },
+    { id: "entrada", nivel: 3, imagen: true, proximamente: true, nombre: "VERDADERO BASURA", como: "Ve a comprar una entrada en basuratickets.", texto: "¡Gracias por el apoyo!", pista: "La mejor forma de apañar es con entrada en mano, comprada en nuestra propia Ticketera.", forma: "ticket", color: "rojo", icono: "$" },
+    { id: "plaga50", nivel: 3, nombre: "RUTA GENOCIDA", como: "Aplasta 50 ratitas.", texto: "En días como estos... niños como tu...", pista: "Cincuenta ratitas. Ya no es un accidente.", forma: "rata", color: "rojo", icono: "50" },
+    { id: "maraton", nivel: 3, nombre: "MELÓMANO CINÉFILO", como: "Mira todos los videos de la videoteca.", texto: "El verdadero maestro de la 666", pista: "Treinta videos distintos. Trae cabritas.", forma: "pantalla", color: "rojo", icono: "VHS" },
+    { id: "dias30", nivel: 3, nombre: "BASURA NOSTRA", como: "Visita el sitio en 30 días distintos.", texto: "Te vamos a empezar a cobrar el arriendo ya...", pista: "Treinta días distintos. Ya vives aquí.", forma: "puerta", color: "oro", icono: "30" },
+    { id: "consumidor", nivel: 3, nombre: "DISTINGUIDO CONSUMIDOR", como: "Escucha la rotación semanal durante 6 semanas seguidas.", texto: "PRÓXIMA SEMANA: 4 TEMAS DEL JB", pista: "La rotación semanal cambia cada lunes. Escúchala seis semanas sin saltarte ninguna.", forma: "estrella", color: "rojo", icono: "DI" },
+    { id: "fichastodas", nivel: 3, imagen: true, nombre: "UN RATÓN PARA ACABAR CON TODOS LOS RATONES", como: "Abre todas las fichas del archivo.", texto: "Me he convertido en Basura, el hacedor de tocatas.", pista: "El archivo tiene fondo: hay que abrir hasta la última ficha.", forma: "rata", color: "oro", icono: "★" },
+    { id: "feriado", nivel: 3, nombre: "FELEZ NEVEDED", como: "Visita el sitio en una festividad", texto: "Me voy a quedar en la casa haciendo la dieta del caballo.", pista: "Hay días en que nadie debería estar navegando. Navidad, por ejemplo.", forma: "estrella", color: "oro", icono: "*" },
+    { id: "aniversario", nivel: 3, nombre: "CUMPLECAÑOS", como: "Visita el sitio un 10 de febrero.", texto: "Dando la cacha desde tiempos inmemoriales", pista: "El 10 de febrero de 2023 emanó la Basura Moderna. Ven a soplar las velas.", forma: "corona", color: "rojo", icono: "10.2" },
+    { id: "maximo", nivel: 3, proximamente: true, nombre: "BASURA MÁXIMA SUPREMA", como: "Anda a comprar entradas en 6 tocatas distintas", texto: "Nos ponemos de rodillas frente a ti. MUCHAS GRACIAS!!!!!!", pista: "Seis tocatas distintas con entrada comprada en la Ticketera de la casa. Eso es amor.", forma: "estrella", color: "rojo", icono: "BA" },
     { id: "secreto1", nivel: 5, nombre: "ARG", como: "Encuentra un código impreso.", texto: "El DJ quiere hablar contigo...", pista: "Hay frecuencias que solo existen en papel. Se escriben donde se busca.", forma: "casete", color: "magenta", icono: "#" },
     { id: "secreto2", nivel: 5, nombre: "TENEMOS QUE IR MÁS PROFUNDO", como: "Encuentra todos los códigos impresos.", texto: "CIGARRA6606", pista: "Seis frecuencias impresas... y ninguna repetida. Las ratas que las juntan todas acceden a algo aún más profundo.", forma: "ojo", color: "cromo", icono: "x6" },
     { id: "secreto3", nivel: 5, nombre: "NEW GAME+", como: "Formatea la memory card después de conseguir el platino.", texto: "Un verdadero GAMER.", pista: "Para empezar de nuevo, primero hay que terminarlo todo.", forma: "corona", color: "platino", icono: "+" },
@@ -163,7 +156,11 @@
     { id: "secreto8", nivel: 5, nombre: "NOCLIP", como: "LAT 66 LNG 666", texto: "La ubicación del objeto.", pista: "Al norte del norte, donde el mapa da la vuelta: 66 y 666.", forma: "estrella", color: "cian", icono: "?" },
     { id: "secreto9", nivel: 5, nombre: "ALQUIMIA RATÓNICA", como: "Haz clic en el logro de platino desbloqueado 66 veces.", texto: "BASURA DE AMATISTA", pista: "El platino se transmuta a fuerza de insistir. Toca y toca y toca...", forma: "corona", color: "magenta", icono: "66" },
     { id: "secreto11", nivel: 5, nombre: "SPAM", como: "Llama al DJ 666 veces.", texto: "HORA DE HACER UN TRATO MUY [[SPECIL]]", pista: "Llama, llama, llama... seiscientas sesenta y seis veces.", forma: "globo", color: "oro", icono: "$" },
-    { id: "platino", nivel: 4, nombre: "DEAD GOD", como: "Desbloquea todos los logros.", texto: "BASURA DE PLATINO.", pista: "Dicen que quien junta todas las medallas se convierte en basura de platino.", forma: "corona", color: "platino", icono: "P" }
+    { id: "secreto13", nivel: 5, nombre: "DAÑO NEUROLÓGICO IRREVERSIBLE", como: "Escucha la 66.6 EN VIVO por 66 horas en total.", texto: "Un vehiculo de primeros auxilios se dirige hacia tu hogar.", pista: "Hay oyentes que dejan la 66.6 sonando días enteros. El cuerpo aguanta hasta las sesenta y seis horas.", forma: "corona", color: "magenta", icono: "DA" },
+    { id: "secreto14", nivel: 5, nombre: "HORARIO DE CAMPEONES", como: "Visita el sitio de madrugada en 6 días distintos.", texto: "Novato... yo a esta hora almuerzo.", pista: "Seis madrugadas distintas, entre las tres y las seis. La hora en que almuerzan los de verdad.", forma: "corona", color: "magenta", icono: "HO" },
+    { id: "secreto15", nivel: 5, nombre: "LA RATA ES UN CRÍPTIDO", como: "Cambia al ratón de color 666 veces.", texto: "ya si se entendió ya.", pista: "La rata del inicio cambia de color... seiscientas sesenta y seis veces. Ya, se entendió.", forma: "corona", color: "magenta", icono: "LA" },
+    { id: "secreto16", nivel: 5, nombre: "PASTA BASURA", como: "Visita el sitio en 66 días distintos.", texto: "Pronta recuperación...", pista: "Sesenta y seis días distintos visitando el sitio. Esto ya no es un hábito.", forma: "corona", color: "magenta", icono: "PA" },
+    { id: "platino", nivel: 4, nombre: "BASURA DE PLATINO", como: "Desbloquea todos los logros.", texto: "DEAD GOD!!!!!!", pista: "Dicen que quien junta todas las medallas se convierte en basura de platino.", forma: "corona", color: "platino", icono: "P" }
   ];
   const porId = id => LOGROS.find(l => l.id === id);
   // 13.9: imágenes de perfil de la memory card, como las de Windows XP (assets/drive/perfil, de la carpeta del colectivo)
@@ -172,7 +169,9 @@
   // 14.1: nombre, cómo, frase y pista editables desde la pestaña «Logros» de la planilla (js/textos.js)
   for (const l of LOGROS) Object.assign(l, window.BM_TEXTOS?.logros?.[l.id]);
   const secreto = l => l.nivel === 5;
-  const CUENTAN = LOGROS.filter(l => !secreto(l));
+  // 15.4: los «proximamente» (todavía no se pueden conseguir) se ven en la memory card con su rótulo,
+  // pero no cuentan para el total, el platino ni las pistas del DJ, hasta que se puedan conseguir.
+  const CUENTAN = LOGROS.filter(l => !secreto(l) && !l.proximamente);
 
   // ------------------------------------------------------------------
   // 2. Memoria
@@ -202,6 +201,14 @@
       }
     }
     estado.revisionSinSenal = 1;
+    guardar();
+  }
+  // 15.4: secreto15 y secreto16 ahora son LA RATA ES UN CRÍPTIDO y PASTA BASURA; los de antes (PROBLEM? y
+  // FISSH, que salían de unas ventanitas) se fueron. Una sola vez, se borran si se ganaron antes.
+  if (!estado.revision154) {
+    delete estado.logros.secreto15;
+    delete estado.logros.secreto16;
+    estado.revision154 = 1;
     guardar();
   }
   const agregarA = (lista, valor) => {
@@ -264,7 +271,6 @@
     if (PERFILES.includes(datos.memoria.perfil)) estado.perfil = datos.memoria.perfil;  // y su imagen (13.9)
     agregarA("traspasos", fechaChile());
     guardar();
-    desbloquear("backup");
     revisarPlatino();
     pintarPanel();
   }
@@ -405,6 +411,8 @@
     revisarPlatino();
   }
   function revisarPlatino() {
+    // TODO A MEDIAS: la mitad de los que cuentan
+    if (CUENTAN.filter(l => estado.logros[l.id]).length >= Math.ceil(CUENTAN.length / 2)) desbloquear("mitad");
     if (!estado.logros.platino && CUENTAN.every(l => l.id === "platino" || estado.logros[l.id])) desbloquear("platino");
   }
   document.addEventListener("bm:logro", e => desbloquear(e.detail?.id));
@@ -415,6 +423,8 @@
     if (e.detail.lista === "salasSinSenal") revisarSinSenal();
     // HACKER: vencer a DAEMON, el último jefe de NOISAAC (15.2; antes, la pieza 666)
     if (e.detail.lista === "noisac" && e.detail.valor === "hackeado") desbloquear("secreto6");
+    // HARSH NOISE (15.4): todos los jefes de NOISAAC menos DAEMON vencidos alguna vez (js/noisaac/juego.js)
+    if (e.detail.lista === "noisac" && e.detail.valor === "jefes") desbloquear("harshnoise");
   });
   // ARG / TENEMOS QUE IR MÁS PROFUNDO: frecuencias impresas encontradas (son 6, ver herramientas/frecuencias.mjs).
   function revisarFrecuencias() {
@@ -449,6 +459,10 @@
       if (t === "noisaac" || t === "noisac" || t === "the bolsing of noisac") lista.push({ titulo: "NOISAAC", detalle: "Jugar en una ventana aparte", accion: () => document.dispatchEvent(new CustomEvent("bm:noisac")) });
       // Sin señal (10.1): el juego de cuando se corta internet, también a pedido
       if (t === "sin senal") lista.push({ titulo: "sin_señal.exe", detalle: "Jugar", accion: () => document.dispatchEvent(new CustomEvent("bm:sin-senal")) });
+      // SEÑORA YO SOY DEL ROJO DESDE LA CUNA (15.4): las coordenadas de La Calera, como las del BM-SCAN o en decimales
+      const crudo = String(texto).toLowerCase().replace(/\s+/g, "");
+      if (/^-?32\D{1,3}47\D{0,4}(s|sur)?,?-?71\D{1,3}12\D{0,4}(o|w|oeste)?$/.test(crudo) || /^-32[.,]7[6-9]\d*,-71[.,][12]\d*$/.test(crudo))
+        lista.push({ titulo: "LA CALERA", detalle: "Ciudad de campeones", accion: () => desbloquear("calera") });
       // LOGRO AL DENTE: hay que escribir la frase completa.
       if (t === "quiero un logro") lista.push(estado.logros.pedido
         ? { titulo: "Lo siento, es solo uno por persona." }
@@ -479,7 +493,7 @@
     // en 3 filas de 12, que se pasan con flechas. El platino queda siempre abajo, fuera de las ventanas.
     const item = logro => {
       const hecho = estado.logros[logro.id];
-      const li = nodo("li", "logro nivel-" + logro.nivel + (hecho ? " hecho" : ""));
+      const li = nodo("li", "logro nivel-" + logro.nivel + (hecho ? " hecho" : "") + (logro.proximamente && !hecho ? " proximamente" : ""));
       li.dataset.logro = logro.id;
       const boton = nodo("button", "logro-medalla");
       boton.type = "button";
@@ -492,6 +506,10 @@
         boton.setAttribute("aria-label", "Logro desbloqueado: " + logro.nombre);
         info.append(nodo("strong", "", logro.nombre), nodo("em", "logro-frase", logro.texto), nodo("span", "logro-como", logro.como),
           nodo("small", "", "Desbloqueado el " + hecho.split("-").reverse().join("/")));
+      } else if (logro.proximamente) {
+        boton.setAttribute("aria-label", "Logro próximamente");
+        info.append(nodo("strong", "", "???"), nodo("small", "logro-ayuda", "PRÓXIMAMENTE"));
+        li.append(decorativo(nodo("span", "logro-pronto", "PRÓXIMAMENTE")));
       } else {
         // Silueta sin pista: las pistas las da DJ TOLOZA en La cabina de Warén FM.
         boton.setAttribute("aria-label", "Logro bloqueado");
@@ -514,6 +532,7 @@
     tandas.forEach(([nivel, color, nombre, dificultad]) => {
       const propios = LOGROS.filter(l => l.nivel === nivel);
       const hechos = propios.filter(l => estado.logros[l.id]).length;
+      const cuentan = propios.filter(l => !l.proximamente).length;
       const ventana = nodo("section", "logros-slide slide-" + color);
       const barra = nodo("div", "logros-slide-barra");
       barra.append(nodo("span", "", "logros_" + nombre + ".sav"));
@@ -523,8 +542,8 @@
         ventana.setAttribute("aria-label", "Logros de " + dificultad);
         propios.filter(l => estado.logros[l.id]).forEach(l => grilla.append(item(l)));
       } else {
-        ventana.setAttribute("aria-label", "Logros de " + dificultad + ": " + hechos + " de " + propios.length);
-        barra.append(nodo("span", "logros-slide-cuenta", hechos + " / " + propios.length));
+        ventana.setAttribute("aria-label", "Logros de " + dificultad + ": " + hechos + " de " + cuentan);
+        barra.append(nodo("span", "logros-slide-cuenta", hechos + " / " + cuentan));
         propios.forEach(l => grilla.append(item(l)));
       }
       ventana.append(barra, grilla);
@@ -571,7 +590,13 @@
     const dibujo = nodo("div", "medalla-grande-dibujo");
     dibujo.innerHTML = origen.outerHTML.replace(/id="(g[^"]+)"/, 'id="$1-grande"').replace(/url\(#(g[^)]+)\)/, "url(#$1-grande)");
     const credito = nodo("figcaption", "medalla-credito", "Diseño de logos por Vicente \u201cVroppet\u201d Bravo");
-    figura.append(dibujo, credito);
+    // 15.4: arriba, el nombre y la frase (si está desbloqueado; si no, «???» o «PRÓXIMAMENTE»)
+    const logro = porId(item.dataset.logro), hecho = logro && estado.logros[logro.id];
+    const cabeza = nodo("div", "medalla-grande-titulo");
+    cabeza.append(nodo("strong", "", hecho ? logro.nombre : "???"));
+    if (hecho) cabeza.append(nodo("em", "", logro.texto));
+    else if (logro?.proximamente) cabeza.append(nodo("em", "", "PRÓXIMAMENTE"));
+    figura.append(cabeza, dibujo, credito);
     capa.append(figura);
     document.body.append(capa);
     // FLIP: arranca con el tamaño y la posición de la medalla chica y crece hasta el centro.
@@ -681,7 +706,7 @@
           const nombre = campo.value.trim().slice(0, 32);
           if (nombre) estado.nombre = nombre; else delete estado.nombre;
           guardar();
-          if (nombre) desbloquear("nombre");
+          if (nombre && estado.perfil) desbloquear("avatar");  // BASURITA OFICIAL (15.4): nombre y foto
         }
         campo.remove();
         botonNombre.hidden = false;
@@ -810,7 +835,6 @@
     const t = e.target;
     if (!(t instanceof Element)) return;
     if (t.closest(".ver-afiche-completo")) desbloquear("ojo");
-    if (t.closest(".ticket-acciones a")) desbloquear("entrada");
     if (t.closest('a[href*="newgrounds.com"]')) desbloquear("newgrounds");
     const red = t.closest(".contacto-enlace");
     if (red && !red.href.startsWith("mailto:")) desbloquear("contacto");
@@ -819,6 +843,8 @@
     if (sonido && sonido.getAttribute("aria-pressed") === "false") desbloquear("sigilo");
     if (t.closest(".boton-compartir")) desbloquear("compartir");
     if (t.closest("#habla-contenido a[href*='docs.google'], #habla-contenido .habla-intro a")) desbloquear("habla");
+    if (t.closest(".boton-calendario")) desbloquear("calendario");  // RECORDÁ (15.4)
+    if (t.closest('.ficha-colega a[href*="lardiza.cl"]')) desbloquear("yuri");  // YURI TIME (15.4)
   });
   document.addEventListener("play", e => { if (e.target.closest?.("#radio-equipo")) desbloquear("sintonizadx"); }, true);
   // Videos: en la fase de captura, porque el botón del video se reemplaza por el reproductor al hacer clic.
@@ -827,6 +853,14 @@
     if (!video) return;
     if (video.closest("#xm")) desbloquear("pirata");
     if (video.closest("#videoteca") && video.dataset.video && agregarA("videos", video.dataset.video) >= 3) desbloquear("escenero");
+  }, true);
+  // CRÍTICA DESTRUCTIVA (15.4): mandar el formulario de feedback (solo se manda si está bien llenado)
+  document.addEventListener("submit", e => { if (e.target.id === "form-feedback") desbloquear("feedback"); }, true);
+  // PREGUNTÓN (15.4): abrir todas las preguntas frecuentes de la Ticketera
+  document.addEventListener("toggle", e => {
+    if (!e.target.open || !e.target.closest?.(".dudas-ticketera")) return;
+    const todas = document.querySelectorAll(".dudas-ticketera details");
+    if (agregarA("dudas", e.target.querySelector("summary")?.textContent || "") >= todas.length) desbloquear("pregunton");
   }, true);
   document.addEventListener("copy", () => { if (String(getSelection()).trim().length >= 3) desbloquear("copion"); });
   document.addEventListener("toggle", e => { if (e.target.matches?.(".eventos-pasados") && e.target.open) desbloquear("fomo"); }, true);
@@ -845,8 +879,7 @@
     estado.llamadas = (estado.llamadas || 0) + 1;
     guardar();
     if (estado.llamadas >= 1) desbloquear("dj");
-    if (estado.perfil) desbloquear("caraacara");
-    if (estado.llamadas >= 16) desbloquear("dj2");
+    if (estado.llamadas >= 66) desbloquear("dj2");
     if (estado.llamadas >= 666) desbloquear("secreto11");
   });
   // ZAPPING: botón «Tocata aleatoria» de las fichas (js/archivo.js), sumado entre visitas.
@@ -884,9 +917,12 @@
     }
     if (pagina === "artista" && (datos.artistas || []).some(a => a.id === id)) {
       desbloquear("groupie");
-      if (agregarA("artistas", id) >= 30) desbloquear("manager");
-      // ESTE PUERTO ESCURRE CULTURA: 15 fichas distintas de artistas de la región de Valparaíso
       const porRegion = new Map((datos.artistas || []).map(a => [a.id, a.region]));
+      if (agregarA("artistas", id) >= 30) desbloquear("manager");
+      if (id === "vicente-vroppet-bravo") desbloquear("vroppet");  // EL CHACAL DE RODELILLO (15.4)
+      // BASURICAN PSYCHO: todas las fichas de artistas
+      if (estado.artistas.filter(a => porRegion.has(a)).length >= (datos.artistas || []).length) desbloquear("enciclopedia");
+      // ESTE PUERTO ESCURRE CULTURA: 15 fichas distintas de artistas de la región de Valparaíso
       if (estado.artistas.filter(a => porRegion.get(a) === "Región de Valparaíso").length >= 15) desbloquear("porteno");
     }
   }).catch(() => {});
@@ -896,23 +932,17 @@
   // Con «valor» se cuentan valores distintos (estilos probados, salas de chat); sin él, veces (ventanitas
   // cerradas). Cada meta es [cuántos, logro]; «todos» es el «total» que manda quien avisa.
   const METAS = {
-    cerradas: [[3, "cerrar3"], [10, "popups10"], [50, "popups50"]],
-    arrastres: [[1, "arrastre"], [50, "mudanza"]],
-    estilos: [["todos", "estilos6"]],
-    mouses: [["todos", "mouses6"]],
-    visuales: [["todos", "visuales7"]],
-    sinestesia: [["todos", "sinestesia"]],
-    chats: [[1, "chat"], [5, "chats5"], ["todos", "chatstodas"]],
-    chistes: [["todos", "chistestodos"]],
-    utiles: [["todos", "utilestodos"]],
-    nanos: [[5, "nano5"], [20, "nano20"]],
+    cerradas: [[3, "cerrar3"], [10, "popups10"], [66, "popups50"]],
+    arrastres: [[1, "arrastre"]],
+    visuales: [[5, "visual"], ["todos", "visuales7"]],
+    colegas: [["todos", "colegas"]],  // 15.4: RELACIONES LABORALES
+    compras: [[1, "entrada"], [6, "maximo"]],  // 15.4: solo la compra en la Ticketera de la casa (js/ticketera.js)
     tratamientos: [["todos", "photomosh"]],
     publicaciones: [[3, "bibliofilx"]],
     tipografias: [[1, "tipografia"], ["todos", "fundidora"]],
-    perfiles: [[1, "avatar"], ["todos", "milcaras"]],
-    codigos: [[10, "codigo10"]],
+    perfiles: [["todos", "milcaras"]],
     tiradas: [[1, "tragamonedas"]],
-    random: [[13, "accidental"]]
+    random: [[20, "accidental"]]
   };
   document.addEventListener("bm:hecho", e => {
     const { que, valor, total } = e.detail || {};
@@ -923,6 +953,22 @@
     for (const [meta, id] of METAS[que]) if (n >= (meta === "todos" ? total || Infinity : meta)) desbloquear(id);
   });
   // Los que se piden directo (la tragamonedas, la radio, las ventanitas…) usan «bm:logro» como siempre.
+  // 15.4: DIRECTO DEL SEMANERO (play en la rotación semanal) y DISTINGUIDO CONSUMIDOR (6 semanas seguidas,
+  // contadas por el lunes de cada semana, hora de Chile)
+  document.addEventListener("bm:rotacion", () => {
+    desbloquear("semanal");
+    const [a, m, d] = hoy.split("-").map(Number), dia = new Date(Date.UTC(a, m - 1, d));
+    dia.setUTCDate(dia.getUTCDate() - (dia.getUTCDay() + 6) % 7);
+    agregarA("semanasRotacion", dia.toISOString().slice(0, 10));
+    const lunes = new Set(estado.semanasRotacion);
+    if (estado.semanasRotacion.some(l => [1, 2, 3, 4, 5].every(k => lunes.has(new Date(Date.parse(l) + k * 7 * 864e5).toISOString().slice(0, 10))))) desbloquear("consumidor");
+  });
+  // DAÑO NEUROLÓGICO IRREVERSIBLE (15.4): 66 horas en total con 66.6 EN VIVO sonando (js/radio.js avisa cada minuto)
+  document.addEventListener("bm:minuto-en-vivo", () => {
+    estado.minutosEnVivo = (estado.minutosEnVivo || 0) + 1;
+    guardar();
+    if (estado.minutosEnVivo >= 66 * 60) desbloquear("secreto13");
+  });
   document.addEventListener("bm:fanzine", () => {
     estado.fanzines = (estado.fanzines || 0) + 1;
     guardar();
@@ -932,22 +978,19 @@
     const descarga = e.target.closest?.(".caja-tipografia a[download], .caja-tipografia .bajar-tipografia");
     if (descarga) document.dispatchEvent(new CustomEvent("bm:hecho", { detail: { que: "tipografias", valor: descarga.getAttribute("href"), total: document.querySelectorAll(".caja-tipografia").length } }));
     const video = e.target.closest?.("#videoteca .video-portada");
-    if (video?.dataset.video && agregarA("videos", video.dataset.video) >= 10) desbloquear("maraton");
+    const totalVideos = new Set([...document.querySelectorAll("#videoteca .video-portada")].map(v => v.dataset.video)).size;
+    if (video?.dataset.video && agregarA("videos", video.dataset.video) >= totalVideos) desbloquear("maraton");  // 15.4: todos
   }, true);
-  document.addEventListener("input", e => {
-    if (e.target.id !== "buscador-sitio-campo") return;
-    const codigo = e.target.value.trim().toUpperCase();
-    if (/^BMT\d{3}$/.test(codigo)) document.dispatchEvent(new CustomEvent("bm:hecho", { detail: { que: "codigos", valor: codigo } }));
-  });
   setTimeout(() => {
     const [, mes, dia] = hoy.split("-");
     if (estado.dias.length >= 7) desbloquear("dias7");
     if (estado.dias.length >= 30) desbloquear("dias30");
     if ((mes === "12" && (dia === "24" || dia === "25" || dia === "31")) || (mes === "01" && dia === "01")) desbloquear("feriado");
     if (mes === "02" && dia === "10") desbloquear("aniversario");
-    if (hora < 5 && agregarA("madrugadas", hoy) >= 5) desbloquear("insomne");
-    if (pagina === "artistas") desbloquear("artistas");
-    if (pagina === "entradas") desbloquear("ticket");
+    if (estado.dias.length >= 66) desbloquear("secreto16");  // PASTA BASURA (15.4)
+    if (hora >= 3 && hora < 6 && agregarA("madrugadas36", hoy) >= 6) desbloquear("secreto14");  // HORARIO DE CAMPEONES (15.4)
+    if (document.body.classList.contains("pagina-privacidad")) desbloquear("etica");  // CLASES DE ÉTICA (15.4)
+    if (document.body.classList.contains("pagina-juego")) desbloquear("gamer");  // GAMER (15.4)
   }, 900);
   // SEIS SEIS: se mira al entrar y luego cada 20 segundos (6:06 o 18:06, hora de Chile)
   const minutoChile = () => new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
@@ -1071,33 +1114,41 @@
       sonar([300 + (vuelta % 30) * 12, 500 + (vuelta % 30) * 12], "triangle", .05);
       estado.colores = (estado.colores || 0) + 1;
       guardar();
-      if (estado.colores >= 20) desbloquear("bipolaridad");
+      // LA RATA ES UN REPTIL / CEFALÓPODO / CRÍPTIDO (15.4)
+      [[6, "camaleon1"], [66, "camaleon2"], [666, "secreto15"]].forEach(([n, id]) => { if (estado.colores >= n) desbloquear(id); });
     });
   }
 
   // ÉSTER EX / VERDADERO HUEVÓN: doce huevos de cromo, cada uno en un lugar distinto.
   // Uno en cada página del menú, uno en las fichas de artista y seis en fichas especiales de tocata.
+  // 15.4: dieciséis nidos, uno por página (o por ficha): la clave es la página, «ficha:<id>», «artista:<id>»
+  // o, en las páginas sueltas, «otra:<clase del body>».
   const NIDOS = {
-    "inicio": ["section.contacto", "right:4px;bottom:4px;--giro:-24deg"],
-    "tocatas": ["#archivo", "right:6px;top:4px;--giro:14deg"],
-    "editorial": ["#mesa", "left:-6px;top:58%;--giro:-80deg"],
+    "inicio": ["section.colegas", "right:6px;top:2px;--giro:-18deg"],
+    "tocatas": ["#circuito", "left:4px;bottom:4px;--giro:22deg"],
+    "artistas": ["#artistas", "right:6px;bottom:6px;--giro:-30deg"],
+    "editorial": ["#tipografias", "right:6px;bottom:6px;--giro:-80deg"],
     "radio": ["#rotacion", "left:47%;bottom:2px;--giro:180deg"],
-    "artista": ["#ficha-artista", "right:4px;top:4px;--giro:8deg"],
+    "ticketera": [".dudas-ticketera", "right:-6px;bottom:8px;--giro:40deg"],
+    "entradas": [".ficha-venta", "right:4px;top:4px;--giro:-10deg"],
+    "otra:pagina-privacidad": ["#privacidad", "right:4px;bottom:4px;--giro:160deg"],
+    "otra:pagina-feedback": ["#form-feedback", "right:6px;top:6px;--giro:12deg"],
+    "otra:pagina-404": [".error-404", "left:6px;bottom:6px;--giro:-60deg"],
+    "artista:vicente-vroppet-bravo": ["main.ficha-artista", "right:4px;top:4px;--giro:8deg"],
+    "artista:flores": ["main.ficha-artista", "left:4px;bottom:4px;--giro:-120deg"],
     "ficha:2022-11-19-festival-no-somos-indies": [".figura-afiche", "right:-10px;bottom:22%;--giro:30deg"],
-    "ficha:2023-04-14-festival-no-somos-indies-2": [".nota-archivo", "right:2px;bottom:2px;--giro:-12deg"],
     "ficha:2024-11-01-festival-rizoma": [".desc-evento", "right:0;top:0;--giro:20deg"],
-    "ficha:2026-09-05-festival-basura": [".figura-afiche", "left:-8px;top:10px;--giro:-35deg"],
-    "ficha:2023-09-16-antifonda-basura-moderna": [".nota-archivo", "left:2px;bottom:2px;--giro:200deg"],
     "ficha:2025-04-12-antropofagia-en-valparaiso": [".figura-afiche", "left:-8px;top:-8px;--giro:-150deg"],
-    "ficha:2026-08-01-phuyu-y-la-fantasma-en-valpo": [".boleto-tocata", "right:2px;bottom:-2px;--giro:95deg"]
+    "ficha:2026-09-05-festival-basura": [".figura-afiche", "left:-8px;top:10px;--giro:-35deg"]
   };
   const TOTAL_HUEVOS = Object.keys(NIDOS).length;
-  function esconderHuevo() {
-    const clave = pagina === "ficha" ? "ficha:" + idDeFicha() : pagina;
+  function esconderHuevo(intento = 0) {
+    const clave = pagina === "ficha" || pagina === "artista" ? pagina + ":" + idDeFicha()
+      : pagina === "otra" ? "otra:" + (document.body.className.match(/pagina-[\w-]+/)?.[0] || "") : pagina;
     if (!NIDOS[clave] || (estado.huevos || []).includes(clave)) return;
     const [selector, lugarHuevo] = NIDOS[clave];
     const nido = document.querySelector(selector);
-    if (!nido) return;
+    if (!nido) { if (intento < 6) setTimeout(() => esconderHuevo(intento + 1), 800); return; }  // lo que arma el JS puede tardar
     if (getComputedStyle(nido).position === "static") nido.style.position = "relative";
     const huevo = nodo("button", "huevo-cromo");
     huevo.type = "button";
@@ -1115,7 +1166,7 @@
     }, { once: true });
     nido.append(huevo);
   }
-  // Contador discreto: «HUEVO 3/12» en un aviso corto.
+  // Contador discreto: «HUEVO 3/16» en un aviso corto.
   function avisoHuevos(cuantos) {
     const aviso = nodo("div", "aviso-huevos", "HUEVO " + Math.min(cuantos, TOTAL_HUEVOS) + "/" + TOTAL_HUEVOS);
     aviso.setAttribute("role", "status");

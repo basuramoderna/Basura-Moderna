@@ -114,14 +114,13 @@
     () => ({ titulo: "Antivirus", icono: "biopeligro", texto: "Se encontraron 3 amenazas: el centralismo, el fascismo y la entrada a $15.000.", acciones: [["Eliminar todo"]] }),
     // Con imágenes de la carpeta del colectivo
     () => ({ titulo: "WARNING", icono: "error", texto: "fissh", imagen: [D + "pez.webp", "Un pez verde azulado.", 180, 85],
-      acciones: [["ok"], ["ok"], ["dont", ({ dice }) => { dice.textContent = "demasiado tarde. el pez ya está en tu computador."; pedirLogro("secreto16"); return true; }]] }),
+      acciones: [["ok"], ["ok"], ["dont", ({ dice }) => { dice.textContent = "demasiado tarde. el pez ya está en tu computador."; return true; }]] }),
     () => {
       // Cinco caritas al azar de las 13 del recorte; cualquiera es la correcta
       const caras = barajar([...Array(13).keys()]).slice(0, 5);
       return { titulo: "Elige un avatar", icono: "avatar", texto: "Haz clic en el avatar que te represente:",
         acciones: caras.map(n => ["Carita " + (n + 1), ({ dice, botones }) => {
           dice.textContent = "Elegiste la carita número " + (n + 1) + ". Te representa perfectamente.";
-          pedirLogro("esteyo");
           botones.replaceChildren(boton("OK"));
           return true;
         }, "boton-avatar avatar-" + n]) };
@@ -137,7 +136,6 @@
     () => ({ titulo: "Messenger", icono: "msn", sonido: "conexion", texto: "Noctan_666 acaba de iniciar sesión.",
       acciones: [["Enviar zumbido", ({ caja, dice }) => {
         dice.textContent = "Zumbido enviado. Noctan_666 aparece como «ausente».";
-        pedirLogro("secreto17");
         if (!movimientoReducido.matches) { caja.classList.remove("zumbido"); void caja.offsetWidth; caja.classList.add("zumbido"); }
         window.sonidoEfecto?.("tartamudeo", { volumen: .25, largo: .4 });
         return true;
@@ -164,11 +162,11 @@
     },
     // 13.9: memes, personajes y ventanas viejas de la carpeta del colectivo (lo de terceros, en assets/drive/terceros)
     () => ({ titulo: "¡¡FELICIDADES!!", icono: "alerta", sonido: "conexion", texto: "Eres el visitante número 1.000.000. Haz clic para reclamar tu premio.",
-      acciones: [["Reclamar premio", ({ b }) => { pedirLogro("secreto15"); const r = b.getBoundingClientRect(); explotar(r.left + r.width / 2, r.top); setTimeout(() => ventanita({ titulo: "Premio", icono: "sonrisa", texto: "problem?", acciones: [["Me la gané"]],
+      acciones: [["Reclamar premio", ({ b }) => { const r = b.getBoundingClientRect(); explotar(r.left + r.width / 2, r.top); setTimeout(() => ventanita({ titulo: "Premio", icono: "sonrisa", texto: "problem?", acciones: [["Me la gané"]],
         imagen: [T + "trollface.webp", "La cara del troll, sonriendo.", 150, 122] })); }], ["No, gracias"]] }),
     () => ({ titulo: "plan.exe", icono: "sonrisa", texto: "Todo salió según lo planeado.", imagen: [T + "epic-face.webp", "La cara épica, mirando hacia arriba con la boca abierta.", 110, 110], acciones: [["ÉPICO"]] }),
     () => ({ titulo: "Error de cartucho", icono: "error", texto: "Este sitio no fue hecho para Sega Genesis.", imagen: [T + "tails.webp", "Tails, en blanco y negro sobre fondo rojo, apuntando con una pistola.", 140, 133],
-      acciones: [["Soplar el cartucho", ({ dice }) => { dice.textContent = "Funcionó. Siempre funciona."; pedirLogro("secreto18"); return true; }], ["Apagar"]] }),
+      acciones: [["Soplar el cartucho", ({ dice }) => { dice.textContent = "Funcionó. Siempre funciona."; return true; }], ["Apagar"]] }),
     () => ({ titulo: "Mensaje nuevo", icono: "correo", texto: "Te mandaron un meme.", imagen: [T + "meme-goofy.webp", "Un meme pixelado con texto borroso y una carita riéndose.", 150, 150], acciones: [["jaja"], ["no entendí"]] }),
     () => ({ titulo: "reactor.exe", icono: "alerta", texto: "Nivel de radiación: uwu.", imagen: [D + "cara-uwu.webp", "Una cara borrosa con ojos cerrados y boca de gato, sobre una explosión.", 140, 134], acciones: [["Evacuar"], [":3"]] }),
     () => ({ titulo: "Traductor", icono: "pregunta", texto: "No se pudo traducir esta página. Se muestra el original:", imagen: [D + "texto-chino.webp", "Letras chinas azules con brillo.", 120, 120], acciones: [["Entendido"]] }),
@@ -252,10 +250,7 @@
       datos.texto = texto(k + ".texto", datos.texto);
       datos.acciones = datos.acciones.map(([r, ...resto], i) => [texto(k + ".boton" + (i + 1), r), ...resto]);
     }
-    // Los útiles: hacerle caso (su primer botón con acción) es CONSEJO DE ABUELA
-    if (datos && lista === UTILES) datos.acciones = datos.acciones.map(([r, f, c]) => [r, f && ((...a) => { pedirLogro("util"); return f(...a); }), c]);
-    if (datos && ventanita(datos)) { mostradas++; contarHecho(clave === "ventanitas" ? "chistes" : "utiles", id, lista.length); }
-    else if (!datos && lista === UTILES) contarHecho("utiles", id, lista.length);  // un útil que no aplica (sin próxima tocata, movimiento ya apagado) cuenta como leído
+    if (datos && ventanita(datos)) mostradas++;
     programar(60000 + Math.random() * 60000);
   }
   function programar(ms) { setTimeout(alAzar, ms); }

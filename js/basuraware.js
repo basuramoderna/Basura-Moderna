@@ -350,7 +350,7 @@
     addEventListener("keyup", e => { const k = MAPA[e.key]; if (k) teclas[k] = 0; });
 
     const disponibles = JUEGOS.filter(([, entrada]) => !tactil || entrada !== "teclas");
-    let fase = "titulo", vidas = 4, puntos = 0, velocidad = 1, nivel = 0, juego = null, m = null, mazo = [], t0 = 0, duracion = 0, resultado = null, aviso = "";
+    let fase = "titulo", vidas = 4, puntos = 0, racha = 0, velocidad = 1, nivel = 0, juego = null, m = null, mazo = [], t0 = 0, duracion = 0, resultado = null, aviso = "";
     const mejor = () => { try { const l = JSON.parse(localStorage.getItem("bm-logros") || "{}").basuraware; return Array.isArray(l) ? Math.max(0, ...l.map(Number).filter(Number.isFinite)) : 0; } catch { return 0; } };
     let record = mejor();
     const decir = s => { voz.textContent = s; };
@@ -375,13 +375,16 @@
       fase = "resultado"; t0 = reloj; resultado = gano ? (jefe ? "jefe" : "gana") : "pierde";
       if (gano) {
         puntos++;
-        contarHecho("nanos");  // MICROGAMER y WARIOWARE (logros)
+        racha++;  // 15.4: GUATÓN AMARILLO y FLACO MORAO piden ganar seguidos, sin perder ninguno
+        if (racha === 10) pedirLogro("nano5");
+        if (racha === 66) pedirLogro("nano20");
         if (jefe) { vidas = Math.min(4, vidas + 1); nivel = Math.min(2, nivel + 1); }
         if (puntos % 5 === 0) velocidad = Math.min(1.9, velocidad * 1.1);
         sonar("blip", { volumen: .4, velocidad: 1.4 });
         decir("¡Bien! " + puntos + " puntos.");
       } else {
         vidas--;
+        racha = 0;
         m.explota = { x: 300, y: 220, t: reloj };
         sonar("explosion", { volumen: .4 });
         decir(vidas > 0 ? "¡Perdiste una vida! Quedan " + vidas + "." : "Se acabó.");
@@ -392,7 +395,7 @@
       if (fase === "titulo" || fase === "fin") {
         if (raton.clic || pulso.boton) {
           if (fase === "fin" && reloj - t0 < 40) return;
-          vidas = 4; puntos = 0; velocidad = 1; nivel = 0; mazo = []; resultado = null; record = mejor();
+          vidas = 4; puntos = 0; racha = 0; velocidad = 1; nivel = 0; mazo = []; resultado = null; record = mejor();
           siguiente();
         }
         return;

@@ -202,6 +202,47 @@
           "bandcamp": ""
         }
       ]
+    },
+    {
+      "semana": 6,
+      "discos": [
+        {
+          "tema": "mi amor es u.",
+          "banda": "mono guitarra",
+          "ciudad": "Quilpué",
+          "youtube": "https://www.youtube.com/watch?v=hEdqNJ5883U",
+          "spotify": "https://open.spotify.com/intl-es/track/14HNFNo1OzYXzfWL6pmhRG",
+          "bandcamp": ""
+        },
+        {
+          "tema": "Fisura",
+          "banda": "Siniestra Pandora",
+          "ciudad": "Valparaíso",
+          "youtube": "https://www.youtube.com/watch?v=ZVuz7bSe7xY",
+          "spotify": "https://open.spotify.com/intl-es/track/1mIcKuehBZ6bOIsn1Gqlgj",
+          "bandcamp": ""
+        },
+        {
+          "tema": "serafina666",
+          "banda": "Alondra Noctvrna y blednost",
+          "ciudad": "Valparaíso",
+          "youtube": "https://www.youtube.com/watch?v=nuG54c1qMBE",
+          "spotify": "https://open.spotify.com/intl-es/track/7vpTAV1VwsypHW8sZCvoWT",
+          "bandcamp": "",
+          "artistas": [
+            "Alondra Noctvrna",
+            "blednost"
+          ]
+        },
+        {
+          "tema": "super mario 64 speedrun",
+          "banda": "blum",
+          "ciudad": "Valparaíso",
+          "youtube": "https://www.youtube.com/watch?v=IR4tfFeWnek",
+          "spotify": "https://open.spotify.com/intl-es/track/0zMWbI3o2VtxlDxBhZaGuf",
+          "bandcamp": ""
+        }
+      ]
     }
   ],
   "videos": [

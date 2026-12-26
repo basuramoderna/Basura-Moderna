@@ -2,6 +2,17 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 15.4
+
+- **Logros nuevos, según la pestaña «Logros» de la planilla:** el catálogo sigue el orden y los colores de la planilla (36 verdes, 36 azules, 36 rojos, el platino y los secretos). Hay 21 logros nuevos (RECORDÁ, GAMER, LA RATA ES UN REPTIL y CEFALÓPODO, DIRECTO DEL SEMANERO, CLASES DE ÉTICA, EL CHACAL DE RODELILLO, PREGUNTÓN, SHADOW WIZARD MONEY GANG, RELACIONES LABORALES, SEÑORA YO SOY DEL ROJO DESDE LA CUNA, THE INVENTOR OF COITAL RELATIONS, TODO A MEDIAS, YURI TIME, HARSH NOISE, ABSOLUTE WARÉN, CRÍTICA DESTRUCTIVA, DISTINGUIDO CONSUMIDOR, BASURA MÁXIMA SUPREMA y los secretos DAÑO NEUROLÓGICO IRREVERSIBLE y HORARIO DE CAMPEONES), y se fueron los que ya no están en la planilla. Las metas cambiaron donde la planilla lo dice (66 llamadas, 66 ventanitas, 20 viajes de RANDOM, 10 y 66 microjuegos seguidos, todos los videos, 6/66/666 colores de la rata…). Las pistas que faltaban las escribió Claude.
+- **PRÓXIMAMENTE:** los logros que todavía no se pueden conseguir se ven con esa cinta y no cuentan para el total ni para el platino.
+- **VERDADERO BASURA y BASURA MÁXIMA SUPREMA:** cuentan solo al tocar «Ir a pagar» en la Ticketera de la casa (no en otras boleterías ni con la tocata de prueba). Por ahora quedan en PRÓXIMAMENTE.
+- **Memory card:** la primera fila ya no corta su pista (ahora sale abajo). Al ampliar una medalla, arriba salen su nombre y su frase.
+- **Página escondida nueva** para el logro THE INVENTOR OF COITAL RELATIONS: toda negra, una imagen y un audio en bucle.
+- **Huevos de cromo:** ahora son 16, repartidos de nuevo por el sitio (el de Editorial no aparecía). El huevo secreto morado es como los demás, no pixelado.
+- **propiedades_de_pantalla.exe** ya no tiene barras de desplazamiento.
+- **Planilla al día:** artistas (redes nuevas, sin rastreadores en los enlaces y sin «n/a»), semana 6 de la rotación, el manifiesto del inicio y 2 colegas nuevos (integrales ediciones y TENGO UNA ESPINA, con un logo de espera hasta que lleguen los suyos).
+
 ### Versión 15.3
 
 - **Banners parejos:** todos los títulos llenan la misma caja que LAUCHA (se estiran si hace falta, también el chorreo) y todos los dibujos de la derecha llenan el mismo cuadrado que la rata del inicio, incluidos Artistas y Ticketera. En la Ticketera se fue «Entradas para las tocatas… EN CONSTRUCCIÓN».
