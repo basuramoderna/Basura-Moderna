@@ -1242,7 +1242,7 @@
     background: linear-gradient(180deg, #9cc0ff, #2f63e6 45%, #1a3fb3 55%, #3a74f0);
     color: #fff;
     font: 700 13px/1.2 var(--letra-pixel);
-    text-shadow: 1px 1px 0 #00248a;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
   }
   .senal-flotante-cuerpo::after {
     content: "Listo · 66.6";

@@ -2,6 +2,17 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.1
+
+Correcciones al inicio nuevo y estilos más parejos.
+
+- **¿Qué es Basura Moderna?:** ahora son las 7 ventanas del boceto, cada una con su nombre de archivo y su ícono (quienes_somos.txt, region_v.sys, abandono_regional.log, autogestion.exe, identidad_cultural.bmp, manos_a_la_obra.bat, tocatas_y_mas.exe), con las fotos entremedio. Se editan en la pestaña «Inicio» de la planilla, que ahora tiene las columnas Orden, Ventana, Ícono y Texto. Los textos van en Tahoma (negrita donde va entre **asteriscos**). «Bienvenidx a la página oficial…» va en Comic Sans.
+- **Botón del manifiesto:** ahora es un instalador (manifiesto_setup.exe) con marco amarillo y sombra roja, como los titulares. Mientras carga muestra «Cargando… 3/11» y una barra de bloques.
+- **Noctan:** las ventanitas de Windows (y el aviso de logro, el selector de foto y la barra del botón) son rojas en vez de azul marino. La barra de las ventanitas toma los colores de cada estilo.
+- **Estilos de antes:** Frutiger, Consola, Ventanas, Calico y Reactor visten también las ventanitas y los titulares (caja, letras y cintas), como ya lo hacían Blin-blin y los que siguen.
+- **Cartelera:** las flechas tienen el relieve de la barra del menú, en los colores del estilo. El difuminado rojo de abajo es más corto y aparece recién tras 5 segundos mirando la cartelera, para mostrar que la página sigue.
+- **Memory card:** más del sitio: etiqueta fotocopiada, título con corrimiento de color, cinta adhesiva, el sticker de la rata y sombra roja. Bajo tu foto dice «Haz clic en tu foto para cambiarla», y el selector de imágenes se abre encima del hueco de al lado, sin empujar el pie de página.
+
 ### Versión 16.0
 
 Primera página con interfaz propia: cada página del sitio va a tener la suya, unidas por la estética y los elementos de siempre en vez de repetir la misma plantilla. Empieza por el inicio. Para volver a la anterior basta con revertir este PR (la 15.4 queda marcada como `v15.4`).

@@ -723,7 +723,7 @@
   .propiedades {
     align-self: start;
     padding: 0;
-    border: 1px solid #0831d9;
+    border: 1px solid var(--rojo-profundo);
     border-radius: 8px 8px 3px 3px;
     background: #ece9d8;
     color: #111;
@@ -735,7 +735,7 @@
     background: var(--barra-ventana-xp);
     color: #fff;
     font: 700 13px/1.2 Tahoma, Verdana, sans-serif;
-    text-shadow: 1px 1px 0 #0a1e6a;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
