@@ -2,6 +2,13 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.3
+
+- **Memory card:** el nombre va en un sticker «HOLA, MI NOMBRE ES» (en el color del estilo). Se puede rayar encima de todo el sticker, sin salirse de sus bordes, manteniendo el clic y arrastrando. Un clic sin arrastrar sigue abriendo el nombre, y «✕ borrar rayas» limpia el dibujo. El dibujo se guarda en la memory card y viaja en el .sav (se anotó en /privacidad).
+- **Foto de perfil:** al pasar el mouse se oscurece y dice «Haz clic para cambiar tu foto» (en pantallas táctiles el texto va siempre abajo).
+- **Último logro:** bajo la foto, la ventanita ultimo_logro.sav muestra la medalla, el nombre, la frase, cómo se consigue y la fecha del último logro desbloqueado.
+- **Progreso general:** la barra bajo el contador ahora se ve: más alta, en bloques y con el porcentaje al lado.
+
 ### Versión 16.2
 
 - **Cartelera:** cada estilo de BM//OS tiene su propio fondo de collage (Frutiger, Consola, Ventanas, Calico, Reactor, Blin-blin, Ola Sinte, Abisal, Cartón y Fotocopia). Las cartas de atrás ya no son de colores distintos: son el color del estilo, más oscuro mientras más atrás.

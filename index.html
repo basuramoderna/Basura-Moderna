@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="16.2">
+<html lang="es-CL" data-version="16.3">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -52,20 +52,20 @@
         } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=16.2">
+    <link rel="stylesheet" href="css/todo.css?v=16.3">
     <!-- /comun -->
     <!-- comun:scripts inicio -->
-    <script src="js/textos.js?v=16.2" defer></script>
-    <script src="js/datos.js?v=16.2" defer></script>
-    <script src="js/comun.js?v=16.2" defer></script>
-    <script src="js/inicio.js?v=16.2" defer></script>
-    <script src="js/y2k.js?v=16.2" defer></script>
-    <script src="js/ps2.js?v=16.2" defer></script>
-    <script src="js/webcore.js?v=16.2" defer></script>
-    <script src="js/ventanitas.js?v=16.2" defer></script>
-    <script src="js/poligonos.js?v=16.2" defer></script>
-    <script src="js/logros.js?v=16.2" defer></script>
-    <script src="js/juegos.js?v=16.2" defer></script>
+    <script src="js/textos.js?v=16.3" defer></script>
+    <script src="js/datos.js?v=16.3" defer></script>
+    <script src="js/comun.js?v=16.3" defer></script>
+    <script src="js/inicio.js?v=16.3" defer></script>
+    <script src="js/y2k.js?v=16.3" defer></script>
+    <script src="js/ps2.js?v=16.3" defer></script>
+    <script src="js/webcore.js?v=16.3" defer></script>
+    <script src="js/ventanitas.js?v=16.3" defer></script>
+    <script src="js/poligonos.js?v=16.3" defer></script>
+    <script src="js/logros.js?v=16.3" defer></script>
+    <script src="js/juegos.js?v=16.3" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-inicio">
@@ -168,13 +168,22 @@
           <img class="sd-sticker" src="assets/decoracion/sticker-rata-roja.webp" alt="" aria-hidden="true" loading="lazy">
           </div>
           <div class="memoria-datos">
-            <button class="nombre-partida" type="button" aria-label="Ponerle nombre a tu partida"><span class="corchetes">[[Inserta tu nombre aquí]]</span></button>
+            <!-- 16.3: el nombre va en un sticker «Hola, mi nombre es» donde se puede rayar con el mouse (js/logros.js) -->
+            <div class="etiqueta-nombre">
+              <p class="etiqueta-hola" aria-hidden="true">HOLA</p>
+              <p class="etiqueta-sub" aria-hidden="true">MI NOMBRE ES</p>
+              <div class="etiqueta-blanco">
+                <button class="nombre-partida" type="button" aria-label="Ponerle nombre a tu partida"><span class="etiqueta-texto">Inserta tu nombre aquí</span></button>
+              </div>
+              <canvas class="etiqueta-dibujo" width="640" height="320" aria-hidden="true"></canvas>
+              <button class="etiqueta-borrar" type="button" aria-label="Borrar lo dibujado en el sticker" hidden>✕ borrar rayas</button>
+            </div>
             <div class="logros-cabeza">
               <canvas width="72" height="72" aria-hidden="true"></canvas>
               <div class="contador-logros" id="contador-logros">
                 <span class="contador-etiqueta">MEMORY CARD (BM1) / RANURA 6</span>
                 <span class="contador-numero">00 / 60</span>
-                <span class="contador-barra"><i></i></span>
+                <span class="contador-barra" aria-hidden="true"><i></i></span>
               </div>
               <canvas class="torres-memoria" width="132" height="72" aria-hidden="true"></canvas>
             </div>
@@ -187,8 +196,12 @@
             <p class="tarjeta-estado" role="status"></p>
           </div>
           <div class="memoria-foto">
-            <button class="perfil-partida" type="button" aria-label="Elegir tu imagen de perfil" aria-expanded="false"><img src="assets/drive/perfil/rata.webp" alt="" width="64" height="64"></button>
-            <p class="perfil-ayuda" aria-hidden="true">▲ Haz clic en tu foto para cambiarla</p>
+            <button class="perfil-partida" type="button" aria-label="Elegir tu imagen de perfil" aria-expanded="false"><img src="assets/drive/perfil/rata.webp" alt="" width="64" height="64"><span class="perfil-ayuda" aria-hidden="true">Haz clic para cambiar tu foto</span></button>
+            <!-- 16.3: el último logro conseguido, con su medalla y cómo se consiguió -->
+            <section class="ultimo-logro ventanita" aria-labelledby="ultimo-logro-titulo">
+              <div class="ventanita-barra"><span id="ultimo-logro-titulo">ultimo_logro.sav</span></div>
+              <div class="ultimo-logro-cuerpo"></div>
+            </section>
           </div>
           <div class="ventanas-logros"></div>
         </div>

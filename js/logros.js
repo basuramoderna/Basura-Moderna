@@ -269,6 +269,10 @@
     estado = mezclar(estado, datos.memoria);
     if (typeof datos.memoria.nombre === "string" && datos.memoria.nombre.trim()) estado.nombre = datos.memoria.nombre.trim().slice(0, 32);  // la partida cargada trae su nombre
     if (PERFILES.includes(datos.memoria.perfil)) estado.perfil = datos.memoria.perfil;  // y su imagen (13.9)
+    // 16.3: y su sticker rayado (solo una imagen PNG, de tamaño razonable) y su último logro
+    const dibujo = datos.memoria.dibujo;
+    if (typeof dibujo === "string" && dibujo.startsWith("data:image/png;base64,") && dibujo.length < 400000) estado.dibujo = dibujo;
+    if (porId(datos.memoria.ultimo) && estado.logros[datos.memoria.ultimo]) estado.ultimo = datos.memoria.ultimo;
     agregarA("traspasos", fechaChile());
     guardar();
     revisarPlatino();
@@ -403,6 +407,7 @@
     const logro = porId(id);
     if (!logro) return;
     estado.logros[id] = fechaChile();
+    estado.ultimo = id;  // 16.3: para la ventanita «último logro» de la memory card
     guardar();
     document.dispatchEvent(new CustomEvent("bm:desbloqueado", { detail: { id, secreto: secreto(logro) } }));  // 13.7: js/ventanitas.js
     cola.push(logro);
@@ -488,7 +493,9 @@
       numero.append(" / " + total);
       numero.setAttribute("aria-label", hechos + " de " + total + " logros" + (secretos ? ", más " + secretos + (secretos === 1 ? " secreto" : " secretos") : ""));
       contador.querySelector(".contador-barra i").style.width = Math.round(hechos / total * 100) + "%";
+      contador.querySelector(".contador-barra").dataset.porcentaje = Math.floor(hechos / total * 100) + " %";  // 16.3: progreso general
     }
+    pintarUltimo();
     // 13.9: una «ventana» por color (verdes, azules, rojos y, si ya hay alguno, secretos), de 36 medallas
     // en 3 filas de 12, que se pasan con flechas. El platino queda siempre abajo, fuera de las ventanas.
     const item = logro => {
@@ -692,6 +699,24 @@
     }, 10);
   }
 
+  // 16.3: el último logro conseguido (los de antes de la 16.3 no guardaban cuál: el de fecha más nueva)
+  function ultimoLogro() {
+    if (porId(estado.ultimo) && estado.logros[estado.ultimo]) return porId(estado.ultimo);
+    return LOGROS.reduce((mejor, l) => (estado.logros[l.id] && (!mejor || estado.logros[l.id] >= estado.logros[mejor.id]) ? l : mejor), null);
+  }
+  function pintarUltimo() {
+    const cuerpo = document.querySelector(".ultimo-logro-cuerpo");
+    if (!cuerpo) return;
+    const logro = ultimoLogro();
+    if (!logro) { cuerpo.replaceChildren(nodo("p", "ultimo-logro-vacio", "Todavía no tienes logros. Date una vuelta por el sitio.")); return; }
+    const dibujo = nodo("div", "ultimo-logro-medalla logro nivel-" + logro.nivel + " hecho");
+    dibujo.innerHTML = medalla(logro, true);
+    const info = nodo("div", "ultimo-logro-info");
+    info.append(nodo("small", "", "Último logro desbloqueado"), nodo("strong", "", logro.nombre), nodo("em", "", logro.texto),
+      nodo("span", "", logro.como), nodo("small", "", estado.logros[logro.id].split("-").reverse().join("/")));
+    cuerpo.replaceChildren(dibujo, info);
+  }
+
   function montarPanel() {
     const panel = document.getElementById("panel-logros");
     if (!panel) return;
@@ -709,7 +734,8 @@
     const botonNombre = panel.querySelector(".nombre-partida");
     const pintarNombre = () => {
       if (!botonNombre) return;
-      botonNombre.firstElementChild.textContent = "[[" + (estado.nombre || "Inserta tu nombre aquí") + "]]";
+      botonNombre.firstElementChild.textContent = estado.nombre || "Inserta tu nombre aquí";
+      botonNombre.classList.toggle("sin-nombre", !estado.nombre);
       botonNombre.setAttribute("aria-label", estado.nombre ? "Partida de " + estado.nombre + ". Cambiar el nombre" : "Ponerle nombre a tu partida");
     };
     botonNombre?.addEventListener("click", () => {
@@ -722,6 +748,7 @@
       campo.autocomplete = "off";
       botonNombre.hidden = true;
       botonNombre.before(campo);
+      panel.querySelector(".etiqueta-nombre")?.classList.add("escribiendo");  // mientras se escribe no se raya encima
       campo.focus();
       let listo = false;
       const terminar = guardarNombre => {
@@ -735,6 +762,7 @@
         }
         campo.remove();
         botonNombre.hidden = false;
+        panel.querySelector(".etiqueta-nombre")?.classList.remove("escribiendo");
         pintarNombre();
         botonNombre.focus();
       };
@@ -745,6 +773,57 @@
       campo.addEventListener("blur", () => terminar(true));
     });
     pintarNombre();
+    // 16.3: el sticker «Hola, mi nombre es» se raya manteniendo el clic y arrastrando, encima de todo el sticker
+    // (el lienzo lo cubre entero y nada sale de sus bordes). Un clic sin arrastrar sigue abriendo el nombre.
+    // El dibujo se guarda en la memory card (y viaja en el .sav).
+    const etiqueta = panel.querySelector(".etiqueta-nombre"), lienzoDibujo = panel.querySelector(".etiqueta-dibujo");
+    const borrarDibujo = panel.querySelector(".etiqueta-borrar");
+    const pintarDibujo = () => {
+      if (!lienzoDibujo) return;
+      const ctx = lienzoDibujo.getContext("2d");
+      ctx.clearRect(0, 0, lienzoDibujo.width, lienzoDibujo.height);
+      if (borrarDibujo) borrarDibujo.hidden = !estado.dibujo;
+      if (!estado.dibujo) return;
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, lienzoDibujo.width, lienzoDibujo.height);
+      img.src = estado.dibujo;
+    };
+    if (etiqueta && lienzoDibujo) {
+      const ctx = lienzoDibujo.getContext("2d");
+      const punto = e => [e.offsetX / lienzoDibujo.clientWidth * lienzoDibujo.width, e.offsetY / lienzoDibujo.clientHeight * lienzoDibujo.height];
+      let previo = null, desde = null, rayo = false;
+      lienzoDibujo.addEventListener("pointerdown", e => {
+        if (e.button) return;
+        lienzoDibujo.setPointerCapture(e.pointerId);
+        previo = punto(e); desde = [e.clientX, e.clientY]; rayo = false;
+      });
+      lienzoDibujo.addEventListener("pointermove", e => {
+        if (!previo) return;
+        if (!rayo && Math.hypot(e.clientX - desde[0], e.clientY - desde[1]) < 4) return;
+        rayo = true;
+        const ahora = punto(e);
+        Object.assign(ctx, { strokeStyle: "#111", lineWidth: 7, lineCap: "round", lineJoin: "round" });
+        ctx.beginPath(); ctx.moveTo(...previo); ctx.lineTo(...ahora); ctx.stroke();
+        previo = ahora;
+      });
+      const soltar = e => {
+        if (!previo) return;
+        previo = null;
+        if (rayo) {
+          estado.dibujo = lienzoDibujo.toDataURL("image/png");
+          guardar();
+          if (borrarDibujo) borrarDibujo.hidden = false;
+        } else if (e.type === "pointerup") {
+          // clic sin arrastrar: va a lo que está debajo del lienzo (el nombre)
+          const debajo = document.elementsFromPoint(e.clientX, e.clientY).find(el => el !== lienzoDibujo && etiqueta.contains(el));
+          debajo?.closest(".nombre-partida")?.click();
+        }
+      };
+      lienzoDibujo.addEventListener("pointerup", soltar);
+      lienzoDibujo.addEventListener("pointercancel", soltar);
+      borrarDibujo?.addEventListener("click", () => { delete estado.dibujo; guardar(); pintarDibujo(); botonNombre?.focus(); });
+      pintarDibujo();
+    }
     // Imagen de perfil (13.9): un cuadro como el de las cuentas de Windows XP; al tocarlo se abre la grilla
     const botonPerfil = panel.querySelector(".perfil-partida");
     const pintarPerfil = () => {
@@ -794,7 +873,7 @@
       const archivo = campoSav.files?.[0];
       campoSav.value = "";
       if (!archivo) return;
-      try { await importarSav(archivo); pintarNombre(); pintarPerfil(); avisar("Memoria cargada. Se sumó a lo que ya tenías en este navegador."); }
+      try { await importarSav(archivo); pintarNombre(); pintarPerfil(); pintarDibujo(); avisar("Memoria cargada. Se sumó a lo que ya tenías en este navegador."); }
       catch { avisar("No se puede leer ese archivo. Elige un .sav descargado desde este sitio."); }
     });
     const borrar = panel.querySelector(".borrar-logros");
@@ -812,13 +891,13 @@
       estado = VACIO();
       if (teniaPlatino) estado.formateos = 1;  // para un logro futuro (NEW GAME+)
       try { ["recargas", "speedrun", "camino"].forEach(c => sessionStorage.removeItem("bm-" + c)); } catch {}
-      guardar(); pintarPanel(); pintarNombre(); pintarPerfil();
+      guardar(); pintarPanel(); pintarNombre(); pintarPerfil(); pintarDibujo();
       armado = false; borrar.textContent = "Formatear";
       avisar("Memory card formateada.");
       if (teniaPlatino) desbloquear("secreto3");
     });
     pintarPanel();
-    alCambiarEnOtraPestana.add(() => { pintarPanel(); pintarNombre(); pintarPerfil(); });
+    alCambiarEnOtraPestana.add(() => { pintarPanel(); pintarNombre(); pintarPerfil(); pintarDibujo(); });
   }
   montarPanel();
 
