@@ -16,12 +16,24 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      position: relative;
       min-height: calc(100svh - var(--alto-barra-sistema, 53px) - var(--alto-menu, 50px));
       padding-block: 28px 44px;
-      background:
-        linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--rojo) 55%, transparent) 100%),
-        url("../../assets/decoracion/fondos/cartelera-noctan.webp") center / cover,
-        #050505;
+      background: url("../../assets/decoracion/fondos/cartelera-noctan.webp") center / cover, #050505;
+    }
+    /* 16.1: un difuminado corto abajo, que aparece tras 5 s mirando la cartelera (js/inicio.js): invita a bajar */
+    .techo-inicio .cartelera::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 110px;
+      background: linear-gradient(transparent, color-mix(in srgb, var(--rojo) 50%, transparent));
+      opacity: 0;
+      transition: opacity 1.2s;
+      pointer-events: none;
+    }
+    .techo-inicio .cartelera.invita-bajar::after {
+      opacity: 1;
     }
     .barra-anclas.fija {
       position: sticky;
@@ -97,20 +109,29 @@
       grid-template-rows: 1fr 1fr;
       gap: clamp(16px, 3vh, 34px);
     }
+    /* 16.1: con el relieve brillante de la barra del menú, en los colores del estilo */
     .mazo-flecha {
-      border: 0;
-      background: var(--rojo);
-      color: #000;
+      border: 2px solid var(--rojo-sombra);
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .22), transparent 28% 72%, rgba(0, 0, 0, .18)),
+        linear-gradient(var(--rojo-brillo), var(--rojo-claro) 8%, var(--rojo-medio) 45%, var(--rojo-profundo) 92%, var(--rojo-oscuro));
+      color: #fff;
       font: 900 clamp(2rem, 3vw, 3rem)/1 var(--display);
-      box-shadow: 5px 5px 0 #000;
+      text-shadow: 2px 2px 0 var(--rojo-sombra);
+      box-shadow: inset 0 1px 0 var(--rojo-luz), inset 0 -3px 0 rgba(0, 0, 0, .3), 5px 5px 0 #000;
       cursor: var(--cursor-mano);
     }
     .mazo-flecha:is(:hover, :focus-visible) {
-      background: var(--acido);
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, .3), transparent 28% 72%, rgba(0, 0, 0, .12)),
+        linear-gradient(var(--rojo-luz), var(--rojo-brillo) 10%, var(--rojo-claro) 50%, var(--rojo-medio));
+      outline: 2px solid var(--amarillo);
+      outline-offset: 2px;
     }
     .mazo-flecha:active {
-      transform: translate(2px, 2px);
-      box-shadow: 3px 3px 0 #000;
+      transform: translate(3px, 3px);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, .45), 2px 2px 0 #000;
     }
     .mazo-cartas:has(> [data-pos="1"]) {
       cursor: var(--cursor-mano);
@@ -129,10 +150,11 @@
 
   /* ---- 16.0: ¿Qué es? El manifiesto en ventanas ----
      Un escritorio casi del ancho de la pantalla: el botón al medio y las ventanas en su lugar (js/inicio.js). */
+  /* 16.1: en Comic Sans, como las páginas personales de los 2000 */
   .bienvenida {
     margin: 0 0 22px;
     color: #e8e5de;
-    font: 400 clamp(1rem, 1.5vw, 1.35rem)/1.3 var(--letra-texto);
+    font: 400 clamp(1.05rem, 1.6vw, 1.4rem)/1.3 "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", cursive;
     text-align: center;
     text-shadow: 0 0 6px #000;
   }
@@ -144,63 +166,97 @@
     position: relative;
     isolation: isolate;  /* las ventanas quedan bajo las barras pegadas arriba */
     width: var(--ancho-escritorio);
-    min-height: 660px;
+    min-height: 720px;
     margin-inline: calc(50% - var(--ancho-escritorio) / 2);
   }
+  /* 16.1: el botón es un instalador del sitio: barra de ventana (la del estilo), el texto y una barra de carga
+     en bloques que se llena con cada ventana; marco amarillo y sombra roja, como los titulares */
   .boton-descubrir {
     position: absolute;
     z-index: 1;
     top: 170px;
     left: 50%;
     display: grid;
-    place-content: center;
-    gap: .5em;
-    width: min(660px, 90%);
-    min-height: 165px;
-    padding: 18px 24px;
-    border: 3px solid;
-    border-color: #fff #404040 #404040 #fff;
-    background: #c0c0c0;
-    color: #000;
-    font: 700 clamp(1.3rem, 2vw, 2rem)/1.2 Arial, Helvetica, sans-serif;
-    text-transform: uppercase;
-    box-shadow: 4px 4px 0 #000;
+    grid-template-rows: auto 1fr auto;
+    width: min(620px, 90%);
+    min-height: 160px;
+    padding: 0 0 16px;
+    border: 2px solid var(--amarillo);
+    background: radial-gradient(rgba(242, 240, 232, .08) .7px, transparent 1px) 0 0 / 4px 4px, var(--tinta-fotocopia);
+    color: var(--hueso);
+    box-shadow: 7px 7px 0 var(--rojo);
     transform: translateX(-50%);
     cursor: var(--cursor-mano);
   }
-  .boton-descubrir:is(:hover, :focus-visible) {
-    background: #d4d4d4;
+  .boton-descubrir-barra {
+    padding: 4px 10px;
+    background: var(--barra-ventana-xp);
+    color: #fff;
+    font: 700 13px/1.3 Tahoma, Verdana, sans-serif;
+    text-align: left;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
   }
-  .boton-descubrir:focus-visible {
-    outline: 3px dotted #000;
-    outline-offset: -10px;
+  .boton-descubrir-texto {
+    display: grid;
+    place-content: center;
+    gap: .35em;
+    padding: 14px 20px 10px;
+    font: 900 clamp(1.25rem, 1.9vw, 1.9rem)/1.15 var(--display);
+    letter-spacing: .02em;
+    text-transform: uppercase;
   }
-  .boton-descubrir:active,
-  .boton-descubrir[data-estado] {
-    border-color: #404040 #fff #fff #404040;
-    background: #6e6e6e;
-  }
-  .boton-descubrir[data-estado="cargando"] {
-    cursor: var(--cursor-espera, progress);
+  .boton-descubrir:not([data-estado="cargando"]) .boton-descubrir-texto::before {
+    content: "▶ ";
+    color: var(--rojo);
   }
   .boton-descubrir-fin {
-    display: block;
+    color: var(--acido);
   }
+  .boton-descubrir-progreso {
+    height: 20px;
+    margin: 0 24px;
+    border: 2px solid var(--hueso);
+    background: repeating-linear-gradient(90deg, var(--acido) 0 12px, transparent 12px 16px) 2px 2px / calc(var(--progreso, 0) * (100% - 4px)) calc(100% - 4px) no-repeat, #000;
+  }
+  .boton-descubrir:not([data-estado]) .boton-descubrir-progreso {
+    visibility: hidden;
+  }
+  .boton-descubrir:is(:hover, :focus-visible):not([data-estado="cargando"]) {
+    border-color: var(--hueso);
+    box-shadow: 7px 7px 0 var(--acido);
+  }
+  .boton-descubrir:is(:hover, :focus-visible):not([data-estado="cargando"]) .boton-descubrir-texto {
+    color: var(--amarillo);
+  }
+  .boton-descubrir:focus-visible {
+    outline: 3px dotted var(--hueso);
+    outline-offset: 4px;
+  }
+  .boton-descubrir:active {
+    transform: translate(calc(-50% + 3px), 3px);
+    box-shadow: 4px 4px 0 var(--rojo);
+  }
+  .boton-descubrir[data-estado="cargando"] {
+    cursor: progress;
+  }
+  /* 16.1: las cajas en Tahoma (negrita donde el texto lo pide) */
   .ventana-manifiesto {
-    width: 355px;
+    width: 340px;
   }
   .ventana-manifiesto .ventanita-cuerpo {
-    grid-template-columns: 52px minmax(0, 1fr);
-    gap: 16px;
-    padding: 18px 18px 20px;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px 16px 18px;
   }
   .ventana-manifiesto .ventanita-icono {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
   }
   .ventana-manifiesto .ventanita-texto {
-    font-size: 1.15rem;
-    line-height: 1.3;
+    font: 400 15px/1.4 Tahoma, Verdana, "Segoe UI", sans-serif;
+  }
+  .ventana-manifiesto .ventanita-texto strong {
+    font-weight: 700;
   }
   .ventana-foto {
     width: 230px;
@@ -233,7 +289,8 @@
     min-height: 0;
     margin-inline: 0;
   }
-  .en-fila .boton-descubrir {
+  .en-fila .boton-descubrir,
+  .en-fila .boton-descubrir:active {
     position: static;
     max-width: 660px;
     margin-inline: calc(50% - min(330px, 50%));  /* centrado y solo en su fila */
@@ -253,7 +310,8 @@
       min-height: 0;
       margin-inline: 0;
     }
-    .boton-descubrir {
+    .boton-descubrir,
+    .boton-descubrir:active {
       position: static;
       width: 100%;
       min-height: 120px;

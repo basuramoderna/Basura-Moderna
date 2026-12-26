@@ -39,6 +39,14 @@ const CELULAR = matchMedia("(max-width: 760px)");
   const ubicar = () => (CELULAR.matches ? (principal.querySelector("noscript") || principal.firstChild).after(cartelera) : techo.append(cartelera));
   ubicar();
   CELULAR.addEventListener("change", ubicar);
+  // 16.1: tras 5 s mirando la cartelera aparece un difuminado abajo, para mostrar que la página sigue
+  if (!("IntersectionObserver" in window)) return;
+  let espera;
+  const vigia = new IntersectionObserver(([e]) => {
+    clearTimeout(espera);
+    if (e.intersectionRatio >= .6) espera = setTimeout(() => { cartelera.classList.add("invita-bajar"); vigia.disconnect(); }, 5000);
+  }, { threshold: [0, .6] });
+  vigia.observe(cartelera);
 })();
 
 // 16.0: la cartelera es un mazo. Adelante, la tocata en grande; detrás asoman las otras cuatro, cada una teñida
@@ -189,13 +197,11 @@ window.datosListos.then(datos => {
 // 16.0: «¿Qué es?»: el botón va abriendo el manifiesto en ventanas, una cada 1,3 s, con las fotos entremedio
 // (data/inicio.json, pestaña «Inicio» de la planilla). Se mueven, se minimizan y se cierran; al terminar, el
 // botón reinicia. Sin movimiento, o en pantallas angostas, salen igual de a una, pero en fila y sin taparse.
-// Cada texto lleva un nombre de archivo y un ícono según su lugar (si hay más textos, se repiten).
-const VENTANAS_MANIFIESTO = [["quienes_somos.txt", "msn"], ["abandono_regional.log", "alerta"], ["autogestion.exe", "configuracion"],
-  ["resistencia.doc", "documentos"], ["manos_a_la_obra.bat", "biopeligro"], ["region_v.sys", "info"], ["tocatas_y_mas.exe", "cd"]];
+// Cada ventana trae su nombre de archivo y su ícono de la planilla (16.1).
 // Dónde sale cada ventana: [% del ancho del escritorio, px desde arriba]; los textos como en el boceto, y las
 // fotos en los huecos, sin tapar el botón.
-const LUGARES_TEXTOS = [[9, 26], [11, 211], [42, 6], [64, 0], [74, 101], [80, 286], [36, 371]];
-const LUGARES_FOTOS = [[30.5, 0], [86, 0], [13, 455], [60, 455]];
+const LUGARES_TEXTOS = [[6, 47], [10, 316], [38.5, 24], [33, 432], [60.5, 17], [76, 270], [78, 533]];
+const LUGARES_FOTOS = [[27, 0], [83, 20], [2, 520], [55, 520]];
 const PASO_MANIFIESTO = 1300;
 async function montarManifiesto() {
   const escritorio = document.getElementById("escritorio-manifiesto");
@@ -225,10 +231,9 @@ async function montarManifiesto() {
       pie.append(antes || "", donde ? ", en " : "", donde && foto.enlace ? enlace(donde, foto.enlace, "") : donde || "");
       contenido = [visorDeImagen(foto.src, foto.alt || "", "Ampliar foto", pie, foto.mini)];
     } else {
-      const [archivo, icono] = VENTANAS_MANIFIESTO[pieza.i % VENTANAS_MANIFIESTO.length];
-      titulo = archivo;
+      titulo = pieza.papel.ventana || "manifiesto_" + (pieza.i + 1) + ".txt";
       const cuerpo = nodo("div", "ventanita-cuerpo");
-      const ico = nodo("span", "ventanita-icono ventanita-icono-" + icono);
+      const ico = nodo("span", "ventanita-icono ventanita-icono-" + (pieza.papel.icono || "info"));
       ico.setAttribute("aria-hidden", "true");
       const p = nodo("p", "ventanita-texto");
       // **así** queda subrayado en rojo
@@ -239,13 +244,19 @@ async function montarManifiesto() {
     const ancho = escritorio.clientWidth;
     const [px, py] = pieza.foto ? LUGARES_FOTOS[pieza.k % LUGARES_FOTOS.length] : LUGARES_TEXTOS[pieza.i % LUGARES_TEXTOS.length];
     const ventana = ventanaMovil({ titulo, clase: pieza.foto ? "ventana-manifiesto ventana-foto" : "ventana-manifiesto", contenido, padre: escritorio,
-      x: Math.round(Math.min(px / 100 * ancho, ancho - (pieza.foto ? 230 : 360))), y: py, arrastrar: !enFila });
+      x: Math.round(Math.min(px / 100 * ancho, ancho - (pieza.foto ? 230 : 345))), y: py, arrastrar: !enFila });
     if (enFila) ventana.style.removeProperty("z-index");
     window.sonidoEfecto?.("error", { volumen: .25 });
   };
 
+  // 16.1: el botón es un instalador: barra de título, el texto y una barra de carga que se llena con cada ventana
+  const texto = boton.querySelector(".boton-descubrir-texto") || boton;
   let corriendo = false;
-  const poner = (texto, estado) => { boton.textContent = texto; boton.dataset.estado = estado; };
+  const poner = (contenido, estado, progreso) => {
+    texto.replaceChildren(...[].concat(contenido));
+    boton.dataset.estado = estado;
+    boton.style.setProperty("--progreso", progreso);
+  };
   boton.addEventListener("click", () => {
     if (corriendo) return;
     escritorio.querySelectorAll(".ventana-manifiesto").forEach(v => v.remove());
@@ -253,15 +264,14 @@ async function montarManifiesto() {
     escritorio.classList.toggle("en-fila", enFila);
     corriendo = true;
     boton.setAttribute("aria-disabled", "true");
-    poner("Cargando…", "cargando");
+    poner("Cargando… 0/" + piezas.length, "cargando", 0);
     aviso.textContent = "Abriendo el manifiesto en " + piezas.length + " ventanas.";
     piezas.forEach((pieza, n) => setTimeout(() => {
       abrirPieza(pieza, enFila);
-      if (n < piezas.length - 1) return;
+      if (n < piezas.length - 1) { poner("Cargando… " + (n + 1) + "/" + piezas.length, "cargando", (n + 1) / piezas.length); return; }
       corriendo = false;
       boton.removeAttribute("aria-disabled");
-      boton.replaceChildren(nodo("span", "boton-descubrir-fin", "Carga completa"), "Presiona aquí para reiniciar");
-      boton.dataset.estado = "listo";
+      poner([nodo("span", "boton-descubrir-fin", "Carga completa"), "Presiona aquí para reiniciar"], "listo", 1);
       aviso.textContent = "Carga completa.";
     }, (n + 1) * PASO_MANIFIESTO));
   });

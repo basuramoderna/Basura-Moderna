@@ -228,7 +228,7 @@
     color: #fff;
     font: 700 11px/22px var(--letra-pixel);
     letter-spacing: .04em;
-    text-shadow: 1px 1px 0 #00248a;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
   }
   .aviso-logro.aviso-secreto::before {
     content: "⚠ archivo_oculto.exe";
@@ -285,7 +285,7 @@
     position: absolute;
     z-index: 70;
     width: min(290px, calc(100vw - 24px));
-    border: 1px solid #0831d9;
+    border: 1px solid var(--rojo-profundo);
     border-radius: 8px 8px 3px 3px;
     background: #ece9d8;
     color: #111;
@@ -303,7 +303,7 @@
     background: var(--barra-ventana-xp);
     color: #fff;
     font-weight: 700;
-    text-shadow: 1px 1px 0 #0a1e6a;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
   }
   .ventanita-huevo .ventanita-barra {
     background: linear-gradient(180deg, var(--rojo-claro, #ff8c7a), var(--rojo) 45%, var(--rojo-oscuro, #8a1712));
@@ -336,7 +336,7 @@
     padding: 0 0 6px;
     border: 1px solid #fff;
     border-radius: 3px;
-    background: linear-gradient(180deg, #7fa6f7, #2d5fd6 55%, #1d47b0);
+    background: radial-gradient(circle at 30% 25%, var(--rojo-luz), var(--rojo-claro) 45%, var(--rojo-profundo));
     color: #fff;
     font: 700 13px/1 Tahoma, sans-serif;
     cursor: var(--cursor-mano);
@@ -662,7 +662,7 @@
     background: var(--barra-ventana-xp);
     color: #fff;
     font: 700 14px/1.2 var(--letra-pixel);
-    text-shadow: 1px 1px 0 #00248a;
+    text-shadow: 1px 1px 0 var(--rojo-sombra);
   }
   .basuraware-lienzo {
     display: block;

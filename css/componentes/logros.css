@@ -153,7 +153,7 @@
     isolation: isolate;  /* las ventanas quedan bajo las barras pegadas arriba */
     display: grid;
     grid-template-columns: minmax(280px, 440px) minmax(0, 1fr) clamp(180px, 18vw, 294px);
-    grid-template-areas: "sd datos foto" "sd perfiles perfiles";
+    grid-template-areas: "sd datos foto";
     align-items: start;
     gap: 26px clamp(18px, 3vw, 40px);
     padding: 0;
@@ -166,8 +166,34 @@
   .slide-rojo { --color-slide: var(--nivel-3, #ff2b2b); }
   .slide-morado { --color-slide: var(--nivel-5, #a944ff); }
   /* La tarjeta: carcasa gris con la esquina cortada, etiqueta clara y franja roja abajo */
-  .tarjeta-sd {
+  /* 16.1: más del sitio: sombra roja corrida, cinta adhesiva arriba, sticker de la rata y etiqueta fotocopiada */
+  .tarjeta-sd-marco {
     grid-area: sd;
+    position: relative;
+    filter: drop-shadow(7px 7px 0 var(--rojo));
+  }
+  .tarjeta-sd-marco::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: -12px;
+    left: 8%;
+    width: 110px;
+    height: 28px;
+    background: url("../../assets/decoracion/cinta-amarilla.webp") center / 100% 100% no-repeat;
+    transform: rotate(-6deg);
+    pointer-events: none;
+  }
+  .sd-sticker {
+    position: absolute;
+    z-index: 2;
+    right: -22px;
+    bottom: 6%;
+    width: clamp(70px, 7vw, 104px);
+    rotate: 14deg;
+    pointer-events: none;
+  }
+  .tarjeta-sd {
     position: relative;
     padding: 11% 6.5% 12%;
     border-radius: 14px 0 12px 12px;
@@ -205,7 +231,7 @@
     overflow: hidden;
     padding-top: 9%;
     border-radius: 18px 18px 6px 6px;
-    background: linear-gradient(#ececec, #cdcdcd);
+    background: linear-gradient(rgba(241, 240, 233, .9), rgba(241, 240, 233, .9)), url("../../assets/decoracion/fotocopia.webp") center / 300px, var(--hueso);
   }
   .sd-etiqueta > * {
     flex: none;
@@ -213,11 +239,11 @@
   .sd-titulo {
     margin: 0;
     padding: 0 4% 0 6%;
-    color: #f2efc4;
+    color: var(--tinta-fotocopia);
     font: 400 11.5cqi/1.1 var(--letra-pixel);
     letter-spacing: -.05em;
     white-space: nowrap;
-    text-shadow: 3px 0 #9d9d9d, -2px 0 #fff, 4px 4px 0 #8a8a8a, 0 0 1px #555;
+    text-shadow: 3px 0 var(--rojo), -2px 0 var(--cian, #2ff3ff), 4px 4px 0 rgba(0, 0, 0, .25);
     transform: skewX(-6deg) scaleY(1.9);
     transform-origin: 50% 0;
     margin-bottom: 1em;  /* el estirón no ocupa lugar: se lo reserva aquí */
@@ -282,7 +308,7 @@
     min-height: 19%;
     margin-top: 10px;
     padding: 6px 6%;
-    background: var(--rojo);
+    background: linear-gradient(color-mix(in srgb, var(--rojo) 88%, transparent), color-mix(in srgb, var(--rojo) 88%, transparent)), url("../../assets/decoracion/fotocopia-oscura.webp") center / 260px, var(--rojo);
   }
   .sd-banda img {
     flex: 1 1 auto;
@@ -333,22 +359,43 @@
   .memoria .tarjeta-estado {
     margin: 0;
   }
-  .memoria .perfil-partida {
+  .memoria-foto {
     grid-area: foto;
+    display: grid;
+    gap: 8px;
+  }
+  .perfil-ayuda {
+    margin: 0;
+    color: var(--acido);
+    font: var(--cuerpo-sistema)/1.2 var(--letra-sistema);
+    text-align: center;
+  }
+  .memoria .perfil-partida {
     width: 100%;
     height: auto;
     aspect-ratio: 1;
     border-width: 7px;
-    box-shadow: 0 0 0 2px #0b3a8f, 6px 6px 0 #000;
+    box-shadow: 0 0 0 2px var(--rojo-sombra), 6px 6px 0 #000;
   }
+  /* 16.1: el selector de fotos se abre encima del hueco bajo los datos (no empuja la página ni el pie) */
   .lugar-perfiles {
-    grid-area: perfiles;
+    position: absolute;
+    z-index: 15;
+    right: 0;
+    bottom: 0;
+    left: calc(440px + clamp(18px, 3vw, 40px));  /* justo después de la tarjeta (su columna mide 440 px) */
   }
   .lugar-perfiles:empty {
     display: none;
   }
   .lugar-perfiles .perfil-grilla {
     margin: 0;
+    gap: 6px;
+    box-shadow: 6px 6px 0 #000;
+  }
+  .lugar-perfiles .perfil-opcion {
+    width: 52px;
+    height: 52px;
   }
   /* Las ventanas de cada color: encima de la memory card, en cascada, y se mueven por toda la pantalla */
   .ventanas-logros {
@@ -368,7 +415,7 @@
     color: #e8e5de;
     box-shadow: 0 0 0 2px var(--color-slide), 5px 5px 0 #000;
   }
-  .ventana-nivel .ventanita-barra {
+  .panel-logros .ventana-nivel .ventanita-barra {
     border-radius: 5px 5px 0 0;
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-slide) 70%, #fff), var(--color-slide) 50%, color-mix(in srgb, var(--color-slide) 60%, #000));
     font: 700 13px/1.2 var(--letra-pixel);
@@ -391,14 +438,33 @@
   .ventana-nivel .logros-grilla {
     min-height: 60px;
   }
+  /* Computador chico: tarjeta y foto más angostas, y el contador baja si no cabe */
+  @media (max-width: 1400px) {
+    .panel-logros.memoria {
+      grid-template-columns: minmax(260px, 360px) minmax(0, 1fr) clamp(160px, 15vw, 220px);
+    }
+    .lugar-perfiles {
+      left: calc(360px + clamp(18px, 3vw, 40px));
+    }
+    .memoria .logros-cabeza {
+      flex-wrap: wrap;
+    }
+    .memoria .nombre-partida .corchetes {
+      font-size: clamp(1.2rem, 1.8vw, 1.8rem);
+    }
+  }
   @media (max-width: 1000px) {
     .panel-logros.memoria {
       grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
       grid-template-areas: "sd datos" "sd foto" "perfiles perfiles";
     }
-    .memoria .perfil-partida {
+    .memoria-foto {
       justify-self: end;
-      width: 160px;
+      width: 180px;
+    }
+    .lugar-perfiles {
+      position: static;
+      grid-area: perfiles;
     }
     .memoria .logros-cabeza {
       flex-wrap: wrap;
@@ -409,7 +475,7 @@
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas: "sd" "datos" "foto" "perfiles";
     }
-    .tarjeta-sd {
+    .tarjeta-sd-marco {
       justify-self: center;
       width: min(100%, 360px);
     }
@@ -423,9 +489,12 @@
       flex-wrap: wrap;
       justify-content: center;
     }
-    .memoria .perfil-partida {
+    .memoria-foto {
       justify-self: center;
-      width: 120px;
+      width: 160px;
+    }
+    .sd-sticker {
+      right: -8px;
     }
   }
   /* Imagen de perfil de la partida, como las cuentas de Windows XP */
@@ -435,8 +504,8 @@
     padding: 0;
     border: 3px solid #fff;
     border-radius: 0;  /* 14.1: marco cuadrado, sin esquinas suavizadas */
-    background: #2a6ad9;
-    box-shadow: 0 0 0 2px #0b3a8f, 3px 3px 0 #000;
+    background: var(--rojo-medio);
+    box-shadow: 0 0 0 2px var(--rojo-sombra), 3px 3px 0 #000;
     overflow: hidden;
     cursor: var(--cursor-mano);
   }
@@ -459,9 +528,9 @@
     gap: 8px;
     margin: 0 0 14px;
     padding: 12px;
-    border: 2px solid #0b3a8f;
+    border: 2px solid var(--rojo-sombra);
     border-radius: 8px;
-    background: linear-gradient(#5b8ff0, #2a5bc4);
+    background: linear-gradient(var(--rojo-claro), var(--rojo-profundo));
   }
   .perfil-grilla-titulo {
     flex-basis: 100%;

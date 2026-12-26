@@ -1,25 +1,40 @@
 {
-  "_ayuda": "Textos del manifiesto del inicio, en orden de lectura. Se editan en la pestaña «Inicio» de la planilla. Papel: hueso, rojo, acido, cuaderno, negro o diario. Lo que va entre **dobles asteriscos** queda subrayado en rojo.",
+  "_ayuda": "Ventanas del manifiesto del inicio, en orden. Se editan en la pestaña «Inicio» de la planilla (importar_inicio.py): ventana = nombre de archivo de la barra, icono = dibujo de al lado, texto (lo que va entre **dobles asteriscos** sale en negrita). Las fotos salen entremedio.",
   "manifiesto": [
     {
-      "papel": "hueso",
-      "texto": "Un **colectivo artístico** nacido en La Calera: músicos, gestores culturales, ilustradores, fotógrafos y periodistas, **todos de la región de Valparaíso**."
+      "ventana": "quienes_somos.txt",
+      "icono": "msn",
+      "texto": "Un **colectivo artístico** nacido en La Calera: músicos, gestores culturales, ilustradores, fotógrafos y periodistas"
     },
     {
-      "papel": "acido",
+      "ventana": "region_v.sys",
+      "icono": "avatar",
+      "texto": "**todos de la región de Valparaíso**"
+    },
+    {
+      "ventana": "abandono_regional.log",
+      "icono": "alerta",
       "texto": "Testigos del abandono institucional, el olvido territorial y la falta de oportunidades en el arte regional."
     },
     {
-      "papel": "cuaderno",
-      "texto": "Queremos generar movimiento y oportunidades desde la **autogestión** y el apoyo mutuo, para músicos, visuales, poetas y performers: que ninguna disciplina se quede atrás."
+      "ventana": "autogestion.exe",
+      "icono": "configuracion",
+      "texto": "Queremos generar movimiento y oportunidades desde la autogestión y el apoyo mutuo, para todo tipo de artistas"
     },
     {
-      "papel": "diario",
-      "texto": "Exponer arte es un acto de resistencia frente al capitalismo neoliberal, e insistir en la gestión cultural es insistir en que nuestra identidad como pueblo tenga cabida."
+      "ventana": "identidad_cultural.bmp",
+      "icono": "pintura",
+      "texto": "Porque insistir en la gestión cultural y en la exposición del arte es insistir en que nuestra identidad cultural tenga cabida en todo Chile."
     },
     {
-      "papel": "rojo",
-      "texto": "Pero la consigna no nos basta: **Basura Moderna es nuestra forma de hacer algo al respecto**. Hacemos tocatas donde la música en vivo llena el espacio, con ferias gráficas donde se despliega el arte visual."
+      "ventana": "manos_a_la_obra.bat",
+      "icono": "error",
+      "texto": "Pero la consigna no nos basta, **Basura Moderna es nuestra forma de hacer algo al respecto.**"
+    },
+    {
+      "ventana": "tocatas_y_mas.exe",
+      "icono": "itunes",
+      "texto": "**TOCATAS, FERIAS GRÁFICAS, DIFUSIÓN Y MÁS!!!!!!**"
     }
   ],
   "fotos": [
