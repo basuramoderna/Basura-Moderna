@@ -907,16 +907,29 @@ def empacar(sprites, ancho=1024, margen=2):
     return atlas, lugares
 
 
+def dibujos_a_mano():
+    """15.3: los cuadros dibujados a mano (assets/noisaac/dibujos/<sprite>.png, los deja herramientas/plantillas_noisaac.py)
+    reemplazan a los dibujados por código, si miden lo mismo."""
+    for archivo in sorted((RAIZ / "assets/noisaac/dibujos").glob("*.png")):
+        nombre, img = archivo.stem, Image.open(archivo).convert("RGBA")
+        if nombre in SPRITES and img.size == SPRITES[nombre].size:
+            SPRITES[nombre] = img
+        else:
+            print("ojo: no calza", archivo.name)
+
+
 def generar():
     import sprites_noisaac_objetos
     import sprites_noisaac_seres
     armar_noise()
+    dibujos_a_mano()  # antes del doble de Noise, que se arma con su dibujo
     armar_pisos()
     armar_cosas()
     armar_letra()
     armar_doble()
     SPRITES.update(sprites_noisaac_objetos.armar(corazon))
     SPRITES.update(sprites_noisaac_seres.armar())
+    dibujos_a_mano()
     atlas, lugares = empacar(SPRITES)
     (RAIZ / "assets/noisaac").mkdir(exist_ok=True)
     atlas.save(RAIZ / "assets/noisaac/atlas.webp", "WEBP", lossless=True, quality=100, method=6)

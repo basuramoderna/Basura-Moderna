@@ -65,18 +65,10 @@
     caja.replaceChildren(tabla);
   }
 
-  // La sala de una tocata: ventanita oscura de chat, de solo lectura, que se arrastra (js/comun.js)
+  // La sala de una tocata: ventanita de chat de solo lectura, que se arrastra (ventanaFlotante, js/comun.js)
   function abrirSala(t, gente) {
-    document.querySelector(".sala")?.remove();
     contarHecho("chats", t.id, total);
-    const sala = nodo("section", "sala");
-    sala.setAttribute("role", "dialog");
-    sala.setAttribute("aria-label", "Sala de chat de " + t.titulo);
-    const barra = nodo("div", "sala-barra");
-    const cerrar = Object.assign(nodo("button", "ventanita-cerrar", "✕"), { type: "button" });
-    cerrar.setAttribute("aria-label", "Salir de la sala");
     const canal = "#" + normalizar(t.titulo).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    barra.append(nodo("span", "", canal + " · " + gente + " personas"), cerrar);
     const mensajes = nodo("ol", "sala-mensajes");
     const hora = t.hora || "20:00";
     const casa = (t.organiza || []).map(o => o?.nombre).filter(Boolean)[0] || "Basura Moderna";
@@ -100,14 +92,7 @@
     linea("", dias(t.fecha) >= 0 ? "» la sala se llena el " + fechaCL(t.fecha, { day: "numeric", month: "long" }) + ". Nos vemos." : "» sala archivada · solo lectura", "sala-sistema");
     const pie = nodo("div", "sala-pie");
     pie.append(enlace("Ver la ficha ▶▶▶", fichaURL(t.id), "boton-sistema"));
-    sala.append(barra, mensajes, pie);
-    document.body.append(sala);
-    arrastrable(sala, barra);
-    const quitar = () => { sala.remove(); removeEventListener("keydown", tecla, true); };
-    const tecla = e => { if (e.key === "Escape") { e.preventDefault(); quitar(); } };
-    cerrar.addEventListener("click", quitar);
-    addEventListener("keydown", tecla, true);
-    barra.focus();
+    ventanaFlotante("Sala de chat de " + t.titulo, canal + " · " + gente + " personas", mensajes, pie);
     window.sonidoEfecto?.("conexion", { volumen: .3, largo: .5 });
   }
 })();

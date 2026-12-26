@@ -12,54 +12,31 @@
   }
 
   /* ---- Banner: logo «Basura Tickets» (15.1) y tres boletos gigantes ---- */
-  .cab-seccion .titulo-marca .logo-alto {
-    max-height: 9rem;  /* deja la bajada arriba del BM-SCAN */
-  }
-  .bajada-ticketera {
-    position: relative;  /* 15.1: por encima de los chorros del logo, que si no tapaban el texto */
-    z-index: 1;
-    width: fit-content;
-    padding: .25em .5em;
-    background: rgba(10, 10, 10, .88);
-    max-width: 34rem;
-    margin: .8rem 0 0;
-    color: var(--hueso);
-    font: var(--cuerpo-texto)/1.4 var(--letra-texto);
-  }
-  .sello-construccion {
-    display: inline-block;
-    margin-left: .4em;
-    padding: 2px 8px;
-    border: 2px solid var(--acido);
-    color: var(--acido);
-    font: var(--cuerpo-chico)/1.2 var(--letra-pixel);
-    transform: rotate(-3deg);
-  }
-  .arte-ticketera {
-    position: relative;
-    min-height: 13rem;
+  /* 15.3: los boletos van en una plancha como los collages, para llenar el mismo cuadrado; miden en % de ella */
+  .arte-ticketera .plancha {
+    container-type: inline-size;
   }
   .boleto-gigante {
     position: absolute;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    width: 15rem;
-    padding: 14px 18px;
+    width: 40%;
+    padding: 2.3cqw 3cqw;
     background: var(--hueso);
     color: #050505;
-    font: 900 1.6rem/1 var(--display);
+    font: 900 4.3cqw/1 var(--display);
     letter-spacing: .08em;
     box-shadow: 5px 5px 0 #050505;
-    -webkit-mask: radial-gradient(circle 11px at 0 50%, #0000 96%, #000) , radial-gradient(circle 11px at 100% 50%, #0000 96%, #000);
+    -webkit-mask: radial-gradient(circle 1.8cqw at 0 50%, #0000 96%, #000) , radial-gradient(circle 1.8cqw at 100% 50%, #0000 96%, #000);
     -webkit-mask-composite: source-in;
-    mask: radial-gradient(circle 11px at 0 50%, #0000 96%, #000), radial-gradient(circle 11px at 100% 50%, #0000 96%, #000);
+    mask: radial-gradient(circle 1.8cqw at 0 50%, #0000 96%, #000), radial-gradient(circle 1.8cqw at 100% 50%, #0000 96%, #000);
     mask-composite: intersect;
   }
   .boleto-gigante i {
-    padding-left: 14px;
+    padding-left: 2.3cqw;
     border-left: 3px dashed currentColor;
-    font: 1.4rem/1 var(--letra-pixel);
+    font: 3.7cqw/1 var(--letra-pixel);
     font-style: normal;
   }
   .boleto-a { top: 8%; left: 6%; transform: rotate(-9deg); }
@@ -102,7 +79,7 @@
   }
   .afiche-venta {
     position: relative;
-    width: clamp(200px, 26vw, 320px);
+    width: clamp(200px, calc((100% - 3 * clamp(18px, 3vw, 40px)) / 4), 300px);  /* 15.3: caben los 4 en una fila */
     padding: 0;
     border: 3px solid #050505;
     background: #050505;
@@ -130,6 +107,32 @@
     transform: rotate(0);
     outline: 4px solid var(--acido);
     outline-offset: 4px;
+  }
+  /* 15.3: tocatas que ya pasaron, para completar los 4: en blanco y negro y con cinta «REALIZADA» */
+  .afiche-venta.realizada {
+    box-shadow: 8px 8px 0 #3a3833;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .afiche-venta.realizada:is(:hover, :focus-visible) {
+    box-shadow: 12px 12px 0 #3a3833;
+  }
+  .afiche-venta-cinta {
+    position: absolute;
+    left: -12%;
+    right: -12%;
+    top: 36%;
+    padding: 6px 0;
+    border-block: 3px solid #050505;
+    background: repeating-linear-gradient(-45deg, #f2efe6 0 14px, #d9d4c6 14px 28px);
+    color: #050505;
+    font: 900 clamp(1rem, 1.7vw, 1.4rem)/1 var(--display);
+    letter-spacing: .12em;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    transform: rotate(-14deg);
+    box-shadow: 0 4px 0 #050505;
+    pointer-events: none;
   }
   .afiche-venta-fecha {
     position: absolute;

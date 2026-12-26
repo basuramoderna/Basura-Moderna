@@ -157,3 +157,46 @@ async function montarManifiesto() {
 }
 montarManifiesto();
 
+
+// 15.3: Colegas: sellos, colectivos y productoras amigas en un carrusel infinito (data/colegas.json, pestaña
+// «Colegas» de la planilla). Al tocar uno se abre su mini-ficha, del tamaño de una sala de chat: el logo en
+// grande, el nombre, la región y sus redes.
+async function montarColegas() {
+  const caja = document.getElementById("carrusel-colegas");
+  if (!caja) return;
+  const { colegas = [] } = await fetch("data/colegas.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  if (!colegas.length) { caja.closest("section").hidden = true; return; }
+  const botones = colegas.map((c, i) => {
+    const b = Object.assign(nodo("button", "colega"), { type: "button" });
+    b.dataset.colega = i;
+    b.setAttribute("aria-label", c.nombre + ", " + c.region + ". Ver su ficha");
+    const logo = imagen(c.logo, "");
+    Object.assign(logo, { width: 160, height: 160, loading: "lazy" });
+    b.append(logo);
+    return b;
+  });
+  const carrusel = carruselInfinito(botones, "carrusel-colegas");
+  // las copias del carrusel no traen los oyentes: se escucha en el carrusel entero
+  carrusel.addEventListener("click", e => { const b = e.target.closest(".colega"); if (b) abrirColega(colegas[b.dataset.colega]); });
+  caja.replaceWith(carrusel);
+}
+function abrirColega(c) {
+  const cuerpo = nodo("div", "ficha-colega");
+  const logo = imagen(c.logo, "Logo de " + c.nombre, "ficha-colega-logo");
+  Object.assign(logo, { width: 480, height: 480 });
+  const redes = nodo("ul", "ficha-colega-redes");
+  for (const r of c.redes || []) {
+    const [tipo, nombre] = tipoDeRed(r.nombre, r.url);
+    const a = enlace("", r.url, "ficha-colega-red");
+    Object.assign(a, { target: "_blank", rel: "noopener noreferrer", innerHTML: iconoRed(tipo) });
+    a.append(nodo("span", "", r.nombre || nombre));
+    a.setAttribute("aria-label", (r.nombre || nombre) + " de " + c.nombre + " (se abre en otra pestaña)");
+    const li = nodo("li");
+    li.append(a);
+    redes.append(li);
+  }
+  cuerpo.append(logo, nodo("h3", "ficha-colega-nombre", c.nombre), nodo("p", "ficha-colega-region", c.region), redes);
+  ventanaFlotante("Ficha de " + c.nombre, c.nombre.toLowerCase().replace(/\s+/g, "_") + ".exe", cuerpo);
+  window.sonidoEfecto?.("blip", { volumen: .3 });
+}
+montarColegas();

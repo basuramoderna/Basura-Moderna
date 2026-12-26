@@ -445,8 +445,8 @@
       // LA MARCA DE LA BESTIA: no lleva a ningún lado y desaparece una vez conseguido.
       if (t === "666" && !estado.logros.bestia) lista.push({ titulo: "666", detalle: "▒▒▒ ▒▒▒▒▒▒ ▒▒▒▒▒", accion: () => desbloquear("bestia") });
       // NOISAAC (9.11; antes «The Bolsing of Noisac»): escribiendo su nombre se abre el juego
-      if (t === "basuraware" || t === "nanojuego" || t === "microjuegos") lista.push({ titulo: "BASURAWARE", detalle: "Jugar en otra pestaña", accion: () => { if (!open("basuraware", "_blank")) location.href = "basuraware"; } });
-      if (t === "noisaac" || t === "noisac" || t === "the bolsing of noisac") lista.push({ titulo: "NOISAAC", detalle: "Jugar en otra pestaña", accion: () => document.dispatchEvent(new CustomEvent("bm:noisac")) });
+      if (t === "basuraware" || t === "nanojuego" || t === "microjuegos") lista.push({ titulo: "BASURAWARE", detalle: "Jugar en una ventana aparte", accion: () => abrirJuego("basuraware") });
+      if (t === "noisaac" || t === "noisac" || t === "the bolsing of noisac") lista.push({ titulo: "NOISAAC", detalle: "Jugar en una ventana aparte", accion: () => document.dispatchEvent(new CustomEvent("bm:noisac")) });
       // Sin señal (10.1): el juego de cuando se corta internet, también a pedido
       if (t === "sin senal") lista.push({ titulo: "sin_señal.exe", detalle: "Jugar", accion: () => document.dispatchEvent(new CustomEvent("bm:sin-senal")) });
       // LOGRO AL DENTE: hay que escribir la frase completa.
@@ -1148,7 +1148,9 @@
       ratita.classList.add("corriendo");
       vuelta = setTimeout(cruzar, espera());
     };
-    ratita.addEventListener("click", () => {
+    // 15.3: explota al apretar (no al soltar), justo donde está; con teclado, al hacer clic
+    const aplastar = () => {
+      if (!ratita.isConnected) return;
       clearTimeout(vuelta);
       // 14.2: la rata no se aplasta: en su lugar queda la explosión
       const caja = ratita.getBoundingClientRect();
@@ -1161,7 +1163,9 @@
       if (estado.aplastadas >= 50) desbloquear("plaga50");
       if (estado.aplastadas >= 666) desbloquear("secreto7");
       setTimeout(() => soltarRatita(false), 40000 + Math.random() * 80000);  // viene otra
-    }, { once: true });
+    };
+    ratita.addEventListener("pointerdown", aplastar);
+    ratita.addEventListener("click", aplastar);
     document.body.append(ratita);
     if (quieto.matches) ratita.classList.add("asomada");  // sin movimiento: se queda asomada en una esquina
     else vuelta = setTimeout(cruzar, primera ? 12000 + Math.random() * 40000 : 0);

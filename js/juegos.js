@@ -17,19 +17,16 @@
 //      · seguía corriendo con la pestaña escondida: ahora se pausa.
 //
 // 2. NOISAAC (js/noisaac/, rehecho en la 15.2; hasta la 14.1 «The Bolsing of Noisac») tiene su propia página, noisaac.html.
-//    El botón NOISAAC del pie y el buscador («noisaac», evento «bm:noisac») la abren en una pestaña nueva;
+//    El botón NOISAAC del pie y el buscador («noisaac», evento «bm:noisac») la abren en una ventana aparte (15.3);
 //    la pestaña del sitio queda abierta. La memory card es la misma.
 // ==========================================================================
 (() => {
   // ------------------------------------------------------------------
-  // NOISAAC: en otra pestaña
+  // NOISAAC: en otra ventana
   // ------------------------------------------------------------------
   // Sin «.html» (10.3): GitHub Pages y herramientas/servidor.py sirven igual noisaac.html
   const PAGINA_NOISAC = "noisaac";
-  function abrirNoisac() {
-    const pestana = window.open(PAGINA_NOISAC, "_blank");
-    if (!pestana) location.href = PAGINA_NOISAC;  // si el navegador bloquea pestañas nuevas, va en la misma
-  }
+  const abrirNoisac = () => abrirJuego(PAGINA_NOISAC);  // 15.3: en su propia ventana (js/comun.js)
   document.addEventListener("bm:noisac", abrirNoisac);
   const fila = document.querySelector(".botones-88");
   if (fila) {
@@ -37,7 +34,7 @@
     // Binding of Isaac): serifas de libro viejo, cada letra torcida a su manera, papel sucio y tinta corrida
     const gamer = nodo("button", "boton-88 boton-gamer boton-noisaac");
     gamer.type = "button";
-    gamer.setAttribute("aria-label", "Jugar NOISAAC en una pestaña nueva");
+    gamer.setAttribute("aria-label", "Jugar NOISAAC en una ventana aparte");
     gamer.title = "NOISAAC";
     const giros = [-7, 4, -3, 6, -5, 3, -6], bajadas = [1, -1, 2, 0, 1, -2, 1];
     gamer.innerHTML = '<svg viewBox="0 0 88 31" width="88" height="31" aria-hidden="true">' +
