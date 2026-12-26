@@ -16,7 +16,7 @@
 //        más alto, como en Chrome;
 //      · seguía corriendo con la pestaña escondida: ahora se pausa.
 //
-// 2. NOISAAC (js/noisac.js; hasta la 14.1 «The Bolsing of Noisac») tiene su propia página, noisaac.html.
+// 2. NOISAAC (js/noisaac/, rehecho en la 15.2; hasta la 14.1 «The Bolsing of Noisac») tiene su propia página, noisaac.html.
 //    El botón NOISAAC del pie y el buscador («noisaac», evento «bm:noisac») la abren en una pestaña nueva;
 //    la pestaña del sitio queda abierta. La memory card es la misma.
 // ==========================================================================

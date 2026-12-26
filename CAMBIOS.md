@@ -2,6 +2,24 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 15.2
+
+NOISAAC hecho de nuevo, entero. Se estudió cómo está armado The Binding of Isaac (cómo se generan sus pisos, sus salas especiales, sus fórmulas de disparo y daño, la API de mods y lo que ha dicho Edmund McMillen sobre su diseño) para usarlo de punto de partida, sin copiar nada: el código, los dibujos, la música y los textos son propios. El repositorio «tboi-recomp» resultó ser solo un adaptador para Android que lee el juego comprado: no trae nada que estudiar ni usar.
+
+- **Ocho pisos, 45 minutos o más:** Basural, Cañería, Cerro, Sala de ensayo, La Fábrica (las ruinas grafiteadas de la ex fábrica El Sol), El Vagón, La Cabina y DAEMON (la red profunda), cada uno con su suelo, paredes, rocas, decorados, enemigos y música. Desde La Fábrica los golpes quitan un corazón entero.
+- **Pisos con mapa de verdad:** se arman como en Isaac (desde la sala de inicio, con callejones sin salida para las salas especiales y el jefe en el más lejano), con salas grandes de 2 × 1, 1 × 2 y 2 × 2. Minimapa y mapa grande (Tab). Salas especiales: tesoro y kiosco (con llave desde el piso 2), arcade (oleadas, solo con la vida llena), sala pirata (cuesta medio corazón entrar y salir), sala secreta y ultrasecreta (se abren con bomba) y el backstage después del jefe (objetos que se pagan con corazones; aparece más si no te dañaron).
+- **15 jefes con 2 o 3 fases:** Bolsa Madre, Rey Rata, La Mancha de Humedad, El Chupacable, Gaviota de Plata, La 517, Búho Parlante, Lardih, Super Toner, Itamóvil, Hada Fantasma, El Portero, DJ Toloza (ataca al ritmo de la música), Pop-up Gigante y DAEMON (escritorio, terminal y núcleo, con tu doble en negativo). Presentación con «VS» y barra de vida con las fases marcadas.
+- **36 enemigos** con conductas propias (cargan en línea recta, se entierran, se esconden, rebotan, apuntan con mira láser, avanzan como Snake…) y campeones de 8 colores. Todo ataque se anuncia antes: «!» y un anillo que se achica, una línea donde va a embestir, una marca donde va a caer.
+- **Diseño de juego:** 1 segundo de invulnerabilidad al recibir daño (parpadea 3 veces por segundo, o queda transparente con movimiento reducido), retroceso y una pausa mínima al golpear, disparos que se pueden esquivar, cadencia y daño con las fórmulas de Isaac, premios al limpiar cada sala que dependen de la suerte, y la vida en corazones rojos y azules.
+- **102 objetos** (62 pasivos, 16 activos que se cargan limpiando salas, 12 stickers de un uso y 12 chapitas), cada uno con nombre, frase y qué hace: se muestra al tomarlo, en la pausa y en el álbum. Los números de Noise (velocidad, disparos por segundo, daño, alcance…) se ven siempre en pantalla.
+- **Dibujos nuevos:** todo en pixel art más detallado, con casillas de 32 px (pantalla de 544 × 352): Noise con pelo de estática, enemigos, jefes, objetos, puertas por tipo de sala y tema, letra «Basura Pixel» del colectivo. Lo dibuja `herramientas/sprites_noisaac.py` (con `sprites_noisaac_objetos.py` y `sprites_noisaac_seres.py`) en un solo atlas de 72 KB.
+- **Música hecha en el navegador:** punk y hardcore en chiptune, vaporwave y mallsoft, breakcore y glitch internetcore; una canción por piso, versión de jefe, kiosco, salas secretas y pantalla de título, y efectos para cada cosa.
+- **Pantallas:** título, pausa (objetos con lo que hace cada uno, volumen de música y de efectos), álbum (objetos y jefes vistos, récords), controles, muerte («Se cayó la conexión») y victoria. Se juega con teclado, control (gamepad) o pantalla táctil.
+- **Guardar:** la partida se guarda al entrar a cada sala y se puede seguir otro día; el álbum guarda lo que viste. Todo queda en este navegador y está explicado en /privacidad.
+- **Logros:** NOOB y PRO piden 30 y 60 salas limpias en una partida; HACKER, vencer a DAEMON.
+- **Planilla:** pestaña nueva «NOISAAC» con los nombres, frases y descripciones de pisos, interferencias, objetos, jefes y enemigos. Muestra cómo sale cada texto ahora; si se escribe uno nuevo en la última columna, cambia en el juego al pasar la planilla con `importar_textos.py`.
+- **Revisión:** un bot jugó la partida completa (8 pisos, 111 salas, victoria) sin errores; pruebas nuevas del mapa (2.400 pisos) y de los 15 jefes y 36 enemigos; probado en celular con las palancas.
+
 ### Versión 15.1
 
 - **RANDOM:** cada tocata y cada artista ya no cuentan por separado. «Una tocata», «un artista» y «unas entradas» son una casilla cada uno, igual que cada página; antes 9 de cada 10 tiradas caían en la ficha de un artista.
