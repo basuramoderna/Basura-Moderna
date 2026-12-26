@@ -80,9 +80,19 @@
   .fondo-webcore[data-paleta="noctan"] {
     display: none;
   }
-  /* Frutiger: burbujas */
+  /* Frutiger en capas (16.8, dibujadas por Noctan): cielo quieto; burbujas verdes, ondas con paloma y globo,
+     y burbujas celestes que suben al bajar. Reemplazan a las burbujas en mosaico y al horizonte dibujado. */
   :root[data-paleta="aero"] {
-    --fondo-paleta: url("../../assets/decoracion/fondos/aero-burbujas.svg") 0 0 / 520px 520px;
+    --fondo-paleta: url("../../assets/decoracion/fondos/aero-capa0.webp") center bottom / auto max(1440px, 100vh) no-repeat;
+    --fondo-capa1: url("../../assets/decoracion/fondos/aero-capa1.webp");
+    --fondo-capa2: url("../../assets/decoracion/fondos/aero-capa2.webp");
+    --fondo-capa3: url("../../assets/decoracion/fondos/aero-capa3.webp");
+  }
+  :root[data-paleta="aero"] .fondo-capa {
+    display: block;
+  }
+  .fondo-webcore[data-paleta="aero"] {
+    display: none;
   }
   /* Consola: columnas de números a lo Matrix */
   :root[data-paleta="mate"] {

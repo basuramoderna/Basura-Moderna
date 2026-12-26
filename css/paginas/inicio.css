@@ -537,13 +537,6 @@
   }
   .contacto .caja-titulo.dymo { --cinta: var(--rojo-profundo); rotate: 1.2deg; }
   .colegas .caja-titulo.dymo { rotate: -.8deg; }
-  .logros .caja-titulo.dymo {
-    --cinta: var(--acido);
-    --registro: var(--rojo-luz);
-    color: #0b0b0b;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, .55), 0 -1px 0 rgba(0, 0, 0, .35);
-    rotate: 1.6deg;
-  }
   /* al pasar el mouse, el color se corre a saltos (el texto no se mueve) */
   .titular-dymo:hover .caja-titulo.dymo {
     animation: dymo-registro .6s steps(3) 1;
@@ -571,12 +564,13 @@
 
   /* ---- Separador único y ritmo fijo: 64 px de aire, el separador y 32 px hasta el título ---- */
   .pagina-inicio main > .seccion + .seccion:nth-of-type(n)::before {
-    width: min(420px, 70%);
-    height: 16px;
+    width: min(560px, 78%);
+    height: 18px;
     margin: 0 auto 32px;
     background: var(--acido);
-    -webkit-mask: url("../../assets/decoracion/estrella-8.svg") center / 16px 16px no-repeat, linear-gradient(90deg, #000 50%, transparent 0) 0 50% / 12px 2px repeat-x;
-    mask: url("../../assets/decoracion/estrella-8.svg") center / 16px 16px no-repeat, linear-gradient(90deg, #000 50%, transparent 0) 0 50% / 12px 2px repeat-x;
+    --estrellas: url("../../assets/decoracion/estrella-8.svg") center / 18px 18px no-repeat, url("../../assets/decoracion/estrella-4.svg") calc(50% - 34px) center / 11px 11px no-repeat, url("../../assets/decoracion/estrella-4.svg") calc(50% + 34px) center / 11px 11px no-repeat, linear-gradient(90deg, #000 50%, transparent 0) 0 50% / 12px 2px repeat-x;
+    -webkit-mask: var(--estrellas);
+    mask: var(--estrellas);
     filter: none;
     animation: none;
   }
@@ -592,16 +586,20 @@
     }
   }
 
-  /* ---- Silencio: el saludo sobre una franja lisa, en letra cómica también sin Comic Sans ---- */
+  /* ---- El saludo en letra cómica también sin Comic Sans; 16.8: suelto, entre dos destellos de 2005 ---- */
   .pagina-inicio .bienvenida {
-    width: fit-content;
-    max-width: 100%;
-    margin-inline: auto;
-    padding: .5em 1.2em;
-    background: #0b0b0b;
-    border: 1px solid #262626;
     font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", sans-serif;
-    text-shadow: none;
+    text-shadow: 0 0 6px #000, 0 0 2px #000;
+  }
+  .pagina-inicio .bienvenida::before,
+  .pagina-inicio .bienvenida::after {
+    content: "";
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    margin: 0 .55em;
+    vertical-align: -6px;
+    background: url("../../assets/drive/estrella-colores.webp") center / contain no-repeat;
   }
 
   /* ---- Banner: los mismos elementos, un poco más chicos para que respiren el logo y la rata ---- */
@@ -803,6 +801,173 @@
   @media (max-width: 520px) {
     .pagina-inicio .ticket {
       --talon: 47px;
+    }
+  }
+
+  /* ==========================================================================
+     16.8: más maximalismo con jerarquía. El título del manifiesto en letras sueltas y más grandes,
+     el contacto sin título (el afiche se explica solo), Logros como pantalla de consola, colegas al final
+     con su webring, y pegatinas de la web vieja donde había vacío. Nada encima de lo que se aprieta.
+     ========================================================================== */
+
+  /* ---- Manifiesto: las letras de collage sin caja (también en los estilos que visten la caja: por eso :root) ---- */
+  :root .pagina-inicio .manifiesto .titular-obra .caja-titulo {
+    max-width: 94%;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: clamp(1.6rem, 2.9vw, 2.75rem);  /* la segunda línea cabe entera en 1440 px */
+  }
+  @media (max-width: 760px) {
+    :root .pagina-inicio .manifiesto .titular-obra .caja-titulo {
+      font-size: 1.3rem;
+    }
+  }
+
+  /* ---- Contacto: el título queda para lectores de pantalla y para la barra de anclas; el rótulo .DAT se ve ---- */
+  .titular-oculto .cinta-titulo {
+    display: none;
+  }
+  .titular-oculto .caja-titulo.dymo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    filter: none;
+  }
+  .titular-oculto.titular-obra {
+    min-height: 4px;
+    margin-bottom: 34px;
+  }
+
+  /* ---- Logros: pantalla de consola (CRT con fósforo del acento, líneas de barrido, prompt y cursor) ----
+     Con :root delante para ganarle al vestido de títulos de cada estilo (temas.css): el acento ya cambia por estilo. */
+  :root .pagina-inicio .titular-consola .caja-titulo.consola {
+    position: relative;
+    flex: 0 0 auto;
+    max-width: 86%;
+    margin: 0;
+    padding: .5em 1.15em .45em 1.7em;
+    border: 3px solid #000;
+    border-radius: 12px / 16px;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .38) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--acido) 24%, #05110a), #010402 78%);
+    box-shadow:
+      inset 0 0 0 2px color-mix(in srgb, var(--acido) 45%, #000),
+      inset 0 0 24px rgba(0, 0, 0, .9),
+      0 0 22px color-mix(in srgb, var(--acido) 30%, transparent),
+      0 0 0 6px #1b1b1b,
+      0 0 0 8px #000,
+      7px 7px 0 8px var(--rojo);
+    color: var(--acido);
+    font: 400 clamp(1.7rem, 3.2vw, 2.8rem)/1 var(--letra-pixel);
+    letter-spacing: .16em;
+    text-shadow:
+      0 0 10px color-mix(in srgb, var(--acido) 70%, transparent),
+      2px 0 0 color-mix(in srgb, var(--magenta) 55%, transparent),
+      -2px 0 0 color-mix(in srgb, var(--cian) 55%, transparent);
+    rotate: -1deg;
+  }
+  .caja-titulo.consola::before {
+    content: "▶" / "";
+    position: absolute;
+    left: .55em;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: .48em;
+    animation: consola-parpadeo 1.2s steps(1) infinite;
+  }
+  .consola-texto::after {
+    content: "_" / "";
+    animation: consola-parpadeo 1.2s steps(1) infinite;
+  }
+  @keyframes consola-parpadeo { 50% { opacity: 0; } }
+  @media (max-width: 760px) {
+    :root .pagina-inicio .titular-consola .caja-titulo.consola {
+      font-size: 1.35rem;
+    }
+  }
+
+  /* ---- Pegatinas de la web vieja: adornos sin clic, solo donde hay espacio ---- */
+  .pegatina {
+    position: absolute;
+    z-index: 2;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(3px 3px 0 #000);
+  }
+  /* manos que señalan el botón del manifiesto hasta que se aprieta */
+  .mano-senala {
+    top: 128px;
+    width: 64px;
+    animation: mano-toque 1.4s steps(2) infinite;
+  }
+  .mano-izq { right: calc(50% + 330px); rotate: 90deg; --empuje: 10px; }
+  .mano-der { left: calc(50% + 330px); rotate: -90deg; --empuje: -10px; }
+  @keyframes mano-toque { 50% { translate: var(--empuje) 0; } }
+  .escritorio-manifiesto:has(.boton-descubrir[data-estado]) .mano-senala,
+  .escritorio-manifiesto.en-fila .mano-senala {
+    display: none;
+  }
+  /* el contacto: un sobre de correo y una arroba a los lados del afiche */
+  .pagina-inicio .seccion.contacto,
+  .pagina-inicio .seccion.colegas {
+    position: relative;
+  }
+  .pegatina-email {
+    top: 170px;
+    left: calc(50% - 590px);
+    width: 88px;
+    rotate: -12deg;
+  }
+  .pegatina-arroba {
+    top: 380px;
+    left: calc(50% + 490px);
+    width: 66px;
+    rotate: 14deg;
+  }
+  /* colegas: el globo de la weird wide web y el letrero del webring sobre el riel */
+  .pegatina-globo {
+    top: 30px;
+    left: 1.5%;
+    width: 96px;
+    rotate: -8deg;
+  }
+  .pegatina-webring {
+    top: 128px;
+    right: 3%;
+    padding: 4px 9px;
+    border: 1px solid var(--acido);
+    background: #050505;
+    color: var(--acido);
+    font: 12px/1 var(--letra-pixel);
+    letter-spacing: .1em;
+    white-space: nowrap;
+    rotate: 3deg;
+  }
+  @media (max-width: 1099px) {
+    .pegatina {
+      display: none;
+    }
+  }
+  /* las animadas (GIF) no se pueden pausar: sin movimiento, no salen */
+  html.quieto .pegatina-animada,
+  html.quieto .pagina-inicio .bienvenida::before,
+  html.quieto .pagina-inicio .bienvenida::after {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html:not(.movimiento-elegido) .pegatina-animada {
+      display: none;
+    }
+    html:not(.movimiento-elegido) .pagina-inicio .bienvenida::before,
+    html:not(.movimiento-elegido) .pagina-inicio .bienvenida::after {
+      display: none;
     }
   }
 }
