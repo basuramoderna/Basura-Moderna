@@ -1023,7 +1023,10 @@ function arrastrable(caja, barra, alSoltar) {
   const mover = (cx, cy) => {
     const fija = getComputedStyle(caja).position === "fixed";
     const x = Math.max(4, Math.min(innerWidth - caja.offsetWidth - 4, cx)), y = Math.max(4, Math.min(innerHeight - caja.offsetHeight - 4, cy));
-    Object.assign(caja.style, { left: x + (fija ? 0 : scrollX) + "px", top: y + (fija ? 0 : scrollY) + "px", right: "auto", bottom: "auto" });
+    // 16.0: dentro de un contenedor con posición (las ventanas del inicio), se mide desde ese contenedor
+    const padre = !fija && caja.offsetParent && caja.offsetParent !== document.body ? caja.offsetParent.getBoundingClientRect() : null;
+    const [dx, dy] = fija ? [0, 0] : padre ? [-padre.left, -padre.top] : [scrollX, scrollY];
+    Object.assign(caja.style, { left: x + dx + "px", top: y + dy + "px", right: "auto", bottom: "auto" });
   };
   barra.addEventListener("pointerdown", e => {
     if (e.button || e.target.closest("button")) return;  // el ✕ sigue siendo un botón
@@ -1248,6 +1251,42 @@ function ventanaFlotante(etiqueta, titulo, ...contenido) {
   addEventListener("keydown", tecla, true);
   barra.focus();
   return sala;
+}
+
+// 16.0: ventana que se mueve dentro de su contenedor (o del body): barra con el título, «_» para minimizar y
+// «✕» para cerrar. Los arrastres cuentan para los logros, como los de las ventanitas. La última que se toca
+// queda encima.
+let capaVentanaMovil = 80;
+function ventanaMovil({ titulo, clase = "", contenido = [], padre = document.body, x = 0, y = 0, alCerrar, arrastrar = true }) {
+  const caja = nodo("section", "ventanita ventana-movil " + clase);
+  caja.setAttribute("role", "group");
+  caja.setAttribute("aria-label", titulo);
+  const barra = nodo("div", "ventanita-barra");
+  const minimizar = Object.assign(nodo("button", "ventanita-minimizar", "_"), { type: "button" });
+  const cerrar = Object.assign(nodo("button", "ventanita-cerrar", "✕"), { type: "button" });
+  cerrar.setAttribute("aria-label", "Cerrar «" + titulo + "»");
+  const botones = nodo("span", "ventanita-botones-barra");
+  botones.append(minimizar, cerrar);
+  barra.append(nodo("span", "", titulo), botones);
+  const cuerpo = nodo("div", "ventana-movil-cuerpo");
+  cuerpo.append(...contenido);
+  caja.append(barra, cuerpo);
+  Object.assign(caja.style, { left: x + "px", top: y + "px", zIndex: ++capaVentanaMovil });
+  const poner = chica => {
+    caja.classList.toggle("minimizada", chica);
+    cuerpo.hidden = chica;
+    minimizar.setAttribute("aria-expanded", String(!chica));
+    minimizar.setAttribute("aria-label", (chica ? "Restaurar «" : "Minimizar «") + titulo + "»");
+  };
+  poner(false);
+  minimizar.addEventListener("click", () => poner(!caja.classList.contains("minimizada")));
+  // Cerrarlas no cuenta para NO GRACIAS ni ADBLOCKER: se pueden abrir de nuevo cuantas veces se quiera
+  cerrar.addEventListener("click", () => { caja.remove(); alCerrar?.(); });
+  caja.addEventListener("pointerdown", () => { caja.style.zIndex = ++capaVentanaMovil; });
+  padre.append(caja);
+  if (arrastrar) arrastrable(caja, barra, () => contarHecho("arrastres"));
+  caja.restaurar = () => { poner(false); caja.style.zIndex = ++capaVentanaMovil; };
+  return caja;
 }
 
 // Letras recortadas tipo carta de rescate. Quien usa lector de pantalla oye la palabra completa.

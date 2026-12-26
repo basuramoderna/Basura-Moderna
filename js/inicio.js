@@ -1,4 +1,4 @@
-// Cartelera de la portada: primero las próximas fechas, luego las más recientes en «Eventos pasados».
+// Inicio (16.0: con su propia interfaz): cartelera en mazo, manifiesto en ventanas, tiras de contacto y colegas.
 // Fecha escrita a mano a partir de AAAA-MM-DD.
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 function fechaBoleto(fecha, conAnio = true) {
@@ -29,6 +29,23 @@ function cuentaRegresiva(fecha, hoy) {
   return lcd;
 }
 
+// 16.0: en computador y tablet la cartelera va arriba, bajo la barra negra y antes del menú y el banner; en
+// celular vuelve al principio del contenido, después del banner, como antes.
+const CELULAR = matchMedia("(max-width: 760px)");
+(() => {
+  const cartelera = document.getElementById("cartelera"), techo = document.querySelector(".techo-inicio");
+  const principal = document.getElementById("principal");
+  if (!cartelera || !techo || !principal) return;
+  const ubicar = () => (CELULAR.matches ? (principal.querySelector("noscript") || principal.firstChild).after(cartelera) : techo.append(cartelera));
+  ubicar();
+  CELULAR.addEventListener("change", ubicar);
+})();
+
+// 16.0: la cartelera es un mazo. Adelante, la tocata en grande; detrás asoman las otras cuatro, cada una teñida
+// de un color. Las flechas (o un clic en una carta de atrás) pasan la siguiente adelante. Siempre 5: las próximas
+// primero y, si faltan, las más recientes ya hechas, en blanco y negro y con el timbre «SE HIZO».
+// En celular es una lista, como antes. FOMO sale al ver una pasada.
+const ASOMA = 58;  // px que asoma cada carta de atrás (también en css/paginas/inicio.css)
 function mostrarCartelera(datos) {
   const lista = document.getElementById("lista-cartelera");
   if (!lista) return;
@@ -38,26 +55,21 @@ function mostrarCartelera(datos) {
   const futuras = agenda.filter(e => e.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
   const anteriores = agenda.filter(e => e.fecha < hoy).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const eventos = [...futuras, ...anteriores].slice(0, limite);
-  const abierto = !!lista.querySelector("details[open]");
   lista.replaceChildren();
-
-  // 12.3: la sección ya se llama «Próximos eventos», así que el subtítulo interno se fue
-  const proximos = nodo("section", "eventos-proximos");
-  const pasados = nodo("details", "eventos-pasados");
-  pasados.open = abierto;
-  pasados.append(nodo("summary", "corte-cartelera", "Eventos pasados"));
+  if (!eventos.length) { lista.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar")); return; }
 
   let primera = true;
-  for (const evento of eventos) {
+  const cartas = eventos.map(evento => {
     const vigente = evento.fecha >= hoy;
-    const fila = nodo("article", vigente ? "ticket" : "ticket pasada");
+    const fila = nodo("article", "ticket ticket-destacado" + (vigente ? "" : " pasada"));
     if (vigente && primera) {
-      fila.classList.add("ticket-destacado");
+      fila.classList.add("ticket-proxima");
       const sello = imagen("assets/decoracion/proxima.gif", "", "sello-proxima");
       sello.setAttribute("aria-hidden", "true");
       fila.append(sello);
       primera = false;
     }
+    if (!vigente) fila.append(Object.assign(nodo("span", "timbre-se-hizo", "SE HIZO"), { ariaHidden: "true" }));
     const dia = nodo("time", "fecha-boleto");
     dia.dateTime = evento.fecha;
     dia.setAttribute("aria-label", (vigente ? "Próxima tocata, " : "Tocata pasada, ") + fechaBoleto(evento.fecha));
@@ -101,16 +113,65 @@ function mostrarCartelera(datos) {
         espera.setAttribute("aria-disabled", "true");
         acciones.append(espera);
       }
-      if (fila.classList.contains("ticket-destacado")) acciones.prepend(cuentaRegresiva(evento.fecha, hoy));
+      if (fila.classList.contains("ticket-proxima")) acciones.prepend(cuentaRegresiva(evento.fecha, hoy));
       acciones.append(botonCalendario(evento, "accion-peq boton-calendario"));
       fila.append(acciones);
     }
-    (vigente ? proximos : pasados).append(fila);
+    return fila;
+  });
+
+  const mazo = nodo("div", "mazo-cartelera");
+  mazo.style.setProperty("--cartas", cartas.length);
+  const pila = nodo("div", "mazo-cartas");
+  pila.append(...cartas);
+  const estado = nodo("p", "solo-lector");
+  estado.setAttribute("role", "status");
+  let actual = 0;
+  const ordenar = anunciar => {
+    const enMazo = !CELULAR.matches;
+    cartas.forEach((carta, i) => {
+      const pos = (i - actual + cartas.length) % cartas.length;
+      carta.dataset.pos = pos;
+      carta.inert = enMazo && pos > 0;
+    });
+    if (!anunciar) return;
+    if (enMazo && cartas[actual].classList.contains("pasada")) pedirLogro("fomo");  // FOMO: la persona pasó a una ya hecha
+    estado.textContent = "Tocata " + (actual + 1) + " de " + cartas.length + ": " + eventos[actual].titulo;
+  };
+  const pasar = paso => {
+    actual = (actual + paso + cartas.length) % cartas.length;
+    ordenar(true);
+    window.sonidoEfecto?.("blip", { volumen: .3, velocidad: paso < 0 ? .9 : 1.2 });
+  };
+  mazo.append(pila);
+  if (cartas.length > 1) {
+    const flechas = nodo("div", "mazo-flechas");
+    for (const [paso, signo, rotulo] of [[-1, "▲", "Ver la tocata anterior"], [1, "▼", "Ver la tocata siguiente"]]) {
+      const b = Object.assign(nodo("button", "mazo-flecha", signo), { type: "button" });
+      b.setAttribute("aria-label", rotulo);
+      b.dataset.sonidoPropio = "";
+      b.addEventListener("click", () => pasar(paso));
+      flechas.append(b);
+    }
+    mazo.append(flechas);
+    // Las cartas de atrás no reciben clics (inert): el clic cae en la pila y se ve qué franja se tocó
+    pila.addEventListener("click", e => {
+      if (CELULAR.matches || e.target !== pila) return;
+      const abajo = cartas[actual].getBoundingClientRect().bottom;
+      const pos = Math.ceil((e.clientY - abajo) / ASOMA);
+      if (pos >= 1 && pos < cartas.length) pasar(pos);
+    });
   }
-  if (!proximos.querySelector("article")) proximos.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar"));
-  lista.append(proximos);
-  if (anteriores.length) {
-    lista.append(pasados);
+  mazo.append(estado);
+  lista.append(mazo);
+  ordenar(false);
+  CELULAR.addEventListener("change", () => ordenar(false));
+  // En celular (lista), FOMO sale cuando una tocata pasada entra en pantalla
+  if ("IntersectionObserver" in window) {
+    const vigia = new IntersectionObserver(entradas => {
+      if (CELULAR.matches && scrollY > 0 && entradas.some(e => e.isIntersecting)) { pedirLogro("fomo"); vigia.disconnect(); }
+    }, { threshold: 1 });
+    cartas.filter(c => c.classList.contains("pasada")).forEach(c => vigia.observe(c));
   }
   return futuras[0];
 }
@@ -125,38 +186,105 @@ window.datosListos.then(datos => {
   alCambiarElDia(pintar);
 });
 
-// Manifiesto (12.5): los papeles y las fotos salen de data/inicio.json (pestaña «Inicio» de la planilla).
-// Las fotos van chicas entre los papeles; el crédito aparece solo al ampliarlas.
+// 16.0: «¿Qué es?»: el botón va abriendo el manifiesto en ventanas, una cada 1,3 s, con las fotos entremedio
+// (data/inicio.json, pestaña «Inicio» de la planilla). Se mueven, se minimizan y se cierran; al terminar, el
+// botón reinicia. Sin movimiento, o en pantallas angostas, salen igual de a una, pero en fila y sin taparse.
+// Cada texto lleva un nombre de archivo y un ícono según su lugar (si hay más textos, se repiten).
+const VENTANAS_MANIFIESTO = [["quienes_somos.txt", "msn"], ["abandono_regional.log", "alerta"], ["autogestion.exe", "configuracion"],
+  ["resistencia.doc", "documentos"], ["manos_a_la_obra.bat", "biopeligro"], ["region_v.sys", "info"], ["tocatas_y_mas.exe", "cd"]];
+// Dónde sale cada ventana: [% del ancho del escritorio, px desde arriba]; los textos como en el boceto, y las
+// fotos en los huecos, sin tapar el botón.
+const LUGARES_TEXTOS = [[9, 26], [11, 211], [42, 6], [64, 0], [74, 101], [80, 286], [36, 371]];
+const LUGARES_FOTOS = [[30.5, 0], [86, 0], [13, 455], [60, 455]];
+const PASO_MANIFIESTO = 1300;
 async function montarManifiesto() {
-  const collage = document.getElementById("collage-manifiesto");
-  if (!collage) return;
+  const escritorio = document.getElementById("escritorio-manifiesto");
+  if (!escritorio) return;
+  const boton = escritorio.querySelector(".boton-descubrir");
+  const aviso = document.getElementById("estado-manifiesto");
   const datos = await fetch("data/inicio.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
   const papeles = datos.manifiesto || [];
   const fotos = datos.fotos || [];
   // foto k va después del papel floor((k + 1) · papeles / fotos): repartidas parejo
   const despues = new Map(fotos.map((f, k) => [Math.max(1, Math.floor((k + 1) * papeles.length / fotos.length)), f]));
+  const piezas = [];
   papeles.forEach((papel, i) => {
-    // 12.7: cada papel es una celda de la grilla, en orden de lectura; las fotos van prendidas a la
-    // esquina de un papel en vez de cortar la fila.
-    const hoja = nodo("div", "papel papel-" + (papel.papel || "hueso"));
-    const p = nodo("p");
-    // **así** queda subrayado en rojo
-    String(papel.texto || "").split(/\*\*(.+?)\*\*/).forEach((trozo, j) => p.append(j % 2 ? nodo("mark", "", trozo) : trozo));
-    hoja.append(p);
-    collage.append(hoja);
+    piezas.push({ papel, i });
     const foto = despues.get(i + 1);
-    if (!foto) return;
-    hoja.classList.add("con-foto");
-    const pie = nodo("span");
-    const [antes, donde] = String(foto.pie || "").split(/, en |, /);
-    pie.append(antes || "", donde ? ", en " : "", donde && foto.enlace ? enlace(donde, foto.enlace, "") : donde || "");
-    const marco = nodo("figure", "collage-foto");
-    marco.append(visorDeImagen(foto.src, foto.alt || "", "Ampliar foto", pie, foto.mini));
-    hoja.append(marco);
+    if (foto) piezas.push({ foto, k: fotos.indexOf(foto) });
+  });
+  if (!piezas.length) { escritorio.hidden = true; return; }
+
+  const abrirPieza = (pieza, enFila) => {
+    let titulo, contenido;
+    if (pieza.foto) {
+      const { foto } = pieza;
+      titulo = (foto.src.split("/").pop() || "foto").replace(/^\d+-/, "").replace(/\.\w+$/, ".jpg");
+      const pie = nodo("span");
+      const [antes, donde] = String(foto.pie || "").split(/, en |, /);
+      pie.append(antes || "", donde ? ", en " : "", donde && foto.enlace ? enlace(donde, foto.enlace, "") : donde || "");
+      contenido = [visorDeImagen(foto.src, foto.alt || "", "Ampliar foto", pie, foto.mini)];
+    } else {
+      const [archivo, icono] = VENTANAS_MANIFIESTO[pieza.i % VENTANAS_MANIFIESTO.length];
+      titulo = archivo;
+      const cuerpo = nodo("div", "ventanita-cuerpo");
+      const ico = nodo("span", "ventanita-icono ventanita-icono-" + icono);
+      ico.setAttribute("aria-hidden", "true");
+      const p = nodo("p", "ventanita-texto");
+      // **así** queda subrayado en rojo
+      String(pieza.papel.texto || "").split(/\*\*(.+?)\*\*/).forEach((trozo, j) => p.append(j % 2 ? nodo("strong", "", trozo) : trozo));
+      cuerpo.append(ico, p);
+      contenido = [cuerpo];
+    }
+    const ancho = escritorio.clientWidth;
+    const [px, py] = pieza.foto ? LUGARES_FOTOS[pieza.k % LUGARES_FOTOS.length] : LUGARES_TEXTOS[pieza.i % LUGARES_TEXTOS.length];
+    const ventana = ventanaMovil({ titulo, clase: pieza.foto ? "ventana-manifiesto ventana-foto" : "ventana-manifiesto", contenido, padre: escritorio,
+      x: Math.round(Math.min(px / 100 * ancho, ancho - (pieza.foto ? 230 : 360))), y: py, arrastrar: !enFila });
+    if (enFila) ventana.style.removeProperty("z-index");
+    window.sonidoEfecto?.("error", { volumen: .25 });
+  };
+
+  let corriendo = false;
+  const poner = (texto, estado) => { boton.textContent = texto; boton.dataset.estado = estado; };
+  boton.addEventListener("click", () => {
+    if (corriendo) return;
+    escritorio.querySelectorAll(".ventana-manifiesto").forEach(v => v.remove());
+    const enFila = escritorio.clientWidth < 1100 || movimientoReducido.matches;  // angosto (tablet, celular) o sin movimiento
+    escritorio.classList.toggle("en-fila", enFila);
+    corriendo = true;
+    boton.setAttribute("aria-disabled", "true");
+    poner("Cargando…", "cargando");
+    aviso.textContent = "Abriendo el manifiesto en " + piezas.length + " ventanas.";
+    piezas.forEach((pieza, n) => setTimeout(() => {
+      abrirPieza(pieza, enFila);
+      if (n < piezas.length - 1) return;
+      corriendo = false;
+      boton.removeAttribute("aria-disabled");
+      boton.replaceChildren(nodo("span", "boton-descubrir-fin", "Carga completa"), "Presiona aquí para reiniciar");
+      boton.dataset.estado = "listo";
+      aviso.textContent = "Carga completa.";
+    }, (n + 1) * PASO_MANIFIESTO));
   });
 }
 montarManifiesto();
 
+// 16.0: Contacto: al tocar una tira se arranca y se cae (se abre la red en otra pestaña, o se copia el correo:
+// js/comun.js) y al rato vuelve a crecer otra en su lugar. Sin movimiento, solo se abre.
+document.querySelectorAll(".tiras-contacto .tira").forEach(tira => tira.addEventListener("click", () => {
+  const li = tira.parentElement;
+  if (movimientoReducido.matches || li.classList.contains("arrancada")) return;
+  const r = tira.getBoundingClientRect();
+  const pedazo = tira.cloneNode(true);
+  pedazo.className += " tira-cayendo";
+  pedazo.removeAttribute("href");
+  pedazo.setAttribute("aria-hidden", "true");
+  Object.assign(pedazo.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+  document.body.append(pedazo);
+  li.classList.add("arrancada");
+  setTimeout(() => pedazo.remove(), 1100);
+  setTimeout(() => li.classList.replace("arrancada", "creciendo"), 1400);
+  setTimeout(() => li.classList.remove("creciendo"), 2100);
+}));
 
 // 15.3: Colegas: sellos, colectivos y productoras amigas en un carrusel infinito (data/colegas.json, pestaña
 // «Colegas» de la planilla). Al tocar uno se abre su mini-ficha, del tamaño de una sala de chat: el logo en

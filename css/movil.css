@@ -233,11 +233,6 @@
     .ventana-barra {
       min-height: 30px;
     }
-    /* Texto que se lee: nada de cuerpo bajo 15 px en los papeles del manifiesto */
-    .papel {
-      --giro: 0deg;
-      font-size: max(15px, 1em);
-    }
     /* Sala de chat: sin la columna de ping; el botón conectar cabe */
     .chatrooms td:nth-child(3) {
       display: none;

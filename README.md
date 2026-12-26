@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 15.4
+# BASURAMODERNA.CL VERSIÓN 16.0
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -16,7 +16,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 
 | Carpeta o archivo | Qué hay |
 |---|---|
-| `index.html` | Inicio: banner, cartelera, qué es Basura Moderna (con la galería de fotos), contacto, colegas (carrusel de sellos y productoras amigas, `data/colegas.json`) y logros. |
+| `index.html` | Inicio, con interfaz propia (16.0): cartelera en mazo bajo la barra negra, banner, qué es Basura Moderna (el manifiesto y las fotos se abren en ventanas), contacto (tiras que se arrancan), colegas (carrusel de sellos y productoras amigas, `data/colegas.json`) y la memory card de los logros. |
 | `tocatas/index.html` | Tocatas: archivo de tocatas, cartel de artistas y mapa del circuito. |
 | `editorial.html` | Editorial Laucha: Publicaciones, Habla Basura, Haz tu fanzine y Tipografías. |
 | `radio.html` | Warén FM: 66.6 EN VIVO, Frecuencia modulada, Videoteca (y Warén XM), Rotación semanal y La cabina. |

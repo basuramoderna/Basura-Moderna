@@ -2,6 +2,17 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 16.0
+
+Primera página con interfaz propia: cada página del sitio va a tener la suya, unidas por la estética y los elementos de siempre en vez de repetir la misma plantilla. Empieza por el inicio. Para volver a la anterior basta con revertir este PR (la 15.4 queda marcada como `v15.4`).
+
+- **Orden nuevo:** arriba, bajo la barra negra, la **cartelera** llena la pantalla. Después vienen el menú rojo y el banner. La barra negra queda pegada arriba hasta llegar al banner. Desde ahí manda la roja, y la barra de anclas, que ahora va bajo el banner, se pega bajo ella.
+- **Cartelera en mazo:** la próxima tocata en grande y las otras cuatro asomadas detrás, cada una de un color. Las flechas rojas (o un clic en una carta de atrás) pasan la siguiente adelante. Siempre son 5: las que vienen y, si faltan, las últimas que pasaron, en blanco y negro y con un timbre «SE HIZO». Fondo nuevo de collage (solo en la cartelera). Ya no hay «Eventos pasados»: FOMO sale al pasar a una tocata hecha.
+- **¿Qué es Basura Moderna?:** el botón «Presiona aquí para descubrirlo» abre el manifiesto en ventanas, una cada 1,3 s, con las fotos entremedio. Cada ventana se arrastra, se minimiza y se cierra, y al final el botón reinicia. Sin movimiento, o en pantallas angostas, salen igual de a una, pero en fila y sin taparse.
+- **Contáctanos:** las tiras se arrancan de verdad: caen, se abre la red (o se copia el correo) y vuelve a crecer otra.
+- **Logros:** la memory card ahora es una tarjeta SD con un nodo por color, con un cuadrito por logro que se prende al conseguirlo. Cada nodo abre su ventana LOGROS_DF/DM/DD/DS.SAV en cascada, que se mueve, se minimiza y se cierra. El nodo morado sale con el primer secreto y no adelanta cuántos hay. El platino va en la franja roja de la tarjeta. Al lado, tu nombre, el contador, los botones y tu foto en grande.
+- **Celular:** queda casi como antes (la cartelera en lista, después del banner), con las ventanas en fila.
+
 ### Versión 15.4
 
 - **Logros nuevos, según la pestaña «Logros» de la planilla:** el catálogo sigue el orden y los colores de la planilla (36 verdes, 36 azules, 36 rojos, el platino y los secretos). Hay 21 logros nuevos (RECORDÁ, GAMER, LA RATA ES UN REPTIL y CEFALÓPODO, DIRECTO DEL SEMANERO, CLASES DE ÉTICA, EL CHACAL DE RODELILLO, PREGUNTÓN, SHADOW WIZARD MONEY GANG, RELACIONES LABORALES, SEÑORA YO SOY DEL ROJO DESDE LA CUNA, THE INVENTOR OF COITAL RELATIONS, TODO A MEDIAS, YURI TIME, HARSH NOISE, ABSOLUTE WARÉN, CRÍTICA DESTRUCTIVA, DISTINGUIDO CONSUMIDOR, BASURA MÁXIMA SUPREMA y los secretos DAÑO NEUROLÓGICO IRREVERSIBLE y HORARIO DE CAMPEONES), y se fueron los que ya no están en la planilla. Las metas cambiaron donde la planilla lo dice (66 llamadas, 66 ventanitas, 20 viajes de RANDOM, 10 y 66 microjuegos seguidos, todos los videos, 6/66/666 colores de la rata…). Las pistas que faltaban las escribió Claude.
