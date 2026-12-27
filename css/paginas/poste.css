@@ -473,8 +473,8 @@
   .poste .afiche-card > .afiche-tipo {
     display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
+    aspect-ratio: 4 / 5;  /* 18.3: la forma de los afiches (casi todos 4:5); los que no, se ven enteros, sin recortar */
+    object-fit: contain;
     filter: contrast(1.05) saturate(1.05);
   }
   .poste .afiche-pie {

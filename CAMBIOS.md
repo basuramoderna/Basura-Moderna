@@ -2,12 +2,20 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.4
+
+Lo que llegó justo después de unir la 18.3.
+
+- **Afiche de «Rock pesado, cerveza fría»**, con su texto alternativo. Sale en el inicio, el muro, la ficha, la Ticketera y la cartelera de celular.
+- **Piknik se escribe Piknic:** misma ficha (BMA#211), ahora en `artistas/BMA211/piknic`. También corregido en la planilla.
+- **Muro de Tocatas:** los afiches ya no se recortan. El marco tenía forma 3:4 y los afiches son 4:5 (62 de 71); ahora el marco es 4:5 y los pocos de otra forma se ven enteros.
+
 ### Versión 18.3
 
 Ronda de ajustes en todo el sitio, una tocata nueva y la planilla reordenada.
 
 - **Menú rojo siempre arriba:** en computador, en todas las páginas (también Tocatas, Feedback, Privacidad, Ticketera, Radio y el Paint de Laucha) la franja roja va bajo la barra negra, con los botones centrados como en el inicio y siempre en el mismo lugar. Sonido y movimiento van a su izquierda, con forma de botón del menú y su lucecita (el texto «SONIDO / MOVIMIENTO» sale desde 1440 px de ancho). En celular nada cambia: el menú es el dock de abajo y los controles quedan en el banner, o en el pie si la página no tiene.
-- **Tocata nueva, «Rock pesado, cerveza fría» (BMT#070):** jueves 7 de enero de 2027, 22:00, en Cervezocracia (Blanco 398, Valparaíso, sala nueva en el mapa). Con Sapos sin Lengua (PROG-METAL, ficha nueva), Playme y Piknik (ficha nueva). Organiza Cervezocracia, colabora Basura Moderna, afiche de Noctan. Sale en el mapa, el muro, el archivo, las fichas de las bandas, la cartelera del inicio, la Ticketera, la cartelera de celular y el calendario.
+- **Tocata nueva, «Rock pesado, cerveza fría» (BMT#070):** jueves 7 de enero de 2027, 22:00, en Cervezocracia (Blanco 398, Valparaíso, sala nueva en el mapa). Con Sapos sin Lengua (PROG-METAL, ficha nueva), Playme y Piknic (ficha nueva). Organiza Cervezocracia, colabora Basura Moderna, afiche de Noctan. Sale en el mapa, el muro, el archivo, las fichas de las bandas, la cartelera del inicio, la Ticketera, la cartelera de celular y el calendario.
   - **Entrada liberada** (campo nuevo `"entradaLiberada": true` en `data/tocatas.json`): el botón dice «Entrada liberada» y no lleva a la Ticketera; no se arma página de entradas; en la Ticketera y la cartelera de celular el afiche lleva a la ficha.
   - El afiche todavía no está en el repo: mientras, sale el cartel de letras.
 - **Inicio:**
