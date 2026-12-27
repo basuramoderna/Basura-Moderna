@@ -29,9 +29,9 @@ class Radio(unittest.TestCase):
                  {T: "Mal", L: "https://vimeo.com/123", D: "3:00"},
                  {T: "", L: "https://youtu.be/CCCCCCCCCCC", D: "1:30"}]
         self.assertEqual(temas(filas, conocidos), [
-            {"id": "AAAAAAAAAAA", "titulo": "Nuevo título", "segundos": 65},     # la planilla manda, también en la duración
-            {"id": "BBBBBBBBBBB", "titulo": "Otra"},                              # sin duración: el sitio no la pone
-            {"id": "CCCCCCCCCCC", "titulo": "Bloqueada", "segundos": 90, "bloqueado": True}])  # sin título usa el que tenía
+            {"id": "AAAAAAAAAAA", "titulo": "NUEVO TÍTULO", "segundos": 65},     # la planilla manda, también en la duración
+            {"id": "BBBBBBBBBBB", "titulo": "OTRA"},                              # sin duración: el sitio no la pone
+            {"id": "CCCCCCCCCCC", "titulo": "BLOQUEADA", "segundos": 90, "bloqueado": True}])  # sin título usa el que tenía
 
 if __name__ == "__main__":
     unittest.main()

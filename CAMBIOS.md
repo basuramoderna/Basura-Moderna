@@ -2,6 +2,13 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.7
+
+- **66.6 EN VIVO, automática otra vez:**
+  - En la planilla hay un menú «Radio 66.6» con el botón «Traer canciones nuevas y completar» (`herramientas/planilla_radio.gs`). Agrega a la pestaña «Radio» los videos nuevos de la lista de YouTube, escribe las duraciones que falten y pasa los títulos a mayúsculas. Usa la cuenta de Google de quien lo aprieta, sin claves.
+  - Si la pestaña «Radio» se publica en la web, la construcción diaria la lee sola (`data/radio.json` → «enVivo.planilla»). Ya no hace falta importarla a mano.
+- **Títulos de la radio en mayúsculas**, en la planilla y en la página (el importador los pasa a mayúsculas siempre).
+
 ### Versión 18.6
 
 - **66.6 EN VIVO tenía solo 100 de las 160 canciones:** se leían de la página de la lista de YouTube, que entrega solo los primeros 100 videos. Ahora suenan las 159 que se pueden poner. La número 160 es un video que YouTube ya no muestra (borrado o privado) y esconde de la lista. Son 614 minutos de radio.

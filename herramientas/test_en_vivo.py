@@ -16,5 +16,19 @@ class Bloqueadas(unittest.TestCase):
         self.assertEqual([t.get("bloqueado") for t in guardado["enVivo"]["temas"]], [True, None, None])
 
 
+    def test_lee_la_planilla_publicada(self):
+        datos = {"enVivo": {"planilla": "https://ejemplo/pub?output=csv", "temas": [{"id": "a", "segundos": 60}]}}
+        guardado = {}
+        csv = "Vista,Título,Link de YouTube,Duración\n,uno - dos,https://youtu.be/BBBBBBBBBBB,1:05\n"
+        respuesta = mock.MagicMock()
+        respuesta.__enter__.return_value.read.return_value = csv.encode()
+        with mock.patch.object(en_vivo, "leer_json", return_value=datos), \
+             mock.patch.object(en_vivo, "escribir_json", side_effect=lambda ruta, d: guardado.update(d)), \
+             mock.patch.object(en_vivo.urllib.request, "urlopen", return_value=respuesta), \
+             mock.patch.object(en_vivo, "se_puede_insertar", return_value=True):
+            en_vivo.generar()
+        self.assertEqual(guardado["enVivo"]["temas"], [{"id": "BBBBBBBBBBB", "titulo": "UNO - DOS", "segundos": 65}])
+
+
 if __name__ == "__main__":
     unittest.main()
