@@ -2,6 +2,49 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.1
+
+Correcciones de Tocatas y de sus fichas, pedidas después de la 18.0. Las otras páginas no cambian (salvo el zoom del mapa de la Ticketera, ver abajo).
+
+- **Tocatas, nuevo orden (como el boceto):**
+  - Arriba a la izquierda, sonido y movimiento; a su lado, el menú del sitio (la franja roja), solo a lo ancho del muro.
+  - A la izquierda, el plano del circuito. Mientras no eliges un local, vuelve el radar que gira abajo del mapa. La barra de scroll del plano toma los colores del estilo.
+  - El mapa ya no hace zoom con la rueda del mouse, solo con + y −. Esto cambia también el mapa de la Ticketera, que usa el mismo código.
+  - El muro muestra solo «BASURA EN VIVO» y el año (o «XSIEMPRE» con todos los años), con los efectos del banner (rotoscopía y chorreo). Los años 2022 a 2027 son los recortes dibujados por Noctan; un año sin dibujo se arma solo con letras recortadas.
+  - Bajo el título va el buscador, y asoman las primeras tocatas.
+  - En Noctan el muro es de ladrillos (la textura de Noctan), que se repite hacia el lado y hacia arriba.
+  - La línea de tiempo completa va bajo el muro, con más aire para los números.
+  - Fuera «Seleccionar vista»: se va la vista Lista (`js/chat.js`). No tenía logros.
+  - La página parte en TODOS (o en el año del enlace, si trae `?anio=`).
+  - Los detalles del banner siguen en la página, en otros lugares: la alerta «HAZ CLIC AQUÍ» (con su logro) sobre el plano; BM-SCAN junto a la línea de tiempo; la cinta que gira, las estrellas y el aviso, en el muro.
+  - Afiches un poco más grandes, de a 6 por fila (3 y luego 2 en celular).
+- **Cambiar de año desliza el muro:** todo el muro (título, buscador y afiches) se corre hacia el lado a la misma velocidad, junto con la perilla de la línea de tiempo, pasando por los años de en medio. Se queda a la misma altura; si el año siguiente es más corto, queda a la altura equivalente (final con final). En celular también se desliza con el dedo. Con el movimiento apagado, el cambio es inmediato.
+- **Ficha del local:** «tocatas realizadas» ya no sale como un cuadro negro; la lista se lee.
+- **Fichas de tocata en ventanas:**
+  - En Tocatas, una tocata (desde el muro, la ficha del local o el buscador de arriba) se abre en una ventana de BM//OS del estilo elegido, más grande que las otras: se arrastra, se minimiza (queda en una bandeja abajo), se agranda a pantalla completa y se cierra. Puede haber varias abiertas a la vez.
+  - Mientras está abierta, la dirección es la de la ficha (para copiarla o compartirla) y «Atrás» la cierra. Cada ficha sigue teniendo su página propia para los enlaces directos.
+  - En celular, la ventana ocupa la pantalla.
+  - Los huevos y logros de las fichas también funcionan dentro de las ventanas.
+- **Ficha de tocata, nuevo orden:**
+  - Arriba, el afiche y los datos, como antes de la 18.0, con los botones de compartir y de calendario ahí mismo. Fuera el disco que tapaba el timbre «SE HIZO / PRÓXIMAMENTE».
+  - Después, un cuadernillo de papel hueso que se hojea, con animación de página y sonido de hoja (sintetizado desde cero): la tapa; los nombres del cartel en grande, entre [[ ]] y con los colores del afiche (nunca blanco); la descripción, con una o dos fotos si caben; las notas de archivo en las páginas que hagan falta (como transcripción si hablan varias personas); y el registro fotográfico en las páginas que hagan falta. Lo que no existe no aparece.
+  - Parte cerrado y se abre solo al llegar a él (con el movimiento apagado, ya abierto). Se hojea con las esquinas, los botones, las flechas del teclado o deslizando el dedo. En pantallas angostas muestra una página a la vez. Al imprimir salen todas las páginas.
+  - Debajo, «Mandar registro» y anterior / al azar / siguiente, que cambian la ficha dentro de la misma ventana (o la página entera, en la ficha suelta). En la ventana no está «Volver al archivo»; en la ficha suelta sigue y vuelve al afiche exacto, en su año.
+- **Cada estilo, su muro:** los 11 estilos tienen su propio muro, título (cada uno con su letra), línea de tiempo, ventanas y tapa del cuadernillo:
+  - Noctan: ladrillo; huincha de construcción amarilla; ventanas negras con barra roja.
+  - Frutiger: vidrio esmerilado, cielo y burbujas; deslizador de vidrio aqua.
+  - Consola: terminal verde; barra de progreso de texto.
+  - Ventanas: escritorio de Windows 2000; control deslizante gris.
+  - Calico: retazos con stickers de hadas; huincha de costura.
+  - Reactor: planchas negras con franjas de peligro; medidor Geiger.
+  - Blin-blin: terciopelo negro y marcos dorados; cadena de oro.
+  - Ola Sinte: atardecer de 1986 con grilla de neón; ecualizador.
+  - Abisal: fondo del mar; sonar.
+  - Cartón: cartón corrugado, cinta y plumón; huincha de carpintero.
+  - Fotocopia: fotocopia en blanco y negro; regla de oficina.
+- **Materiales nuevos:** ladrillos y recortes de años de Noctan en `assets/muro/` (para sumar un año: `python3 herramientas/recortes_anio.py <png> <año>`); sonido de hoja (`assets/sonidos/hoja.mp3`).
+- **Rendimiento:** CPU en reposo en Tocatas, contra la 17.4: de ~15 % a ~12 % en computador y de ~32 % a ~17 % en celular.
+
 ### Versión 18.0
 
 Cada página es un programa (o un aparato) de BM//OS, con su propia interfaz. Contenido, funciones y logros, los mismos; cambia cómo se presentan. Inicio no cambia (es la portada). Los 11 estilos cambian todas las páginas.

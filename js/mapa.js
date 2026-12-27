@@ -168,7 +168,6 @@ function mapaToner(contenedor, rotulo, escala) {
   // En pantallas táctiles no hay mouse: el HUD muestra el centro del mapa al moverlo y el punto que se toca.
   mapa.on("move", () => { if (!matchMedia("(hover: hover)").matches) mostrarCoordenadas(mapa.getCenter()); });
   mapa.on("click", e => mostrarCoordenadas(e.latlng));
-  mapa.on("click", () => mapa.scrollWheelZoom.enable());
   // NOCLIP (secreto): un clic en LAT 66 LNG 666, que da la vuelta al mundo y cae en Groenlandia.
   // Sin marcador ni nada. Vale en cualquier copia del mapa, con un margen de 12 px (24 px con el dedo).
   mapa.on("click", e => {
@@ -179,7 +178,7 @@ function mapaToner(contenedor, rotulo, escala) {
       document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "secreto8" } }));
     }
   });
-  contenedor.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());
+  // 18.1: la ruedita del mouse nunca hace zoom (antes se prendía con un clic): solo los botones + y −
   return { mapa, zonaHud };
 }
 

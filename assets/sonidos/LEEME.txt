@@ -1,3 +1,3 @@
-18.0: pegar, rasgar, grapa, rueda, zumbido, conectado, mensaje, tecla, bandeja, casete, pitido, imprimir, estuche, carta, ding y
-buzon son sintetizados desde cero para las interfaces de cada página (herramientas/sintetizar_sonidos.py los vuelve a hacer).
+18.0: pegar, rasgar, grapa, rueda, zumbido, conectado, mensaje, tecla, bandeja, casete, pitido, imprimir, estuche, carta, ding,
+buzon y hoja (18.1, el cuadernillo de las fichas) son sintetizados desde cero para las interfaces de cada página (herramientas/sintetizar_sonidos.py los vuelve a hacer).
 Son del colectivo, sin licencia de terceros.

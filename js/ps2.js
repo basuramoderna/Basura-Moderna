@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 18.0
+// CAPA PS2 — versión 18.1
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -214,16 +214,8 @@
   }
   const FORMATO_HORA = new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
   const horaChile = () => FORMATO_HORA.format(new Date());  // 17.3: el formateador se arma una vez, no cada segundo
-  function montarHUD(banner) {
-    const hud = decorativo(crear("div", "hud-ps2"));
-    // Barra de estado
-    const estado = crear("div", "hud-estado");
-    const reloj = crear("span", "hud-reloj", horaChile());
-    estado.append(crear("span", "hud-envivo", "● EN VIVO"), crear("span", "", "CH 66.6"),
-      Object.assign(crear("span", "hud-senal"), { innerHTML: "<i></i><i></i><i></i><i></i>" }),
-      Object.assign(crear("span", "hud-bateria"), { innerHTML: "<i></i>" }), reloj);
-    setInterval(() => { if (!document.hidden) reloj.textContent = horaChile(); }, 1000);
-    // Alerta
+  // Las piezas del HUD, sueltas (18.1: Tocatas las reparte por la página en vez de juntarlas en un banner)
+  function crearAlerta() {
     const alertas = ALERTAS[pagina] || ALERTAS.inicio;
     const alerta = crear("div", "hud-alerta");
     const textoAlerta = crear("span", "", alertas[0]);
@@ -244,21 +236,50 @@
       if (!quieto.matches) { alerta.classList.remove("parpadeo"); void alerta.offsetWidth; alerta.classList.add("parpadeo"); }
       mostrarAlerta(alertas[n]);
     }, 4200);
-    // Radar
+    return alerta;
+  }
+  function crearRadar() {
     const radar = crear("div", "hud-radar");
     const lienzo = crear("canvas"); lienzo.width = 112; lienzo.height = 80;
     radar.append(crear("span", "hud-radar-titulo", "BM-SCAN"), lienzo, crear("span", "hud-radar-pie", "32°47'S 71°12'O"));
-    // Cinta diagonal
+    return { radar, lienzo };
+  }
+  // Cinta diagonal
+  function crearCinta(frase) {
     const cinta = crear("div", "cinta-diagonal");
-    const frase = CINTAS[pagina] || CINTAS.inicio;
     cinta.textContent = Array(4).fill(frase).join("  ★  ");
-    // Dos estrellas de cromo en los bordes
-    [["estrella-cromo.png", "3.5%", "34%", 46], ["estrella-cromo-anillo.png", "93%", "58%", 64]].forEach(([archivo, x, y, tam]) => {
+    return cinta;
+  }
+  function estrellasCromo() {
+    return [["estrella-cromo.png", "3.5%", "34%", 46], ["estrella-cromo-anillo.png", "93%", "58%", 64]].map(([archivo, x, y, tam]) => {
       const e = crear("img", "estrella-cromo");
       e.src = "assets/decoracion/" + archivo; e.alt = "";
       e.style.cssText = `left:${x};top:${y};width:${tam}px`;
-      hud.append(e);
+      return e;
     });
+  }
+  // Anotación con línea: una caja con dos textos y una línea que apunta a algo
+  function crearAnotacion({ textos, caja: lugarCaja, linea: [x1, y1, x2, y2] }) {
+    const nota = decorativo(crear("div", "anotacion"));
+    nota.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" vector-effect="non-scaling-stroke"/></svg><i class="anotacion-punto" style="left:${x2}%;top:${y2}%"></i>`;
+    const caja = crear("div", "anotacion-caja");
+    caja.style.cssText = lugarCaja;
+    caja.append(conCorchetes(textos[0], "anotacion-titulo"), conCorchetes(textos[1]));
+    nota.append(caja);
+    return nota;
+  }
+  function montarHUD(banner) {
+    const hud = decorativo(crear("div", "hud-ps2"));
+    // Barra de estado
+    const estado = crear("div", "hud-estado");
+    const reloj = crear("span", "hud-reloj", horaChile());
+    estado.append(crear("span", "hud-envivo", "● EN VIVO"), crear("span", "", "CH 66.6"),
+      Object.assign(crear("span", "hud-senal"), { innerHTML: "<i></i><i></i><i></i><i></i>" }),
+      Object.assign(crear("span", "hud-bateria"), { innerHTML: "<i></i>" }), reloj);
+    setInterval(() => { if (!document.hidden) reloj.textContent = horaChile(); }, 1000);
+    const alerta = crearAlerta(), { radar, lienzo } = crearRadar(), cinta = crearCinta(CINTAS[pagina] || CINTAS.inicio);
+    // Dos estrellas de cromo en los bordes
+    hud.append(...estrellasCromo());
     // Desde la 7.1 el «EN VIVO / reloj» vive en la barra de sistema de arriba (js/y2k.js).
     if (document.querySelector(".barra-sistema")) hud.append(alerta, radar, cinta);
     else hud.append(estado, alerta, radar, cinta);
@@ -267,18 +288,21 @@
     // Anotación con línea que apunta al dibujo
     const dibujo = banner.querySelector(".raton-portada, .banner-arte");
     const anotacion = ANOTACIONES[pagina];
-    if (dibujo && anotacion) {
-      const nota = decorativo(crear("div", "anotacion"));
-      const [x1, y1, x2, y2] = anotacion.linea;
-      nota.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" vector-effect="non-scaling-stroke"/></svg><i class="anotacion-punto" style="left:${x2}%;top:${y2}%"></i>`;
-      const caja = crear("div", "anotacion-caja");
-      caja.style.cssText = anotacion.caja;
-      caja.append(conCorchetes(anotacion.textos[0], "anotacion-titulo"), conCorchetes(anotacion.textos[1]));
-      nota.append(caja);
-      dibujo.append(nota);
-    }
+    if (dibujo && anotacion) dibujo.append(crearAnotacion(anotacion));
   }
   document.querySelectorAll(".portada, .cab-seccion").forEach(montarHUD);
+  // 18.1: Tocatas no tiene banner. La alerta va arriba del mapa, el BM-SCAN en la línea de tiempo y la cinta, el aviso
+  // y las estrellas en el muro de cada año (js/poste.js los pide con bmHUD.muro, con los datos de ese año).
+  const mandosPoste = document.querySelector(".poste-mandos");
+  if (mandosPoste) {
+    document.querySelector(".poste-plano")?.prepend(crearAlerta());
+    const { radar, lienzo } = crearRadar();
+    document.querySelector(".poste-scan")?.append(radar);
+    radarGlobo(lienzo);
+    window.bmHUD = {
+      muro: dato => [decorativo(crearCinta(dato + "  ★  " + CINTAS.tocatas)), crearAnotacion({ ...ANOTACIONES.tocatas, caja: "left:5%;bottom:3%", linea: [52, 90, 63, 80] }), ...estrellasCromo().map(decorativo)]
+    };
+  }
 
   // ------------------------------------------------------------------
   // Filtros SVG: posterizado (el relieve de los afiches pasó a la fotocopia de js/webcore.js, 13.6)

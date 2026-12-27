@@ -1571,11 +1571,11 @@
     box-shadow: 6px 6px 0 #f2f0e8, 9px 4px 0 rgba(242, 240, 232, .25);
   }
   /* los recortes, fotocopiados: papel con grano y tinta negra (los que eran negros siguen negros) */
-  :root[data-paleta="fotocopia"] .titular-obra .recorte {
+  :root[data-paleta="fotocopia"] :is(.titular-obra, .tapa-titulo) .recorte {
     background: radial-gradient(rgba(0, 0, 0, .2) .6px, transparent 1px) 0 0 / 3px 3px, #f2f0e8;
     color: #0b0b0b;
   }
-  :root[data-paleta="fotocopia"] .titular-obra .recorte.r2 {
+  :root[data-paleta="fotocopia"] :is(.titular-obra, .tapa-titulo) .recorte.r2 {
     background: #0b0b0b;
     color: #f2f0e8;
   }

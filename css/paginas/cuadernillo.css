@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Cuadernillo de la ficha de tocata (18.1, js/cuadernillo.js): papel ahuesado con textura, que se hojea. Abierto
+   muestra dos hojas (pliego); en pantallas angostas, una. Cerrado se ve la tapa sola, centrada. Las esquinas de abajo
+   están dobladas (se levantan al pasar el mouse) y abajo van las flechas con el número de página: pistas de que se
+   puede hojear. El papel es el mismo en todos los estilos; la tapa y los detalles cambian con cada uno (al final).
+   ========================================================================== */
+@layer sitio {
+  .cuadernillo {
+    --papel: #efe7d3;  /* = PAPEL_CUADERNILLO en js/cuadernillo.js (los tonos del cartel se calculan contra este) */
+    --papel-tinta: #1f1b16;
+    --papel-sombra: rgba(60, 40, 10, .28);
+    --hoja-ancho: 400px;
+    --hoja-alto: 544px;
+    --tapa: var(--rojo);
+    --tapa-tinta: #0b0b0b;
+    --tapa-textura: url("../../assets/decoracion/fotocopia-oscura.webp");
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;  /* mide el ancho que tiene para elegir una o dos hojas: no puede encogerse a su contenido */
+    max-width: 900px;
+    margin: 38px auto 28px;
+  }
+  .cuadernillo-libro {
+    position: relative;
+    width: var(--hoja-ancho);
+    height: var(--hoja-alto);
+    perspective: 2400px;
+    transition: transform .64s cubic-bezier(.45, .05, .25, 1);
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .5));
+  }
+  .cuadernillo.doble .cuadernillo-libro { width: calc(var(--hoja-ancho) * 2); }
+  /* cerrado: la tapa (lado derecho) queda al centro */
+  .cuadernillo.doble .cuadernillo-libro[data-estado="cerrado"] { transform: translateX(-25%); }
+  .cuadernillo-lado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--hoja-ancho);
+    height: var(--hoja-alto);
+  }
+  .cuadernillo.doble .lado-der { left: 50%; }
+  .cuadernillo:not(.doble) .lado-izq { display: none; }
+  /* el lomo: la corchetera al medio */
+  .cuadernillo.doble .cuadernillo-libro[data-estado="abierto"]::after {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: 22%;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 56%;
+    background:
+      linear-gradient(#cfd3d8, #7d838a) 0 0 / 100% 26px no-repeat,
+      linear-gradient(#cfd3d8, #7d838a) 0 100% / 100% 26px no-repeat;
+    pointer-events: none;
+  }
+
+  /* ---- la hoja ---- */
+  .hoja {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    background:
+      url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 340px,
+      repeating-linear-gradient(0deg, transparent 0 27px, rgba(120, 90, 40, .07) 27px 28px),
+      var(--papel);
+    background-blend-mode: multiply, normal, normal;
+    color: var(--papel-tinta);
+  }
+  .lado-izq .hoja, .cara-dorso .hoja { box-shadow: inset -22px 0 26px -18px var(--papel-sombra); }
+  .lado-der .hoja, .cara-frente .hoja { box-shadow: inset 22px 0 26px -18px var(--papel-sombra); }
+  .cuadernillo:not(.doble) .hoja { box-shadow: inset 10px 0 14px -10px var(--papel-sombra); }
+  .hoja-cuerpo {
+    position: relative;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 7% 8% 10%;
+    font: 400 max(13px, calc(var(--hoja-ancho) / 25))/1.42 "BM Maquina", var(--mono);
+  }
+  .hoja-rotulo {
+    display: inline-block;
+    margin: 0 0 .7em;
+    padding: .25em .6em .2em;
+    background: var(--papel-tinta);
+    color: var(--papel);
+    font: 400 max(13px, .82em)/1 "BM Esten", var(--display);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    transform: rotate(-1.5deg);
+  }
+  .hoja-numero {
+    position: absolute;
+    right: 0;
+    bottom: 3.4%;
+    left: 0;
+    color: color-mix(in srgb, var(--papel-tinta) 62%, transparent);
+    font: 400 13px/1 "BM Maquina", var(--mono);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  /* hoja 1: el cartel, con los nombres que llenan la hoja (el tamaño lo busca js/cuadernillo.js) */
+  .hoja-cartel .hoja-cuerpo { display: flex; flex-direction: column; }
+  .hoja-cartel .hoja-rotulo { align-self: flex-start; }
+  .cartel-grande {
+    flex: 1 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: .06em .32em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--display);
+    font-weight: 900;
+    line-height: .98;
+    letter-spacing: -.025em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .cartel-grande li { color: var(--tono); }
+  .cartel-grande a { color: inherit; text-decoration: none; }
+  .cartel-grande a:is(:hover, :focus-visible) { text-decoration: underline .08em; text-underline-offset: .08em; }
+  /* hoja 2: la descripción y, si cabe, una o dos fotos */
+  .descripcion-tocata { margin: 0 0 .8em; }
+  .hoja-desc .fechas-gira { margin: 0 0 .6em; padding: 0; list-style: none; }
+  .hoja-desc .fechas-gira li { display: flex; align-items: center; gap: .5em; }
+  .hoja-desc .fechas-gira svg { width: 1.2em; height: 1.2em; flex: none; }
+  .foto-hoja { position: relative; margin: 0; }
+  .foto-hoja .ampliar {
+    display: block;
+    width: 100%;
+    padding: 5% 5% 3%;
+    border: 0;
+    background: #fbfaf6;
+    box-shadow: 1px 2px 0 rgba(0, 0, 0, .25), 0 3px 8px rgba(0, 0, 0, .18);
+    cursor: var(--cursor-mano);
+  }
+  .foto-hoja img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #d9d3c4; }
+  .foto-hoja figcaption {
+    margin-top: .35em;
+    color: color-mix(in srgb, var(--papel-tinta) 75%, transparent);
+    font: 400 13px/1.25 "BM Maquina", var(--mono);
+  }
+  .hoja-desc .foto-hoja { width: 84%; margin: .4em auto .6em; transform: rotate(-1.6deg); }
+  .hoja-desc .foto-hoja + .foto-hoja { transform: rotate(1.4deg); }
+  .hoja-desc .foto-hoja::before,
+  .hoja-fotos .foto-hoja::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -9px;
+    left: 50%;
+    width: 64px;
+    height: 18px;
+    background: var(--scotch, rgba(236, 222, 170, .82));
+    transform: translateX(-50%) rotate(-4deg);
+  }
+  /* las notas: una voz por párrafo, como una transcripción */
+  .nota-voz { margin: 0 0 .75em; }
+  .autor-nota {
+    color: var(--papel-tinta);
+    font-family: "BM Esten", var(--display);
+    font-weight: 400;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: linear-gradient(transparent 55%, color-mix(in srgb, var(--acento) 45%, transparent) 55%);
+  }
+  /* el registro: una hoja de contactos, de a dos fotos por fila */
+  .hoja-fotos .hoja-cuerpo { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 1.1em 7%; }
+  .hoja-fotos .hoja-rotulo { grid-column: 1 / -1; justify-self: start; margin-bottom: 0; }
+  .hoja-fotos .foto-hoja:nth-of-type(odd) { transform: rotate(-1.2deg); }
+  .hoja-fotos .foto-hoja:nth-of-type(even) { transform: rotate(1deg); }
+  /* la última, cuando sobra una página */
+  .hoja-colofon .hoja-cuerpo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1em; text-align: center; }
+  .colofon-fin {
+    margin: 0;
+    padding: .1em .5em;
+    border: .12em solid color-mix(in srgb, var(--acento) 80%, #000);
+    color: color-mix(in srgb, var(--acento) 80%, #000);
+    font: 400 3.2em/1 "BM Esten", var(--display);
+    letter-spacing: .14em;
+    transform: rotate(-8deg);
+    opacity: .85;
+  }
+  .colofon-texto { max-width: 18em; margin: 0; }
+  .colofon-codigo { margin: 0; font: 400 1.1em/1 "BM Letrero", var(--mono); }
+
+  /* ---- la tapa (cambia con cada estilo, abajo) ---- */
+  .tapa {
+    background: var(--tapa-textura) 0 0 / 360px, var(--tapa);
+    background-blend-mode: multiply, normal;
+    color: var(--tapa-tinta);
+  }
+  .tapa .hoja-cuerpo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .55em;
+    padding: 9% 9% 8%;
+    text-align: center;
+  }
+  .tapa-serie { margin: 0; font: 400 13px/1.2 "BM Esten", var(--display); letter-spacing: .14em; text-transform: uppercase; }
+  .tapa-codigo {
+    margin: 0;
+    padding: .15em .5em;
+    background: var(--tapa-tinta);
+    color: var(--tapa);
+    font: 400 max(13px, .9em)/1 "BM Letrero", var(--mono);
+  }
+  .tapa-titulo {
+    margin: .2em 0 0;
+    font: 400 1.5em/1.1 var(--display);
+  }
+  .tapa-titulo .recortes { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .12em .28em; }
+  .tapa-afiche {
+    flex: 1 1 0;
+    min-height: 0;
+    max-width: 64%;
+    object-fit: contain;
+    border: 6px solid #fbfaf6;
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, .45);
+    transform: rotate(2deg);
+  }
+  .tapa-fecha { margin: 0; font: 400 max(13px, .9em)/1.2 "BM Maquina", var(--mono); }
+  .tapa-abrir {
+    position: absolute;
+    right: 6%;
+    bottom: 5%;
+    padding: .3em .7em;
+    background: var(--acido);
+    color: #0b0b0b;
+    font: 400 max(13px, .95em)/1 "BM Plumon", var(--letra-texto);
+    transform: rotate(-6deg);
+    box-shadow: 2px 2px 0 #000;
+  }
+  .cuadernillo-libro[data-estado="cerrado"] .tapa-abrir { animation: tapa-llama 2.4s steps(4) infinite; }
+  @keyframes tapa-llama { 0%, 70%, 100% { transform: rotate(-6deg); } 80% { transform: rotate(-2deg) translateX(4px); } 90% { transform: rotate(-8deg) translateX(-2px); } }
+
+  /* ---- la hoja que gira ---- */
+  .cuadernillo-volteo {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    width: var(--hoja-ancho);
+    height: var(--hoja-alto);
+    transform-style: preserve-3d;
+    transform-origin: left center;
+    pointer-events: none;
+  }
+  .cuadernillo.doble .cuadernillo-volteo.sobre-der { left: 50%; }
+  .cuadernillo-volteo.sobre-izq { transform-origin: right center; }
+  .cara {
+    position: absolute;
+    inset: 0;
+    background: var(--papel);
+    backface-visibility: hidden;
+  }
+  .cara-dorso { transform: rotateY(180deg); }
+  /* una hoja a la vez: el dorso de la que se levanta es papel en blanco */
+  .cara-dorso:empty { background: url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 340px, var(--papel); background-blend-mode: multiply; }
+
+  /* ---- pistas para hojear: esquinas dobladas y las flechas de abajo ---- */
+  .cuadernillo-esquina {
+    position: absolute;
+    z-index: 5;
+    bottom: 0;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: var(--cursor-mano);
+  }
+  .esquina-adelante { right: 0; }
+  .esquina-atras { left: 0; }
+  .cuadernillo-esquina::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 50%, #d9cfb6 50%, #f6f0e0 78%, #cbbf9f);
+    box-shadow: -2px -2px 4px rgba(0, 0, 0, .18);
+    transform-origin: 100% 100%;
+    transition: transform .18s steps(3);
+  }
+  .esquina-atras::before { transform: scaleX(-1); transform-origin: 0 100%; }
+  .esquina-adelante:is(:hover, :focus-visible)::before { transform: scale(1.5); }
+  .esquina-atras:is(:hover, :focus-visible)::before { transform: scaleX(-1.5) scaleY(1.5); }
+  .cuadernillo-esquina:disabled { display: none; }
+  .cuadernillo-esquina:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; }
+  .cuadernillo-libro[data-estado="cerrado"] .esquina-adelante::before { animation: esquina-llama 2.4s steps(3) infinite; }
+  @keyframes esquina-llama { 0%, 75%, 100% { transform: scale(1); } 85% { transform: scale(1.45); } }
+  .cuadernillo-mandos {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px;
+    background: var(--papel);
+    color: var(--papel-tinta);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, .5);
+    transform: rotate(-.6deg);
+  }
+  .cuadernillo-paso {
+    width: 40px;
+    height: 34px;
+    padding: 0;
+    border: 2px solid var(--papel-tinta);
+    background: #fbfaf6;
+    color: var(--papel-tinta);
+    font: 400 1rem/1 var(--mono);
+    box-shadow: 2px 2px 0 var(--papel-tinta);
+    cursor: var(--cursor-mano);
+  }
+  .cuadernillo-paso:disabled { opacity: .35; cursor: default; box-shadow: none; }
+  .cuadernillo-paso:not(:disabled):active { transform: translate(2px, 2px); box-shadow: none; }
+  .cuadernillo-folio { min-width: 15ch; margin: 0; font: 400 13px/1.2 "BM Maquina", var(--mono); text-align: center; }
+  /* donde se miden las hojas antes de mostrarlas */
+  .cuadernillo-taller {
+    position: absolute;
+    top: 0;
+    left: -10000px;
+    width: var(--hoja-ancho);
+    height: var(--hoja-alto);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .cuadernillo-taller .hoja { position: absolute; inset: 0; }
+  .cuadernillo-impresion { display: none; }
+  :root.quieto .cuadernillo .tapa-abrir,
+  :root.quieto .cuadernillo .esquina-adelante::before { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .cuadernillo-libro { transition: none; }
+    .cuadernillo .tapa-abrir,
+    .cuadernillo .cuadernillo-esquina::before { animation: none; }
+  }
+
+  /* ---- la tapa de cada estilo ---- */
+  :root[data-paleta="aero"] .cuadernillo { --tapa: #7fd0ff; --tapa-tinta: #052a46; --tapa-textura: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .7), transparent 45%); }
+  :root[data-paleta="aero"] .tapa { background: radial-gradient(circle at 26% 14%, rgba(255, 255, 255, .85), transparent 38%), linear-gradient(170deg, #c9f0ff, #3aa6e6 60%, #1b6fb4); }
+  :root[data-paleta="mate"] .cuadernillo { --tapa: #121412; --tapa-tinta: #3dff7a; }
+  :root[data-paleta="mate"] .tapa { background: repeating-linear-gradient(0deg, rgba(61, 255, 122, .06) 0 2px, transparent 2px 4px), #0a0c0a; }
+  :root[data-paleta="mate"] .tapa-codigo { background: #3dff7a; color: #0a0c0a; }
+  :root[data-paleta="w2k"] .cuadernillo { --tapa: #d4d0c8; --tapa-tinta: #000; }
+  :root[data-paleta="w2k"] .tapa { background: linear-gradient(90deg, #0a246a, #a6caf0) top / 100% 13% no-repeat, #d4d0c8; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040; }
+  :root[data-paleta="w2k"] .tapa-serie { color: #fff; }
+  :root[data-paleta="calico"] .cuadernillo { --tapa: #ffd6ea; --tapa-tinta: #3a0d26; }
+  :root[data-paleta="calico"] .tapa { background: radial-gradient(circle at 18% 22%, #f08a24 0 16%, transparent 16.5%), radial-gradient(circle at 84% 70%, #241a18 0 13%, transparent 13.5%), radial-gradient(circle at 70% 18%, #f08a24 0 9%, transparent 9.5%), #fff3e4; }
+  :root[data-paleta="acido"] .cuadernillo { --tapa: #b4f01a; --tapa-tinta: #0a0a0a; }
+  :root[data-paleta="acido"] .tapa { background: repeating-linear-gradient(-45deg, #0a0a0a 0 14px, #b4f01a 14px 28px) top / 100% 11% no-repeat, repeating-linear-gradient(-45deg, #0a0a0a 0 14px, #b4f01a 14px 28px) bottom / 100% 11% no-repeat, #b4f01a; }
+  :root[data-paleta="oro"] .cuadernillo { --tapa: #d9a93c; --tapa-tinta: #2a1b00; }
+  :root[data-paleta="oro"] .tapa { background: linear-gradient(135deg, #fff2bf, #d9a93c 30%, #8a5a00 52%, #f3d27a 70%, #b9862b); box-shadow: inset 0 0 0 8px rgba(42, 27, 0, .35); }
+  :root[data-paleta="sinte"] .cuadernillo { --tapa: #2a0a4a; --tapa-tinta: #f6d8ff; }
+  :root[data-paleta="sinte"] .tapa { background: linear-gradient(transparent 62%, #ff6ec7 62% 64%, transparent 64%), repeating-linear-gradient(90deg, rgba(43, 253, 255, .3) 0 1px, transparent 1px 34px) bottom / 100% 36% no-repeat, linear-gradient(#12002b, #6b1fd1 55%, #ff6ec7); }
+  :root[data-paleta="sinte"] .tapa-codigo { background: #2bfdff; color: #12002b; }
+  :root[data-paleta="abisal"] .cuadernillo { --tapa: #0b2a3d; --tapa-tinta: #c8fff6; }
+  :root[data-paleta="abisal"] .tapa { background: radial-gradient(circle at 70% 30%, rgba(25, 211, 197, .35), transparent 40%), radial-gradient(circle at 20% 80%, rgba(255, 122, 217, .25), transparent 35%), linear-gradient(#0b2a3d, #00101a); }
+  :root[data-paleta="abisal"] .tapa-codigo { background: #19d3c5; color: #00101a; }
+  :root[data-paleta="carton"] .cuadernillo { --tapa: #b8915f; --tapa-tinta: #1c1209; }
+  :root[data-paleta="carton"] .tapa { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 3px, transparent 3px 9px), linear-gradient(transparent 46%, rgba(220, 200, 150, .7) 46% 54%, transparent 54%), #b8915f; }
+  :root[data-paleta="fotocopia"] .cuadernillo { --tapa: #f3f2ec; --tapa-tinta: #000; --tapa-textura: url("../../assets/decoracion/fotocopia-oscura.webp"); }
+  :root[data-paleta="fotocopia"] .tapa { background: url("../../assets/decoracion/fotocopia-oscura.webp") 0 0 / 280px, #fff; background-blend-mode: soft-light; }
+  :root[data-paleta="fotocopia"] .tapa-afiche { filter: grayscale(1) contrast(1.3); }
+
+  @media print {
+    .cuadernillo-libro, .cuadernillo-mandos { display: none; }
+    .cuadernillo-impresion { display: grid; gap: 6mm; }
+    .cuadernillo-impresion .hoja { break-inside: avoid; box-shadow: none; border: 1px solid #000; }
+  }
+}

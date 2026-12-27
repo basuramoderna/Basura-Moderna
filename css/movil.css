@@ -232,12 +232,5 @@
     .ventana-barra {
       min-height: 30px;
     }
-    /* Sala de chat: sin la columna de ping; el botón conectar cabe */
-    .chatrooms td:nth-child(3) {
-      display: none;
-    }
-    .chatrooms-conectar {
-      font-size: 13px;
-    }
   }
 }

@@ -162,14 +162,15 @@ function dialogoNoEncontrado({ archivo, titulo, texto, acciones }) {
 
 // Cambio de canal a otra página: golpe de nieve en pantalla completa con el número de canal
 // (tocata aleatoria y artista aleatorio). Con movimiento apagado, va directo.
-function zappingA(destino, rotulo) {
-  if (movimientoReducido.matches) { location.href = destino; return; }
-  const nieve = nodo("div", "nieve-zapping");
+// 18.1: con «dentro», la nieve tapa esa caja (una ventanita de ficha) y al final llama a «alTerminar» en vez de irse
+function zappingA(destino, rotulo, { dentro = null, alTerminar = null } = {}) {
+  if (movimientoReducido.matches) { if (alTerminar) alTerminar(); else location.href = destino; return; }
+  const nieve = nodo("div", "nieve-zapping" + (dentro ? " en-caja" : ""));
   nieve.setAttribute("aria-hidden", "true");
   const lienzo = nodo("canvas");
   lienzo.width = 240; lienzo.height = 160;
   nieve.append(lienzo, nodo("span", "", rotulo));
-  document.body.append(nieve);
+  (dentro || document.body).append(nieve);
   window.sonidoEfecto?.("conexion", { largo: .45, volumen: .3 });  // sintonizar otro canal (sin ruido blanco)
   const ctx = lienzo.getContext("2d", { alpha: false });
   const texturas = texturasDeRuido(4, 105, 52, 128).map(t => ctx.createPattern(t, "repeat"));
@@ -179,7 +180,7 @@ function zappingA(destino, rotulo) {
     ctx.fillStyle = texturas[cuadro++ % texturas.length];
     ctx.fillRect(0, 0, 400, 300);
   }, 50);
-  setTimeout(() => { clearInterval(reloj); location.href = destino; }, 520);
+  setTimeout(() => { clearInterval(reloj); if (alTerminar) { nieve.remove(); alTerminar(); } else location.href = destino; }, 520);
 }
 addEventListener("pageshow", () => document.querySelectorAll(".nieve-zapping").forEach(n => n.remove()));
 
@@ -486,7 +487,8 @@ const svgSemaforo = quieto => boton88(quieto ? "#c4161c" : "#1f9d3a",
 
 // 13.9: en el banner, los interruptores son una cápsula de cromo con pantallita verde (como la piel «Metrix»
 // de la carpeta del colectivo): luz, ícono, rótulo y ON/OFF. En el pie siguen siendo botones de 88 × 31.
-const hayBanner = () => !!document.querySelector(".cab-seccion, .portada");
+// 18.1: Tocatas ya no tiene banner, pero sí su ranura de controles (arriba del mapa): ahí van los de cápsula
+const hayBanner = () => !!document.querySelector(".cab-seccion, .portada, .poste-mandos");
 const interruptorLCD = (rotulo, si, icono) =>
   '<span class="lcd-led" aria-hidden="true"></span><svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-texto" aria-hidden="true">' + rotulo + "<b>" + (si ? "ON" : "OFF") + "</b></span>";
 
@@ -495,7 +497,7 @@ const interruptorLCD = (rotulo, si, icono) =>
 let cajaControles = null;
 function controles() {
   if (cajaControles) return cajaControles;
-  const banner = document.querySelector(".cab-seccion, .portada");
+  const banner = document.querySelector(".cab-seccion, .portada, .poste-mandos");
   if (banner) {
     cajaControles = nodo("div", "controles-banner");
     cajaControles.setAttribute("role", "group");
