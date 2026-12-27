@@ -286,7 +286,7 @@ async function montarManifiesto() {
   if (!escritorio) return;
   const boton = escritorio.querySelector(".boton-descubrir");
   const aviso = document.getElementById("estado-manifiesto");
-  const datos = await fetch("data/inicio.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  const datos = await fetch("data/inicio.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}));
   const papeles = datos.manifiesto || [];
   const fotos = datos.fotos || [];
   // foto k va después del papel floor((k + 1) · papeles / fotos): repartidas parejo
@@ -390,7 +390,7 @@ document.querySelectorAll(".tiras-contacto .tira").forEach(tira => tira.addEvent
 async function montarColegas() {
   const caja = document.getElementById("carrusel-colegas");
   if (!caja) return;
-  const { colegas = [] } = await fetch("data/colegas.json", { cache: "no-cache" }).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  const { colegas = [] } = await fetch("data/colegas.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}));
   if (!colegas.length) { caja.closest("section").hidden = true; return; }
   const botones = colegas.map((c, i) => {
     const b = Object.assign(nodo("button", "colega"), { type: "button" });
@@ -416,7 +416,9 @@ async function montarColegas() {
   contador.setAttribute("aria-hidden", "true");
   const controles = nodo("div", "colegas-controles");
   controles.append(play, deslizador, contador);
-  const sobra = () => fila.scrollWidth - fila.clientWidth;
+  // 17.3: lo que sobra de la fila se mide cuando cambia el tamaño, no en cada cuadro (medir obliga a recalcular el diseño)
+  let medida = 0;
+  const sobra = () => medida;
   const llenar = () => deslizador.style.setProperty("--lleno", deslizador.value / 10 + "%");  // el riel se pinta hasta la perilla
   let andando = !movimientoReducido.matches, encima = false, visible = false, fase = "avanza", espera = 0, pos = 0, antes = 0, pedido = 0;
   const pintarPlay = () => {
@@ -452,9 +454,11 @@ async function montarColegas() {
   fila.addEventListener("mouseenter", () => { encima = true; });
   fila.addEventListener("mouseleave", () => { encima = false; pos = fila.scrollLeft; });
   fila.addEventListener("scroll", () => { deslizador.value = sobra() > 0 ? Math.round(fila.scrollLeft / sobra() * 1000) : 0; llenar(); if (!andando) pintarContador(); }, { passive: true });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; seguir(); }).observe(fila);
-  const medir = () => { controles.hidden = sobra() <= 1; };
-  new ResizeObserver(medir).observe(fila);
+  new IntersectionObserver(([e]) => { visible = seVe(e); seguir(); }, SE_VE).observe(fila);
+  const medir = () => { medida = fila.scrollWidth - fila.clientWidth; controles.hidden = medida <= 1; };
+  const tamano = new ResizeObserver(medir);
+  tamano.observe(fila);
+  if (fila.lastElementChild) tamano.observe(fila.lastElementChild);
   const contenedor = nodo("div", "colegas-fila");
   contenedor.append(fila, controles);
   caja.replaceWith(contenedor);

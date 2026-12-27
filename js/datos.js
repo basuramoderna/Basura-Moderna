@@ -7,7 +7,10 @@ window.datosListos = (async () => {
   // Si un archivo secundario falla, el sitio sigue funcionando con lo demás; solo las tocatas son imprescindibles.
   const leidos = await Promise.all(archivos.map(async nombre => {
     try {
-      const respuesta = await fetch("data/" + nombre + ".json", { cache: "no-cache" });
+      // 17.3: la cabeza de la página ya los pidió (window.bmDatos, herramientas/plantillas/cabeza.html) mientras se
+      // bajaban el CSS y los scripts; si no alcanzó (o falló), se piden aquí. Caché normal del navegador: GitHub Pages
+      // guarda 10 minutos, igual que las páginas, así que datos y HTML quedan siempre de la misma vuelta.
+      const respuesta = await (window.bmDatos?.[nombre] || fetch("data/" + nombre + ".json")) || await fetch("data/" + nombre + ".json");
       if (!respuesta.ok) throw new Error("No se pudo leer data/" + nombre + ".json");
       return await respuesta.json();
     } catch (error) {

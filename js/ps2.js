@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 17.2
+// CAPA PS2 — versión 17.3
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -212,9 +212,8 @@
     }
     return contenedor;
   }
-  function horaChile() {
-    return new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).format(new Date());
-  }
+  const FORMATO_HORA = new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+  const horaChile = () => FORMATO_HORA.format(new Date());  // 17.3: el formateador se arma una vez, no cada segundo
   function montarHUD(banner) {
     const hud = decorativo(crear("div", "hud-ps2"));
     // Barra de estado

@@ -268,11 +268,17 @@ export function correoEntradas(p, evento, responder) {
 
 const leerSitio = n => fetch(`${SITIO}/data/${n}.json`, { cf: { cacheTtl: 60 } }).then(r => r.json());
 
+// 17.3: el aviso de Flow y el regreso de la persona llegan casi juntos; los dos veían «no enviado» y salían
+// dos correos. Ahora el envío se reserva en la base (enviado = 2) y solo manda quien logra reservarlo.
+// shortcut: si el Worker se cae justo entre reservar y enviar, ese pedido no reintenta el correo (las entradas
+// igual se ven en el enlace al que vuelve la persona); revisar a mano si alguna vez queda un enviado = 2.
 async function enviarEntradas(env, p) {
+  const reserva = await env.VENTAS.prepare("UPDATE pedidos SET enviado = 2 WHERE orden = ?1 AND enviado = 0").bind(p.orden).run();
+  if (!reserva.meta?.changes) return false;
   const evento = await leerSitio("tocatas").then(d => (d.tocatas || []).find(t => t.id === p.tocata)).catch(() => null);
-  const envio = await avisar(correoEntradas(p, evento, env.DESTINO || "contacto@basuramoderna.cl"), env);
-  if (envio.ok) await env.VENTAS.prepare("UPDATE pedidos SET enviado = 1 WHERE orden = ?1").bind(p.orden).run();
-  return envio.ok;
+  const ok = await avisar(correoEntradas(p, evento, env.DESTINO || "contacto@basuramoderna.cl"), env).then(r => r.ok, () => false);
+  await env.VENTAS.prepare("UPDATE pedidos SET enviado = ?2 WHERE orden = ?1").bind(p.orden, ok ? 1 : 0).run();
+  return ok;
 }
 
 async function venta(request, env, ruta, origen) {
@@ -307,11 +313,12 @@ async function venta(request, env, ruta, origen) {
     let estado = null;
     if (token) {
       const pago = await flow(env, "payment/getStatus", { token }, "GET").catch(() => null);
+      // 17.3: si Flow no contesta, el aviso no se da por recibido: con un error, Flow lo vuelve a mandar
+      if (!pago && ruta === "/flow/confirmacion") return new Response("reintentar", { status: 500 });
       const fila = pago && await db.prepare("SELECT * FROM pedidos WHERE orden = ?1").bind(String(pago.commerceOrder)).first();
       if (fila) {
         if (pago.status === 2 && Number(pago.amount) === fila.monto) {
-          const p = await marcarPagado(db, fila.orden);
-          if (!p.enviado) await enviarEntradas(env, p);
+          await enviarEntradas(env, await marcarPagado(db, fila.orden));
         } else if (pago.status === 3 || pago.status === 4) {
           await db.prepare("UPDATE pedidos SET estado = 'rechazado' WHERE orden = ?1 AND estado = 'pendiente'").bind(fila.orden).run();
         }

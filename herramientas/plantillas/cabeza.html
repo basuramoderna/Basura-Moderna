@@ -31,6 +31,13 @@
         raiz.classList.add("cortando");
       }
     } catch (e) {}
+    // 17.3: los datos del sitio se piden ya, mientras se baja lo demás (js/datos.js los recoge; si falla, los pide él)
+    if (window.fetch) {
+      window.bmDatos = {};
+      ["tocatas", "artistas", "radio", "editorial", "sitio", "espejo", "codigos"].forEach(function (n) {
+        window.bmDatos[n] = fetch("data/" + n + ".json").catch(function () { return null; });
+      });
+    }
   })();
 </script>
 <link rel="stylesheet" href="css/todo.css?v={version}">
