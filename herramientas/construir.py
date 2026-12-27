@@ -13,7 +13,7 @@ Pasos:
   compartir    fichas con dirección propia (tocatas/BMT001/…, artistas/BMA001/…) compartir.py
   calendario   cartelera.ics para suscribirse                               calendario.py
   tipografias  versión web, licencia OFL y .zip de cada tipografía de Laucha  tipografias.py
-  en_vivo      temas y duraciones de la lista de 66.6 EN VIVO (con internet)  en_vivo.py
+  en_vivo      canciones de 66.6 EN VIVO bloqueadas fuera de YouTube (con internet)  en_vivo.py
 """
 import sys
 

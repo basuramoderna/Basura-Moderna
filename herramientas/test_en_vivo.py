@@ -1,17 +1,19 @@
-"""python3 herramientas/test_en_vivo.py — lectura de la lista de 66.6 EN VIVO."""
-import json
+"""python3 herramientas/test_en_vivo.py — 66.6 EN VIVO marca las canciones bloqueadas fuera de YouTube."""
 import unittest
+from unittest import mock
 
-from en_vivo import temas_de
+import en_vivo
 
 
-class Temas(unittest.TestCase):
-    def test_lee_videos_y_salta_los_sin_duracion(self):
-        datos = {"a": [{"playlistVideoRenderer": {"videoId": "x1", "lengthSeconds": "61", "title": {"runs": [{"text": "Uno"}, {"text": " y dos"}]}}},
-                       {"playlistVideoRenderer": {"videoId": "x2", "title": {"runs": [{"text": "Privado"}]}}}]}
-        html = "<script>var ytInitialData = " + json.dumps(datos) + ";</script>"
-        self.assertEqual(temas_de(html), [{"id": "x1", "titulo": "Uno y dos", "segundos": 61}])
-        self.assertEqual(temas_de("<html>nada</html>"), [])
+class Bloqueadas(unittest.TestCase):
+    def test_marca_y_desmarca(self):
+        datos = {"enVivo": {"temas": [{"id": "a", "segundos": 60}, {"id": "b", "segundos": 60, "bloqueado": True}, {"id": "c", "segundos": 60}]}}
+        guardado = {}
+        with mock.patch.object(en_vivo, "leer_json", return_value=datos), \
+             mock.patch.object(en_vivo, "escribir_json", side_effect=lambda ruta, d: guardado.update(d)), \
+             mock.patch.object(en_vivo, "se_puede_insertar", side_effect=lambda v: v != "a"):
+            en_vivo.generar()
+        self.assertEqual([t.get("bloqueado") for t in guardado["enVivo"]["temas"]], [True, None, None])
 
 
 if __name__ == "__main__":
