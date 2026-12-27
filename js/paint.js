@@ -1,4 +1,4 @@
-// Editorial Laucha como Paint de Windows 98 (17.1). En pantallas grandes (y por ahora solo en Noctan, lo decide
+// Editorial Laucha como Paint de Windows 98 (17.1; 17.2: en todos los estilos). En pantallas grandes (lo decide
 // css/paginas/paint.css) la página no se scrollea: los botones de la izquierda cambian lo que muestra el lienzo,
 // con la pasada de luz de la fotocopiadora, y abajo hay herramientas y colores para dibujar encima, en capas.
 // Los dibujos viven solo mientras la página está abierta: no se guardan en ninguna parte (se pueden bajar en PNG).
@@ -40,14 +40,21 @@
   addEventListener("hashchange", () => mostrar(location.hash.slice(1)));  // el buscador lleva a editorial#tipografias
   mostrar(location.hash.slice(1), false);
 
-  // Sonido y movimiento viven en el banner; en el Paint el banner no siempre se ve, así que bajan a la columna
+  // Sonido y movimiento viven en el banner; en el Paint el banner no siempre se ve, así que bajan a la columna.
+  // 17.2: el menú del sitio también entra al Paint, abajo a la derecha, para dejarle más alto al lienzo.
   const pieIzquierdo = nodo("div", "paint-pie-izq");
-  paint.append(pieIzquierdo);
+  const abajo = nodo("div", "paint-abajo");
+  abajo.append(document.getElementById("paint-herramientas"));
+  paint.append(pieIzquierdo, abajo);
+  const menu = document.querySelector(".franja-localidades");
   // html.en-paint: sin scroll no hay barra de anclas (js/y2k.js) ni adornos a los costados
   const ajustarModo = () => {
-    document.documentElement.classList.toggle("en-paint", enPaint());
+    const si = enPaint();
+    document.documentElement.classList.toggle("en-paint", si);
     const controles = document.querySelector(".controles-banner");
-    if (controles) enPaint() ? pieIzquierdo.prepend(controles) : secciones[0].append(controles);
+    if (controles) si ? pieIzquierdo.prepend(controles) : secciones[0].append(controles);
+    if (menu && si && menu.parentNode !== abajo) abajo.append(menu);
+    else if (menu && !si && menu.parentNode === abajo) paint.before(menu);
   };
   matchMedia("(min-width: 1000px)").addEventListener("change", ajustarModo);
   new MutationObserver(ajustarModo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-paleta"] });
@@ -344,7 +351,7 @@
   // ---- 4. Mostrar capas: la lista para elegir, ocultar y borrar capas, y bajar el dibujo ----
   const botonCapas = Object.assign(nodo("button", "paint-boton-capas", "Mostrar capas"), { type: "button" });
   botonCapas.setAttribute("aria-expanded", "false");
-  pieIzquierdo.append(botonCapas);
+  paint.append(botonCapas);
   let ventanaCapas = null;
   const listaCapas = nodo("ul", "paint-lista-capas");
   const accionesCapas = nodo("div", "paint-acciones-capas");
