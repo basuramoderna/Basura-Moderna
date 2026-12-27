@@ -18,6 +18,7 @@ Pasos:
 import sys
 
 import calendario
+import cartelera_celu
 import codigos
 import compartir
 import en_vivo
@@ -32,6 +33,7 @@ def main():
     imagenes.generar(con_red)
     codigos.generar()
     compartir.generar()
+    cartelera_celu.generar()
     calendario.generar()
     tipografias.generar()
     en_vivo.generar(con_red)

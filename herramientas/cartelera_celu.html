@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartelera · Basura Moderna</title>
+<meta name="description" content="{{descripcion}}">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Basura Moderna">
+<meta property="og:title" content="Cartelera · Basura Moderna">
+<meta property="og:description" content="{{descripcion}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{imagen}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/marcas/icono-rajon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/marcas/icono-180.png">
+<link rel="preload" href="../assets/fuentes/roboto-negra.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Plantilla de herramientas/cartelera_celu.py: cartelera/index.html se arma sola, no editarla a mano. -->
+<style>
+@font-face { font-family: "BM Negra"; src: url("../assets/fuentes/roboto-negra.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "BM Mono"; src: url("../assets/fuentes/dejavu-mono.woff2") format("woff2"); font-display: swap; }
+:root {
+  --negro: #101010; --tinta: #0b0b0b; --carbon: #1a1a1a; --hueso: #f1f0e9; --gris: #b9b6ab;
+  --rojo: #ff372f; --rojo-hondo: #c81e17; --amarillo: #ffd400;
+  --negra: "BM Negra", "Arial Black", Impact, system-ui, sans-serif;
+  --mono: "BM Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh; color: var(--hueso); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* trama de fotocopia hecha con CSS: no pesa nada */
+  background: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1.4px) 0 0 / 5px 5px, var(--negro);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.saltar { position: absolute; left: 8px; top: -60px; z-index: 2; padding: 10px 14px; background: var(--amarillo); color: var(--tinta); font-weight: 700; }
+.saltar:focus { top: 8px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.cinta { height: 12px; background: repeating-linear-gradient(-45deg, var(--amarillo) 0 12px, var(--tinta) 12px 24px); }
+.cabeza { padding: 22px 16px 10px; text-align: center; border-bottom: 3px solid var(--rojo-hondo); background: linear-gradient(var(--tinta), transparent); }
+.logo { width: min(100%, 480px); margin: 0 auto; filter: drop-shadow(3px 3px 0 var(--rojo-hondo)); }
+.lema { margin: 12px 0 0; font: 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.lema b { color: var(--rojo); font-weight: 400; }
+.lema span { white-space: nowrap; }
+
+main { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+section { padding-top: 34px; }
+.pildora {
+  display: table; margin: 0 auto 14px; padding: 8px 18px 7px; background: var(--tinta); border: 3px solid var(--hueso);
+  box-shadow: 4px 4px 0 var(--rojo-hondo); font: 900 italic 20px/1 var(--negra); letter-spacing: .1em; text-transform: uppercase;
+}
+.cuenta { margin: 0 0 6px; text-align: center; }
+.cuenta b { display: inline-block; padding: 3px 10px; background: var(--rojo); color: var(--tinta); font: 700 15px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+.ayuda { margin: 0 0 10px; text-align: center; font: 14px/1.4 var(--mono); color: var(--gris); }
+
+.afiche { display: block; border: 3px solid var(--hueso); box-shadow: 8px 8px 0 var(--rojo-hondo); background: var(--carbon); -webkit-tap-highlight-color: transparent; }
+.afiche:active { transform: translate(3px, 3px); box-shadow: 5px 5px 0 var(--rojo-hondo); }
+
+.boleto {
+  position: relative; margin-top: 22px; padding: 18px 16px 18px 30px; color: var(--tinta);
+  background: radial-gradient(rgba(0, 0, 0, .07) 1px, transparent 1.3px) 0 0 / 4px 4px, var(--hueso);
+  border-left: 14px solid var(--rojo); box-shadow: 6px 6px 0 var(--tinta);
+}
+.boleto::after { content: ""; position: absolute; left: -14px; top: 50%; width: 14px; height: 28px; margin-top: -14px; background: var(--negro); border-radius: 0 14px 14px 0; }
+.numero { display: inline-block; margin: 0 0 8px; padding: 3px 8px; background: var(--tinta); color: var(--hueso); font: 700 14px/1.3 var(--mono); }
+.boleto h3 { margin: 0 0 12px; font: 900 28px/1.05 var(--negra); letter-spacing: -.01em; }
+.desc { margin: 0 0 14px; }
+.bandas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
+.bandas li { padding: 5px 9px 4px; border: 2px solid var(--tinta); font: 900 15px/1.2 var(--negra); text-transform: uppercase; }
+.bandas li.organiza { background: var(--tinta); color: var(--hueso); }
+dl { margin: 0 0 14px; padding-top: 12px; border-top: 2px dashed rgba(0, 0, 0, .35); }
+dl div { margin-bottom: 8px; }
+dt { font: 13px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: #555; }
+dd { margin: 0; font-weight: 700; }
+dd::first-letter { text-transform: uppercase; }
+dd a { font-weight: 400; color: var(--rojo-hondo); }
+.tramos { margin: 0 0 16px; padding: 0; list-style: none; border-top: 2px dashed rgba(0, 0, 0, .35); }
+.tramos li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 0; border-bottom: 1px dashed rgba(0, 0, 0, .3); }
+.tramos span { flex: 1; }
+.tramos b { font: 700 16px/1.3 var(--mono); }
+.tramos .agotada span, .tramos .agotada b { text-decoration: line-through; color: #666; }
+.tramos em { font: 700 13px/1 var(--mono); font-style: normal; padding: 3px 6px; background: var(--rojo-hondo); color: #fff; text-transform: uppercase; }
+.comprar {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 10px 16px;
+  background: var(--rojo-hondo); color: #fff; border: 3px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta);
+  font: 900 20px/1.1 var(--negra); text-transform: uppercase; text-decoration: none; letter-spacing: .03em;
+}
+.comprar:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--tinta); }
+.nota { margin: 10px 0 0; font: 13px/1.4 var(--mono); color: #444; text-align: center; }
+.compartir {
+  width: 100%; min-height: 48px; margin-top: 12px; background: transparent; color: var(--tinta); border: 2px solid var(--tinta);
+  font: 900 16px/1 var(--negra); text-transform: uppercase; cursor: pointer;
+}
+.vacio { padding-left: 16px; text-align: center; }
+.vacio a { color: var(--rojo-hondo); font-weight: 700; }
+
+.despues ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.fila { display: grid; grid-template-columns: 80px 1fr; gap: 12px; align-items: center; padding: 8px; text-decoration: none; background: var(--carbon); border: 2px solid #333; }
+.fila img, .sin-afiche { width: 80px; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid var(--hueso); background: #2a2a2a; }
+.fila time { display: block; font: 13px/1.4 var(--mono); color: var(--rojo); text-transform: uppercase; }
+.fila b { display: block; font: 900 18px/1.15 var(--negra); }
+.fila small { display: block; font-size: 14px; color: var(--gris); }
+
+.carrusel {
+  display: flex; gap: 12px; margin: 0 -16px; padding: 4px 16px 16px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: thin; scrollbar-color: var(--rojo-hondo) transparent;
+}
+.carrusel li { flex: 0 0 142px; scroll-snap-align: start; }
+.carrusel a { display: block; text-decoration: none; }
+.carrusel img { width: 142px; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid var(--hueso); background: var(--carbon); }
+.carrusel time { display: block; margin-top: 6px; font: 13px/1.3 var(--mono); color: var(--rojo); text-transform: uppercase; }
+.carrusel b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 900 15px/1.2 var(--negra); }
+.carrusel .todas a {
+  display: flex; align-items: center; justify-content: center; height: calc(142px * 5 / 4 + 4px); padding: 12px; text-align: center;
+  border: 2px dashed var(--hueso); font: 900 17px/1.2 var(--negra); text-transform: uppercase;
+}
+
+.nosotros p { margin: 0 0 12px; font-size: 17px; }
+.nosotros strong { color: var(--rojo); }
+.oficial {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin-top: 18px; padding: 10px 16px;
+  border: 3px solid var(--hueso); box-shadow: 4px 4px 0 var(--rojo-hondo); text-decoration: none; font: 900 18px/1.1 var(--negra); text-transform: uppercase;
+}
+.pie { max-width: 560px; margin: 40px auto 0; padding: 18px 16px 28px; border-top: 2px solid #333; font: 13px/1.6 var(--mono); color: var(--gris); text-align: center; }
+.pie p { margin: 0 0 6px; }
+.pie a { color: var(--hueso); }
+@media (min-width: 600px) { .boleto h3 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#proxima">Saltar a la próxima tocata</a>
+<header class="cabeza">
+  <h1 class="solo-lector">Basura Moderna · Cartelera</h1>
+  <img class="logo" src="../assets/marcas/bm-letras-blanco-760.webp" width="760" height="231" alt="Basura Moderna">
+  <p class="lema"><span>Colectivo artístico</span> <b>✶</b> <span>La Calera</span> <b>✶</b> <span>V Región</span></p>
+</header>
+<div class="cinta" aria-hidden="true"></div>
+<main>{{cuerpo}}
+</main>
+<footer class="pie">
+  <p><a href="https://www.instagram.com/basuramoderna.cl/">@basuramoderna.cl</a> · <a href="../privacidad">Privacidad</a></p>
+  <p>Esta página no guarda nada en tu teléfono.</p>
+  <p>© {{anio}} Basura Moderna</p>
+</footer>
+<script>
+// Compartir (solo donde el teléfono sabe hacerlo): abre el menú de compartir del sistema.
+for (const boton of document.querySelectorAll(".compartir")) {
+  if (!navigator.share) continue;
+  boton.hidden = false;
+  boton.addEventListener("click", () => navigator.share({ title: boton.dataset.titulo + " · Basura Moderna", url: location.href }).catch(() => {}));
+}
+</script>
+</body>
+</html>

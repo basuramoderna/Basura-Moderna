@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 18.1
+# BASURAMODERNA.CL VERSIÓN 18.2
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -22,6 +22,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `radio.html` | Warén FM: 66.6 EN VIVO, Frecuencia modulada, Videoteca (y Warén XM), Rotación semanal y La cabina. |
 | `tocata.html`, `artista.html` | Plantillas de ficha. La construcción las copia a `tocatas/BMT001/…` y `artistas/BMA001/…`. |
 | `ticketera.html` | Ticketera: los afiches de las tocatas a la venta; cada uno abre su ficha con lineup, mapa, precios y compra (de muestra, sin cobro). |
+| `cartelera/` | Cartelera para el celular (el enlace de la bio de Instagram): la próxima tocata con su afiche y entradas, lo que se viene, tocatas pasadas y quiénes somos. Liviana y quieta, solo estilo Noctan, sin logros. La arma `herramientas/cartelera_celu.py` (no editar a mano). |
 | `feedback.html` | Formulario para reportar errores y mandar sugerencias (se abre desde el botón del pie). Para que llegue solo con pantallazos: `herramientas/worker-feedback/`. |
 | `registro.html` | «Manda tu registro»: formulario para mandar fotos de una tocata (.zip o enlace), con condiciones de crédito y curatoría. Se abre desde cada ficha. |
 | `privacidad.html` | Privacidad y uso de datos: qué se guarda, para qué y cuándo se borra. La abre el botón «Sin rastreo» del pie. |
@@ -67,7 +68,8 @@ python3 herramientas/construir.py --sin-red  # solo lo que se hace sin internet
 
 Pasos: `paginas` (partes compartidas de los HTML desde `herramientas/plantillas/` y la versión `?v=`),
 `imagenes` (afiches livianos, copias locales, tonos de cada afiche), `codigos` (BMT#… y BMA#…),
-`compartir` (fichas con dirección propia e imágenes para redes), `calendario` (`cartelera.ics`) y
+`compartir` (fichas con dirección propia e imágenes para redes), `cartelera_celu` (`cartelera/` y sus
+afiches chicos en `assets/afiches/celu/`), `calendario` (`cartelera.ics`) y
 `tipografias` (versión web, licencia y .zip).
 
 Herramientas que se corren a mano: `cursores.py` (dibuja los cursores), `sprites_noisaac.py` (dibuja
