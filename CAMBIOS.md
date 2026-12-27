@@ -2,6 +2,10 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 17.4
+
+- **Ruido de la tele como antes:** la forma «más rápida» de la 17.3 de generar el grano de la tele resultó más lenta al medirla (20 ms contra 12 ms las doce texturas en Chromium). Vuelve el código de la 17.2. Se queda lo que sí ayuda: la nieve se genera en un rato libre y no durante la carga.
+
 ### Versión 17.3
 
 Revisión a fondo del código para que corra liviano en cualquier aparato. La página se ve igual que en la 17.2 (comparada píxel por píxel en 36 capturas); lo único nuevo a la vista es una fila en /privacidad.
