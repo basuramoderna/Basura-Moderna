@@ -60,7 +60,6 @@
       padding: 18px clamp(18px, 5vw, 90px) 34px;
       overflow: auto;
       overscroll-behavior: contain;
-      scrollbar-color: var(--acento) #000;
     }
     html.en-programa :is(.estuche-mesa, .carpeta-cartas-mesa) > * { max-width: 1180px; margin-inline: auto; }
   }

@@ -362,7 +362,7 @@ async function montarManifiesto() {
       listo = true;
       corriendo = false;
       boton.removeAttribute("aria-disabled");
-      poner("Reiniciar", "listo", 1);  // 17.0: solo «Reiniciar» (con dos textos se desarmaba)
+      poner(nodo("span", "boton-descubrir-accion", "Reiniciar"), "listo", 1);  // 17.0: solo «Reiniciar»; 18.5: con forma de botón
       aviso.textContent = "Carga completa.";
     }, t += 650 + Math.random() * 1500));
   });

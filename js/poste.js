@@ -113,7 +113,6 @@
     copia.querySelectorAll("[id], [role]").forEach(e => { e.removeAttribute("id"); e.removeAttribute("role"); });
     copia.inert = true;
     copia.setAttribute("aria-hidden", "true");
-    copia.querySelector(".cuenta").textContent = con(Number(paneles.get(clave).dataset.cuenta || 0));
     const selector = copia.querySelector("select[name=anio]");
     if (selector) selector.value = clave;
     paneles.get(clave).querySelector(".muro-ranura").replaceChildren(copia);
@@ -156,13 +155,6 @@
     anio.dispatchEvent(new Event("input", { bubbles: true }));
   }
   function armarLinea() {
-    const paso = (texto, delta, nombre) => {
-      const b = nodo("button", "poste-paso", texto);
-      b.type = "button"; b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); b.title = nombre;
-      b.dataset.sonidoPropio = "";
-      b.addEventListener("click", () => elegir(orden[Math.min(orden.length - 1, Math.max(0, orden.indexOf(actual) + delta))]));
-      return b;
-    };
     const caja = nodo("div", "poste-regla");
     regla = document.createElement("input");
     Object.assign(regla, { type: "range", min: "0", max: String(orden.length - 1), step: "1", className: "poste-deslizador" });
@@ -181,7 +173,7 @@
     perilla.setAttribute("aria-hidden", "true");
     caja.append(marcas, regla, perilla);
     barra.style.setProperty("--marcas", orden.length);
-    barra.append(paso("◄", -1, "Año anterior"), caja, paso("►", 1, "Año siguiente"));
+    barra.append(caja);  // 18.5: sin las flechas de los lados
     barra.hidden = false;
   }
 

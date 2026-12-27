@@ -2,6 +2,37 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.5
+
+Correcciones después de la 18.3 y la 18.4.
+
+- **Sonido y movimiento ya no van en el menú rojo:** cada página los tiene en su lugar.
+  - Inicio: en el banner.
+  - Tocatas: en una consola negra con huincha de obra, a la altura del menú rojo y a su izquierda, sobre el plano. Con poco ancho muestra solo la luz y el dibujo.
+  - Ticketera, Radio, Artistas, Feedback, Privacidad, Registro y las fichas: en computador, abajo a la izquierda, en la barra de cada programa. En celular, en el banner o en el pie.
+  - Editorial: abajo a la izquierda del Paint.
+- **Inicio:** la franja roja vuelve al final de la cartelera y se pega bajo la barra negra al bajar, como antes de la 18.3.
+- **Barras de arriba:**
+  - La negra (BM//OS) es igual con todos los estilos: Ventanas ya no la cambia.
+  - La roja sí cambia con el estilo, pero ahora mide siempre lo mismo (47 px, un pelo menos que antes).
+  - En computadores angostos (1000 a 1199 px) el menú se aprieta un poco, sin los ✷ de entremedio.
+- **Tocatas:**
+  - Vuelven el BM-SCAN de la línea de tiempo, la alerta sobre el plano (con su logro) y la cinta, el aviso y las estrellas del muro. Se habían perdido en la 18.3.
+  - Se van las flechas de los lados de la línea de tiempo.
+  - Se va la línea «SEC.02 ARCHIVO_DE_TOCATAS.DAT · 70 TOCATAS · Ver artistas»; la cuenta sigue para lectores de pantalla.
+  - El chorreo de «BASURA EN VIVO» ya no se corta antes: baja y se esconde detrás del buscador.
+- **Barras de desplazamiento:** todas usan la del inicio, que cambia con el estilo (en Tocatas, Ticketera, Radio, fichas, Paint, etc.).
+- **Logros:**
+  - Las ventanas de cada color van con las demás ventanitas del sitio, con su misma prioridad: la memory card, el nivel y Colegas ya no les pasan por encima, y se pueden arrastrar sobre cualquier parte (la roja se quedaba pegada sobre Colegas).
+  - Tocar un nodo con su ventana abierta la contrae; tocarlo otra vez la abre.
+  - En los secretos, el + tiene aire antes del número.
+- **Inicio, manifiesto:** «DESCUBRIR» (y después «REINICIAR») es un botón dentro de su ventana, y la ventana ya no muestra la ✕, porque no se cierra.
+- **Ventanas (estilo):** la cartelera del inicio tiene de fondo la foto de la colina de Windows XP.
+- **Propiedades de pantalla (BM//OS):**
+  - En «Mouse» sale la frase de cada mouse, igual que la de cada estilo.
+  - «Apariencia» y «Mouse» miden lo mismo, un poco menos que la ventana de mouse antes. La lista de mouses tiene su barra de desplazamiento.
+  - Abajo de «Apariencia» va una ventanita de muestra, vestida con el estilo elegido.
+
 ### Versión 18.4
 
 Lo que llegó justo después de unir la 18.3.

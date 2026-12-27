@@ -73,6 +73,7 @@
     -webkit-text-fill-color: #b45cff;
     text-shadow: 0 0 8px rgba(169, 68, 255, .55);
   }
+  .contador-mas { margin-right: .14em; }
   /* 16.3: barra de progreso general (todos los logros que cuentan), en bloques y con el porcentaje al lado */
   .contador-barra {
     position: relative;
@@ -578,7 +579,8 @@
     width: 52px;
     height: 52px;
   }
-  /* Las ventanas de cada color: encima de la memory card, en cascada, y se mueven por toda la pantalla */
+  /* La zona desde donde se miden las ventanas de cada color (en cascada sobre la memory card). 18.5: las ventanas
+     van en el body, con la misma prioridad que las demás ventanitas, y se mueven por toda la pantalla */
   .ventanas-logros {
     position: absolute;
     inset: 0;
@@ -588,15 +590,15 @@
   .ventanas-logros > * {
     pointer-events: auto;
   }
-  .panel-logros .ventana-movil.ventana-nivel {
-    width: min(900px, 100%);
+  .ventana-movil.ventana-nivel {
+    width: min(900px, calc(100vw - 24px));
     border: 2px solid #000;
     border-radius: 7px 7px 3px 3px;
     background: #0b0b0b;
     color: #e8e5de;
     box-shadow: 0 0 0 2px var(--color-slide), 5px 5px 0 #000;
   }
-  .panel-logros .ventana-nivel .ventanita-barra {
+  .ventana-nivel .ventanita-barra {
     border-radius: 5px 5px 0 0;
     background: linear-gradient(180deg, color-mix(in srgb, var(--color-slide) 70%, #fff), var(--color-slide) 50%, color-mix(in srgb, var(--color-slide) 60%, #000));
     font: 700 13px/1.2 var(--letra-pixel);

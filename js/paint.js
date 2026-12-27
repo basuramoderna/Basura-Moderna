@@ -41,7 +41,6 @@
   mostrar(location.hash.slice(1), false);
 
   // Sonido y movimiento viven en el banner; en el Paint el banner no siempre se ve, así que bajan a la columna.
-  // 17.2: el menú del sitio también entra al Paint, abajo a la derecha, para dejarle más alto al lienzo.
   const pieIzquierdo = nodo("div", "paint-pie-izq");
   const abajo = nodo("div", "paint-abajo");
   abajo.append(document.getElementById("paint-herramientas"));
@@ -50,6 +49,9 @@
   const ajustarModo = () => {
     const si = enPaint();
     document.documentElement.classList.toggle("en-paint", si);
+    // 18.5: sonido y movimiento vuelven abajo a la izquierda del Paint (el menú rojo sigue arriba)
+    const controles = document.querySelector(".controles-banner");
+    if (controles) si ? pieIzquierdo.prepend(controles) : secciones[0].append(controles);
   };
   matchMedia("(min-width: 1000px)").addEventListener("change", ajustarModo);
   new MutationObserver(ajustarModo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-paleta"] });

@@ -19,6 +19,43 @@
     background: #0b0b0b;
   }
 
+  /* ---- 18.5: sonido y movimiento en su consola negra con huincha de obra (la de la 18.1). En computador sube a la
+     altura del menú rojo, a la izquierda, sobre el plano, y lo tapa ahí: no es parte del menú (js/comun.js) ---- */
+  .poste-mandos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 10px;
+    background:
+      repeating-linear-gradient(-45deg, #0b0b0b 0 9px, var(--amarillo) 9px 18px) bottom / 100% 4px no-repeat,
+      linear-gradient(#1b1b1d, #0b0b0c);
+    border-bottom: 2px solid #000;
+  }
+  .poste-mandos .controles-banner {
+    position: static;
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    transform: none;
+  }
+  @media (min-width: 1000px) {
+    .franja-localidades > .poste-mandos {
+      position: absolute;
+      inset: -1px auto -1px 0;
+      z-index: 3;
+      max-width: clamp(286px, 23vw, 380px);  /* nunca más ancha que el plano */
+      box-sizing: border-box;
+      padding: 0 8px 4px;
+      border-right: 2px solid #000;
+    }
+  }
+  /* sin espacio para los rótulos «SONIDO / MOVIMIENTO» antes del menú: solo la luz y el dibujo */
+  @media (min-width: 1000px) and (max-width: 1599px) {
+    .franja-localidades > .poste-mandos .lcd-texto { display: none; }
+  }
+
   /* ---- el plano del circuito: papel doblado con curvas de nivel ---- */
   .poste-plano {
     --pliegue: color-mix(in srgb, var(--hoja-tinta) 12%, transparent);
@@ -90,7 +127,6 @@
   }
   :root:is(*, [data-paleta]) .poste-plano .panel-tocatas {
     font: 13px/1.4 var(--mono);
-    scrollbar-color: var(--acento) transparent;
   }
   :root:is(*, [data-paleta]) .poste-plano .panel-tocatas time { color: color-mix(in srgb, var(--acento) 70%, var(--hoja-tinta)); font-weight: 700; }
   :root:is(*, [data-paleta]) .poste-plano .panel-tocatas a { color: var(--hoja-tinta); text-decoration-color: var(--acento); }
@@ -181,7 +217,8 @@
     position: relative;
     display: flex;
     align-items: center;
-    height: clamp(150px, 34vh, 380px);
+    height: clamp(214px, calc(34vh + 64px), 444px);
+    margin-bottom: -64px;  /* 18.5: su borde de abajo queda detrás del buscador: el chorreo se corta ahí, no antes */
     overflow: hidden;
     container-type: size;
   }
@@ -195,7 +232,7 @@
     width: 100%;
     height: 100%;
     margin: 0;
-    padding: 3% 2% 8%;
+    padding: 3% 2% calc(8% + 64px);  /* los 64 px de abajo quedan detrás del buscador */
     box-sizing: border-box;
     filter: drop-shadow(4px 4px 0 var(--rojo)) drop-shadow(3px 5px 0 #090909);
   }
@@ -272,25 +309,10 @@
 
   /* el buscador: un aviso fotocopiado pegado con scotch, con su etiqueta de sistema */
   .muro-ranura { position: relative; z-index: 3; }
-  /* el SEC.02 y la cuenta en la misma línea, arriba del aviso */
+  /* 18.5: solo el aviso del buscador (sin SEC.02, la cuenta ni «Ver artistas»); el chorreo del título se esconde detrás */
   .muro-buscador {
     position: relative;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "sec cuenta" "ventana ventana";
-    align-items: end;
-    column-gap: 14px;
     margin: 0 0 4px;
-  }
-  .muro-buscador > .hud-seccion { grid-area: sec; }
-  .muro-buscador > .ventana-filtros { grid-area: ventana; }
-  .muro-buscador > .cuenta-fila { grid-area: cuenta; justify-content: flex-end; margin: 0 4px 6px; }
-  .muro-buscador > .hud-seccion {
-    position: static;
-    display: inline-flex;
-    margin: 0 0 6px;
-    color: var(--acido);
-    background-color: rgba(0, 0, 0, .72);
   }
   :root:is(*, [data-paleta]) .poste .ventana-filtros {
     position: relative;
@@ -377,20 +399,6 @@
     font: 400 .95rem/1 "BM Plumon", var(--letra-texto);
     text-decoration: underline wavy color-mix(in srgb, var(--acento) 80%, transparent);
   }
-  .poste .cuenta-fila {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 0 4px;
-    line-height: 1.2;
-    color: var(--muro-tinta);
-    font: 400 1rem/1.2 "BM Plumon", var(--letra-texto);
-    text-shadow: 1px 1px 0 #000, 0 0 6px #000;
-  }
-  :root:is(*, [data-paleta]) .poste .cuenta-fila :is(.cuenta, .enlace-linea) { margin: 0; color: var(--muro-tinta); }
-  /* la copia quieta que pasa en los paneles del camino */
-  .muro-buscador.copia .hud-seccion-pct { visibility: hidden; }
 
   /* ---- los afiches, de a 6 ---- */
   :root:is(*, [data-paleta]) .poste .muro-afiches {
@@ -559,19 +567,6 @@
     min-width: 0;
   }
   .poste-anios[hidden] { display: none; }
-  .poste-paso {
-    flex: none;
-    width: 32px;
-    height: 44px;
-    padding: 0;
-    border: 2px solid #000;
-    background: var(--hoja);
-    color: var(--hoja-tinta);
-    font: 400 1rem/1 var(--mono);
-    box-shadow: 2px 2px 0 #000;
-    cursor: var(--cursor-mano);
-  }
-  .poste-paso:active { transform: translate(2px, 2px); box-shadow: none; }
   .poste-regla {
     position: relative;
     flex: 1 1 auto;
@@ -686,8 +681,6 @@
         var(--hoja);
       background-blend-mode: normal, normal, multiply, normal;
       box-shadow: 6px 0 0 rgba(0, 0, 0, .35), inset -3px 0 0 rgba(0, 0, 0, .12);
-      scrollbar-width: thin;
-      scrollbar-color: var(--plano-barra, var(--acento)) var(--plano-riel, color-mix(in srgb, var(--hoja-tinta) 12%, var(--hoja)));
     }
     html.en-programa .poste-plano .circuito-cuerpo { display: flex; flex-direction: column; gap: 14px; }
     html.en-programa .poste-plano .mapa-circuito { height: clamp(190px, 34vh, 360px); }
@@ -707,11 +700,9 @@
       overflow: hidden auto;
       overscroll-behavior: contain;
       container-type: size;
-      scrollbar-width: thin;
-      scrollbar-color: var(--muro-barra, var(--rojo)) var(--muro-riel, #050505);
     }
     /* el título llena el muro y abajo se asoman los afiches (para que se entienda que sigue) */
-    html.en-programa .poste .muro-cabeza { height: clamp(150px, calc(100cqh - 270px), 560px); }
+    html.en-programa .poste .muro-cabeza { height: clamp(214px, calc(100cqh - 206px), 624px); }
     html.en-programa .poste .poste-barra { min-height: 0; }
     /* el pie, un poco más bajo en Tocatas: así el muro gana aire */
     html.en-programa:has(main.poste) .pie .botones-88 { padding-block: 8px; }
@@ -753,7 +744,7 @@
     }
     .poste .muro-pista { --muro-tamano: 720px auto; }
     .poste .muro-panel { padding: 0 12px 34px; }
-    .poste .muro-cabeza { height: clamp(130px, 30vh, 240px); }
+    .poste .muro-cabeza { height: clamp(194px, calc(30vh + 64px), 304px); }
     .poste .muro-titulo { flex-direction: column; gap: 4px; padding: 14px 4% 8px; }
     .poste .muro-marca-caja { width: min(90cqw, 50cqh * 1400 / 454); }
     .poste .muro-anio { width: min(60cqw, 40cqh * 419 / 243); }
@@ -769,9 +760,6 @@
     :root:is(*, [data-paleta]) .poste .muro-afiches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 14px; padding-inline: 2px; }
     .poste .banner-anio { font-size: 3rem; }
     .poste-plano > .hud-alerta { display: flex; }
-    .muro-buscador { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cuenta" "ventana"; }
-    .muro-buscador > .hud-seccion { display: none; }
-    .muro-buscador > .cuenta-fila { justify-content: space-between; }
     /* la línea de tiempo ya hace de atajo: sin la barra de anclas, que se pegaba en el mismo lugar */
     :root:has(main.poste) .barra-anclas { display: none; }
   }
@@ -780,8 +768,5 @@
   }
   @media (max-width: 600px) {
     :root:is(*, [data-paleta]) .poste .muro-afiches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
-  }
-  @media (max-width: 520px) {
-    .poste .poste-paso { display: none; }
   }
 }

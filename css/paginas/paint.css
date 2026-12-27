@@ -175,7 +175,6 @@
       container-type: size;  /* las secciones se miden con el alto del lienzo (cqh) para caber sin scroll */
       height: 100%;
       overflow: auto;
-      scrollbar-color: var(--marco) var(--marco-claro);
     }
     .paint-hoja > :not(.paint-activa) {
       display: none;
