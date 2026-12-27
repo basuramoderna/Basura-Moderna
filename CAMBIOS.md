@@ -2,6 +2,16 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 17.2
+
+- **Editorial Laucha en Paint, en todos los estilos:** el marco toma los colores de cada uno (gris de Windows en Noctan y Ventanas, vidrio celeste en Frutiger, negro mate en Consola, rosado en Calico, neón en Reactor y Ola Sinte, dorado en Blin-blin, abisal, cartón y fotocopia). En los marcos oscuros la rata y los botones de herramienta van claros para que se vean.
+- **Más lienzo, interfaz más chica:**
+  - Fuera la barra «laucha.bmp - Paint».
+  - El menú del sitio entra al Paint, abajo a la derecha junto a la paleta; arriba queda solo la barra negra.
+  - Columna de secciones más angosta, con botones más chicos que se achican si la pantalla es baja; sonido y movimiento uno sobre otro debajo; herramientas y colores más compactos.
+  - El lienzo ya no tiene fondo propio: muestra el fondo de cada estilo (capas de Noctan y Frutiger, verde azulado de Ventanas…).
+  - Sin espacio entre el Paint y el pie: llega justo hasta la franja de abajo.
+
 ### Versión 17.1
 
 - **Editorial Laucha como Paint de Windows 98** (por ahora solo en Noctan y en pantallas de 1000 px o más; en celular y en los otros estilos sigue con scroll):
