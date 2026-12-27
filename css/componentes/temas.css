@@ -520,7 +520,10 @@
   }
   .tema-panel {
     display: grid;
+    align-content: start;
     gap: 10px;
+    height: 444px;  /* 18.5: «Apariencia» y «Mouse» miden lo mismo: la ventana no salta al cambiar de pestaña */
+    box-sizing: border-box;
     padding-block: 0 14px;
     border-bottom: 2px solid #404040;
     margin-bottom: 12px;
@@ -616,21 +619,22 @@
     background: #fff;  /* 14.1: legible en todos los estilos, como el detalle */
     color: #000;
   }
+  .tema-filas {
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+    background: #fff;
+  }
+  /* 18.5: la lista de mouses tiene su barra (la del sitio, con el color del estilo) y deja lugar a los punteros */
+  .tema-cursor .tema-filas {
+    max-height: 189px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
   .tema-fila {
     display: block;
     padding: 2px 6px;
     background: #fff;
     cursor: var(--cursor-mano);
-  }
-  .tema-lista legend + .tema-fila {
-    border-top: 2px solid #808080;
-  }
-  .tema-fila {
-    border-inline: 2px solid;
-    border-color: #808080 #fff;
-  }
-  .tema-fila:last-child {
-    border-bottom: 2px solid #fff;
   }
   .tema-fila input[type="radio"] {
     position: absolute;
@@ -654,6 +658,21 @@
     background: #fff;
     color: #000;
     font-style: italic;
+  }
+  /* 18.5: la ventanita de muestra de «Apariencia», quieta y dentro de su caja hundida */
+  .tema-ventanas {
+    display: grid;
+    place-items: center;
+    padding: 8px;
+    border: 2px solid;
+    border-color: #808080 #fff #fff #808080;
+    background: #3a6ea5;
+  }
+  .tema-ventanas .ventanita {
+    position: static;
+    width: 290px;
+    zoom: .8;
+    pointer-events: none;
   }
   /* Los diez punteros del esquema, con su nombre, como en «Propiedades del mouse» */
   .tema-punteros {
@@ -1835,7 +1854,7 @@
 /* ==========================================================================
    17.0: Ventanas = Windows 98 de verdad
    El escritorio es verde azulado liso (#008080), hecho con CSS: sin imagen ni lienzo de fondo.
-   La barra negra de arriba es la barra de tareas gris, y BM//OS su botón «Inicio».
+   18.5: la barra negra de arriba (BM//OS) ya no cambia con el estilo: es igual en todos; la roja sí cambia.
    ========================================================================== */
 @layer sitio {
   :root[data-paleta="w2k"] body::before {
@@ -1843,45 +1862,6 @@
   }
   .fondo-webcore[data-paleta="w2k"] {
     display: none;
-  }
-  :root[data-paleta="w2k"] .barra-sistema {
-    border-bottom: 0;
-    background: #c0c0c0;
-    color: #000;
-    box-shadow: inset 0 1px 0 #dfdfdf, inset 0 2px 0 #fff, inset 0 -1px 0 #000, inset 0 -2px 0 #808080;
-  }
-  :root[data-paleta="w2k"] :is(.barra-sistema-nombre, .barra-sistema-nombre strong, .barra-sistema-reloj, .barra-sistema-envivo, .barra-sistema-canal) {
-    color: #000;
-    text-shadow: none;
-  }
-  :root[data-paleta="w2k"] .barra-sistema-os {
-    border: 0;
-    background: #c0c0c0;
-    color: #000;
-    font: 700 13px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
-    letter-spacing: 0;
-    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #000, inset 2px 2px 0 #dfdfdf, inset -2px -2px 0 #808080;
-  }
-  :root[data-paleta="w2k"] .barra-sistema-os:is(:hover, :focus-visible) {
-    background: #c0c0c0;
-    color: #000;
-    outline: 1px dotted #000;
-    outline-offset: -5px;
-  }
-  :root[data-paleta="w2k"] .barra-sistema-estado {
-    border-left: 0;
-    padding-inline: 8px;
-    box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff;
-  }
-  :root[data-paleta="w2k"] .barra-sistema-bateria {
-    border-color: #000;
-  }
-  :root[data-paleta="w2k"] .barra-sistema-senal i {
-    background: #000;
-  }
-  :root[data-paleta="w2k"] .barra-sistema :is(.barra-sistema-nombre, .barra-sistema-reloj, .barra-sistema-envivo, .barra-sistema-canal) {
-    font-family: Tahoma, "MS Sans Serif", Verdana, sans-serif;
-    letter-spacing: 0;
   }
   /* el aviso de logro: un cuadro de diálogo gris con su barra azul */
   :root[data-paleta="w2k"] .aviso-logro {

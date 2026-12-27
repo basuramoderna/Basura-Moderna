@@ -487,9 +487,12 @@ const svgSemaforo = quieto => boton88(quieto ? "#c4161c" : "#1f9d3a",
 
 // 13.9: en el banner, los interruptores son una cápsula de cromo con pantallita verde (como la piel «Metrix»
 // de la carpeta del colectivo): luz, ícono, rótulo y ON/OFF. En el pie siguen siendo botones de 88 × 31.
-// 18.3: en computador los controles van en el menú rojo de arriba, en todas las páginas: también de cápsula
+// 18.5: sonido y movimiento tienen un lugar propio en cada página (no van en el menú rojo): el banner, la consola de
+// Tocatas sobre el plano o, en computador, la barra de abajo de cada programa ([data-ranura=controles]). Ahí son de
+// cápsula; en una página sin ninguno de esos, van al pie como botones 88×31.
 const ARRIBA = matchMedia("(min-width: 1000px)");
-const hayBanner = () => ARRIBA.matches || !!document.querySelector(".cab-seccion, .portada");
+const lugarControles = () => document.querySelector(".cab-seccion, .portada, .poste-mandos") || (ARRIBA.matches ? document.querySelector('[data-ranura="controles"]') : null);
+const hayBanner = () => !!lugarControles();
 const interruptorLCD = (rotulo, si, icono) =>
   '<span class="lcd-led" aria-hidden="true"></span><svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-texto" aria-hidden="true">' + rotulo + "<b>" + (si ? "ON" : "OFF") + "</b></span>";
 
@@ -498,13 +501,12 @@ const interruptorLCD = (rotulo, si, icono) =>
 let cajaControles = null;
 function controles() {
   if (cajaControles) return cajaControles;
-  const banner = document.querySelector(".cab-seccion, .portada");
-  const menu = ARRIBA.matches && document.querySelector(".franja-localidades");
-  if (banner || menu) {
+  const lugar = lugarControles();
+  if (lugar) {
     cajaControles = nodo("div", "controles-banner");
     cajaControles.setAttribute("role", "group");
     cajaControles.setAttribute("aria-label", "Sonido y movimiento de la página");
-    menu ? menu.prepend(cajaControles) : banner.append(cajaControles);
+    lugar.append(cajaControles);
   } else {
     cajaControles = nodo("div", "controles-pie");
     document.querySelector(".botones-88")?.prepend(cajaControles);
@@ -1557,18 +1559,19 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
 
 // ---- 18.0: cada página es un programa (o un aparato) de BM//OS ----
 // En computador (1000 px o más), una página con main[data-programa] ocupa la pantalla entre la barra de sistema y el
-// pie (html.en-programa; css/componentes/programa.css hace el resto). 18.3: el menú rojo queda siempre arriba, bajo la
-// barra negra, igual en todas las páginas, con sonido y movimiento a su izquierda. En celular el menú es el dock de
-// siempre y los controles vuelven al banner (o al pie, si la página no tiene).
+// pie (html.en-programa; css/componentes/programa.css hace el resto). El menú rojo queda arriba, igual en todas las
+// páginas (18.3). Sonido y movimiento, en computador, bajan a la barra del programa ([data-ranura=controles]); en
+// celular vuelven al banner. En Tocatas su consola sube a la altura del menú, a la izquierda, sobre el plano (18.5).
 (() => {
   const menu = document.querySelector(".franja-localidades");
   const programa = document.querySelector("main[data-programa]");
+  const ranura = document.querySelector('[data-ranura="controles"]'), mandos = document.querySelector(".poste-mandos");
   function ajustar() {
     const si = ARRIBA.matches;
     if (programa) document.documentElement.classList.toggle("en-programa", si);
-    const caja = document.querySelector(".controles-banner");
-    const abajo = document.querySelector(".cab-seccion, .portada") || document.querySelector(".botones-88");
-    if (caja && menu) si ? menu.prepend(caja) : abajo?.prepend(caja);
+    const caja = document.querySelector(".controles-banner"), banner = document.querySelector(".cab-seccion");
+    if (caja && ranura && banner) si ? ranura.append(caja) : banner.append(caja);
+    if (mandos && menu) si ? menu.prepend(mandos) : programa?.prepend(mandos);
     document.dispatchEvent(new CustomEvent("bm:programa", { detail: { grande: si } }));
   }
   ARRIBA.addEventListener("change", ajustar);

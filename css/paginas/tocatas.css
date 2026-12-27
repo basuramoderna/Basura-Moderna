@@ -413,8 +413,6 @@
     align-content: start;
     gap: 4px;
     font: .8rem/1.35 var(--mono);
-    scrollbar-width: thin;
-    scrollbar-color: var(--rojo) var(--negro-profundo);
   }
   .panel-vacio {
     margin: auto;

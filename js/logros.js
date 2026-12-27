@@ -494,7 +494,11 @@
       const secretos = LOGROS.filter(l => secreto(l) && estado.logros[l.id]).length;
       const numero = contador.querySelector(".contador-numero");
       numero.replaceChildren(String(hechos).padStart(2, "0"));
-      if (secretos) numero.append(nodo("span", "contador-secretos", "+" + secretos));
+      if (secretos) {  // 18.5: el + con su propio aire antes del número
+        const extra = nodo("span", "contador-secretos");
+        extra.append(nodo("span", "contador-mas", "+"), String(secretos));
+        numero.append(extra);
+      }
       numero.append(" / " + total);
       numero.setAttribute("aria-label", hechos + " de " + total + " logros" + (secretos ? ", más " + secretos + (secretos === 1 ? " secreto" : " secretos") : ""));
       contador.querySelector(".contador-barra i").style.width = Math.round(hechos / total * 100) + "%";
@@ -593,16 +597,19 @@
   let grillaPanel = () => nodo("ul"), cuentaPanel = () => [0, 0];
   function abrirVentanaNivel(nivel, color, nombre, dificultad) {
     const abierta = ventanasNivel.get(nivel);
-    if (abierta?.isConnected) { abierta.restaurar(); return; }
-    const padre = document.querySelector("#panel-logros .ventanas-logros");
-    if (!padre) return;
+    // 18.5: tocar el nodo con su ventana abierta la contrae (y si estaba contraída, la vuelve a abrir)
+    if (abierta?.isConnected) { abierta.classList.contains("minimizada") ? abierta.restaurar() : abierta.querySelector(".ventanita-minimizar").click(); return; }
+    const zona = document.querySelector("#panel-logros .ventanas-logros");
+    if (!zona) return;
     const [hechos, cuentan] = cuentaPanel(nivel);
-    const ancho = padre.clientWidth, [x, y] = LUGAR_VENTANA[nivel];
+    const ancho = zona.clientWidth, [x, y] = LUGAR_VENTANA[nivel];
+    // 18.5: van en el body, como las demás ventanitas (con su misma prioridad), medidas desde la memory card
+    const caja = zona.getBoundingClientRect(), x0 = caja.left + scrollX, y0 = caja.top + scrollY;
     // En pantallas angostas van bajo la tarjeta, para no tapar los nodos
-    const angosto = ancho < 900, sd = padre.parentElement.querySelector(".tarjeta-sd");
-    const debajo = angosto && sd ? sd.offsetTop + sd.offsetHeight + 12 : 0;
-    const ventana = ventanaMovil({ titulo: "LOGROS_" + nombre + ".SAV", clase: "ventana-nivel slide-" + color, contenido: [grillaPanel(nivel)], padre,
-      x: angosto ? 0 : Math.max(0, Math.min(x, ancho - ANCHO_NIVEL)), y: angosto ? debajo + [1, 2, 3, 5].indexOf(nivel) * 40 : y });
+    const angosto = ancho < 900, sd = zona.parentElement.querySelector(".tarjeta-sd");
+    const debajo = angosto && sd ? sd.getBoundingClientRect().bottom + scrollY + 12 : 0;
+    const ventana = ventanaMovil({ titulo: "LOGROS_" + nombre + ".SAV", clase: "ventana-nivel slide-" + color, contenido: [grillaPanel(nivel)],
+      x: x0 + (angosto ? 0 : Math.max(0, Math.min(x, ancho - ANCHO_NIVEL))), y: angosto ? debajo + [1, 2, 3, 5].indexOf(nivel) * 40 : y0 + y });
     ventana.setAttribute("aria-label", "Logros de " + dificultad);
     if (nivel !== 5) ventana.querySelector(".ventanita-barra > span").after(nodo("span", "logros-slide-cuenta", hechos + " / " + cuentan));
     ventanasNivel.set(nivel, ventana);
@@ -700,7 +707,7 @@
     });
   }
   document.addEventListener("click", e => {
-    const boton = e.target.closest?.("#panel-logros .logro-medalla");
+    const boton = e.target.closest?.("#panel-logros .logro-medalla, .ventana-nivel .logro-medalla");
     if (boton) ampliarMedalla(boton);
   });
 
@@ -885,12 +892,13 @@
         grilla.append(b);
       }
       // Junto a la foto: a su izquierda si cabe, si no debajo
-      const padre = panel.querySelector(".ventanas-logros") || panel;
-      const caja = padre.getBoundingClientRect(), foto = botonPerfil.getBoundingClientRect();
+      const zona = panel.querySelector(".ventanas-logros") || panel;
+      const caja = zona.getBoundingClientRect(), foto = botonPerfil.getBoundingClientRect();
       const ancho = Math.min(480, caja.width);
       const x = foto.left - caja.left - ancho - 16 >= 0 ? foto.left - caja.left - ancho - 16 : Math.max(0, Math.min(foto.left - caja.left, caja.width - ancho));
       const y = foto.left - caja.left - ancho - 16 >= 0 ? foto.top - caja.top : foto.bottom - caja.top + 12;
-      ventanaPerfil = ventanaMovil({ titulo: "cambiar_imagen.exe", clase: "ventana-perfiles", contenido: [grilla], padre, x: Math.round(x), y: Math.round(y), alCerrar: cerrarPerfil });
+      // 18.5: en el body, como las demás ventanitas
+      ventanaPerfil = ventanaMovil({ titulo: "cambiar_imagen.exe", clase: "ventana-perfiles", contenido: [grilla], x: Math.round(caja.left + scrollX + x), y: Math.round(caja.top + scrollY + y), alCerrar: cerrarPerfil });
       botonPerfil.setAttribute("aria-expanded", "true");
       grilla.querySelector("button")?.focus();
     });

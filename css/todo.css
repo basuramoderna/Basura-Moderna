@@ -178,172 +178,172 @@ color-scheme: dark;
 }
 @layer sitio {
 :root {
---cursor-flecha: url("/assets/cursores/basura/flecha.png?v=18.4") 1 1, default;
---cursor-mano: url("/assets/cursores/basura/mano.png?v=18.4") 6 0, pointer;
---cursor-texto: url("/assets/cursores/basura/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/basura/espera.png?v=18.4") 8 11, wait;
---cursor-prohibido: url("/assets/cursores/basura/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/basura/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/basura/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/basura/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/basura/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/basura/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/basura/flecha.png?v=18.5") 1 1, default;
+--cursor-mano: url("/assets/cursores/basura/mano.png?v=18.5") 6 0, pointer;
+--cursor-texto: url("/assets/cursores/basura/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/basura/espera.png?v=18.5") 8 11, wait;
+--cursor-prohibido: url("/assets/cursores/basura/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/basura/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/basura/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/basura/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/basura/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/basura/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="fosforo"] {
---cursor-flecha: url("/assets/cursores/fosforo/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/fosforo/mano.png?v=18.4") 11 11, pointer;
---cursor-texto: url("/assets/cursores/fosforo/texto.png?v=18.4") 4 10, text;
---cursor-espera: url("/assets/cursores/fosforo/espera.png?v=18.4") 11 11, wait;
---cursor-prohibido: url("/assets/cursores/fosforo/prohibido.png?v=18.4") 10 10, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/fosforo/lupa-mas.png?v=18.4") 11 11, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/fosforo/lupa-menos.png?v=18.4") 11 11, zoom-out;
---cursor-mira: url("/assets/cursores/fosforo/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/fosforo/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/fosforo/arrastrar.png?v=18.4") 13 13, grabbing;
+--cursor-flecha: url("/assets/cursores/fosforo/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/fosforo/mano.png?v=18.5") 11 11, pointer;
+--cursor-texto: url("/assets/cursores/fosforo/texto.png?v=18.5") 4 10, text;
+--cursor-espera: url("/assets/cursores/fosforo/espera.png?v=18.5") 11 11, wait;
+--cursor-prohibido: url("/assets/cursores/fosforo/prohibido.png?v=18.5") 10 10, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/fosforo/lupa-mas.png?v=18.5") 11 11, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/fosforo/lupa-menos.png?v=18.5") 11 11, zoom-out;
+--cursor-mira: url("/assets/cursores/fosforo/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/fosforo/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/fosforo/arrastrar.png?v=18.5") 13 13, grabbing;
 }
 :root[data-cursor="plata"] {
---cursor-flecha: url("/assets/cursores/plata/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/plata/mano.png?v=18.4") 13 13, pointer;
---cursor-texto: url("/assets/cursores/plata/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/plata/espera.png?v=18.4") 11 11, wait;
---cursor-prohibido: url("/assets/cursores/plata/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/plata/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/plata/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/plata/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/plata/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/plata/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/plata/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/plata/mano.png?v=18.5") 13 13, pointer;
+--cursor-texto: url("/assets/cursores/plata/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/plata/espera.png?v=18.5") 11 11, wait;
+--cursor-prohibido: url("/assets/cursores/plata/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/plata/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/plata/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/plata/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/plata/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/plata/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="plaga"] {
---cursor-flecha: url("/assets/cursores/plaga/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/plaga/mano.png?v=18.4") 12 11, pointer;
---cursor-texto: url("/assets/cursores/plaga/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/plaga/espera.png?v=18.4") 12 8, wait;
---cursor-prohibido: url("/assets/cursores/plaga/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/plaga/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/plaga/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/plaga/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/plaga/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/plaga/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/plaga/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/plaga/mano.png?v=18.5") 12 11, pointer;
+--cursor-texto: url("/assets/cursores/plaga/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/plaga/espera.png?v=18.5") 12 8, wait;
+--cursor-prohibido: url("/assets/cursores/plaga/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/plaga/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/plaga/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/plaga/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/plaga/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/plaga/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="tinta"] {
---cursor-flecha: url("/assets/cursores/tinta/flecha.png?v=18.4") 2 0, default;
---cursor-mano: url("/assets/cursores/tinta/mano.png?v=18.4") 11 11, pointer;
---cursor-texto: url("/assets/cursores/tinta/texto.png?v=18.4") 2 10, text;
---cursor-espera: url("/assets/cursores/tinta/espera.png?v=18.4") 11 10, wait;
---cursor-prohibido: url("/assets/cursores/tinta/prohibido.png?v=18.4") 12 12, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/tinta/lupa-mas.png?v=18.4") 10 10, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/tinta/lupa-menos.png?v=18.4") 10 10, zoom-out;
---cursor-mira: url("/assets/cursores/tinta/mira.png?v=18.4") 14 14, crosshair;
---cursor-mapa: url("/assets/cursores/tinta/mapa.png?v=18.4") 9 25, grab;
---cursor-arrastrar: url("/assets/cursores/tinta/arrastrar.png?v=18.4") 13 13, grabbing;
+--cursor-flecha: url("/assets/cursores/tinta/flecha.png?v=18.5") 2 0, default;
+--cursor-mano: url("/assets/cursores/tinta/mano.png?v=18.5") 11 11, pointer;
+--cursor-texto: url("/assets/cursores/tinta/texto.png?v=18.5") 2 10, text;
+--cursor-espera: url("/assets/cursores/tinta/espera.png?v=18.5") 11 10, wait;
+--cursor-prohibido: url("/assets/cursores/tinta/prohibido.png?v=18.5") 12 12, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/tinta/lupa-mas.png?v=18.5") 10 10, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/tinta/lupa-menos.png?v=18.5") 10 10, zoom-out;
+--cursor-mira: url("/assets/cursores/tinta/mira.png?v=18.5") 14 14, crosshair;
+--cursor-mapa: url("/assets/cursores/tinta/mapa.png?v=18.5") 9 25, grab;
+--cursor-arrastrar: url("/assets/cursores/tinta/arrastrar.png?v=18.5") 13 13, grabbing;
 }
 :root[data-cursor="rosita"] {
---cursor-flecha: url("/assets/cursores/rosita/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/rosita/mano.png?v=18.4") 12 11, pointer;
---cursor-texto: url("/assets/cursores/rosita/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/rosita/espera.png?v=18.4") 12 11, wait;
---cursor-prohibido: url("/assets/cursores/rosita/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/rosita/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/rosita/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/rosita/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/rosita/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/rosita/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/rosita/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/rosita/mano.png?v=18.5") 12 11, pointer;
+--cursor-texto: url("/assets/cursores/rosita/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/rosita/espera.png?v=18.5") 12 11, wait;
+--cursor-prohibido: url("/assets/cursores/rosita/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/rosita/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/rosita/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/rosita/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/rosita/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/rosita/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="bling"] {
---cursor-flecha: url("/assets/cursores/bling/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/bling/mano.png?v=18.4") 10 13, pointer;
---cursor-texto: url("/assets/cursores/bling/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/bling/espera.png?v=18.4") 11 13, wait;
---cursor-prohibido: url("/assets/cursores/bling/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/bling/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/bling/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/bling/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/bling/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/bling/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/bling/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/bling/mano.png?v=18.5") 10 13, pointer;
+--cursor-texto: url("/assets/cursores/bling/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/bling/espera.png?v=18.5") 11 13, wait;
+--cursor-prohibido: url("/assets/cursores/bling/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/bling/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/bling/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/bling/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/bling/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/bling/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="neon"] {
---cursor-flecha: url("/assets/cursores/neon/flecha.png?v=18.4") 2 0, default;
---cursor-mano: url("/assets/cursores/neon/mano.png?v=18.4") 13 15, pointer;
---cursor-texto: url("/assets/cursores/neon/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/neon/espera.png?v=18.4") 13 10, wait;
---cursor-prohibido: url("/assets/cursores/neon/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/neon/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/neon/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/neon/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/neon/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/neon/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/neon/flecha.png?v=18.5") 2 0, default;
+--cursor-mano: url("/assets/cursores/neon/mano.png?v=18.5") 13 15, pointer;
+--cursor-texto: url("/assets/cursores/neon/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/neon/espera.png?v=18.5") 13 10, wait;
+--cursor-prohibido: url("/assets/cursores/neon/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/neon/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/neon/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/neon/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/neon/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/neon/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="marea"] {
---cursor-flecha: url("/assets/cursores/marea/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/marea/mano.png?v=18.4") 12 13, pointer;
---cursor-texto: url("/assets/cursores/marea/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/marea/espera.png?v=18.4") 10 12, wait;
---cursor-prohibido: url("/assets/cursores/marea/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/marea/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/marea/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/marea/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/marea/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/marea/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/marea/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/marea/mano.png?v=18.5") 12 13, pointer;
+--cursor-texto: url("/assets/cursores/marea/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/marea/espera.png?v=18.5") 10 12, wait;
+--cursor-prohibido: url("/assets/cursores/marea/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/marea/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/marea/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/marea/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/marea/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/marea/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="kraft"] {
---cursor-flecha: url("/assets/cursores/kraft/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/kraft/mano.png?v=18.4") 10 13, pointer;
---cursor-texto: url("/assets/cursores/kraft/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/kraft/espera.png?v=18.4") 12 13, wait;
---cursor-prohibido: url("/assets/cursores/kraft/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/kraft/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/kraft/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/kraft/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/kraft/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/kraft/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/kraft/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/kraft/mano.png?v=18.5") 10 13, pointer;
+--cursor-texto: url("/assets/cursores/kraft/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/kraft/espera.png?v=18.5") 12 13, wait;
+--cursor-prohibido: url("/assets/cursores/kraft/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/kraft/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/kraft/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/kraft/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/kraft/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/kraft/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="xerox"] {
---cursor-flecha: url("/assets/cursores/xerox/flecha.png?v=18.4") 2 0, default;
---cursor-mano: url("/assets/cursores/xerox/mano.png?v=18.4") 11 14, pointer;
---cursor-texto: url("/assets/cursores/xerox/texto.png?v=18.4") 4 12, text;
---cursor-espera: url("/assets/cursores/xerox/espera.png?v=18.4") 11 14, wait;
---cursor-prohibido: url("/assets/cursores/xerox/prohibido.png?v=18.4") 12 12, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/xerox/lupa-mas.png?v=18.4") 10 10, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/xerox/lupa-menos.png?v=18.4") 10 10, zoom-out;
---cursor-mira: url("/assets/cursores/xerox/mira.png?v=18.4") 14 14, crosshair;
---cursor-mapa: url("/assets/cursores/xerox/mapa.png?v=18.4") 9 25, grab;
---cursor-arrastrar: url("/assets/cursores/xerox/arrastrar.png?v=18.4") 13 13, grabbing;
+--cursor-flecha: url("/assets/cursores/xerox/flecha.png?v=18.5") 2 0, default;
+--cursor-mano: url("/assets/cursores/xerox/mano.png?v=18.5") 11 14, pointer;
+--cursor-texto: url("/assets/cursores/xerox/texto.png?v=18.5") 4 12, text;
+--cursor-espera: url("/assets/cursores/xerox/espera.png?v=18.5") 11 14, wait;
+--cursor-prohibido: url("/assets/cursores/xerox/prohibido.png?v=18.5") 12 12, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/xerox/lupa-mas.png?v=18.5") 10 10, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/xerox/lupa-menos.png?v=18.5") 10 10, zoom-out;
+--cursor-mira: url("/assets/cursores/xerox/mira.png?v=18.5") 14 14, crosshair;
+--cursor-mapa: url("/assets/cursores/xerox/mapa.png?v=18.5") 9 25, grab;
+--cursor-arrastrar: url("/assets/cursores/xerox/arrastrar.png?v=18.5") 13 13, grabbing;
 }
 :root[data-cursor="jugador"] {
---cursor-flecha: url("/assets/cursores/jugador/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/jugador/mano.png?v=18.4") 13 8, pointer;
---cursor-texto: url("/assets/cursores/jugador/texto.png?v=18.4") 4 10, text;
---cursor-espera: url("/assets/cursores/jugador/espera.png?v=18.4") 9 10, wait;
---cursor-prohibido: url("/assets/cursores/jugador/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/jugador/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/jugador/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/jugador/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/jugador/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/jugador/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/jugador/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/jugador/mano.png?v=18.5") 13 8, pointer;
+--cursor-texto: url("/assets/cursores/jugador/texto.png?v=18.5") 4 10, text;
+--cursor-espera: url("/assets/cursores/jugador/espera.png?v=18.5") 9 10, wait;
+--cursor-prohibido: url("/assets/cursores/jugador/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/jugador/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/jugador/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/jugador/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/jugador/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/jugador/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="cachureo"] {
---cursor-flecha: url("/assets/cursores/cachureo/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/cachureo/mano.png?v=18.4") 11 12, pointer;
---cursor-texto: url("/assets/cursores/cachureo/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/cachureo/espera.png?v=18.4") 8 10, wait;
---cursor-prohibido: url("/assets/cursores/cachureo/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/cachureo/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/cachureo/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/cachureo/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/cachureo/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/cachureo/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/cachureo/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/cachureo/mano.png?v=18.5") 11 12, pointer;
+--cursor-texto: url("/assets/cursores/cachureo/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/cachureo/espera.png?v=18.5") 8 10, wait;
+--cursor-prohibido: url("/assets/cursores/cachureo/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/cachureo/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/cachureo/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/cachureo/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/cachureo/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/cachureo/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 :root[data-cursor="estuche"] {
---cursor-flecha: url("/assets/cursores/estuche/flecha.png?v=18.4") 1 0, default;
---cursor-mano: url("/assets/cursores/estuche/mano.png?v=18.4") 9 15, pointer;
---cursor-texto: url("/assets/cursores/estuche/texto.png?v=18.4") 3 11, text;
---cursor-espera: url("/assets/cursores/estuche/espera.png?v=18.4") 10 7, wait;
---cursor-prohibido: url("/assets/cursores/estuche/prohibido.png?v=18.4") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/estuche/lupa-mas.png?v=18.4") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/estuche/lupa-menos.png?v=18.4") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/estuche/mira.png?v=18.4") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/estuche/mapa.png?v=18.4") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/estuche/arrastrar.png?v=18.4") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/estuche/flecha.png?v=18.5") 1 0, default;
+--cursor-mano: url("/assets/cursores/estuche/mano.png?v=18.5") 9 15, pointer;
+--cursor-texto: url("/assets/cursores/estuche/texto.png?v=18.5") 3 11, text;
+--cursor-espera: url("/assets/cursores/estuche/espera.png?v=18.5") 10 7, wait;
+--cursor-prohibido: url("/assets/cursores/estuche/prohibido.png?v=18.5") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/estuche/lupa-mas.png?v=18.5") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/estuche/lupa-menos.png?v=18.5") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/estuche/mira.png?v=18.5") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/estuche/mapa.png?v=18.5") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/estuche/arrastrar.png?v=18.5") 12 12, grabbing;
 }
 @media (pointer: fine) {
 html {
@@ -850,7 +850,10 @@ padding-inline: 14px;
 }
 .tema-panel {
 display: grid;
+align-content: start;
 gap: 10px;
+height: 444px;  
+box-sizing: border-box;
 padding-block: 0 14px;
 border-bottom: 2px solid #404040;
 margin-bottom: 12px;
@@ -944,21 +947,21 @@ padding: 0 4px;
 background: #fff;  
 color: #000;
 }
+.tema-filas {
+border: 2px solid;
+border-color: #808080 #fff #fff #808080;
+background: #fff;
+}
+.tema-cursor .tema-filas {
+max-height: 189px;
+overflow-y: auto;
+overscroll-behavior: contain;
+}
 .tema-fila {
 display: block;
 padding: 2px 6px;
 background: #fff;
 cursor: var(--cursor-mano);
-}
-.tema-lista legend + .tema-fila {
-border-top: 2px solid #808080;
-}
-.tema-fila {
-border-inline: 2px solid;
-border-color: #808080 #fff;
-}
-.tema-fila:last-child {
-border-bottom: 2px solid #fff;
 }
 .tema-fila input[type="radio"] {
 position: absolute;
@@ -981,6 +984,20 @@ padding: 4px 6px;
 background: #fff;
 color: #000;
 font-style: italic;
+}
+.tema-ventanas {
+display: grid;
+place-items: center;
+padding: 8px;
+border: 2px solid;
+border-color: #808080 #fff #fff #808080;
+background: #3a6ea5;
+}
+.tema-ventanas .ventanita {
+position: static;
+width: 290px;
+zoom: .8;
+pointer-events: none;
 }
 .tema-punteros {
 display: grid;
@@ -2082,45 +2099,6 @@ background: #008080;
 .fondo-webcore[data-paleta="w2k"] {
 display: none;
 }
-:root[data-paleta="w2k"] .barra-sistema {
-border-bottom: 0;
-background: #c0c0c0;
-color: #000;
-box-shadow: inset 0 1px 0 #dfdfdf, inset 0 2px 0 #fff, inset 0 -1px 0 #000, inset 0 -2px 0 #808080;
-}
-:root[data-paleta="w2k"] :is(.barra-sistema-nombre, .barra-sistema-nombre strong, .barra-sistema-reloj, .barra-sistema-envivo, .barra-sistema-canal) {
-color: #000;
-text-shadow: none;
-}
-:root[data-paleta="w2k"] .barra-sistema-os {
-border: 0;
-background: #c0c0c0;
-color: #000;
-font: 700 13px/1 Tahoma, "MS Sans Serif", Verdana, sans-serif;
-letter-spacing: 0;
-box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #000, inset 2px 2px 0 #dfdfdf, inset -2px -2px 0 #808080;
-}
-:root[data-paleta="w2k"] .barra-sistema-os:is(:hover, :focus-visible) {
-background: #c0c0c0;
-color: #000;
-outline: 1px dotted #000;
-outline-offset: -5px;
-}
-:root[data-paleta="w2k"] .barra-sistema-estado {
-border-left: 0;
-padding-inline: 8px;
-box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff;
-}
-:root[data-paleta="w2k"] .barra-sistema-bateria {
-border-color: #000;
-}
-:root[data-paleta="w2k"] .barra-sistema-senal i {
-background: #000;
-}
-:root[data-paleta="w2k"] .barra-sistema :is(.barra-sistema-nombre, .barra-sistema-reloj, .barra-sistema-envivo, .barra-sistema-canal) {
-font-family: Tahoma, "MS Sans Serif", Verdana, sans-serif;
-letter-spacing: 0;
-}
 :root[data-paleta="w2k"] .aviso-logro {
 border: 0;
 border-radius: 0;
@@ -2655,8 +2633,14 @@ margin: 0 auto;
 padding-inline: 0;
 }
 @media (min-width: 761px) {
+:root:is(*, [data-paleta]) .franja-localidades {
+flex: none;  
+box-sizing: border-box;
+height: 47px;
+}
 .con-buscador .franja-interior {
-min-height: 48px;
+height: 100%;
+min-height: 0;
 }
 .con-buscador .localidades {
 gap: 10px;
@@ -2672,7 +2656,7 @@ opacity: .7;
 }
 .con-buscador .localidades a {
 gap: 8px;
-height: 36px;
+height: 34px;
 padding: 0 14px;
 border: 1px solid var(--tinta-fotocopia);
 background: linear-gradient(#ffffff 0%, #f3f3f1 55%, #dcdcd6 100%);
@@ -2695,6 +2679,14 @@ box-shadow: inset 2px 2px 0 #000, inset -1px -1px 0 #3a3a3a;
 }
 .con-buscador .localidades a[aria-current] .nav-icon {
 color: var(--rojo);
+}
+}
+@media (min-width: 1000px) and (max-width: 1199px) {
+.con-buscador .localidades > i {
+display: none;
+}
+.con-buscador .localidades a {
+padding: 0 10px;
 }
 }
 .buscador-sitio {
@@ -3108,73 +3100,6 @@ transform: none;
 @media (prefers-reduced-motion: reduce) {
 .localidades a {
 transition: none;
-}
-}
-@media (min-width: 1000px) {
-.franja-localidades > .controles-banner {
-position: absolute;
-top: 50%;
-left: 12px;
-z-index: 2;
-gap: 6px;
-padding: 0;
-border: 0;
-border-radius: 0;
-background: none;
-box-shadow: none;
-transform: translateY(-50%);
-}
-.franja-localidades:has(> .controles-banner) .localidades {
-padding-inline: 104px;
-}
-.franja-localidades .controles-banner .boton-sonido {
-gap: 6px;
-height: 28px;
-padding: 0 8px;
-border: 1px solid #100c0a;
-border-radius: 0;
-background: rgba(255, 255, 255, .12);
-color: #100c0a;
-box-shadow: none;
-transition: transform .08s, box-shadow .08s;
-}
-.franja-localidades .controles-banner .boton-sonido[aria-pressed="false"] {
-background: rgba(0, 0, 0, .14);
-color: #100c0a;
-}
-.franja-localidades .controles-banner .boton-sonido:is(:hover, :focus-visible) {
-filter: none;
-transform: translate(-2px, -2px);
-background: #1b1513;
-box-shadow: 3px 3px 0 var(--tinta-fotocopia);
-color: var(--acido);
-}
-.franja-localidades .controles-banner .lcd-texto {
-display: none;
-}
-.franja-localidades .lcd-led {
-width: 8px;
-height: 8px;
-border-color: #100c0a;
-}
-}
-@media (min-width: 1440px) {
-.franja-localidades .controles-banner .lcd-texto {
-display: flex;
-align-items: baseline;
-gap: 5px;
-font: italic 900 13px/1 var(--display);
-letter-spacing: .03em;
-}
-.franja-localidades .controles-banner .lcd-texto b {
-padding: 2px 4px 1px;
-background: #100c0a;
-color: var(--rojo);
-font: inherit;
-font-size: 11px;
-}
-.franja-localidades:has(> .controles-banner) .localidades {
-padding-inline: 300px;
 }
 }
 }
@@ -6451,6 +6376,7 @@ color: #b45cff;
 -webkit-text-fill-color: #b45cff;
 text-shadow: 0 0 8px rgba(169, 68, 255, .55);
 }
+.contador-mas { margin-right: .14em; }
 .contador-barra {
 position: relative;
 display: block;
@@ -6944,15 +6870,15 @@ pointer-events: none;
 .ventanas-logros > * {
 pointer-events: auto;
 }
-.panel-logros .ventana-movil.ventana-nivel {
-width: min(900px, 100%);
+.ventana-movil.ventana-nivel {
+width: min(900px, calc(100vw - 24px));
 border: 2px solid #000;
 border-radius: 7px 7px 3px 3px;
 background: #0b0b0b;
 color: #e8e5de;
 box-shadow: 0 0 0 2px var(--color-slide), 5px 5px 0 #000;
 }
-.panel-logros .ventana-nivel .ventanita-barra {
+.ventana-nivel .ventanita-barra {
 border-radius: 5px 5px 0 0;
 background: linear-gradient(180deg, color-mix(in srgb, var(--color-slide) 70%, #fff), var(--color-slide) 50%, color-mix(in srgb, var(--color-slide) 60%, #000));
 font: 700 13px/1.2 var(--letra-pixel);
@@ -9004,6 +8930,20 @@ gap: 10px;
 min-width: 0;
 padding: 4px 8px;
 }
+[data-ranura="controles"] {
+flex: none;
+display: flex;
+align-items: center;
+}
+[data-ranura="controles"] .controles-banner {
+position: static;
+inset: auto;
+display: flex;
+flex-direction: row;
+gap: 4px;
+margin: 0;
+transform: none;
+}
 }
 }
 @layer sitio {
@@ -9395,8 +9335,6 @@ display: grid;
 align-content: start;
 gap: 4px;
 font: .8rem/1.35 var(--mono);
-scrollbar-width: thin;
-scrollbar-color: var(--rojo) var(--negro-profundo);
 }
 .panel-vacio {
 margin: auto;
@@ -11090,7 +11028,6 @@ color: #f2ffd1;
 color: #c6ff3a;
 }
 #videoteca .tele-canales {
-scrollbar-color: #8fd400 #193300;
 }
 .tele-ahora {
 display: grid;
@@ -11125,8 +11062,6 @@ list-style: none;
 margin: 0;
 padding: 0 8px 10px;
 overflow-y: auto;
-scrollbar-width: thin;
-scrollbar-color: var(--rojo) #0d0d0d;
 }
 .tele-canal {
 display: grid;
@@ -12891,7 +12826,6 @@ padding: 10px 14px 0;
 border-bottom: 10px solid #3a2a1c;
 box-shadow: 0 6px 0 #1b130c, 0 12px 18px rgba(0, 0, 0, .5);
 overflow-x: auto;
-scrollbar-width: thin;
 }
 .lomo {
 display: grid;
@@ -13050,7 +12984,6 @@ padding: 8px 6px;
 border: 2px solid #000;
 background: #111;
 overflow-x: auto;
-scrollbar-width: thin;
 }
 .miniatura-pagina {
 position: relative;
@@ -13482,7 +13415,6 @@ pointer-events: none;
 container-type: size;  
 height: 100%;
 overflow: auto;
-scrollbar-color: var(--marco) var(--marco-claro);
 }
 .paint-hoja > :not(.paint-activa) {
 display: none;
@@ -13943,7 +13875,7 @@ background: url("../assets/decoracion/fondos/cartelera-noctan.webp") center / co
 }
 :root[data-paleta="aero"] .techo-inicio .cartelera { background-image: url("../assets/decoracion/fondos/cartelera-aero.webp"); }
 :root[data-paleta="mate"] .techo-inicio .cartelera { background-image: url("../assets/decoracion/fondos/cartelera-mate.webp"); }
-:root[data-paleta="w2k"] .techo-inicio .cartelera { background: #008080; }  
+:root[data-paleta="w2k"] .techo-inicio .cartelera { background: url("../assets/drive/terceros/xp-colina.webp") center / cover, #008080; }  
 :root[data-paleta="calico"] .techo-inicio .cartelera { background-image: url("../assets/decoracion/fondos/cartelera-calico.webp"); }
 :root[data-paleta="acido"] .techo-inicio .cartelera { background-image: url("../assets/decoracion/fondos/cartelera-acido.webp"); }
 :root[data-paleta="oro"] .techo-inicio .cartelera { background-image: url("../assets/decoracion/fondos/cartelera-oro.webp"); }
@@ -14811,7 +14743,7 @@ radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--rojo) 30%, transparen
 box-shadow: 0 0 0 2px #000, 9px 9px 0 2px var(--rojo), 0 0 34px color-mix(in srgb, var(--acido) 16%, transparent);
 }
 .pagina-inicio .boton-descubrir-barra::after {
-content: "_ □ ✕" / "";
+content: "_ □" / "";  
 float: right;
 letter-spacing: .55em;
 }
@@ -14842,6 +14774,28 @@ text-shadow: none;
 }
 .pagina-inicio .boton-descubrir[data-estado="cargando"] .boton-descubrir-texto::before {
 animation-duration: .8s;
+}
+.boton-descubrir-accion {
+display: inline-block;
+padding: .2em .8em .16em;
+border: 3px solid;
+border-color: var(--hueso) #000 #000 var(--hueso);
+background: #1b1b1b;
+box-shadow: 4px 4px 0 #000;
+}
+.boton-descubrir:active .boton-descubrir-accion {
+border-color: #000 var(--hueso) var(--hueso) #000;
+box-shadow: none;
+translate: 2px 2px;
+}
+:root[data-paleta="w2k"] .boton-descubrir-accion {
+padding: .25em 1em;
+border: 0;
+background: #c0c0c0;
+box-shadow: var(--w98-relieve);
+}
+:root[data-paleta="w2k"] .boton-descubrir:active .boton-descubrir-accion {
+box-shadow: var(--w98-hundido);
 }
 .boton-descubrir-archivo {
 overflow: hidden;
@@ -17021,6 +16975,39 @@ position: relative;
 isolation: isolate;
 background: #0b0b0b;
 }
+.poste-mandos {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+min-width: 0;
+padding: 6px 10px;
+background:
+repeating-linear-gradient(-45deg, #0b0b0b 0 9px, var(--amarillo) 9px 18px) bottom / 100% 4px no-repeat,
+linear-gradient(#1b1b1d, #0b0b0c);
+border-bottom: 2px solid #000;
+}
+.poste-mandos .controles-banner {
+position: static;
+display: flex;
+gap: 6px;
+margin: 0;
+transform: none;
+}
+@media (min-width: 1000px) {
+.franja-localidades > .poste-mandos {
+position: absolute;
+inset: -1px auto -1px 0;
+z-index: 3;
+max-width: clamp(286px, 23vw, 380px);  
+box-sizing: border-box;
+padding: 0 8px 4px;
+border-right: 2px solid #000;
+}
+}
+@media (min-width: 1000px) and (max-width: 1599px) {
+.franja-localidades > .poste-mandos .lcd-texto { display: none; }
+}
 .poste-plano {
 --pliegue: color-mix(in srgb, var(--hoja-tinta) 12%, transparent);
 position: relative;
@@ -17090,7 +17077,6 @@ border: 1px dashed color-mix(in srgb, var(--hoja-tinta) 40%, transparent);
 }
 :root:is(*, [data-paleta]) .poste-plano .panel-tocatas {
 font: 13px/1.4 var(--mono);
-scrollbar-color: var(--acento) transparent;
 }
 :root:is(*, [data-paleta]) .poste-plano .panel-tocatas time { color: color-mix(in srgb, var(--acento) 70%, var(--hoja-tinta)); font-weight: 700; }
 :root:is(*, [data-paleta]) .poste-plano .panel-tocatas a { color: var(--hoja-tinta); text-decoration-color: var(--acento); }
@@ -17175,7 +17161,8 @@ color: var(--muro-tinta);
 position: relative;
 display: flex;
 align-items: center;
-height: clamp(150px, 34vh, 380px);
+height: clamp(214px, calc(34vh + 64px), 444px);
+margin-bottom: -64px;  
 overflow: hidden;
 container-type: size;
 }
@@ -17189,7 +17176,7 @@ gap: 3.5%;
 width: 100%;
 height: 100%;
 margin: 0;
-padding: 3% 2% 8%;
+padding: 3% 2% calc(8% + 64px);  
 box-sizing: border-box;
 filter: drop-shadow(4px 4px 0 var(--rojo)) drop-shadow(3px 5px 0 #090909);
 }
@@ -17262,22 +17249,7 @@ pointer-events: none;
 .muro-ranura { position: relative; z-index: 3; }
 .muro-buscador {
 position: relative;
-display: grid;
-grid-template-columns: auto minmax(0, 1fr);
-grid-template-areas: "sec cuenta" "ventana ventana";
-align-items: end;
-column-gap: 14px;
 margin: 0 0 4px;
-}
-.muro-buscador > .hud-seccion { grid-area: sec; }
-.muro-buscador > .ventana-filtros { grid-area: ventana; }
-.muro-buscador > .cuenta-fila { grid-area: cuenta; justify-content: flex-end; margin: 0 4px 6px; }
-.muro-buscador > .hud-seccion {
-position: static;
-display: inline-flex;
-margin: 0 0 6px;
-color: var(--acido);
-background-color: rgba(0, 0, 0, .72);
 }
 :root:is(*, [data-paleta]) .poste .ventana-filtros {
 position: relative;
@@ -17363,19 +17335,6 @@ color: var(--hoja-tinta);
 font: 400 .95rem/1 "BM Plumon", var(--letra-texto);
 text-decoration: underline wavy color-mix(in srgb, var(--acento) 80%, transparent);
 }
-.poste .cuenta-fila {
-display: flex;
-align-items: baseline;
-justify-content: space-between;
-gap: 12px;
-margin: 0 4px;
-line-height: 1.2;
-color: var(--muro-tinta);
-font: 400 1rem/1.2 "BM Plumon", var(--letra-texto);
-text-shadow: 1px 1px 0 #000, 0 0 6px #000;
-}
-:root:is(*, [data-paleta]) .poste .cuenta-fila :is(.cuenta, .enlace-linea) { margin: 0; color: var(--muro-tinta); }
-.muro-buscador.copia .hud-seccion-pct { visibility: hidden; }
 :root:is(*, [data-paleta]) .poste .muro-afiches {
 display: grid;
 grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -17537,19 +17496,6 @@ gap: 8px;
 min-width: 0;
 }
 .poste-anios[hidden] { display: none; }
-.poste-paso {
-flex: none;
-width: 32px;
-height: 44px;
-padding: 0;
-border: 2px solid #000;
-background: var(--hoja);
-color: var(--hoja-tinta);
-font: 400 1rem/1 var(--mono);
-box-shadow: 2px 2px 0 #000;
-cursor: var(--cursor-mano);
-}
-.poste-paso:active { transform: translate(2px, 2px); box-shadow: none; }
 .poste-regla {
 position: relative;
 flex: 1 1 auto;
@@ -17659,8 +17605,6 @@ url("../assets/decoracion/arrugas-engrudo.webp") 0 0 / 300px,
 var(--hoja);
 background-blend-mode: normal, normal, multiply, normal;
 box-shadow: 6px 0 0 rgba(0, 0, 0, .35), inset -3px 0 0 rgba(0, 0, 0, .12);
-scrollbar-width: thin;
-scrollbar-color: var(--plano-barra, var(--acento)) var(--plano-riel, color-mix(in srgb, var(--hoja-tinta) 12%, var(--hoja)));
 }
 html.en-programa .poste-plano .circuito-cuerpo { display: flex; flex-direction: column; gap: 14px; }
 html.en-programa .poste-plano .mapa-circuito { height: clamp(190px, 34vh, 360px); }
@@ -17680,10 +17624,8 @@ height: 100%;
 overflow: hidden auto;
 overscroll-behavior: contain;
 container-type: size;
-scrollbar-width: thin;
-scrollbar-color: var(--muro-barra, var(--rojo)) var(--muro-riel, #050505);
 }
-html.en-programa .poste .muro-cabeza { height: clamp(150px, calc(100cqh - 270px), 560px); }
+html.en-programa .poste .muro-cabeza { height: clamp(214px, calc(100cqh - 206px), 624px); }
 html.en-programa .poste .poste-barra { min-height: 0; }
 html.en-programa:has(main.poste) .pie .botones-88 { padding-block: 8px; }
 }
@@ -17722,7 +17664,7 @@ transform: rotate(-.4deg);
 }
 .poste .muro-pista { --muro-tamano: 720px auto; }
 .poste .muro-panel { padding: 0 12px 34px; }
-.poste .muro-cabeza { height: clamp(130px, 30vh, 240px); }
+.poste .muro-cabeza { height: clamp(194px, calc(30vh + 64px), 304px); }
 .poste .muro-titulo { flex-direction: column; gap: 4px; padding: 14px 4% 8px; }
 .poste .muro-marca-caja { width: min(90cqw, 50cqh * 1400 / 454); }
 .poste .muro-anio { width: min(60cqw, 40cqh * 419 / 243); }
@@ -17738,9 +17680,6 @@ transform: rotate(-.4deg);
 :root:is(*, [data-paleta]) .poste .muro-afiches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 14px; padding-inline: 2px; }
 .poste .banner-anio { font-size: 3rem; }
 .poste-plano > .hud-alerta { display: flex; }
-.muro-buscador { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cuenta" "ventana"; }
-.muro-buscador > .hud-seccion { display: none; }
-.muro-buscador > .cuenta-fila { justify-content: space-between; }
 :root:has(main.poste) .barra-anclas { display: none; }
 }
 @media (min-width: 761px) and (max-width: 999px) {
@@ -17748,9 +17687,6 @@ transform: rotate(-.4deg);
 }
 @media (max-width: 600px) {
 :root:is(*, [data-paleta]) .poste .muro-afiches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
-}
-@media (max-width: 520px) {
-.poste .poste-paso { display: none; }
 }
 }
 @layer sitio {
@@ -17790,8 +17726,6 @@ linear-gradient(180deg, #e9f8ff 0%, #9fdcff 38%, #4fb3ee 72%, #8ee07c 92%, #4fae
 --muro-fondo: #4fb3ee;
 --muro-tinta: #052a46;
 --muro-anio-tinta: #0a5fa8;
---muro-barra: #1d8fe0; --muro-riel: #d6ecfa;
---plano-barra: #1d8fe0; --plano-riel: #eef8ff;
 --radar-tinta: #7ff6ff; --radar-fondo: #06263a;
 }
 :root[data-paleta="aero"] .muro-pista { background-repeat: repeat, repeat, repeat; }
@@ -17830,7 +17764,6 @@ backdrop-filter: blur(3px);
 :root[data-paleta="aero"] .poste-regla::before { height: 6px; background: linear-gradient(90deg, #8fd6ff, #1d8fe0); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .3); }
 :root[data-paleta="aero"] .poste-perilla { border: 1px solid #0a4f8c; border-radius: 50%; width: 22px; height: 22px; top: -2px; margin-left: 2px; background: radial-gradient(circle at 35% 28%, #fff 0 18%, #8fe4ff 30%, #1d8fe0 70%, #0a4f8c); box-shadow: 0 0 10px rgba(80, 200, 255, .9); }
 :root[data-paleta="aero"] .poste-marca b { font-family: "Segoe UI", var(--display); font-weight: 800; color: #0a4f8c; }
-:root[data-paleta="aero"] .poste-paso { border-radius: 14px; border: 1px solid #3a86c8; background: linear-gradient(#fff, #bfe6fb); box-shadow: 0 2px 6px rgba(10, 80, 150, .35); }
 :root[data-paleta="aero"] .poste .banner-anio { font-family: "Segoe UI", var(--display); font-weight: 900; color: #fff; -webkit-text-stroke: 2px #0a5fa8; text-shadow: 0 4px 10px rgba(10, 80, 150, .5); }
 :root[data-paleta="mate"] .poste {
 --muro-textura:
@@ -17842,8 +17775,6 @@ radial-gradient(ellipse at 50% 40%, #0b1a0f, #030603 75%);
 --muro-fondo: #030603;
 --muro-tinta: #3dff7a;
 --muro-anio-tinta: #3dff7a;
---muro-barra: #3dff7a; --muro-riel: #030603;
---plano-barra: #3dff7a; --plano-riel: #111;
 --radar-tinta: #3dff7a; --radar-fondo: #040804;
 }
 :root[data-paleta="mate"] .muro-titulo { filter: drop-shadow(0 0 6px rgba(61, 255, 122, .55)); }
@@ -17874,21 +17805,16 @@ radial-gradient(ellipse at 50% 40%, #0b1a0f, #030603 75%);
 :root[data-paleta="mate"] .poste-marca { color: #3dff7a; }
 :root[data-paleta="mate"] .poste-marca b { font-family: "BM Terminal", var(--mono); font-size: clamp(1.2rem, 1.6vw, 1.6rem); }
 :root[data-paleta="mate"] .poste-marca[aria-current="true"] b { color: #000; background: #3dff7a; text-shadow: none; padding: 0 .2em; }
-:root[data-paleta="mate"] .poste-paso { background: #000; color: #3dff7a; border: 1px solid #3dff7a; box-shadow: none; }
 :root[data-paleta="mate"] .poste .banner-anio { font-family: "BM Terminal", var(--mono); color: #3dff7a; text-shadow: 0 0 10px rgba(61, 255, 122, .7); transform: none; }
 :root[data-paleta="mate"] .poste .banner-anio::before { content: "> "; display: inline; }
-:root[data-paleta="mate"] .poste .cuenta-fila { font-family: "BM Terminal", var(--mono); color: #3dff7a; text-shadow: none; }
 :root[data-paleta="w2k"] .poste {
 --muro-textura: radial-gradient(circle at 50% 120%, rgba(255, 255, 255, .12), transparent 60%);
 --muro-tamano: 100% 900px;
 --muro-fondo: #3a6ea5;
 --muro-tinta: #fff;
 --muro-anio-tinta: #fff;
---muro-barra: #d4d0c8; --muro-riel: #e6e3dc;
---plano-barra: #d4d0c8; --plano-riel: #ece9e2;
 --radar-tinta: #142012; --radar-fondo: #a8bfa0;
 }
-:root[data-paleta="w2k"] .poste .muro-vista { scrollbar-width: auto; }
 :root[data-paleta="w2k"] .muro-titulo { filter: none; }
 :root[data-paleta="w2k"] .muro-marca-caja { filter: drop-shadow(3px 3px 0 #0a246a); }
 :root[data-paleta="w2k"] .muro-anio-letras {
@@ -17925,9 +17851,7 @@ transform: perspective(300px) rotateX(14deg) skewX(-8deg);
 :root[data-paleta="w2k"] .poste-perilla { width: 12px; margin-left: 7px; height: 20px; top: 0; border: 0; border-radius: 0; background: #d4d0c8; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, inset -2px -2px 0 #808080; clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%); }
 :root[data-paleta="w2k"] .poste-marca b { font: 700 13px/1 Tahoma, sans-serif; letter-spacing: 0; }
 :root[data-paleta="w2k"] .poste-marca[aria-current="true"] b { color: #fff; background: #0a246a; padding: 2px 4px; text-shadow: none; }
-:root[data-paleta="w2k"] .poste-paso { background: #d4d0c8; border: 0; box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #404040, inset -2px -2px 0 #808080; }
 :root[data-paleta="w2k"] .poste .banner-anio { font-family: "Arial Black", Impact, sans-serif; font-style: italic; color: #fff200; -webkit-text-stroke: 2px #1d1d6b; text-shadow: 4px 4px 0 #1d1d6b; }
-:root[data-paleta="w2k"] .poste .cuenta-fila { font: 13px/1.3 Tahoma, sans-serif; text-shadow: 1px 1px 0 #000; }
 :root[data-paleta="calico"] .poste {
 --muro-textura:
 radial-gradient(circle at 50% 50%, #fff 0 1.5px, transparent 2.5px),
@@ -17940,8 +17864,6 @@ repeating-linear-gradient(0deg, transparent 0 179px, rgba(156, 20, 88, .35) 179p
 --muro-fondo: #fff3e4;
 --muro-tinta: #3a0d26;
 --muro-anio-tinta: #f08a24;
---muro-barra: #c2186b; --muro-riel: #ffd6ea;
---plano-barra: #c2186b; --plano-riel: #ffeaf4;
 --radar-tinta: #ff8ec4; --radar-fondo: #2a0a1c;
 }
 :root[data-paleta="calico"] .muro-titulo { filter: none; }
@@ -17979,7 +17901,6 @@ background: repeating-linear-gradient(35deg, transparent 0 4px, rgba(58, 13, 38,
 }
 :root[data-paleta="calico"] .poste-marca b { font-family: "Comic Neue", var(--letra-texto); font-weight: 700; }
 :root[data-paleta="calico"] .poste .banner-anio { font-family: "Comic Neue", var(--letra-texto); font-weight: 700; color: #f08a24; -webkit-text-stroke: 2px #3a0d26; text-shadow: 4px 4px 0 #f19ac6; }
-:root[data-paleta="calico"] .poste .cuenta-fila { text-shadow: 0 0 6px #fff, 1px 1px 0 #fff; }
 :root[data-paleta="acido"] .poste {
 --muro-textura:
 radial-gradient(circle at 12px 12px, #6b6b6b 0 3px, #111 3.5px 4.5px, transparent 5px),
@@ -17991,8 +17912,6 @@ linear-gradient(135deg, #1a1a1a, #0b0b0b 40%, #161616 60%, #0b0b0b);
 --muro-fondo: #0b0b0b;
 --muro-tinta: #e8ffb0;
 --muro-anio-tinta: #b4f01a;
---muro-barra: #b4f01a; --muro-riel: #000;
---plano-barra: #b4f01a; --plano-riel: #1a1a1a;
 --radar-tinta: #b4f01a; --radar-fondo: #050a00;
 }
 :root[data-paleta="acido"] .muro-cabeza::after {  
@@ -18026,7 +17945,6 @@ background: repeating-linear-gradient(90deg, rgba(180, 240, 26, .8) 0 6px, trans
 :root[data-paleta="acido"] .poste-perilla { width: 8px; margin-left: 9px; height: 24px; top: 0; border: 0; border-radius: 0; background: #ff36d8; box-shadow: 0 0 10px #ff36d8; }
 :root[data-paleta="acido"] .poste-marca { color: #e8ffb0; }
 :root[data-paleta="acido"] .poste-marca[aria-current="true"] b { color: #b4f01a; text-shadow: 0 0 8px #b4f01a; }
-:root[data-paleta="acido"] .poste-paso { background: #111; color: #b4f01a; border-color: #b4f01a; }
 :root[data-paleta="acido"] .poste .banner-anio { color: #b4f01a; text-shadow: 0 0 16px rgba(180, 240, 26, .8), 3px 3px 0 #000; }
 :root[data-paleta="oro"] .poste {
 --muro-textura:
@@ -18037,8 +17955,6 @@ radial-gradient(ellipse at 50% 30%, #3a0b14, #12030a 70%);
 --muro-fondo: #12030a;
 --muro-tinta: #fff4d6;
 --muro-anio-tinta: #f3d27a;
---muro-barra: #d9a93c; --muro-riel: #12030a;
---plano-barra: #8a5a00; --plano-riel: #fff4d6;
 --radar-tinta: #2ee6ff; --radar-fondo: #071014;
 }
 :root[data-paleta="oro"] .muro-titulo { filter: drop-shadow(0 0 1px #000) drop-shadow(3px 4px 0 #3d2700) drop-shadow(0 0 14px rgba(243, 210, 122, .45)); }
@@ -18086,7 +18002,6 @@ background: radial-gradient(ellipse 7px 4px at 50% 50%, transparent 60%, #f3d27a
 :root[data-paleta="oro"] .poste-perilla { width: 16px; height: 16px; top: 1px; margin-left: 5px; border: 2px solid #3d2700; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, #fff, #9be7ff 40%, #e6faff 60%, #5cc8e8); box-shadow: 0 0 14px rgba(155, 231, 255, .9); }
 :root[data-paleta="oro"] .poste-marca { color: #fff4d6; }
 :root[data-paleta="oro"] .poste-marca[aria-current="true"] b { color: #f3d27a; }
-:root[data-paleta="oro"] .poste-paso { background: linear-gradient(#fff2bf, #d9a93c); border-color: #3d2700; }
 :root[data-paleta="oro"] .poste .banner-anio { font-family: var(--display); font-weight: 900; font-style: italic; color: #f3d27a; text-shadow: 3px 3px 0 #3d2700, 0 0 14px rgba(243, 210, 122, .5); }
 :root[data-paleta="sinte"] .poste {
 --muro-textura:
@@ -18097,8 +18012,6 @@ linear-gradient(180deg, #12002b, #2a0a4a 50%, #12002b);
 --muro-fondo: #12002b;
 --muro-tinta: #f6d8ff;
 --muro-anio-tinta: #2bfdff;
---muro-barra: #ff6ec7; --muro-riel: #12002b;
---plano-barra: #6b1fd1; --plano-riel: #f6e6ff;
 --radar-tinta: #ff6ec7; --radar-fondo: #0a0016;
 }
 :root[data-paleta="sinte"] .muro-cabeza::before {
@@ -18149,7 +18062,6 @@ mask: repeating-linear-gradient(90deg, #000 0 7px, rgba(0, 0, 0, .55) 7px 9px);
 :root[data-paleta="sinte"] .poste-perilla { border: 2px solid #fff; border-radius: 0; background: #ff6ec7; box-shadow: 0 0 14px #ff6ec7, 0 0 4px #fff; }
 :root[data-paleta="sinte"] .poste-marca { color: #f6d8ff; }
 :root[data-paleta="sinte"] .poste-marca[aria-current="true"] b { color: #2bfdff; text-shadow: 0 0 8px #2bfdff; }
-:root[data-paleta="sinte"] .poste-paso { background: #12002b; color: #2bfdff; border-color: #2bfdff; box-shadow: 0 0 8px #2bfdff; }
 :root[data-paleta="sinte"] .poste .banner-anio { font-family: var(--display); font-weight: 900; font-style: italic; color: #ff6ec7; text-shadow: 0 0 12px #ff6ec7, 3px 3px 0 #12002b; }
 :root[data-paleta="abisal"] .poste {
 --muro-textura:
@@ -18162,8 +18074,6 @@ linear-gradient(180deg, #06263a, #021c2b 40%, #00101a);
 --muro-fondo: #00101a;
 --muro-tinta: #c8fff6;
 --muro-anio-tinta: #19d3c5;
---muro-barra: #19d3c5; --muro-riel: #00101a;
---plano-barra: #0b7f86; --plano-riel: #dff7f4;
 --radar-tinta: #19d3c5; --radar-fondo: #00121c;
 }
 :root[data-paleta="abisal"] .muro-titulo { filter: drop-shadow(0 0 10px rgba(25, 211, 197, .6)); }
@@ -18192,7 +18102,6 @@ background: radial-gradient(circle at calc(var(--avance) * 100%) 50%, rgba(25, 2
 :root[data-paleta="abisal"] .poste-perilla { border: 0; border-radius: 50%; width: 22px; height: 22px; top: -1px; margin-left: 2px; background: radial-gradient(circle, #fff 0 20%, #c8fff6 30%, #19d3c5 60%, transparent 72%); box-shadow: 0 0 18px #19d3c5, 0 0 30px rgba(255, 122, 217, .5); }
 :root[data-paleta="abisal"] .poste-marca { color: #c8fff6; }
 :root[data-paleta="abisal"] .poste-marca[aria-current="true"] b { color: #19d3c5; text-shadow: 0 0 8px #19d3c5; }
-:root[data-paleta="abisal"] .poste-paso { border-radius: 50%; width: 38px; height: 38px; background: #06263a; color: #19d3c5; border-color: #19d3c5; box-shadow: 0 0 8px rgba(25, 211, 197, .6); }
 :root[data-paleta="abisal"] .poste .banner-anio { font-family: "BM Sistema", var(--mono); color: #c8fff6; text-shadow: 0 0 10px #19d3c5, 0 0 24px #19d3c5; transform: none; }
 :root[data-paleta="carton"] .poste {
 --muro-textura:
@@ -18203,8 +18112,6 @@ linear-gradient(90deg, rgba(0, 0, 0, .06), transparent 30%, rgba(255, 255, 255, 
 --muro-fondo: #b8915f;
 --muro-tinta: #1c1209;
 --muro-anio-tinta: #1c1209;
---muro-barra: #3b2a17; --muro-riel: #d9bf94;
---plano-barra: #7a5a35; --plano-riel: #e2c79b;
 --radar-tinta: #ffcf6a; --radar-fondo: #241a10;
 }
 :root[data-paleta="carton"] .muro-titulo { filter: none; }
@@ -18231,9 +18138,7 @@ width: 20px; height: 20px; top: 0; margin-left: 3px; border: 2px solid #1c1209; 
 background: radial-gradient(circle at 35% 30%, #ffb199 0 15%, #ff3d00 40%, #8a1a00);
 }
 :root[data-paleta="carton"] .poste-marca b { font-family: "BM Plumon", var(--letra-texto); }
-:root[data-paleta="carton"] .poste-paso { background: #d9bf94; border-color: #1c1209; }
 :root[data-paleta="carton"] .poste .banner-anio { font-family: "BM Plumon", var(--letra-texto); color: #1c1209; text-shadow: 2px 2px 0 rgba(255, 255, 255, .25); }
-:root[data-paleta="carton"] .poste .cuenta-fila { color: #1c1209; text-shadow: none; }
 :root[data-paleta="fotocopia"] .poste {
 --muro-textura:
 repeating-linear-gradient(90deg, transparent 0 211px, rgba(0, 0, 0, .1) 211px 213px, transparent 213px 487px, rgba(0, 0, 0, .06) 487px 488px),
@@ -18242,8 +18147,6 @@ url("../assets/decoracion/fotocopia-oscura.webp");
 --muro-fondo: #f3f2ec;
 --muro-tinta: #000;
 --muro-anio-tinta: #000;
---muro-barra: #000; --muro-riel: #e6e5df;
---plano-barra: #000; --plano-riel: #e6e5df;
 --radar-tinta: #000; --radar-fondo: #e6e5df;
 }
 :root[data-paleta="fotocopia"] .muro-pista { background-blend-mode: normal, soft-light; }
@@ -18270,9 +18173,7 @@ box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 5px #555;
 }
 :root[data-paleta="fotocopia"] .poste-marca b { font-family: "BM Maquina", var(--mono); font-weight: 700; }
 :root[data-paleta="fotocopia"] .poste-marca[aria-current="true"] b { color: #fff; background: #000; padding: 0 .2em; text-shadow: none; }
-:root[data-paleta="fotocopia"] .poste-paso { background: #fff; }
 :root[data-paleta="fotocopia"] .poste .banner-anio { font-family: "BM Maquina", var(--mono); color: #000; text-shadow: 3px 0 0 rgba(0, 0, 0, .4); }
-:root[data-paleta="fotocopia"] .poste .cuenta-fila { color: #000; text-shadow: none; }
 }
 @layer sitio {
 .cuadernillo {
@@ -18667,8 +18568,6 @@ overscroll-behavior: contain;
 padding: 16px clamp(12px, 2.6vw, 32px) 28px;
 background: var(--ficha-fondo, #111) var(--ficha-textura, url("../assets/decoracion/fotocopia-oscura.webp")) 0 0 / 420px;
 color: var(--ficha-tinta, #f1f0e9);
-scrollbar-width: thin;
-scrollbar-color: var(--acento) rgba(0, 0, 0, .4);
 }
 .ventanita-ficha.pantalla-completa {
 inset: 46px 0 0 0 !important;
@@ -19445,7 +19344,6 @@ min-height: 0;
 overflow: auto;
 overscroll-behavior: contain;
 border-radius: 0 0 10px 10px;
-scrollbar-color: var(--aparato-acento) #000;
 }
 html.en-programa .minicomponente > .equipo-barra { grid-area: barra; }
 }
@@ -19709,7 +19607,7 @@ html.en-programa .totem-ayuda { grid-area: der; align-self: start; max-height: 1
 html.en-programa .totem-maquina { grid-area: maquina; min-height: 0; margin-bottom: 12px; }
 html.en-programa .totem-cartel .cab-seccion { zoom: .3; }
 html.en-programa .totem-cartel .pantalla-fondo { display: none; }  
-html.en-programa .totem-pantalla { flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; scrollbar-color: var(--aparato-acento) #000; }
+html.en-programa .totem-pantalla { flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; }
 html.en-programa .totem > .totem-barra { grid-area: barra; }
 html.en-programa .totem .afiches-venta { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 }
@@ -19787,7 +19685,6 @@ min-height: 0;
 padding: 18px clamp(18px, 5vw, 90px) 34px;
 overflow: auto;
 overscroll-behavior: contain;
-scrollbar-color: var(--acento) #000;
 }
 html.en-programa :is(.estuche-mesa, .carpeta-cartas-mesa) > * { max-width: 1180px; margin-inline: auto; }
 }

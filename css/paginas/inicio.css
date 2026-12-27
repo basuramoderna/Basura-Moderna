@@ -34,7 +34,7 @@
     /* 16.2: cada estilo con su fondo de collage */
     :root[data-paleta="aero"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-aero.webp"); }
     :root[data-paleta="mate"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-mate.webp"); }
-    :root[data-paleta="w2k"] .techo-inicio .cartelera { background: #008080; }  /* 17.0: el escritorio de Windows 98, liso */
+    :root[data-paleta="w2k"] .techo-inicio .cartelera { background: url("../../assets/drive/terceros/xp-colina.webp") center / cover, #008080; }  /* 18.5: la colina de Windows XP */
     :root[data-paleta="calico"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-calico.webp"); }
     :root[data-paleta="acido"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-acido.webp"); }
     :root[data-paleta="oro"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-oro.webp"); }
@@ -974,7 +974,7 @@
 
   /* ==========================================================================
      16.9: el instalador del manifiesto, más instalador: ventana con relieve del color del estilo, botones
-     de ventana falsos, un CD que gira, «DESCUBRIRLO» con desfase de color y la barra a tirones.
+     de ventana falsos, un CD que gira, «DESCUBRIR» con desfase de color y la barra a tirones.
      ========================================================================== */
   .pagina-inicio .boton-descubrir {
     border: 3px solid;
@@ -986,7 +986,7 @@
     box-shadow: 0 0 0 2px #000, 9px 9px 0 2px var(--rojo), 0 0 34px color-mix(in srgb, var(--acido) 16%, transparent);
   }
   .pagina-inicio .boton-descubrir-barra::after {
-    content: "_ □ ✕" / "";
+    content: "_ □" / "";  /* 18.5: sin ✕: esta ventana no se cierra */
     float: right;
     letter-spacing: .55em;
   }
@@ -1017,6 +1017,29 @@
   }
   .pagina-inicio .boton-descubrir[data-estado="cargando"] .boton-descubrir-texto::before {
     animation-duration: .8s;
+  }
+  /* 18.5: «DESCUBRIR» (y «REINICIAR») es un botón con relieve dentro del instalador */
+  .boton-descubrir-accion {
+    display: inline-block;
+    padding: .2em .8em .16em;
+    border: 3px solid;
+    border-color: var(--hueso) #000 #000 var(--hueso);
+    background: #1b1b1b;
+    box-shadow: 4px 4px 0 #000;
+  }
+  .boton-descubrir:active .boton-descubrir-accion {
+    border-color: #000 var(--hueso) var(--hueso) #000;
+    box-shadow: none;
+    translate: 2px 2px;
+  }
+  :root[data-paleta="w2k"] .boton-descubrir-accion {
+    padding: .25em 1em;
+    border: 0;
+    background: #c0c0c0;
+    box-shadow: var(--w98-relieve);
+  }
+  :root[data-paleta="w2k"] .boton-descubrir:active .boton-descubrir-accion {
+    box-shadow: var(--w98-hundido);
   }
   .boton-descubrir-archivo {
     overflow: hidden;

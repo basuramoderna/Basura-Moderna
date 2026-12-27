@@ -254,7 +254,6 @@
     color: #c6ff3a;
   }
   #videoteca .tele-canales {
-    scrollbar-color: #8fd400 #193300;
   }
   .tele-ahora {
     display: grid;
@@ -289,8 +288,6 @@
     margin: 0;
     padding: 0 8px 10px;
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--rojo) #0d0d0d;
   }
   .tele-canal {
     display: grid;

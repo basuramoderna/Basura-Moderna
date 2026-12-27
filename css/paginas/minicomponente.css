@@ -321,7 +321,6 @@
       overflow: auto;
       overscroll-behavior: contain;
       border-radius: 0 0 10px 10px;
-      scrollbar-color: var(--aparato-acento) #000;
     }
     html.en-programa .minicomponente > .equipo-barra { grid-area: barra; }
   }

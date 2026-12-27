@@ -245,7 +245,7 @@
     html.en-programa .totem-maquina { grid-area: maquina; min-height: 0; margin-bottom: 12px; }
     html.en-programa .totem-cartel .cab-seccion { zoom: .3; }
     html.en-programa .totem-cartel .pantalla-fondo { display: none; }  /* como en la publicidad del messenger: ver messenger.css */
-    html.en-programa .totem-pantalla { flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; scrollbar-color: var(--aparato-acento) #000; }
+    html.en-programa .totem-pantalla { flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; }
     html.en-programa .totem > .totem-barra { grid-area: barra; }
     html.en-programa .totem .afiches-venta { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   }

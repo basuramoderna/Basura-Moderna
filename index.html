@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="18.4">
+<html lang="es-CL" data-version="18.5">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -59,19 +59,19 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=c193b4f7ba">
+    <link rel="stylesheet" href="css/todo.css?v=8d31044261">
     <!-- /comun -->
     <!-- comun:scripts inicio -->
     <script src="js/textos.js?v=efe1e7397e" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
-    <script src="js/comun.js?v=b24c8bfe21" defer></script>
-    <script src="js/inicio.js?v=37a75db13f" defer></script>
-    <script src="js/y2k.js?v=f299e81c4c" defer></script>
-    <script src="js/ps2.js?v=0924092707" defer></script>
+    <script src="js/comun.js?v=5a1d4d32b1" defer></script>
+    <script src="js/inicio.js?v=a66654f85f" defer></script>
+    <script src="js/y2k.js?v=4dc775fa9d" defer></script>
+    <script src="js/ps2.js?v=495e7b9af5" defer></script>
     <script src="js/webcore.js?v=14712c8f41" defer></script>
     <script src="js/ventanitas.js?v=14b85df879" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
-    <script src="js/logros.js?v=423d2593f0" defer></script>
+    <script src="js/logros.js?v=7176ee7a09" defer></script>
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
@@ -84,6 +84,15 @@
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <!-- /comun -->
+      <section class="seccion cartelera" id="cartelera" aria-labelledby="cartelera-titulo">
+        <div class="ancho">
+          <div class="titular titular-obra titular-dymo"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo dymo" id="cartelera-titulo">CARTELERA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+          <div id="lista-cartelera">
+            <p>Consulta la fecha en <a href="https://www.instagram.com/basuramoderna.cl/">Instagram del colectivo</a>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
     <!-- comun:menu inicio -->
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
@@ -101,15 +110,6 @@
       </nav>
     </header>
     <!-- /comun -->
-      <section class="seccion cartelera" id="cartelera" aria-labelledby="cartelera-titulo">
-        <div class="ancho">
-          <div class="titular titular-obra titular-dymo"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo dymo" id="cartelera-titulo">CARTELERA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-          <div id="lista-cartelera">
-            <p>Consulta la fecha en <a href="https://www.instagram.com/basuramoderna.cl/">Instagram del colectivo</a>.</p>
-          </div>
-        </div>
-      </section>
-    </div>
     <section class="portada portada-zapping">
       <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas></div>
       <div class="ancho portada-grid">
@@ -134,7 +134,7 @@
         <!-- 16.0: un botón que va abriendo el manifiesto en ventanas, una cada 1,3 s, con fotos entremedio
              (textos y fotos de data/inicio.json) -->
         <div class="escritorio-manifiesto" id="escritorio-manifiesto">
-          <button class="boton-descubrir" type="button" aria-label="Descubrir qué es Basura Moderna" aria-describedby="estado-manifiesto"><span class="boton-descubrir-barra" aria-hidden="true">manifiesto_setup.exe</span><span class="boton-descubrir-texto">Descubrirlo</span><span class="boton-descubrir-progreso" aria-hidden="true"></span></button>
+          <button class="boton-descubrir" type="button" aria-label="Descubrir qué es Basura Moderna" aria-describedby="estado-manifiesto"><span class="boton-descubrir-barra" aria-hidden="true">manifiesto_setup.exe</span><span class="boton-descubrir-texto"><span class="boton-descubrir-accion">Descubrir</span></span><span class="boton-descubrir-progreso" aria-hidden="true"></span></button>
           <p class="solo-lector" id="estado-manifiesto" role="status"></p>
           <img class="pegatina mano-senala mano-izq" src="assets/drive/mano-1.webp" alt="" width="87" height="120" aria-hidden="true">
           <img class="pegatina mano-senala mano-der" src="assets/drive/mano-2.webp" alt="" width="87" height="120" aria-hidden="true">

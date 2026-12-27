@@ -180,7 +180,8 @@
       monitor.append(pantalla, nodo("span", "tema-monitor-marca", "BM//OS"));
       const lista = (clave, rotulo, opciones) => {
         const campo = nodo("fieldset", "tema-lista tema-" + clave);
-        campo.append(nodo("legend", "", rotulo));
+        const filas = nodo("div", "tema-filas");  // 18.5: la caja blanca de la lista (la de mouse tiene barra)
+        campo.append(nodo("legend", "", rotulo), filas);
         for (const [valor, nombre] of opciones) {
           const fila = nodo("label", "tema-fila");
           const radio = Object.assign(nodo("input"), { type: "radio", name: clave, value: valor });
@@ -189,11 +190,18 @@
             if (valor !== "basura") pedirLogro(clave === "paleta" ? "estilo" : "mouse");
           });
           fila.append(radio, nodo("span", "", nombre));
-          campo.append(fila);
+          filas.append(fila);
         }
         return campo;
       };
-      const detalle = nodo("p", "tema-detalle");
+      const detalle = nodo("p", "tema-detalle"), detalleMouse = nodo("p", "tema-detalle");
+      // 18.5: abajo de «Apariencia», una ventanita de muestra con las mismas clases que las del sitio: el estilo
+      // elegido la viste igual que a las de verdad
+      const muestraVentanas = nodo("div", "tema-ventanas");
+      muestraVentanas.setAttribute("aria-hidden", "true");
+      muestraVentanas.innerHTML = '<div class="ventanita tema-ventanita"><div class="ventanita-barra"><span>aviso.exe</span><span class="ventanita-cerrar">✕</span></div>' +
+        '<div class="ventanita-cuerpo"><span class="ventanita-icono ventanita-icono-info"></span><div class="ventanita-contenido"><p class="ventanita-texto">Así se ven las ventanas con este estilo.</p></div></div>' +
+        '<div class="ventanita-botones"><span class="ventanita-boton">OK</span></div></div>';
       const punteros = nodo("ul", "tema-punteros");
       for (const [n, rol] of PUNTEROS) {
         const li = nodo("li");
@@ -204,8 +212,8 @@
         punteros.append(li);
       }
       const paneles = {
-        apariencia: [lista("paleta", "Estilo:", PALETAS), detalle],
-        mouse: [lista("cursor", "Esquema:", CURSORES), punteros]
+        apariencia: [lista("paleta", "Estilo:", PALETAS), detalle, muestraVentanas],
+        mouse: [lista("cursor", "Esquema:", CURSORES), detalleMouse, punteros]
       };
       const pestanas = nodo("div", "tema-pestanas");
       pestanas.setAttribute("role", "tablist");
@@ -248,6 +256,7 @@
         const tema = leerTema();
         pantalla.dataset.p = muestra.dataset.p = tema.paleta;
         detalle.textContent = "«" + (PALETAS.find(([v]) => v === tema.paleta) || PALETAS[0])[2] + "»";
+        detalleMouse.textContent = "«" + (CURSORES.find(([v]) => v === tema.cursor) || CURSORES[0])[2] + "»";  // 18.5: la frase de cada mouse
         if (pestana !== "mouse") return;  // los punteros se piden recién al abrir «Mouse»
         punteroGrande.src = `assets/cursores/${tema.cursor}/flecha.png`;
         punteros.querySelectorAll("img").forEach(img => { img.src = `assets/cursores/${tema.cursor}/${img.dataset.n}.png`; });

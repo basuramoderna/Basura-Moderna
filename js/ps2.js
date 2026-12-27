@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 18.4
+// CAPA PS2 — versión 18.5
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -293,15 +293,16 @@
   document.querySelectorAll(".portada, .cab-seccion").forEach(montarHUD);
   // 18.1: Tocatas no tiene banner. La alerta va arriba del mapa, el BM-SCAN en la línea de tiempo y la cinta, el aviso
   // y las estrellas en el muro de cada año (js/poste.js los pide con bmHUD.muro, con los datos de ese año).
-  const mandosPoste = document.querySelector(".poste-mandos");
-  if (mandosPoste) {
+  // 18.5: se busca el muro (en la 18.3 se fue la caja de mandos que se buscaba antes y con ella se perdían la
+  // alerta, el BM-SCAN y la cinta)
+  if (document.querySelector("main.poste")) {
     document.querySelector(".poste-plano")?.prepend(crearAlerta());
     const { radar, lienzo } = crearRadar();
     document.querySelector(".poste-scan")?.append(radar);
     radarGlobo(lienzo);
     window.bmHUD = {
       // 18.3: la cinta dice una sola frase, de punta a punta
-      muro: () => [decorativo(crearCinta("SANTIAGO NO ES CHILE", 14)), crearAnotacion({ ...ANOTACIONES.tocatas, caja: "left:5%;bottom:3%", linea: [52, 90, 63, 80] }), ...estrellasCromo().map(decorativo)]
+      muro: () => [decorativo(crearCinta("SANTIAGO NO ES CHILE", 14)), crearAnotacion({ ...ANOTACIONES.tocatas, caja: "left:5%;bottom:calc(3% + 64px)", linea: [52, 90, 63, 80] }), ...estrellasCromo().map(decorativo)]
     };
   }
 
