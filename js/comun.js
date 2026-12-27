@@ -800,28 +800,18 @@ const sonido = (() => {
 // cada video se ve completo, en orden, y entre uno y otro hay nieve de duración al azar, como haciendo zapping.
 const ZAPPING = { nieveMinima: 1600, nieveMaxima: 2500 };
 
-// 17.3: cada pixel se escribe de una vez (gris opaco como un solo número de 32 bits) en vez de cuatro
-// escrituras con recorte: el mismo ruido, varias veces más rápido. En la rara máquina «big-endian», el camino de antes.
-const PIXEL_ABGR = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 function texturasDeRuido(cantidad, media, desvio, lado = 256) {
   return Array.from({ length: cantidad }, () => {
     const lienzo = document.createElement("canvas");
     lienzo.width = lienzo.height = lado;
     const contexto = lienzo.getContext("2d");
     const imagenRuido = contexto.createImageData(lado, lado);
-    const escala = desvio * 2.45;  // dos valores al azar sumados dan un grano parejo, como la señal perdida de una tele
-    if (PIXEL_ABGR) {
-      const p = new Uint32Array(imagenRuido.data.buffer);
-      for (let i = 0; i < p.length; i++) {
-        const v = Math.min(255, Math.max(0, Math.round(media + (Math.random() + Math.random() - 1) * escala)));
-        p[i] = 0xFF000000 | v << 16 | v << 8 | v;
-      }
-    } else {
-      const p = imagenRuido.data;
-      for (let i = 0; i < p.length; i += 4) {
-        p[i] = p[i + 1] = p[i + 2] = media + (Math.random() + Math.random() - 1) * escala;
-        p[i + 3] = 255;
-      }
+    const p = imagenRuido.data;
+    for (let i = 0; i < p.length; i += 4) {
+      // Dos valores al azar sumados dan un grano parejo, como la señal perdida de una tele.
+      const valor = media + (Math.random() + Math.random() - 1) * desvio * 2.45;
+      p[i] = p[i + 1] = p[i + 2] = valor;
+      p[i + 3] = 255;
     }
     contexto.putImageData(imagenRuido, 0, 0);
     return lienzo;
