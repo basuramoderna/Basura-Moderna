@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="18.2">
+<html lang="es-CL" data-version="18.3">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -50,20 +50,20 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=b2a91ca75b">
+    <link rel="stylesheet" href="css/todo.css?v=a4a33f3613">
     <!-- /comun -->
     <!-- comun:scripts feedback buzon -->
-    <script src="js/textos.js?v=f51c34d5af" defer></script>
+    <script src="js/textos.js?v=efe1e7397e" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
-    <script src="js/comun.js?v=c86054e958" defer></script>
+    <script src="js/comun.js?v=b24c8bfe21" defer></script>
     <script src="js/feedback.js?v=3789572912" defer></script>
     <script src="js/buzon.js?v=ebbeda36e0" defer></script>
-    <script src="js/y2k.js?v=d3e46f1045" defer></script>
-    <script src="js/ps2.js?v=1601058453" defer></script>
+    <script src="js/y2k.js?v=f299e81c4c" defer></script>
+    <script src="js/ps2.js?v=24e83fb9b5" defer></script>
     <script src="js/webcore.js?v=14712c8f41" defer></script>
     <script src="js/ventanitas.js?v=14b85df879" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
-    <script src="js/logros.js?v=0802b3a83d" defer></script>
+    <script src="js/logros.js?v=423d2593f0" defer></script>
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
@@ -107,11 +107,11 @@
                   <label><input type="radio" name="tipo" value="Sugerencia"> Sugerencia</label>
                   <label><input type="radio" name="tipo" value="Otro"> Otro</label>
                 </fieldset>
-                <label>Título <input name="titulo" type="text" maxlength="120" required autocomplete="off"></label>
-                <label>Descripción <textarea name="descripcion" rows="7" maxlength="5000" required placeholder="Qué pasó, dónde y cómo llegaste ahí."></textarea></label>
-                <label>Pantallazos <small>(hasta 3 imágenes, 5 MB cada una)</small> <input name="pantallazos" type="file" accept="image/png, image/jpeg, image/webp, image/gif" multiple></label>
+                <label class="campo-titulo">Título <input name="titulo" type="text" maxlength="120" required autocomplete="off"></label>
+                <label class="campo-descripcion">Descripción <textarea name="descripcion" rows="7" maxlength="5000" required placeholder="Qué pasó, dónde y cómo llegaste ahí."></textarea></label>
+                <label class="campo-pantallazos">Pantallazos <small>(hasta 3 imágenes, 5 MB cada una)</small> <input name="pantallazos" type="file" accept="image/png, image/jpeg, image/webp, image/gif" multiple></label>
                 <ul class="feedback-miniaturas" id="feedback-miniaturas" aria-live="polite"></ul>
-                <label>Tu correo <small>(opcional, si quieres respuesta)</small> <input name="correo" type="email" maxlength="120" autocomplete="email"></label>
+                <label class="campo-correo">Tu correo <small>(opcional, si quieres respuesta)</small> <input name="correo" type="email" maxlength="120" autocomplete="email"></label>
                 <label class="feedback-tecnico"><input type="checkbox" name="tecnico" checked> Incluir datos técnicos: <span id="feedback-datos"></span></label>
                 <!-- trampa para robots: una persona no ve ni llena este campo -->
                 <label class="feedback-trampa" aria-hidden="true">No llenar <input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label>
@@ -129,9 +129,7 @@
         </div>
       </div>
       <div class="programa-barra buzon-barra">
-        <div data-ranura="controles"></div>
         <p class="ficha-rotulo" aria-hidden="true">BUZÓN DE BUGS · BM//OS</p>
-        <div data-ranura="menu"></div>
       </div>
     </main>
     <!-- comun:pie -->

@@ -1,82 +1,23 @@
 /* ==========================================================================
-   Accesorios de BM//OS en la Editorial Laucha (18.0, js/accesorios.js): Mapa de caracteres (Tipografías), cuadro
-   «Abrir» (Publicaciones) y Bloc de notas (Habla Basura). Todos con el marco de ventana de cada estilo (--marco-…),
-   el mismo del Paint. La letra de lo que se lee sigue siendo grande y clara.
+   Accesorios de BM//OS en la Editorial Laucha (18.0, js/accesorios.js): el cuadro «Abrir» de Publicaciones, con el
+   marco de ventana de cada estilo (--marco-…), el mismo del Paint. 18.3: fuera el Mapa de caracteres (Tipografías),
+   la barra «Buscar en» (no se podía usar) y el Bloc de notas de Habla Basura (clausurado: próximamente).
    ========================================================================== */
 @layer sitio {
   .pagina-editorial {
     --relieve: inset 1px 1px 0 var(--marco-luz), inset -1px -1px 0 var(--marco-oscuro), inset 2px 2px 0 var(--marco-claro), inset -2px -2px 0 var(--marco-sombra);
     --hundido: inset 1px 1px 0 var(--marco-sombra), inset -1px -1px 0 var(--marco-luz), inset 2px 2px 0 var(--marco-oscuro), inset -2px -2px 0 var(--marco-claro);
   }
-  /* ---- Mapa de caracteres ---- */
-  .ventana-accesorio {
-    max-width: 760px;
-    margin: 22px 0 8px;
-    padding: 3px;
+  /* ---- cuadro «Abrir» ---- */
+  .abrir-pie {
+    gap: 8px;
+    align-items: center;
+    padding: 6px 8px;
     background: var(--marco);
     color: var(--marco-tinta);
-    font: 400 13px/1.3 Tahoma, "MS Sans Serif", Verdana, sans-serif;
-    box-shadow: var(--relieve), 6px 6px 0 rgba(0, 0, 0, .4);
+    font: 400 13px/1.2 Tahoma, sans-serif;
+    box-shadow: var(--relieve);
   }
-  .accesorio-barra {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 6px;
-    background: linear-gradient(90deg, var(--tirador), color-mix(in srgb, var(--tirador) 45%, var(--marco-luz)));
-    color: #fff;
-    font-weight: 700;
-  }
-  .accesorio-icono { width: 14px; height: 14px; background: conic-gradient(var(--marco-luz) 0 25%, var(--marco-sombra) 0 50%, var(--marco-luz) 0 75%, var(--marco-sombra) 0) 0 0 / 7px 7px; box-shadow: 0 0 0 1px #000; }
-  .accesorio-cuerpo { display: grid; gap: 8px; padding: 8px; }
-  .mapa-fila, .mapa-copiar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .mapa-rotulo { display: flex; align-items: center; gap: 6px; }
-  .mapa-fuente, .mapa-campo {
-    min-height: 0;
-    padding: 3px 6px;
-    border: 0;
-    border-radius: 0;
-    background: var(--marco-luz);
-    color: var(--marco-tinta);
-    box-shadow: var(--hundido);
-  }
-  .mapa-fuente { font: 400 13px/1.2 Tahoma, sans-serif; }
-  .mapa-campo { width: min(320px, 60vw); font-size: 1.2rem; }
-  .mapa-centro { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 8px; align-items: start; }
-  .mapa-grilla {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
-    gap: 0;
-    max-height: 230px;
-    overflow: auto;
-    background: var(--marco-luz);
-    box-shadow: var(--hundido);
-  }
-  .mapa-caracter {
-    height: 30px;
-    padding: 0;
-    border: 0;
-    border-right: 1px solid color-mix(in srgb, var(--marco-sombra) 55%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--marco-sombra) 55%, transparent);
-    background: none;
-    color: var(--marco-tinta);
-    font: inherit;
-    font-size: 1.15rem;
-    cursor: var(--cursor-mano);
-  }
-  .mapa-caracter:is(:hover, :focus-visible) { background: var(--elegido); color: #fff; outline: none; }
-  .mapa-lupa {
-    display: grid;
-    place-items: center;
-    height: 112px;
-    background: var(--marco-luz);
-    color: var(--marco-tinta);
-    font-size: 4.2rem;
-    line-height: 1;
-    box-shadow: var(--hundido), 3px 3px 0 rgba(0, 0, 0, .3);
-  }
-  .mapa-estado { margin: 0; font-size: 13px; }
-  :root:is(*, [data-paleta]) .ventana-accesorio .boton-sistema,
   :root:is(*, [data-paleta]) .abrir-pie .boton-sistema {
     padding: 4px 14px;
     border: 0;
@@ -87,28 +28,7 @@
     text-shadow: none;
     box-shadow: var(--relieve);
   }
-  :root:is(*, [data-paleta]) .ventana-accesorio .boton-sistema:active { box-shadow: var(--hundido); }
-
-  /* ---- cuadro «Abrir» ---- */
-  .abrir-cabeza, .abrir-pie {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    background: var(--marco);
-    color: var(--marco-tinta);
-    font: 400 13px/1.2 Tahoma, sans-serif;
-    box-shadow: var(--relieve);
-  }
-  .abrir-carpeta {
-    flex: 0 1 240px;
-    padding: 3px 8px 3px 24px;
-    background: var(--marco-luz) url("../../assets/drive/win-carpeta.webp") 4px 50% / 16px no-repeat;
-    box-shadow: var(--hundido);
-  }
-  .abrir-carpeta::after { content: " ▾"; float: right; }
-  .abrir-boton-arriba { width: 24px; height: 22px; display: grid; place-items: center; box-shadow: var(--relieve); }
+  :root:is(*, [data-paleta]) .abrir-pie .boton-sistema:active { box-shadow: var(--hundido); }
   .abrir-pie { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
   .abrir-fila { display: flex; align-items: center; gap: 8px; margin: 0; }
   .abrir-fila > span:first-child { flex: none; width: 120px; }
@@ -124,54 +44,4 @@
   }
   .abrir-boton { grid-row: 1 / 3; grid-column: 2; align-self: start; min-width: 90px; }
   #publicaciones .estante-publicaciones { margin: 0; }
-
-  /* ---- Bloc de notas ---- */
-  :root:is(*, [data-paleta]) .bloc-notas {
-    padding: 3px;
-    border: 0;
-    border-radius: 0;
-    background: var(--marco);
-    box-shadow: var(--relieve), 6px 6px 0 rgba(0, 0, 0, .4);
-  }
-  :root:is(*, [data-paleta]) .bloc-notas > .ventana-barra {
-    min-height: 0;
-    margin: 0;
-    padding: 3px 6px;
-    border: 0;
-    border-radius: 0;
-    background: linear-gradient(90deg, var(--tirador), color-mix(in srgb, var(--tirador) 45%, var(--marco-luz)));
-    color: #fff;
-    font: 700 13px/1.2 Tahoma, sans-serif;
-    text-shadow: none;
-    box-shadow: none;
-  }
-  :root:is(*, [data-paleta]) .bloc-notas > .ventana-barra::after { content: none; }
-  .bloc-menu, .bloc-estado {
-    display: flex;
-    gap: 14px;
-    margin: 0;
-    padding: 3px 8px;
-    color: var(--marco-tinta);
-    font: 400 13px/1.2 Tahoma, sans-serif;
-  }
-  .bloc-estado { gap: 0; justify-content: flex-end; padding: 2px; }
-  .bloc-estado span { padding: 1px 12px; box-shadow: inset 1px 1px 0 var(--marco-sombra), inset -1px -1px 0 var(--marco-luz); }
-  :root:is(*, [data-paleta]) .bloc-notas > .ventana-cuerpo {
-    margin: 0 2px;
-    padding: 10px 14px;
-    border: 0;
-    background: #fff;
-    color: #000;
-    font: 400 16px/1.5 "Lucida Console", Consolas, "DejaVu Mono BM", monospace;
-    box-shadow: var(--hundido);
-  }
-  :root:is([data-paleta="mate"], [data-paleta="acido"], [data-paleta="sinte"], [data-paleta="abisal"]) .bloc-notas > .ventana-cuerpo { background: #0c0c0c; color: #e6e6e6; }
-  .bloc-notas .ventana-cuerpo :is(p, summary, strong, span, a, li) { font-family: inherit; color: inherit; }
-  .bloc-notas .escrito > summary { font-weight: 700; cursor: var(--cursor-mano); }
-  @media (max-width: 760px) {
-    .mapa-centro { grid-template-columns: 1fr; }
-    .mapa-lupa { display: none; }
-    .bloc-menu { gap: 8px; overflow: hidden; }
-    .bloc-estado span:nth-child(n+3) { display: none; }
-  }
 }

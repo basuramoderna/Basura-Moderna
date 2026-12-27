@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 18.2
+// CAPA PS2 — versión 18.3
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -245,9 +245,9 @@
     return { radar, lienzo };
   }
   // Cinta diagonal
-  function crearCinta(frase) {
+  function crearCinta(frase, veces = 4) {
     const cinta = crear("div", "cinta-diagonal");
-    cinta.textContent = Array(4).fill(frase).join("  ★  ");
+    cinta.textContent = Array(veces).fill(frase).join("  ★  ");
     return cinta;
   }
   function estrellasCromo() {
@@ -300,7 +300,8 @@
     document.querySelector(".poste-scan")?.append(radar);
     radarGlobo(lienzo);
     window.bmHUD = {
-      muro: dato => [decorativo(crearCinta(dato + "  ★  " + CINTAS.tocatas)), crearAnotacion({ ...ANOTACIONES.tocatas, caja: "left:5%;bottom:3%", linea: [52, 90, 63, 80] }), ...estrellasCromo().map(decorativo)]
+      // 18.3: la cinta dice una sola frase, de punta a punta
+      muro: () => [decorativo(crearCinta("SANTIAGO NO ES CHILE", 14)), crearAnotacion({ ...ANOTACIONES.tocatas, caja: "left:5%;bottom:3%", linea: [52, 90, 63, 80] }), ...estrellasCromo().map(decorativo)]
     };
   }
 
@@ -419,7 +420,8 @@
     // debajo de lo que esté pegado arriba: la barra roja si quedó fija, o la barra negra del sistema
     const r = franja?.getBoundingClientRect();
     const sistema = document.querySelector(".barra-sistema")?.getBoundingClientRect();
-    const tapa = Math.max(r && r.top <= 1 ? r.bottom : 0, sistema ? sistema.bottom : 0);
+    const abajoSistema = sistema ? sistema.bottom : 0;
+    const tapa = Math.max(r && r.top <= abajoSistema + 1 ? r.bottom : 0, abajoSistema);  // 18.3: la roja va pegada bajo la negra
     visor.style.top = Math.round(Math.max(0, tapa)) + 8 + "px";
   };
   addEventListener("scroll", () => { if (!pendiente) { pendiente = true; requestAnimationFrame(ubicarVisor); } }, { passive: true });

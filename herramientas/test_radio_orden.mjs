@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 
 const codigo = readFileSync(new URL("../js/radio.js", import.meta.url), "utf8");
 const desde = codigo.indexOf("const SIN_REPETIR"), hasta = codigo.indexOf("// Lo que sonó antes");
-const { ordenDelCiclo, enElAire, SIN_REPETIR } = new Function(codigo.slice(desde, hasta) + "return { ordenDelCiclo, enElAire, SIN_REPETIR };")();
+const { ordenDelCiclo, enElAire, SIN_REPETIR, SEPARAR_ARTISTA } = new Function(codigo.slice(desde, hasta) + "return { ordenDelCiclo, enElAire, SIN_REPETIR, SEPARAR_ARTISTA };")();
 
 test("cada ciclo suena cada tema una vez", () => {
   for (const ciclo of [0, 1, 7, 500]) assert.deepEqual([...ordenDelCiclo(ciclo, 58)].sort((a, b) => a - b), [...Array(58).keys()]);
@@ -32,4 +32,25 @@ test("el tema al aire depende solo de la hora", () => {
   // un segundo antes de terminar sigue el mismo; un segundo después, otro
   assert.equal(enElAire(temas, inicio, ahora + (queda - 1) * 1000).i, i);
   assert.notEqual(enElAire(temas, inicio, ahora + (queda + 1) * 1000).i, i);
+});
+
+test("18.3: con artistas, sigue sin repetir temas y separa los del mismo artista", () => {
+  // 100 temas como la lista real: un artista con 8, cuatro con 4 y el resto sueltos
+  const artistas = Array.from({ length: 100 }, (_, i) => (i < 8 ? "freddie" : i < 24 ? "a" + (i % 4) : null));
+  const seguidos = [];
+  for (let ciclo = 0; ciclo < 150; ciclo++) {
+    const orden = ordenDelCiclo(ciclo, 100, artistas);
+    assert.deepEqual([...orden].sort((a, b) => a - b), [...Array(100).keys()]);
+    seguidos.push(...orden);
+  }
+  const visto = new Map();
+  let juntos = 0;
+  seguidos.forEach((tema, k) => {
+    if (visto.has(tema)) assert.ok(k - visto.get(tema) > SIN_REPETIR, `tema ${tema} repetido a ${k - visto.get(tema)} temas`);
+    visto.set(tema, k);
+    const a = artistas[tema];
+    if (a && seguidos.slice(Math.max(0, k - SEPARAR_ARTISTA), k).some(t => artistas[t] === a)) juntos++;
+  });
+  // sin separar serían ~430; quedan unos pocos al final de un ciclo, donde ya no hay con qué cambiar
+  assert.ok(juntos <= 40, `${juntos} veces un artista repitió a menos de ${SEPARAR_ARTISTA} temas`);
 });

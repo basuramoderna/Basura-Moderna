@@ -168,7 +168,7 @@
   :root[data-paleta="w2k"] .poste .afiche-card > img { border: 1px solid #808080; }
   :root[data-paleta="w2k"] .poste .afiche-pie h3 { font-family: Tahoma, "MS Sans Serif", sans-serif; font-size: 13px; font-weight: 700; }
   :root[data-paleta="w2k"] .poste .afiche-pie .meta { font-family: Tahoma, sans-serif; }
-  :root[data-paleta="w2k"] .poste .afiche-fecha { right: 4px; bottom: 4px; background: #0a246a; color: #fff; font: 700 13px/1 Tahoma, sans-serif; transform: none; box-shadow: none; text-shadow: none; }
+  :root[data-paleta="w2k"] .poste .afiche-fecha { top: 4px; left: 4px; background: #0a246a; color: #fff; font: 700 13px/1 Tahoma, sans-serif; transform: none; box-shadow: none; text-shadow: none; }
   :root[data-paleta="w2k"] .poste .afiche-card:is(:hover, :focus-visible) { transform: none; outline: 1px dotted #000; outline-offset: -3px; }
   :root[data-paleta="w2k"] .poste .afiche-card:is(:hover, :focus-visible) .afiche-pie { background: #0a246a; }
   :root[data-paleta="w2k"] .poste .afiche-card:is(:hover, :focus-visible) .afiche-pie :is(h3, .meta) { color: #fff; }

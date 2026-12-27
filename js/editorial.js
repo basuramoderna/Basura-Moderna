@@ -109,38 +109,6 @@ function montarPublicacion(obra, codigo) {
   return item;
 }
 
-// Habla Basura: escritos de amigxs. Cada texto se despliega completo en la misma página.
-function montarHablaBasura(habla) {
-  const caja = document.getElementById("habla-contenido");
-  if (!caja || !habla) return;
-  const intro = nodo("div", "habla-intro");
-  (habla.intro || []).forEach(p => intro.append(parrafoConCorchetes(p)));
-  if (urlExterna(habla.formulario)) intro.append(externo("Manda tu texto", habla.formulario, "boton boton-secundario"));
-  caja.append(intro);
-  const textos = (habla.textos || []).filter(t => t && t.titulo);
-  const lista = nodo("div", "habla-textos");
-  if (!textos.length) {
-    lista.append(nodo("p", "habla-vacio", "Todavía no llega ningún texto. El tuyo puede ser el primero."));
-  }
-  for (const escrito of textos) {
-    const articulo = nodo("details", "escrito");
-    const resumen = nodo("summary");
-    resumen.append(nodo("strong", "", escrito.titulo),
-      nodo("span", "firma-escrito", ["por " + (escrito.autor || "anónimx"), escrito.fecha && fechaCL(escrito.fecha)].filter(Boolean).join(" · ")));
-    articulo.append(resumen);
-    const cuerpo = nodo("div", "cuerpo-escrito");
-    String(escrito.cuerpo || "").split(/\n\s*\n/).filter(Boolean).forEach(p => cuerpo.append(parrafoConCorchetes(p.trim())));
-    articulo.append(cuerpo);
-    lista.append(articulo);
-  }
-  caja.append(lista);
-  // Mientras no abre (9.6): la caja se ve igual, pero sus textos salen en 0 y 1 y la cruzan las cintas
-  if (habla.proximamente) {
-    aBinario(caja);
-    clausurar(caja.closest(".ventana"));
-  }
-}
-
 // El estante: un lomo por publicación, con su código, título y tipo. El elegido sale hacia adelante.
 function montarEstante(obras) {
   const caja = document.getElementById("estante");
@@ -237,7 +205,6 @@ function montarTipografias(tipos, buscarArtista) {
 window.datosListos.then(({ editorial, artistaPorNombre }) => {
   const reales = editorial.mostrar && editorial.publicaciones?.length ? editorial.publicaciones : [];
   montarEstante(reales.length ? reales : (editorial.ejemplos || []));
-  montarHablaBasura(editorial.hablaBasura);
   montarTipografias(editorial.tipografias, artistaPorNombre || (() => null));
   // Anclas de antes de la 11.3: «Lo más nuevo» y «Muestrario virtual» ahora son Publicaciones
   if (/^#(ejemplo|muestrario)$/.test(location.hash)) {

@@ -92,56 +92,5 @@
       min-width: 0;
       padding: 4px 8px;
     }
-    [data-ranura="controles"] {
-      flex: none;
-      display: flex;
-      align-items: center;
-    }
-    [data-ranura="controles"] .controles-banner {
-      position: static;
-      inset: auto;
-      display: flex;
-      flex-direction: row;
-      gap: 4px;
-      margin: 0;
-      transform: none;
-    }
-    [data-ranura="menu"] {
-      flex: 0 1 auto;
-      min-width: 0;
-      margin-left: auto;
-    }
-    /* el menú del sitio dentro del programa: sin su franja ni lo pegado arriba (cada programa lo viste) */
-    :root:is(*, [data-paleta]) [data-ranura="menu"] .franja-localidades {
-      position: static;
-      min-width: 0;
-      border: 0;
-      background: none;
-      box-shadow: none;
-    }
-    :root:is(*, [data-paleta]) [data-ranura="menu"] .franja-localidades::before,
-    :root:is(*, [data-paleta]) [data-ranura="menu"] .franja-localidades::after,
-    [data-ranura="menu"] .franja-interior::before,
-    [data-ranura="menu"] .localidades > i {
-      content: none;
-      display: none;
-    }
-    [data-ranura="menu"] .franja-interior {
-      width: auto;
-      max-width: none;
-      margin: 0;
-      padding: 0;
-    }
-    [data-ranura="menu"] .localidades {
-      justify-content: flex-end;
-      gap: 6px;
-      min-height: 0;
-      margin: 0;
-      padding: 0;
-    }
-    [data-ranura="menu"] .localidades a {
-      font-size: clamp(.72rem, .85vw, .95rem);
-      padding: .4em .7em;
-    }
   }
 }

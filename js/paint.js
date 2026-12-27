@@ -8,7 +8,7 @@
   const lienzo = paint.querySelector(".paint-lienzo");
   const hoja = paint.querySelector(".paint-hoja");
   const estado = document.getElementById("paint-estado");
-  const botonesSeccion = [...paint.querySelectorAll(".paint-boton")];
+  const botonesSeccion = [...paint.querySelectorAll(".paint-boton[href]")];  // 18.3: los clausurados no son enlaces
   const secciones = botonesSeccion.map(b => document.getElementById(b.hash.slice(1)));
   const enPaint = () => getComputedStyle(paint).display === "grid";
 
@@ -46,15 +46,10 @@
   const abajo = nodo("div", "paint-abajo");
   abajo.append(document.getElementById("paint-herramientas"));
   paint.append(pieIzquierdo, abajo);
-  const menu = document.querySelector(".franja-localidades");
   // html.en-paint: sin scroll no hay barra de anclas (js/y2k.js) ni adornos a los costados
   const ajustarModo = () => {
     const si = enPaint();
     document.documentElement.classList.toggle("en-paint", si);
-    const controles = document.querySelector(".controles-banner");
-    if (controles) si ? pieIzquierdo.prepend(controles) : secciones[0].append(controles);
-    if (menu && si && menu.parentNode !== abajo) abajo.append(menu);
-    else if (menu && !si && menu.parentNode === abajo) paint.before(menu);
   };
   matchMedia("(min-width: 1000px)").addEventListener("change", ajustarModo);
   new MutationObserver(ajustarModo).observe(document.documentElement, { attributes: true, attributeFilter: ["data-paleta"] });

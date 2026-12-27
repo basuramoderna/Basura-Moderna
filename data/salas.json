@@ -299,6 +299,17 @@
       "sigla": "EU",
       "descripcion": "",
       "fotos": []
+    },
+    {
+      "nombre": "Cervezocracia",
+      "ciudad": "Valparaíso",
+      "direccion": "Blanco 398",
+      "lat": -33.03690718987403,
+      "lng": -71.6296000049145,
+      "verificada": true,
+      "sigla": "CVZ",
+      "descripcion": "Bar en calle Blanco, en el plan de Valparaíso.",
+      "fotos": []
     }
   ]
 }

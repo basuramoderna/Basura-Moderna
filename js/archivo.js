@@ -16,8 +16,11 @@ function tarjetaTocata(evento, cambios, { conId = false } = {}) {
     img.loading = "lazy";
     tarjeta.append(img);
   } else tarjeta.append(aficheTipografico(evento));
+  // 18.3: la fecha va arriba, pegada sobre el afiche; abajo, el código y la ciudad (el año ya lo dice el muro) y el
+  // título, sin nada encima que lo corte
+  tarjeta.append(nodo("p", "afiche-fecha", fechaCL(evento.fecha, { day: "numeric", month: "long" })));
   const pie = nodo("div", "afiche-pie");
-  pie.append(nodo("p", "meta", [ciudadesDe(evento).join(" · "), evento.fecha.slice(0, 4)].filter(Boolean).join(" / ")), nodo("h3", "", evento.titulo), nodo("p", "afiche-fecha", fechaCL(evento.fecha, { day: "numeric", month: "long" })));
+  pie.append(nodo("p", "meta", [codigoFicha("tocatas", evento.id), ciudadesDe(evento).join(" · ")].filter(Boolean).join(" / ")), nodo("h3", "", evento.titulo));
   tarjeta.append(pie);
   return tarjeta;
 }

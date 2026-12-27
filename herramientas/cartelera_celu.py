@@ -76,8 +76,12 @@ def agenda(tocatas):
                 yield {**t, "hora": "", "direccion": "", "entrada": "", **p}
 
 
-def entradas(t):
-    """El afiche y el botón llevan a la página de entradas de la tocata (o a la venta de afuera)."""
+def entradas(t, rutas=None):
+    """El afiche y el botón llevan a la página de entradas de la tocata (o a la venta de afuera).
+    Con entrada liberada no hay venta: el afiche lleva a la ficha de la tocata."""
+    if t.get("entradaLiberada"):
+        ruta = (rutas or {}).get(t["id"])
+        return ("../" + ruta[1] if ruta else "../tocatas/"), False
     if (RAIZ / "entradas" / f"{t['id']}.html").is_file():
         return f"../entradas/{t['id']}", False
     if t.get("entrada"):
@@ -96,8 +100,9 @@ def cuenta(dias):
     return "¡Es mañana!" if dias == 1 else f"Faltan {dias} días"
 
 
-def proxima(t, numero, dias):
-    href, afuera = entradas(t)
+def proxima(t, numero, dias, rutas=None):
+    href, afuera = entradas(t, rutas)
+    libre = bool(t.get("entradaLiberada"))
     img = copia(t.get("afiche") or t.get("medio"), 720, 66)
     lugar = ", ".join(p for p in [t.get("sala"), t.get("direccion"), t.get("ciudad")] if p)
     mapa = e("https://www.google.com/maps/search/?api=1&query=" + quote_plus(lugar))
@@ -113,12 +118,12 @@ def proxima(t, numero, dias):
         afiche = enlace(href, afuera, "afiche",
                         f'<img src="{img[0]}" width="{img[1]}" height="{img[2]}" fetchpriority="high" '
                         f'alt="{e(t.get("alt") or "Afiche de " + t["titulo"])}">',
-                        f' aria-label="Entradas para {e(t["titulo"])}"')
+                        f' aria-label="{"Ficha de" if libre else "Entradas para"} {e(t["titulo"])}"')
     return f"""
   <section class="proxima" id="proxima" aria-labelledby="titulo-proxima">
     <h2 class="pildora">Próxima tocata</h2>
     <p class="cuenta"><b>{cuenta(dias)}</b></p>
-    {'<p class="ayuda">Toca el afiche para ir a su ticketera <span aria-hidden="true">↓</span></p>' if img else ''}
+    {('<p class="ayuda">Entrada liberada: toca el afiche para ver su ficha <span aria-hidden="true">↓</span></p>' if libre else '<p class="ayuda">Toca el afiche para ir a su ticketera <span aria-hidden="true">↓</span></p>') if img else ''}
     {afiche}
     <article class="boleto">
       <p class="numero">Nº {numero:03d}</p>
@@ -131,7 +136,7 @@ def proxima(t, numero, dias):
         {f'<div><dt>Lugar</dt><dd>{e(lugar)}<br><a href="{mapa}" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a></dd></div>' if lugar else ''}
       </dl>
       {f'<ul class="tramos" aria-label="Precios">{tramos}</ul>' if tramos else ''}
-      {enlace(href, afuera, "comprar", "Comprar entradas <span aria-hidden=true>→</span>")}
+      {'<p class="comprar liberada">Entrada liberada</p>' if libre else enlace(href, afuera, "comprar", "Comprar entradas <span aria-hidden=true>→</span>")}
       {venta}
       <button class="compartir" type="button" hidden data-titulo="{e(t["titulo"])}">Compartir esta tocata</button>
     </article>
@@ -149,16 +154,16 @@ def sin_fechas():
   </section>"""
 
 
-def despues(lista):
+def despues(lista, rutas=None):
     if not lista:
         return ""
     filas = []
     for t in lista:
-        href, afuera = entradas(t)
+        href, afuera = entradas(t, rutas)
         img = copia(t.get("afiche") or t.get("mini"), 160, 66)
         foto = f'<img src="{img[0]}" width="{img[1]}" height="{img[2]}" loading="lazy" decoding="async" alt="">' if img else '<span class="sin-afiche"></span>'
         lugar = " · ".join(p for p in [t.get("sala"), t.get("ciudad")] if p)
-        filas.append("<li>" + enlace(href, afuera, "fila", f'{foto}<span><time datetime="{t["fecha"]}">{fecha_larga(t["fecha"])}</time>'
+        filas.append("<li>" + enlace(href, afuera, "fila", f'{foto}<span><time datetime="{t["fecha"]}">{fecha_larga(t["fecha"])}{" · entrada liberada" if t.get("entradaLiberada") else ""}</time>'
                                      f'<b>{e(t["titulo"])}</b><small>{e(lugar)}</small></span>') + "</li>")
     return f"""
   <section class="despues" aria-labelledby="titulo-despues">
@@ -215,8 +220,8 @@ def generar():
 
     if vienen:
         t = vienen[0]
-        principal = proxima(t, rutas.get(t["id"], [0])[0], (date.fromisoformat(t["fecha"]) - hoy).days)
-        descripcion = f"Próxima tocata: {t['titulo']}, {fecha_larga(t['fecha'])}. Entradas aquí."
+        principal = proxima(t, rutas.get(t["id"], [0])[0], (date.fromisoformat(t["fecha"]) - hoy).days, rutas)
+        descripcion = f"Próxima tocata: {t['titulo']}, {fecha_larga(t['fecha'])}. " + ("Entrada liberada." if t.get("entradaLiberada") else "Entradas aquí.")
         vista = RAIZ / "assets" / "compartir" / f"{t['id']}.jpg"
         imagen = SITIO + (f"assets/compartir/{t['id']}.jpg" if vista.is_file() else "assets/compartir.jpg")
     else:
@@ -227,7 +232,7 @@ def generar():
               .replace("{{descripcion}}", e(descripcion))
               .replace("{{imagen}}", e(imagen))
               .replace("{{url}}", SITIO + "cartelera/")
-              .replace("{{cuerpo}}", principal + despues(vienen[1:]) + pasadas(viejas, rutas) + nosotros(leer_json("data/inicio.json").get("manifiesto", [])))
+              .replace("{{cuerpo}}", principal + despues(vienen[1:], rutas) + pasadas(viejas, rutas) + nosotros(leer_json("data/inicio.json").get("manifiesto", [])))
               .replace("{{anio}}", str(hoy.year)))
     for vieja in CARPETA.glob("*.webp"):
         if vieja not in usadas:

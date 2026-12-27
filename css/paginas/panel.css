@@ -26,7 +26,6 @@
   .panel-icono { width: 16px; height: 16px; background: url("../../assets/drive/win-computador.webp") center / contain no-repeat; }
   .panel-titulo i { width: 18px; height: 16px; margin-left: 2px; background: var(--marco); box-shadow: var(--relieve); }
   .panel-titulo i:first-of-type { margin-left: auto; }
-  .panel-menu { display: flex; gap: 14px; margin: 0; padding: 3px 8px; border-bottom: 1px solid var(--marco-sombra); font-size: 13px; }
   .panel-direccion { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 8px; font-size: 13px; }
   .panel-ruta { flex: 1; padding: 2px 8px 2px 24px; background: var(--lista) url("../../assets/drive/win-carpeta.webp") 4px 50% / 16px no-repeat; box-shadow: var(--hundido); }
   .panel-cuerpo { display: grid; grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); background: var(--lista); box-shadow: var(--hundido); margin: 0 2px 2px; }
@@ -41,6 +40,60 @@
   .panel-lado-lista { margin: 0; padding: 0; list-style: none; }
   .panel-lado-lista a { display: block; padding: 4px 0; color: inherit; font-size: 14px; }
   .panel-contenido { min-width: 0; padding: 14px 18px; color: var(--marco-tinta); }
+  /* 18.3: en Noctan (el estilo de siempre) el Panel de control es un Windows XP rojo en modo nocturno: barra de
+     título roja brillante con las esquinas redondas, todo lo de adentro negro y la letra blanca. */
+  :root:not([data-paleta]) .panel-control {
+    --marco: #161616;
+    --marco-tinta: #f1f0e9;
+    --marco-luz: #4a4a4a;
+    --marco-claro: #2c2c2c;
+    --marco-sombra: #000;
+    --marco-oscuro: #000;
+    --tirador: #c81e17;
+    --elegido: #c81e17;
+    --lista: #0b0b0b;
+  }
+  :root:not([data-paleta]) .panel-ventana {
+    padding: 0 3px 3px;
+    border: 1px solid #3d0806;
+    border-radius: 9px 9px 0 0;
+    background: linear-gradient(#e0362e, #a3150f 40%, #7a0e0a);
+    box-shadow: inset 0 1px 0 #ff8a80, 8px 8px 0 rgba(0, 0, 0, .45);
+  }
+  :root:not([data-paleta]) .panel-titulo {
+    min-height: 30px;
+    margin: 0 -3px;
+    padding: 4px 6px 4px 9px;
+    border-radius: 8px 8px 0 0;
+    background: linear-gradient(#ff8a80 0%, #ec4339 9%, #d1261d 45%, #b3170f 80%, #8c100a 100%);
+    font: 700 15px/1 Tahoma, "Trebuchet MS", sans-serif;
+    text-shadow: 1px 1px 0 #4a0806;
+  }
+  :root:not([data-paleta]) .panel-titulo i {
+    width: 21px;
+    height: 21px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #ff9d94, #d1261d 60%, #a3150f);
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .5);
+  }
+  :root:not([data-paleta]) .panel-titulo i:last-of-type { background: linear-gradient(135deg, #ffb27a, #e8551f 55%, #b8320c); }
+  :root:not([data-paleta]) .panel-direccion {
+    background: #1b1b1b;
+    color: #f1f0e9;
+    border-bottom: 1px solid #000;
+  }
+  :root:not([data-paleta]) .panel-ruta {
+    color: #f1f0e9;
+    box-shadow: inset 0 0 0 1px #5a5a5a;
+  }
+  :root:not([data-paleta]) .panel-cuerpo { margin: 0; box-shadow: none; }
+  :root:not([data-paleta]) .panel-lado {
+    background: linear-gradient(#7a0e0a, #3a0705 55%, #160303);
+    border-right: 1px solid #5a0d0a;
+  }
+  :root:not([data-paleta]) .panel-lado-lista a { color: #ffd2cc; }
+  :root:not([data-paleta]) .panel-contenido a { color: #ff8a80; }
   /* la política adentro: sin la ventana roja de antes, con grupos y listas de Windows */
   .panel-control #privacidad { width: auto; max-width: none; margin: 0; padding: 0; }
   .panel-control #privacidad .titular { justify-content: flex-start; margin: 0 0 8px; }

@@ -760,4 +760,76 @@
       transition: none;
     }
   }
+
+  /* 18.3: en computador el menú rojo va arriba en todas las páginas, con sonido y movimiento a su izquierda
+     (js/comun.js). Los interruptores dejan la cápsula de cromo y se visten como los botones del menú: borde
+     negro, letra del menú y una luz (verde: encendido; roja: apagado). El menú sigue centrado en la página. */
+  @media (min-width: 1000px) {
+    .franja-localidades > .controles-banner {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      z-index: 2;
+      gap: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+      transform: translateY(-50%);
+    }
+    .franja-localidades:has(> .controles-banner) .localidades {
+      padding-inline: 104px;
+    }
+    .franja-localidades .controles-banner .boton-sonido {
+      gap: 6px;
+      height: 28px;
+      padding: 0 8px;
+      border: 1px solid #100c0a;
+      border-radius: 0;
+      background: rgba(255, 255, 255, .12);
+      color: #100c0a;
+      box-shadow: none;
+      transition: transform .08s, box-shadow .08s;
+    }
+    .franja-localidades .controles-banner .boton-sonido[aria-pressed="false"] {
+      background: rgba(0, 0, 0, .14);
+      color: #100c0a;
+    }
+    .franja-localidades .controles-banner .boton-sonido:is(:hover, :focus-visible) {
+      filter: none;
+      transform: translate(-2px, -2px);
+      background: #1b1513;
+      box-shadow: 3px 3px 0 var(--tinta-fotocopia);
+      color: var(--acido);
+    }
+    .franja-localidades .controles-banner .lcd-texto {
+      display: none;
+    }
+    .franja-localidades .lcd-led {
+      width: 8px;
+      height: 8px;
+      border-color: #100c0a;
+    }
+  }
+  /* con espacio, cada interruptor dice qué es y cómo está */
+  @media (min-width: 1440px) {
+    .franja-localidades .controles-banner .lcd-texto {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font: italic 900 13px/1 var(--display);
+      letter-spacing: .03em;
+    }
+    .franja-localidades .controles-banner .lcd-texto b {
+      padding: 2px 4px 1px;
+      background: #100c0a;
+      color: var(--rojo);
+      font: inherit;
+      font-size: 11px;
+    }
+    .franja-localidades:has(> .controles-banner) .localidades {
+      padding-inline: 300px;
+    }
+  }
 }

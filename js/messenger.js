@@ -19,7 +19,7 @@
   }
   botonesVista.forEach(b => b.addEventListener("click", () => { vista(b.dataset.vista); window.sonidoEfecto?.("mensaje", { volumen: .4 }); }));
   botonesVista.forEach(b => { b.dataset.sonidoPropio = ""; });
-  vista("contactos");
+  vista("cartel");  // 18.3: se abre en el cartel
 
   const ORDEN_REGIONES = ["Región de Valparaíso", "Región Metropolitana", "Región de Arica y Parinacota", "Región de Tarapacá", "Región de Antofagasta", "Región de Atacama", "Región de Coquimbo", "Región de O'Higgins", "Región del Maule", "Región de Ñuble", "Región del Biobío", "Región de La Araucanía", "Región de Los Ríos", "Región de Los Lagos", "Región de Aysén", "Región de Magallanes", "Fuera de Chile"];
   const SIN_REGION = "Procedencia por confirmar";

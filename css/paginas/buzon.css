@@ -127,4 +127,78 @@
     .buzon .ventana-feedback::after { display: none; }
     .buzon-barra { margin: 0; }
   }
+
+  /* ---- 18.3: el buzón, rehecho: el título centrado arriba, la hoja más ancha y ordenada en jerarquías claras
+     (qué es, qué tipo, título y descripción a la izquierda; pantallazos, correo y enviar a la derecha) para que
+     quepa sin scroll; el buzón queda de adorno a la derecha, abajo. Vale para Feedback y Registro. ---- */
+  .buzon .titular { justify-content: center; margin-bottom: 4px; }
+  .buzon .caja-titulo { font-size: clamp(2rem, 3.4vw, 3rem); }
+  .buzon .feedback-bajada {
+    margin: 0 0 20px;
+    padding-left: 12px;
+    border-left: 6px solid var(--rojo);
+    font: 700 clamp(1.05rem, 1.3vw, 1.25rem)/1.35 var(--letra-texto);
+  }
+  .buzon .form-feedback { gap: 18px; }
+  .buzon .form-feedback > label,
+  .buzon .feedback-tipo legend {
+    font: 700 15px/1.2 var(--mono);
+    letter-spacing: .07em;
+    color: var(--hoja-tinta);
+  }
+  .buzon .form-feedback small {
+    font: 400 13px/1.3 var(--mono);
+    letter-spacing: 0;
+    opacity: .8;
+  }
+  :root:is(*, [data-paleta]) .buzon .ventana-cuerpo :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select) {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+  .buzon .feedback-tipo label {
+    padding: 8px 14px;
+    border: 2px solid var(--hoja-tinta);
+    font-size: 15px;
+  }
+  .buzon .feedback-tipo label:has(:checked) {
+    border-color: var(--hoja-tinta);
+    box-shadow: 3px 3px 0 var(--hoja-tinta);
+  }
+  .buzon .form-feedback > button[type="submit"] {
+    min-height: 54px;
+    font-size: 1.25rem;
+    letter-spacing: .06em;
+  }
+  .buzon .caja-privacidad { margin: 0; font-size: 14px; }
+  @media (min-width: 1000px) {
+    html.en-programa .buzon-mesa {
+      grid-template-columns: minmax(0, 1120px);
+      padding-bottom: 24px;
+    }
+    html.en-programa .buzon-caja {
+      position: absolute;
+      top: auto;
+      right: clamp(6px, 1.5vw, 30px);
+      bottom: 0;
+      margin: 0;
+      transform: scale(.7);
+      transform-origin: 100% 100%;
+      pointer-events: none;
+    }
+  }
+  @media (min-width: 1100px) {
+    .buzon #form-feedback {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-auto-flow: row dense;
+      column-gap: 40px;
+      align-items: start;
+    }
+    .buzon .ventana-feedback:has(#form-feedback) { max-width: 1040px; }
+    .buzon #form-feedback > .feedback-tipo { grid-column: 1 / -1; }
+    .buzon #form-feedback > :is(.campo-titulo, .campo-descripcion) { grid-column: 1; }
+    .buzon #form-feedback > .campo-descripcion { grid-row: span 5; }
+    .buzon #form-feedback > .campo-descripcion textarea { min-height: 230px; }
+    .buzon #form-feedback > :is(.campo-pantallazos, .feedback-miniaturas, .campo-correo, .feedback-tecnico, .caja-privacidad, button, .feedback-estado) { grid-column: 2; }
+  }
 }

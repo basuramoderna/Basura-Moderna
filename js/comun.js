@@ -487,8 +487,9 @@ const svgSemaforo = quieto => boton88(quieto ? "#c4161c" : "#1f9d3a",
 
 // 13.9: en el banner, los interruptores son una cápsula de cromo con pantallita verde (como la piel «Metrix»
 // de la carpeta del colectivo): luz, ícono, rótulo y ON/OFF. En el pie siguen siendo botones de 88 × 31.
-// 18.1: Tocatas ya no tiene banner, pero sí su ranura de controles (arriba del mapa): ahí van los de cápsula
-const hayBanner = () => !!document.querySelector(".cab-seccion, .portada, .poste-mandos");
+// 18.3: en computador los controles van en el menú rojo de arriba, en todas las páginas: también de cápsula
+const ARRIBA = matchMedia("(min-width: 1000px)");
+const hayBanner = () => ARRIBA.matches || !!document.querySelector(".cab-seccion, .portada");
 const interruptorLCD = (rotulo, si, icono) =>
   '<span class="lcd-led" aria-hidden="true"></span><svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-texto" aria-hidden="true">' + rotulo + "<b>" + (si ? "ON" : "OFF") + "</b></span>";
 
@@ -497,12 +498,13 @@ const interruptorLCD = (rotulo, si, icono) =>
 let cajaControles = null;
 function controles() {
   if (cajaControles) return cajaControles;
-  const banner = document.querySelector(".cab-seccion, .portada, .poste-mandos");
-  if (banner) {
+  const banner = document.querySelector(".cab-seccion, .portada");
+  const menu = ARRIBA.matches && document.querySelector(".franja-localidades");
+  if (banner || menu) {
     cajaControles = nodo("div", "controles-banner");
     cajaControles.setAttribute("role", "group");
     cajaControles.setAttribute("aria-label", "Sonido y movimiento de la página");
-    banner.append(cajaControles);
+    menu ? menu.prepend(cajaControles) : banner.append(cajaControles);
   } else {
     cajaControles = nodo("div", "controles-pie");
     document.querySelector(".botones-88")?.prepend(cajaControles);
@@ -580,7 +582,7 @@ function destinosAlAzar({ tocatas = [], artistas = [], cartelera = [] }) {
   const grupos = Object.fromEntries(PAGINAS_AZAR.map(([url, nombre, i]) => [url, [{ url, nombre, icono: icono(i), tipo: "pagina" }]]));
   grupos.tocata = tocatas.map(t => ({ url: fichaURL(t.id), nombre: t.titulo, icono: t.mini || t.afiche || icono("escritorio-carpeta"), tipo: t.mini || t.afiche ? "afiche" : "pagina" }));
   grupos.artista = artistas.map(a => ({ url: fichaArtistaURL(a.id), nombre: a.nombre, icono: icono("icono-avatar"), tipo: "pagina" }));
-  grupos.entradas = cartelera.filter(t => t.fecha >= hoy && !t.simulada).map(t => ({ url: "entradas/" + t.id + ".html", nombre: "las entradas de " + t.titulo, icono: icono("win-check"), tipo: "pagina" }));
+  grupos.entradas = cartelera.filter(t => t.fecha >= hoy && !t.simulada && !t.entradaLiberada).map(t => ({ url: "entradas/" + t.id + ".html", nombre: "las entradas de " + t.titulo, icono: icono("win-check"), tipo: "pagina" }));
   for (const clave in grupos) if (!grupos[clave].length) delete grupos[clave];
   return grupos;
 }
@@ -1464,8 +1466,8 @@ document.querySelectorAll(".ventana-barra > span:first-child").forEach(rotulo =>
 });
 
 // ---- 7b. Textos de los botones del pie (12.6) ----
-// D.I.Y. y Valparaíso antifascista abren una ventana de texto, como el visor de fotos: el fondo se
-// oscurece y un clic afuera (o Esc) la cierra.
+// D.I.Y. y Valparaíso antifascista abren una ventana de texto. 18.3: es una ventanita más del sitio (se arrastra, se
+// minimiza y se cierra con ✕ o Esc), sin oscurecer el fondo.
 const TEXTOS_PIE = {
   antifascista: {
     titulo: "perder_el_miedo_a_odiar.txt",
@@ -1480,26 +1482,20 @@ const TEXTOS_PIE = {
 function abrirTextoPie(clave, origen) {
   const datos = TEXTOS_PIE[clave];
   if (!datos) return;
-  const visor = nodo("dialog", "visor-texto ventana");
-  visor.setAttribute("aria-label", datos.titulo);
-  const barra = nodo("div", "ventana-barra");
-  const cerrar = nodo("button", "ventana-cerrar", "×");
-  cerrar.type = "button";
-  cerrar.setAttribute("aria-label", "Cerrar");
-  barra.append(nodo("span", "", datos.titulo), cerrar);
-  const cuerpo = nodo("div", "ventana-cuerpo");
-  cuerpo.append(nodo("p", "", datos.texto));
-  if (datos.firma) cuerpo.append(nodo("p", "visor-texto-firma", "— " + datos.firma));
-  visor.append(barra, cuerpo);
-  document.body.append(visor);
-  cerrar.addEventListener("click", () => visor.close());
-  visor.addEventListener("click", e => {
-    const r = visor.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) visor.close();
+  document.querySelector(".visor-texto[data-clave=\"" + clave + "\"] .ventanita-cerrar")?.click();  // cerrarla bien suelta su Esc
+  const contenido = [nodo("p", "", datos.texto)];
+  if (datos.firma) contenido.push(nodo("p", "visor-texto-firma", "— " + datos.firma));
+  const ancho = Math.min(560, innerWidth - 24);
+  const ventana = ventanaMovil({
+    titulo: datos.titulo, clase: "visor-texto", contenido,
+    x: scrollX + Math.max(12, (innerWidth - ancho) / 2), y: scrollY + Math.max(70, innerHeight * .18),
+    alCerrar: () => { removeEventListener("keydown", tecla, true); origen?.focus({ preventScroll: true }); }
   });
-  visor.addEventListener("close", () => { visor.remove(); origen?.focus({ preventScroll: true }); }, { once: true });
-  visor.showModal();
-  cerrar.focus();
+  ventana.dataset.clave = clave;
+  ventana.style.width = ancho + "px";
+  const tecla = e => { if (e.key === "Escape" && ventana.isConnected) { e.preventDefault(); ventana.querySelector(".ventanita-cerrar").click(); } };
+  addEventListener("keydown", tecla, true);
+  ventana.querySelector(".ventanita-cerrar").focus();
 }
 document.querySelectorAll(".boton-texto[data-texto]").forEach(boton => boton.addEventListener("click", () => abrirTextoPie(boton.dataset.texto, boton)));
 
@@ -1561,27 +1557,21 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
 
 // ---- 18.0: cada página es un programa (o un aparato) de BM//OS ----
 // En computador (1000 px o más), una página con main[data-programa] ocupa la pantalla entre la barra de sistema y el
-// pie, como el Paint de Laucha: el menú del sitio baja a la ranura [data-ranura=menu] de su barra (a la derecha) y
-// sonido y movimiento a [data-ranura=controles] (a la izquierda). En celular vuelven a su lugar: el menú es el dock de
-// siempre y los controles quedan en el banner. css/componentes/programa.css hace el resto.
+// pie (html.en-programa; css/componentes/programa.css hace el resto). 18.3: el menú rojo queda siempre arriba, bajo la
+// barra negra, igual en todas las páginas, con sonido y movimiento a su izquierda. En celular el menú es el dock de
+// siempre y los controles vuelven al banner (o al pie, si la página no tiene).
 (() => {
-  const programa = document.querySelector("main[data-programa]");
-  if (!programa) return;
-  const grande = matchMedia("(min-width: 1000px)");
   const menu = document.querySelector(".franja-localidades");
-  const marcaMenu = document.createComment("menú");
-  menu?.before(marcaMenu);
-  const ranura = nombre => programa.querySelector('[data-ranura="' + nombre + '"]');
+  const programa = document.querySelector("main[data-programa]");
   function ajustar() {
-    const si = grande.matches;
-    document.documentElement.classList.toggle("en-programa", si);
-    if (menu && ranura("menu")) si ? ranura("menu").append(menu) : marcaMenu.after(menu);
+    const si = ARRIBA.matches;
+    if (programa) document.documentElement.classList.toggle("en-programa", si);
     const caja = document.querySelector(".controles-banner");
-    const banner = document.querySelector(".cab-seccion");
-    if (caja && ranura("controles")) si ? ranura("controles").append(caja) : banner?.append(caja);
+    const abajo = document.querySelector(".cab-seccion, .portada") || document.querySelector(".botones-88");
+    if (caja && menu) si ? menu.prepend(caja) : abajo?.prepend(caja);
     document.dispatchEvent(new CustomEvent("bm:programa", { detail: { grande: si } }));
   }
-  grande.addEventListener("change", ajustar);
+  ARRIBA.addEventListener("change", ajustar);
   ajustar();
   setTimeout(ajustar);  // sonido y movimiento se arman al cargar
 })();

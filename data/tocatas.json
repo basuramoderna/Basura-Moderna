@@ -3192,6 +3192,42 @@
       "visibleCartelera": true
     },
     {
+      "id": "2027-01-07-rock-pesado-cerveza-fria",
+      "titulo": "Rock pesado, cerveza fría",
+      "fecha": "2027-01-07",
+      "hora": "22:00",
+      "sala": "Cervezocracia",
+      "direccion": "Blanco 398",
+      "ciudad": "Valparaíso",
+      "organiza": [
+        {
+          "nombre": "Cervezocracia",
+          "url": ""
+        }
+      ],
+      "colabora": [
+        {
+          "nombre": "Basura Moderna",
+          "url": "https://www.instagram.com/basuramoderna.cl/"
+        }
+      ],
+      "descripcion": "Noche de rock pesado organizada por [[Cervezocracia]], con tres bandas de Valparaíso y entrada liberada.",
+      "bandas": [
+        "Sapos sin Lengua",
+        "Playme",
+        "Piknik"
+      ],
+      "otrasFechas": [],
+      "entrada": "",
+      "entradaLiberada": true,
+      "afiche": "",
+      "alt": "",
+      "afichista": "Ignacio \"Noctan\" Herrera",
+      "nota": "",
+      "fotos": [],
+      "visibleCartelera": true
+    },
+    {
       "id": "2027-01-09-periodo-estival-vol-3",
       "titulo": "Periodo Estival Vol. 3",
       "fecha": "2027-01-09",

@@ -84,8 +84,9 @@ function mostrarCartelera(datos) {
   lista.replaceChildren();
   if (!eventos.length) { lista.append(nodo("p", "ticket-vacio", "Próxima fecha por anunciar")); return; }
 
-  // 17.0: el número de cada tocata en el archivo (la primera es la Nº 001) y el día de la semana, datos reales
-  const numero = new Map((datos.tocatas || []).filter(t => !t.simulada).sort((a, b) => a.fecha.localeCompare(b.fecha)).map((t, i) => [t.id, i + 1]));
+  // 17.0: el número de cada tocata en el archivo y el día de la semana, datos reales.
+  // 18.3: el número es el de su código BMT (estable), igual que en su ficha, el muro y la cartelera de celular
+  const numero = new Map(Object.entries(window.datosCodigos?.tocatas || {}).map(([id, c]) => [id, c.numero]));
   const DIAS = ["DOM", "LUN", "MAR", "MIÉ", "JUE", "VIE", "SÁB"];
   const diaSemana = f => DIAS[new Date(Date.UTC(+f.slice(0, 4), +f.slice(5, 7) - 1, +f.slice(8, 10))).getUTCDay()];
   let primera = true, pasadas = 0;
@@ -164,7 +165,9 @@ function mostrarCartelera(datos) {
     // Sin enlace todavía: el botón queda gris y deshabilitado, como en Windows.
     if (vigente) {
       const acciones = nodo("div", "ticket-acciones");
-      if (urlExterna(evento.entrada)) {
+      // 18.3: con entrada liberada no hay nada que comprar: el botón lo dice y no lleva a ninguna parte
+      if (evento.entradaLiberada) acciones.append(nodo("span", "boton rojo entrada-liberada", "Entrada liberada"));
+      else if (urlExterna(evento.entrada)) {
         const boton = externo("Entradas", evento.entrada, "boton rojo enlace-ticket");
         boton.setAttribute("aria-label", "Entradas para " + evento.titulo + " (se abre en otra pestaña)");
         acciones.append(boton);
@@ -381,7 +384,7 @@ document.querySelectorAll(".tiras-contacto .tira").forEach(tira => tira.addEvent
   li.classList.add("arrancada");
   setTimeout(() => pedazo.remove(), 1300);
   setTimeout(() => li.classList.replace("arrancada", "creciendo"), 2200);  // 16.9: el hueco se alcanza a ver
-  setTimeout(() => li.classList.remove("creciendo"), 2900);
+  setTimeout(() => li.classList.remove("creciendo"), 3300);  // 18.3: crece en 1,1 s (css/paginas/inicio.css)
 }));
 
 // 15.3: Colegas: sellos, colectivos y productoras amigas (16.9: una fila que corre como video) (data/colegas.json, pestaña
@@ -421,12 +424,15 @@ async function montarColegas() {
   const sobra = () => medida;
   const llenar = () => deslizador.style.setProperty("--lleno", deslizador.value / 10 + "%");  // el riel se pinta hasta la perilla
   let andando = !movimientoReducido.matches, encima = false, visible = false, fase = "avanza", espera = 0, pos = 0, antes = 0, pedido = 0;
+  let rebobinado = 0, desde = 0;  // 18.3: el rebobinado va con su curva (ver cuadro)
   const pintarPlay = () => {
+    if (!andando) fila.parentElement?.classList.remove("rebobinando");
     play.textContent = andando ? "❚❚" : "▶";
     play.setAttribute("aria-label", andando ? "Pausar la fila de colegas" : "Reproducir la fila de colegas");
   };
   const pintarContador = () => {
-    const n = colegas.length, i = sobra() > 0 ? Math.round(fila.scrollLeft / sobra() * (n - 1)) + 1 : 1;
+    const donde = andando && !encima ? pos : fila.scrollLeft;  // 18.3: sin volver a medir la fila en cada cuadro
+    const n = colegas.length, i = sobra() > 0 ? Math.min(n, Math.max(1, Math.round(donde / sobra() * (n - 1)) + 1)) : 1;
     const texto = fase === "rebobina" && andando ? "◄◄ REBOBINANDO" : `${andando ? "▶" : "❚❚"} ${String(i).padStart(2, "0")}/${String(n).padStart(2, "0")}`;
     if (texto === contador.dataset.t) return;  // 17.0: la pantallita solo se reescribe cuando cambia
     contador.dataset.t = texto;
@@ -439,10 +445,17 @@ async function montarColegas() {
     antes = t;
     if (andando && !encima && sobra() > 1) {
       if (espera > 0) espera -= dt;
-      else if (fase === "avanza" && (pos += 42 * dt) >= sobra()) { pos = sobra(); fase = "rebobina"; espera = 1.2; }
-      else if (fase === "rebobina" && (pos -= Math.max(600, sobra() * 1.6) * dt) <= 0) { pos = 0; fase = "avanza"; espera = .8; }
+      else if (fase === "avanza" && (pos += 42 * dt) >= sobra()) { pos = desde = sobra(); fase = "rebobina"; espera = 1.2; rebobinado = 0; }
+      else if (fase === "rebobina") {
+        // 18.3: como una casetera: arranca lento, toma vuelo y frena justo al llegar al principio
+        rebobinado += dt;
+        const k = Math.min(1, rebobinado / Math.min(2.6, Math.max(1.4, desde / 1400)));
+        pos = desde * (1 - (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2));
+        if (k >= 1) { pos = 0; fase = "avanza"; espera = .8; }
+      }
       fila.scrollLeft = pos;
     }
+    fila.parentElement?.classList.toggle("rebobinando", andando && !encima && fase === "rebobina" && espera <= 0);
     pintarContador();
     if (visible && andando) pedido = requestAnimationFrame(cuadro);
   };

@@ -2,8 +2,8 @@
    Tocatas (18.1, js/poste.js): un muro que se desliza por año. En Noctan es ladrillo negro (la textura de Ignacio,
    assets/muro/ladrillo-noctan.webp, que se repite para los lados y hacia arriba) con el título BASURA EN VIVO y el
    año recortado (assets/muro/anio-*.webp) que tiemblan y chorrean como los banners; el buscador es un aviso pegado;
-   los afiches van con scotch y engrudo, de a 6. A la izquierda, sonido y movimiento y el mapa del circuito (un plano
-   de papel); arriba del muro, el menú rojo; abajo, la línea de tiempo (una huincha de obra con la perilla roja).
+   los afiches van con scotch y engrudo, de a 6. A la izquierda, el mapa del circuito (un plano de papel); arriba, el
+   menú rojo de todas las páginas (18.3); abajo, la línea de tiempo (una huincha de obra con la perilla roja).
    Cada estilo cambia la geometría y los colores en css/paginas/muro-estilos.css.
    En computador (html.en-programa) ocupa la pantalla; en celular, la versión de bolsillo (abajo).
    ========================================================================== */
@@ -17,76 +17,6 @@
     position: relative;
     isolation: isolate;
     background: #0b0b0b;
-  }
-
-  /* ---- arriba a la izquierda: sonido y movimiento, en una consola negra ---- */
-  .poste-mandos {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    padding: 6px 10px;
-    background:
-      repeating-linear-gradient(-45deg, #0b0b0b 0 9px, var(--amarillo) 9px 18px) bottom / 100% 4px no-repeat,
-      linear-gradient(#1b1b1d, #0b0b0c);
-    border-bottom: 2px solid #000;
-  }
-  .poste-mandos .controles-banner {
-    position: static;
-    display: flex;
-    gap: 6px;
-    margin: 0;
-    transform: none;
-  }
-
-  /* ---- el menú rojo, solo a lo ancho del muro ---- */
-  .poste-cabecera { min-width: 0; }
-  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .franja-localidades {
-    position: static;
-    height: 100%;
-    border-block: 1px solid var(--negro-profundo);
-    background: linear-gradient(rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .08) 48%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .14) 100%), var(--rojo);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 2px 0 rgba(0, 0, 0, .35);
-  }
-  .poste-cabecera[data-ranura="menu"] { margin: 0; }
-  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades {
-    justify-content: center;
-    gap: clamp(6px, .9vw, 14px);
-    height: 100%;
-    padding: 0 10px;
-    font: 400 var(--cuerpo-sistema)/1 var(--letra-sistema);
-    font-style: normal;
-  }
-  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades > i {
-    content: normal;
-    display: inline-block;
-    flex: none;
-    color: var(--tinta-fotocopia);
-    opacity: .7;
-  }
-  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a {
-    gap: 8px;
-    height: 34px;
-    padding: 0 clamp(8px, 1vw, 14px);
-    border: 1px solid var(--tinta-fotocopia);
-    border-radius: 0;
-    background: linear-gradient(#ffffff 0%, #f3f3f1 55%, #dcdcd6 100%);
-    color: var(--tinta-fotocopia);
-    font: inherit;
-    font-size: clamp(13px, 1.05vw, 16px);
-    text-shadow: none;
-    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 2px 2px 0 rgba(0, 0, 0, .45);
-    transform: none;
-  }
-  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a:is(:hover, :focus-visible) {
-    background: linear-gradient(#ffffff, #fff2b8);
-    transform: translate(-1px, -1px);
-  }
-  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a[aria-current] {
-    border-color: #000;
-    background: linear-gradient(color-mix(in srgb, var(--rojo) 70%, #000), var(--rojo));
-    color: #fff;
-    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .55), inset -1px -1px 0 rgba(255, 255, 255, .35);
   }
 
   /* ---- el plano del circuito: papel doblado con curvas de nivel ---- */
@@ -324,8 +254,8 @@
     position: absolute;
     z-index: 3;
     top: 34px;
-    right: -170px;
-    width: 600px;
+    right: -670px;  /* 18.3: larga, para que salga del muro por los dos lados (mismo centro que antes) */
+    width: 1600px;
     transform: rotate(28deg);
     pointer-events: none;
   }
@@ -557,7 +487,8 @@
   .poste .afiche-pie h3 {
     margin: 0;
     color: var(--hoja-tinta);
-    font: 400 .98rem/1.15 "BM Maquina", var(--mono);
+    font: 700 .98rem/1.15 "BM Maquina", var(--mono);  /* 18.3: más gruesos */
+    -webkit-text-stroke: .35px currentColor;
     letter-spacing: 0;
     text-transform: none;
   }
@@ -567,10 +498,11 @@
     font: 400 13px/1.2 var(--mono);
     text-transform: uppercase;
   }
-  .poste .afiche-fecha {
+  .poste .afiche-fecha {  /* 18.3: arriba, como un sticker sobre la esquina del afiche */
     position: absolute;
-    right: -8px;
-    bottom: -12px;
+    z-index: 3;
+    top: -9px;
+    left: -8px;
     margin: 0;
     padding: 3px 8px 2px;
     background: var(--acento);
@@ -733,11 +665,9 @@
     html.en-programa .poste {
       display: grid;
       grid-template-columns: clamp(286px, 23vw, 380px) minmax(0, 1fr);
-      grid-template-rows: 40px minmax(0, 1fr) auto;
-      grid-template-areas: "mandos cabecera" "plano muro" "plano barra";
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-areas: "plano muro" "plano barra";
     }
-    html.en-programa .poste > .poste-mandos { grid-area: mandos; }
-    html.en-programa .poste > .poste-cabecera { grid-area: cabecera; }
     html.en-programa .poste > .poste-muro { grid-area: muro; min-height: 0; }
     html.en-programa .poste > .poste-barra { grid-area: barra; }
     html.en-programa .poste > .poste-plano {
@@ -799,8 +729,6 @@
       flex-direction: column;
       padding-bottom: 10px;
     }
-    .poste > .poste-mandos { order: 0; padding: 8px 10px; }
-    .poste > .poste-cabecera { display: none; }
     .poste > .poste-barra {
       order: 1;
       position: sticky;
@@ -830,7 +758,7 @@
     .poste .muro-marca-caja { width: min(90cqw, 50cqh * 1400 / 454); }
     .poste .muro-anio { width: min(60cqw, 40cqh * 419 / 243); }
     .poste .muro-cabeza .anotacion { display: none; }
-    .poste .muro-cabeza .cinta-diagonal { top: 6px; right: -130px; width: 340px; font-size: 9px; padding: 3px 0 2px; }
+    .poste .muro-cabeza .cinta-diagonal { top: 6px; right: -460px; width: 1000px; font-size: 9px; padding: 3px 0 2px; }
     .poste .muro-cabeza .estrella-cromo { display: none; }
     .poste-scan { display: none; }
     .poste .poste-regla { height: 50px; }

@@ -6272,6 +6272,35 @@
       "region": "Región del Biobío",
       "ciudad": "Concepción",
       "id": "la-chica-de-las-camelias"
+    },
+    {
+      "nombre": "Sapos sin Lengua",
+      "tipo": "musical",
+      "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "PROG-METAL"
+      ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/sapossinlengua/"
+        }
+      ],
+      "id": "sapos-sin-lengua"
+    },
+    {
+      "nombre": "Piknik",
+      "tipo": "musical",
+      "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/piknicbanda/"
+        }
+      ],
+      "id": "piknik"
     }
   ]
 }
