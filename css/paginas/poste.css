@@ -1,54 +1,379 @@
 /* ==========================================================================
-   Tocatas como poste de afiches (18.0, js/poste.js). El muro es cemento con restos de afiches viejos
-   (assets/decoracion/muro-afiches.webp, teñido por cada estilo); los afiches van pegados con scotch y engrudo,
-   el plano del circuito es un mapa doblado pegado al costado y la barra de años es una huincha de medir.
+   Tocatas (18.1, js/poste.js): un muro que se desliza por año. En Noctan es ladrillo negro (la textura de Ignacio,
+   assets/muro/ladrillo-noctan.webp, que se repite para los lados y hacia arriba) con el título BASURA EN VIVO y el
+   año recortado (assets/muro/anio-*.webp) que tiemblan y chorrean como los banners; el buscador es un aviso pegado;
+   los afiches van con scotch y engrudo, de a 6. A la izquierda, sonido y movimiento y el mapa del circuito (un plano
+   de papel); arriba del muro, el menú rojo; abajo, la línea de tiempo (una huincha de obra con la perilla roja).
+   Cada estilo cambia la geometría y los colores en css/paginas/muro-estilos.css.
    En computador (html.en-programa) ocupa la pantalla; en celular, la versión de bolsillo (abajo).
    ========================================================================== */
 @layer sitio {
   .poste {
-    --muro-tinte: color-mix(in srgb, var(--acento-fuerte) 38%, #3a3836);
+    --muro-textura: url("../../assets/muro/ladrillo-noctan.webp");
+    --muro-tamano: 1050px auto;
+    --muro-fondo: #0d0d0d;
+    --muro-tinta: #f1f0e9;
     --giro: 0deg;
     position: relative;
     isolation: isolate;
-    background:
-      url("../../assets/decoracion/fotocopia-oscura.webp") 0 0 / 420px auto,
-      url("../../assets/decoracion/muro-afiches.webp") 0 0 / 512px auto,
-      var(--muro-tinte);
-    background-blend-mode: soft-light, multiply, normal;
+    background: #0b0b0b;
   }
-  :root:is([data-paleta="aero"], [data-paleta="calico"], [data-paleta="fotocopia"], [data-paleta="w2k"], [data-paleta="oro"], [data-paleta="carton"]) .poste {
-    --muro-tinte: color-mix(in srgb, var(--acento) 30%, #b9b6ad);
-  }
-  .poste-muro { position: relative; }
 
-  /* ---- títulos: esténcil con spray sobre el muro ---- */
-  .poste .titular {
-    justify-content: flex-start;
-    gap: 0;
-    margin: 0 0 14px;
+  /* ---- arriba a la izquierda: sonido y movimiento, en una consola negra ---- */
+  .poste-mandos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 6px 10px;
+    background:
+      repeating-linear-gradient(-45deg, #0b0b0b 0 9px, var(--amarillo) 9px 18px) bottom / 100% 4px no-repeat,
+      linear-gradient(#1b1b1d, #0b0b0c);
+    border-bottom: 2px solid #000;
   }
-  .poste .titular .cinta-titulo { display: none; }
-  .poste .caja-titulo {
+  .poste-mandos .controles-banner {
+    position: static;
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    transform: none;
+  }
+
+  /* ---- el menú rojo, solo a lo ancho del muro ---- */
+  .poste-cabecera { min-width: 0; }
+  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .franja-localidades {
+    position: static;
+    height: 100%;
+    border-block: 1px solid var(--negro-profundo);
+    background: linear-gradient(rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .08) 48%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .14) 100%), var(--rojo);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 2px 0 rgba(0, 0, 0, .35);
+  }
+  .poste-cabecera[data-ranura="menu"] { margin: 0; }
+  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades {
+    justify-content: center;
+    gap: clamp(6px, .9vw, 14px);
+    height: 100%;
+    padding: 0 10px;
+    font: 400 var(--cuerpo-sistema)/1 var(--letra-sistema);
+    font-style: normal;
+  }
+  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades > i {
+    content: normal;
+    display: inline-block;
+    flex: none;
+    color: var(--tinta-fotocopia);
+    opacity: .7;
+  }
+  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a {
+    gap: 8px;
+    height: 34px;
+    padding: 0 clamp(8px, 1vw, 14px);
+    border: 1px solid var(--tinta-fotocopia);
+    border-radius: 0;
+    background: linear-gradient(#ffffff 0%, #f3f3f1 55%, #dcdcd6 100%);
+    color: var(--tinta-fotocopia);
+    font: inherit;
+    font-size: clamp(13px, 1.05vw, 16px);
+    text-shadow: none;
+    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 2px 2px 0 rgba(0, 0, 0, .45);
+    transform: none;
+  }
+  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a:is(:hover, :focus-visible) {
+    background: linear-gradient(#ffffff, #fff2b8);
+    transform: translate(-1px, -1px);
+  }
+  :root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a[aria-current] {
+    border-color: #000;
+    background: linear-gradient(color-mix(in srgb, var(--rojo) 70%, #000), var(--rojo));
+    color: #fff;
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .55), inset -1px -1px 0 rgba(255, 255, 255, .35);
+  }
+
+  /* ---- el plano del circuito: papel doblado con curvas de nivel ---- */
+  .poste-plano {
+    --pliegue: color-mix(in srgb, var(--hoja-tinta) 12%, transparent);
+    position: relative;
+    color: var(--hoja-tinta);
+  }
+  .poste-plano > .hud-alerta {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    margin: 0 0 12px;
+  }
+  .poste-plano .titular { justify-content: flex-start; gap: 0; margin: 0 0 8px; }
+  .poste-plano .titular .cinta-titulo { display: none; }
+  .poste-plano .caja-titulo {
     border: 0;
     background: none;
     box-shadow: none;
+    color: var(--hoja-tinta);
+    font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+    text-shadow: 2px 2px 0 color-mix(in srgb, var(--acento) 60%, transparent);
     transform: rotate(-1.2deg);
   }
+  .poste-plano .ciudades-circuito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .poste-plano .boton-ciudad {
+    flex: 0 1 auto;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 5px 8px;
+    border: 2px solid var(--hoja-tinta);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--hoja) 88%, #fff);
+    color: var(--hoja-tinta);
+    font-family: "BM Maquina", var(--mono);
+    font-size: .85rem;
+    box-shadow: 2px 2px 0 var(--hoja-tinta);
+  }
+  :root:is(*, [data-paleta]) .poste-plano .boton-ciudad :is(.codigo-ciudad, small) { color: color-mix(in srgb, var(--hoja-tinta) 82%, var(--hoja)); opacity: 1; }
+  :root:is(*, [data-paleta]) .poste-plano .boton-ciudad[aria-pressed="true"] :is(.codigo-ciudad, small) { color: #fff; }
+  .poste-plano .boton-ciudad[aria-pressed="true"] {
+    background: var(--acento);
+    color: #fff;
+    transform: rotate(-2deg);
+  }
+  .poste-plano .marco-mapa {
+    border: 3px solid var(--hoja-tinta);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, .35);
+  }
+  /* la ficha del local: un papel pegado con scotch, con la lista de tocatas legible (18.1: era un cuadro negro) */
+  .poste-plano .panel-local {
+    position: relative;
+    border: 0;
+    background: color-mix(in srgb, var(--hoja) 92%, #fff);
+    color: var(--hoja-tinta);
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, .4);
+  }
+  .poste-plano .panel-local:not(.vacio) :is(h3, h4, p, time) { color: var(--hoja-tinta); }
+  .poste-plano .panel-sigla { background: var(--acento); color: #fff; }
+  :root:is(*, [data-paleta]) .poste-plano .panel-lista {
+    background: color-mix(in srgb, var(--hoja-tinta) 6%, var(--hoja));
+    color: var(--hoja-tinta);
+    border: 1px dashed color-mix(in srgb, var(--hoja-tinta) 40%, transparent);
+  }
+  :root:is(*, [data-paleta]) .poste-plano .panel-tocatas {
+    font: 13px/1.4 var(--mono);
+    scrollbar-color: var(--acento) transparent;
+  }
+  :root:is(*, [data-paleta]) .poste-plano .panel-tocatas time { color: color-mix(in srgb, var(--acento) 70%, var(--hoja-tinta)); font-weight: 700; }
+  :root:is(*, [data-paleta]) .poste-plano .panel-tocatas a { color: var(--hoja-tinta); text-decoration-color: var(--acento); }
+  /* sin local elegido vuelve el radar Y2K que barre (13.8; quieto sin movimiento) */
+  :root:is(*, [data-paleta]) .poste-plano .panel-local.vacio {
+    display: grid;
+    place-items: center;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 2px solid var(--radar-tinta, var(--acido));
+    background:
+      radial-gradient(circle, transparent 0 22%, var(--radar-linea) 22.4% 22.8%, transparent 23.2% 44%, var(--radar-linea) 44.4% 44.8%, transparent 45.2% 66%, var(--radar-linea) 66.4% 66.8%, transparent 67.2%),
+      linear-gradient(var(--radar-reja) 1px, transparent 1px) 50% 50% / 100% 50%,
+      linear-gradient(90deg, var(--radar-reja) 1px, transparent 1px) 50% 50% / 50% 100%,
+      var(--radar-fondo, #061008);
+    color: var(--radar-tinta, var(--acido));
+    transform: none;
+    --radar-linea: color-mix(in srgb, var(--radar-tinta, var(--acido)) 25%, transparent);
+    --radar-reja: color-mix(in srgb, var(--radar-tinta, var(--acido)) 18%, transparent);
+  }
+  .poste-plano .panel-local.vacio::before {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(from 0deg, transparent 78%, color-mix(in srgb, var(--radar-tinta, var(--acido)) 40%, transparent));
+    animation: radar-barre 4s linear infinite;
+    pointer-events: none;
+  }
+  .poste-plano .panel-local.vacio::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin: -3px;
+    background: var(--rojo);
+    box-shadow: 0 0 0 2px #000;
+  }
+  :root:is(*, [data-paleta]) .poste-plano .panel-local.vacio .panel-vacio {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 6px 10px;
+    background: var(--radar-fondo, #061008);
+    border: 1px solid var(--radar-tinta, var(--acido));
+    color: var(--radar-tinta, var(--acido));
+  }
+  :root.quieto .poste-plano .panel-local.vacio::before { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .poste-plano .panel-local.vacio::before { animation: none; } }
 
-  /* ---- buscador: un aviso fotocopiado pegado con scotch ---- */
+  /* ---- el muro: una pista con un panel por año que se corre entera ---- */
+  .poste-muro { position: relative; min-width: 0; }
+  .muro-vista {
+    position: relative;
+    overflow: hidden;
+    overflow-x: clip;
+    touch-action: pan-y;
+  }
+  .muro-pista {
+    --n: 1;
+    --i: 0;
+    display: flex;
+    align-items: flex-start;
+    width: calc(var(--n) * 100%);
+    min-height: 100%;
+    /* en propiedades sueltas: --muro-textura puede ser una lista de capas (cada estilo, css/paginas/muro-estilos.css) */
+    background-color: var(--muro-fondo);
+    background-image: var(--muro-textura);
+    background-size: var(--muro-tamano);
+    background-position: 0 0;
+    background-repeat: repeat;
+    transform: translateX(calc(var(--i) * -100% / var(--n)));
+  }
+  .muro-panel {
+    flex: 0 0 calc(100% / var(--n));
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0 clamp(14px, 2.4vw, 40px) 56px;
+    color: var(--muro-tinta);
+  }
+  .muro-panel.dormido { content-visibility: hidden; visibility: hidden; }
+
+  /* el título: BASURA EN VIVO y el año, como el de un banner (rotoscopia y chorreo: js/webcore.js) */
+  .muro-cabeza {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: clamp(150px, 34vh, 380px);
+    overflow: hidden;
+    container-type: size;
+  }
+  .muro-titulo {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3.5%;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 3% 2% 8%;
+    box-sizing: border-box;
+    filter: drop-shadow(4px 4px 0 var(--rojo)) drop-shadow(3px 5px 0 #090909);
+  }
+  /* tamaños con las unidades de la zona del título (cqw, cqh): el logo y el año nunca se deforman */
+  .muro-marca-caja {
+    position: relative;
+    display: block;
+    flex: none;
+    width: min(58cqw, 74cqh * 1400 / 454);
+  }
+  .muro-marca { display: block; width: 100%; height: auto; }
+  .muro-anio {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: min(31cqw, 80cqh * 419 / 243);
+    aspect-ratio: 419 / 243;
+    container-type: inline-size;
+  }
+  .muro-anio-recorte {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .muro-titulo .chorreo { animation: corte-digital 7s steps(1) infinite; }
+  :root.quieto .muro-titulo .chorreo { animation: none; }
+  @media (prefers-reduced-motion: reduce) { .muro-titulo .chorreo { animation: none; } }
+  /* las letras del año: en Noctan solo cuando no hay recorte (recortes blancos con la letra negra, como los de Ignacio) */
+  .muro-anio-letras {
+    display: none;
+    gap: 3%;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+  .muro-anio.sin-recorte .muro-anio-letras { display: flex; }
+  .muro-anio-letras > span {
+    display: grid;
+    place-items: center;
+    flex: 1 1 0;
+    height: 88%;
+    padding: 0 2%;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(0, 0, 0, .7) 0 1.5px, transparent 2px) 0 0 / 23px 19px,
+      radial-gradient(circle at 70% 20%, rgba(0, 0, 0, .55) 0 1px, transparent 1.5px) 5px 7px / 13px 29px,
+      #fff;
+    color: #0b0b0b;
+    font: 400 calc(118cqi / var(--letras, 4))/1 "BM Esten", var(--display);
+    clip-path: polygon(2% 3%, 30% 0, 62% 3%, 98% 0, 100% 30%, 97% 64%, 100% 97%, 66% 100%, 34% 97%, 0 100%, 3% 66%, 0 34%);
+    transform: rotate(calc((var(--n) * 37 % 9 - 4) * 1deg)) translateY(calc((var(--n) * 53 % 7 - 3) * 1px));
+  }
+  /* la cinta del HUD cruza la esquina del muro; las estrellas de cromo brillan en los bordes */
+  .muro-cabeza .cinta-diagonal {
+    position: absolute;
+    z-index: 3;
+    top: 34px;
+    right: -170px;
+    width: 600px;
+    transform: rotate(28deg);
+    pointer-events: none;
+  }
+  .muro-cabeza .estrella-cromo {
+    position: absolute;
+    z-index: 1;
+    height: auto;
+    pointer-events: none;
+  }
+  /* el aviso del HUD, como etiqueta bajo el título, con su línea al año */
+  .muro-cabeza .anotacion { z-index: 4; }
+  .muro-cabeza .anotacion :is(svg, .anotacion-punto) { display: none; }  /* aquí es una etiqueta: sin la línea */
+  .muro-cabeza .anotacion-caja { display: flex; flex-wrap: wrap; gap: 0 .7em; max-width: 70%; padding: 3px 8px 2px; font-size: 13px; }
+
+  /* el buscador: un aviso fotocopiado pegado con scotch, con su etiqueta de sistema */
+  .muro-ranura { position: relative; z-index: 3; }
+  /* el SEC.02 y la cuenta en la misma línea, arriba del aviso */
+  .muro-buscador {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "sec cuenta" "ventana ventana";
+    align-items: end;
+    column-gap: 14px;
+    margin: 0 0 4px;
+  }
+  .muro-buscador > .hud-seccion { grid-area: sec; }
+  .muro-buscador > .ventana-filtros { grid-area: ventana; }
+  .muro-buscador > .cuenta-fila { grid-area: cuenta; justify-content: flex-end; margin: 0 4px 6px; }
+  .muro-buscador > .hud-seccion {
+    position: static;
+    display: inline-flex;
+    margin: 0 0 6px;
+    color: var(--acido);
+    background-color: rgba(0, 0, 0, .72);
+  }
   :root:is(*, [data-paleta]) .poste .ventana-filtros {
-    padding: 0;
     position: relative;
     max-width: none;
-    margin: 6px 0 14px;
+    margin: 0 0 8px;
+    padding: 0;
     border: 0;
     border-radius: 0;
     background: var(--hoja);
     color: var(--hoja-tinta);
-    box-shadow: 3px 4px 0 rgba(0, 0, 0, .45);
-    transform: rotate(-.35deg);
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, .55), 0 10px 18px rgba(0, 0, 0, .4);
+    transform: rotate(-.5deg);
   }
-  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra::after { content: none; }
   :root:is(*, [data-paleta]) .poste .ventana-filtros::before {
     content: "";
     position: absolute;
@@ -58,41 +383,58 @@
     opacity: .55;
     pointer-events: none;
   }
+  /* scotch en las esquinas de arriba */
+  :root:is(*, [data-paleta]) .poste .ventana-filtros::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: -14px;
+    width: 92px;
+    height: 24px;
+    background: var(--scotch);
+    clip-path: polygon(0 12%, 6% 0, 94% 6%, 100% 0, 100% 90%, 94% 100%, 6% 94%, 0 100%);
+    transform: rotate(-24deg);
+    box-shadow: none;
+    pointer-events: none;
+  }
   :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra {
+    height: auto;
     min-height: 0;
     margin: 0;
-    border-radius: 0;
-    box-shadow: none;
-    text-shadow: none;
-    padding: 6px 12px 0;
+    padding: 7px 12px 1px;
     border: 0;
+    border-radius: 0;
     background: none;
+    box-shadow: none;
     color: var(--hoja-tinta);
     font: 400 .95rem/1 "BM Maquina", var(--mono);
-    text-transform: uppercase;
     letter-spacing: .08em;
+    text-shadow: none;
+    text-transform: uppercase;
   }
-  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra > span::before { content: "✂ "; }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra::after { content: none; }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra > span::before { content: "▣ "; }
   :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra :is(button, .ventana-minimizar) { display: none; }
-  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-cuerpo {
-    padding: 8px 12px 12px;
-    border: 0;
-    background: none;
-  }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-cuerpo { padding: 4px 14px 10px; border: 0; background: none; }
   :root:is(*, [data-paleta]) .poste .filtros {
-    background: none;
+    padding: 0;
     display: grid;
-    grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(120px, 1fr)) auto;
+    grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(110px, 1fr)) auto;
     align-items: end;
-    gap: 10px 14px;
+    gap: 10px 16px;
+    background: none;
   }
   :root:is(*, [data-paleta]) .poste .filtros label {
     color: var(--hoja-tinta);
-    font: 400 .9rem/1.2 "BM Maquina", var(--mono);
+    font: 400 13px/1.2 "BM Maquina", var(--mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
   }
   :root:is(*, [data-paleta]) .poste .filtros :is(input, select) {
     width: 100%;
+    min-height: 0;
     margin-top: 4px;
+    padding: 5px 8px;
     border: 2px solid var(--hoja-tinta);
     border-radius: 0;
     background: color-mix(in srgb, var(--hoja) 85%, #fff);
@@ -100,56 +442,63 @@
     font: 400 1rem/1.2 "BM Maquina", var(--mono);
     box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .12);
   }
-  .poste .filtros .enlace-linea {
+  :root:is(*, [data-paleta]) .poste .filtros .enlace-linea {
     color: var(--hoja-tinta);
-    font: 400 .9rem/1 "BM Plumon", var(--letra-texto);
+    font: 400 .95rem/1 "BM Plumon", var(--letra-texto);
     text-decoration: underline wavy color-mix(in srgb, var(--acento) 80%, transparent);
   }
   .poste .cuenta-fila {
-    margin: 0 0 6px;
-    color: var(--hoja);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 4px;
+    line-height: 1.2;
+    color: var(--muro-tinta);
     font: 400 1rem/1.2 "BM Plumon", var(--letra-texto);
-    text-shadow: 1px 1px 0 #000;
+    text-shadow: 1px 1px 0 #000, 0 0 6px #000;
   }
-  .poste .cuenta-fila .enlace-linea { color: var(--hoja); }
-  .poste .vista-archivo { margin-bottom: 18px; }
-  .poste .vista-archivo-rotulo {
-    color: var(--hoja);
-    font-family: "BM Maquina", var(--mono);
-    text-shadow: 1px 1px 0 #000;
-  }
+  :root:is(*, [data-paleta]) .poste .cuenta-fila :is(.cuenta, .enlace-linea) { margin: 0; color: var(--muro-tinta); }
+  /* la copia quieta que pasa en los paneles del camino */
+  .muro-buscador.copia .hud-seccion-pct { visibility: hidden; }
 
-  /* ---- el muro de afiches ---- */
-  :root:is(*, [data-paleta]) .poste .muro {
+  /* ---- los afiches, de a 6 ---- */
+  :root:is(*, [data-paleta]) .poste .muro-afiches {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(168px, 40vw), 1fr));
-    gap: 34px 22px;
-    padding: 18px 4px 40px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 34px clamp(14px, 1.6vw, 24px);
+    padding: 22px 4px 12px;
   }
+  /* en «todas», cada año va pintado con esténcil en el muro, detrás de su primera fila de afiches */
   .poste .banner-anio {
+    position: relative;
+    z-index: 0;
     grid-column: 1 / -1;
     display: flex;
     align-items: baseline;
     gap: 14px;
-    margin: 0 0 -8px;
+    margin: 26px 0 -38px;
     padding: 0;
     border: 0;
     background: none;
-    color: var(--acento);
-    font: 400 clamp(3rem, 6vw, 5.4rem)/.9 "BM Esten", var(--display);
+    color: var(--muro-anio-tinta, #f1f0e9);
+    font: 400 clamp(2.2rem, 4vw, 3.8rem)/.9 "BM Esten", var(--display);
     letter-spacing: .02em;
-    text-shadow: 3px 3px 0 #000, -1px -1px 0 color-mix(in srgb, var(--acento) 40%, #fff);
+    text-shadow: 4px 3px 0 var(--rojo), 6px 6px 0 #000;
     transform: rotate(-2deg);
     transform-origin: left center;
+    pointer-events: none;
   }
+  .poste .banner-anio > span { color: inherit; }
+  .poste .afiche-card { z-index: 1; }
+  .poste .banner-anio:first-child { margin-top: -8px; }
   .poste .banner-anio::before,
   .poste .banner-anio::after { content: none; }
   .poste .banner-anio .cuenta-anio {
-    color: var(--hoja);
+    color: var(--muro-tinta);
     font: 400 1rem/1 "BM Plumon", var(--letra-texto);
     text-shadow: 1px 1px 0 #000;
   }
-  .poste .plegar-anio { display: none; }
   .poste .afiche-card {
     --giro: -1.4deg;
     position: relative;
@@ -158,7 +507,7 @@
     border: 0;
     background: var(--hoja);
     color: var(--hoja-tinta);
-    box-shadow: 2px 3px 0 rgba(0, 0, 0, .5), 6px 10px 14px rgba(0, 0, 0, .35);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, .55), 6px 10px 14px rgba(0, 0, 0, .45);
     transform: rotate(var(--giro));
     transition: transform .14s steps(3), box-shadow .14s;
   }
@@ -172,9 +521,7 @@
     left: 50%;
     width: 84px;
     height: 24px;
-    background:
-      repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0 2px, transparent 2px 7px),
-      var(--scotch);
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0 2px, transparent 2px 7px), var(--scotch);
     clip-path: polygon(0 12%, 6% 0, 10% 14%, 15% 2%, 85% 4%, 90% 16%, 95% 0, 100% 10%, 100% 88%, 94% 100%, 90% 86%, 84% 98%, 16% 96%, 11% 84%, 5% 100%, 0 90%);
     box-shadow: none;
     transform: translateX(-50%) rotate(-3deg);
@@ -203,7 +550,7 @@
   .poste .afiche-pie {
     position: relative;
     z-index: 2;
-    padding: 7px 4px 9px;
+    padding: 7px 4px 10px;
     background: none;
     color: var(--hoja-tinta);
   }
@@ -216,7 +563,7 @@
   }
   .poste .afiche-pie .meta {
     margin: 0 0 2px;
-    color: color-mix(in srgb, var(--hoja-tinta) 70%, transparent);
+    color: color-mix(in srgb, var(--hoja-tinta) 72%, transparent);
     font: 400 13px/1.2 var(--mono);
     text-transform: uppercase;
   }
@@ -233,20 +580,13 @@
     transform: rotate(-4deg);
     box-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
   }
-  :root:is([data-paleta="aero"], [data-paleta="calico"], [data-paleta="w2k"], [data-paleta="oro"], [data-paleta="fotocopia"]) .poste .afiche-fecha { color: var(--hoja-tinta); text-shadow: none; }
   .poste .afiche-card:is(:hover, :focus-visible) {
     z-index: 3;
-    box-shadow: 3px 5px 0 rgba(0, 0, 0, .55), 12px 20px 22px rgba(0, 0, 0, .45);
+    box-shadow: 3px 5px 0 rgba(0, 0, 0, .55), 12px 20px 22px rgba(0, 0, 0, .5);
     transform: rotate(0) translateY(-5px) scale(1.035);
   }
-  .poste .afiche-card:focus-visible {
-    outline: 4px solid var(--pantalla-tinta);
-    outline-offset: 3px;
-  }
-  .poste .afiche-card.recien-vuelto {
-    outline: 5px solid var(--acento);
-    outline-offset: 5px;
-  }
+  .poste .afiche-card:focus-visible { outline: 4px solid var(--pantalla-tinta); outline-offset: 3px; }
+  .poste .afiche-card.recien-vuelto { outline: 5px solid var(--acento); outline-offset: 5px; }
   .poste .sin-resultados {
     grid-column: 1 / -1;
     justify-self: start;
@@ -257,89 +597,40 @@
     transform: rotate(-1deg);
     box-shadow: 3px 3px 0 rgba(0, 0, 0, .5);
   }
-  /* al cambiar de año, los afiches se pegan uno tras otro */
-  @keyframes pegar-afiche {
-    0% { opacity: 0; transform: translateY(-16px) rotate(calc(var(--giro) * -2)) scale(1.08); }
-    60% { opacity: 1; transform: translateY(1px) rotate(var(--giro)) scale(.99); }
-    100% { opacity: 1; transform: rotate(var(--giro)); }
-  }
-  .poste .muro.pegando > .afiche-card { animation: pegar-afiche .32s steps(6) both; }
-  .poste .muro.pegando > .afiche-card:nth-of-type(4n+2) { animation-delay: .04s; }
-  .poste .muro.pegando > .afiche-card:nth-of-type(4n+3) { animation-delay: .08s; }
-  .poste .muro.pegando > .afiche-card:nth-of-type(4n) { animation-delay: .12s; }
-  :root.quieto .poste .muro.pegando > .afiche-card { animation: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .poste .muro.pegando > .afiche-card { animation: none; }
-  }
 
-  /* ---- el plano del circuito: un mapa doblado pegado al muro ---- */
-  .poste-plano {
-    --pliegue: color-mix(in srgb, var(--hoja-tinta) 12%, transparent);
+  /* ---- la línea de tiempo: una huincha de obra con la perilla roja; el BM-SCAN a la izquierda ---- */
+  .poste-barra {
+    gap: clamp(8px, 1.2vw, 16px);
+    padding: 8px clamp(10px, 1.6vw, 22px) 6px;
+    background:
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .9) 0 14px, color-mix(in srgb, var(--amarillo) 75%, var(--acento)) 14px 28px) top / 100% 5px no-repeat,
+      #0c0c0c;
+    border-top: 2px solid #000;
+  }
+  .poste-scan { flex: none; }
+  .poste-scan .hud-radar {
     position: relative;
-    color: var(--hoja-tinta);
+    inset: auto;
+    width: 76px;
+    box-shadow: 3px 3px 0 #000;
   }
-  .poste-plano .caja-titulo {
-    color: var(--hoja-tinta);
-    text-shadow: 2px 2px 0 color-mix(in srgb, var(--acento) 60%, transparent);
-  }
-  .poste-plano .ciudades-circuito {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  .poste-plano .titular { margin-bottom: 8px; }
-  .poste-plano .caja-titulo { font-size: clamp(1.1rem, 1.5vw, 1.45rem); }
-  .poste-plano .boton-ciudad {
-    flex: 0 1 auto;
-    width: auto;
-    min-height: 0;
-    margin: 0;
-    padding: 5px 8px;
-    font-size: .85rem;
-    border: 2px solid var(--hoja-tinta);
-    border-radius: 0;
-    background: color-mix(in srgb, var(--hoja) 88%, #fff);
-    color: var(--hoja-tinta);
-    font-family: "BM Maquina", var(--mono);
-    box-shadow: 2px 2px 0 var(--hoja-tinta);
-  }
-  :root:is(*, [data-paleta]) .poste-plano .boton-ciudad :is(.codigo-ciudad, small) { color: color-mix(in srgb, var(--hoja-tinta) 82%, var(--hoja)); opacity: 1; }
-  :root:is(*, [data-paleta]) .poste-plano .boton-ciudad[aria-pressed="true"] :is(.codigo-ciudad, small) { color: #fff; }
-  .poste-plano .boton-ciudad[aria-pressed="true"] {
-    background: var(--acento);
-    color: #fff;
-    transform: rotate(-2deg);
-  }
-  .poste-plano .marco-mapa {
-    border: 3px solid var(--hoja-tinta);
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, .35);
-  }
-  .poste-plano .panel-local {
-    border: 0;
-    background: color-mix(in srgb, var(--hoja) 92%, #fff);
-    color: var(--hoja-tinta);
-    box-shadow: 3px 4px 0 rgba(0, 0, 0, .4);
-  }
-  .poste-plano .panel-local :is(h3, h4, a, time, p) { color: var(--hoja-tinta); }
-  .poste-plano .panel-sigla {
-    background: var(--acento);
-    color: #fff;
-  }
-
-  /* ---- la huincha de años ---- */
+  .poste-scan .hud-radar canvas { width: 100%; }
+  .poste-scan .hud-radar-titulo { position: absolute; top: 0; left: 0; padding: 2px 4px 1px; font-size: 13px; }
+  .poste-scan .hud-radar-pie { display: none; }
   .poste-anios {
+    --avance: 1;
+    --perilla: 26px;
     flex: 1 1 auto;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-width: 0;
   }
   .poste-anios[hidden] { display: none; }
   .poste-paso {
     flex: none;
-    width: 34px;
-    height: 38px;
+    width: 32px;
+    height: 44px;
     padding: 0;
     border: 2px solid #000;
     background: var(--hoja);
@@ -350,25 +641,28 @@
   }
   .poste-paso:active { transform: translate(2px, 2px); box-shadow: none; }
   .poste-regla {
-    --perilla: 22px;
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
-    height: 46px;
+    height: 56px;
     border: 2px solid #000;
     background:
-      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 1px, transparent 1px 8px) 0 0 / 100% 6px no-repeat,
-      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 2px, transparent 2px 40px) 0 0 / 100% 10px no-repeat,
-      linear-gradient(color-mix(in srgb, var(--amarillo) 55%, var(--hoja)), color-mix(in srgb, var(--amarillo) 35%, var(--hoja)));
+      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 1px, transparent 1px 8px) 0 0 / 100% 7px no-repeat,
+      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 2px, transparent 2px 40px) 0 0 / 100% 12px no-repeat,
+      linear-gradient(color-mix(in srgb, var(--amarillo) 70%, var(--hoja)), color-mix(in srgb, var(--amarillo) 45%, var(--hoja)));
     box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18), 2px 2px 0 #000;
   }
-  :root:is([data-paleta="mate"], [data-paleta="fotocopia"], [data-paleta="abisal"], [data-paleta="sinte"]) .poste-regla {
-    background-color: var(--hoja);
-    background-image:
-      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 1px, transparent 1px 8px),
-      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 2px, transparent 2px 40px);
-    background-size: 100% 6px, 100% 10px;
-    background-repeat: no-repeat;
+  /* el riel por donde corre la perilla */
+  .poste-regla::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: calc(50% / var(--marcas, 7));
+    right: calc(50% / var(--marcas, 7));
+    height: 6px;
+    border-radius: 4px;
+    background: #1a1a1a;
+    box-shadow: inset 0 2px 0 #000, 0 1px 0 rgba(255, 255, 255, .5);
   }
   .poste-marcas {
     position: absolute;
@@ -384,98 +678,76 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    gap: 1px;
+    gap: 2px;
     width: 100%;
     height: 100%;
-    padding: 12px 0 3px;
+    padding: 0 0 3px;
     border: 0;
     background: none;
     color: var(--hoja-tinta);
     cursor: var(--cursor-mano);
   }
   .poste-marca b {
-    font: 400 clamp(.9rem, 1.1vw, 1.1rem)/1 "BM Esten", var(--display);
-    letter-spacing: .04em;
+    font: 400 clamp(1rem, 1.35vw, 1.4rem)/1 "BM Esten", var(--display);
+    letter-spacing: .05em;
   }
-  .poste-marca small {
-    font: 400 13px/1 var(--mono);
-    opacity: .85;
-  }
+  .poste-marca small { font: 700 13px/1 var(--mono); opacity: .85; }
   .poste-marca[aria-current="true"] b { color: var(--acento); text-shadow: 1px 1px 0 #000; }
+  .poste-marca:is(:hover, :focus-visible) b { text-decoration: underline 3px; }
   .poste-deslizador {
     position: absolute;
     z-index: 2;
     top: 0;
     left: calc(50% / var(--marcas, 7) - var(--perilla) / 2);
     width: calc(100% - 100% / var(--marcas, 7) + var(--perilla));
-    height: 18px;
+    height: 20px;
     margin: 0;
     background: none;
+    opacity: 0;
     appearance: none;
     cursor: var(--cursor-mano);
   }
-  .poste-deslizador::-webkit-slider-runnable-track { height: 18px; background: none; }
-  .poste-deslizador::-moz-range-track { height: 18px; background: none; }
-  .poste-deslizador::-webkit-slider-thumb {
+  .poste-deslizador:focus-visible { opacity: 1; outline: 3px solid var(--pantalla-tinta); outline-offset: 4px; }
+  .poste-deslizador::-webkit-slider-thumb { width: var(--perilla); height: 20px; appearance: none; }
+  .poste-deslizador::-moz-range-thumb { width: var(--perilla); height: 20px; border: 0; }
+  /* la perilla dibujada: corre al mismo paso que el muro (--viaje lo pone js/poste.js) */
+  .poste-perilla {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: calc(50% / var(--marcas, 7) + var(--avance) * (100% - 100% / var(--marcas, 7)) - var(--perilla) / 2);
     width: var(--perilla);
-    height: 26px;
-    margin-top: -2px;
+    height: 19px;
     border: 2px solid #000;
-    border-radius: 0 0 4px 4px;
-    background: linear-gradient(90deg, transparent 45%, #000 45% 55%, transparent 55%), var(--acento);
+    border-radius: 2px 2px 6px 6px;
+    background: linear-gradient(90deg, transparent 44%, #000 44% 56%, transparent 56%), linear-gradient(var(--rojo-luz, #ff8c7a), var(--rojo) 55%, color-mix(in srgb, var(--rojo) 60%, #000));
     box-shadow: 2px 2px 0 #000;
-    appearance: none;
+    transition: left var(--viaje, 0s) cubic-bezier(.65, 0, .35, 1);
+    pointer-events: none;
   }
-  .poste-deslizador::-moz-range-thumb {
-    width: var(--perilla);
-    height: 26px;
-    border: 2px solid #000;
-    border-radius: 0 0 4px 4px;
-    background: linear-gradient(90deg, transparent 45%, #000 45% 55%, transparent 55%), var(--acento);
-    box-shadow: 2px 2px 0 #000;
-  }
-  .poste-deslizador:focus-visible { outline: 3px solid var(--pantalla-tinta); outline-offset: 4px; }
-
-  /* ---- la barra de abajo y el menú del sitio: stickers ---- */
-  .poste-barra {
-    background:
-      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .9) 0 14px, color-mix(in srgb, var(--amarillo) 75%, var(--acento)) 14px 28px) top / 100% 6px no-repeat,
-      #0c0c0c;
-    padding-top: 10px;
-    border-top: 2px solid #000;
-  }
-  .poste [data-ranura="menu"] .localidades a {
-    border: 2px solid #000;
-    border-radius: 0;
-    background: var(--hoja);
-    color: var(--hoja-tinta);
-    font-family: "BM Maquina", var(--mono);
-    text-shadow: none;
-    box-shadow: 2px 2px 0 #000;
-  }
-  .poste [data-ranura="menu"] .localidades a[aria-current="page"] {
-    background: var(--acento);
-    color: #fff;
-    transform: rotate(-3deg);
-  }
-  .poste [data-ranura="menu"] .localidades a:is(:hover, :focus-visible) { transform: rotate(2deg) scale(1.05); }
 
   /* ================= computador: el programa ocupa la pantalla ================= */
   @media (min-width: 1000px) {
+    /* 18.1: Tocatas cabe entero hasta en laptops bajos (la línea de tiempo siempre a la vista) */
+    html.en-programa:has(main.poste) body { height: max(100dvh, 560px); }
     html.en-programa .poste {
       display: grid;
-      grid-template-columns: clamp(330px, 28vw, 450px) minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) auto;
-      grid-template-areas: "plano muro" "barra barra";
+      grid-template-columns: clamp(286px, 23vw, 380px) minmax(0, 1fr);
+      grid-template-rows: 40px minmax(0, 1fr) auto;
+      grid-template-areas: "mandos cabecera" "plano muro" "plano barra";
     }
+    html.en-programa .poste > .poste-mandos { grid-area: mandos; }
+    html.en-programa .poste > .poste-cabecera { grid-area: cabecera; }
+    html.en-programa .poste > .poste-muro { grid-area: muro; min-height: 0; }
+    html.en-programa .poste > .poste-barra { grid-area: barra; }
     html.en-programa .poste > .poste-plano {
       grid-area: plano;
+      min-height: 0;
       width: auto;
       max-width: none;
-      min-height: 0;
       margin: 0;
-      padding: 14px 14px 18px;
-      overflow: auto;
+      padding: 12px 12px 18px;
+      overflow: hidden auto;
       overscroll-behavior: contain;
       background:
         linear-gradient(90deg, transparent calc(50% - 1px), var(--pliegue) 50%, transparent calc(50% + 1px)),
@@ -484,23 +756,13 @@
         var(--hoja);
       background-blend-mode: normal, normal, multiply, normal;
       box-shadow: 6px 0 0 rgba(0, 0, 0, .35), inset -3px 0 0 rgba(0, 0, 0, .12);
-      scrollbar-color: var(--hoja-tinta) transparent;
+      scrollbar-width: thin;
+      scrollbar-color: var(--plano-barra, var(--acento)) var(--plano-riel, color-mix(in srgb, var(--hoja-tinta) 12%, var(--hoja)));
     }
-    html.en-programa .poste-plano .circuito-cuerpo {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    html.en-programa .poste-plano .mapa-circuito {
-      height: clamp(240px, 38vh, 360px);
-    }
-    html.en-programa .poste-plano .panel-local {
-      position: relative;
-      width: auto;
-      max-width: none;
-      transform: rotate(.6deg);
-    }
-    html.en-programa .poste-plano .panel-local::before {
+    html.en-programa .poste-plano .circuito-cuerpo { display: flex; flex-direction: column; gap: 14px; }
+    html.en-programa .poste-plano .mapa-circuito { height: clamp(190px, 34vh, 360px); }
+    html.en-programa .poste-plano .panel-local:not(.vacio) { transform: rotate(.6deg); }
+    html.en-programa .poste-plano .panel-local:not(.vacio)::before {
       content: "";
       position: absolute;
       top: -10px;
@@ -510,55 +772,48 @@
       background: var(--scotch);
       transform: rotate(-6deg);
     }
-    html.en-programa .poste > .poste-muro {
-      grid-area: muro;
-      min-height: 0;
-      padding: 18px clamp(16px, 2.4vw, 40px) 0;
-      overflow: auto;
+    html.en-programa .poste .muro-vista {
+      height: 100%;
+      overflow: hidden auto;
       overscroll-behavior: contain;
-      scrollbar-color: var(--acento) rgba(0, 0, 0, .5);
+      container-type: size;
+      scrollbar-width: thin;
+      scrollbar-color: var(--muro-barra, var(--rojo)) var(--muro-riel, #050505);
     }
-    html.en-programa .poste .poste-archivo {
-      width: auto;
-      max-width: none;
-      margin: 26px 0 0;
-      padding: 0;
-    }
-    /* el banner: el afiche más grande del poste */
-    html.en-programa .poste .cab-seccion.banner {
-      margin: 6px 4px 0;
-      border: 3px solid #000;
-      box-shadow: 6px 8px 0 rgba(0, 0, 0, .5);
-      transform: rotate(-.4deg);
-    }
-    html.en-programa .poste .cab-seccion.banner::after {
-      content: "";
-      position: absolute;
-      z-index: 5;
-      top: -13px;
-      left: 8%;
-      width: 120px;
-      height: 28px;
-      background: var(--scotch);
-      clip-path: polygon(0 10%, 5% 0, 95% 6%, 100% 0, 100% 90%, 95% 100%, 5% 92%, 0 100%);
-      transform: rotate(-4deg);
-      pointer-events: none;
-    }
-    html.en-programa .poste > .poste-barra { grid-area: barra; }
+    /* el título llena el muro y abajo se asoman los afiches (para que se entienda que sigue) */
+    html.en-programa .poste .muro-cabeza { height: clamp(150px, calc(100cqh - 270px), 560px); }
+    html.en-programa .poste .poste-barra { min-height: 0; }
+    /* el pie, un poco más bajo en Tocatas: así el muro gana aire */
+    html.en-programa:has(main.poste) .pie .botones-88 { padding-block: 8px; }
+  }
+  @media (min-width: 1000px) and (max-width: 1239px) {
+    :root:is(*, [data-paleta]) .poste .muro-afiches { gap: 30px 14px; }
+    .poste-marca b { font-size: 1rem; letter-spacing: 0; }
+    .poste-scan .hud-radar { width: 64px; }
   }
 
-  /* ================= celular: el poste de bolsillo ================= */
+  /* ================= celular: el muro de bolsillo ================= */
   @media (max-width: 999px) {
     .poste {
       display: flex;
       flex-direction: column;
       padding-bottom: 10px;
     }
-    .poste > .poste-muro { display: contents; }
-    .poste .cab-seccion.banner { order: -1; }
+    .poste > .poste-mandos { order: 0; padding: 8px 10px; }
+    .poste > .poste-cabecera { display: none; }
+    .poste > .poste-barra {
+      order: 1;
+      position: sticky;
+      top: 40px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      padding: 9px 8px 7px;
+    }
+    .poste > .poste-muro { order: 2; }
     .poste > .poste-plano {
-      order: 0;
-      margin: 14px 10px 0;
+      order: 3;
+      margin: 18px 10px 0;
       padding: 12px 10px 14px;
       background:
         linear-gradient(90deg, transparent calc(50% - 1px), var(--pliegue) 50%, transparent calc(50% + 1px)),
@@ -568,31 +823,35 @@
       box-shadow: 4px 5px 0 rgba(0, 0, 0, .45);
       transform: rotate(-.4deg);
     }
-    .poste > .poste-barra {
-      order: 1;
-      position: sticky;
-      top: 40px;
-      z-index: 20;
-      margin: 14px 0 0;
-      padding: 10px 8px 8px;
-    }
-    .poste .poste-archivo {
-      order: 2;
-      margin: 18px 0 0;
-      padding: 0 12px;
-    }
-    .poste .poste-regla { height: 44px; }
-    .poste .poste-deslizador { display: none; }
+    .poste .muro-pista { --muro-tamano: 720px auto; }
+    .poste .muro-panel { padding: 0 12px 34px; }
+    .poste .muro-cabeza { height: clamp(130px, 30vh, 240px); }
+    .poste .muro-titulo { flex-direction: column; gap: 4px; padding: 14px 4% 8px; }
+    .poste .muro-marca-caja { width: min(90cqw, 50cqh * 1400 / 454); }
+    .poste .muro-anio { width: min(60cqw, 40cqh * 419 / 243); }
+    .poste .muro-cabeza .anotacion { display: none; }
+    .poste .muro-cabeza .cinta-diagonal { top: 6px; right: -130px; width: 340px; font-size: 9px; padding: 3px 0 2px; }
+    .poste .muro-cabeza .estrella-cromo { display: none; }
+    .poste-scan { display: none; }
+    .poste .poste-regla { height: 50px; }
     .poste-marca b { font-size: 13px; letter-spacing: 0; }
+    .poste-marca small { font-size: 13px; }
     :root:is(*, [data-paleta]) .poste .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .poste .filtros label:first-child { grid-column: 1 / -1; }
-    :root:is(*, [data-paleta]) .poste .muro { gap: 30px 16px; padding-inline: 2px; }
-    /* la barra de años ya hace de atajo: sin la barra de anclas, que se pegaba en el mismo lugar */
+    :root:is(*, [data-paleta]) .poste .muro-afiches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 14px; padding-inline: 2px; }
+    .poste .banner-anio { font-size: 3rem; }
+    .poste-plano > .hud-alerta { display: flex; }
+    .muro-buscador { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cuenta" "ventana"; }
+    .muro-buscador > .hud-seccion { display: none; }
+    .muro-buscador > .cuenta-fila { justify-content: space-between; }
+    /* la línea de tiempo ya hace de atajo: sin la barra de anclas, que se pegaba en el mismo lugar */
     :root:has(main.poste) .barra-anclas { display: none; }
-    .poste .banner-anio { font-size: 3.2rem; }
   }
   @media (min-width: 761px) and (max-width: 999px) {
     .poste > .poste-barra { top: 50px; }  /* debajo del menú, que en tablet va pegado arriba */
+  }
+  @media (max-width: 600px) {
+    :root:is(*, [data-paleta]) .poste .muro-afiches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
   }
   @media (max-width: 520px) {
     .poste .poste-paso { display: none; }

@@ -94,8 +94,15 @@ def buzon():  # tapa metálica del buzón
     metal = (np.sin(2 * np.pi * 523 * x) + .7 * np.sin(2 * np.pi * 1342 * x) + .5 * np.sin(2 * np.pi * 2207 * x) + .3 * np.sin(2 * np.pi * 3518 * x)) * np.exp(-x * 9)
     golpe = filtro_bajo(ruido(.05), 400) * env(int(R * .05), .001, .02) * 2.5
     return mezclar((0, golpe), (0, metal * .55), (.16, golpe * .5), (.16, metal[:int(R * .3)] * .2))
+def hoja():  # 18.1: hoja del cuadernillo que se da vuelta: roce de papel que sube y baja, y el golpecito al caer
+    d = .34; x = t(d)
+    roce = banda(ruido(d), 700, 4200) * np.sin(np.pi * np.minimum(1, x / .26)) ** 2 * (.7 + .3 * np.sin(2 * np.pi * 11 * x))
+    cae = filtro_bajo(ruido(.05), 500) * env(int(R * .05), .001, .02) * 1.6
+    return mezclar((0, roce * .8), (.25, cae))
 
+# Uso: python3 herramientas/sintetizar_sonidos.py assets/sonidos [nombre…] (sin nombres, los hace todos)
 carpeta = sys.argv[1]
-for f in [pegar, rasgar, grapa, rueda, zumbido, conectado, mensaje, tecla, bandeja, casete, pitido, imprimir, estuche, carta, ding, buzon]:
+TODOS = [pegar, rasgar, grapa, rueda, zumbido, conectado, mensaje, tecla, bandeja, casete, pitido, imprimir, estuche, carta, ding, buzon, hoja]
+for f in [f for f in TODOS if not sys.argv[2:] or f.__name__ in sys.argv[2:]]:
     guardar(f.__name__, f(), carpeta)
     print(f.__name__, os.path.getsize(os.path.join(carpeta, f.__name__ + '.mp3')))

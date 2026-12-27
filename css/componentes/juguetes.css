@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Juguetes de la 13.9: la tragamonedas de RANDOM (js/tragamonedas.js) y la sala de chat de las tocatas
-   (js/chat.js). El escritorio secreto se fue en la 14.2 (está en la historia de git, versión 14.1).
+   Juguetes de la 13.9: la tragamonedas de RANDOM (js/tragamonedas.js) y la ventana flotante (la sala de chat de las
+   tocatas, js/chat.js, se fue en la 18.1). El escritorio secreto se fue en la 14.2 (está en la historia de git, versión 14.1).
    ========================================================================== */
 @layer sitio {
 
@@ -139,112 +139,8 @@
 }
 
 @layer sitio {
-  /* ---- Sala de chat del archivo: la tabla «ChatRooms» (clara, Y2K) y la sala de cada tocata (oscura) ---- */
-  .vista-archivo {
-    display: flex;
-    gap: 8px;
-    margin: 0 0 16px;
-  }
-  .vista-archivo {
-    align-items: center;
-  }
-  .vista-archivo-rotulo {
-    font: 13px/1 var(--letra-pixel);
-    letter-spacing: .06em;
-    text-transform: uppercase;
-  }
-  /* 14.1: fila delgada con el año entre las tocatas de cada año */
-  .chatrooms .chatrooms-anio th {
-    padding: 3px 12px 2px;
-    border-bottom: 1px solid #c3cde0;
-    background: #e6ebf3;
-    color: #6885b3;
-    font-size: 11px;
-  }
-  .vista-archivo button[aria-pressed="true"] {
-    background: var(--acido);
-    color: #000;
-  }
-  .sala-chat[hidden],
-  .muro[hidden] {
-    display: none;
-  }
-  .chatrooms {
-    width: 100%;
-    border-collapse: collapse;
-    border: 2px solid #6885b3;
-    background: #f3f4f4;
-    color: #1d2633;
-    font: 15px/1.35 var(--letra-texto);
-    box-shadow: 6px 6px 0 #000;
-  }
-  .chatrooms caption {
-    padding: 10px 14px;
-    background: linear-gradient(180deg, #dbecec, #b9c3cb);
-    color: #4676bf;
-    font: 900 1.6rem/1 var(--display);
-    letter-spacing: -.02em;
-    text-align: left;
-    border: 2px solid #6885b3;
-    border-bottom: 0;
-  }
-  .chatrooms th {
-    padding: 8px 12px;
-    border-bottom: 2px solid #6885b3;
-    color: #4676bf;
-    font: 13px/1 var(--letra-pixel);
-    letter-spacing: .08em;
-    text-align: left;
-    text-transform: uppercase;
-  }
-  .chatrooms td {
-    padding: 8px 12px;
-    border-bottom: 1px solid #b9c3cb;
-    vertical-align: middle;
-  }
-  .chatrooms tbody tr:hover {
-    background: #dbecec;
-  }
-  .chatrooms-nombre {
-    display: block;
-    color: #1e4fa8;
-    font-weight: 700;
-    text-underline-offset: 3px;
-  }
-  .chatrooms td small {
-    color: #5b6675;
-    font-size: 13px;
-  }
-  .chatrooms-ping {
-    font: 15px/1 var(--letra-pixel);
-    white-space: nowrap;
-  }
-  .chatrooms-ping.viene {
-    color: #1e8b2e;
-  }
-  .chatrooms-ping.paso {
-    color: #6d7682;
-  }
-  .chatrooms-aforo {
-    display: inline-flex;
-    gap: 2px;
-    margin-right: 8px;
-    vertical-align: middle;
-  }
-  .chatrooms-aforo i {
-    width: 10px;
-    height: 14px;
-    border: 1px solid #6d7682;
-    background: #fff;
-  }
-  .chatrooms-aforo i.lleno:nth-child(1) { background: #3dbf4f; }
-  .chatrooms-aforo i.lleno:nth-child(2) { background: #a6d02d; }
-  .chatrooms-aforo i.lleno:nth-child(3) { background: #f0b320; }
-  .chatrooms-aforo i.lleno:nth-child(4) { background: #e2402f; }
-  .chatrooms-conectar {
-    white-space: nowrap;
-    color: #1e8b2e;
-  }
+  /* ---- Ventana flotante de solo lectura (js/comun.js ventanaFlotante; 18.1: la vista Lista del archivo, la tabla
+     «ChatRooms», se fue con «Seleccionar vista») ---- */
   /* 15.3: la sala (y la ficha de un colega) usa el marco de las ventanas del sitio, que cambia con el estilo de
      BM//OS, y adentro el gris de los paneles de Windows 98, como propiedades_de_pantalla.exe */
   .ventana.sala {
@@ -430,14 +326,5 @@
   .ficha-colega-red .icono-cromo {
     width: 28px;
     height: 28px;
-  }
-  @media (max-width: 760px) {
-    .chatrooms thead,
-    .chatrooms td:nth-child(2) {
-      display: none;
-    }
-    .chatrooms td {
-      padding: 8px 6px;
-    }
   }
 }

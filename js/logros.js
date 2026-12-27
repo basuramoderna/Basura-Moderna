@@ -1027,7 +1027,8 @@
     if (estado.zapping >= 5) desbloquear("zapping");
   });
   // CUARTA PARED: imprimir la ficha de una tocata.
-  if (pagina === "ficha") addEventListener("beforeprint", () => desbloquear("secreto5"));
+  // 18.1: también imprimiendo Tocatas con una ficha abierta en su ventanita (sale la ficha: js/ventana-ficha.js)
+  addEventListener("beforeprint", () => { if (pagina === "ficha" || document.querySelector(".ventanita-ficha:not([hidden])")) desbloquear("secreto5"); });
   // CÓDIGO RATAMI: con el teclado en la página de inicio, o pegando las flechas en el buscador (celular).
   const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
   let konami = 0;
@@ -1042,17 +1043,21 @@
     if (e.target.value.replace(/\s+/g, "").toLowerCase() === "↑↑↓↓←→←→ba") desbloquear("konami");
   });
 
+  // Una ficha de tocata vista: en su página propia o (18.1) en una ventanita de Tocatas, que avisa con bm:ficha
+  function fichaVista(datos, id) {
+    if (!datos.tocatas.some(t => t.id === id)) return;
+    desbloquear("archivista");
+    agregarA("fichas", id);
+    const vistas = estado.fichas.filter(f => datos.tocatas.some(t => t.id === f)).length;
+    [[10, "coleccionista"], [20, "fichas20"], [30, "fichas30"], [40, "fichas40"], [50, "fichas50"]].forEach(([n, logro]) => { if (vistas >= n) desbloquear(logro); });
+    if (vistas >= datos.tocatas.length) desbloquear("fichastodas");
+    const primera = [...datos.tocatas].sort((x, y) => x.fecha.localeCompare(y.fecha))[0];
+    if (primera?.id === id) desbloquear("primera");
+  }
   window.datosListos?.then(datos => {
     const id = idDeFicha();
-    if (pagina === "ficha" && datos.tocatas.some(t => t.id === id)) {
-      desbloquear("archivista");
-      agregarA("fichas", id);
-      const vistas = estado.fichas.filter(f => datos.tocatas.some(t => t.id === f)).length;
-      [[10, "coleccionista"], [20, "fichas20"], [30, "fichas30"], [40, "fichas40"], [50, "fichas50"]].forEach(([n, logro]) => { if (vistas >= n) desbloquear(logro); });
-      if (vistas >= datos.tocatas.length) desbloquear("fichastodas");
-      const primera = [...datos.tocatas].sort((x, y) => x.fecha.localeCompare(y.fecha))[0];
-      if (primera?.id === id) desbloquear("primera");
-    }
+    if (pagina === "ficha") fichaVista(datos, id);
+    document.addEventListener("bm:ficha", e => fichaVista(datos, e.detail.id));
     if (pagina === "artista" && (datos.artistas || []).some(a => a.id === id)) {
       desbloquear("groupie");
       const porRegion = new Map((datos.artistas || []).map(a => [a.id, a.region]));
@@ -1067,7 +1072,7 @@
 
   // 13.9: lo que hacen las otras partes del sitio, con una sola señal:
   //   document.dispatchEvent(new CustomEvent("bm:hecho", { detail: { que, valor, total } }))
-  // Con «valor» se cuentan valores distintos (estilos probados, salas de chat); sin él, veces (ventanitas
+  // Con «valor» se cuentan valores distintos (estilos probados); sin él, veces (ventanitas
   // cerradas). Cada meta es [cuántos, logro]; «todos» es el «total» que manda quien avisa.
   const METAS = {
     cerradas: [[3, "cerrar3"], [10, "popups10"], [66, "popups50"]],
@@ -1295,13 +1300,14 @@
     "ficha:2026-09-05-festival-basura": [".figura-afiche", "left:-8px;top:10px;--giro:-35deg"]
   };
   const TOTAL_HUEVOS = Object.keys(NIDOS).length;
-  function esconderHuevo(intento = 0) {
-    const clave = pagina === "ficha" || pagina === "artista" ? pagina + ":" + idDeFicha()
-      : pagina === "otra" ? "otra:" + (document.body.className.match(/pagina-[\w-]+/)?.[0] || "") : pagina;
+  // 18.1: «raiz» es dónde buscar el nido: la página, o la ventanita de una ficha abierta en Tocatas (bm:ficha)
+  function esconderHuevo(intento = 0, clave = pagina === "ficha" || pagina === "artista" ? pagina + ":" + idDeFicha()
+    : pagina === "otra" ? "otra:" + (document.body.className.match(/pagina-[\w-]+/)?.[0] || "") : pagina, raiz = document) {
     if (!NIDOS[clave] || (estado.huevos || []).includes(clave)) return;
     const [selector, lugarHuevo] = NIDOS[clave];
-    const nido = document.querySelector(selector);
-    if (!nido) { if (intento < 6) setTimeout(() => esconderHuevo(intento + 1), 800); return; }  // lo que arma el JS puede tardar
+    const nido = raiz.querySelector(selector);
+    if (!nido) { if (intento < 6) setTimeout(() => esconderHuevo(intento + 1, clave, raiz), 800); return; }  // lo que arma el JS puede tardar
+    if (nido.querySelector(".huevo-cromo")) return;
     if (getComputedStyle(nido).position === "static") nido.style.position = "relative";
     const huevo = nodo("button", "huevo-cromo");
     huevo.type = "button";
@@ -1376,6 +1382,7 @@
   }
   // Los huevos de las fichas esperan a que la ficha exista.
   (window.datosListos || Promise.resolve()).finally(() => setTimeout(() => { esconderHuevo(); soltarRatita(); }, 600));
+  document.addEventListener("bm:ficha", e => setTimeout(() => esconderHuevo(0, "ficha:" + e.detail.id, e.detail.raiz), 600));
 
   // ------------------------------------------------------------------
   // 7. Galletas de verdad: un aviso de cookies que no pide nada, una sola vez por navegador.

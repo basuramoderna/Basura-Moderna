@@ -159,7 +159,7 @@
     pintar(.35);
     // En reposo respira a 4 cuadros por segundo (se revuelve cada ~3 s); al pasar se derrite entero a 8
     let objetivo = .35, fuerza = .35, cuadro = 0;
-    setInterval(() => {
+    const reloj = setInterval(() => {
       if (!anda(lienzo)) return;
       if (++cuadro % 24 === 0) revolver();
       if (objetivo < .5 && Math.abs(fuerza - .35) < .2 && cuadro % 2) return;
@@ -168,13 +168,18 @@
       pintar(fuerza);
     }, 125);
     mirar(lienzo);
-    return { lienzo, derretir: si => { objetivo = si ? 1 : .35; } };
+    return { lienzo, derretir: si => { objetivo = si ? 1 : .35; }, parar: () => { clearInterval(reloj); vista?.unobserve(lienzo); aLaVista.delete(lienzo); } };
   }
 
   // Logos de los banners y de la portada: el lienzo derretido calza encima y el logo queda invisible
   // debajo (sigue siendo el que leen los lectores de pantalla, con su texto alternativo).
+  // 18.1: deja en el logo «quitarChorreo», que lo devuelve a como estaba (el muro de Tocatas lo pone y lo saca al
+  // cambiar de año: así no se juntan lienzos de todos los años en la memoria).
   function chorrearLogo(img) {
+    let quitado = false;
+    img.quitarChorreo = () => { quitado = true; delete img.quitarChorreo; };
     const armar = () => {
+      if (quitado) return;
       // a la resolución con que se ve (no más): menos píxeles que mover en cada cuadro
       const hecho = derretible(img, Math.ceil((img.offsetWidth || 720) * Math.min(devicePixelRatio || 1, 2)));
       if (!hecho) return;
@@ -187,15 +192,25 @@
       const calzar = () => Object.assign(hecho.lienzo.style, { width: img.offsetWidth + "px", height: img.offsetHeight * sobra + "px", left: img.offsetLeft + "px", top: img.offsetTop + "px" });
       calzar();
       // se recalza si cambia el logo o lo que lo rodea (en la portada, la cinta de arriba carga después)
-      if ("ResizeObserver" in window) { const ro = new ResizeObserver(calzar); ro.observe(img); ro.observe(marco); }
+      const ro = "ResizeObserver" in window ? new ResizeObserver(calzar) : null;
+      ro?.observe(img); ro?.observe(marco);
       addEventListener("load", calzar, { once: true });
-      const zona = marco.closest(".cab-seccion, .portada") || marco;
-      zona.addEventListener("pointerenter", () => hecho.derretir(true));
-      zona.addEventListener("pointerleave", () => hecho.derretir(false));
+      const zona = marco.closest(".cab-seccion, .portada, .muro-cabeza") || marco;
+      const entra = () => hecho.derretir(true), sale = () => hecho.derretir(false);
+      zona.addEventListener("pointerenter", entra);
+      zona.addEventListener("pointerleave", sale);
+      img.quitarChorreo = () => {
+        hecho.parar(); ro?.disconnect();
+        zona.removeEventListener("pointerenter", entra); zona.removeEventListener("pointerleave", sale);
+        hecho.lienzo.remove(); img.classList.remove("derretida");
+        if (!marco.querySelector(".chorreo")) marco.classList.remove("con-chorreo");
+        delete img.quitarChorreo;
+      };
     };
     if (img.complete && img.naturalWidth) armar(); else img.addEventListener("load", armar, { once: true });
   }
   document.querySelectorAll(".cab-seccion .titulo-marca img, .logo-portada img").forEach(chorrearLogo);
+  window.bmChorrear = chorrearLogo;
   // Los logos ya tiemblan dentro del chorreo; el filtro SVG queda para cosas chicas, como el afiche roto
   // del 404 (no para el dibujo de la rata de la portada: lleva adentro una anotación que se tiene que leer)
   document.querySelectorAll(".tarjeta-rota").forEach(temblar);
