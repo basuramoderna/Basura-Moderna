@@ -1,0 +1,37 @@
+"""python3 herramientas/test_importar_radio.py — la pestaña «Radio» de la planilla a 66.6 EN VIVO."""
+import unittest
+
+from importar_radio import segundos, temas, video
+
+T, L, D = "Título (como sale en la radio)", "Link de YouTube", "Duración (m:ss)"
+
+
+class Radio(unittest.TestCase):
+    def test_links(self):
+        for url in ["https://www.youtube.com/watch?v=LD2cY-UMZ4Q", "https://youtu.be/LD2cY-UMZ4Q?si=x", "https://m.youtube.com/watch?feature=x&v=LD2cY-UMZ4Q&list=PL1",
+                    "https://www.youtube.com/shorts/LD2cY-UMZ4Q", "https://www.youtube.com/embed/LD2cY-UMZ4Q"]:
+            self.assertEqual(video(url), "LD2cY-UMZ4Q", url)
+        self.assertIsNone(video("https://www.youtube.com/playlist?list=PLQeGxsTShDws"))
+
+    def test_duracion(self):
+        self.assertEqual(segundos("4:53"), 293)
+        self.assertEqual(segundos(" 1:02:03 "), 3723)
+        self.assertEqual(segundos("10:05"), 605)
+        for malo in ["", "4.53", "4:5", "0:00", "cuatro"]:
+            self.assertIsNone(segundos(malo), malo)
+
+    def test_filas(self):
+        conocidos = {"AAAAAAAAAAA": {"id": "AAAAAAAAAAA", "titulo": "Viejo", "segundos": 60}, "CCCCCCCCCCC": {"id": "CCCCCCCCCCC", "titulo": "Bloqueada", "segundos": 90, "bloqueado": True}}
+        filas = [{"Vista": "", T: "Nuevo título", L: "https://youtu.be/AAAAAAAAAAA", D: "1:05"},
+                 {T: "Otra", L: "https://www.youtube.com/watch?v=BBBBBBBBBBB", D: ""},
+                 {T: "Repetida", L: "https://youtu.be/AAAAAAAAAAA", D: "2:00"},
+                 {T: "Sin link", L: "", D: "3:00"},
+                 {T: "Mal", L: "https://vimeo.com/123", D: "3:00"},
+                 {T: "", L: "https://youtu.be/CCCCCCCCCCC", D: "1:30"}]
+        self.assertEqual(temas(filas, conocidos), [
+            {"id": "AAAAAAAAAAA", "titulo": "Nuevo título", "segundos": 65},     # la planilla manda, también en la duración
+            {"id": "BBBBBBBBBBB", "titulo": "Otra"},                              # sin duración: el sitio no la pone
+            {"id": "CCCCCCCCCCC", "titulo": "Bloqueada", "segundos": 90, "bloqueado": True}])  # sin título usa el que tenía
+
+if __name__ == "__main__":
+    unittest.main()

@@ -2,6 +2,14 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.6
+
+- **66.6 EN VIVO tenía solo 100 de las 160 canciones:** se leían de la página de la lista de YouTube, que entrega solo los primeros 100 videos. Ahora suenan las 159 que se pueden poner. La número 160 es un video que YouTube ya no muestra (borrado o privado) y esconde de la lista. Son 614 minutos de radio.
+- **La radio ahora vive en la planilla:** pestaña nueva «Radio». Una fila por canción: miniatura (sale sola), título (como sale en la radio; con «Artista - Tema» evita el mismo artista seguido), link de YouTube y duración (m:ss, como sale en YouTube). La planilla manda: la lista de YouTube ya no se lee.
+  - Se pasa al sitio con `herramientas/importar_radio.py`. Una canción sin duración no suena hasta que se le ponga.
+  - La construcción diaria pregunta a YouTube, por su vía oficial (oEmbed), qué videos no dejan verse fuera de su página. El sitio se los salta.
+  - Pruebas: `herramientas/test_importar_radio.py` y `test_en_vivo.py`.
+
 ### Versión 18.5
 
 Correcciones después de la 18.3 y la 18.4.

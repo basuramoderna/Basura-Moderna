@@ -843,7 +843,7 @@ function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
 function iniciarEnVivo(vivo = {}) {
   const caja = document.getElementById("en-vivo-radio");
   if (!caja) return;
-  const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0);
+  const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0 && !t.bloqueado);  // 18.6: sin duración o bloqueadas fuera de YouTube, no suenan
   const letrero = nodo("div", "en-vivo-letrero");
   letrero.setAttribute("aria-hidden", "true");
   letrero.append(nodo("span", "en-vivo-aire", "AL AIRE"), nodo("span", "en-vivo-dial", "66.6"));

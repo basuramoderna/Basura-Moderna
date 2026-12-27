@@ -1,41 +1,19 @@
-"""66.6 EN VIVO (13.2): lee la lista de YouTube de data/radio.json («enVivo.lista») y anota cada tema
-con su duración en «enVivo.temas» (salta los que YouTube no deja reproducir fuera de su página). El sitio calcula con eso qué suena ahora y en qué segundo, igual
-para todos, sin servidor. Si YouTube no responde, se queda la lista que ya estaba.
+"""66.6 EN VIVO (13.2): las canciones están en data/radio.json («enVivo.temas»). El sitio calcula con su duración qué
+suena ahora y en qué segundo, igual para todos, sin servidor.
+
+18.6: la lista (con la duración de cada canción) sale de la pestaña «Radio» de la planilla
+(herramientas/importar_radio.py); la lista de YouTube ya no se lee. Este paso, con red (en la construcción diaria),
+pregunta a YouTube por su vía oficial (oEmbed) qué videos no dejan verse fuera de su página y los marca con
+«bloqueado»: el sitio se los salta. Si YouTube no responde, no se marca nada.
 
     python3 herramientas/en_vivo.py
 """
-import json
-import re
 import urllib.error
 import urllib.request
 
 from comun import escribir_json, leer_json
 
 RUTA = "data/radio.json"
-
-
-def temas_de(html):
-    """Los videos de la página de una lista: [{"id", "titulo", "segundos"}]."""
-    m = re.search(r"var ytInitialData = (\{.*?\});</script>", html, re.S)
-    if not m:
-        return []
-
-    def buscar(o):
-        if isinstance(o, dict):
-            if "playlistVideoRenderer" in o:
-                yield o["playlistVideoRenderer"]
-            for v in o.values():
-                yield from buscar(v)
-        elif isinstance(o, list):
-            for v in o:
-                yield from buscar(v)
-
-    temas = []
-    for v in buscar(json.loads(m.group(1))):
-        segundos = int(v.get("lengthSeconds") or 0)
-        if v.get("videoId") and segundos > 0:  # los privados o borrados vienen sin duración
-            temas.append({"id": v["videoId"], "titulo": "".join(r["text"] for r in v["title"]["runs"]), "segundos": segundos})
-    return temas
 
 
 def se_puede_insertar(video):
@@ -52,24 +30,21 @@ def se_puede_insertar(video):
 
 def generar(con_red=True):
     datos = leer_json(RUTA)
-    vivo = datos.get("enVivo") or {}
-    lista = (vivo.get("lista") or "").strip()
-    if not con_red or not lista:
+    temas = (datos.get("enVivo") or {}).get("temas", [])
+    if not con_red or not temas:
         return
-    # shortcut: la página trae los primeros 100 videos; con listas más largas, sumar la continuación.
-    pedido = urllib.request.Request("https://www.youtube.com/playlist?list=" + lista,
-                                    headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "es-CL"})
-    try:
-        with urllib.request.urlopen(pedido, timeout=20) as r:
-            temas = [t for t in temas_de(r.read().decode("utf-8")) if se_puede_insertar(t["id"])]
-    except Exception as e:
-        print("en_vivo: no se pudo leer la lista:", e)
-        return
-    if temas and temas != vivo.get("temas"):
-        vivo["temas"] = temas
-        datos["enVivo"] = vivo
+    cambio = False
+    for t in temas:
+        bloqueado = not se_puede_insertar(t["id"])
+        if bloqueado != bool(t.get("bloqueado")):
+            cambio = True
+            if bloqueado:
+                t["bloqueado"] = True
+            else:
+                t.pop("bloqueado", None)
+    if cambio:
         escribir_json(RUTA, datos)
-        print(f"en_vivo: {len(temas)} temas, {sum(t['segundos'] for t in temas) // 60} min")
+    print(f"en_vivo: {len(temas)} canciones, {sum(bool(t.get('bloqueado')) for t in temas)} bloqueadas fuera de YouTube")
 
 
 if __name__ == "__main__":

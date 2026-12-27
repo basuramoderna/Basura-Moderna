@@ -13,7 +13,7 @@ function externo(texto, destino, clase) {
 
 addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.json()).then(({ enVivo: vivo = {} }) => {
   const cuerpo = document.querySelector(".senal-flotante-cuerpo");
-  const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0);
+  const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0 && !t.bloqueado);
   if (!temas.length || !Date.parse(vivo.inicio)) { cuerpo.append(nodo("p", "senal-tema", "Sin señal por ahora.")); return; }
   const reproductor = reproductorEnVivo(temas, vivo.inicio);
   const tema = nodo("p", "senal-tema");
