@@ -2,6 +2,16 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.2
+
+- **Cartelera para el celular** (`basuramoderna.cl/cartelera/`), pensada para el enlace de la bio de Instagram y para vender entradas:
+  - Arriba, el logo de Basura Moderna, quieto. Después, la próxima tocata: cuántos días faltan, «Toca el afiche para ir a su ticketera», el afiche (lleva a su página de entradas, o a la venta de afuera) y su boleto con número, descripción, cartel, fecha, hora, lugar con «Cómo llegar», precios (las agotadas, tachadas), el botón «Comprar entradas» y «Compartir esta tocata» (en los teléfonos que saben compartir).
+  - Si hay más fechas, «También se viene». Si no hay ninguna, un aviso para seguirnos en Instagram.
+  - Un carrusel con las últimas 10 tocatas pasadas (llevan a su ficha) y el archivo completo.
+  - Quiénes somos (sale del manifiesto del inicio) y «Ver la página oficial».
+  - Solo estilo Noctan, sin animaciones, sin logros ni perfil, sin JavaScript del sitio y sin guardar nada en el teléfono. Pesa ~390 KB en total contra ~1,9 MB del inicio, y en reposo no gasta CPU.
+  - Se arma sola en cada construcción, también en la diaria, así que la próxima tocata y la cuenta de días se mantienen al día. La arma `herramientas/cartelera_celu.py` con su plantilla `herramientas/cartelera_celu.html`. Los afiches chicos quedan en `assets/afiches/celu/` (se borran solos cuando una tocata sale de la página). Prueba: `herramientas/test_cartelera_celu.py`.
+
 ### Versión 18.1
 
 Correcciones de Tocatas y de sus fichas, pedidas después de la 18.0. Las otras páginas no cambian (salvo el zoom del mapa de la Ticketera, ver abajo).
