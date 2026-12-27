@@ -91,6 +91,23 @@
   :root[data-paleta="aero"] .fondo-capa {
     display: block;
   }
+  /* 17.3: en celular solo se ve el centro de cada capa (van a 1440 px de alto, centradas, sin achicarse): se usa
+     un recorte de 800 px del centro, sin pérdida, que dibuja exactamente los mismos píxeles. Cada capa entera
+     ocupaba ~15 MB de memoria descomprimida; las capas 2 y 3 de Noctan no tienen nada en el centro y no se bajan. */
+  @media (max-width: 760px) {
+    :root:is(:not([data-paleta]), [data-paleta="noctan"]) {
+      --fondo-paleta: url("../../assets/decoracion/fondos/noctan-capa0-centro.webp") center bottom / auto max(1440px, 100vh) no-repeat;
+      --fondo-capa1: url("../../assets/decoracion/fondos/noctan-capa1-centro.webp");
+      --fondo-capa2: none;
+      --fondo-capa3: none;
+    }
+    :root[data-paleta="aero"] {
+      --fondo-paleta: url("../../assets/decoracion/fondos/aero-capa0-centro.webp") center bottom / auto max(1440px, 100vh) no-repeat;
+      --fondo-capa1: url("../../assets/decoracion/fondos/aero-capa1-centro.webp");
+      --fondo-capa2: url("../../assets/decoracion/fondos/aero-capa2-centro.webp");
+      --fondo-capa3: url("../../assets/decoracion/fondos/aero-capa3-centro.webp");
+    }
+  }
   .fondo-webcore[data-paleta="aero"] {
     display: none;
   }

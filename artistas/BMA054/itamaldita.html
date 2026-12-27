@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-ficha="itamaldita" data-codigo="BMA054" data-version="17.2">
+<html lang="es-CL" data-ficha="itamaldita" data-codigo="BMA054" data-version="17.3">
   <head>
     <meta charset="utf-8">
     <base href="../../">
@@ -53,22 +53,29 @@
             raiz.classList.add("cortando");
           }
         } catch (e) {}
+        // 17.3: los datos del sitio se piden ya, mientras se baja lo demás (js/datos.js los recoge; si falla, los pide él)
+        if (window.fetch) {
+          window.bmDatos = {};
+          ["tocatas", "artistas", "radio", "editorial", "sitio", "espejo", "codigos"].forEach(function (n) {
+            window.bmDatos[n] = fetch("data/" + n + ".json").catch(function () { return null; });
+          });
+        }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=17.2">
+    <link rel="stylesheet" href="css/todo.css?v=e128bba189">
     <!-- /comun -->
     <!-- comun:scripts artistas -->
-    <script src="js/textos.js?v=17.2" defer></script>
-    <script src="js/datos.js?v=17.2" defer></script>
-    <script src="js/comun.js?v=17.2" defer></script>
-    <script src="js/artistas.js?v=17.2" defer></script>
-    <script src="js/y2k.js?v=17.2" defer></script>
-    <script src="js/ps2.js?v=17.2" defer></script>
-    <script src="js/webcore.js?v=17.2" defer></script>
-    <script src="js/ventanitas.js?v=17.2" defer></script>
-    <script src="js/poligonos.js?v=17.2" defer></script>
-    <script src="js/logros.js?v=17.2" defer></script>
-    <script src="js/juegos.js?v=17.2" defer></script>
+    <script src="js/textos.js?v=f51c34d5af" defer></script>
+    <script src="js/datos.js?v=22da855a66" defer></script>
+    <script src="js/comun.js?v=c522fbee29" defer></script>
+    <script src="js/artistas.js?v=9e11521b88" defer></script>
+    <script src="js/y2k.js?v=826eda8a30" defer></script>
+    <script src="js/ps2.js?v=d493abec41" defer></script>
+    <script src="js/webcore.js?v=e828185c40" defer></script>
+    <script src="js/ventanitas.js?v=14b85df879" defer></script>
+    <script src="js/poligonos.js?v=1366aa891b" defer></script>
+    <script src="js/logros.js?v=da4c14d3d2" defer></script>
+    <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-artistas pagina-ficha-artista">

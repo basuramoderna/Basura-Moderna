@@ -17,8 +17,8 @@
   // Lo que se anima solo corre mientras se ve, con la pestaña al frente y con movimiento
   const aLaVista = new Set();
   const vista = "IntersectionObserver" in window ? new IntersectionObserver(entradas => entradas.forEach(e => {
-    if (e.isIntersecting) aLaVista.add(e.target); else aLaVista.delete(e.target);
-  })) : null;
+    if (seVe(e)) aLaVista.add(e.target); else aLaVista.delete(e.target);  // 17.3: tocar el borde no cuenta (js/comun.js)
+  }), SE_VE) : null;
   const mirar = e => { if (vista) vista.observe(e); else aLaVista.add(e); };
   const anda = e => aLaVista.has(e) && !quieto() && !document.hidden;
 

@@ -152,3 +152,37 @@ test("el correo trae fecha legible, lugar, tipo y números", () => {
   assert.match(c.html, /Tocata &lt;x&gt;/);
   assert.deepEqual(c.to, ["a@b.cl"]);
 });
+
+// ---- Avisos de Flow (17.3): un pago que Flow no pudo confirmar se reintenta; nunca salen dos correos ----
+import W from "./worker.js";
+
+test("aviso de Flow: reintenta si Flow no contesta y manda un solo correo aunque lleguen dos avisos juntos", async () => {
+  const db = d1();
+  await ESQUEMA_TEST(db);
+  await apartar(db, pedir({ cantidad: 1 }).pedido, "BMX", "acc", Date.now());
+  await db.prepare("UPDATE pedidos SET token = 'tok' WHERE orden = 'BMX'").run();
+  let flowCaido = true, correos = 0;
+  const original = globalThis.fetch;
+  globalThis.fetch = async url => {
+    url = String(url);
+    if (url.includes("payment/getStatus")) return flowCaido ? new Response("{}", { status: 503 }) : Response.json({ commerceOrder: "BMX", status: 2, amount: 4000 });
+    if (url.includes("/data/tocatas.json")) return Response.json({ tocatas: TOCATAS });
+    if (url.includes("api.resend.com")) { correos++; await new Promise(r => setTimeout(r, 20)); return new Response("{}"); }
+    throw new Error("fetch inesperado " + url);
+  };
+  const env = { VENTAS: db, FLOW_API_KEY: "k", FLOW_SECRET_KEY: "s", RESEND_API_KEY: "r" };
+  const aviso = ruta => { const f = new FormData(); f.append("token", "tok"); return W.fetch(new Request("https://w.dev" + ruta, { method: "POST", body: f }), env); };
+  try {
+    assert.equal((await aviso("/flow/confirmacion")).status, 500);           // Flow caído: que reintente
+    assert.equal((await db.prepare("SELECT estado FROM pedidos WHERE orden = 'BMX'").first()).estado, "pendiente");
+    flowCaido = false;
+    const [a, b] = await Promise.all([aviso("/flow/confirmacion"), aviso("/flow/retorno")]);
+    assert.equal(a.status, 200);
+    assert.equal(b.status, 303);
+    assert.equal(correos, 1);                                                // dos avisos, un correo
+    const fila = await db.prepare("SELECT estado, enviado FROM pedidos WHERE orden = 'BMX'").first();
+    assert.deepEqual([fila.estado, fila.enviado], ["pagado", 1]);
+    await aviso("/flow/confirmacion");                                       // un reintento tardío no reenvía
+    assert.equal(correos, 1);
+  } finally { globalThis.fetch = original; }
+});

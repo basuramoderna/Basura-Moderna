@@ -12,6 +12,10 @@ botonBorrar?.addEventListener("click", () => {
   for (const almacen of [localStorage, sessionStorage]) {
     try { Object.keys(almacen).filter(k => k.startsWith("bm-")).forEach(k => almacen.removeItem(k)); } catch {}
   }
+  // 17.3: también las copias de archivos del guardián de caché (sw.js), y el guardián mismo
+  navigator.serviceWorker?.controller?.postMessage("borrar");
+  navigator.serviceWorker?.getRegistrations().then(lista => lista.forEach(r => r.unregister())).catch(() => {});
+  try { caches.keys().then(nombres => nombres.filter(n => n.startsWith("bm-")).forEach(n => caches.delete(n))); } catch {}
   botonBorrar.disabled = true;
   botonBorrar.textContent = "Listo: no queda nada guardado";
   estadoBorrar.textContent = "Se borró todo. Al recargar, el sitio parte de cero.";

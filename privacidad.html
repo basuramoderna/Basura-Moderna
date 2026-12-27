@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="17.2">
+<html lang="es-CL" data-version="17.3">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -41,22 +41,29 @@
             raiz.classList.add("cortando");
           }
         } catch (e) {}
+        // 17.3: los datos del sitio se piden ya, mientras se baja lo demás (js/datos.js los recoge; si falla, los pide él)
+        if (window.fetch) {
+          window.bmDatos = {};
+          ["tocatas", "artistas", "radio", "editorial", "sitio", "espejo", "codigos"].forEach(function (n) {
+            window.bmDatos[n] = fetch("data/" + n + ".json").catch(function () { return null; });
+          });
+        }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=17.2">
+    <link rel="stylesheet" href="css/todo.css?v=e128bba189">
     <!-- /comun -->
     <!-- comun:scripts privacidad -->
-    <script src="js/textos.js?v=17.2" defer></script>
-    <script src="js/datos.js?v=17.2" defer></script>
-    <script src="js/comun.js?v=17.2" defer></script>
-    <script src="js/privacidad.js?v=17.2" defer></script>
-    <script src="js/y2k.js?v=17.2" defer></script>
-    <script src="js/ps2.js?v=17.2" defer></script>
-    <script src="js/webcore.js?v=17.2" defer></script>
-    <script src="js/ventanitas.js?v=17.2" defer></script>
-    <script src="js/poligonos.js?v=17.2" defer></script>
-    <script src="js/logros.js?v=17.2" defer></script>
-    <script src="js/juegos.js?v=17.2" defer></script>
+    <script src="js/textos.js?v=f51c34d5af" defer></script>
+    <script src="js/datos.js?v=22da855a66" defer></script>
+    <script src="js/comun.js?v=c522fbee29" defer></script>
+    <script src="js/privacidad.js?v=5ce3f62269" defer></script>
+    <script src="js/y2k.js?v=826eda8a30" defer></script>
+    <script src="js/ps2.js?v=d493abec41" defer></script>
+    <script src="js/webcore.js?v=e828185c40" defer></script>
+    <script src="js/ventanitas.js?v=14b85df879" defer></script>
+    <script src="js/poligonos.js?v=1366aa891b" defer></script>
+    <script src="js/logros.js?v=da4c14d3d2" defer></script>
+    <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
   <body class="pagina-privacidad">
@@ -107,6 +114,7 @@
                   <tr><th scope="row">El avance de algunos secretos del sitio</th><td data-etiqueta="Para qué">Que un secreto que ya descubriste siga descubierto.</td><td data-etiqueta="Cuándo se usa">Cuando visitas esos rincones.</td><td data-etiqueta="Cuándo se borra">Cuando borras los datos del sitio o usas el botón de abajo.</td></tr>
                   <tr><th scope="row">Solo en los celulares del equipo en la puerta de una tocata: qué entradas ya se escanearon (código de la tocata, número de entrada y hora, sin nombres ni correos)</th><td data-etiqueta="Para qué">Que una misma entrada no entre dos veces, y seguir funcionando si se corta internet.</td><td data-etiqueta="Cuándo se usa">Cuando se escanea una entrada en la puerta.</td><td data-etiqueta="Cuándo se borra">Con el botón «Borrar la memoria de este celular», o borrando los datos del sitio en ese celular. El mismo registro (sin nombres ni correos) se guarda en Cloudflare (D1) para que todos los celulares de la puerta lo compartan, y se borra 30 días después.</td></tr>
                   <tr><th scope="row">Solo si mueves la perilla «Visual reactivo» de la radio a «Real»: el sonido de esta pestaña, mientras la compartes</th><td data-etiqueta="Para qué">Que el visualizador reaccione a lo que suena de verdad. Tu navegador te pide permiso cada vez y te muestra que la pestaña se está compartiendo.</td><td data-etiqueta="Cuándo se usa">Solo mientras la perilla está en «Real». El sonido se analiza en tu computador, en el momento: no se graba, no se guarda y no se manda a ningún lado (ni a nosotrxs).</td><td data-etiqueta="Cuándo se borra">No queda nada que borrar. Se corta al volver la perilla a «Simulado», con «Dejar de compartir» o al cerrar la página.</td></tr>
+                  <tr><th scope="row">Copias de los archivos públicos del sitio (páginas, estilos, programas, imágenes, sonidos y los datos de la cartelera y el archivo). Nunca nada tuyo</th><td data-etiqueta="Para qué">Que las páginas abran más rápido cuando vuelves y que se puedan ver aunque se corte internet.</td><td data-etiqueta="Cuándo se usa">Cada vez que abres una página del sitio.</td><td data-etiqueta="Cuándo se borra">Se renuevan solas: hay un tope de archivos y los más antiguos se van cuando llegan otros. También cuando borras los datos del sitio en tu navegador o con el botón de abajo.</td></tr>
                   <tr><th scope="row">Notas de la visita actual (si ya viste la pantalla de inicio, contadores de algunos logros, la transmisión abierta en la cabina, y los bloques de colores del cambio de página, que se borran apenas carga la siguiente)</th><td data-etiqueta="Para qué">Que el sitio no se repita mientras navegas.</td><td data-etiqueta="Cuándo se usa">Solo durante esta visita.</td><td data-etiqueta="Cuándo se borra">Solas, al cerrar la pestaña.</td></tr>
                 </tbody>
               </table>

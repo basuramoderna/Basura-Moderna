@@ -212,11 +212,13 @@ function aBinario(raiz) {
 }
 
 // ---- 2. Fechas en hora de Chile ----
+// 17.3: los formateadores se arman una vez (armarlos es lo caro; usarlos, no)
+const FORMATO_CHILE = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+});
 function partesChile() {
-  const partes = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
-  }).formatToParts(new Date());
+  const partes = FORMATO_CHILE.formatToParts(new Date());
   const valor = tipo => partes.find(p => p.type === tipo).value;
   return { fecha: [valor("year"), valor("month"), valor("day")].join("-"), segundos: (+valor("hour")) * 3600 + (+valor("minute")) * 60 + (+valor("second")) };
 }
@@ -283,8 +285,11 @@ function visorDeImagen(origen, alt, rotulo, pie = "", miniatura = "") {
   return boton;
 }
 
+const formatosFecha = new Map();
 function fechaCL(fecha, opciones = { day: "numeric", month: "long", year: "numeric" }) {
-  return new Intl.DateTimeFormat("es-CL", { ...opciones, timeZone: "UTC" }).format(new Date(fecha + "T12:00:00Z"));
+  const clave = JSON.stringify(opciones);
+  if (!formatosFecha.has(clave)) formatosFecha.set(clave, new Intl.DateTimeFormat("es-CL", { ...opciones, timeZone: "UTC" }));
+  return formatosFecha.get(clave).format(new Date(fecha + "T12:00:00Z"));
 }
 
 // Direcciones de las fichas (10.3): basuramoderna.cl/tocatas/BMT001/titulo y basuramoderna.cl/BMA001/nombre,
@@ -400,7 +405,9 @@ const escena = (() => {
   }
   let espera = 0;
   const pedirRevision = () => { clearTimeout(espera); espera = setTimeout(revisar, 400); };
-  new MutationObserver(pedirRevision).observe(document.body, { childList: true, subtree: true });
+  // 17.3: solo cuando entra un elemento nuevo (un reloj o un contador que cambia su texto no trae animaciones)
+  new MutationObserver(cambios => { if (cambios.some(c => [...c.addedNodes].some(n => n.nodeType === 1))) pedirRevision(); })
+    .observe(document.body, { childList: true, subtree: true });
   addEventListener("load", pedirRevision);
   pedirRevision();
   return {
@@ -414,6 +421,12 @@ const escena = (() => {
     olvidar(f) { oyentes.delete(f); }
   };
 })();
+
+// 17.3: «se ve» = al menos un poco de su área en pantalla. El navegador también cuenta como «intersectando»
+// lo que solo toca el borde (el banner del inicio queda justo bajo la pantalla y la tele corría sin verse).
+// El umbral chico hace que avise apenas asoma el primer píxel.
+const SE_VE = { threshold: [0, .001] };
+const seVe = e => e.isIntersecting && e.intersectionRatio > 0;
 
 // Bucle para lienzos decorativos: dibuja unos N cuadros por segundo y solo pide cuadros cuando va a
 // dibujar (antes se pedían 60 por segundo y se descartaban casi todos). Se detiene con el lienzo fuera
@@ -435,7 +448,7 @@ function bucleVisible(elemento, cuadrosPorSegundo, dibujar) {
     clearTimeout(reloj); cancelAnimationFrame(pedido); reloj = pedido = 0;
     if (debe) pedir();
   }
-  const mirador = new IntersectionObserver(([e]) => { visible = e.isIntersecting; encender(); });
+  const mirador = new IntersectionObserver(([e]) => { visible = seVe(e); encender(); }, SE_VE);
   mirador.observe(elemento);
   document.addEventListener("visibilitychange", encender);
   movimientoReducido.addEventListener("change", encender);
@@ -574,8 +587,7 @@ const scriptsCargados = {};
 function cargarScript(ruta) {
   return scriptsCargados[ruta] ||= new Promise((ok, mal) => {
     const s = document.createElement("script");
-    const version = new URL(document.querySelector('script[src*="comun.js"]')?.src || location.href).searchParams.get("v") || "";
-    s.src = new URL(ruta + "?v=" + version, document.baseURI);
+    s.src = new URL(ruta + "?v=" + (document.documentElement.dataset.version || ""), document.baseURI);  // la versión del sitio: cambia en cada entrega
     s.onload = ok; s.onerror = mal;
     document.head.append(s);
   });
@@ -788,18 +800,28 @@ const sonido = (() => {
 // cada video se ve completo, en orden, y entre uno y otro hay nieve de duración al azar, como haciendo zapping.
 const ZAPPING = { nieveMinima: 1600, nieveMaxima: 2500 };
 
+// 17.3: cada pixel se escribe de una vez (gris opaco como un solo número de 32 bits) en vez de cuatro
+// escrituras con recorte: el mismo ruido, varias veces más rápido. En la rara máquina «big-endian», el camino de antes.
+const PIXEL_ABGR = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 function texturasDeRuido(cantidad, media, desvio, lado = 256) {
   return Array.from({ length: cantidad }, () => {
     const lienzo = document.createElement("canvas");
     lienzo.width = lienzo.height = lado;
     const contexto = lienzo.getContext("2d");
     const imagenRuido = contexto.createImageData(lado, lado);
-    const p = imagenRuido.data;
-    for (let i = 0; i < p.length; i += 4) {
-      // Dos valores al azar sumados dan un grano parejo, como la señal perdida de una tele.
-      const valor = media + (Math.random() + Math.random() - 1) * desvio * 2.45;
-      p[i] = p[i + 1] = p[i + 2] = valor;
-      p[i + 3] = 255;
+    const escala = desvio * 2.45;  // dos valores al azar sumados dan un grano parejo, como la señal perdida de una tele
+    if (PIXEL_ABGR) {
+      const p = new Uint32Array(imagenRuido.data.buffer);
+      for (let i = 0; i < p.length; i++) {
+        const v = Math.min(255, Math.max(0, Math.round(media + (Math.random() + Math.random() - 1) * escala)));
+        p[i] = 0xFF000000 | v << 16 | v << 8 | v;
+      }
+    } else {
+      const p = imagenRuido.data;
+      for (let i = 0; i < p.length; i += 4) {
+        p[i] = p[i + 1] = p[i + 2] = media + (Math.random() + Math.random() - 1) * escala;
+        p[i + 3] = 255;
+      }
     }
     contexto.putImageData(imagenRuido, 0, 0);
     return lienzo;
@@ -811,6 +833,7 @@ function iniciarPantalla(pantalla, canales) {
   const ctx = lienzo.getContext("2d", { alpha: false });
   const oscura = texturasDeRuido(6, 28, 10).map(t => ctx.createPattern(t, "repeat"));
   let nieve = null;
+  const texturasNieve = () => nieve ||= texturasDeRuido(6, 105, 52).map(t => ctx.createPattern(t, "repeat"));
   let modo = "estatica";
   let visible = true;
   let cuadro = 0;
@@ -833,7 +856,7 @@ function iniciarPantalla(pantalla, canales) {
     lienzo.style.opacity = (salto ? Math.min(.62, intensidad + .25) : intensidad).toFixed(2);
   }
   function dibujar(ahora) {
-    const patrones = modo === "nieve" ? nieve : oscura;
+    const patrones = modo === "nieve" ? texturasNieve() : oscura;
     variarEstatica();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const x = Math.random() * 256, y = Math.random() * 256;
@@ -868,7 +891,7 @@ function iniciarPantalla(pantalla, canales) {
   // Unos 20 cuadros por segundo, como la estática de antes (10.1: con bucleVisible).
   bucleVisible(pantalla, 20, dibujar);
   movimientoReducido.addEventListener("change", () => { if (movimientoReducido.matches) dibujar(0); });
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; controlarZapping(); }).observe(pantalla);
+  new IntersectionObserver(([e]) => { visible = seVe(e); controlarZapping(); }, SE_VE).observe(pantalla);
   document.addEventListener("visibilitychange", controlarZapping);
   movimientoReducido.addEventListener("change", controlarZapping);
   escena.alCambiar(controlarZapping);
@@ -886,7 +909,7 @@ function iniciarPantalla(pantalla, canales) {
   let indice = -1;
   let reloj = 0;
   if (lista.length && !ahorro) {
-    nieve = texturasDeRuido(6, 105, 52).map(t => ctx.createPattern(t, "repeat"));
+    (window.requestIdleCallback || setTimeout)(texturasNieve, { timeout: 3000 });  // 17.3: en un rato libre, no en la carga
     pantalla.classList.add("con-canales");
     reproductores = [0, 1].map(() => {
       const v = document.createElement("video");
@@ -1504,7 +1527,7 @@ async function derivarFrecuencia(codigo, sal, uso) {
 async function abrirFrecuencia(texto) {
   const codigo = normalizarFrecuencia(texto);
   if (!/^BM#[A-Z0-9]{4,}$/.test(codigo) || !window.crypto?.subtle) return null;
-  const lista = (await (await fetch("data/frecuencias.json", { cache: "no-cache" })).json()).frecuencias || [];
+  const lista = (await (await fetch("data/frecuencias.json")).json()).frecuencias || [];
   const huella = [...new Uint8Array(await derivarFrecuencia(codigo, FRECUENCIA.salId))].map(b => b.toString(16).padStart(2, "0")).join("");
   const entrada = lista.find(f => f.id === huella);
   if (!entrada) return null;
@@ -1525,3 +1548,19 @@ window.datosListos?.then(datos => {
   setTimeout(sembrarEstrellasEnCostados, 300);  // cuando ya cargó el contenido y se sabe el largo de la página
   if (!document.body.classList.contains("pagina-inicio")) iniciarMarquesina(datos.sitio);
 }).catch(() => iniciarFondo([]));
+
+// ---- 17.3: carga más liviana en las visitas siguientes ----
+// Guardián de caché (sw.js): copias de los archivos públicos del sitio para que las visitas repetidas no vuelvan a
+// preguntar por todo y para que se vea sin conexión (en /privacidad). Se registra después de cargar la página.
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  addEventListener("load", () => navigator.serviceWorker.register(new URL("sw.js", document.baseURI)).catch(() => {}), { once: true });
+}
+// Al pasar el mouse por un enlace del sitio (o apretarlo), Chrome ya pide esa página: al soltar, abre al tiro.
+// Solo trae el HTML, no lo ejecuta (no suma logros ni suena nada). Los navegadores que no lo entienden lo ignoran.
+if (HTMLScriptElement.supports?.("speculationrules")) {
+  const reglas = nodo("script");
+  reglas.type = "speculationrules";
+  reglas.textContent = JSON.stringify({ prefetch: [{ eagerness: "moderate", where: { and: [{ href_matches: "/*" },
+    { not: { selector_matches: "[target=_blank], [download], [href^='#'], [href*='/data/'], [href$='.ics'], [href$='.zip']" } }] } }] });
+  document.head.append(reglas);
+}

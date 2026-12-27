@@ -21,12 +21,16 @@
   // con el «EN VIVO / reloj». En celular queda pegada arriba con BM//OS, la hora y la lupa.
   // ------------------------------------------------------------------
   const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+  // 17.3: armar un formateador de fechas es caro (en un celular lento, ~100 ms la primera vez): se arman una vez
+  const ZONA = "America/Santiago";
+  const FORMATO_HORA = new Intl.DateTimeFormat("es-CL", { timeZone: ZONA, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const FORMATO_DIA = new Intl.DateTimeFormat("en-US", { timeZone: ZONA, weekday: "short" });
+  const FORMATO_FECHA = new Intl.DateTimeFormat("es-CL", { timeZone: ZONA, day: "2-digit", month: "2-digit" });
   function relojChile() {
     const ahora = new Date();
-    const hora = new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(ahora);
-    const dia = new Intl.DateTimeFormat("en-US", { timeZone: "America/Santiago", weekday: "short" }).format(ahora);
-    const indice = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(dia);
-    const fecha = new Intl.DateTimeFormat("es-CL", { timeZone: "America/Santiago", day: "2-digit", month: "2-digit" }).format(ahora).replace(/\D+/g, ".");
+    const hora = FORMATO_HORA.format(ahora);
+    const indice = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(FORMATO_DIA.format(ahora));
+    const fecha = FORMATO_FECHA.format(ahora).replace(/\D+/g, ".");
     return { fecha: (DIAS[indice] || "") + " " + fecha, hora };  // «sáb 12.12», «04:14»
   }
   let barraSistema = null;
@@ -307,7 +311,7 @@
     if (indice) return indice;
     const datos = window.datosListos ? await window.datosListos.catch(() => null) : null;
     let salas = [];
-    try { salas = (await (await fetch("data/salas.json", { cache: "no-cache" })).json()).salas || []; } catch {}
+    try { salas = (await (await fetch("data/salas.json")).json()).salas || []; } catch {}
     indice = { datos: datos || {}, salas };
     return indice;
   }

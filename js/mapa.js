@@ -186,7 +186,7 @@ function mapaToner(contenedor, rotulo, escala) {
 async function iniciarMapaCircuito(tocatas) {
   const contenedor = document.getElementById("mapa-circuito");
   if (!contenedor) return;
-  const respuesta = await fetch("data/salas.json", { cache: "no-cache" });
+  const respuesta = await fetch("data/salas.json");
   const salas = respuesta.ok ? (await respuesta.json()).salas || [] : [];
   const locales = localesDelCircuito(tocatas, salas);
   const cuenta = zona => locales.filter(l => l.zona === zona).reduce((n, l) => n + l.tocatas.length, 0);

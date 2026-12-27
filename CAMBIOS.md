@@ -2,6 +2,24 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 17.3
+
+Revisión a fondo del código para que corra liviano en cualquier aparato. La página se ve igual que en la 17.2 (comparada píxel por píxel en 36 capturas); lo único nuevo a la vista es una fila en /privacidad.
+
+- **Pagos y correos (Worker):**
+  - Si Flow avisa un pago pero no contesta cuando se le pregunta por él, el Worker ya no responde «ok»: responde error y Flow vuelve a avisar.
+  - El aviso de Flow y la vuelta de la persona llegaban casi juntos y salían dos correos con las entradas. Ahora el envío se reserva en la base antes de mandarlo y sale uno solo.
+- **Nada trabaja si no se ve:** la tele del inicio y sus videos, los lienzos animados y los colegas ya no corren cuando su borde apenas toca el borde de la pantalla (antes, en computador, la tele corría siempre aunque estuviera debajo). En el inicio en computador la CPU en reposo baja de ~20 % a ~13 %.
+- **Fondos en celular:** Noctan y Frutiger bajan recortes del centro del mismo dibujo, sin pérdida (los mismos píxeles). Unos 530 KB menos por página en celular y mucha menos memoria.
+- **Carga más ordenada:**
+  - Los datos del sitio se piden apenas empieza la página, mientras bajan el CSS y los scripts, con la caché normal del navegador.
+  - Los `?v=` de los scripts y del CSS son la huella de cada archivo: cambian solo si el archivo cambia, y nunca se olvida subirlos.
+  - El CSS armado va sin sangría (13 % menos que leer).
+  - Al pasar el mouse por un enlace del sitio, Chrome ya trae esa página (solo el HTML: no suma logros ni suena nada).
+- **Guardián de caché** (`sw.js`): copias de los archivos públicos del sitio para que las visitas repetidas no vuelvan a pedir todo y para que las páginas ya visitadas se vean sin conexión. No guarda nada de la persona (las páginas se guardan sin lo que va después del «?», donde va la clave de las entradas). Explicado en /privacidad; el botón «borrar» de ahí también lo borra.
+- **Menos trabajo al cargar:** los formatos de fecha y hora se arman una sola vez; la nieve de la tele se genera en un rato libre; el sonido no prepara nada hasta el primer toque; los textos de los logros viven solo en `js/textos.js` (24 KB menos en `js/logros.js`).
+- Pruebas nuevas: el aviso doble de Flow, el guardián de caché y que cada logro tenga sus textos.
+
 ### Versión 17.2
 
 - **Editorial Laucha en Paint, en todos los estilos:** el marco toma los colores de cada uno (gris de Windows en Noctan y Ventanas, vidrio celeste en Frutiger, negro mate en Consola, rosado en Calico, neón en Reactor y Ola Sinte, dorado en Blin-blin, abisal, cartón y fotocopia). En los marcos oscuros la rata y los botones de herramienta van claros para que se vean.

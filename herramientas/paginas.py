@@ -10,10 +10,13 @@ Cada HTML marca con comentarios dónde van las partes que se repiten en todas la
     <!-- comun:pie -->             … <!-- /comun -->   pie con los botones 88×31
 
 Este script reemplaza lo que hay entre cada marca por la plantilla de herramientas/plantillas/,
-y pone la versión de data/sitio.json («version») en todos los ?v= (HTML, css/sitio.css y los cursores) para
-que los navegadores no se queden con archivos viejos. Para cambiar el menú o el pie, edita la
+y pone la versión de data/sitio.json («version») en los ?v= de css/sitio.css y los cursores. Desde la 17.3, los
+?v= de los .js y del CSS de las páginas son la huella de cada archivo (los primeros 10 caracteres de su SHA-1):
+cambian solo si el archivo cambia, nunca se olvida subirlos, y el guardián de caché (sw.js) puede usarlos sin
+volver a preguntar. Para cambiar el menú o el pie, edita la
 plantilla y corre:  python3 herramientas/construir.py --sin-red
 """
+import hashlib
 import re
 
 from comun import RAIZ, leer_json
@@ -33,9 +36,15 @@ def plantilla(nombre, **valores):
     return texto
 
 
+def huella(ruta, respaldo):
+    """Huella del contenido de un archivo del sitio (ruta desde la raíz); si no existe, el respaldo."""
+    archivo = RAIZ / ruta
+    return hashlib.sha1(archivo.read_bytes()).hexdigest()[:10] if archivo.is_file() else respaldo
+
+
 def bloque(nombre, args, version):
     if nombre == "cabeza":
-        return plantilla("cabeza", version=version)
+        return plantilla("cabeza", version=huella("css/todo.css", version))
     if nombre == "cabecera":
         return plantilla("cabecera")
     if nombre == "menu":
@@ -44,7 +53,7 @@ def bloque(nombre, args, version):
     if nombre == "pie":
         return plantilla("pie")
     if nombre == "scripts":
-        return "\n".join(f'<script src="js/{s}.js?v={version}" defer></script>' for s in [*SCRIPTS_ANTES, *args, *SCRIPTS_DESPUES]) + "\n"
+        return "\n".join(f'<script src="js/{s}.js?v={huella(f"js/{s}.js", version)}" defer></script>' for s in [*SCRIPTS_ANTES, *args, *SCRIPTS_DESPUES]) + "\n"
     raise ValueError(f"Marca desconocida: comun:{nombre}")
 
 
@@ -66,6 +75,7 @@ def juntar_css():
         partes.append(texto)
     # sin los comentarios (se leen en las fuentes) ni las líneas vacías: un 15 % menos que bajar
     cuerpo = re.sub(r"\n\s*\n+", "\n", re.sub(r"/\*.*?\*/", "", "\n".join(partes), flags=re.S))
+    cuerpo = re.sub(r"^[ \t]+", "", cuerpo, flags=re.M)  # 17.3: ni la sangría (en CSS no significa nada): 13 % menos que leer
     destino = RAIZ / "css/todo.css"
     capas = re.search(r"@layer [^;{]+;", hoja).group(0)  # el orden de las capas, como en css/sitio.css
     nuevo = "/* Lo arma herramientas/paginas.py desde css/sitio.css y sus partes: no editar a mano. */\n" + capas + "\n" + cuerpo
@@ -78,6 +88,8 @@ def juntar_css():
 def generar():
     version = leer_json("data/sitio.json").get("version", "0")
     cambiadas = []
+    if juntar_css():  # primero: la huella de css/todo.css tiene que ser la del archivo ya armado
+        cambiadas.append("css/todo.css")
     for nombre in PAGINAS:
         archivo = RAIZ / nombre
         antes = archivo.read_text(encoding="utf-8")
@@ -88,7 +100,7 @@ def generar():
 
         despues = MARCA.sub(poner, antes)
         despues = re.sub(r'(<html[^>]*data-version=")[^"]*"', rf'\g<1>{version}"', despues)
-        despues = re.sub(r'(\.(?:css|js)\?v=)[\w.-]+', rf'\g<1>{version}', despues)
+        despues = re.sub(r'((?:src|href)=")([^"?#:]+\.(?:css|js))\?v=[\w.-]+"', lambda m: f'{m[1]}{m[2]}?v={huella(m[2], version)}"', despues)
         if despues != antes:
             archivo.write_text(despues, encoding="utf-8")
             cambiadas.append(nombre)
@@ -107,8 +119,6 @@ def generar():
         if despues != antes:
             hoja.write_text(despues, encoding="utf-8")
             cambiadas.append("css/componentes/cursores.css")
-    if juntar_css():
-        cambiadas.append("css/todo.css")
     print(f"páginas: versión {version}" + (f", actualizadas: {', '.join(cambiadas)}" if cambiadas else ", sin cambios"))
 
 
