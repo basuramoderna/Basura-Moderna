@@ -3215,17 +3215,19 @@
       "bandas": [
         "Sapos sin Lengua",
         "Playme",
-        "Piknik"
+        "Piknic"
       ],
       "otrasFechas": [],
       "entrada": "",
       "entradaLiberada": true,
-      "afiche": "",
-      "alt": "",
+      "afiche": "assets/afiches/2027-01-07-rock-pesado-cerveza-fria.webp",
+      "alt": "Afiche lila y blanco sobre papel arrugado. Arriba, el logo de Basura Moderna y «2027.ENERO.JUEVES.07, 22:00 HRS». Al centro, en letras grandes recortadas con trama de puntos, Playme, Sapos sin Lengua y Piknic, cada uno con «en vivo» y estrellas dibujadas a mano. Abajo, «Blanco 398. Barrio Puerto. Valparaíso», Cervezocracia y su logo de rock & bar.",
       "afichista": "Ignacio \"Noctan\" Herrera",
       "nota": "",
       "fotos": [],
-      "visibleCartelera": true
+      "visibleCartelera": true,
+      "mini": "assets/afiches/2027-01-07-rock-pesado-cerveza-fria-mini.webp",
+      "medio": "assets/afiches/2027-01-07-rock-pesado-cerveza-fria-medio.webp"
     },
     {
       "id": "2027-01-09-periodo-estival-vol-3",
