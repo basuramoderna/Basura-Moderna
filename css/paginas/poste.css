@@ -1,0 +1,600 @@
+/* ==========================================================================
+   Tocatas como poste de afiches (18.0, js/poste.js). El muro es cemento con restos de afiches viejos
+   (assets/decoracion/muro-afiches.webp, teñido por cada estilo); los afiches van pegados con scotch y engrudo,
+   el plano del circuito es un mapa doblado pegado al costado y la barra de años es una huincha de medir.
+   En computador (html.en-programa) ocupa la pantalla; en celular, la versión de bolsillo (abajo).
+   ========================================================================== */
+@layer sitio {
+  .poste {
+    --muro-tinte: color-mix(in srgb, var(--acento-fuerte) 38%, #3a3836);
+    --giro: 0deg;
+    position: relative;
+    isolation: isolate;
+    background:
+      url("../../assets/decoracion/fotocopia-oscura.webp") 0 0 / 420px auto,
+      url("../../assets/decoracion/muro-afiches.webp") 0 0 / 512px auto,
+      var(--muro-tinte);
+    background-blend-mode: soft-light, multiply, normal;
+  }
+  :root:is([data-paleta="aero"], [data-paleta="calico"], [data-paleta="fotocopia"], [data-paleta="w2k"], [data-paleta="oro"], [data-paleta="carton"]) .poste {
+    --muro-tinte: color-mix(in srgb, var(--acento) 30%, #b9b6ad);
+  }
+  .poste-muro { position: relative; }
+
+  /* ---- títulos: esténcil con spray sobre el muro ---- */
+  .poste .titular {
+    justify-content: flex-start;
+    gap: 0;
+    margin: 0 0 14px;
+  }
+  .poste .titular .cinta-titulo { display: none; }
+  .poste .caja-titulo {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    transform: rotate(-1.2deg);
+  }
+
+  /* ---- buscador: un aviso fotocopiado pegado con scotch ---- */
+  :root:is(*, [data-paleta]) .poste .ventana-filtros {
+    padding: 0;
+    position: relative;
+    max-width: none;
+    margin: 6px 0 14px;
+    border: 0;
+    border-radius: 0;
+    background: var(--hoja);
+    color: var(--hoja-tinta);
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, .45);
+    transform: rotate(-.35deg);
+  }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra::after { content: none; }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 300px;
+    mix-blend-mode: multiply;
+    opacity: .55;
+    pointer-events: none;
+  }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra {
+    min-height: 0;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 6px 12px 0;
+    border: 0;
+    background: none;
+    color: var(--hoja-tinta);
+    font: 400 .95rem/1 "BM Maquina", var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra > span::before { content: "✂ "; }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-barra :is(button, .ventana-minimizar) { display: none; }
+  :root:is(*, [data-paleta]) .poste .ventana-filtros .ventana-cuerpo {
+    padding: 8px 12px 12px;
+    border: 0;
+    background: none;
+  }
+  :root:is(*, [data-paleta]) .poste .filtros {
+    background: none;
+    display: grid;
+    grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(120px, 1fr)) auto;
+    align-items: end;
+    gap: 10px 14px;
+  }
+  :root:is(*, [data-paleta]) .poste .filtros label {
+    color: var(--hoja-tinta);
+    font: 400 .9rem/1.2 "BM Maquina", var(--mono);
+  }
+  :root:is(*, [data-paleta]) .poste .filtros :is(input, select) {
+    width: 100%;
+    margin-top: 4px;
+    border: 2px solid var(--hoja-tinta);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--hoja) 85%, #fff);
+    color: var(--hoja-tinta);
+    font: 400 1rem/1.2 "BM Maquina", var(--mono);
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .12);
+  }
+  .poste .filtros .enlace-linea {
+    color: var(--hoja-tinta);
+    font: 400 .9rem/1 "BM Plumon", var(--letra-texto);
+    text-decoration: underline wavy color-mix(in srgb, var(--acento) 80%, transparent);
+  }
+  .poste .cuenta-fila {
+    margin: 0 0 6px;
+    color: var(--hoja);
+    font: 400 1rem/1.2 "BM Plumon", var(--letra-texto);
+    text-shadow: 1px 1px 0 #000;
+  }
+  .poste .cuenta-fila .enlace-linea { color: var(--hoja); }
+  .poste .vista-archivo { margin-bottom: 18px; }
+  .poste .vista-archivo-rotulo {
+    color: var(--hoja);
+    font-family: "BM Maquina", var(--mono);
+    text-shadow: 1px 1px 0 #000;
+  }
+
+  /* ---- el muro de afiches ---- */
+  :root:is(*, [data-paleta]) .poste .muro {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(168px, 40vw), 1fr));
+    gap: 34px 22px;
+    padding: 18px 4px 40px;
+  }
+  .poste .banner-anio {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 0 0 -8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--acento);
+    font: 400 clamp(3rem, 6vw, 5.4rem)/.9 "BM Esten", var(--display);
+    letter-spacing: .02em;
+    text-shadow: 3px 3px 0 #000, -1px -1px 0 color-mix(in srgb, var(--acento) 40%, #fff);
+    transform: rotate(-2deg);
+    transform-origin: left center;
+  }
+  .poste .banner-anio::before,
+  .poste .banner-anio::after { content: none; }
+  .poste .banner-anio .cuenta-anio {
+    color: var(--hoja);
+    font: 400 1rem/1 "BM Plumon", var(--letra-texto);
+    text-shadow: 1px 1px 0 #000;
+  }
+  .poste .plegar-anio { display: none; }
+  .poste .afiche-card {
+    --giro: -1.4deg;
+    position: relative;
+    height: auto;
+    padding: 6px 6px 0;
+    border: 0;
+    background: var(--hoja);
+    color: var(--hoja-tinta);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, .5), 6px 10px 14px rgba(0, 0, 0, .35);
+    transform: rotate(var(--giro));
+    transition: transform .14s steps(3), box-shadow .14s;
+  }
+  .poste .afiche-card:nth-of-type(5n+2) { --giro: 1.2deg; }
+  .poste .afiche-card:nth-of-type(5n+3) { --giro: -.5deg; }
+  .poste .afiche-card:nth-of-type(5n+4) { --giro: 2deg; }
+  .poste .afiche-card:nth-of-type(5n) { --giro: -2.3deg; }
+  /* el scotch de arriba, del color de cada estilo, con las puntas cortadas a mano */
+  .poste .afiche-card::before {
+    top: -12px;
+    left: 50%;
+    width: 84px;
+    height: 24px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0 2px, transparent 2px 7px),
+      var(--scotch);
+    clip-path: polygon(0 12%, 6% 0, 10% 14%, 15% 2%, 85% 4%, 90% 16%, 95% 0, 100% 10%, 100% 88%, 94% 100%, 90% 86%, 84% 98%, 16% 96%, 11% 84%, 5% 100%, 0 90%);
+    box-shadow: none;
+    transform: translateX(-50%) rotate(-3deg);
+  }
+  .poste .afiche-card:nth-of-type(3n)::before { left: 28%; transform: translateX(-50%) rotate(7deg); }
+  .poste .afiche-card:nth-of-type(4n)::before { left: 70%; transform: translateX(-50%) rotate(-9deg); background-image: none; }
+  /* engrudo seco encima del afiche */
+  .poste .afiche-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 260px;
+    mix-blend-mode: multiply;
+    opacity: .5;
+    pointer-events: none;
+  }
+  .poste .afiche-card > img,
+  .poste .afiche-card > .afiche-tipo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    filter: contrast(1.05) saturate(1.05);
+  }
+  .poste .afiche-pie {
+    position: relative;
+    z-index: 2;
+    padding: 7px 4px 9px;
+    background: none;
+    color: var(--hoja-tinta);
+  }
+  .poste .afiche-pie h3 {
+    margin: 0;
+    color: var(--hoja-tinta);
+    font: 400 .98rem/1.15 "BM Maquina", var(--mono);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .poste .afiche-pie .meta {
+    margin: 0 0 2px;
+    color: color-mix(in srgb, var(--hoja-tinta) 70%, transparent);
+    font: 400 13px/1.2 var(--mono);
+    text-transform: uppercase;
+  }
+  .poste .afiche-fecha {
+    position: absolute;
+    right: -8px;
+    bottom: -12px;
+    margin: 0;
+    padding: 3px 8px 2px;
+    background: var(--acento);
+    color: #fff;
+    font: 400 .9rem/1 "BM Plumon", var(--letra-texto);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
+    transform: rotate(-4deg);
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
+  }
+  :root:is([data-paleta="aero"], [data-paleta="calico"], [data-paleta="w2k"], [data-paleta="oro"], [data-paleta="fotocopia"]) .poste .afiche-fecha { color: var(--hoja-tinta); text-shadow: none; }
+  .poste .afiche-card:is(:hover, :focus-visible) {
+    z-index: 3;
+    box-shadow: 3px 5px 0 rgba(0, 0, 0, .55), 12px 20px 22px rgba(0, 0, 0, .45);
+    transform: rotate(0) translateY(-5px) scale(1.035);
+  }
+  .poste .afiche-card:focus-visible {
+    outline: 4px solid var(--pantalla-tinta);
+    outline-offset: 3px;
+  }
+  .poste .afiche-card.recien-vuelto {
+    outline: 5px solid var(--acento);
+    outline-offset: 5px;
+  }
+  .poste .sin-resultados {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 14px 18px;
+    background: var(--hoja);
+    color: var(--hoja-tinta);
+    font: 400 1.05rem/1.3 "BM Plumon", var(--letra-texto);
+    transform: rotate(-1deg);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, .5);
+  }
+  /* al cambiar de año, los afiches se pegan uno tras otro */
+  @keyframes pegar-afiche {
+    0% { opacity: 0; transform: translateY(-16px) rotate(calc(var(--giro) * -2)) scale(1.08); }
+    60% { opacity: 1; transform: translateY(1px) rotate(var(--giro)) scale(.99); }
+    100% { opacity: 1; transform: rotate(var(--giro)); }
+  }
+  .poste .muro.pegando > .afiche-card { animation: pegar-afiche .32s steps(6) both; }
+  .poste .muro.pegando > .afiche-card:nth-of-type(4n+2) { animation-delay: .04s; }
+  .poste .muro.pegando > .afiche-card:nth-of-type(4n+3) { animation-delay: .08s; }
+  .poste .muro.pegando > .afiche-card:nth-of-type(4n) { animation-delay: .12s; }
+  :root.quieto .poste .muro.pegando > .afiche-card { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .poste .muro.pegando > .afiche-card { animation: none; }
+  }
+
+  /* ---- el plano del circuito: un mapa doblado pegado al muro ---- */
+  .poste-plano {
+    --pliegue: color-mix(in srgb, var(--hoja-tinta) 12%, transparent);
+    position: relative;
+    color: var(--hoja-tinta);
+  }
+  .poste-plano .caja-titulo {
+    color: var(--hoja-tinta);
+    text-shadow: 2px 2px 0 color-mix(in srgb, var(--acento) 60%, transparent);
+  }
+  .poste-plano .ciudades-circuito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .poste-plano .titular { margin-bottom: 8px; }
+  .poste-plano .caja-titulo { font-size: clamp(1.1rem, 1.5vw, 1.45rem); }
+  .poste-plano .boton-ciudad {
+    flex: 0 1 auto;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 5px 8px;
+    font-size: .85rem;
+    border: 2px solid var(--hoja-tinta);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--hoja) 88%, #fff);
+    color: var(--hoja-tinta);
+    font-family: "BM Maquina", var(--mono);
+    box-shadow: 2px 2px 0 var(--hoja-tinta);
+  }
+  :root:is(*, [data-paleta]) .poste-plano .boton-ciudad :is(.codigo-ciudad, small) { color: color-mix(in srgb, var(--hoja-tinta) 82%, var(--hoja)); opacity: 1; }
+  :root:is(*, [data-paleta]) .poste-plano .boton-ciudad[aria-pressed="true"] :is(.codigo-ciudad, small) { color: #fff; }
+  .poste-plano .boton-ciudad[aria-pressed="true"] {
+    background: var(--acento);
+    color: #fff;
+    transform: rotate(-2deg);
+  }
+  .poste-plano .marco-mapa {
+    border: 3px solid var(--hoja-tinta);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, .35);
+  }
+  .poste-plano .panel-local {
+    border: 0;
+    background: color-mix(in srgb, var(--hoja) 92%, #fff);
+    color: var(--hoja-tinta);
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, .4);
+  }
+  .poste-plano .panel-local :is(h3, h4, a, time, p) { color: var(--hoja-tinta); }
+  .poste-plano .panel-sigla {
+    background: var(--acento);
+    color: #fff;
+  }
+
+  /* ---- la huincha de años ---- */
+  .poste-anios {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .poste-anios[hidden] { display: none; }
+  .poste-paso {
+    flex: none;
+    width: 34px;
+    height: 38px;
+    padding: 0;
+    border: 2px solid #000;
+    background: var(--hoja);
+    color: var(--hoja-tinta);
+    font: 400 1rem/1 var(--mono);
+    box-shadow: 2px 2px 0 #000;
+    cursor: var(--cursor-mano);
+  }
+  .poste-paso:active { transform: translate(2px, 2px); box-shadow: none; }
+  .poste-regla {
+    --perilla: 22px;
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 46px;
+    border: 2px solid #000;
+    background:
+      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 1px, transparent 1px 8px) 0 0 / 100% 6px no-repeat,
+      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 2px, transparent 2px 40px) 0 0 / 100% 10px no-repeat,
+      linear-gradient(color-mix(in srgb, var(--amarillo) 55%, var(--hoja)), color-mix(in srgb, var(--amarillo) 35%, var(--hoja)));
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18), 2px 2px 0 #000;
+  }
+  :root:is([data-paleta="mate"], [data-paleta="fotocopia"], [data-paleta="abisal"], [data-paleta="sinte"]) .poste-regla {
+    background-color: var(--hoja);
+    background-image:
+      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 1px, transparent 1px 8px),
+      repeating-linear-gradient(90deg, var(--hoja-tinta) 0 2px, transparent 2px 40px);
+    background-size: 100% 6px, 100% 10px;
+    background-repeat: no-repeat;
+  }
+  .poste-marcas {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--marcas, 7), minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .poste-marca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1px;
+    width: 100%;
+    height: 100%;
+    padding: 12px 0 3px;
+    border: 0;
+    background: none;
+    color: var(--hoja-tinta);
+    cursor: var(--cursor-mano);
+  }
+  .poste-marca b {
+    font: 400 clamp(.9rem, 1.1vw, 1.1rem)/1 "BM Esten", var(--display);
+    letter-spacing: .04em;
+  }
+  .poste-marca small {
+    font: 400 13px/1 var(--mono);
+    opacity: .85;
+  }
+  .poste-marca[aria-current="true"] b { color: var(--acento); text-shadow: 1px 1px 0 #000; }
+  .poste-deslizador {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: calc(50% / var(--marcas, 7) - var(--perilla) / 2);
+    width: calc(100% - 100% / var(--marcas, 7) + var(--perilla));
+    height: 18px;
+    margin: 0;
+    background: none;
+    appearance: none;
+    cursor: var(--cursor-mano);
+  }
+  .poste-deslizador::-webkit-slider-runnable-track { height: 18px; background: none; }
+  .poste-deslizador::-moz-range-track { height: 18px; background: none; }
+  .poste-deslizador::-webkit-slider-thumb {
+    width: var(--perilla);
+    height: 26px;
+    margin-top: -2px;
+    border: 2px solid #000;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, transparent 45%, #000 45% 55%, transparent 55%), var(--acento);
+    box-shadow: 2px 2px 0 #000;
+    appearance: none;
+  }
+  .poste-deslizador::-moz-range-thumb {
+    width: var(--perilla);
+    height: 26px;
+    border: 2px solid #000;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, transparent 45%, #000 45% 55%, transparent 55%), var(--acento);
+    box-shadow: 2px 2px 0 #000;
+  }
+  .poste-deslizador:focus-visible { outline: 3px solid var(--pantalla-tinta); outline-offset: 4px; }
+
+  /* ---- la barra de abajo y el menú del sitio: stickers ---- */
+  .poste-barra {
+    background:
+      repeating-linear-gradient(-45deg, rgba(0, 0, 0, .9) 0 14px, color-mix(in srgb, var(--amarillo) 75%, var(--acento)) 14px 28px) top / 100% 6px no-repeat,
+      #0c0c0c;
+    padding-top: 10px;
+    border-top: 2px solid #000;
+  }
+  .poste [data-ranura="menu"] .localidades a {
+    border: 2px solid #000;
+    border-radius: 0;
+    background: var(--hoja);
+    color: var(--hoja-tinta);
+    font-family: "BM Maquina", var(--mono);
+    text-shadow: none;
+    box-shadow: 2px 2px 0 #000;
+  }
+  .poste [data-ranura="menu"] .localidades a[aria-current="page"] {
+    background: var(--acento);
+    color: #fff;
+    transform: rotate(-3deg);
+  }
+  .poste [data-ranura="menu"] .localidades a:is(:hover, :focus-visible) { transform: rotate(2deg) scale(1.05); }
+
+  /* ================= computador: el programa ocupa la pantalla ================= */
+  @media (min-width: 1000px) {
+    html.en-programa .poste {
+      display: grid;
+      grid-template-columns: clamp(330px, 28vw, 450px) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-areas: "plano muro" "barra barra";
+    }
+    html.en-programa .poste > .poste-plano {
+      grid-area: plano;
+      width: auto;
+      max-width: none;
+      min-height: 0;
+      margin: 0;
+      padding: 14px 14px 18px;
+      overflow: auto;
+      overscroll-behavior: contain;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 1px), var(--pliegue) 50%, transparent calc(50% + 1px)),
+        linear-gradient(transparent calc(33% - 1px), var(--pliegue) 33%, transparent calc(33% + 1px), transparent calc(66% - 1px), var(--pliegue) 66%, transparent calc(66% + 1px)),
+        url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 300px,
+        var(--hoja);
+      background-blend-mode: normal, normal, multiply, normal;
+      box-shadow: 6px 0 0 rgba(0, 0, 0, .35), inset -3px 0 0 rgba(0, 0, 0, .12);
+      scrollbar-color: var(--hoja-tinta) transparent;
+    }
+    html.en-programa .poste-plano .circuito-cuerpo {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    html.en-programa .poste-plano .mapa-circuito {
+      height: clamp(240px, 38vh, 360px);
+    }
+    html.en-programa .poste-plano .panel-local {
+      position: relative;
+      width: auto;
+      max-width: none;
+      transform: rotate(.6deg);
+    }
+    html.en-programa .poste-plano .panel-local::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 18px;
+      width: 70px;
+      height: 20px;
+      background: var(--scotch);
+      transform: rotate(-6deg);
+    }
+    html.en-programa .poste > .poste-muro {
+      grid-area: muro;
+      min-height: 0;
+      padding: 18px clamp(16px, 2.4vw, 40px) 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-color: var(--acento) rgba(0, 0, 0, .5);
+    }
+    html.en-programa .poste .poste-archivo {
+      width: auto;
+      max-width: none;
+      margin: 26px 0 0;
+      padding: 0;
+    }
+    /* el banner: el afiche más grande del poste */
+    html.en-programa .poste .cab-seccion.banner {
+      margin: 6px 4px 0;
+      border: 3px solid #000;
+      box-shadow: 6px 8px 0 rgba(0, 0, 0, .5);
+      transform: rotate(-.4deg);
+    }
+    html.en-programa .poste .cab-seccion.banner::after {
+      content: "";
+      position: absolute;
+      z-index: 5;
+      top: -13px;
+      left: 8%;
+      width: 120px;
+      height: 28px;
+      background: var(--scotch);
+      clip-path: polygon(0 10%, 5% 0, 95% 6%, 100% 0, 100% 90%, 95% 100%, 5% 92%, 0 100%);
+      transform: rotate(-4deg);
+      pointer-events: none;
+    }
+    html.en-programa .poste > .poste-barra { grid-area: barra; }
+  }
+
+  /* ================= celular: el poste de bolsillo ================= */
+  @media (max-width: 999px) {
+    .poste {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 10px;
+    }
+    .poste > .poste-muro { display: contents; }
+    .poste .cab-seccion.banner { order: -1; }
+    .poste > .poste-plano {
+      order: 0;
+      margin: 14px 10px 0;
+      padding: 12px 10px 14px;
+      background:
+        linear-gradient(90deg, transparent calc(50% - 1px), var(--pliegue) 50%, transparent calc(50% + 1px)),
+        url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 260px,
+        var(--hoja);
+      background-blend-mode: normal, multiply, normal;
+      box-shadow: 4px 5px 0 rgba(0, 0, 0, .45);
+      transform: rotate(-.4deg);
+    }
+    .poste > .poste-barra {
+      order: 1;
+      position: sticky;
+      top: 40px;
+      z-index: 20;
+      margin: 14px 0 0;
+      padding: 10px 8px 8px;
+    }
+    .poste .poste-archivo {
+      order: 2;
+      margin: 18px 0 0;
+      padding: 0 12px;
+    }
+    .poste .poste-regla { height: 44px; }
+    .poste .poste-deslizador { display: none; }
+    .poste-marca b { font-size: 13px; letter-spacing: 0; }
+    :root:is(*, [data-paleta]) .poste .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .poste .filtros label:first-child { grid-column: 1 / -1; }
+    :root:is(*, [data-paleta]) .poste .muro { gap: 30px 16px; padding-inline: 2px; }
+    /* la barra de años ya hace de atajo: sin la barra de anclas, que se pegaba en el mismo lugar */
+    :root:has(main.poste) .barra-anclas { display: none; }
+    .poste .banner-anio { font-size: 3.2rem; }
+  }
+  @media (min-width: 761px) and (max-width: 999px) {
+    .poste > .poste-barra { top: 50px; }  /* debajo del menú, que en tablet va pegado arriba */
+  }
+  @media (max-width: 520px) {
+    .poste .poste-paso { display: none; }
+  }
+}

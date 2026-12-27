@@ -11,3 +11,11 @@ Copyright 2014 The Comic Neue Project Authors. Licencia SIL OFL 1.1. Véase comi
 
 Basura Pixel
 Fuente original creada para el sitio de Basura Moderna en 2026. Pertenece al colectivo.
+
+18.0: letras de las interfaces (todas reducidas a los caracteres del español)
+VT323 (Peter Hull), Rubik Glitch y Rubik Wet Paint (Hubert y Fischer, NaN), Black Ops One (James Grieshaber, Eduardo Tunni),
+Pixelify Sans (Stefie Justprince). Licencia SIL OFL 1.1: véanse vt323-OFL.txt, rubik-glitch-OFL.txt, rubik-wet-paint-OFL.txt,
+black-ops-one-OFL.txt y pixelify-sans-OFL.txt.
+Special Elite y Permanent Marker (Font Diner / Astigmatic). Apache License 2.0: véanse special-elite-Apache.txt y
+permanent-marker-Apache.txt.
+DSEG7 y DSEG14 Classic (keshikan). Licencia SIL OFL 1.1: véase DSEG-OFL.txt.

@@ -373,6 +373,19 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     }, "image/png");
   });
+  // 18.0: lo dibujado pasa a una página del fanzine (js/fanzine.js la pone en la primera libre), sobre papel blanco
+  accion("Al fanzine", () => {
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, W, H);
+    capas.forEach(k => k.visible && ctx.drawImage(k.lienzo, 0, 0));
+    c.toBlob(b => {
+      document.dispatchEvent(new CustomEvent("bm:al-fanzine", { detail: new File([b], "laucha-dibujo.png", { type: "image/png" }) }));
+      if (enPaint()) { mostrar("haz-tu-fanzine"); history.replaceState(null, "", "#haz-tu-fanzine"); }
+    }, "image/png");
+  });
   botonCapas.addEventListener("click", () => {
     if (ventanaCapas?.isConnected) { ventanaCapas.restaurar(); return; }
     const r = botonCapas.getBoundingClientRect(), p = paint.getBoundingClientRect();

@@ -62,3 +62,16 @@
   src: url("../../assets/fuentes/rata-recorta-titulos.woff2") format("woff2");
   font-display: swap;
 }
+
+/* 18.0: letras de las interfaces de cada página (licencias en assets/fuentes/AVISO.txt). Solo se bajan en las
+   páginas que las usan. Todas reducidas a los caracteres del español. */
+@font-face { font-family: "BM Terminal"; src: url("../../assets/fuentes/vt323.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "BM Maquina"; src: url("../../assets/fuentes/special-elite.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "BM Plumon"; src: url("../../assets/fuentes/permanent-marker.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "BM Glitch"; src: url("../../assets/fuentes/rubik-glitch.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "BM Esten"; src: url("../../assets/fuentes/black-ops-one.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "BM Chat"; src: url("../../assets/fuentes/pixelify-sans.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BM Chat"; src: url("../../assets/fuentes/pixelify-sans-negrita.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "BM Chorreo"; src: url("../../assets/fuentes/rubik-wet-paint.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "BM Segmentos"; src: url("../../assets/fuentes/dseg7.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "BM Letrero"; src: url("../../assets/fuentes/dseg14.woff2") format("woff2"); font-display: swap; }

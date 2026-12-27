@@ -12,7 +12,7 @@
   .paint-boton-capas {
     display: none;
   }
-  .en-paint :is(.barra-anclas, .cromo-costados, .estrellas-costados) {
+  :is(.en-paint, .en-programa) :is(.barra-anclas, .cromo-costados, .estrellas-costados) {
     display: none;
   }
 
@@ -28,15 +28,7 @@
       margin-top: 0;
     }
     .pagina-editorial .paint {
-      --marco: #c0c0c0;
-      --marco-luz: #fff;
-      --marco-claro: #dfdfdf;
-      --marco-sombra: #808080;
-      --marco-oscuro: #000;
-      --marco-tinta: #000;
-      --mesa: #808080;
-      --tirador: #000080;
-      --elegido: #000080;
+      /* 18.0: los colores del marco (--marco-…) son de todo BM//OS: componentes/programa.css */
       --herr-fondo: var(--marco);   /* los botones de herramienta (íconos negros): en los marcos oscuros van claros */
       --herr-tinta: var(--marco-tinta);
       --relieve: inset 1px 1px 0 var(--marco-luz), inset -1px -1px 0 var(--marco-oscuro), inset 2px 2px 0 var(--marco-claro), inset -2px -2px 0 var(--marco-sombra);
@@ -587,43 +579,7 @@
       font-size: 13px;
     }
 
-    /* ---- el marco de cada estilo ---- */
-    :root[data-paleta="aero"] .paint {
-      --marco: #d6ecfa; --marco-luz: #fff; --marco-claro: #eef8ff; --marco-sombra: #86b9dc; --marco-oscuro: #2f6f9f;
-      --marco-tinta: #062a44; --mesa: #6fa3c9; --tirador: #0a5fa8; --elegido: #1d8fe0;
-    }
-    :root[data-paleta="mate"] .paint {
-      --marco: #1f1f1e; --marco-luz: #3a3a37; --marco-claro: #2c2c2a; --marco-sombra: #111; --marco-oscuro: #000;
-      --marco-tinta: #c9c6be; --mesa: #111110; --tirador: #3dff7a; --elegido: #3a3a37;
-    }
-    :root[data-paleta="calico"] .paint {
-      --marco: #ffd6ea; --marco-luz: #fff; --marco-claro: #ffeaf4; --marco-sombra: #e08ab8; --marco-oscuro: #9c1458;
-      --marco-tinta: #3a0d26; --mesa: #f19ac6; --tirador: #9c1458; --elegido: #c2186b;
-    }
-    :root[data-paleta="acido"] .paint {
-      --marco: #111; --marco-luz: #b4f01a; --marco-claro: #2a2a2a; --marco-sombra: #3d6100; --marco-oscuro: #000;
-      --marco-tinta: #e8ffb0; --mesa: #050505; --tirador: #ff36d8; --elegido: #3d6100;
-    }
-    :root[data-paleta="oro"] .paint {
-      --marco: #e0b44a; --marco-luz: #fff2bf; --marco-claro: #f3d27a; --marco-sombra: #8a5a00; --marco-oscuro: #3d2700;
-      --marco-tinta: #2a1b00; --mesa: #5c3b00; --tirador: #2ee6ff; --elegido: #8a5a00;
-    }
-    :root[data-paleta="sinte"] .paint {
-      --marco: #2a0a4a; --marco-luz: #ff6ec7; --marco-claro: #3b1766; --marco-sombra: #12002b; --marco-oscuro: #000;
-      --marco-tinta: #f6d8ff; --mesa: #12002b; --tirador: #2bfdff; --elegido: #6b1fd1;
-    }
-    :root[data-paleta="abisal"] .paint {
-      --marco: #0b2a3d; --marco-luz: #19d3c5; --marco-claro: #12374a; --marco-sombra: #021c2b; --marco-oscuro: #000;
-      --marco-tinta: #c8fff6; --mesa: #021c2b; --tirador: #ff7ad9; --elegido: #0b7f86;
-    }
-    :root[data-paleta="carton"] .paint {
-      --marco: #b8915f; --marco-luz: #e2c79b; --marco-claro: #c9a372; --marco-sombra: #7a5a35; --marco-oscuro: #3b2a17;
-      --marco-tinta: #1c1209; --mesa: #6b4f2e; --tirador: #ff3d00; --elegido: #8a5a2b;
-    }
-    :root[data-paleta="fotocopia"] .paint {
-      --marco: #f3f2ec; --marco-luz: #fff; --marco-claro: #fafaf5; --marco-sombra: #9a9a94; --marco-oscuro: #000;
-      --marco-tinta: #000; --mesa: #bdbcb6; --tirador: #000; --elegido: #000;
-    }
+    /* ---- el marco de cada estilo: componentes/programa.css (18.0) ---- */
     /* en los marcos oscuros, la rata en blanco y los botones de herramienta claros */
     :root:is([data-paleta="mate"], [data-paleta="acido"], [data-paleta="sinte"], [data-paleta="abisal"]) .paint-logo {
       filter: invert(1);

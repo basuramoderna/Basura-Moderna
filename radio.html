@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="17.4">
+<html lang="es-CL" data-version="18.0">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -59,15 +59,16 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=2ebe51df59">
+    <link rel="stylesheet" href="css/todo.css?v=22795f355c">
     <!-- /comun -->
-    <!-- comun:scripts radio -->
+    <!-- comun:scripts radio equipo -->
     <script src="js/textos.js?v=f51c34d5af" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
-    <script src="js/comun.js?v=20f35f2cd0" defer></script>
+    <script src="js/comun.js?v=efc67dc71a" defer></script>
     <script src="js/radio.js?v=8f610ca428" defer></script>
-    <script src="js/y2k.js?v=826eda8a30" defer></script>
-    <script src="js/ps2.js?v=338d66565d" defer></script>
+    <script src="js/equipo.js?v=c559924d91" defer></script>
+    <script src="js/y2k.js?v=d3e46f1045" defer></script>
+    <script src="js/ps2.js?v=80eaa3e671" defer></script>
     <script src="js/webcore.js?v=e828185c40" defer></script>
     <script src="js/ventanitas.js?v=14b85df879" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
@@ -75,33 +76,11 @@
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
-  <body class="pagina-radio">
+  <body data-sonidos="tecla,bandeja,casete" class="pagina-radio">
     <!-- comun:cabecera -->
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
     <!-- /comun -->
-    <section class="cab-seccion banner">
-      <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas></div>
-      <div class="ancho interior-cab">
-        <div class="nombre-banner">
-          <div class="caja-frases" aria-hidden="true"></div>
-          <h1 class="titulo-marca"><img src="assets/marcas/waren-666-blanco.webp" alt="66.6 Warén FM"></h1>
-        </div>
-        <div class="banner-arte collage collage-waren" aria-hidden="true">
-          <div class="plancha">
-            <span class="polvo"></span>
-            <span class="explosion"></span>
-            <span class="disco"><i></i></span>
-            <span class="orbita o-uno"></span>
-            <span class="orbita o-dos"></span>
-            <span class="rata-grabado"></span>
-            <i class="destello sol-uno"></i>
-            <i class="destello sol-tres"></i>
-          </div>
-          <img class="gif-estrella" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
-        </div>
-      </div>
-    </section>
     <!-- comun:menu radio -->
     <header class="franja-localidades">
       <nav class="localidades" aria-label="Principal">
@@ -119,58 +98,109 @@
       </nav>
     </header>
     <!-- /comun -->
-    <main id="principal">
+    <main id="principal" class="minicomponente" data-programa="minicomponente">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <section class="ancho seccion" id="en-vivo" aria-labelledby="titulo-en-vivo">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-en-vivo">66.6 EN VIVO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana ventana-en-vivo ventana-fija">
-          <div class="ventana-barra"><span>666_en_vivo.exe</span></div>
-          <div class="ventana-cuerpo">
-            <div class="en-vivo" id="en-vivo-radio"></div>
+      <!-- 18.0: Radio es un minicomponente (js/equipo.js, css/paginas/minicomponente.css): parlantes a los lados, el frente con
+           la pantalla y los botones de función, y el rack con una unidad por sección (todas montadas: lo que suena no se
+           corta al cambiar). La rotación semanal va enmarcada en el cambiador de discos, igual por dentro. -->
+      <div class="altavoz altavoz-izq" aria-hidden="true"><span class="altavoz-tweeter"></span><span class="altavoz-woofer"><i></i></span><span class="altavoz-placa">WARÉN</span></div>
+      <div class="equipo-centro">
+        <div class="equipo-frente">
+          <div class="equipo-lcd" aria-hidden="true">
+            <span class="lcd-frecuencia">66.6</span><span class="lcd-banda">FM<br>ST</span>
+            <span class="lcd-letrero"><span class="lcd-letrero-pista">WAREN FM · TRANSMISION NO AUTORIZADA · RESISTENCIA ARTISTICA DESDE LA REGION · </span></span>
+            <span class="lcd-fuente" id="lcd-fuente">TUNER</span>
+            <span class="lcd-reloj" id="lcd-reloj">--:--</span>
           </div>
+          <nav class="equipo-funciones" aria-label="Unidades del equipo">
+            <a href="#en-vivo" data-sonido-propio><i aria-hidden="true"></i><b>Tuner</b><small>66.6 en vivo</small></a>
+            <a href="#reproductor" data-sonido-propio><i aria-hidden="true"></i><b>FM</b><small>Frecuencia modulada</small></a>
+            <a href="#videoteca-seccion" data-sonido-propio><i aria-hidden="true"></i><b>Video</b><small>Videoteca</small></a>
+            <a href="#rotacion" data-sonido-propio><i aria-hidden="true"></i><b>CD</b><small>Rotación semanal</small></a>
+            <a href="#codec" data-sonido-propio><i aria-hidden="true"></i><b>Cabina</b><small>La cabina</small></a>
+          </nav>
         </div>
-      </section>
-      <section class="ancho seccion" id="reproductor" aria-labelledby="titulo-fm">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-fm">FRECUENCIA MODULADA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="fm-compacta">
-          <div class="ventana ventana-radio">
-            <div class="ventana-barra"><span>warénfm_666_leak_2032_real_fitmouserepack.wav</span></div>
-            <div class="ventana-cuerpo">
-              <div class="equipo" id="radio-equipo"></div>
+        <div class="equipo-rack">
+      <section class="cab-seccion banner">
+        <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas></div>
+        <div class="ancho interior-cab">
+          <div class="nombre-banner">
+            <div class="caja-frases" aria-hidden="true"></div>
+            <h1 class="titulo-marca"><img src="assets/marcas/waren-666-blanco.webp" alt="66.6 Warén FM"></h1>
+          </div>
+          <div class="banner-arte collage collage-waren" aria-hidden="true">
+            <div class="plancha">
+              <span class="polvo"></span>
+              <span class="explosion"></span>
+              <span class="disco"><i></i></span>
+              <span class="orbita o-uno"></span>
+              <span class="orbita o-dos"></span>
+              <span class="rata-grabado"></span>
+              <i class="destello sol-uno"></i>
+              <i class="destello sol-tres"></i>
             </div>
+            <img class="gif-estrella" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
           </div>
-          <div class="ventana ventana-transmisiones">
-            <div class="ventana-barra"><span>transmisiones_oficiales.zip</span></div>
-            <div class="ventana-cuerpo">
-              <div class="transmisiones" id="transmisiones"></div>
+        </div>
+      </section>
+          <section class="ancho seccion unidad" data-modelo="SINTONIZADOR DIGITAL · WFM-666T" id="en-vivo" aria-labelledby="titulo-en-vivo">
+            <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-en-vivo">66.6 EN VIVO</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+            <div class="ventana ventana-en-vivo ventana-fija">
+              <div class="ventana-barra"><span>666_en_vivo.exe</span></div>
+              <div class="ventana-cuerpo">
+                <div class="en-vivo" id="en-vivo-radio"></div>
+              </div>
             </div>
-          </div>
+          </section>
+          <section class="ancho seccion unidad" data-modelo="AMPLIFICADOR · VISUAL REACTIVO · WFM-666A" id="reproductor" aria-labelledby="titulo-fm">
+            <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-fm">FRECUENCIA MODULADA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+            <div class="fm-compacta">
+              <div class="ventana ventana-radio">
+                <div class="ventana-barra"><span>warénfm_666_leak_2032_real_fitmouserepack.wav</span></div>
+                <div class="ventana-cuerpo">
+                  <div class="equipo" id="radio-equipo"></div>
+                </div>
+              </div>
+              <div class="ventana ventana-transmisiones">
+                <div class="ventana-barra"><span>transmisiones_oficiales.zip</span></div>
+                <div class="ventana-cuerpo">
+                  <div class="transmisiones" id="transmisiones"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="ancho seccion unidad" data-modelo="VIDEO · DOBLE ENTRADA · WFM-666V" id="videoteca-seccion" aria-labelledby="titulo-videoteca">
+            <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-videoteca">VIDEOTECA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+            <div class="selector-tele" role="group" aria-label="Canal de la tele">
+              <p class="selector-tele-rotulo" aria-hidden="true">▼ ELIGE LA SEÑAL ▼</p>
+              <button type="button" class="selector-tele-boton" data-tele="videoteca" aria-pressed="true"><img src="assets/drive/escritorio-dvd.webp" alt="" width="34" height="34"><span><small>ENTRADA 1</small>VIDEOTECA BM</span><i aria-hidden="true"></i></button>
+              <button type="button" class="selector-tele-boton" data-tele="xm" aria-pressed="false"><img src="assets/drive/icono-biopeligro.webp" alt="" width="34" height="34"><span><small>ENTRADA 2 · PIRATA</small>WARÉN XM</span><i aria-hidden="true"></i></button>
+            </div>
+            <div class="tele-contenedor" id="videoteca"></div>
+            <div class="tele-contenedor" id="xm" hidden></div>
+          </section>
+          <section class="ancho seccion unidad" data-modelo="CAMBIADOR DE DISCOS · ROTACIÓN SEMANAL · WFM-666CD" id="rotacion">
+            <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">ROTACIÓN SEMANAL</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+            <div class="rotaciones" id="rotaciones"></div>
+            <div class="archivo-semanal" id="archivo-semanal"></div>
+          </section>
+          <section class="ancho seccion unidad" data-modelo="CABINA · LÍNEA DIRECTA · WFM-666X" id="codec" aria-labelledby="titulo-codec">
+            <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-codec">LA CABINA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+            <div class="ventana ventana-codec">
+              <div class="ventana-barra"><span>dj_toloza.exe</span></div>
+              <div class="ventana-cuerpo">
+                <div class="codec" id="codec-cabina"></div>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
-      <section class="ancho seccion" id="videoteca-seccion" aria-labelledby="titulo-videoteca">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-videoteca">VIDEOTECA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="selector-tele" role="group" aria-label="Canal de la tele">
-          <p class="selector-tele-rotulo" aria-hidden="true">▼ ELIGE LA SEÑAL ▼</p>
-          <button type="button" class="selector-tele-boton" data-tele="videoteca" aria-pressed="true"><img src="assets/drive/escritorio-dvd.webp" alt="" width="34" height="34"><span><small>ENTRADA 1</small>VIDEOTECA BM</span><i aria-hidden="true"></i></button>
-          <button type="button" class="selector-tele-boton" data-tele="xm" aria-pressed="false"><img src="assets/drive/icono-biopeligro.webp" alt="" width="34" height="34"><span><small>ENTRADA 2 · PIRATA</small>WARÉN XM</span><i aria-hidden="true"></i></button>
-        </div>
-        <div class="tele-contenedor" id="videoteca"></div>
-        <div class="tele-contenedor" id="xm" hidden></div>
-      </section>
-      <section class="ancho seccion" id="rotacion">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo">ROTACIÓN SEMANAL</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="rotaciones" id="rotaciones"></div>
-        <div class="archivo-semanal" id="archivo-semanal"></div>
-      </section>
-      <section class="ancho seccion" id="codec" aria-labelledby="titulo-codec">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-codec">LA CABINA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana ventana-codec">
-          <div class="ventana-barra"><span>dj_toloza.exe</span></div>
-          <div class="ventana-cuerpo">
-            <div class="codec" id="codec-cabina"></div>
-          </div>
-        </div>
-      </section>
+      </div>
+      <div class="altavoz altavoz-der" aria-hidden="true"><span class="altavoz-tweeter"></span><span class="altavoz-woofer"><i></i></span><span class="altavoz-placa">WARÉN</span></div>
+      <div class="programa-barra equipo-barra">
+        <div data-ranura="controles"></div>
+        <p class="equipo-modelo" aria-hidden="true"><b>BM-666</b> MINI HI-FI COMPONENT SYSTEM · 3D SURROUND · DIGITAL HARDCORE BASS</p>
+        <div data-ranura="menu"></div>
+      </div>
     </main>
     <!-- comun:pie -->
     <footer class="pie">

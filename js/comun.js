@@ -729,7 +729,9 @@ const sonido = (() => {
     if (bajando) return;
     const c = ctx(); if (!c) return;
     bajando = true;
-    [...ARCHIVOS, ...Object.keys(RUTAS)].forEach(n => fetch(new URL(RUTAS[n] || "assets/sonidos/" + n + ".mp3", document.baseURI))
+    // 18.0: cada programa suma los suyos (body data-sonidos="pegar,grapa"; los hechos para cada interfaz)
+    const propios = (document.body.dataset.sonidos || "").split(",").filter(Boolean);
+    [...ARCHIVOS, ...propios, ...Object.keys(RUTAS)].forEach(n => fetch(new URL(RUTAS[n] || "assets/sonidos/" + n + ".mp3", document.baseURI))
       .then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)).then(a => { buffers[n] = a; }).catch(() => {}));
   }
   // largo: corta el sonido antes, con una caída corta (así el corte entre páginas no lo deja a medias)
@@ -1554,3 +1556,30 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
     { not: { selector_matches: "[target=_blank], [download], [href^='#'], [href*='/data/'], [href$='.ics'], [href$='.zip']" } }] } }] });
   document.head.append(reglas);
 }
+
+// ---- 18.0: cada página es un programa (o un aparato) de BM//OS ----
+// En computador (1000 px o más), una página con main[data-programa] ocupa la pantalla entre la barra de sistema y el
+// pie, como el Paint de Laucha: el menú del sitio baja a la ranura [data-ranura=menu] de su barra (a la derecha) y
+// sonido y movimiento a [data-ranura=controles] (a la izquierda). En celular vuelven a su lugar: el menú es el dock de
+// siempre y los controles quedan en el banner. css/componentes/programa.css hace el resto.
+(() => {
+  const programa = document.querySelector("main[data-programa]");
+  if (!programa) return;
+  const grande = matchMedia("(min-width: 1000px)");
+  const menu = document.querySelector(".franja-localidades");
+  const marcaMenu = document.createComment("menú");
+  menu?.before(marcaMenu);
+  const ranura = nombre => programa.querySelector('[data-ranura="' + nombre + '"]');
+  function ajustar() {
+    const si = grande.matches;
+    document.documentElement.classList.toggle("en-programa", si);
+    if (menu && ranura("menu")) si ? ranura("menu").append(menu) : marcaMenu.after(menu);
+    const caja = document.querySelector(".controles-banner");
+    const banner = document.querySelector(".cab-seccion");
+    if (caja && ranura("controles")) si ? ranura("controles").append(caja) : banner?.append(caja);
+    document.dispatchEvent(new CustomEvent("bm:programa", { detail: { grande: si } }));
+  }
+  grande.addEventListener("change", ajustar);
+  ajustar();
+  setTimeout(ajustar);  // sonido y movimiento se arman al cargar
+})();

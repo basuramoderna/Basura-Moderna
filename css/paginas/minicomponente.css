@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Radio como minicomponente (18.0, js/equipo.js). Parlantes con rejilla a los lados, el frente de metal cepillado con
+   la pantalla (frecuencia, letrero, fuente y hora) y los botones de función, y el rack con una unidad por sección: cada
+   una con su placa, sus tornillos y sus pantallas con bisel. Los colores son los del aparato de cada estilo
+   (--aparato-…, --pantalla-…). La rotación semanal va enmarcada en el cambiador de discos, igual por dentro.
+   ========================================================================== */
+@layer sitio {
+  .minicomponente {
+    --metal: repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px), linear-gradient(var(--aparato-luz), var(--aparato) 14%, var(--aparato) 86%, color-mix(in srgb, var(--aparato-sombra) 70%, var(--aparato)));
+    --tornillo: radial-gradient(circle, color-mix(in srgb, var(--aparato-luz) 80%, #fff) 0 1px, var(--aparato-sombra) 1.5px 3px, color-mix(in srgb, var(--aparato-luz) 60%, transparent) 3.5px 4.5px, transparent 5px);
+    --brillo-lcd: 0 0 6px color-mix(in srgb, var(--pantalla-tinta) 65%, transparent);
+    position: relative;
+    color: var(--aparato-tinta);
+  }
+
+  /* ---- parlantes ---- */
+  .altavoz {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 14px;
+    min-height: 0;
+    padding: 18px 10%;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle, rgba(0, 0, 0, .5) 1.1px, transparent 1.6px) 0 0 / 7px 7px,
+      var(--metal);
+    box-shadow: inset 0 0 0 3px var(--aparato-sombra), inset 0 0 0 7px color-mix(in srgb, var(--aparato-luz) 25%, transparent), 8px 10px 0 rgba(0, 0, 0, .45);
+  }
+  .altavoz-tweeter,
+  .altavoz-woofer {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .altavoz-tweeter {
+    width: 40%;
+    background: radial-gradient(circle at 42% 36%, #cfcfcf 0 6%, #2a2a2a 22%, #0b0b0b 52%, #1a1a1a 60%, #000 70%);
+    box-shadow: 0 0 0 5px var(--aparato-sombra), 0 0 0 8px color-mix(in srgb, var(--aparato-luz) 55%, transparent), inset 0 0 12px #000;
+  }
+  .altavoz-woofer {
+    width: 86%;
+    background:
+      radial-gradient(circle, transparent 0 62%, color-mix(in srgb, var(--aparato-acento) 75%, #000) 62% 66%, transparent 66%),
+      repeating-radial-gradient(circle, #121212 0 4px, #1f1f1f 4px 7px),
+      #111;
+    box-shadow: 0 0 0 6px var(--aparato-sombra), 0 0 0 10px color-mix(in srgb, var(--aparato-luz) 45%, transparent), inset 0 0 26px rgba(0, 0, 0, .9);
+  }
+  .altavoz-woofer i {
+    position: absolute;
+    inset: 34%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--aparato-luz) 70%, #fff) 0 8%, #2b2b2b 40%, #050505 75%);
+    box-shadow: 0 0 0 3px #000;
+  }
+  .altavoz-placa {
+    padding: 3px 10px;
+    border-radius: 3px;
+    background: var(--aparato-sombra);
+    color: var(--aparato-tinta);
+    font: 400 .95rem/1 "BM Esten", var(--display);
+    letter-spacing: .18em;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--aparato-luz) 40%, transparent);
+  }
+
+  /* ---- el frente: pantalla y botones de función ---- */
+  .equipo-frente {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    padding: 14px 18px 12px;
+    background: var(--tornillo) 8px 8px / 10px 10px no-repeat, var(--tornillo) calc(100% - 8px) 8px / 10px 10px no-repeat, var(--metal);
+    border-radius: 10px 10px 0 0;
+    box-shadow: inset 0 -3px 0 var(--aparato-sombra);
+  }
+  .equipo-lcd {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px),
+      radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--pantalla-tinta) 10%, var(--pantalla)), var(--pantalla));
+    color: var(--pantalla-tinta);
+    box-shadow: inset 0 0 0 2px #000, inset 0 0 18px rgba(0, 0, 0, .7), 0 1px 0 var(--aparato-luz);
+    text-shadow: var(--brillo-lcd);
+    overflow: hidden;
+  }
+  .lcd-frecuencia {
+    position: relative;
+    font: 400 clamp(2rem, 3.4vw, 3rem)/1 "BM Segmentos", var(--mono);
+    letter-spacing: .04em;
+  }
+  .lcd-frecuencia::before {
+    content: "88.8";
+    position: absolute;
+    inset: 0;
+    color: var(--pantalla-apagada);
+    text-shadow: none;
+    z-index: -1;
+  }
+  .lcd-banda { font: 400 13px/1.05 "BM Terminal", var(--mono); }
+  .lcd-letrero {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font: 400 clamp(1.1rem, 1.6vw, 1.5rem)/1 "BM Letrero", var(--mono);
+    letter-spacing: .06em;
+  }
+  .lcd-letrero-pista {
+    display: inline-block;
+    padding-left: 100%;
+    animation: letrero-lcd 22s steps(110) infinite;
+  }
+  @keyframes letrero-lcd { to { transform: translateX(-100%); } }
+  :root.quieto .lcd-letrero-pista { animation: none; padding-left: 0; }
+  @media (prefers-reduced-motion: reduce) { .lcd-letrero-pista { animation: none; padding-left: 0; } }
+  .lcd-fuente {
+    padding: 2px 8px;
+    border: 1px solid currentColor;
+    font: 400 1rem/1 "BM Letrero", var(--mono);
+  }
+  .lcd-reloj { position: relative; font: 400 clamp(1.4rem, 2vw, 1.9rem)/1 "BM Segmentos", var(--mono); }
+  .lcd-reloj::before { content: "88:88"; position: absolute; inset: 0; color: var(--pantalla-apagada); text-shadow: none; z-index: -1; }
+  .equipo-funciones {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .equipo-funciones a {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 8px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: linear-gradient(color-mix(in srgb, var(--aparato-luz) 55%, var(--aparato)), var(--aparato) 45%, color-mix(in srgb, var(--aparato-sombra) 50%, var(--aparato)));
+    color: var(--aparato-tinta);
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--aparato-luz) 80%, transparent), 0 3px 0 var(--aparato-sombra), 0 4px 6px rgba(0, 0, 0, .4);
+    transition: transform .05s, box-shadow .05s;
+  }
+  .equipo-funciones a:active { transform: translateY(3px); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--aparato-luz) 60%, transparent), 0 0 0 var(--aparato-sombra); }
+  .equipo-funciones a:focus-visible { outline: 3px solid var(--pantalla-tinta); outline-offset: 2px; }
+  .equipo-funciones i {
+    grid-row: 1 / 3;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--aparato-acento) 25%, #000);
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, .7);
+  }
+  .equipo-funciones a[aria-current="true"] i {
+    background: var(--aparato-acento);
+    box-shadow: 0 0 8px var(--aparato-acento), inset 0 -1px 1px rgba(0, 0, 0, .3);
+  }
+  .equipo-funciones b { font: 400 1.05rem/1 "BM Esten", var(--display); letter-spacing: .08em; text-transform: uppercase; }
+  .equipo-funciones small { font: 400 13px/1.2 Tahoma, var(--letra-texto); opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---- el rack y sus unidades ---- */
+  .equipo-rack {
+    position: relative;
+    padding: 12px 30px;
+    background:
+      radial-gradient(circle, #000 0 2.5px, transparent 3px) 9px 0 / 12px 24px repeat-y,
+      radial-gradient(circle, #000 0 2.5px, transparent 3px) calc(100% - 9px) 0 / 12px 24px repeat-y,
+      linear-gradient(90deg, color-mix(in srgb, var(--aparato-luz) 30%, var(--aparato-sombra)) 0 18px, transparent 18px calc(100% - 18px), color-mix(in srgb, var(--aparato-luz) 30%, var(--aparato-sombra)) calc(100% - 18px)),
+      color-mix(in srgb, var(--aparato-sombra) 85%, #000);
+  }
+  .minicomponente .unidad {
+    position: relative;
+    width: auto;
+    max-width: none;
+    margin: 0 0 14px;
+    padding: 38px 20px 20px;
+    border-radius: 6px;
+    background:
+      var(--tornillo) 6px 6px / 10px 10px no-repeat,
+      var(--tornillo) calc(100% - 6px) 6px / 10px 10px no-repeat,
+      var(--tornillo) 6px calc(100% - 6px) / 10px 10px no-repeat,
+      var(--tornillo) calc(100% - 6px) calc(100% - 6px) / 10px 10px no-repeat,
+      var(--metal);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--aparato-luz) 70%, transparent), inset 0 -2px 0 var(--aparato-sombra), 0 4px 0 #000;
+    scroll-margin-top: 10px;
+  }
+  .minicomponente .unidad::before {
+    content: attr(data-modelo);
+    position: absolute;
+    top: 11px;
+    left: 26px;
+    right: 60px;
+    overflow: hidden;
+    color: color-mix(in srgb, var(--aparato-tinta) 80%, transparent);
+    font: 400 13px/1 "BM Esten", var(--display);
+    letter-spacing: .14em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .minicomponente .unidad::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 26px;
+    width: 26px;
+    height: 12px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--aparato-acento) 0 30%, transparent 30% 40%, color-mix(in srgb, var(--pantalla-tinta) 80%, #000) 40% 70%, transparent 70%);
+    box-shadow: 0 0 6px color-mix(in srgb, var(--aparato-acento) 60%, transparent);
+  }
+  .minicomponente .unidad > .titular {
+    justify-content: flex-start;
+    margin: 0 0 12px;
+  }
+  .minicomponente .unidad > .titular .cinta-titulo { display: none; }
+  .minicomponente .unidad > .titular .caja-titulo { transform: scale(.78) rotate(-.6deg); transform-origin: left center; }
+
+  /* las ventanas de BM//OS se vuelven pantallas con bisel (no en el cambiador de discos: la rotación queda igual) */
+  :root:is(*, [data-paleta]) .minicomponente :is(#en-vivo, #codec) > .ventana,
+  :root:is(*, [data-paleta]) .minicomponente .fm-compacta > .ventana {
+    padding: 10px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(#0b0b0b, #000);
+    box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--aparato-luz) 30%, #000), inset 0 6px 10px rgba(255, 255, 255, .05), 0 1px 0 var(--aparato-luz);
+  }
+  :root:is(*, [data-paleta]) .minicomponente :is(#en-vivo, #codec) > .ventana > .ventana-barra,
+  :root:is(*, [data-paleta]) .minicomponente .fm-compacta > .ventana > .ventana-barra {
+    min-height: 0;
+    margin: 0 0 8px;
+    padding: 0 2px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--pantalla-tinta);
+    font: 400 1rem/1.2 "BM Terminal", var(--mono);
+    text-shadow: var(--brillo-lcd);
+    box-shadow: none;
+  }
+  :root:is(*, [data-paleta]) .minicomponente :is(#en-vivo, #codec) > .ventana > .ventana-barra::after,
+  :root:is(*, [data-paleta]) .minicomponente .fm-compacta > .ventana > .ventana-barra::after { content: none; }
+  :root:is(*, [data-paleta]) .minicomponente :is(#en-vivo, #codec) > .ventana > .ventana-cuerpo,
+  :root:is(*, [data-paleta]) .minicomponente .fm-compacta > .ventana > .ventana-cuerpo {
+    border: 0;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px #000;
+  }
+  /* la carátula: el banner como pantalla grande */
+  .minicomponente .cab-seccion.banner {
+    margin: 0 0 14px;
+    border: 10px solid #050505;
+    border-radius: 8px;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--aparato-luz) 35%, #000), 0 4px 0 #000;
+  }
+  .minicomponente .tele-contenedor,
+  .minicomponente .selector-tele { width: auto; max-width: none; }
+
+  /* ---- la base y el menú del sitio: botones del equipo ---- */
+  .equipo-barra {
+    background: linear-gradient(color-mix(in srgb, var(--aparato-sombra) 60%, var(--aparato)), var(--aparato-sombra));
+    border-top: 2px solid #000;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--aparato-luz) 40%, transparent);
+  }
+  .equipo-modelo {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: color-mix(in srgb, var(--aparato-tinta) 75%, transparent);
+    font: 400 13px/1 "BM Esten", var(--display);
+    letter-spacing: .14em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .equipo-modelo b { color: var(--aparato-acento); }
+  .minicomponente [data-ranura="menu"] .localidades a {
+    border: 0;
+    border-radius: 4px;
+    background: linear-gradient(color-mix(in srgb, var(--aparato-luz) 55%, var(--aparato)), var(--aparato) 50%, color-mix(in srgb, var(--aparato-sombra) 50%, var(--aparato)));
+    color: var(--aparato-tinta);
+    font: 400 .85rem/1 "BM Esten", var(--display);
+    letter-spacing: .06em;
+    text-shadow: none;
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--aparato-luz) 70%, transparent), 0 2px 0 #000;
+  }
+  .minicomponente [data-ranura="menu"] .localidades a[aria-current="page"] {
+    color: var(--aparato-acento);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5), 0 0 0 1px var(--aparato-acento);
+  }
+
+  /* ================= computador ================= */
+  @media (min-width: 1000px) {
+    html.en-programa .minicomponente {
+      display: grid;
+      grid-template-columns: clamp(90px, 12vw, 230px) minmax(0, 1fr) clamp(90px, 12vw, 230px);
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-areas: "izq centro der" "barra barra barra";
+      gap: 0 14px;
+      padding: 12px clamp(10px, 1.6vw, 24px) 0;
+    }
+    html.en-programa .altavoz-izq { grid-area: izq; margin-bottom: 12px; }
+    html.en-programa .altavoz-der { grid-area: der; margin-bottom: 12px; }
+    html.en-programa .equipo-centro {
+      grid-area: centro;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      box-shadow: 8px 10px 0 rgba(0, 0, 0, .45);
+    }
+    html.en-programa .equipo-rack {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      border-radius: 0 0 10px 10px;
+      scrollbar-color: var(--aparato-acento) #000;
+    }
+    html.en-programa .minicomponente > .equipo-barra { grid-area: barra; }
+  }
+
+  /* ================= celular: radio de bolsillo ================= */
+  @media (max-width: 999px) {
+    .minicomponente { padding: 0 0 12px; }
+    .altavoz { display: none; }
+    .equipo-frente {
+      position: sticky;
+      top: 40px;
+      z-index: 20;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 0;
+    }
+    .equipo-lcd { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 8px; padding: 6px 10px; }
+    .lcd-fuente { display: none; }
+    .lcd-frecuencia { font-size: 1.6rem; }
+    .lcd-reloj { font-size: 1.2rem; }
+    .equipo-funciones { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .equipo-funciones a { flex: 0 0 auto; grid-template-columns: auto auto; grid-template-rows: auto; padding: 6px 10px; }
+    .equipo-funciones small { display: none; }
+    .equipo-rack { padding: 10px 14px; background-size: 8px 20px, 8px 20px, auto, auto; }
+    .minicomponente .unidad { padding: 34px 12px 14px; scroll-margin-top: 170px; }
+    .minicomponente .cab-seccion.banner { margin: 0 -14px 12px; border-width: 6px; border-radius: 0; }
+    .equipo-barra { margin: 0; }
+    .equipo-modelo { white-space: normal; font-size: 13px; text-align: center; }
+    .pagina-radio .barra-anclas { display: none; }
+  }
+  @media (min-width: 761px) and (max-width: 999px) {
+    .equipo-frente { top: 50px; }  /* debajo del menú, que en tablet va pegado arriba */
+  }
+}

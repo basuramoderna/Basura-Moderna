@@ -1,0 +1,136 @@
+/* ==========================================================================
+   18.0: Privacidad como Panel de control de BM//OS (ventana con dirección, panel al costado y la política completa,
+   con las tablas como listas de Windows) y el 404 como pantalla de error de BM//OS. Marco de cada estilo (--marco-…).
+   ========================================================================== */
+@layer sitio {
+  .panel-control {
+    --lista: color-mix(in srgb, var(--marco-luz) 92%, var(--marco));
+  }
+  :root:is([data-paleta="mate"], [data-paleta="acido"], [data-paleta="sinte"], [data-paleta="abisal"]) .panel-control { --lista: color-mix(in srgb, var(--marco) 75%, #000); }
+  .panel-ventana {
+    padding: 3px;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font: 400 14px/1.4 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+    box-shadow: var(--relieve), 8px 8px 0 rgba(0, 0, 0, .45);
+  }
+  .panel-titulo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px 3px 6px;
+    background: linear-gradient(90deg, var(--tirador), color-mix(in srgb, var(--tirador) 45%, var(--marco-luz)));
+    color: #fff;
+    font-weight: 700;
+  }
+  .panel-icono { width: 16px; height: 16px; background: url("../../assets/drive/win-computador.webp") center / contain no-repeat; }
+  .panel-titulo i { width: 18px; height: 16px; margin-left: 2px; background: var(--marco); box-shadow: var(--relieve); }
+  .panel-titulo i:first-of-type { margin-left: auto; }
+  .panel-menu { display: flex; gap: 14px; margin: 0; padding: 3px 8px; border-bottom: 1px solid var(--marco-sombra); font-size: 13px; }
+  .panel-direccion { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 8px; font-size: 13px; }
+  .panel-ruta { flex: 1; padding: 2px 8px 2px 24px; background: var(--lista) url("../../assets/drive/win-carpeta.webp") 4px 50% / 16px no-repeat; box-shadow: var(--hundido); }
+  .panel-cuerpo { display: grid; grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); background: var(--lista); box-shadow: var(--hundido); margin: 0 2px 2px; }
+  .panel-lado {
+    padding: 18px 16px;
+    background: linear-gradient(color-mix(in srgb, var(--tirador) 85%, #000), color-mix(in srgb, var(--elegido) 50%, var(--lista)) 60%, var(--lista));
+    color: #fff;
+  }
+  .panel-icono-grande { display: block; width: 72px; height: 72px; margin-bottom: 8px; background: url("../../assets/drive/win-llave.webp") center / contain no-repeat; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .5)); }
+  .panel-lado-titulo { margin: 0 0 6px; font: 700 1.6rem/1.1 Tahoma, sans-serif; border-bottom: 2px solid currentColor; }
+  .panel-lado-texto { margin: 0 0 14px; font-size: 14px; }
+  .panel-lado-lista { margin: 0; padding: 0; list-style: none; }
+  .panel-lado-lista a { display: block; padding: 4px 0; color: inherit; font-size: 14px; }
+  .panel-contenido { min-width: 0; padding: 14px 18px; color: var(--marco-tinta); }
+  /* la política adentro: sin la ventana roja de antes, con grupos y listas de Windows */
+  .panel-control #privacidad { width: auto; max-width: none; margin: 0; padding: 0; }
+  .panel-control #privacidad .titular { justify-content: flex-start; margin: 0 0 8px; }
+  .panel-control #privacidad .cinta-titulo { display: none; }
+  :root:is(*, [data-paleta]) .panel-control .ventana-privacidad { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  :root:is(*, [data-paleta]) .panel-control .ventana-privacidad > .ventana-barra { display: none; }
+  :root:is(*, [data-paleta]) .panel-control .ventana-privacidad > .ventana-cuerpo { padding: 0; border: 0; background: none; color: var(--marco-tinta); font: 400 15px/1.55 Tahoma, Verdana, sans-serif; }
+  .panel-control .ventana-cuerpo :is(p, li, h2, strong) { color: var(--marco-tinta); }
+  .panel-control .ventana-cuerpo h2 {
+    margin: 26px 0 10px;
+    padding: 4px 10px;
+    border: 0;
+    background: var(--marco);
+    font: 700 1.05rem/1.3 Tahoma, sans-serif;
+    box-shadow: var(--relieve);
+  }
+  :root:is(*, [data-paleta]) .panel-control .tabla-datos { border: 0; background: var(--lista); box-shadow: var(--hundido); }
+  :root:is(*, [data-paleta]) .panel-control .tabla-datos :is(table, tbody, tr, td, tbody th) { background-color: transparent; color: var(--marco-tinta); }
+  :root:is(*, [data-paleta]) .panel-control .privacidad-corta {
+    border: 0;
+    background: color-mix(in srgb, var(--elegido) 16%, var(--lista));
+    color: var(--marco-tinta);
+    box-shadow: var(--relieve);
+  }
+  :root:is(*, [data-paleta]) .panel-control .privacidad-corta strong { color: var(--marco-tinta); }
+  .panel-control .tabla-datos table { border-collapse: collapse; }
+  .panel-control .tabla-datos thead th { background: var(--marco); color: var(--marco-tinta); box-shadow: var(--relieve); font: 700 13px/1.3 Tahoma, sans-serif; }
+  .panel-control .tabla-datos :is(td, tbody th) { color: var(--marco-tinta); border-color: color-mix(in srgb, var(--marco-sombra) 50%, transparent); font-size: 14px; }
+  :root:is(*, [data-paleta]) .panel-control .tabla-datos tbody tr:nth-child(odd) { background-color: color-mix(in srgb, var(--elegido) 8%, transparent); }
+  :root:is(*, [data-paleta]) .panel-control #borrar-datos {
+    padding: 8px 18px 8px 40px;
+    border: 0;
+    border-radius: 0;
+    background: var(--marco) url("../../assets/drive/win-alerta.webp") 10px 50% / 22px no-repeat;
+    color: var(--marco-tinta);
+    font: 700 14px/1.2 Tahoma, sans-serif;
+    text-shadow: none;
+    box-shadow: var(--relieve);
+  }
+  :root:is(*, [data-paleta]) .panel-control #borrar-datos:active { box-shadow: var(--hundido); }
+  .panel-barra { background: var(--marco); color: var(--marco-tinta); border-top: 1px solid var(--marco-luz); }
+  .panel-estado { flex: 1; display: flex; gap: 2px; margin: 0; font: 400 13px/1.2 Tahoma, sans-serif; }
+  .panel-estado span { padding: 2px 10px; box-shadow: inset 1px 1px 0 var(--marco-sombra), inset -1px -1px 0 var(--marco-luz); }
+  :is(.panel-control, .buzon) [data-ranura="menu"] .localidades a {
+    border: 0;
+    border-radius: 0;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font: 700 13px/1 Tahoma, sans-serif;
+    text-shadow: none;
+    box-shadow: var(--relieve);
+  }
+  :is(.panel-control, .buzon) [data-ranura="menu"] .localidades a[aria-current="page"] { background: var(--elegido); color: #fff; box-shadow: var(--hundido); }
+
+  @media (min-width: 1000px) {
+    html.en-programa .panel-control { display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 12px clamp(10px, 2vw, 28px) 0; }
+    html.en-programa .panel-ventana { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); min-height: 0; margin-bottom: 10px; }
+    html.en-programa .panel-cuerpo { min-height: 0; }
+    html.en-programa .panel-lado { overflow: auto; }
+    html.en-programa .panel-contenido { overflow: auto; overscroll-behavior: contain; }
+  }
+  @media (max-width: 999px) {
+    .panel-control { padding: 0 0 12px; }
+    .panel-ventana { margin: 0 6px; }
+    .panel-cuerpo { grid-template-columns: 1fr; }
+    .panel-menu { overflow: hidden; }
+    .panel-barra { margin: 0 6px; }
+  }
+
+  /* ---- 404: la pantalla de error de BM//OS ---- */
+  .pantalla-error {
+    position: relative;
+    max-width: none;
+    width: auto;
+    margin: 0;
+    padding: 30px clamp(14px, 4vw, 60px) 40px;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .14) 0 1px, transparent 1px 3px),
+      var(--tirador);
+    color: #fff;
+  }
+  .pantalla-error-texto {
+    max-width: 900px;
+    margin: 0 auto 26px;
+    color: #fff;
+    font: 400 clamp(1rem, 1.6vw, 1.3rem)/1.45 "BM Terminal", var(--mono);
+    white-space: pre-wrap;
+    text-shadow: 0 0 4px rgba(255, 255, 255, .35);
+  }
+  .pantalla-error-texto::first-line { background: #fff; color: var(--tirador); }
+  .pantalla-error .error-404 { max-width: 900px; margin-inline: auto; }
+  .pantalla-error .escritorio-404 a { color: #fff; }
+}

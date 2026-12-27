@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Feedback y Registro (18.0, js/buzon.js): el formulario es una hoja con calco sujeta a una tabla con pinza (atrás
+   asoma la copia azul) y al lado está el buzón de BM//OS: al mandar, sube la bandera. Papel de cada estilo (--hoja-…).
+   ========================================================================== */
+@layer sitio {
+  .buzon-mesa { position: relative; }
+  .buzon .seccion { position: relative; }
+  .buzon .titular { justify-content: flex-start; }
+  .buzon .cinta-titulo { display: none; }
+  /* la hoja con calco, en su tabla */
+  :root:is(*, [data-paleta]) .buzon .ventana-feedback {
+    position: relative;
+    margin-top: 34px;
+    padding: 34px 26px 26px;
+    border: 0;
+    border-radius: 4px;
+    background:
+      repeating-linear-gradient(transparent 0 29px, color-mix(in srgb, #4a7fd4 22%, transparent) 29px 30px) 0 64px / 100% auto no-repeat,
+      url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 320px,
+      var(--hoja);
+    background-blend-mode: normal, multiply, normal;
+    color: var(--hoja-tinta);
+    box-shadow: -10px 10px 0 -2px color-mix(in srgb, #3f6fd0 55%, var(--hoja)), -10px 10px 0 0 rgba(0, 0, 0, .3), 0 0 0 14px color-mix(in srgb, #8a5a2b 70%, var(--aparato)), 0 0 0 16px rgba(0, 0, 0, .5), 14px 18px 26px rgba(0, 0, 0, .5);
+  }
+  /* la pinza */
+  .buzon .ventana-feedback::before {
+    content: "";
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 150px;
+    height: 46px;
+    margin-left: -75px;
+    border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(#e9e9e9, #8e8e8e 50%, #c9c9c9);
+    box-shadow: inset 0 -3px 0 #666, 0 3px 4px rgba(0, 0, 0, .5);
+  }
+  .buzon .ventana-feedback::after {
+    content: "COPIA";
+    position: absolute;
+    left: -36px;
+    bottom: 40px;
+    color: #3f6fd0;
+    font: 400 1rem/1 "BM Esten", var(--display);
+    letter-spacing: .3em;
+    transform: rotate(-90deg);
+    opacity: .7;
+  }
+  :root:is(*, [data-paleta]) .buzon .ventana-feedback > .ventana-barra {
+    min-height: 0;
+    margin: 0 0 14px;
+    padding: 0 0 6px;
+    border: 0;
+    border-bottom: 2px solid var(--hoja-tinta);
+    border-radius: 0;
+    background: none;
+    color: var(--hoja-tinta);
+    font: 400 1.1rem/1.2 "BM Maquina", var(--mono);
+    text-shadow: none;
+    box-shadow: none;
+  }
+  :root:is(*, [data-paleta]) .buzon .ventana-feedback > .ventana-barra::after { content: none; }
+  :root:is(*, [data-paleta]) .buzon .ventana-feedback > .ventana-barra :is(button, .ventana-minimizar) { display: none; }
+  :root:is(*, [data-paleta]) .buzon .ventana-feedback > .ventana-cuerpo { padding: 0; border: 0; background: none; color: var(--hoja-tinta); }
+  .buzon .ventana-cuerpo :is(p, label, legend, span, li, a, small, h2, h3) { color: var(--hoja-tinta); }
+  .buzon .ventana-cuerpo label { font-family: "BM Maquina", var(--mono); }
+  :root:is(*, [data-paleta]) .buzon .ventana-cuerpo :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select) {
+    border: 0;
+    border-bottom: 2px solid var(--hoja-tinta);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--hoja) 70%, #fff);
+    color: var(--hoja-tinta);
+    font-family: "BM Maquina", var(--mono);
+    box-shadow: none;
+  }
+  /* el buzón */
+  .buzon-caja { position: relative; display: block; width: 180px; height: 300px; }
+  .buzon-cuerpo {
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: 160px;
+    height: 120px;
+    border-radius: 80px 80px 8px 8px;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--acento) 55%, #000), var(--acento) 35%, color-mix(in srgb, var(--acento) 70%, #fff) 50%, var(--acento) 70%, color-mix(in srgb, var(--acento) 55%, #000));
+    box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .3), 6px 8px 0 rgba(0, 0, 0, .4);
+  }
+  .buzon-ranura { position: absolute; top: 46px; left: 30px; right: 30px; height: 10px; border-radius: 3px; background: #050505; box-shadow: 0 1px 0 rgba(255, 255, 255, .4); }
+  .buzon-letrero { position: absolute; left: 0; right: 0; bottom: 18px; color: #fff; font: 400 .75rem/1 "BM Esten", var(--display); letter-spacing: .12em; text-align: center; text-shadow: 1px 1px 0 #000; }
+  .buzon-bandera {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 10px;
+    height: 70px;
+    background: #ddd;
+    transform-origin: 50% 100%;
+    transform: rotate(90deg);
+    transition: transform .4s steps(4);
+  }
+  .buzon-bandera::before { content: ""; position: absolute; top: 0; left: 10px; width: 30px; height: 22px; background: var(--amarillo); box-shadow: 1px 1px 0 #000; }
+  .buzon.enviando .buzon-bandera { transform: rotate(0); }
+  :root.quieto .buzon-bandera { transition: none; }
+  .buzon-poste { position: absolute; top: 120px; left: 78px; width: 24px; height: 180px; background: linear-gradient(90deg, #333, #777, #333); }
+  .buzon-barra { background: var(--marco); color: var(--marco-tinta); border-top: 1px solid var(--marco-luz); }
+  .buzon-barra .ficha-rotulo { color: var(--marco-tinta); }
+
+  @media (min-width: 1000px) {
+    html.en-programa .buzon { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    html.en-programa .buzon-mesa {
+      display: grid;
+      grid-template-columns: minmax(0, 900px) 200px;
+      justify-content: center;
+      align-items: start;
+      gap: 40px;
+      min-height: 0;
+      padding: 20px clamp(16px, 3vw, 50px) 40px;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    html.en-programa .buzon-mesa > .seccion { width: auto; max-width: none; margin: 0; }
+    html.en-programa .buzon-caja { position: sticky; top: 30px; margin-top: 90px; }
+  }
+  @media (max-width: 999px) {
+    .buzon-caja { display: none; }
+    :root:is(*, [data-paleta]) .buzon .ventana-feedback { margin: 34px 14px 20px; padding: 30px 16px 20px; box-shadow: -6px 6px 0 -2px color-mix(in srgb, #3f6fd0 55%, var(--hoja)), 0 0 0 8px color-mix(in srgb, #8a5a2b 70%, var(--aparato)), 8px 10px 18px rgba(0, 0, 0, .5); }
+    .buzon .ventana-feedback::after { display: none; }
+    .buzon-barra { margin: 0; }
+  }
+}
