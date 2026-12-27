@@ -230,6 +230,7 @@ function iniciarTallerFanzine() {
   luz.setAttribute("aria-hidden", "true");
   const rejilla = nodo("div", "taller-caras");
   const vistas = {};
+  const ponedores = {};  // 18.0: el dibujo del Paint de Laucha llega aquí (botón «Al fanzine» de capas.exe)
   const refrescar = id => {
     if (!imagenes[id]) return;
     const url = `url("${vistaPrevia(imagenes[id].img, selector.value, tratamiento.value)}")`;
@@ -268,6 +269,7 @@ function iniciarTallerFanzine() {
         aviso.textContent = "No pudimos leer esa imagen. Prueba con un JPG o PNG.";
       }
     };
+    ponedores[cara.id] = poner;
     entrada.addEventListener("change", () => poner(entrada.files[0]));
     ranura.addEventListener("dragover", e => { e.preventDefault(); ranura.classList.add("arrastrando"); });
     ranura.addEventListener("dragleave", () => ranura.classList.remove("arrastrando"));
@@ -286,6 +288,12 @@ function iniciarTallerFanzine() {
     rejilla.append(ranura);
   }
 
+  document.addEventListener("bm:al-fanzine", e => {
+    const libre = CARAS.find(c => !imagenes[c.id]);
+    if (!libre) { aviso.textContent = "Las ocho páginas ya tienen imagen: quita una (✕) y vuelve a mandar tu dibujo."; return; }
+    ponedores[libre.id](e.detail);
+    aviso.textContent = "Tu dibujo quedó en «" + libre.nombre + "». Puedes cambiarlo o quitarlo como cualquier imagen.";
+  });
   hoja.append(rejilla, luz);
   mesa.append(hoja);
   const mandos = nodo("div", "taller-mandos");

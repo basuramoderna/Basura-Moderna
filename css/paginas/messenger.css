@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Artistas como BM Messenger (18.0, js/messenger.js). Una ventana de BM//OS con el marco de cada estilo (--marco-…):
+   contactos a la izquierda, la conversación (con lo que dice el archivo) a la derecha y el banner como la publicidad
+   de los messengers de antes. La vista «Cartel» muestra el cartel de festival de siempre. En celular, app de chat.
+   ========================================================================== */
+@layer sitio {
+  .messenger {
+    --lista-fondo: color-mix(in srgb, var(--marco-luz) 88%, var(--marco));
+    --lista-tinta: var(--marco-tinta);
+    --verde-msn: #2fbf3a;
+    --ambar-msn: #f0b400;
+    --gris-msn: #8d8d8d;
+  }
+  :root:is([data-paleta="mate"], [data-paleta="acido"], [data-paleta="sinte"], [data-paleta="abisal"]) .messenger {
+    --lista-fondo: color-mix(in srgb, var(--marco) 70%, #000);
+  }
+  .messenger-ventana {
+    position: relative;
+    color: var(--marco-tinta);
+    font: 400 14px/1.35 Tahoma, Verdana, var(--letra-texto);
+  }
+  .messenger-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 3px 4px 3px 8px;
+    background: linear-gradient(90deg, var(--tirador), color-mix(in srgb, var(--tirador) 45%, var(--marco-luz)));
+    color: #fff;
+    font: 700 14px/1 "BM Chat", Tahoma, sans-serif;
+    letter-spacing: .03em;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, .45);
+  }
+  .messenger-icono {
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle at 30% 28%, #fff 0 2px, transparent 3px), radial-gradient(circle at 70% 28%, #fff 0 2px, transparent 3px), radial-gradient(circle, var(--verde-msn) 0 7px, #0b3d10 7px 9px, transparent 9px);
+  }
+  .messenger-titulo i {
+    width: 20px;
+    height: 18px;
+    margin-left: 2px;
+    background: var(--marco);
+    box-shadow: var(--relieve);
+  }
+  .messenger-titulo i:first-of-type { margin-left: auto; }
+  .messenger-herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--marco-sombra);
+    background: var(--marco);
+  }
+  .messenger-rotulo { font-weight: 700; }
+  .messenger-vista {
+    padding: 4px 10px;
+    border: 0;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font: 700 13px/1 "BM Chat", Tahoma, sans-serif;
+    box-shadow: var(--relieve);
+    cursor: var(--cursor-mano);
+  }
+  .messenger-vista[aria-pressed="true"] {
+    background: repeating-conic-gradient(var(--marco) 0 25%, var(--marco-claro) 0 50%) 0 0 / 2px 2px;
+    box-shadow: var(--hundido);
+  }
+  .messenger-sep { width: 1px; align-self: stretch; margin: 0 4px; background: var(--marco-sombra); box-shadow: 1px 0 0 var(--marco-luz); }
+  .messenger-leyenda { display: flex; align-items: center; gap: 4px; font-size: 13px; opacity: .9; }
+  .messenger-leyenda i { width: 10px; height: 10px; margin-left: 6px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .5); }
+  .estado-en-linea { --estado: var(--verde-msn); }
+  .estado-ausente { --estado: var(--ambar-msn); }
+  .estado-desconectado { --estado: var(--gris-msn); }
+  .messenger-leyenda i { background: var(--estado); }
+
+  .messenger-cuerpo { position: relative; }
+  .messenger-yo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+    background: linear-gradient(color-mix(in srgb, var(--elegido) 22%, var(--lista-fondo)), var(--lista-fondo));
+    border: 1px solid var(--marco-sombra);
+  }
+  .messenger-yo-foto {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    padding: 3px;
+    background: #fff;
+    border: 1px solid var(--marco-sombra);
+    box-shadow: 0 0 0 2px var(--verde-msn);
+    object-fit: contain;
+  }
+  /* el título ARTISTAS sigue ahí para los lectores de pantalla; a la vista, el «yo» del messenger */
+  .messenger-yo .titular { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .messenger-yo-nombre { margin: 0; font: 700 1.2rem/1.1 "BM Chat", Tahoma, sans-serif; color: var(--lista-tinta); }
+  .messenger-yo-mensaje { margin: 2px 0 0; font-size: 13px; color: var(--lista-tinta); }
+  .messenger-yo-mensaje b { color: var(--verde-msn); }
+
+  /* el buscador: la caja de «buscar un contacto» */
+  :root:is(*, [data-paleta]) .messenger .ventana-filtros {
+    margin: 6px 0;
+    padding: 0;
+    border: 1px solid var(--marco-sombra);
+    border-radius: 0;
+    background: var(--marco);
+    box-shadow: none;
+  }
+  :root:is(*, [data-paleta]) .messenger .ventana-filtros .ventana-barra {
+    min-height: 0;
+    margin: 0;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--marco-tinta);
+    font: 700 13px/1 "BM Chat", Tahoma, sans-serif;
+    text-shadow: none;
+    box-shadow: none;
+  }
+  :root:is(*, [data-paleta]) .messenger .ventana-filtros .ventana-barra::after { content: none; }
+  :root:is(*, [data-paleta]) .messenger .ventana-filtros .ventana-barra :is(button, .ventana-minimizar) { display: none; }
+  :root:is(*, [data-paleta]) .messenger .ventana-filtros .ventana-cuerpo { padding: 0 8px 8px; border: 0; background: none; }
+  :root:is(*, [data-paleta]) .messenger .filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+    background: none;
+  }
+  :root:is(*, [data-paleta]) .messenger .filtros label {
+    color: var(--marco-tinta);
+    font: 400 13px/1.2 Tahoma, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  :root:is(*, [data-paleta]) .messenger .filtros :is(input, select, button) { min-height: 0; padding: 5px 7px; }
+  .messenger .filtros label:first-child { grid-column: 1 / -1; }
+  :root:is(*, [data-paleta]) .messenger .filtros :is(input, select) {
+    width: 100%;
+    margin-top: 2px;
+    border: 0;
+    border-radius: 0;
+    background: var(--lista-fondo);
+    color: var(--lista-tinta);
+    font: 400 14px/1.2 Tahoma, sans-serif;
+    box-shadow: var(--hundido);
+  }
+  .messenger .filtros .enlace-linea { color: var(--marco-tinta); font-size: 13px; }
+  .messenger .filtros .artista-azar {
+    border: 0;
+    border-radius: 0;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font: 700 13px/1 "BM Chat", Tahoma, sans-serif;
+    text-shadow: none;
+    box-shadow: var(--relieve);
+  }
+  .messenger .cuenta-cartel {
+    margin: 2px 0 6px;
+    color: var(--marco-tinta);
+    font: 400 13px/1.2 Tahoma, sans-serif;
+    text-shadow: none;
+  }
+
+  /* la lista de contactos */
+  .messenger-contactos {
+    background: var(--lista-fondo);
+    color: var(--lista-tinta);
+    box-shadow: var(--hundido);
+  }
+  .messenger-grupo { padding: 2px 0; }
+  .messenger-grupo-titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 8px;
+    color: color-mix(in srgb, var(--tirador) 40%, var(--lista-tinta));
+    font: 700 14px/1.2 "BM Chat", Tahoma, sans-serif;
+    cursor: var(--cursor-mano);
+    list-style: none;
+  }
+  .messenger-grupo-titulo::-webkit-details-marker { display: none; }
+  .messenger-grupo-titulo::before { content: "▸"; display: inline-block; width: 1em; }
+  .messenger-grupo[open] > .messenger-grupo-titulo::before { content: "▾"; }
+  .messenger-grupo-cuenta { font-weight: 400; }
+  .messenger-filas { margin: 0; padding: 0 0 4px; list-style: none; }
+  .messenger-contacto {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    align-items: center;
+    gap: 7px;
+    padding: 3px 8px 3px 22px;
+    color: var(--lista-tinta);
+    text-decoration: none;
+  }
+  .messenger-contacto::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: var(--estado);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='5' cy='4.5' r='2.6'/%3E%3Ccircle cx='15' cy='4.5' r='2.6'/%3E%3Ccircle cx='10' cy='8' r='4.6'/%3E%3Cpath d='M2.5 20c0-5 3.4-7.6 7.5-7.6s7.5 2.6 7.5 7.6z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .messenger-contacto.es-grafico::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='1.5' y='6' width='17' height='11.5' rx='2'/%3E%3Crect x='6' y='3' width='8' height='4' rx='1'/%3E%3C/svg%3E");
+  }
+  /* los grupos que no se ven no se calculan ni se pintan */
+  .messenger-grupo { content-visibility: auto; contain-intrinsic-size: auto calc(var(--filas, 10) * 26px + 32px); }
+  .messenger-texto { display: flex; align-items: baseline; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .messenger-nombre { flex: none; max-width: 70%; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+  .messenger-mensaje { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-style: italic; font-size: 13px; opacity: .78; }
+  .estado-desconectado .messenger-nombre { font-weight: 400; }
+  .messenger-contacto:is(:hover, :focus-visible) {
+    background: var(--elegido);
+    color: #fff;
+    outline: 1px dotted var(--lista-tinta);
+    outline-offset: -1px;
+  }
+  .messenger-contacto:is(:hover, :focus-visible) .messenger-mensaje { opacity: 1; }
+
+  /* la conversación */
+  .messenger-charla { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+  .messenger-conversacion {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--marco);
+    border: 1px solid var(--marco-sombra);
+  }
+  .messenger-charla-cabeza {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border-bottom: 1px solid var(--marco-sombra);
+  }
+  .messenger-foto {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    padding: 4px;
+    background: #fff;
+    border: 1px solid var(--marco-sombra);
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, .3);
+  }
+  .messenger-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .messenger-iniciales { color: var(--tirador); font: 400 2rem/1 "BM Esten", var(--display); }
+  .messenger-para h3 { margin: 0; color: var(--marco-tinta); font: 700 1.35rem/1.1 "BM Chat", Tahoma, sans-serif; }
+  .messenger-para-rotulo { margin: 0; font-size: 13px; opacity: .8; }
+  .messenger-para-estado { margin: 2px 0 0; font-size: 13px; }
+  .messenger-para-estado::first-letter { color: var(--estado); }
+  .messenger-transcripcion {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 6px;
+    padding: 10px 12px;
+    overflow: auto;
+    background: var(--lista-fondo);
+    color: var(--lista-tinta);
+    box-shadow: var(--hundido);
+  }
+  .messenger-linea { margin: 0 0 8px; }
+  .messenger-quien { display: block; color: color-mix(in srgb, var(--tirador) 40%, var(--lista-tinta)); font-size: 13px; }
+  .messenger-dicho { display: block; padding-left: 14px; font-size: 15px; }
+  .messenger-dicho a { color: inherit; font-weight: 700; }
+  .messenger-aviso { margin: 0 0 6px; color: var(--gris-msn); font-style: italic; font-size: 13px; }
+  .messenger-archivo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px 14px;
+    padding: 4px 8px 4px 4px;
+    background: var(--marco);
+    box-shadow: var(--relieve);
+    width: fit-content;
+    max-width: 100%;
+  }
+  .messenger-archivo img { width: 42px; height: 42px; object-fit: cover; }
+  .messenger-archivo a { color: var(--marco-tinta); font-weight: 700; }
+  .messenger-redes { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .messenger-red {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px 2px 2px;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font-size: 13px;
+    text-decoration: none;
+    box-shadow: var(--relieve);
+  }
+  .messenger-red .icono-cromo { width: 20px; height: 20px; }
+  .messenger-acciones { display: flex; gap: 8px; padding: 0 6px 8px; }
+  :root:is(*, [data-paleta]) .messenger-acciones .boton {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 0;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font: 700 14px/1 "BM Chat", Tahoma, sans-serif;
+    text-shadow: none;
+    box-shadow: var(--relieve);
+  }
+  :root:is(*, [data-paleta]) .messenger-acciones .boton:active { box-shadow: var(--hundido); }
+  .messenger-publicidad { position: relative; flex: none; overflow: hidden; border: 1px solid var(--marco-sombra); background: #000; }
+  .messenger-publicidad-rotulo {
+    position: absolute;
+    z-index: 20;
+    top: 4px;
+    right: 6px;
+    padding: 1px 5px;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font: 700 13px/1.3 Tahoma, sans-serif;
+    letter-spacing: .08em;
+  }
+  @keyframes zumbido-ventana {
+    0%, 100% { translate: 0 0; }
+    15% { translate: -9px 3px; }
+    30% { translate: 8px -4px; }
+    45% { translate: -7px -2px; }
+    60% { translate: 6px 4px; }
+    75% { translate: -4px 1px; }
+  }
+  .messenger-ventana.zumbando { animation: zumbido-ventana .45s steps(6) 1; }
+
+  /* vistas: contactos (lista + conversación) o cartel */
+  .messenger-ventana[data-vista="contactos"] .cartel-festival { display: none; }
+  .messenger-ventana[data-vista="cartel"] :is(.messenger-contactos, .messenger-charla) { display: none; }
+
+  /* barra de abajo */
+  .messenger-barra {
+    background: var(--marco);
+    color: var(--marco-tinta);
+    border-top: 1px solid var(--marco-luz);
+    box-shadow: inset 0 1px 0 var(--marco-sombra);
+  }
+  .messenger-estado {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 3px 8px;
+    overflow: hidden;
+    font: 400 13px/1.2 Tahoma, sans-serif;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    box-shadow: inset 1px 1px 0 var(--marco-sombra), inset -1px -1px 0 var(--marco-luz);
+  }
+  .messenger [data-ranura="menu"] .localidades a {
+    border: 0;
+    border-radius: 0;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font: 700 13px/1 "BM Chat", Tahoma, sans-serif;
+    text-shadow: none;
+    box-shadow: var(--relieve);
+  }
+  .messenger [data-ranura="menu"] .localidades a[aria-current="page"] {
+    background: var(--elegido);
+    color: #fff;
+    box-shadow: var(--hundido);
+  }
+
+  /* ================= computador ================= */
+  @media (min-width: 1000px) {
+    html.en-programa .messenger {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      padding: 12px clamp(10px, 2vw, 28px) 0;
+    }
+    html.en-programa .messenger-ventana {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      width: auto;
+      max-width: none;
+      min-height: 0;
+      margin: 0 0 10px;
+      padding: 3px;
+      background: var(--marco);
+      box-shadow: var(--relieve), 8px 8px 0 rgba(0, 0, 0, .45);
+    }
+    html.en-programa .messenger-cuerpo {
+      display: grid;
+      grid-template-columns: clamp(320px, 33%, 470px) minmax(0, 1fr);
+      gap: 6px;
+      min-height: 0;
+      padding: 6px;
+    }
+    html.en-programa .messenger-lista { display: flex; flex-direction: column; min-height: 0; }
+    html.en-programa .messenger-contactos { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+    html.en-programa .messenger-charla { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+    /* el banner achicado, como publicidad: sin su fondo de tele (ahí no se alcanza a ver y redibujarla achicada en cada
+       cuadro duplicaba la CPU en reposo; en celular, y en las otras páginas, la tele sigue) */
+    html.en-programa .messenger-publicidad .cab-seccion { zoom: .36; }
+    html.en-programa .messenger-publicidad .pantalla-fondo { display: none; }
+    html.en-programa .messenger-ventana[data-vista="cartel"] .cartel-festival {
+      grid-column: 2;
+      grid-row: 1;
+      min-height: 0;
+      margin: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+  }
+
+  /* ================= celular: app de chat ================= */
+  @media (max-width: 999px) {
+    .messenger { padding: 0 0 14px; }
+    .messenger-ventana { width: auto; margin: 0; padding: 0; background: var(--marco); }
+    .messenger-titulo i { display: none; }
+    .messenger-cuerpo { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+    .messenger-charla { display: contents; }
+    .messenger-conversacion { display: none; }
+    .messenger-publicidad { order: -1; margin: 0 -8px; border: 0; }
+    .messenger-publicidad-rotulo { display: none; }
+    .messenger-ventana[data-vista="cartel"] .messenger-charla { display: contents; }
+    .messenger-leyenda { flex-basis: 100%; flex-wrap: wrap; }
+    .messenger-contacto { grid-template-columns: 30px minmax(0, 1fr); min-height: 48px; padding: 6px 10px 6px 14px; border-bottom: 1px solid color-mix(in srgb, var(--lista-tinta) 12%, transparent); }
+    .messenger-contacto::before { width: 28px; height: 28px; }
+    .messenger-grupo { contain-intrinsic-size: auto calc(var(--filas, 10) * 49px + 36px); }
+    .messenger-texto { flex-direction: column; align-items: flex-start; gap: 1px; white-space: normal; }
+    .messenger-nombre { max-width: 100%; font-size: 15px; }
+    .messenger-mensaje { font-size: 13px; }
+    .messenger-barra { margin: 0 8px; }
+    .messenger .cartel-festival { margin: 0; }
+  }
+}

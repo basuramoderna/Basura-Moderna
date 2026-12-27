@@ -16,9 +16,16 @@ function iniciarArchivo(tocatas) {
   consulta.value = params.get("q") || "";
   if (ciudades.includes(params.get("ciudad"))) ciudad.value = params.get("ciudad");
   if (anios.includes(params.get("anio"))) anio.value = params.get("anio");
+  // 18.0: en el poste (Tocatas) el muro muestra un año a la vez, el que elige la barra de años (js/poste.js): parte en el
+  // año en curso (o el último con tocatas) y los años no se pliegan. Sin filtros en la dirección, se elige aquí.
+  const enPoste = Boolean(muro.closest('[data-programa="poste"]'));
+  if (enPoste && !params.has("anio") && !params.get("q") && !params.get("ciudad")) {
+    const esteAnio = hoyEnChile().slice(0, 4);
+    anio.value = anios.includes(esteAnio) ? esteAnio : anios.find(a => a < esteAnio) || anios[0] || "";
+  }
   // Años plegables: en el computador todos parten abiertos; en el celular, solo el año en curso
   // (así llegar a Artistas no carga las 70 miniaturas). Con cualquier búsqueda o filtro, todo se abre.
-  const abiertos = new Set(matchMedia("(max-width: 760px)").matches ? anios.slice(0, 1) : anios);
+  const abiertos = new Set(matchMedia("(max-width: 760px)").matches && !enPoste ? anios.slice(0, 1) : anios);
   function pintar() {
     const texto = normalizar(consulta.value);
     const seleccion = eventos.filter(e =>
@@ -51,6 +58,7 @@ function iniciarArchivo(tocatas) {
       if (anioEvento !== anioActual) {
         anioActual = anioEvento;
         const separador = nodo("h3", "banner-anio");
+        separador.dataset.anio = anioEvento;
         if (filtrando) separador.append(nodo("span", "", anioEvento));
         else {
           const abierto = abiertos.has(anioEvento);
@@ -75,6 +83,8 @@ function iniciarArchivo(tocatas) {
       const ficha = fichaURL(evento.id);
       const destino = ficha + (cambios.size ? (ficha.includes("?") ? "&" : "?") + cambios.toString() : "");
       const tarjeta = enlace("", destino, "afiche-card");
+      tarjeta.id = "t-" + evento.id;  // 18.0: «Volver al archivo» de la ficha vuelve a este afiche
+      tarjeta.dataset.anio = anioEvento;
       if (evento.afiche) {
         const img = imagen(evento.mini || evento.afiche, "");
         img.loading = "lazy";
@@ -188,8 +198,10 @@ function iniciarFicha(tocatas, buscarArtista) {
     if (params.has(clave)) vuelta.set(clave, params.get(clave));
   }
   const volver = document.getElementById("volver-archivo");
-  if (vuelta.size) volver.href = "tocatas/?" + vuelta + "#archivo";
   const evento = tocatas.find(t => t.id === id);
+  // 18.0: vuelve al afiche exacto en el muro (su año, si no venía con filtros)
+  if (evento && !vuelta.size) vuelta.set("anio", evento.fecha.slice(0, 4));
+  if (vuelta.size || evento) volver.href = "tocatas/" + (vuelta.size ? "?" + vuelta : "") + (evento ? "#t-" + evento.id : "#archivo");
   ficha.replaceChildren();
   if (!evento) {
     volver.remove();

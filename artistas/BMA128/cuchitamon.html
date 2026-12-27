@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-ficha="cuchitamon" data-codigo="BMA128" data-version="17.4">
+<html lang="es-CL" data-ficha="cuchitamon" data-codigo="BMA128" data-version="18.0">
   <head>
     <meta charset="utf-8">
     <base href="../../">
@@ -62,15 +62,16 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=2ebe51df59">
+    <link rel="stylesheet" href="css/todo.css?v=22795f355c">
     <!-- /comun -->
-    <!-- comun:scripts artistas -->
+    <!-- comun:scripts artistas fichas -->
     <script src="js/textos.js?v=f51c34d5af" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
-    <script src="js/comun.js?v=20f35f2cd0" defer></script>
+    <script src="js/comun.js?v=efc67dc71a" defer></script>
     <script src="js/artistas.js?v=9e11521b88" defer></script>
-    <script src="js/y2k.js?v=826eda8a30" defer></script>
-    <script src="js/ps2.js?v=338d66565d" defer></script>
+    <script src="js/fichas.js?v=c465644d76" defer></script>
+    <script src="js/y2k.js?v=d3e46f1045" defer></script>
+    <script src="js/ps2.js?v=80eaa3e671" defer></script>
     <script src="js/webcore.js?v=e828185c40" defer></script>
     <script src="js/ventanitas.js?v=14b85df879" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
@@ -78,7 +79,7 @@
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
-  <body class="pagina-artistas pagina-ficha-artista">
+  <body data-sonidos="carta" class="pagina-artistas pagina-ficha-artista">
     <!-- comun:cabecera -->
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
@@ -100,12 +101,19 @@
       </nav>
     </header>
     <!-- /comun -->
-    <main id="principal" class="ancho seccion ficha ficha-artista">
-      <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <a id="volver-artistas" class="boton boton-secundario volver-archivo" href="artistas/">← Volver a artistas</a>
-      <article id="ficha-artista">
-        <h1>Ficha de artista</h1>
-      </article>
+    <main id="principal" class="ancho seccion ficha ficha-artista carpeta-cartas" data-programa="carpeta-cartas">
+      <div class="carpeta-cartas-mesa">
+        <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
+        <a id="volver-artistas" class="boton boton-secundario volver-archivo" href="artistas/">← Volver a artistas</a>
+        <article id="ficha-artista">
+          <h1>Ficha de artista</h1>
+        </article>
+      </div>
+      <div class="programa-barra carpeta-cartas-barra">
+        <div data-ranura="controles"></div>
+        <p class="ficha-rotulo" aria-hidden="true">CARTA COLECCIONABLE · AMIGOS, VECINOS, PARIENTES</p>
+        <div data-ranura="menu"></div>
+      </div>
     </main>
     <!-- comun:pie -->
     <footer class="pie">

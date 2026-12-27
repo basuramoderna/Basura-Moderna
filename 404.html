@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="17.4">
+<html lang="es-CL" data-version="18.0">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -238,14 +238,14 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=2ebe51df59">
+    <link rel="stylesheet" href="css/todo.css?v=22795f355c">
     <!-- /comun -->
     <!-- comun:scripts -->
     <script src="js/textos.js?v=f51c34d5af" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
-    <script src="js/comun.js?v=20f35f2cd0" defer></script>
-    <script src="js/y2k.js?v=826eda8a30" defer></script>
-    <script src="js/ps2.js?v=338d66565d" defer></script>
+    <script src="js/comun.js?v=efc67dc71a" defer></script>
+    <script src="js/y2k.js?v=d3e46f1045" defer></script>
+    <script src="js/ps2.js?v=80eaa3e671" defer></script>
     <script src="js/webcore.js?v=e828185c40" defer></script>
     <script src="js/ventanitas.js?v=14b85df879" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
@@ -275,7 +275,16 @@
       </nav>
     </header>
     <!-- /comun -->
-    <main id="principal" class="ancho seccion">
+    <main id="principal" class="ancho seccion pantalla-error">
+      <!-- 18.0: la pantalla de error de BM//OS (css/paginas/panel.css), con la ventana y los accesos de siempre encima -->
+      <pre class="pantalla-error-texto" aria-hidden="true"> BM//OS 
+Se produjo una excepción 404 en LA_RATA.VXD:0028:C0011E36.
+La página que buscabas no está en ninguna ranura de la memory card.
+
+  *  Revisa que la dirección esté bien escrita.
+  *  Aprieta Ir al inicio o usa los accesos directos.
+
+Presiona cualquier enlace para continuar _</pre>
       <div class="ventana ventana-aviso error-404" role="alert">
         <div class="ventana-barra"><span>error_404.exe</span></div>
         <div class="ventana-cuerpo">

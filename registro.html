@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="17.4">
+<html lang="es-CL" data-version="18.0">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -50,15 +50,16 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=2ebe51df59">
+    <link rel="stylesheet" href="css/todo.css?v=22795f355c">
     <!-- /comun -->
-    <!-- comun:scripts registro -->
+    <!-- comun:scripts registro buzon -->
     <script src="js/textos.js?v=f51c34d5af" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
-    <script src="js/comun.js?v=20f35f2cd0" defer></script>
+    <script src="js/comun.js?v=efc67dc71a" defer></script>
     <script src="js/registro.js?v=2644a54491" defer></script>
-    <script src="js/y2k.js?v=826eda8a30" defer></script>
-    <script src="js/ps2.js?v=338d66565d" defer></script>
+    <script src="js/buzon.js?v=ebbeda36e0" defer></script>
+    <script src="js/y2k.js?v=d3e46f1045" defer></script>
+    <script src="js/ps2.js?v=80eaa3e671" defer></script>
     <script src="js/webcore.js?v=e828185c40" defer></script>
     <script src="js/ventanitas.js?v=14b85df879" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
@@ -66,7 +67,7 @@
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
-  <body class="pagina-registro">
+  <body data-sonidos="buzon" class="pagina-registro">
     <!-- comun:cabecera -->
     <a class="saltar" href="#principal">Saltar al contenido</a>
     <div class="cabecera-identidad"><div class="ancho cabecera-interior"><span>Colectivo artístico <strong>Basura Moderna</strong></span></div></div>
@@ -88,41 +89,55 @@
       </nav>
     </header>
     <!-- /comun -->
-    <main id="principal">
-      <section class="ancho seccion" aria-labelledby="titulo-registro">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h1 class="caja-titulo" id="titulo-registro">MANDA TU REGISTRO</h1><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="ventana ventana-feedback ventana-registro">
-          <div class="ventana-barra"><span>subir_registro.exe</span></div>
-          <div class="ventana-cuerpo">
-            <p class="feedback-bajada">¿Sacaste fotos en una de nuestras tocatas? Mándalas y entran al archivo con tu nombre.</p>
-            <form id="form-registro" class="form-feedback form-registro" enctype="multipart/form-data">
-              <div class="registro-tocata-elegida">
-                <label>Tocata <select name="tocata" id="registro-tocata" required></select></label>
-                <figure class="registro-afiche" id="registro-afiche" aria-live="polite"></figure>
-              </div>
-              <label>Nombre y apellido <input name="nombre" type="text" maxlength="100" required autocomplete="name"></label>
-              <label>Alias <small>(opcional, si quieres que el crédito diga otro nombre)</small> <input name="alias" type="text" maxlength="60" autocomplete="nickname"></label>
-              <label>Tu correo <small>(opcional, por si tenemos que preguntarte algo)</small> <input name="correo" type="email" maxlength="120" autocomplete="email"></label>
-              <label>Fotos en un .zip <small>(hasta 100 MB)</small> <input name="fotos" type="file" accept=".zip,application/zip,application/x-zip-compressed"></label>
-              <label>…o un enlace <small>(Drive, WeTransfer, Dropbox…; útil si pesan más)</small> <input name="enlace" type="url" maxlength="400" placeholder="https://"></label>
-              <div class="caja-privacidad registro-terminos" id="terminos">
-                <p><strong>Antes de enviar:</strong></p>
-                <ul>
-                  <li>Las fotos tienen que ser tuyas, o de alguien que te dio permiso para mandarlas.</li>
-                  <li>Al enviarlas autorizas a Basura Moderna a publicarlas y usarlas, sin plazo, en este sitio, en sus redes y en su archivo, siempre con tu crédito. La autoría sigue siendo tuya.</li>
-                  <li>Es una colaboración <strong>sin pago</strong>.</li>
-                  <li>Nosotrxs elegimos qué fotos publicar: el archivo muestra una selección, no todo lo que llega. Lo que no se elija se borra.</li>
-                  <li>Lo que pasa con tus datos está en la <a href="privacidad#si-nos-escribes">política de privacidad</a>.</li>
-                </ul>
-              </div>
-              <label class="feedback-tecnico registro-acepto"><input type="checkbox" name="acepto" required> Acepto estas condiciones.</label>
-              <label class="feedback-trampa" aria-hidden="true">No llenar <input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label>
-              <button type="submit" class="boton rojo">Enviar registro</button>
-              <p class="feedback-estado" id="registro-estado" role="status"></p>
-            </form>
+    <main id="principal" class="buzon" data-programa="buzon">
+      <!-- 18.0: el formulario es una hoja con calco en una tabla con pinza, y al lado el buzón de BM//OS
+           (js/buzon.js, css/paginas/buzon.css). El formulario y lo que manda son los mismos. -->
+      <div class="buzon-mesa">
+        <section class="ancho seccion" aria-labelledby="titulo-registro">
+          <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h1 class="caja-titulo" id="titulo-registro">MANDA TU REGISTRO</h1><span class="cinta-titulo" aria-hidden="true"></span></div>
+          <div class="ventana ventana-feedback ventana-registro">
+            <div class="ventana-barra"><span>subir_registro.exe</span></div>
+            <div class="ventana-cuerpo">
+              <p class="feedback-bajada">¿Sacaste fotos en una de nuestras tocatas? Mándalas y entran al archivo con tu nombre.</p>
+              <form id="form-registro" class="form-feedback form-registro" enctype="multipart/form-data">
+                <div class="registro-tocata-elegida">
+                  <label>Tocata <select name="tocata" id="registro-tocata" required></select></label>
+                  <figure class="registro-afiche" id="registro-afiche" aria-live="polite"></figure>
+                </div>
+                <label>Nombre y apellido <input name="nombre" type="text" maxlength="100" required autocomplete="name"></label>
+                <label>Alias <small>(opcional, si quieres que el crédito diga otro nombre)</small> <input name="alias" type="text" maxlength="60" autocomplete="nickname"></label>
+                <label>Tu correo <small>(opcional, por si tenemos que preguntarte algo)</small> <input name="correo" type="email" maxlength="120" autocomplete="email"></label>
+                <label>Fotos en un .zip <small>(hasta 100 MB)</small> <input name="fotos" type="file" accept=".zip,application/zip,application/x-zip-compressed"></label>
+                <label>…o un enlace <small>(Drive, WeTransfer, Dropbox…; útil si pesan más)</small> <input name="enlace" type="url" maxlength="400" placeholder="https://"></label>
+                <div class="caja-privacidad registro-terminos" id="terminos">
+                  <p><strong>Antes de enviar:</strong></p>
+                  <ul>
+                    <li>Las fotos tienen que ser tuyas, o de alguien que te dio permiso para mandarlas.</li>
+                    <li>Al enviarlas autorizas a Basura Moderna a publicarlas y usarlas, sin plazo, en este sitio, en sus redes y en su archivo, siempre con tu crédito. La autoría sigue siendo tuya.</li>
+                    <li>Es una colaboración <strong>sin pago</strong>.</li>
+                    <li>Nosotrxs elegimos qué fotos publicar: el archivo muestra una selección, no todo lo que llega. Lo que no se elija se borra.</li>
+                    <li>Lo que pasa con tus datos está en la <a href="privacidad#si-nos-escribes">política de privacidad</a>.</li>
+                  </ul>
+                </div>
+                <label class="feedback-tecnico registro-acepto"><input type="checkbox" name="acepto" required> Acepto estas condiciones.</label>
+                <label class="feedback-trampa" aria-hidden="true">No llenar <input name="sitio_web" type="text" tabindex="-1" autocomplete="off"></label>
+                <button type="submit" class="boton rojo">Enviar registro</button>
+                <p class="feedback-estado" id="registro-estado" role="status"></p>
+              </form>
+            </div>
           </div>
+        </section>
+        <div class="buzon-caja" aria-hidden="true">
+          <span class="buzon-cuerpo"><span class="buzon-ranura"></span><span class="buzon-letrero">CORREO · BM//OS</span></span>
+          <span class="buzon-bandera"></span>
+          <span class="buzon-poste"></span>
         </div>
-      </section>
+      </div>
+      <div class="programa-barra buzon-barra">
+        <div data-ranura="controles"></div>
+        <p class="ficha-rotulo" aria-hidden="true">BUZÓN DE REGISTROS · BM//OS</p>
+        <div data-ranura="menu"></div>
+      </div>
     </main>
     <!-- comun:pie -->
     <footer class="pie">

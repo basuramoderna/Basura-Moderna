@@ -2,6 +2,53 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.0
+
+Cada página es un programa (o un aparato) de BM//OS, con su propia interfaz. Contenido, funciones y logros, los mismos; cambia cómo se presentan. Inicio no cambia (es la portada). Los 11 estilos cambian todas las páginas.
+
+- **Fijo en todas las páginas:** la barra de sistema de arriba; el menú del sitio, en computador siempre en la barra de abajo de cada programa (a la derecha, con sonido y movimiento a la izquierda) y en celular en el dock de siempre; y el pie con los botones 88×31. En computador cada programa ocupa la pantalla y lo largo se scrollea por dentro; en pantallas bajas (laptops) tiene un alto mínimo y la página baja un poco hasta el pie. En celular, cada uno tiene su versión de bolsillo.
+- **Tocatas = poste de afiches:**
+  - Muro de cemento con restos de afiches viejos; cada afiche pegado con scotch y engrudo, un poco chueco, con su rótulo a máquina y la fecha a plumón.
+  - El banner es el afiche más grande, arriba del muro. El buscador es un aviso fotocopiado pegado con scotch.
+  - El plano del circuito (mapa, ciudades y ficha del local) es un mapa doblado pegado al costado.
+  - **Barra de años abajo (una huincha de medir):** el muro muestra un año a la vez (parte en el año en curso), con cuántas tocatas hay en cada uno; se arrastra, se hace clic en un año o se usan las flechas. Al escribir una búsqueda, el muro muestra todos los años y al borrarla vuelve al año que estaba. «TODO» muestra el archivo entero. La vista Lista sigue igual.
+  - «← Volver al archivo» de cada ficha vuelve al afiche exacto, en su año.
+  - En celular, la barra de años queda pegada arriba del muro.
+- **Artistas = BM Messenger:**
+  - Los mismos nombres del cartel como contactos, agrupados por región, con un estado sacado del archivo: verde si toca pronto, amarillo si tocó (o hizo afiches o fotos) en el último año, gris si fue antes. Al lado, su «mensaje personal»: cuándo toca, o su género y ciudad.
+  - Al pasar el mouse por un contacto, la ventana de conversación muestra lo que dice el archivo (lo cuenta LA RATA): cuántas tocatas, la próxima, la última, de dónde es, a qué suena, sus discos y sus redes. Clic abre su ficha. Botón «¡Zumbido!».
+  - El banner es la publicidad del messenger. «Ver: Cartel» muestra el cartel de festival de siempre. El buscador filtra las dos vistas.
+  - En celular, como app de chat.
+- **Radio = minicomponente:**
+  - Parlantes con rejilla a los lados.
+  - Frente de metal con pantalla: 66.6 en segmentos, letrero que corre, la última fuente que se puso a sonar y la hora de Chile.
+  - Botones de función con luz (Tuner, FM, Video, CD, Cabina) que llevan a cada unidad del rack. El banner es la carátula.
+  - Cada sección es una unidad con su placa, sus tornillos y sus pantallas con bisel. Todas siguen montadas: lo que suena no se corta al cambiar.
+  - La rotación semanal va enmarcada en el cambiador de discos, igual por dentro, con el reproductor oculto y los discos girando con sus portadas.
+  - En celular, el frente queda pegado arriba.
+- **Ticketera y entradas = tótem de autoatención:**
+  - Cartel luminoso (el banner) y pantalla con bisel y barra de pasos: 1 Elige, 2 Entradas, 3 Paga en Flow, 4 Tu QR (se prende cuando aparecen las entradas).
+  - Abajo, el lector de pago, el teclado y la ranura por donde sale la entrada.
+  - «Cómo funciona» y «¿Organizas una tocata?» son tarjetas plastificadas a un costado; las preguntas frecuentes, la tarjeta AYUDA al otro.
+  - La compra con Flow es la misma.
+- **Ficha de tocata = estuche de CD abierto:** la tapa con el afiche bajo el plástico, la bisagra, la contratapa de papel con el título y los datos, el disco asomado (gira al pasar el mouse) y la lista de temas (el cartel, numerado). La descripción y la nota de archivo son el librito; los botones de abajo, los de un reproductor.
+- **Ficha de artista = carta coleccionable:** marco con brillo holográfico que sigue al mouse, nombre recortado, región, géneros y redes. Lo que hay en el archivo son sus números. Discos, tocatas, afiches y fotos, en fundas de carpeta.
+- **Laucha, accesorios de BM//OS:**
+  - **Mapa de caracteres** en Tipografías: eliges una letra del colectivo, juntas caracteres y los copias.
+  - **Cuadro «Abrir»** en Publicaciones, con el nombre del fanzine elegido y el botón Abrir.
+  - **Bloc de notas** para leer Habla Basura.
+  - **«Al fanzine»** en capas.exe: lo que dibujas en el Paint pasa a la primera página libre de «Haz tu fanzine».
+- **Privacidad = Panel de control:** la política completa, con un panel al costado para ir a cada parte y las tablas como listas de Windows. El texto es el mismo.
+- **Feedback y Registro:** el formulario es una hoja con calco en una tabla con pinza (asoma la copia azul), y al lado el buzón de BM//OS, que sube la bandera al mandar.
+- **404:** pantalla de error de BM//OS, con la ventana y los accesos de siempre.
+- **Materiales nuevos, todos teñidos por cada estilo:**
+  - Texturas hechas desde cero: muro con restos de afiches y arrugas de engrudo (`herramientas/texturas_18.py`).
+  - 16 sonidos sintetizados desde cero, uno por aparato: afiche que se pega, rasgado, corchetera, muesca, zumbido, conexión, mensaje, tecla, bandeja de CD, casetera, pitido, impresora, estuche, carta, aviso y buzón (`herramientas/sintetizar_sonidos.py`). Solo se bajan en la página que los usa y respetan el botón de sonido.
+  - Letras nuevas (licencias en `assets/fuentes/AVISO.txt`): VT323, Special Elite, Permanent Marker, Rubik Glitch, Black Ops One, Pixelify Sans, Rubik Wet Paint y los segmentos DSEG7 y DSEG14, reducidas a los caracteres del español.
+  - Las variables del marco de Paint (`--marco-…`) pasan a ser de todo BM//OS, y se suman las de aparatos (`--aparato-…`, `--pantalla-…`) y papel (`--hoja-…`, `--scotch`): así los 11 estilos tiñen todos los programas.
+- **Rendimiento:** Tocatas carga un año de afiches a la vez y gasta menos CPU en reposo (en computador, de ~19 % a ~10 %). En los banners chicos (la publicidad del messenger y el cartel del tótem) el fondo de tele no corre: ahí no se alcanzaba a ver y duplicaba la CPU en reposo. En celular y en las demás páginas, la tele sigue. Los íconos de los contactos son una máscara de CSS y los grupos que no se ven no se dibujan.
+- Inicio: sin cambios.
+
 ### Versión 17.4
 
 - **Ruido de la tele como antes:** la forma «más rápida» de la 17.3 de generar el grano de la tele resultó más lenta al medirla (20 ms contra 12 ms las doce texturas en Chromium). Vuelve el código de la 17.2. Se queda lo que sí ayuda: la nieve se genera en un rato libre y no durante la carga.

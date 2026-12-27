@@ -1,0 +1,269 @@
+/* ==========================================================================
+   La Ticketera (y cada entradas/<id>) como tótem de autoatención (18.0, js/totem.js). Gabinete de metal con el cartel
+   luminoso (el banner), la pantalla con bisel y la barra de pasos, y abajo el lector de pago, el teclado y la ranura
+   por donde sale la entrada. A los costados, tarjetas plastificadas: cómo funciona, ¿organizas una tocata? y AYUDA.
+   Colores del aparato de cada estilo (--aparato-…, --pantalla-…) y del papel (--hoja-…).
+   ========================================================================== */
+@layer sitio {
+  .totem {
+    --metal: repeating-linear-gradient(90deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px), linear-gradient(90deg, var(--aparato-sombra), var(--aparato) 8%, color-mix(in srgb, var(--aparato-luz) 40%, var(--aparato)) 50%, var(--aparato) 92%, var(--aparato-sombra));
+    --tornillo: radial-gradient(circle, color-mix(in srgb, var(--aparato-luz) 80%, #fff) 0 1px, var(--aparato-sombra) 1.5px 3px, transparent 3.5px);
+    position: relative;
+  }
+  .totem-maquina {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 18px 14px;
+    border-radius: 28px 28px 10px 10px;
+    background: var(--tornillo) 12px 12px / 8px 8px no-repeat, var(--tornillo) calc(100% - 12px) 12px / 8px 8px no-repeat, var(--metal);
+    color: var(--aparato-tinta);
+    box-shadow: inset 0 0 0 3px var(--aparato-sombra), inset 0 3px 0 6px color-mix(in srgb, var(--aparato-luz) 25%, transparent), 10px 12px 0 rgba(0, 0, 0, .45);
+  }
+  /* el cartel luminoso */
+  .totem-cartel {
+    flex: none;
+    position: relative;
+    overflow: hidden;
+    border: 6px solid #050505;
+    border-radius: 14px 14px 4px 4px;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--aparato-luz) 40%, #000), 0 0 26px color-mix(in srgb, var(--aparato-acento) 45%, transparent);
+  }
+  .totem-cartel .cab-seccion.banner { margin: 0; }
+  /* la pantalla */
+  .totem-pantalla {
+    position: relative;
+    min-height: 0;
+    padding: 12px;
+    border: 14px solid #060606;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--pantalla) 35%, #0b0b0b);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--aparato-luz) 35%, #000), inset 0 0 30px rgba(0, 0, 0, .8);
+  }
+  .totem-pantalla::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+    background: linear-gradient(115deg, rgba(255, 255, 255, .07) 0 22%, transparent 23%);
+    pointer-events: none;
+  }
+  .totem-pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+  .totem-pasos li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+    background: color-mix(in srgb, var(--pantalla-tinta) 12%, #111);
+    color: color-mix(in srgb, var(--pantalla-tinta) 55%, #777);
+    font: 400 1.05rem/1 "BM Terminal", var(--mono);
+    text-transform: uppercase;
+  }
+  .totem-pasos li:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
+  .totem-pasos b { font: 400 1.2rem/1 "BM Segmentos", var(--mono); }
+  .totem-maquina[data-paso="1"] .totem-pasos li[data-paso="1"],
+  .totem-maquina[data-paso="2"] .totem-pasos li[data-paso="2"],
+  .totem-maquina[data-paso="3"] .totem-pasos li[data-paso="3"],
+  .totem-maquina[data-paso="4"] .totem-pasos li[data-paso="4"] {
+    background: var(--aparato-acento);
+    color: #fff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, .6);
+  }
+  .totem-maquina:is([data-paso="2"], [data-paso="3"], [data-paso="4"]) .totem-pasos li[data-paso="1"],
+  .totem-maquina:is([data-paso="3"], [data-paso="4"]) .totem-pasos li[data-paso="2"],
+  .totem-maquina[data-paso="4"] .totem-pasos li[data-paso="3"] { color: var(--pantalla-tinta); }
+  .totem .totem-pantalla .seccion { width: auto; max-width: none; margin: 0; padding: 0; }
+  .totem .totem-pantalla .titular { justify-content: flex-start; margin: 0 0 10px; }
+  .totem .totem-pantalla .cinta-titulo { display: none; }
+  .totem .totem-pantalla .caja-titulo { transform: scale(.8) rotate(-.5deg); transform-origin: left center; }
+
+  /* el panel de abajo: lector, teclado e impresora (decorativos) */
+  .totem-panel {
+    flex: none;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 4px 6px 0;
+  }
+  .totem-lector {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+    color: color-mix(in srgb, var(--aparato-tinta) 80%, transparent);
+    font: 400 13px/1 "BM Esten", var(--display);
+    letter-spacing: .1em;
+  }
+  .totem-lector i {
+    width: 120px;
+    height: 16px;
+    border-radius: 3px;
+    background: linear-gradient(#000, #1a1a1a);
+    box-shadow: inset 0 3px 4px #000, 0 1px 0 var(--aparato-luz), 0 0 0 3px color-mix(in srgb, var(--aparato-acento) 70%, #000);
+  }
+  .totem-teclado { display: grid; grid-template-columns: repeat(6, 26px); gap: 4px; }
+  .totem-teclado i {
+    display: grid;
+    place-items: center;
+    height: 20px;
+    border-radius: 3px;
+    background: linear-gradient(color-mix(in srgb, var(--aparato-luz) 70%, #fff), color-mix(in srgb, var(--aparato-sombra) 30%, var(--aparato-luz)));
+    color: #111;
+    font: 700 11px/1 var(--mono);
+    font-style: normal;
+    box-shadow: 0 2px 0 var(--aparato-sombra);
+  }
+  .totem-impresora {
+    position: relative;
+    justify-self: end;
+    width: 150px;
+    height: 16px;
+    border-radius: 3px;
+    background: linear-gradient(#000, #222);
+    box-shadow: inset 0 3px 4px #000, 0 1px 0 var(--aparato-luz);
+  }
+  .totem-boleto {
+    position: absolute;
+    top: 8px;
+    left: 14px;
+    right: 14px;
+    height: 34px;
+    padding: 8px 6px 0;
+    background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(0, 0, 0, .08) 6px 7px), var(--hoja);
+    color: var(--hoja-tinta);
+    font: 400 11px/1 "BM Esten", var(--display);
+    font-style: normal;
+    letter-spacing: .1em;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 92% 100%, 84% 86%, 76% 100%, 68% 86%, 60% 100%, 52% 86%, 44% 100%, 36% 86%, 28% 100%, 20% 86%, 12% 100%, 4% 86%, 0 100%);
+    transform: translateY(-26px);
+    z-index: -1;
+  }
+  @keyframes sacar-boleto { to { transform: translateY(0); } }
+  .totem-maquina.imprimiendo .totem-boleto { animation: sacar-boleto .9s steps(9) forwards; }
+  :root.quieto .totem-maquina.imprimiendo .totem-boleto { animation: none; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .totem-maquina.imprimiendo .totem-boleto { animation: none; transform: none; } }
+
+  /* ---- tarjetas plastificadas de los costados ---- */
+  .totem :is(.totem-instrucciones, .totem-ayuda, .totem-organiza) {
+    position: relative;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 16px 16px 18px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .5), transparent 30%), var(--hoja);
+    color: var(--hoja-tinta);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5), 0 0 0 1px rgba(0, 0, 0, .35), 5px 6px 0 rgba(0, 0, 0, .4);
+  }
+  .totem :is(.totem-instrucciones, .totem-ayuda, .totem-organiza)::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #8a8a8a 45%, #2a2a2a);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+  }
+  .totem :is(.totem-instrucciones, .totem-ayuda) .titular { justify-content: flex-start; margin: 4px 0 10px; }
+  .totem :is(.totem-instrucciones, .totem-ayuda) .cinta-titulo { display: none; }
+  .totem :is(.totem-instrucciones, .totem-ayuda) .caja-titulo { transform: scale(.72) rotate(-1deg); transform-origin: left center; }
+  :root:is(*, [data-paleta]) .totem .pasos-ticketera { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; padding: 0; }
+  :root:is(*, [data-paleta]) .totem .dudas-ticketera { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  :root:is(*, [data-paleta]) .totem .pasos-ticketera li {
+    min-height: 0;
+    padding: 8px 62px 8px 10px;
+    color: var(--hoja-tinta);
+    font: 400 .92rem/1.3 "BM Maquina", var(--mono);
+  }
+  .totem .pasos-ticketera li :is(img, svg) { max-width: 30px; max-height: 30px; }
+  .totem .pasos-ticketera li b { color: var(--hoja-tinta); background: color-mix(in srgb, var(--aparato-acento) 25%, transparent); }
+  .totem .totem-ayuda .caja-titulo::before { content: "? "; }
+  .totem .dudas-ticketera details { border-color: color-mix(in srgb, var(--hoja-tinta) 30%, transparent); }
+  .totem .dudas-ticketera summary { color: var(--hoja-tinta); font: 700 .95rem/1.3 Tahoma, var(--letra-texto); }
+  .totem .dudas-ticketera p { color: var(--hoja-tinta); font: 400 .95rem/1.4 Tahoma, var(--letra-texto); }
+  .totem .dudas-ticketera a { color: var(--hoja-tinta); }
+  .totem .totem-organiza .nota-organiza { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; transform: none; }
+  .totem .totem-organiza :is(h2, p, a) { color: var(--hoja-tinta); }
+  .totem .totem-organiza h2 { margin-top: 6px; font: 400 1.3rem/1.1 "BM Plumon", var(--display); }
+
+  /* ---- la base y el menú: botones del tótem ---- */
+  .totem-barra {
+    background: linear-gradient(color-mix(in srgb, var(--aparato-sombra) 60%, var(--aparato)), var(--aparato-sombra));
+    border-top: 2px solid #000;
+  }
+  .totem-rotulo {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    color: color-mix(in srgb, var(--aparato-tinta) 75%, transparent);
+    font: 400 13px/1 "BM Esten", var(--display);
+    letter-spacing: .14em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .totem [data-ranura="menu"] .localidades a {
+    border: 0;
+    border-radius: 6px;
+    background: linear-gradient(color-mix(in srgb, var(--aparato-luz) 60%, #fff), color-mix(in srgb, var(--aparato-sombra) 25%, var(--aparato-luz)));
+    color: #111;
+    font: 400 .85rem/1 "BM Esten", var(--display);
+    letter-spacing: .05em;
+    text-shadow: none;
+    box-shadow: 0 3px 0 var(--aparato-sombra);
+  }
+  .totem [data-ranura="menu"] .localidades a[aria-current="page"] { background: var(--aparato-acento); color: #fff; }
+
+  /* ================= computador ================= */
+  @media (min-width: 1000px) {
+    html.en-programa .totem {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) minmax(600px, 920px) minmax(220px, 1fr);
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-areas: "izq maquina der" "barra barra barra";
+      gap: 14px clamp(14px, 2vw, 30px);
+      padding: 14px clamp(12px, 2vw, 30px) 0;
+    }
+    html.en-programa .totem-costado { grid-area: izq; display: flex; flex-direction: column; gap: 16px; min-height: 0; padding: 4px 6px 12px; overflow: auto; overscroll-behavior: contain; }
+    html.en-programa .totem-instrucciones { transform: rotate(-1.2deg); }
+    html.en-programa .totem-organiza { transform: rotate(1deg); }
+    html.en-programa .totem-ayuda { grid-area: der; align-self: start; max-height: 100%; overflow: auto; transform: rotate(.8deg); }
+    html.en-programa .totem-maquina { grid-area: maquina; min-height: 0; margin-bottom: 12px; }
+    html.en-programa .totem-cartel .cab-seccion { zoom: .3; }
+    html.en-programa .totem-cartel .pantalla-fondo { display: none; }  /* como en la publicidad del messenger: ver messenger.css */
+    html.en-programa .totem-pantalla { flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; scrollbar-color: var(--aparato-acento) #000; }
+    html.en-programa .totem > .totem-barra { grid-area: barra; }
+    html.en-programa .totem .afiches-venta { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  }
+
+  /* ================= celular: el tótem de bolsillo ================= */
+  @media (max-width: 999px) {
+    .totem { display: flex; flex-direction: column; gap: 14px; padding: 0 0 14px; }
+    .totem-maquina { order: -1; margin: 0 8px; padding: 10px; border-radius: 18px 18px 8px 8px; }
+    .totem-pantalla { border-width: 8px; padding: 8px; }
+    .totem-pasos li { padding: 5px 6px; font-size: .85rem; }
+    .totem-pasos b { font-size: .95rem; }
+    .totem-panel { grid-template-columns: 1fr 1fr; }
+    .totem-teclado { display: none; }
+    .totem-lector i { width: 90px; }
+    .totem-impresora { width: 110px; }
+    .totem :is(.totem-instrucciones, .totem-ayuda, .totem-organiza) { margin: 0 12px; }
+    .totem-costado { display: contents; }
+    .totem-barra { margin: 0; }
+    .totem-rotulo { white-space: normal; font-size: 13px; text-align: center; }
+  }
+}

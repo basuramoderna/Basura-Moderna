@@ -597,7 +597,7 @@
     new ResizeObserver(() => raiz.style.setProperty("--alto-menu", cabecera.offsetHeight + "px")).observe(cabecera);
     // Con banner, la sub-barra sale cuando el banner pasa bajo la barra roja ya pegada arriba
     new IntersectionObserver(([e]) => {
-      const mostrar = !e.isIntersecting && !raiz.classList.contains("en-paint");  // 17.1: la Editorial-Paint no scrollea
+      const mostrar = !e.isIntersecting && !raiz.matches(".en-paint, .en-programa");  // 17.1: la Editorial-Paint no scrollea
       cabecera.classList.toggle("con-anclas", mostrar);
       barra.classList.toggle("visible", mostrar);
       raiz.classList.toggle("anclas-visibles", mostrar && conAnclas);
