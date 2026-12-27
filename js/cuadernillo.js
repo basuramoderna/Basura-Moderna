@@ -301,8 +301,8 @@ function cuadernilloTocata(evento, buscarArtista) {
   });
   libro.addEventListener("pointercancel", () => { toque = null; });
 
-  addEventListener("beforeprint", () => { if (raiz.isConnected && hojas.length) impresion.replaceChildren(...hojas.slice(1)); });
-  addEventListener("afterprint", () => { if (raiz.isConnected && hojas.length) { impresion.replaceChildren(); mostrar(); } });
+  // al imprimir salen todas las hojas (el oyente es uno para todos, al final: un cuadernillo que ya no está no queda en la memoria)
+  raiz.alImprimir = antes => { if (!hojas.length) return; if (antes) impresion.replaceChildren(...hojas.slice(1)); else { impresion.replaceChildren(); mostrar(); } };
 
   function montar() {
     const fuentes = document.fonts ? Promise.race([Promise.all(["900 40px Roboto", "400 16px 'BM Maquina'", "400 16px 'BM Plumon'"].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
@@ -326,3 +326,7 @@ function cuadernilloTocata(evento, buscarArtista) {
   }
   return { elemento: raiz, montar };
 }
+
+// Al imprimir, cada cuadernillo que está en la página saca todas sus hojas, y al terminar las vuelve a su lugar
+addEventListener("beforeprint", () => document.querySelectorAll(".cuadernillo").forEach(c => c.alImprimir?.(true)));
+addEventListener("afterprint", () => document.querySelectorAll(".cuadernillo").forEach(c => c.alImprimir?.(false)));
