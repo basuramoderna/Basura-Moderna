@@ -266,4 +266,16 @@
     .totem-barra { margin: 0; }
     .totem-rotulo { white-space: normal; font-size: 13px; text-align: center; }
   }
+
+  /* 18.3: en el estilo Ventanas, la Ticketera vuelve a tener de fondo la foto del escritorio de Windows XP
+     (assets/drive/terceros/xp-colina.webp). En computador cubre todo el programa; en celular queda arriba y el
+     contenido sigue sobre el turquesa de siempre. */
+  :root[data-paleta="w2k"] main.totem {
+    background: url("../../assets/drive/terceros/xp-colina.webp") top center / 100% auto no-repeat, #008080;
+  }
+  @media (min-width: 1000px) {
+    :root[data-paleta="w2k"] main.totem {
+      background: url("../../assets/drive/terceros/xp-colina.webp") center 40% / cover no-repeat, #008080;
+    }
+  }
 }

@@ -178,172 +178,172 @@ color-scheme: dark;
 }
 @layer sitio {
 :root {
---cursor-flecha: url("/assets/cursores/basura/flecha.png?v=18.2") 1 1, default;
---cursor-mano: url("/assets/cursores/basura/mano.png?v=18.2") 6 0, pointer;
---cursor-texto: url("/assets/cursores/basura/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/basura/espera.png?v=18.2") 8 11, wait;
---cursor-prohibido: url("/assets/cursores/basura/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/basura/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/basura/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/basura/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/basura/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/basura/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/basura/flecha.png?v=18.3") 1 1, default;
+--cursor-mano: url("/assets/cursores/basura/mano.png?v=18.3") 6 0, pointer;
+--cursor-texto: url("/assets/cursores/basura/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/basura/espera.png?v=18.3") 8 11, wait;
+--cursor-prohibido: url("/assets/cursores/basura/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/basura/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/basura/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/basura/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/basura/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/basura/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="fosforo"] {
---cursor-flecha: url("/assets/cursores/fosforo/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/fosforo/mano.png?v=18.2") 11 11, pointer;
---cursor-texto: url("/assets/cursores/fosforo/texto.png?v=18.2") 4 10, text;
---cursor-espera: url("/assets/cursores/fosforo/espera.png?v=18.2") 11 11, wait;
---cursor-prohibido: url("/assets/cursores/fosforo/prohibido.png?v=18.2") 10 10, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/fosforo/lupa-mas.png?v=18.2") 11 11, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/fosforo/lupa-menos.png?v=18.2") 11 11, zoom-out;
---cursor-mira: url("/assets/cursores/fosforo/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/fosforo/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/fosforo/arrastrar.png?v=18.2") 13 13, grabbing;
+--cursor-flecha: url("/assets/cursores/fosforo/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/fosforo/mano.png?v=18.3") 11 11, pointer;
+--cursor-texto: url("/assets/cursores/fosforo/texto.png?v=18.3") 4 10, text;
+--cursor-espera: url("/assets/cursores/fosforo/espera.png?v=18.3") 11 11, wait;
+--cursor-prohibido: url("/assets/cursores/fosforo/prohibido.png?v=18.3") 10 10, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/fosforo/lupa-mas.png?v=18.3") 11 11, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/fosforo/lupa-menos.png?v=18.3") 11 11, zoom-out;
+--cursor-mira: url("/assets/cursores/fosforo/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/fosforo/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/fosforo/arrastrar.png?v=18.3") 13 13, grabbing;
 }
 :root[data-cursor="plata"] {
---cursor-flecha: url("/assets/cursores/plata/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/plata/mano.png?v=18.2") 13 13, pointer;
---cursor-texto: url("/assets/cursores/plata/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/plata/espera.png?v=18.2") 11 11, wait;
---cursor-prohibido: url("/assets/cursores/plata/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/plata/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/plata/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/plata/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/plata/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/plata/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/plata/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/plata/mano.png?v=18.3") 13 13, pointer;
+--cursor-texto: url("/assets/cursores/plata/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/plata/espera.png?v=18.3") 11 11, wait;
+--cursor-prohibido: url("/assets/cursores/plata/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/plata/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/plata/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/plata/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/plata/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/plata/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="plaga"] {
---cursor-flecha: url("/assets/cursores/plaga/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/plaga/mano.png?v=18.2") 12 11, pointer;
---cursor-texto: url("/assets/cursores/plaga/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/plaga/espera.png?v=18.2") 12 8, wait;
---cursor-prohibido: url("/assets/cursores/plaga/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/plaga/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/plaga/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/plaga/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/plaga/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/plaga/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/plaga/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/plaga/mano.png?v=18.3") 12 11, pointer;
+--cursor-texto: url("/assets/cursores/plaga/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/plaga/espera.png?v=18.3") 12 8, wait;
+--cursor-prohibido: url("/assets/cursores/plaga/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/plaga/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/plaga/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/plaga/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/plaga/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/plaga/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="tinta"] {
---cursor-flecha: url("/assets/cursores/tinta/flecha.png?v=18.2") 2 0, default;
---cursor-mano: url("/assets/cursores/tinta/mano.png?v=18.2") 11 11, pointer;
---cursor-texto: url("/assets/cursores/tinta/texto.png?v=18.2") 2 10, text;
---cursor-espera: url("/assets/cursores/tinta/espera.png?v=18.2") 11 10, wait;
---cursor-prohibido: url("/assets/cursores/tinta/prohibido.png?v=18.2") 12 12, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/tinta/lupa-mas.png?v=18.2") 10 10, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/tinta/lupa-menos.png?v=18.2") 10 10, zoom-out;
---cursor-mira: url("/assets/cursores/tinta/mira.png?v=18.2") 14 14, crosshair;
---cursor-mapa: url("/assets/cursores/tinta/mapa.png?v=18.2") 9 25, grab;
---cursor-arrastrar: url("/assets/cursores/tinta/arrastrar.png?v=18.2") 13 13, grabbing;
+--cursor-flecha: url("/assets/cursores/tinta/flecha.png?v=18.3") 2 0, default;
+--cursor-mano: url("/assets/cursores/tinta/mano.png?v=18.3") 11 11, pointer;
+--cursor-texto: url("/assets/cursores/tinta/texto.png?v=18.3") 2 10, text;
+--cursor-espera: url("/assets/cursores/tinta/espera.png?v=18.3") 11 10, wait;
+--cursor-prohibido: url("/assets/cursores/tinta/prohibido.png?v=18.3") 12 12, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/tinta/lupa-mas.png?v=18.3") 10 10, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/tinta/lupa-menos.png?v=18.3") 10 10, zoom-out;
+--cursor-mira: url("/assets/cursores/tinta/mira.png?v=18.3") 14 14, crosshair;
+--cursor-mapa: url("/assets/cursores/tinta/mapa.png?v=18.3") 9 25, grab;
+--cursor-arrastrar: url("/assets/cursores/tinta/arrastrar.png?v=18.3") 13 13, grabbing;
 }
 :root[data-cursor="rosita"] {
---cursor-flecha: url("/assets/cursores/rosita/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/rosita/mano.png?v=18.2") 12 11, pointer;
---cursor-texto: url("/assets/cursores/rosita/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/rosita/espera.png?v=18.2") 12 11, wait;
---cursor-prohibido: url("/assets/cursores/rosita/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/rosita/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/rosita/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/rosita/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/rosita/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/rosita/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/rosita/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/rosita/mano.png?v=18.3") 12 11, pointer;
+--cursor-texto: url("/assets/cursores/rosita/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/rosita/espera.png?v=18.3") 12 11, wait;
+--cursor-prohibido: url("/assets/cursores/rosita/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/rosita/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/rosita/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/rosita/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/rosita/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/rosita/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="bling"] {
---cursor-flecha: url("/assets/cursores/bling/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/bling/mano.png?v=18.2") 10 13, pointer;
---cursor-texto: url("/assets/cursores/bling/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/bling/espera.png?v=18.2") 11 13, wait;
---cursor-prohibido: url("/assets/cursores/bling/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/bling/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/bling/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/bling/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/bling/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/bling/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/bling/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/bling/mano.png?v=18.3") 10 13, pointer;
+--cursor-texto: url("/assets/cursores/bling/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/bling/espera.png?v=18.3") 11 13, wait;
+--cursor-prohibido: url("/assets/cursores/bling/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/bling/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/bling/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/bling/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/bling/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/bling/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="neon"] {
---cursor-flecha: url("/assets/cursores/neon/flecha.png?v=18.2") 2 0, default;
---cursor-mano: url("/assets/cursores/neon/mano.png?v=18.2") 13 15, pointer;
---cursor-texto: url("/assets/cursores/neon/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/neon/espera.png?v=18.2") 13 10, wait;
---cursor-prohibido: url("/assets/cursores/neon/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/neon/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/neon/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/neon/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/neon/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/neon/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/neon/flecha.png?v=18.3") 2 0, default;
+--cursor-mano: url("/assets/cursores/neon/mano.png?v=18.3") 13 15, pointer;
+--cursor-texto: url("/assets/cursores/neon/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/neon/espera.png?v=18.3") 13 10, wait;
+--cursor-prohibido: url("/assets/cursores/neon/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/neon/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/neon/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/neon/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/neon/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/neon/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="marea"] {
---cursor-flecha: url("/assets/cursores/marea/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/marea/mano.png?v=18.2") 12 13, pointer;
---cursor-texto: url("/assets/cursores/marea/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/marea/espera.png?v=18.2") 10 12, wait;
---cursor-prohibido: url("/assets/cursores/marea/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/marea/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/marea/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/marea/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/marea/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/marea/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/marea/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/marea/mano.png?v=18.3") 12 13, pointer;
+--cursor-texto: url("/assets/cursores/marea/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/marea/espera.png?v=18.3") 10 12, wait;
+--cursor-prohibido: url("/assets/cursores/marea/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/marea/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/marea/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/marea/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/marea/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/marea/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="kraft"] {
---cursor-flecha: url("/assets/cursores/kraft/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/kraft/mano.png?v=18.2") 10 13, pointer;
---cursor-texto: url("/assets/cursores/kraft/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/kraft/espera.png?v=18.2") 12 13, wait;
---cursor-prohibido: url("/assets/cursores/kraft/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/kraft/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/kraft/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/kraft/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/kraft/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/kraft/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/kraft/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/kraft/mano.png?v=18.3") 10 13, pointer;
+--cursor-texto: url("/assets/cursores/kraft/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/kraft/espera.png?v=18.3") 12 13, wait;
+--cursor-prohibido: url("/assets/cursores/kraft/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/kraft/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/kraft/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/kraft/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/kraft/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/kraft/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="xerox"] {
---cursor-flecha: url("/assets/cursores/xerox/flecha.png?v=18.2") 2 0, default;
---cursor-mano: url("/assets/cursores/xerox/mano.png?v=18.2") 11 14, pointer;
---cursor-texto: url("/assets/cursores/xerox/texto.png?v=18.2") 4 12, text;
---cursor-espera: url("/assets/cursores/xerox/espera.png?v=18.2") 11 14, wait;
---cursor-prohibido: url("/assets/cursores/xerox/prohibido.png?v=18.2") 12 12, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/xerox/lupa-mas.png?v=18.2") 10 10, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/xerox/lupa-menos.png?v=18.2") 10 10, zoom-out;
---cursor-mira: url("/assets/cursores/xerox/mira.png?v=18.2") 14 14, crosshair;
---cursor-mapa: url("/assets/cursores/xerox/mapa.png?v=18.2") 9 25, grab;
---cursor-arrastrar: url("/assets/cursores/xerox/arrastrar.png?v=18.2") 13 13, grabbing;
+--cursor-flecha: url("/assets/cursores/xerox/flecha.png?v=18.3") 2 0, default;
+--cursor-mano: url("/assets/cursores/xerox/mano.png?v=18.3") 11 14, pointer;
+--cursor-texto: url("/assets/cursores/xerox/texto.png?v=18.3") 4 12, text;
+--cursor-espera: url("/assets/cursores/xerox/espera.png?v=18.3") 11 14, wait;
+--cursor-prohibido: url("/assets/cursores/xerox/prohibido.png?v=18.3") 12 12, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/xerox/lupa-mas.png?v=18.3") 10 10, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/xerox/lupa-menos.png?v=18.3") 10 10, zoom-out;
+--cursor-mira: url("/assets/cursores/xerox/mira.png?v=18.3") 14 14, crosshair;
+--cursor-mapa: url("/assets/cursores/xerox/mapa.png?v=18.3") 9 25, grab;
+--cursor-arrastrar: url("/assets/cursores/xerox/arrastrar.png?v=18.3") 13 13, grabbing;
 }
 :root[data-cursor="jugador"] {
---cursor-flecha: url("/assets/cursores/jugador/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/jugador/mano.png?v=18.2") 13 8, pointer;
---cursor-texto: url("/assets/cursores/jugador/texto.png?v=18.2") 4 10, text;
---cursor-espera: url("/assets/cursores/jugador/espera.png?v=18.2") 9 10, wait;
---cursor-prohibido: url("/assets/cursores/jugador/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/jugador/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/jugador/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/jugador/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/jugador/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/jugador/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/jugador/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/jugador/mano.png?v=18.3") 13 8, pointer;
+--cursor-texto: url("/assets/cursores/jugador/texto.png?v=18.3") 4 10, text;
+--cursor-espera: url("/assets/cursores/jugador/espera.png?v=18.3") 9 10, wait;
+--cursor-prohibido: url("/assets/cursores/jugador/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/jugador/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/jugador/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/jugador/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/jugador/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/jugador/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="cachureo"] {
---cursor-flecha: url("/assets/cursores/cachureo/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/cachureo/mano.png?v=18.2") 11 12, pointer;
---cursor-texto: url("/assets/cursores/cachureo/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/cachureo/espera.png?v=18.2") 8 10, wait;
---cursor-prohibido: url("/assets/cursores/cachureo/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/cachureo/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/cachureo/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/cachureo/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/cachureo/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/cachureo/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/cachureo/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/cachureo/mano.png?v=18.3") 11 12, pointer;
+--cursor-texto: url("/assets/cursores/cachureo/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/cachureo/espera.png?v=18.3") 8 10, wait;
+--cursor-prohibido: url("/assets/cursores/cachureo/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/cachureo/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/cachureo/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/cachureo/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/cachureo/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/cachureo/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 :root[data-cursor="estuche"] {
---cursor-flecha: url("/assets/cursores/estuche/flecha.png?v=18.2") 1 0, default;
---cursor-mano: url("/assets/cursores/estuche/mano.png?v=18.2") 9 15, pointer;
---cursor-texto: url("/assets/cursores/estuche/texto.png?v=18.2") 3 11, text;
---cursor-espera: url("/assets/cursores/estuche/espera.png?v=18.2") 10 7, wait;
---cursor-prohibido: url("/assets/cursores/estuche/prohibido.png?v=18.2") 11 11, not-allowed;
---cursor-lupa-mas: url("/assets/cursores/estuche/lupa-mas.png?v=18.2") 9 9, zoom-in;
---cursor-lupa-menos: url("/assets/cursores/estuche/lupa-menos.png?v=18.2") 9 9, zoom-out;
---cursor-mira: url("/assets/cursores/estuche/mira.png?v=18.2") 13 13, crosshair;
---cursor-mapa: url("/assets/cursores/estuche/mapa.png?v=18.2") 8 23, grab;
---cursor-arrastrar: url("/assets/cursores/estuche/arrastrar.png?v=18.2") 12 12, grabbing;
+--cursor-flecha: url("/assets/cursores/estuche/flecha.png?v=18.3") 1 0, default;
+--cursor-mano: url("/assets/cursores/estuche/mano.png?v=18.3") 9 15, pointer;
+--cursor-texto: url("/assets/cursores/estuche/texto.png?v=18.3") 3 11, text;
+--cursor-espera: url("/assets/cursores/estuche/espera.png?v=18.3") 10 7, wait;
+--cursor-prohibido: url("/assets/cursores/estuche/prohibido.png?v=18.3") 11 11, not-allowed;
+--cursor-lupa-mas: url("/assets/cursores/estuche/lupa-mas.png?v=18.3") 9 9, zoom-in;
+--cursor-lupa-menos: url("/assets/cursores/estuche/lupa-menos.png?v=18.3") 9 9, zoom-out;
+--cursor-mira: url("/assets/cursores/estuche/mira.png?v=18.3") 13 13, crosshair;
+--cursor-mapa: url("/assets/cursores/estuche/mapa.png?v=18.3") 8 23, grab;
+--cursor-arrastrar: url("/assets/cursores/estuche/arrastrar.png?v=18.3") 12 12, grabbing;
 }
 @media (pointer: fine) {
 html {
@@ -3108,6 +3108,73 @@ transform: none;
 @media (prefers-reduced-motion: reduce) {
 .localidades a {
 transition: none;
+}
+}
+@media (min-width: 1000px) {
+.franja-localidades > .controles-banner {
+position: absolute;
+top: 50%;
+left: 12px;
+z-index: 2;
+gap: 6px;
+padding: 0;
+border: 0;
+border-radius: 0;
+background: none;
+box-shadow: none;
+transform: translateY(-50%);
+}
+.franja-localidades:has(> .controles-banner) .localidades {
+padding-inline: 104px;
+}
+.franja-localidades .controles-banner .boton-sonido {
+gap: 6px;
+height: 28px;
+padding: 0 8px;
+border: 1px solid #100c0a;
+border-radius: 0;
+background: rgba(255, 255, 255, .12);
+color: #100c0a;
+box-shadow: none;
+transition: transform .08s, box-shadow .08s;
+}
+.franja-localidades .controles-banner .boton-sonido[aria-pressed="false"] {
+background: rgba(0, 0, 0, .14);
+color: #100c0a;
+}
+.franja-localidades .controles-banner .boton-sonido:is(:hover, :focus-visible) {
+filter: none;
+transform: translate(-2px, -2px);
+background: #1b1513;
+box-shadow: 3px 3px 0 var(--tinta-fotocopia);
+color: var(--acido);
+}
+.franja-localidades .controles-banner .lcd-texto {
+display: none;
+}
+.franja-localidades .lcd-led {
+width: 8px;
+height: 8px;
+border-color: #100c0a;
+}
+}
+@media (min-width: 1440px) {
+.franja-localidades .controles-banner .lcd-texto {
+display: flex;
+align-items: baseline;
+gap: 5px;
+font: italic 900 13px/1 var(--display);
+letter-spacing: .03em;
+}
+.franja-localidades .controles-banner .lcd-texto b {
+padding: 2px 4px 1px;
+background: #100c0a;
+color: var(--rojo);
+font: inherit;
+font-size: 11px;
+}
+.franja-localidades:has(> .controles-banner) .localidades {
+padding-inline: 300px;
 }
 }
 }
@@ -6378,6 +6445,7 @@ filter: drop-shadow(2px 2px 0 #000);
 font: var(--cuerpo-sistema-x3)/1 var(--letra-sistema);
 }
 .contador-secretos {
+margin-left: .22em;  
 background: none;
 color: #b45cff;
 -webkit-text-fill-color: #b45cff;
@@ -6415,6 +6483,7 @@ transform: translateY(-50%);
 }
 .torres-memoria {
 flex: none;
+margin-right: clamp(16px, 3vw, 44px);  
 width: 132px;
 height: 72px;
 image-rendering: pixelated;
@@ -7750,37 +7819,15 @@ width: auto;
 .ventana-taller > .ventana-cuerpo {
 padding: 18px clamp(14px, 2vw, 22px) 20px;
 }
-.visor-texto {
-position: fixed;  
-inset: 0;
-height: fit-content;
-width: min(92vw, 560px);
-max-height: 80dvh;
-margin: auto;
-color: var(--hueso);
-}
-.visor-texto::backdrop {
-background: #000d;
-}
-.visor-texto .ventana-barra span {
-font: var(--cuerpo-chico)/1.2 var(--mono);
-}
-.visor-texto .ventana-cerrar {
-min-width: 32px;
-min-height: 28px;
-border: 2px solid currentColor;
-background: none;
-color: inherit;
-font: 700 1.1rem/1 var(--mono);
-cursor: var(--cursor-mano);
-}
-.visor-texto .ventana-cuerpo {
+.visor-texto .ventana-movil-cuerpo {
+max-height: 60dvh;
 padding: clamp(16px, 3vw, 28px);
 background: #0b0b0b;
+color: var(--hueso);
 font: var(--cuerpo-texto)/1.6 var(--mono);
 overflow: auto;
 }
-.visor-texto .ventana-cuerpo p {
+.visor-texto .ventana-movil-cuerpo p {
 margin: 0;
 }
 .visor-texto-firma {
@@ -8956,56 +9003,6 @@ align-items: center;
 gap: 10px;
 min-width: 0;
 padding: 4px 8px;
-}
-[data-ranura="controles"] {
-flex: none;
-display: flex;
-align-items: center;
-}
-[data-ranura="controles"] .controles-banner {
-position: static;
-inset: auto;
-display: flex;
-flex-direction: row;
-gap: 4px;
-margin: 0;
-transform: none;
-}
-[data-ranura="menu"] {
-flex: 0 1 auto;
-min-width: 0;
-margin-left: auto;
-}
-:root:is(*, [data-paleta]) [data-ranura="menu"] .franja-localidades {
-position: static;
-min-width: 0;
-border: 0;
-background: none;
-box-shadow: none;
-}
-:root:is(*, [data-paleta]) [data-ranura="menu"] .franja-localidades::before,
-:root:is(*, [data-paleta]) [data-ranura="menu"] .franja-localidades::after,
-[data-ranura="menu"] .franja-interior::before,
-[data-ranura="menu"] .localidades > i {
-content: none;
-display: none;
-}
-[data-ranura="menu"] .franja-interior {
-width: auto;
-max-width: none;
-margin: 0;
-padding: 0;
-}
-[data-ranura="menu"] .localidades {
-justify-content: flex-end;
-gap: 6px;
-min-height: 0;
-margin: 0;
-padding: 0;
-}
-[data-ranura="menu"] .localidades a {
-font-size: clamp(.72rem, .85vw, .95rem);
-padding: .4em .7em;
 }
 }
 }
@@ -13408,6 +13405,37 @@ color: #fff;
 outline: 1px dotted #000;
 outline-offset: -5px;
 }
+.paint-boton.clausurado {
+position: relative;
+flex-direction: column;
+gap: 3px;
+overflow: hidden;
+background: linear-gradient(#bdbdbd, #8d8d8d 45%, #777);
+color: #222;
+cursor: var(--cursor-prohibido, not-allowed);
+}
+.paint-boton.clausurado small {
+position: relative;
+z-index: 1;
+padding: 1px 5px;
+background: #111;
+color: #ffd400;
+font: 400 13px/1.1 var(--letra-pixel);
+text-transform: none;
+}
+.paint-boton.clausurado::after {
+content: "";
+position: absolute;
+inset: 42% -10% auto;
+height: 9px;
+background: repeating-linear-gradient(-45deg, #ffd400 0 7px, #111 7px 14px);
+transform: rotate(-9deg);
+opacity: .85;
+}
+.paint-boton.clausurado:is(:hover, :focus-visible) {
+color: #222;
+outline: 0;
+}
 .paint-boton[aria-current="true"] {
 background: repeating-conic-gradient(var(--rojo-profundo) 0 25%, var(--rojo-medio) 0 50%) 0 0 / 2px 2px;
 color: #fff;
@@ -14328,12 +14356,34 @@ background: #0c0c0c;
 box-shadow: inset 0 10px 14px rgba(0, 0, 0, .7);
 clip-path: polygon(0 3%, 9% 6%, 17% 2%, 28% 6.5%, 39% 1.5%, 50% 5.5%, 61% 2%, 72% 6.5%, 83% 2.5%, 92% 6%, 100% 3%, 100% 100%, 0 100%);
 }
+.tiras-contacto li.creciendo {
+position: relative;
+}
+.tiras-contacto li.creciendo::before {
+content: "";
+position: absolute;
+inset: 0;
+background: #0c0c0c;
+box-shadow: inset 0 10px 14px rgba(0, 0, 0, .7);
+animation: hueco-se-tapa 1.1s cubic-bezier(.3, .7, .3, 1) both;
+}
 .tiras-contacto li.creciendo .tira {
-animation: tira-crece .7s steps(7);
+position: relative;
+transform-origin: 50% 0;
+animation: tira-crece 1.1s cubic-bezier(.3, .7, .3, 1) both;
+}
+@keyframes hueco-se-tapa {
+0% { clip-path: polygon(0 0, 8% 0, 17% 0, 28% 0, 39% 0, 50% 0, 61% 0, 72% 0, 82% 0, 91% 0, 100% 0, 100% 100%, 0 100%); }
+35% { clip-path: polygon(0 31%, 8% 37%, 17% 30%, 28% 39%, 39% 32%, 50% 41%, 61% 33%, 72% 40%, 82% 31%, 91% 38%, 100% 30%, 100% 100%, 0 100%); }
+70% { clip-path: polygon(0 80%, 8% 85%, 17% 79%, 28% 87%, 39% 80%, 50% 89%, 61% 81%, 72% 88%, 82% 80%, 91% 86%, 100% 78%, 100% 100%, 0 100%); opacity: 1; }
+99.9% { clip-path: polygon(0 99%, 8% 99%, 17% 99%, 28% 99%, 39% 99%, 50% 99%, 61% 99%, 72% 99%, 82% 99%, 91% 99%, 100% 99%, 100% 100%, 0 100%); opacity: 1; }
+100% { clip-path: polygon(0 99%, 8% 99%, 17% 99%, 28% 99%, 39% 99%, 50% 99%, 61% 99%, 72% 99%, 82% 99%, 91% 99%, 100% 99%, 100% 100%, 0 100%); opacity: 0; }
 }
 @keyframes tira-crece {
-from { clip-path: inset(0 0 100% 0); }
-to { clip-path: inset(0); }
+0% { clip-path: polygon(0 0, 100% 0, 100% 0, 91% 0, 82% 0, 72% 0, 61% 0, 50% 0, 39% 0, 28% 0, 17% 0, 8% 0, 0 0); transform: rotate(-1.4deg); }
+35% { clip-path: polygon(0 0, 100% 0, 100% 30%, 91% 38%, 82% 31%, 72% 40%, 61% 33%, 50% 41%, 39% 32%, 28% 39%, 17% 30%, 8% 37%, 0 31%); transform: rotate(.9deg); }
+70% { clip-path: polygon(0 0, 100% 0, 100% 78%, 91% 86%, 82% 80%, 72% 88%, 61% 81%, 50% 89%, 39% 80%, 28% 87%, 17% 79%, 8% 85%, 0 80%); transform: rotate(-.4deg); }
+100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 91% 100%, 82% 100%, 72% 100%, 61% 100%, 50% 100%, 39% 100%, 28% 100%, 17% 100%, 8% 100%, 0 100%); transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
 .tira.contacto-enlace {
@@ -14888,9 +14938,69 @@ background: var(--rojo);
 }
 @media (max-width: 520px) {
 .colegas-tiempo {
-min-width: 0;
+width: 15ch;
 }
 }
+.colegas-fila .colegas-controles input[type="range"]::-webkit-slider-thumb {
+width: 14px;
+height: 14px;
+margin-top: -4px;
+border: 0;
+border-radius: 50%;
+box-shadow: 0 0 0 2px #000;
+transition: transform .12s;
+}
+.colegas-fila .colegas-controles input[type="range"]::-moz-range-thumb {
+width: 14px;
+height: 14px;
+border: 0;
+border-radius: 50%;
+box-shadow: 0 0 0 2px #000;
+}
+.colegas-fila .colegas-controles input[type="range"]:is(:hover, :focus-visible, :active)::-webkit-slider-thumb {
+transform: scale(1.35);
+}
+.colegas-fila .colegas-controles input[type="range"]::-webkit-slider-runnable-track { height: 6px; border: 0; border-radius: 3px; }
+.colegas-fila .colegas-controles input[type="range"]::-moz-range-track { height: 6px; border: 0; border-radius: 3px; }
+.colegas-fila .colegas-controles input[type="range"]::-moz-range-progress { height: 6px; border: 0; border-radius: 3px; }
+.colegas-fila {
+position: relative;
+}
+.colegas-fila.rebobinando .fila-colegas {
+filter: blur(.7px) contrast(1.15) saturate(.65);
+}
+.colegas-fila.rebobinando::before,
+.colegas-fila.rebobinando::after {
+position: absolute;
+z-index: 3;
+pointer-events: none;
+}
+.colegas-fila.rebobinando::before {
+content: "◄◄ REW";
+top: 12px;
+right: 22px;
+color: #fff;
+font: 22px/1 var(--letra-pixel);
+letter-spacing: .08em;
+text-shadow: 2px 2px 0 #000, 0 0 8px rgba(0, 0, 0, .8);
+}
+.colegas-fila.rebobinando::after {
+content: "";
+inset: 0 0 56px;
+background:
+linear-gradient(transparent 0 22%, rgba(255, 255, 255, .22) 22% 24%, rgba(0, 0, 0, .3) 24% 27%, transparent 27% 63%, rgba(255, 255, 255, .16) 63% 64.5%, transparent 64.5%),
+repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, .16) 3px 4px);
+background-size: 100% 260%, auto;
+animation: vhs-tracking .9s linear infinite;
+}
+@keyframes vhs-tracking {
+from { background-position: 0 0, 0 0; }
+to { background-position: 0 100%, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+.colegas-fila.rebobinando::after { animation: none; }
+}
+html.quieto .colegas-fila.rebobinando::after { animation: none; }
 .pagina-inicio .ticket .fecha-dia-semana {
 margin-bottom: 4px;
 padding: 3px 6px 2px;
@@ -15005,7 +15115,7 @@ color: var(--rp-boton-tinta);
 .colegas-tiempo {
 display: grid;
 gap: 3px;
-min-width: 17ch;
+width: 24ch;  
 padding: 5px 8px;
 border: 1px solid #000;
 border-radius: min(var(--rp-radio), 6px);
@@ -15017,7 +15127,6 @@ text-shadow: 0 0 6px color-mix(in srgb, var(--rp-lcd-tinta) 60%, transparent);
 text-align: left;
 }
 .colegas-sonando {
-max-width: 22ch;
 overflow: hidden;
 text-overflow: ellipsis;
 font-family: var(--mono);
@@ -16620,23 +16729,6 @@ width: min(100%, 720px);
 height: 26px;
 margin: 10px auto 0;
 }
-.colegas-fila input[type="range"]::-webkit-slider-runnable-track {
-height: 12px;
-border-color: var(--hueso);
-}
-.colegas-fila input[type="range"]::-moz-range-track {
-height: 12px;
-border-color: var(--hueso);
-}
-.colegas-fila input[type="range"]::-webkit-slider-thumb {
-width: 44px;
-height: 24px;
-margin-top: -7px;
-}
-.colegas-fila input[type="range"]::-moz-range-thumb {
-width: 44px;
-height: 24px;
-}
 .colegas-fila .deslizador-colegas:focus-visible {
 outline: 2px dotted var(--acido);
 outline-offset: 4px;
@@ -16929,72 +17021,6 @@ position: relative;
 isolation: isolate;
 background: #0b0b0b;
 }
-.poste-mandos {
-display: flex;
-align-items: center;
-gap: 8px;
-min-width: 0;
-padding: 6px 10px;
-background:
-repeating-linear-gradient(-45deg, #0b0b0b 0 9px, var(--amarillo) 9px 18px) bottom / 100% 4px no-repeat,
-linear-gradient(#1b1b1d, #0b0b0c);
-border-bottom: 2px solid #000;
-}
-.poste-mandos .controles-banner {
-position: static;
-display: flex;
-gap: 6px;
-margin: 0;
-transform: none;
-}
-.poste-cabecera { min-width: 0; }
-:root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .franja-localidades {
-position: static;
-height: 100%;
-border-block: 1px solid var(--negro-profundo);
-background: linear-gradient(rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, .08) 48%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .14) 100%), var(--rojo);
-box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(0, 0, 0, .45), 0 2px 0 rgba(0, 0, 0, .35);
-}
-.poste-cabecera[data-ranura="menu"] { margin: 0; }
-:root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades {
-justify-content: center;
-gap: clamp(6px, .9vw, 14px);
-height: 100%;
-padding: 0 10px;
-font: 400 var(--cuerpo-sistema)/1 var(--letra-sistema);
-font-style: normal;
-}
-:root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades > i {
-content: normal;
-display: inline-block;
-flex: none;
-color: var(--tinta-fotocopia);
-opacity: .7;
-}
-:root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a {
-gap: 8px;
-height: 34px;
-padding: 0 clamp(8px, 1vw, 14px);
-border: 1px solid var(--tinta-fotocopia);
-border-radius: 0;
-background: linear-gradient(#ffffff 0%, #f3f3f1 55%, #dcdcd6 100%);
-color: var(--tinta-fotocopia);
-font: inherit;
-font-size: clamp(13px, 1.05vw, 16px);
-text-shadow: none;
-box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 2px 2px 0 rgba(0, 0, 0, .45);
-transform: none;
-}
-:root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a:is(:hover, :focus-visible) {
-background: linear-gradient(#ffffff, #fff2b8);
-transform: translate(-1px, -1px);
-}
-:root:is(*, [data-paleta]) .poste-cabecera[data-ranura="menu"] .localidades a[aria-current] {
-border-color: #000;
-background: linear-gradient(color-mix(in srgb, var(--rojo) 70%, #000), var(--rojo));
-color: #fff;
-box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .55), inset -1px -1px 0 rgba(255, 255, 255, .35);
-}
 .poste-plano {
 --pliegue: color-mix(in srgb, var(--hoja-tinta) 12%, transparent);
 position: relative;
@@ -17219,8 +17245,8 @@ transform: rotate(calc((var(--n) * 37 % 9 - 4) * 1deg)) translateY(calc((var(--n
 position: absolute;
 z-index: 3;
 top: 34px;
-right: -170px;
-width: 600px;
+right: -670px;  
+width: 1600px;
 transform: rotate(28deg);
 pointer-events: none;
 }
@@ -17441,7 +17467,8 @@ color: var(--hoja-tinta);
 .poste .afiche-pie h3 {
 margin: 0;
 color: var(--hoja-tinta);
-font: 400 .98rem/1.15 "BM Maquina", var(--mono);
+font: 700 .98rem/1.15 "BM Maquina", var(--mono);  
+-webkit-text-stroke: .35px currentColor;
 letter-spacing: 0;
 text-transform: none;
 }
@@ -17451,10 +17478,11 @@ color: color-mix(in srgb, var(--hoja-tinta) 72%, transparent);
 font: 400 13px/1.2 var(--mono);
 text-transform: uppercase;
 }
-.poste .afiche-fecha {
+.poste .afiche-fecha {  
 position: absolute;
-right: -8px;
-bottom: -12px;
+z-index: 3;
+top: -9px;
+left: -8px;
 margin: 0;
 padding: 3px 8px 2px;
 background: var(--acento);
@@ -17610,11 +17638,9 @@ html.en-programa:has(main.poste) body { height: max(100dvh, 560px); }
 html.en-programa .poste {
 display: grid;
 grid-template-columns: clamp(286px, 23vw, 380px) minmax(0, 1fr);
-grid-template-rows: 40px minmax(0, 1fr) auto;
-grid-template-areas: "mandos cabecera" "plano muro" "plano barra";
+grid-template-rows: minmax(0, 1fr) auto;
+grid-template-areas: "plano muro" "plano barra";
 }
-html.en-programa .poste > .poste-mandos { grid-area: mandos; }
-html.en-programa .poste > .poste-cabecera { grid-area: cabecera; }
 html.en-programa .poste > .poste-muro { grid-area: muro; min-height: 0; }
 html.en-programa .poste > .poste-barra { grid-area: barra; }
 html.en-programa .poste > .poste-plano {
@@ -17672,8 +17698,6 @@ display: flex;
 flex-direction: column;
 padding-bottom: 10px;
 }
-.poste > .poste-mandos { order: 0; padding: 8px 10px; }
-.poste > .poste-cabecera { display: none; }
 .poste > .poste-barra {
 order: 1;
 position: sticky;
@@ -17703,7 +17727,7 @@ transform: rotate(-.4deg);
 .poste .muro-marca-caja { width: min(90cqw, 50cqh * 1400 / 454); }
 .poste .muro-anio { width: min(60cqw, 40cqh * 419 / 243); }
 .poste .muro-cabeza .anotacion { display: none; }
-.poste .muro-cabeza .cinta-diagonal { top: 6px; right: -130px; width: 340px; font-size: 9px; padding: 3px 0 2px; }
+.poste .muro-cabeza .cinta-diagonal { top: 6px; right: -460px; width: 1000px; font-size: 9px; padding: 3px 0 2px; }
 .poste .muro-cabeza .estrella-cromo { display: none; }
 .poste-scan { display: none; }
 .poste .poste-regla { height: 50px; }
@@ -17885,7 +17909,7 @@ transform: perspective(300px) rotateX(14deg) skewX(-8deg);
 :root[data-paleta="w2k"] .poste .afiche-card > img { border: 1px solid #808080; }
 :root[data-paleta="w2k"] .poste .afiche-pie h3 { font-family: Tahoma, "MS Sans Serif", sans-serif; font-size: 13px; font-weight: 700; }
 :root[data-paleta="w2k"] .poste .afiche-pie .meta { font-family: Tahoma, sans-serif; }
-:root[data-paleta="w2k"] .poste .afiche-fecha { right: 4px; bottom: 4px; background: #0a246a; color: #fff; font: 700 13px/1 Tahoma, sans-serif; transform: none; box-shadow: none; text-shadow: none; }
+:root[data-paleta="w2k"] .poste .afiche-fecha { top: 4px; left: 4px; background: #0a246a; color: #fff; font: 700 13px/1 Tahoma, sans-serif; transform: none; box-shadow: none; text-shadow: none; }
 :root[data-paleta="w2k"] .poste .afiche-card:is(:hover, :focus-visible) { transform: none; outline: 1px dotted #000; outline-offset: -3px; }
 :root[data-paleta="w2k"] .poste .afiche-card:is(:hover, :focus-visible) .afiche-pie { background: #0a246a; }
 :root[data-paleta="w2k"] .poste .afiche-card:is(:hover, :focus-visible) .afiche-pie :is(h3, .meta) { color: #fff; }
@@ -19704,6 +19728,14 @@ html.en-programa .totem .afiches-venta { grid-template-columns: repeat(auto-fit,
 .totem-barra { margin: 0; }
 .totem-rotulo { white-space: normal; font-size: 13px; text-align: center; }
 }
+:root[data-paleta="w2k"] main.totem {
+background: url("../assets/drive/terceros/xp-colina.webp") top center / 100% auto no-repeat, #008080;
+}
+@media (min-width: 1000px) {
+:root[data-paleta="w2k"] main.totem {
+background: url("../assets/drive/terceros/xp-colina.webp") center 40% / cover no-repeat, #008080;
+}
+}
 }
 @layer sitio {
 :is(.estuche, .carpeta-cartas) {
@@ -19886,74 +19918,15 @@ text-shadow: none;
 --relieve: inset 1px 1px 0 var(--marco-luz), inset -1px -1px 0 var(--marco-oscuro), inset 2px 2px 0 var(--marco-claro), inset -2px -2px 0 var(--marco-sombra);
 --hundido: inset 1px 1px 0 var(--marco-sombra), inset -1px -1px 0 var(--marco-luz), inset 2px 2px 0 var(--marco-oscuro), inset -2px -2px 0 var(--marco-claro);
 }
-.ventana-accesorio {
-max-width: 760px;
-margin: 22px 0 8px;
-padding: 3px;
+.abrir-pie {
+gap: 8px;
+align-items: center;
+padding: 6px 8px;
 background: var(--marco);
 color: var(--marco-tinta);
-font: 400 13px/1.3 Tahoma, "MS Sans Serif", Verdana, sans-serif;
-box-shadow: var(--relieve), 6px 6px 0 rgba(0, 0, 0, .4);
+font: 400 13px/1.2 Tahoma, sans-serif;
+box-shadow: var(--relieve);
 }
-.accesorio-barra {
-display: flex;
-align-items: center;
-gap: 6px;
-padding: 3px 6px;
-background: linear-gradient(90deg, var(--tirador), color-mix(in srgb, var(--tirador) 45%, var(--marco-luz)));
-color: #fff;
-font-weight: 700;
-}
-.accesorio-icono { width: 14px; height: 14px; background: conic-gradient(var(--marco-luz) 0 25%, var(--marco-sombra) 0 50%, var(--marco-luz) 0 75%, var(--marco-sombra) 0) 0 0 / 7px 7px; box-shadow: 0 0 0 1px #000; }
-.accesorio-cuerpo { display: grid; gap: 8px; padding: 8px; }
-.mapa-fila, .mapa-copiar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.mapa-rotulo { display: flex; align-items: center; gap: 6px; }
-.mapa-fuente, .mapa-campo {
-min-height: 0;
-padding: 3px 6px;
-border: 0;
-border-radius: 0;
-background: var(--marco-luz);
-color: var(--marco-tinta);
-box-shadow: var(--hundido);
-}
-.mapa-fuente { font: 400 13px/1.2 Tahoma, sans-serif; }
-.mapa-campo { width: min(320px, 60vw); font-size: 1.2rem; }
-.mapa-centro { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 8px; align-items: start; }
-.mapa-grilla {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
-gap: 0;
-max-height: 230px;
-overflow: auto;
-background: var(--marco-luz);
-box-shadow: var(--hundido);
-}
-.mapa-caracter {
-height: 30px;
-padding: 0;
-border: 0;
-border-right: 1px solid color-mix(in srgb, var(--marco-sombra) 55%, transparent);
-border-bottom: 1px solid color-mix(in srgb, var(--marco-sombra) 55%, transparent);
-background: none;
-color: var(--marco-tinta);
-font: inherit;
-font-size: 1.15rem;
-cursor: var(--cursor-mano);
-}
-.mapa-caracter:is(:hover, :focus-visible) { background: var(--elegido); color: #fff; outline: none; }
-.mapa-lupa {
-display: grid;
-place-items: center;
-height: 112px;
-background: var(--marco-luz);
-color: var(--marco-tinta);
-font-size: 4.2rem;
-line-height: 1;
-box-shadow: var(--hundido), 3px 3px 0 rgba(0, 0, 0, .3);
-}
-.mapa-estado { margin: 0; font-size: 13px; }
-:root:is(*, [data-paleta]) .ventana-accesorio .boton-sistema,
 :root:is(*, [data-paleta]) .abrir-pie .boton-sistema {
 padding: 4px 14px;
 border: 0;
@@ -19964,26 +19937,7 @@ font: 400 13px/1.2 Tahoma, sans-serif;
 text-shadow: none;
 box-shadow: var(--relieve);
 }
-:root:is(*, [data-paleta]) .ventana-accesorio .boton-sistema:active { box-shadow: var(--hundido); }
-.abrir-cabeza, .abrir-pie {
-display: flex;
-flex-wrap: wrap;
-align-items: center;
-gap: 8px;
-padding: 6px 8px;
-background: var(--marco);
-color: var(--marco-tinta);
-font: 400 13px/1.2 Tahoma, sans-serif;
-box-shadow: var(--relieve);
-}
-.abrir-carpeta {
-flex: 0 1 240px;
-padding: 3px 8px 3px 24px;
-background: var(--marco-luz) url("../assets/drive/win-carpeta.webp") 4px 50% / 16px no-repeat;
-box-shadow: var(--hundido);
-}
-.abrir-carpeta::after { content: " ▾"; float: right; }
-.abrir-boton-arriba { width: 24px; height: 22px; display: grid; place-items: center; box-shadow: var(--relieve); }
+:root:is(*, [data-paleta]) .abrir-pie .boton-sistema:active { box-shadow: var(--hundido); }
 .abrir-pie { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .abrir-fila { display: flex; align-items: center; gap: 8px; margin: 0; }
 .abrir-fila > span:first-child { flex: none; width: 120px; }
@@ -19999,54 +19953,6 @@ box-shadow: var(--hundido);
 }
 .abrir-boton { grid-row: 1 / 3; grid-column: 2; align-self: start; min-width: 90px; }
 #publicaciones .estante-publicaciones { margin: 0; }
-:root:is(*, [data-paleta]) .bloc-notas {
-padding: 3px;
-border: 0;
-border-radius: 0;
-background: var(--marco);
-box-shadow: var(--relieve), 6px 6px 0 rgba(0, 0, 0, .4);
-}
-:root:is(*, [data-paleta]) .bloc-notas > .ventana-barra {
-min-height: 0;
-margin: 0;
-padding: 3px 6px;
-border: 0;
-border-radius: 0;
-background: linear-gradient(90deg, var(--tirador), color-mix(in srgb, var(--tirador) 45%, var(--marco-luz)));
-color: #fff;
-font: 700 13px/1.2 Tahoma, sans-serif;
-text-shadow: none;
-box-shadow: none;
-}
-:root:is(*, [data-paleta]) .bloc-notas > .ventana-barra::after { content: none; }
-.bloc-menu, .bloc-estado {
-display: flex;
-gap: 14px;
-margin: 0;
-padding: 3px 8px;
-color: var(--marco-tinta);
-font: 400 13px/1.2 Tahoma, sans-serif;
-}
-.bloc-estado { gap: 0; justify-content: flex-end; padding: 2px; }
-.bloc-estado span { padding: 1px 12px; box-shadow: inset 1px 1px 0 var(--marco-sombra), inset -1px -1px 0 var(--marco-luz); }
-:root:is(*, [data-paleta]) .bloc-notas > .ventana-cuerpo {
-margin: 0 2px;
-padding: 10px 14px;
-border: 0;
-background: #fff;
-color: #000;
-font: 400 16px/1.5 "Lucida Console", Consolas, "DejaVu Mono BM", monospace;
-box-shadow: var(--hundido);
-}
-:root:is([data-paleta="mate"], [data-paleta="acido"], [data-paleta="sinte"], [data-paleta="abisal"]) .bloc-notas > .ventana-cuerpo { background: #0c0c0c; color: #e6e6e6; }
-.bloc-notas .ventana-cuerpo :is(p, summary, strong, span, a, li) { font-family: inherit; color: inherit; }
-.bloc-notas .escrito > summary { font-weight: 700; cursor: var(--cursor-mano); }
-@media (max-width: 760px) {
-.mapa-centro { grid-template-columns: 1fr; }
-.mapa-lupa { display: none; }
-.bloc-menu { gap: 8px; overflow: hidden; }
-.bloc-estado span:nth-child(n+3) { display: none; }
-}
 }
 @layer sitio {
 .panel-control {
@@ -20072,7 +19978,6 @@ font-weight: 700;
 .panel-icono { width: 16px; height: 16px; background: url("../assets/drive/win-computador.webp") center / contain no-repeat; }
 .panel-titulo i { width: 18px; height: 16px; margin-left: 2px; background: var(--marco); box-shadow: var(--relieve); }
 .panel-titulo i:first-of-type { margin-left: auto; }
-.panel-menu { display: flex; gap: 14px; margin: 0; padding: 3px 8px; border-bottom: 1px solid var(--marco-sombra); font-size: 13px; }
 .panel-direccion { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 8px; font-size: 13px; }
 .panel-ruta { flex: 1; padding: 2px 8px 2px 24px; background: var(--lista) url("../assets/drive/win-carpeta.webp") 4px 50% / 16px no-repeat; box-shadow: var(--hundido); }
 .panel-cuerpo { display: grid; grid-template-columns: minmax(220px, 260px) minmax(0, 1fr); background: var(--lista); box-shadow: var(--hundido); margin: 0 2px 2px; }
@@ -20087,6 +19992,58 @@ color: #fff;
 .panel-lado-lista { margin: 0; padding: 0; list-style: none; }
 .panel-lado-lista a { display: block; padding: 4px 0; color: inherit; font-size: 14px; }
 .panel-contenido { min-width: 0; padding: 14px 18px; color: var(--marco-tinta); }
+:root:not([data-paleta]) .panel-control {
+--marco: #161616;
+--marco-tinta: #f1f0e9;
+--marco-luz: #4a4a4a;
+--marco-claro: #2c2c2c;
+--marco-sombra: #000;
+--marco-oscuro: #000;
+--tirador: #c81e17;
+--elegido: #c81e17;
+--lista: #0b0b0b;
+}
+:root:not([data-paleta]) .panel-ventana {
+padding: 0 3px 3px;
+border: 1px solid #3d0806;
+border-radius: 9px 9px 0 0;
+background: linear-gradient(#e0362e, #a3150f 40%, #7a0e0a);
+box-shadow: inset 0 1px 0 #ff8a80, 8px 8px 0 rgba(0, 0, 0, .45);
+}
+:root:not([data-paleta]) .panel-titulo {
+min-height: 30px;
+margin: 0 -3px;
+padding: 4px 6px 4px 9px;
+border-radius: 8px 8px 0 0;
+background: linear-gradient(#ff8a80 0%, #ec4339 9%, #d1261d 45%, #b3170f 80%, #8c100a 100%);
+font: 700 15px/1 Tahoma, "Trebuchet MS", sans-serif;
+text-shadow: 1px 1px 0 #4a0806;
+}
+:root:not([data-paleta]) .panel-titulo i {
+width: 21px;
+height: 21px;
+border: 1px solid #fff;
+border-radius: 3px;
+background: linear-gradient(135deg, #ff9d94, #d1261d 60%, #a3150f);
+box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .5);
+}
+:root:not([data-paleta]) .panel-titulo i:last-of-type { background: linear-gradient(135deg, #ffb27a, #e8551f 55%, #b8320c); }
+:root:not([data-paleta]) .panel-direccion {
+background: #1b1b1b;
+color: #f1f0e9;
+border-bottom: 1px solid #000;
+}
+:root:not([data-paleta]) .panel-ruta {
+color: #f1f0e9;
+box-shadow: inset 0 0 0 1px #5a5a5a;
+}
+:root:not([data-paleta]) .panel-cuerpo { margin: 0; box-shadow: none; }
+:root:not([data-paleta]) .panel-lado {
+background: linear-gradient(#7a0e0a, #3a0705 55%, #160303);
+border-right: 1px solid #5a0d0a;
+}
+:root:not([data-paleta]) .panel-lado-lista a { color: #ffd2cc; }
+:root:not([data-paleta]) .panel-contenido a { color: #ff8a80; }
 .panel-control #privacidad { width: auto; max-width: none; margin: 0; padding: 0; }
 .panel-control #privacidad .titular { justify-content: flex-start; margin: 0 0 8px; }
 .panel-control #privacidad .cinta-titulo { display: none; }
@@ -20296,6 +20253,76 @@ html.en-programa .buzon-caja { position: sticky; top: 30px; margin-top: 90px; }
 :root:is(*, [data-paleta]) .buzon .ventana-feedback { margin: 34px 14px 20px; padding: 30px 16px 20px; box-shadow: -6px 6px 0 -2px color-mix(in srgb, #3f6fd0 55%, var(--hoja)), 0 0 0 8px color-mix(in srgb, #8a5a2b 70%, var(--aparato)), 8px 10px 18px rgba(0, 0, 0, .5); }
 .buzon .ventana-feedback::after { display: none; }
 .buzon-barra { margin: 0; }
+}
+.buzon .titular { justify-content: center; margin-bottom: 4px; }
+.buzon .caja-titulo { font-size: clamp(2rem, 3.4vw, 3rem); }
+.buzon .feedback-bajada {
+margin: 0 0 20px;
+padding-left: 12px;
+border-left: 6px solid var(--rojo);
+font: 700 clamp(1.05rem, 1.3vw, 1.25rem)/1.35 var(--letra-texto);
+}
+.buzon .form-feedback { gap: 18px; }
+.buzon .form-feedback > label,
+.buzon .feedback-tipo legend {
+font: 700 15px/1.2 var(--mono);
+letter-spacing: .07em;
+color: var(--hoja-tinta);
+}
+.buzon .form-feedback small {
+font: 400 13px/1.3 var(--mono);
+letter-spacing: 0;
+opacity: .8;
+}
+:root:is(*, [data-paleta]) .buzon .ventana-cuerpo :is(input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select) {
+min-height: 44px;
+padding: 8px 10px;
+font-size: 16px;
+}
+.buzon .feedback-tipo label {
+padding: 8px 14px;
+border: 2px solid var(--hoja-tinta);
+font-size: 15px;
+}
+.buzon .feedback-tipo label:has(:checked) {
+border-color: var(--hoja-tinta);
+box-shadow: 3px 3px 0 var(--hoja-tinta);
+}
+.buzon .form-feedback > button[type="submit"] {
+min-height: 54px;
+font-size: 1.25rem;
+letter-spacing: .06em;
+}
+.buzon .caja-privacidad { margin: 0; font-size: 14px; }
+@media (min-width: 1000px) {
+html.en-programa .buzon-mesa {
+grid-template-columns: minmax(0, 1120px);
+padding-bottom: 24px;
+}
+html.en-programa .buzon-caja {
+position: absolute;
+top: auto;
+right: clamp(6px, 1.5vw, 30px);
+bottom: 0;
+margin: 0;
+transform: scale(.7);
+transform-origin: 100% 100%;
+pointer-events: none;
+}
+}
+@media (min-width: 1100px) {
+.buzon #form-feedback {
+grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+grid-auto-flow: row dense;
+column-gap: 40px;
+align-items: start;
+}
+.buzon .ventana-feedback:has(#form-feedback) { max-width: 1040px; }
+.buzon #form-feedback > .feedback-tipo { grid-column: 1 / -1; }
+.buzon #form-feedback > :is(.campo-titulo, .campo-descripcion) { grid-column: 1; }
+.buzon #form-feedback > .campo-descripcion { grid-row: span 5; }
+.buzon #form-feedback > .campo-descripcion textarea { min-height: 230px; }
+.buzon #form-feedback > :is(.campo-pantallazos, .feedback-miniaturas, .campo-correo, .feedback-tecnico, .caja-privacidad, button, .feedback-estado) { grid-column: 2; }
 }
 }
 @layer estados {

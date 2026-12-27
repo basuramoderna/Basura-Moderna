@@ -8,6 +8,11 @@ assert textos([{"Clave (no cambiar)": "chiste.0.titulo", "Dónde sale": "x", "Te
 assert logros([{"#": "1", "Logro": "DONDE EMANA", "Cómo se consigue": "Entra.", "Frase (se ve al desbloquear)": "¡Hola!", "Pista (la da el DJ)": "",
                 "ID (no cambiar los que están en el sitio)": "bienvenida", "Color del borde": "verde"}]) == \
     {"bienvenida": {"nombre": "DONDE EMANA", "como": "Entra.", "texto": "¡Hola!"}}
+# 18.3: una fila por ventanita, una columna por parte; la celda vacía no pisa nada
+assert textos([{"Vista": "", "Ventanita (cuándo sale)": "Chiste 0", "Título": "Hola", "Texto": "", "Botón 1": "ok", "Botón 2": "",
+                "Clave base (no cambiar)": "chiste.0"},
+               {"Vista": "", "Ventanita (cuándo sale)": "separador", "Título": "x", "Clave base (no cambiar)": ""}]) == \
+    {"chiste.0.titulo": "Hola", "chiste.0.boton1": "ok"}
 print("importar_textos: ok")
 
 # 14.2: varias pestañas de textos en cualquier orden; cada archivo se reconoce por sus columnas

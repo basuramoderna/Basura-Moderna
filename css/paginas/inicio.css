@@ -473,12 +473,38 @@
     box-shadow: inset 0 10px 14px rgba(0, 0, 0, .7);
     clip-path: polygon(0 3%, 9% 6%, 17% 2%, 28% 6.5%, 39% 1.5%, 50% 5.5%, 61% 2%, 72% 6.5%, 83% 2.5%, 92% 6%, 100% 3%, 100% 100%, 0 100%);
   }
+  /* 18.3: la tira nueva crece entera (papel y texto juntos) desde arriba, con el borde de abajo irregular, como
+     papel que se va pegando */
+  /* el papel es el del afiche (atrás); el hueco negro se va tapando con el mismo borde que trae la tira */
+  .tiras-contacto li.creciendo {
+    position: relative;
+  }
+  .tiras-contacto li.creciendo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #0c0c0c;
+    box-shadow: inset 0 10px 14px rgba(0, 0, 0, .7);
+    animation: hueco-se-tapa 1.1s cubic-bezier(.3, .7, .3, 1) both;
+  }
   .tiras-contacto li.creciendo .tira {
-    animation: tira-crece .7s steps(7);
+    position: relative;
+    transform-origin: 50% 0;
+    animation: tira-crece 1.1s cubic-bezier(.3, .7, .3, 1) both;
+  }
+  @keyframes hueco-se-tapa {
+    0% { clip-path: polygon(0 0, 8% 0, 17% 0, 28% 0, 39% 0, 50% 0, 61% 0, 72% 0, 82% 0, 91% 0, 100% 0, 100% 100%, 0 100%); }
+    35% { clip-path: polygon(0 31%, 8% 37%, 17% 30%, 28% 39%, 39% 32%, 50% 41%, 61% 33%, 72% 40%, 82% 31%, 91% 38%, 100% 30%, 100% 100%, 0 100%); }
+    70% { clip-path: polygon(0 80%, 8% 85%, 17% 79%, 28% 87%, 39% 80%, 50% 89%, 61% 81%, 72% 88%, 82% 80%, 91% 86%, 100% 78%, 100% 100%, 0 100%); opacity: 1; }
+    /* al final no queda nada del hueco (un polígono sin área se dibujaría entero) */
+    99.9% { clip-path: polygon(0 99%, 8% 99%, 17% 99%, 28% 99%, 39% 99%, 50% 99%, 61% 99%, 72% 99%, 82% 99%, 91% 99%, 100% 99%, 100% 100%, 0 100%); opacity: 1; }
+    100% { clip-path: polygon(0 99%, 8% 99%, 17% 99%, 28% 99%, 39% 99%, 50% 99%, 61% 99%, 72% 99%, 82% 99%, 91% 99%, 100% 99%, 100% 100%, 0 100%); opacity: 0; }
   }
   @keyframes tira-crece {
-    from { clip-path: inset(0 0 100% 0); }
-    to { clip-path: inset(0); }
+    0% { clip-path: polygon(0 0, 100% 0, 100% 0, 91% 0, 82% 0, 72% 0, 61% 0, 50% 0, 39% 0, 28% 0, 17% 0, 8% 0, 0 0); transform: rotate(-1.4deg); }
+    35% { clip-path: polygon(0 0, 100% 0, 100% 30%, 91% 38%, 82% 31%, 72% 40%, 61% 33%, 50% 41%, 39% 32%, 28% 39%, 17% 30%, 8% 37%, 0 31%); transform: rotate(.9deg); }
+    70% { clip-path: polygon(0 0, 100% 0, 100% 78%, 91% 86%, 82% 80%, 72% 88%, 61% 81%, 50% 89%, 39% 80%, 28% 87%, 17% 79%, 8% 85%, 0 80%); transform: rotate(-.4deg); }
+    100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 91% 100%, 82% 100%, 72% 100%, 61% 100%, 50% 100%, 39% 100%, 28% 100%, 17% 100%, 8% 100%, 0 100%); transform: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .tira.contacto-enlace {
@@ -1089,9 +1115,72 @@
   }
   @media (max-width: 520px) {
     .colegas-tiempo {
-      min-width: 0;
+      width: 15ch;
     }
   }
+  /* 18.3: la perilla de la barra, como la de un reproductor de video: un punto que crece al tocarla */
+  .colegas-fila .colegas-controles input[type="range"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -4px;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #000;
+    transition: transform .12s;
+  }
+  .colegas-fila .colegas-controles input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #000;
+  }
+  .colegas-fila .colegas-controles input[type="range"]:is(:hover, :focus-visible, :active)::-webkit-slider-thumb {
+    transform: scale(1.35);
+  }
+  /* (cada navegador por separado: una regla con el pseudo del otro se descarta entera) */
+  .colegas-fila .colegas-controles input[type="range"]::-webkit-slider-runnable-track { height: 6px; border: 0; border-radius: 3px; }
+  .colegas-fila .colegas-controles input[type="range"]::-moz-range-track { height: 6px; border: 0; border-radius: 3px; }
+  .colegas-fila .colegas-controles input[type="range"]::-moz-range-progress { height: 6px; border: 0; border-radius: 3px; }
+  /* 18.3: rebobinado de casetera: la imagen se arrastra con rayas de tracking y el «◄◄» en pantalla */
+  .colegas-fila {
+    position: relative;
+  }
+  .colegas-fila.rebobinando .fila-colegas {
+    filter: blur(.7px) contrast(1.15) saturate(.65);
+  }
+  .colegas-fila.rebobinando::before,
+  .colegas-fila.rebobinando::after {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .colegas-fila.rebobinando::before {
+    content: "◄◄ REW";
+    top: 12px;
+    right: 22px;
+    color: #fff;
+    font: 22px/1 var(--letra-pixel);
+    letter-spacing: .08em;
+    text-shadow: 2px 2px 0 #000, 0 0 8px rgba(0, 0, 0, .8);
+  }
+  .colegas-fila.rebobinando::after {
+    content: "";
+    inset: 0 0 56px;
+    background:
+      linear-gradient(transparent 0 22%, rgba(255, 255, 255, .22) 22% 24%, rgba(0, 0, 0, .3) 24% 27%, transparent 27% 63%, rgba(255, 255, 255, .16) 63% 64.5%, transparent 64.5%),
+      repeating-linear-gradient(transparent 0 3px, rgba(0, 0, 0, .16) 3px 4px);
+    background-size: 100% 260%, auto;
+    animation: vhs-tracking .9s linear infinite;
+  }
+  @keyframes vhs-tracking {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 0 100%, 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .colegas-fila.rebobinando::after { animation: none; }
+  }
+  html.quieto .colegas-fila.rebobinando::after { animation: none; }
 
   /* ---- 17.0: boletos con más sazón ----
      Arriba el número de la tocata en el archivo y la sala; el cartel en fichas (la primera, invertida); abajo
@@ -1214,7 +1303,7 @@
   .colegas-tiempo {
     display: grid;
     gap: 3px;
-    min-width: 17ch;
+    width: 24ch;  /* 18.3: ancho fijo: si cambiara con cada nombre, la barra de al lado saltaría */
     padding: 5px 8px;
     border: 1px solid #000;
     border-radius: min(var(--rp-radio), 6px);
@@ -1226,7 +1315,6 @@
     text-align: left;
   }
   .colegas-sonando {
-    max-width: 22ch;
     overflow: hidden;
     text-overflow: ellipsis;
     font-family: var(--mono);

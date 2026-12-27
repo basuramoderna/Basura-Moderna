@@ -93,6 +93,38 @@
       outline: 1px dotted #000;
       outline-offset: -5px;
     }
+    /* 18.3: Habla Basura, clausurado: gris, cruzado por una cinta de peligro y sin poder apretarse */
+    .paint-boton.clausurado {
+      position: relative;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+      background: linear-gradient(#bdbdbd, #8d8d8d 45%, #777);
+      color: #222;
+      cursor: var(--cursor-prohibido, not-allowed);
+    }
+    .paint-boton.clausurado small {
+      position: relative;
+      z-index: 1;
+      padding: 1px 5px;
+      background: #111;
+      color: #ffd400;
+      font: 400 13px/1.1 var(--letra-pixel);
+      text-transform: none;
+    }
+    .paint-boton.clausurado::after {
+      content: "";
+      position: absolute;
+      inset: 42% -10% auto;
+      height: 9px;
+      background: repeating-linear-gradient(-45deg, #ffd400 0 7px, #111 7px 14px);
+      transform: rotate(-9deg);
+      opacity: .85;
+    }
+    .paint-boton.clausurado:is(:hover, :focus-visible) {
+      color: #222;
+      outline: 0;
+    }
     .paint-boton[aria-current="true"] {
       background: repeating-conic-gradient(var(--rojo-profundo) 0 25%, var(--rojo-medio) 0 50%) 0 0 / 2px 2px;
       color: #fff;

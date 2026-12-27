@@ -8,6 +8,17 @@ X-WR-TIMEZONE:America/Santiago
 X-WR-CALDESC:Próximas tocatas de Basura Moderna
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 BEGIN:VEVENT
+UID:2027-01-07-rock-pesado-cerveza-fria@basuramoderna
+DTSTAMP:20270107T000000Z
+DTSTART;TZID=America/Santiago:20270107T220000
+DTEND;TZID=America/Santiago:20270108T020000
+SUMMARY:Rock pesado\, cerveza fría
+LOCATION:Cervezocracia\, Blanco 398\, Valparaíso
+DESCRIPTION:Cartel: Sapos sin Lengua\, Playme\, Piknik\nFicha: https://bas
+ uramoderna.cl/tocatas/BMT070/rock_pesado_cerveza_fria
+URL:https://basuramoderna.cl/tocatas/BMT070/rock_pesado_cerveza_fria
+END:VEVENT
+BEGIN:VEVENT
 UID:2027-01-09-periodo-estival-vol-3@basuramoderna
 DTSTAMP:20270109T000000Z
 DTSTART;TZID=America/Santiago:20270109T170000

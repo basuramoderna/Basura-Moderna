@@ -2,6 +2,30 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.3
+
+Ronda de ajustes en todo el sitio, una tocata nueva y la planilla reordenada.
+
+- **Menú rojo siempre arriba:** en computador, en todas las páginas (también Tocatas, Feedback, Privacidad, Ticketera, Radio y el Paint de Laucha) la franja roja va bajo la barra negra, con los botones centrados como en el inicio y siempre en el mismo lugar. Sonido y movimiento van a su izquierda, con forma de botón del menú y su lucecita (el texto «SONIDO / MOVIMIENTO» sale desde 1440 px de ancho). En celular nada cambia: el menú es el dock de abajo y los controles quedan en el banner, o en el pie si la página no tiene.
+- **Tocata nueva, «Rock pesado, cerveza fría» (BMT#070):** jueves 7 de enero de 2027, 22:00, en Cervezocracia (Blanco 398, Valparaíso, sala nueva en el mapa). Con Sapos sin Lengua (PROG-METAL, ficha nueva), Playme y Piknik (ficha nueva). Organiza Cervezocracia, colabora Basura Moderna, afiche de Noctan. Sale en el mapa, el muro, el archivo, las fichas de las bandas, la cartelera del inicio, la Ticketera, la cartelera de celular y el calendario.
+  - **Entrada liberada** (campo nuevo `"entradaLiberada": true` en `data/tocatas.json`): el botón dice «Entrada liberada» y no lleva a la Ticketera; no se arma página de entradas; en la Ticketera y la cartelera de celular el afiche lleva a la ficha.
+  - El afiche todavía no está en el repo: mientras, sale el cartel de letras.
+- **Inicio:**
+  - Contacto: cuando una tira se arranca, el papel vuelve a crecer de a poco desde el hueco, junto con el texto.
+  - Colegas: el puntito del avance es redondo y no salta cuando cambia el artista; el retroceso es suave, con efecto de cinta VHS («◄◄ REW»).
+  - perder_el_miedo_a_odiar.txt (y el otro texto del pie) es una ventanita más: se arrastra, se minimiza y se cierra con ✕ o Esc.
+  - El número de cada tocata en la cartelera es el de su código BMT, igual que en su ficha.
+- **Logros:** las torres se alejan de «último logro» y el «+5» de secretos tiene aire.
+- **Tocatas:** en cada afiche del muro la fecha va arriba; abajo, «BMT#000 / Ciudad» y el título más grueso, sin cortes. La cinta rosada cruza todo el muro y solo dice «SANTIAGO NO ES CHILE».
+- **Artistas:** parte en la vista Cartel.
+- **Radio 66.6:** el orden ya era el mismo para todxs (sale del número de ciclo) y ningún tema se repite antes de 10. Ahora, además, dos temas del mismo artista quedan a 3 o más de distancia cuando se puede. Prueba: `herramientas/test_radio_orden.mjs`.
+- **Privacidad (Panel de control):** sin la barra Archivo/Edición/Ver. En Noctan es modo nocturno: Windows XP en rojo, fondo negro y letras blancas.
+- **Feedback:** título centrado; más jerarquía (títulos, campos y botón más grandes); en pantallas anchas el formulario va en dos columnas.
+- **Ventanas (estilo):** la Ticketera vuelve a tener la foto de Windows XP arriba, con el turquesa abajo.
+- **Laucha:** fuera el mapa de caracteres de Tipografías y la barra «Buscar en» de Publicaciones. Habla Basura queda cerrado, «Próximamente», sin pantalla.
+- **Planilla:** «Ventanitas» y «Estilos y mouses» van con una fila por ventanita (o estilo o mouse), su imagen y las celdas para editar en amarillo; «Textos», «DJ», «Inicio» y «NOISAAC» con encabezados claros, imágenes y columnas más anchas. Hay un respaldo de la planilla antigua en el Drive. `herramientas/importar_textos.py` lee el formato nuevo (columna «Clave base»). Las imágenes viven en `assets/planilla/` y salen en la planilla cuando esta versión esté publicada; las arma `herramientas/planilla_vistas.js`.
+- Se borran textos que ya no se usaban: los del chat (se fue en la 18.1) y el aviso de movimiento «quieto».
+
 ### Versión 18.2
 
 - **Cartelera para el celular** (`basuramoderna.cl/cartelera/`), pensada para el enlace de la bio de Instagram y para vender entradas:
@@ -448,7 +472,7 @@ Primera pasada de la estética «meow mix» (webcore, datamosh, fotocopia, rotos
 
 ### Versión 13.1
 
-- **Puerta conectada:** /portero marca cada entrada en el Worker (`/puerta`, tabla `usadas` en D1), uno solo para todos los celulares: una entrada entra una vez aunque haya varios en la puerta («Ya entró a las 21:14, por otro celular»), y una entrada de un pedido devuelto o anulado no pasa. Contador en vivo «Adentro: 37 de 120 vendidas». Sin internet, la firma se sigue revisando, se marca en el celular y se sube sola al volver la conexión (avisa si alguna ya había entrado por otro). Pide el secreto `PUERTA_CLAVE` en el Worker.
+- **Puerta conectada:** la página escondida de la puerta marca cada entrada en el Worker (`/puerta`, tabla `usadas` en D1), uno solo para todos los celulares: una entrada entra una vez aunque haya varios en la puerta («Ya entró a las 21:14, por otro celular»), y una entrada de un pedido devuelto o anulado no pasa. Contador en vivo «Adentro: 37 de 120 vendidas». Sin internet, la firma se sigue revisando, se marca en el celular y se sube sola al volver la conexión (avisa si alguna ya había entrado por otro). Pide el secreto `PUERTA_CLAVE` en el Worker.
 - **Tocata desconocida:** una entrada bien firmada cuya tocata no está en el archivo ya no pasa sola: sale «REVISAR». Las de la tocata simulada salen «PASA · PRUEBA».
 - **Pasada la medianoche:** hasta las 6:00 la puerta acepta las entradas de la tocata de la noche anterior (antes decía «OTRO DÍA»).
 - **Correo de entradas** con fecha escrita, hora, lugar, tipo y número de cada entrada.

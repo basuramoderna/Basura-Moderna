@@ -981,7 +981,6 @@
     const sonido = t.closest(".boton-sonido:not(.boton-movimiento)");
     if (sonido && sonido.getAttribute("aria-pressed") === "false") desbloquear("sigilo");
     if (t.closest(".boton-compartir")) desbloquear("compartir");
-    if (t.closest("#habla-contenido a[href*='docs.google'], #habla-contenido .habla-intro a")) desbloquear("habla");
     if (t.closest(".boton-calendario")) desbloquear("calendario");  // RECORDÁ (15.4)
     if (t.closest('.ficha-colega a[href*="lardiza.cl"]')) desbloquear("yuri");  // YURI TIME (15.4)
   });

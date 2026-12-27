@@ -67,6 +67,7 @@
     font: var(--cuerpo-sistema-x3)/1 var(--letra-sistema);
   }
   .contador-secretos {
+    margin-left: .22em;  /* 18.3: el +N con aire, no pegado al número */
     background: none;
     color: #b45cff;
     -webkit-text-fill-color: #b45cff;
@@ -106,6 +107,7 @@
   /* Torres de memoria: una por sección, crecen con las visitas. No se explican. */
   .torres-memoria {
     flex: none;
+    margin-right: clamp(16px, 3vw, 44px);  /* 18.3: más lejos del último logro */
     width: 132px;
     height: 72px;
     image-rendering: pixelated;

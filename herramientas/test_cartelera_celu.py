@@ -15,4 +15,7 @@ assert c.entradas({"id": "no-existe"}) == ("../ticketera", False)
 html = c.proxima({**base, "bandas": ["A", "B"], "organiza": [{"nombre": "A"}], "tramos": [{"nombre": "Pre", "precio": 1000, "agotado": True}]}, 7, 3)
 assert "Nº 007" in html and 'class=organiza' in html and "Agotada" in html and "Faltan 3 días" in html and 'target="_blank"' in html
 assert "Se está cocinando" in c.sin_fechas() and c.despues([]) == ""
+libre = c.proxima({**base, "entradaLiberada": True}, 70, 2, {"2030-01-05-x": [70, "tocatas/BMT070/x"]})
+assert "Entrada liberada" in libre and "Comprar entradas" not in libre, "liberada: sin venta"
+assert c.entradas({"id": "2030-01-05-x", "entradaLiberada": True}, {"2030-01-05-x": [70, "tocatas/BMT070/x"]}) == ("../tocatas/BMT070/x", False), "liberada: el afiche va a la ficha"
 print("cartelera_celu: ok")

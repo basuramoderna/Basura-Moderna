@@ -278,9 +278,10 @@ window.datosListos.then(({ cartelera, sitio }) => {
   // 13.9: cada afiche abre la página de entradas de su tocata en otra pestaña. 14.2: bajo el afiche, un talón
   // con lo que hay que saber antes de abrirla: título, cuándo, dónde, desde cuánto y el botón
   muestra.forEach(evento => {
-    const realizada = evento.fecha < hoy && !evento.simulada;
-    const boton = enlace("", realizada ? fichaURL(evento.id) : "entradas/" + evento.id, realizada ? "afiche-venta realizada" : "afiche-venta");
-    if (!realizada) {
+    const realizada = evento.fecha < hoy && !evento.simulada, liberada = !realizada && evento.entradaLiberada;
+    // 18.3: con entrada liberada no hay página de entradas: el afiche lleva a la ficha
+    const boton = enlace("", realizada || liberada ? fichaURL(evento.id) : "entradas/" + evento.id, realizada ? "afiche-venta realizada" : "afiche-venta");
+    if (!realizada && !liberada) {
       boton.target = "_blank";
       boton.rel = "noopener";
     }
@@ -307,14 +308,14 @@ window.datosListos.then(({ cartelera, sitio }) => {
       return;
     }
     const disponibles = (evento.tramos || []).filter(t => !t.agotado).map(t => t.precio);
-    const precio = urlExterna(evento.entrada) || evento.ventaEntradas ? "Venta vía " + (evento.ventaEntradas || "otra boletería")
+    const precio = liberada ? "Entrada liberada" : urlExterna(evento.entrada) || evento.ventaEntradas ? "Venta vía " + (evento.ventaEntradas || "otra boletería")
       : disponibles.length ? "Desde " + pesos(Math.min(...disponibles)) : evento.tramos?.length ? "Agotada" : "Entradas por anunciar";
     const talon = nodo("span", "afiche-venta-talon");
     talon.setAttribute("aria-hidden", "true");  // lo dice la etiqueta del enlace; aquí es para ver
     talon.append(nodo("b", "afiche-venta-titulo", evento.titulo),
       nodo("span", "", cuando), nodo("span", "", donde),
-      nodo("span", "afiche-venta-precio", precio), nodo("span", "afiche-venta-boton", "Comprar entradas ↗"));
-    boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + (evento.sala ? ", " + evento.sala : "") + ". " + precio + ". Comprar entradas (se abre en otra pestaña)");
+      nodo("span", "afiche-venta-precio", precio), nodo("span", "afiche-venta-boton", liberada ? "Ver la ficha →" : "Comprar entradas ↗"));
+    boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + (evento.sala ? ", " + evento.sala : "") + ". " + precio + (liberada ? ". Ver su ficha" : ". Comprar entradas (se abre en otra pestaña)"));
     boton.append(talon);
     fila.append(boton);
   });

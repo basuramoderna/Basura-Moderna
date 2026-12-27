@@ -19,7 +19,23 @@ function minutos(segundos) {
 // entera; en cada ciclo cada tema suena una vez, en un orden sorteado con el número del ciclo como semilla
 // (todos los navegadores sacan el mismo, sin servidor). Los primeros 10 de un ciclo nunca son de los
 // últimos 10 del anterior: así un tema no se repite antes de 10 temas más.
-const SIN_REPETIR = 10;
+// 18.3: además, dos temas del mismo artista (lo que va antes de « - » en el título) no suenan a menos de 3 temas
+// de distancia, cuando se puede. Sigue siendo el mismo orden para todxs: no hay nada al azar fuera del número de ciclo.
+const SIN_REPETIR = 10, SEPARAR_ARTISTA = 3;
+const artistaDe = tema => (tema?.titulo || "").includes(" - ") ? tema.titulo.split(" - ")[0].trim().toLowerCase() : null;
+// Una pasada, de adelante hacia atrás: si el tema k repite artista con los 3 de antes, se trae el primero de más
+// adelante que no repita (y que, en los primeros 10, no sea de los últimos del ciclo anterior).
+function separarArtistas(orden, artistas, hasta, antes, recientes) {
+  const r = [...orden], m = SIN_REPETIR;
+  for (let k = 0; k < hasta; k++) {
+    const delante = r.slice(hasta, k + SEPARAR_ARTISTA + 1);  // al final del tramo, los primeros de la cola que no se mueve
+    const cerca = new Set([...[...antes, ...r.slice(Math.max(0, k - SEPARAR_ARTISTA), k)].slice(-SEPARAR_ARTISTA), ...delante].map(t => artistas[t]).filter(Boolean));
+    if (!cerca.has(artistas[r[k]])) continue;
+    const j = r.findIndex((t, x) => x > k && x < hasta && !cerca.has(artistas[t]) && !(k < m && recientes.has(t)));
+    if (j > 0) [r[k], r[j]] = [r[j], r[k]];
+  }
+  return r;
+}
 function barajado(ciclo, n) {
   let semilla = (ciclo * 2654435761 + 1013904223) >>> 0;
   const azar = () => {  // mulberry32
@@ -32,19 +48,27 @@ function barajado(ciclo, n) {
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
   return orden;
 }
-function ordenDelCiclo(ciclo, n) {
+// Los últimos 10 de un ciclo salen solo de su propio barajado (también ordenados por artista): así el ciclo
+// siguiente sabe cuáles fueron sin tener que calcular los anteriores
+function colaDelCiclo(ciclo, n, artistas) {
+  const cola = barajado(ciclo, n).slice(-SIN_REPETIR);
+  return artistas.some(Boolean) ? separarArtistas(cola, artistas, cola.length, [], new Set()) : cola;
+}
+function ordenDelCiclo(ciclo, n, artistas = []) {
   const orden = barajado(ciclo, n), m = SIN_REPETIR;
-  // Solo se mueven temas del comienzo, así el final del ciclo anterior es el mismo barajado (hace falta n ≥ 3m)
+  // Solo se mueven temas del comienzo (nunca los últimos 10): hace falta n ≥ 3m
   if (n < 3 * m) return orden;
-  const recientes = new Set(barajado(ciclo - 1, n).slice(-m));
-  const primeros = orden.filter(t => !recientes.has(t)).slice(0, m);
-  return [...primeros, ...orden.filter(t => !primeros.includes(t))];
+  const anterior = colaDelCiclo(ciclo - 1, n, artistas), recientes = new Set(anterior);
+  const cuerpo = orden.slice(0, n - m);
+  const primeros = cuerpo.filter(t => !recientes.has(t)).slice(0, m);
+  const juntos = [...primeros, ...cuerpo.filter(t => !primeros.includes(t)), ...colaDelCiclo(ciclo, n, artistas)];
+  return artistas.some(Boolean) ? separarArtistas(juntos, artistas, n - m, anterior, recientes) : juntos;
 }
 function enElAire(temas, inicio, ahora = Date.now()) {
   const total = temas.reduce((s, t) => s + t.segundos, 0);
   const pasado = (ahora - Date.parse(inicio)) / 1000, ciclo = Math.floor(pasado / total);
   let segundo = pasado - ciclo * total;
-  for (const i of ordenDelCiclo(ciclo, temas.length)) {
+  for (const i of ordenDelCiclo(ciclo, temas.length, temas.map(artistaDe))) {
     if (segundo < temas[i].segundos) return { i, segundo, queda: temas[i].segundos - segundo };
     segundo -= temas[i].segundos;
   }

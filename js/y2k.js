@@ -284,7 +284,6 @@
     ["Artistas", "Artistas", "artistas/"],
     ["Editorial Laucha", "Editorial", "editorial"],
     ["Publicaciones", "Editorial", "editorial#publicaciones"],
-    ["Habla Basura", "Editorial", "editorial#habla-basura"],
     ["Haz tu fanzine", "Editorial", "editorial#haz-tu-fanzine"],
     ["Tipografías", "Editorial", "editorial#tipografias"],
     ["Warén FM", "Radio", "radio"],
@@ -353,10 +352,6 @@
       ? { nombre: rotacion[0].tema + " de " + rotacion[0].banda, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "radio#rotacion" }
       : { que: dicho, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "radio#rotacion" });
     if ((radio.videos || []).some(v => coincide([v.titulo, v.credito]))) lista.push({ que: dicho, seccion: "Videoteca", ruta: "Radio › Videoteca", href: "radio#videoteca-seccion" });
-    const escritos = ((datos.editorial || {}).hablaBasura?.textos || []).filter(e => coincide([e.titulo, e.autor]));
-    if (escritos.length) lista.push(escritos.length === 1
-      ? { nombre: escritos[0].titulo, seccion: "Habla Basura", ruta: "Editorial › Habla Basura", href: "editorial#habla-basura" }
-      : { que: dicho, seccion: "Habla Basura", ruta: "Editorial › Habla Basura", href: "editorial#habla-basura" });
     SUBTITULOS.filter(([titulo]) => { const t = normalizar(titulo); return t.includes(q) || t.includes(original); })
       .forEach(([titulo, pagina, href]) => lista.push({ ir: true, seccion: titulo, ruta: pagina, href }));
     // Resultados especiales de los logros (js/logros.js) que se pueden elegir: van primero.

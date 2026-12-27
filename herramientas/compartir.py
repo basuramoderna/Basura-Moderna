@@ -173,7 +173,7 @@ def generar():
     plantilla_v = plantilla_v.replace('class="pagina-ticketera', 'class="pagina-ticketera pagina-entradas', 1)
     n_entradas = 0
     for t in leer_json("data/tocatas.json").get("tocatas", []):
-        if not t.get("id") or (t.get("fecha", "") < hoy and not t.get("simulada")):
+        if not t.get("id") or t.get("entradaLiberada") or (t.get("fecha", "") < hoy and not t.get("simulada")):
             continue
         codigo = f"BMT{codigos['tocatas'][t['id']][0]:03d}" if t["id"] in codigos["tocatas"] else "BMT000"
         lugar = " · ".join(p for p in [t.get("sala"), t.get("ciudad")] if p)
