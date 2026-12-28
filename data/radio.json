@@ -395,6 +395,11 @@
       "titulo": "Gemeleste - Pucha la Lesera (Videoclip oficial)",
       "credito": "Gemeleste",
       "url": "https://www.youtube.com/watch?v=KLohDtMQajM"
+    },
+    {
+      "titulo": "alondra noctvrna - \"hijxs sin nombre ft. javiera electra\" (lyric video)",
+      "credito": "Alondra Noctvrna",
+      "url": "https://www.youtube.com/watch?v=0Ga45bB5J1o"
     }
   ],
   "transmisiones": [],
@@ -429,7 +434,17 @@
       "¡TU PROGRAMA FAVORITO EN VIVO SEMANA A SEMANA!!! ¡WARÉN FM!!!",
       "¡TRANSMISIONES OFICIALES DESDE EL SUBSUELO, WARÉN FM!!!",
       "¡TE HABLA DJ TOLOZA!!! AHORA VAMOS CON EL SIGUIENTE BLOQUE...",
-      "AHORA, QUERIDOS AUDITORES, ¡PASAMOS A LA SIGUIENTE SECCIÓN!!!"
+      "AHORA, QUERIDOS AUDITORES, ¡PASAMOS A LA SIGUIENTE SECCIÓN!!!",
+      "¡WARÉN FM, LA ÚNICA RADIO QUE SE ESCUCHA MEJOR CON EL VOLUMEN ROTO!!!",
+      "¡SIGAN EN SINTONÍA, QUE ESTO RECIÉN EMPIEZA... O RECIÉN TERMINA, NO TENGO RELOJ!!!",
+      "¡66.6, LA FRECUENCIA QUE TU VECINO NO QUIERE QUE ESCUCHES!!!",
+      "¡DESDE LA CAÑERÍA MÁS AFINADA DEL CERRO, MUY BUENAS NOCHES!!! O DÍAS. ACÁ ABAJO NO SE NOTA.",
+      "¡SI NOS ESTÁS ESCUCHANDO, FELICIDADES: TU RADIO ESTÁ DESCOMPUESTA DE LA MEJOR MANERA!!!",
+      "¡WARÉN FM NO TIENE AUSPICIADORES!!! ¡SOLO DEUDAS Y CORAZÓN!!!",
+      "¡AQUÍ NO HAY ALGORITMO!!! ¡HAY UNA RATA CON AUDÍFONOS ELIGIENDO TODO A MANO!!!",
+      "¡TRANSMITIENDO SIN PERMISO DESDE QUE TENEMOS MEMORIA!!!",
+      "¡LA MESA DE SONIDO ESTÁ CALIENTE Y LOS PARLANTES TAMBIÉN!!! ¡NO SE VAYAN!!!",
+      "¡WARÉN FM: SI NO TE GUSTA, SUBE EL VOLUMEN HASTA QUE TE GUSTE!!!"
     ],
     "saludos": [
       "AQUÍ DJ TOLOZA, EN VIVO DESDE LAS CAÑERÍAS CON MEJOR ACÚSTICA DE LA 66.6... ¡AHORA VAMOS CON LA LLAMADA DE UN OYENTE!!!",
@@ -444,7 +459,17 @@
       "INTERRUMPIMOS NUESTRA PROGRAMACIÓN HABITUAL... ¡PORQUE NOS ESTÁN LLAMANDO!!!",
       "¡LA CENTRALITA ESTÁ QUE ARDE!!! ¡PASEMOS A LA PRIMERA LLAMADA!!!",
       "DESDE LO MÁS PROFUNDO DEL ALCANTARILLADO, ¡TE SALUDA DJ TOLOZA!!!",
-      "¡OTRA LLAMADA EN LA 66.6!!! ¡ESTO ES UN RÉCORD DE SINTONÍA!!!"
+      "¡OTRA LLAMADA EN LA 66.6!!! ¡ESTO ES UN RÉCORD DE SINTONÍA!!!",
+      "¡SUENA EL TELÉFONO DE BAQUELITA DE LA CABINA!!! ¡ESE QUE ENCONTRAMOS EN LA FERIA!!!",
+      "¡ALGUIEN MARCÓ EL 666 Y LE CONTESTÓ DJ TOLOZA!!! ¡BIENVENIDO!!!",
+      "¡PAREN LAS MÁQUINAS!!! ¡TENEMOS UN OYENTE EN LA LÍNEA!!!",
+      "¡LA LÍNEA ESTÁ ABIERTA Y CRUJE COMO DISCO VIEJO!!! ¡ADELANTE!!!",
+      "ESPERA, ESPERA... CONECTANDO CABLES... ¡LISTO, ESTÁS EN «ROEDORES EN VIVO»!!!",
+      "¡OTRA VALIENTE ALMA QUE SE ATREVE A LLAMAR A LA 66.6!!!",
+      "¡EL TELÉFONO ESTÁ VIBRANDO TANTO QUE SE VA A CAER DE LA MESA!!! ¡CONTESTO!!!",
+      "¡DESDE EL FONDO DEL DESAGÜE, TE ATIENDE TU LOCUTOR DE CONFIANZA!!!",
+      "¡LLAMADA ENTRANTE!!! ¡QUE ALGUIEN LE BAJE A LA ESTÁTICA!!!",
+      "¡AQUÍ «ROEDORES EN VIVO», LA LÍNEA DIRECTA CON EL SUBSUELO!!!"
     ],
     "conversacion": [
       "¿CÓMO TE PODEMOS AYUDAR, QUERIDO AUDITOR?",
@@ -459,7 +484,17 @@
       "¿DESDE DÓNDE NOS SINTONIZAS? NO, MEJOR NO ME DIGAS... ¡CUÉNTAME QUÉ NECESITAS!!!",
       "TIENES TODA LA ATENCIÓN DE LA CABINA, QUERIDO AUDITOR. ¿QUÉ SE TE OFRECE?",
       "¡QUÉ ALEGRÍA ESCUCHARTE!!! DIME, ¿QUÉ TE TRAE POR LA 66.6?",
-      "LA LÍNEA ESTÁ ABIERTA, QUERIDA AUDITORA. ¡DISPARA!!!"
+      "LA LÍNEA ESTÁ ABIERTA, QUERIDA AUDITORA. ¡DISPARA!!!",
+      "¡CUÉNTALO TODO, QUERIDO AUDITOR, QUE LA CINTA ESTÁ GRABANDO!!!",
+      "QUERIDA AUDITORA, ¿QUÉ TE QUITA EL SUEÑO ESTA SEMANA?",
+      "¡TE ESCUCHAMOS FUERTE Y CLARO! BUENO, FUERTE. ¡CUÉNTAME!!!",
+      "¿QUÉ NECESITA DE LA CABINA NUESTRO OYENTE MÁS FIEL?",
+      "ACÁ NADIE CUELGA HASTA QUE TERMINES. ¡DIME!!!",
+      "QUERIDO AUDITOR, ¿VIENES A PEDIR, A CONTAR O A ESCUCHAR?",
+      "¡ESTÁS EN VIVO PARA TODO EL ALCANTARILLADO! ¿QUÉ LES QUIERES DECIR?",
+      "PONTE CÓMODA, QUERIDA AUDITORA. ¿DE QUÉ HABLAMOS HOY?",
+      "¿QUÉ TE TRAE POR ESTOS LADOS TAN HÚMEDOS DEL DIAL?",
+      "¡TÚ PREGUNTA, QUE DJ TOLOZA RESPONDE... O INVENTA!!!"
     ],
     "pistaInicio": [
       "¿UNA PISTA??? ¡MIRA, ES TU DÍA DE SUERTE!!!",
@@ -474,7 +509,17 @@
       "UNA PISTA, DICES... DÉJAME REVISAR MIS APUNTES...",
       "¡NADA ME GUSTA MÁS QUE AYUDAR A UN OYENTE PERDIDO!!!",
       "¡PISTAS FRESCAS, RECIÉN SACADAS DEL BASURERO!!!",
-      "SILENCIO EN LA CABINA... ¡QUE ESTO ES SERIO!!!"
+      "SILENCIO EN LA CABINA... ¡QUE ESTO ES SERIO!!!",
+      "¿ATASCADO, QUERIDO AUDITOR??? ¡PARA ESO ESTÁ LA CABINA!!!",
+      "¡SE ABRE LA BÓVEDA DE LAS PISTAS!!! ¡CON CUIDADO, QUE ESTÁ OXIDADA!!!",
+      "¡UNA PISTA, MARCHANDO!!! ¡CALENTITA, COMO SOPAIPILLA DE INVIERNO!!!",
+      "¿PERDIDA EN EL BASURAL, QUERIDA AUDITORA??? ¡DJ TOLOZA TE TIRA UN SALVAVIDAS!!!",
+      "¡ATENCIÓN, QUE ESTO NO LO REPITO!!! BUENO, SÍ LO REPITO, PERO OTRO DÍA...",
+      "¡NUESTRA SECCIÓN DE AYUDA AL OYENTE ESTÁ ABIERTA LAS VEINTICUATRO HORAS!!!",
+      "¡PISTA EN CAMINO!!! ¡ANOTA CON LÁPIZ, QUE CON PLUMÓN SE CORRE!!!",
+      "¡ESTA PISTA VIENE CON GARANTÍA DE RATA!!! ¡O TE DEVOLVEMOS NADA!!!",
+      "¿UNA PISTA??? QUERIDO AUDITOR, PARA TI, LO QUE SEA...",
+      "¡SE VIENE UN SUSURRO DEL ARCHIVO!!! ¡ACERCA LA OREJA AL PARLANTE!!!"
     ],
     "pistaFuente": [
       "RESULTA QUE TENGO AQUÍ UN PAPELITO QUE ME PASARON EN LA MAÑANA, DICE ASÍ...",
@@ -489,7 +534,17 @@
       "UNA RATA ME LO SUSURRÓ AL OÍDO ANTES DE SALIR CORRIENDO...",
       "ENCONTRÉ UN AFICHE VIEJO PEGADO EN UN POSTE Y, ABAJO, CON LETRA CHIQUITITA, DECÍA...",
       "UN OYENTE DEJÓ UN MENSAJE EN LA CONTESTADORA, PERO SOLO SE ENTENDÍA ESTO...",
-      "ESTABA LIMPIANDO LA CABINA Y DETRÁS DE UN PARLANTE APARECIÓ UN PAPEL QUE DECÍA..."
+      "ESTABA LIMPIANDO LA CABINA Y DETRÁS DE UN PARLANTE APARECIÓ UN PAPEL QUE DECÍA...",
+      "EN EL REVERSO DE UNA ENTRADA USADA, ALGUIEN ANOTÓ CON LETRA TEMBLOROSA...",
+      "UNA GAVIOTA DEL PUERTO DEJÓ CAER UN PAPELITO EN LA ANTENA. DECÍA...",
+      "EN LA MICRO, EL CHOFER TENÍA PEGADO UN ADHESIVO QUE DECÍA...",
+      "DENTRO DE UN CASETE QUE ENCONTRÉ EN LA FERIA, LA CARÁTULA DECÍA...",
+      "EL OTRO DÍA LA ESTÁTICA DE LA RADIO SE ORDENÓ SOLA Y FORMÓ ESTAS PALABRAS...",
+      "UN FANZINE VIEJO TENÍA ESTO ESCRITO EN LA ÚLTIMA PÁGINA...",
+      "EN LA FILA DE UNA TOCATA, DOS DESCONOCIDOS COMENTABAN...",
+      "UN MENSAJE EN UNA BOTELLA LLEGÓ FLOTANDO POR LA CAÑERÍA. DECÍA...",
+      "EN EL VIDRIO EMPAÑADO DE LA CABINA, ALGUIEN DIBUJÓ CON EL DEDO...",
+      "MI GALLETA DE LA FORTUNA VENÍA SIN FORTUNA, PERO CON ESTO..."
     ],
     "pistaPlatino": [
       "¿UNA PISTA PARA UNA BASURA DE PLATINO??? ¡UN VERDADERO DESAFÍO!!! SIN EMBARGO, ¡NO HAY TAREA IMPOSIBLE PARA DJ TOLOZA!!!",
@@ -504,7 +559,17 @@
       "¡CON PLATINO Y TODO, SIGUE PREGUNTANDO!!! ¡ASÍ SE HACE!!!",
       "¡MANTÉNGANSE EN SINTONÍA, PORQUE ESTO SE PONE RARO!!!",
       "¡PARA LA BASURA MÁS BRILLANTE DE TODAS, UNA PISTA DE LUJO!!!",
-      "¡LA MESA SE ENCIENDE SOLA CUANDO LLAMA UNA BASURA DE PLATINO!!!"
+      "¡LA MESA SE ENCIENDE SOLA CUANDO LLAMA UNA BASURA DE PLATINO!!!",
+      "¡ALFOMBRA ROJA EN LA CAÑERÍA!!! ¡LLAMA UNA BASURA DE PLATINO!!!",
+      "¿CIENTO Y TANTAS MEDALLAS Y TODAVÍA QUIERES MÁS??? ¡ADMIRABLE!!!",
+      "¡QUE SUENEN LAS TROMPETAS DE LATA!!! ¡TENEMOS REALEZA EN LA LÍNEA!!!",
+      "¡LA MEMORY CARD DE ESTE OYENTE BRILLA TANTO QUE ME ENCANDILA!!!",
+      "¿UNA PISTA PARA QUIEN YA LO TIENE TODO??? ¡ESTO ES NUEVO HASTA PARA MÍ!!!",
+      "¡SILENCIO EN LA SALA!!! ¡HABLA UNA LEYENDA DEL BASURAL!!!",
+      "¡NI EL REY RATA TIENE TANTAS MEDALLAS COMO TÚ, QUERIDA AUDITORA!!!",
+      "¡ESTO ES HISTÓRICO!!! ¡ANÓTENLO EN EL ARCHIVO!!!",
+      "¡PARA LA BASURA DE PLATINO, SIEMPRE HAY UNA PISTA MÁS ESCONDIDA!!!",
+      "¡QUÉ NIVEL, QUERIDO AUDITOR!!! ¡LA CABINA SE INCLINA ANTE TI!!!"
     ],
     "pistaPlatinoFuente": [
       "EJEM... mira, te seré sincero: en todo esto hay algunas cosas... que se escapan de nuestra comprensión, cosas un poco raras...",
@@ -519,7 +584,17 @@
       "esto queda entre tú y la cabina... hay cosas que ni la memory card sabe que existen...",
       "QUERIDOS AUDITO-TO-TO-RES, LA SEÑAL PARECE TENER PRO-PRO-PROBLEMAS, DÉJENME VER SI LO PUEDO ARREGLAR... sabes, a veces la estática dice cosas. Y yo, a veces, la escucho...",
       "LA 66.6 ESTÁ PRESENTANDO INTERMITENCIA... cortemos la música un segundo... hay algo que te tengo que contar...",
-      "QUERIDOS AUDITORES, PERMÍTANME UN MOMENTO DE PRIVACIDAD... hay secretos en la 66.6 que ni siquiera yo programé..."
+      "QUERIDOS AUDITORES, PERMÍTANME UN MOMENTO DE PRIVACIDAD... hay secretos en la 66.6 que ni siquiera yo programé...",
+      "¡UN MOMENTO, QUE SE ME CAYÓ EL MICRÓFONO!!! ...ya está. Mira, lo que te voy a decir no está en el guion...",
+      "LA SEÑAL SE PONE RARA CUANDO LLAMAS TÚ... no sé por qué, pero cada vez que llamas, la estática cambia de color...",
+      "PEQUEÑA FALLA TÉCNICA, QUERIDOS AUDITORES... entre nosotros: hay cosas en el archivo que se mueven solas de noche...",
+      "[[baja el volumen de la mesa]]... hay ruidos en esta cañería que no son del agua...",
+      "NOS VAMOS A UNA PAUSA... bueno, no. Te lo cuento rápido: hay puertas en este sitio que no tienen botón...",
+      "PROBANDO, PROBANDO, UNO, DOS... la verdad es que las pistas normales se me acabaron hace rato...",
+      "[[se escucha una gota caer]]... a esta hora la cabina se pone muy silenciosa. Y en el silencio, se escuchan cosas...",
+      "CORTE COMERCIAL... no tenemos comerciales, así que aprovecho: hay rincones del basural que ni yo he pisado...",
+      "LA ANTENA SE ESTÁ MOVIENDO CON EL VIENTO... oye, ¿tú también has visto ojos morados entre la estática?...",
+      "QUE NADIE TOQUE LA MESA... esto es para ti: el sitio guarda cosas que solo aparecen a ciertas horas..."
     ],
     "pistaPlatinoRaro": [
       "...Y no debería estar contándote estas cosas, pero entre tú y yo, ayer me topé con un roedor muy extraño, era... distinto, no sabría explicarlo. El punto es que me dijo algo que no entendí y... bueno, quizás a ti sí te haga algo de sentido...",
@@ -534,7 +609,17 @@
       "...Y un roedor muy viejo, con la cola en espiral, me pasó un papel arrugado. Lo leí en voz baja...",
       "...Y una rata sin sombra me esperaba en la puerta de la cabina. Antes de irse, me susurró...",
       "...Y el otro día una rata me habló en código morse con la cola. Lo traduje y salió esto...",
-      "...Y no se lo digas a nadie, pero hay un roedor que me llama a mí. Anoche me dijo..."
+      "...Y no se lo digas a nadie, pero hay un roedor que me llama a mí. Anoche me dijo...",
+      "...Y una rata con anteojos de botella me esperaba sentada en el tocadiscos. Se aclaró la garganta y dijo...",
+      "...Y anoche una rata morada se metió en la mesa de sonido y movió una sola perilla. Al girarla, se escuchó...",
+      "...Y hay un roedor que colecciona entradas de tocatas que todavía no pasan. Me mostró una y en el reverso decía...",
+      "...Y en el último vagón del metro, una rata leía un fanzine al revés. Cuando me vio, me leyó en voz alta...",
+      "...Y la rata más vieja del puerto me habló con voz de casete gastado. Sonó más o menos así...",
+      "...Y un ratón con la cola brillante dejó huellas moradas en la consola. Formaban estas palabras...",
+      "...Y cuando se fue la luz en la cabina, una vocecita en la oscuridad me dictó esto...",
+      "...Y en el reflejo de la pantalla apagada apareció un roedor que no estaba en la pieza. Movió la boca y entendí...",
+      "...Y una rata que nunca había visto me dejó un casete sin etiqueta. Lo puse, y solo decía...",
+      "...Y no me creas si no quieres, pero una rata morada me llamó por teléfono. Antes de cortar, me dijo..."
     ],
     "pistaNadaMas": [
       "...aunque, pensándolo bien, ese roedor no me dijo nada que tú no sepas ya. Quizás deberías estar tú en esta cabina.",
@@ -549,7 +634,17 @@
       "...aunque, sinceramente, deberías ser tú quien me dé pistas a mí.",
       "...y ahí se cortó la señal. Creo que ya no queda nada que no sepas.",
       "...nada. Silencio total. Felicidades: el sitio ya no te esconde nada.",
-      "...pero el roedor solo se rió. Dice que ya lo encontraste todo."
+      "...pero el roedor solo se rió. Dice que ya lo encontraste todo.",
+      "...pero ese roedor ya no te busca a ti. Dice que ahora tú le das miedo a él.",
+      "...aunque ya no hay papelitos por leer. Los encontraste todos antes que yo.",
+      "...pero la rata morada solo te saludó con la cola. Ya no tiene nada que contarte.",
+      "...y el casete estaba en blanco. Ya escuchaste todo lo que había que escuchar.",
+      "...bah. Ya conoces este basural mejor que las ratas que viven en él.",
+      "...pero no queda ninguna puerta sin abrir. Ni siquiera las que no tienen botón.",
+      "...aunque, pensándolo bien, el que debería llamar a la cabina para pedir pistas soy yo.",
+      "...y ahí la estática se quedó callada. Hasta ella sabe que no te puede sorprender.",
+      "...pero ese secreto ya lleva tu nombre. Igual que todos los demás.",
+      "...nada que hacer: el archivo ya no te esconde nada. Descansa, querido auditor."
     ],
     "recomendacionInicio": [
       "¡UNA RECOMENDACIÓN!!! ¡NUESTRA ESPECIALIDAD!!!",
@@ -564,7 +659,17 @@
       "QUERIDA AUDITORA, PREPARA LOS AUDÍFONOS... ¡QUE AQUÍ VA UNA BUENA!!!",
       "¡ABRAN PASO, QUE VIENE UNA RECOMENDACIÓN DIRECTO DEL ARCHIVO!!!",
       "¡NADA DE ALGORITMOS!!! ¡AQUÍ RECOMIENDA UNA RATA DE CARNE Y HUESO!!!",
-      "¿UNA RECOMENDACIÓN??? QUERIDO AUDITOR, ¡TENGO LA INDICADA!!!"
+      "¿UNA RECOMENDACIÓN??? QUERIDO AUDITOR, ¡TENGO LA INDICADA!!!",
+      "¡SE VIENE UNA RECOMENDACIÓN CON SABOR A CERRO!!!",
+      "¿ABURRIDO DE LO MISMO DE SIEMPRE??? ¡DJ TOLOZA TE SALVA LA SEMANA!!!",
+      "¡ALTO AHÍ, QUE TENGO ALGO PARA TUS OREJAS, QUERIDA AUDITORA!!!",
+      "¡SECCIÓN «ESCÚCHALO ANTES QUE TODOS»!!! ¡ADELANTE!!!",
+      "¡SAQUEN SUS LIBRETAS, QUE AQUÍ VA UNA JOYA DEL CIRCUITO!!!",
+      "¿QUÉ ESCUCHA UNA RATA CUANDO NADIE LA VE??? ¡TE LO CUENTO AHORA MISMO!!!",
+      "¡DESCUBRIMIENTO DE LA SEMANA, DIRECTO DESDE LA CAÑERÍA!!!",
+      "¡NADA DE RADIOS COMERCIALES!!! ¡ESTO VIENE DEL SUBSUELO!!!",
+      "¿UNA RECOMENDACIÓN??? ¡QUERIDO AUDITOR, ME ACABAS DE ALEGRAR EL DÍA!!!",
+      "¡PREPARA LOS PARLANTES, QUE ESTO SE ESCUCHA FUERTE O NO SE ESCUCHA!!!"
     ],
     "recomendacionPresenta": [
       "MIRA, YO PERSONALMENTE HE ESTADO ESCUCHANDO...",
@@ -579,7 +684,17 @@
       "SUENA FUERTE EN LA CABINA ESTOS DÍAS, Y SE LLAMA...",
       "ME LO RECOMENDÓ UNA RATA DE MUY BUEN GUSTO, Y AHORA TE LO RECOMIENDO A TI...",
       "PONLO A TODO VOLUMEN Y DESPUÉS ME AGRADECES. HABLO DE...",
-      "DIRECTO DESDE EL ARCHIVO DE BASURA MODERNA, CON USTEDES..."
+      "DIRECTO DESDE EL ARCHIVO DE BASURA MODERNA, CON USTEDES...",
+      "ESTO ME LO PONGO CADA VEZ QUE SE INUNDA LA CABINA. TE HABLO DE...",
+      "LO ESCUCHÉ UNA VEZ Y DESPUÉS NO PUDE PARAR. CON USTEDES...",
+      "SI TUVIERA QUE SALVAR UN SOLO DISCO DE LA CAÑERÍA, SERÍA EL DE...",
+      "LAS RATAS DEL PUERTO NO PARAN DE PEDIRLO. HABLO DE...",
+      "PARA ESCUCHAR CON AUDÍFONOS Y LOS OJOS CERRADOS, TE PRESENTO A...",
+      "DE LO MEJOR QUE HA PASADO POR NUESTRO ARCHIVO, SE TRATA DE...",
+      "QUERIDA AUDITORA, ESTO ES PARA SUBIRLE EL ÁNIMO A CUALQUIER LUNES. HABLO DE...",
+      "LO TENGO EN REPETICIÓN DESDE LA SEMANA PASADA Y NO ME ARREPIENTO. CON USTEDES...",
+      "SI TE GUSTA EL RUIDO CON CARIÑO, ESTO ES PARA TI. TE PRESENTO A...",
+      "HECHO EN LA REGIÓN Y CON TODO EL CORAZÓN, CON USTEDES..."
     ],
     "personalInicio": [
       "¿QUIERES SABER MÁS SOBRE TU LOCUTOR FAVORITO??? ¡NO HAY PROBLEMA!!!",
@@ -594,7 +709,17 @@
       "¡APAGUEN LAS LUCES, QUE DJ TOLOZA SE PONE SENTIMENTAL!!!",
       "¿LA VIDA PRIVADA DE UN LOCUTOR??? ¡NO HAY NADA QUE ESCONDER!!!",
       "ESTO SE LO CUENTO SOLO A MIS OYENTES MÁS FIELES...",
-      "¡SECCIÓN «DETRÁS DE LA CAÑERÍA»!!! HOY: ¡YO MISMO!!!"
+      "¡SECCIÓN «DETRÁS DE LA CAÑERÍA»!!! HOY: ¡YO MISMO!!!",
+      "¿QUIERES CONOCER AL HOMBRE DETRÁS DEL MICRÓFONO??? ¡AQUÍ VAMOS!!!",
+      "¡SECCIÓN «LA RATA DESNUDA»!!! ¡SIN CENSURA... CASI!!!",
+      "QUERIDO AUDITOR, ESTO NO SE LO HE CONTADO NI A MI TERAPEUTA...",
+      "¿UNA PREGUNTA SOBRE MÍ??? ¡QUÉ HALAGO, QUERIDA AUDITORA!!!",
+      "BAJEN LA MÚSICA, QUE DJ TOLOZA VA A HABLAR CON EL CORAZÓN...",
+      "¡ENTREVISTA EXCLUSIVA CONMIGO MISMO!!! ¡PREGUNTO Y RESPONDO YO!!!",
+      "YA QUE TANTO INSISTEN... ¡LES CUENTO UN SECRETO DE LA CABINA!!!",
+      "¡NADIE ME HABÍA PREGUNTADO ESO EN AÑOS!!! ¡GRACIAS, QUERIDO AUDITOR!!!",
+      "¡MEMORIAS DE UN LOCUTOR SUBTERRÁNEO, CAPÍTULO NUEVO!!!",
+      "PONGAN UNA CANCIÓN TRISTE DE FONDO, QUE ESTO SE PONE EMOTIVO..."
     ],
     "personal": [
       "LA CABINA DE WARÉN FM QUEDA EN UNA CAÑERÍA DEL CERRO. LA HUMEDAD ES TERRIBLE PARA LOS EQUIPOS, PERO LA ACÚSTICA... ¡INSUPERABLE!!!",
@@ -609,7 +734,17 @@
       "TENGO UNA COLECCIÓN DE ENTRADAS USADAS. NO SIRVEN PARA NADA, PERO CADA UNA TIENE SU HISTORIA.",
       "UNA VEZ ME OFRECIERON TRABAJAR EN UNA RADIO DE VERDAD. DIJE QUE NO: ALLÁ NO SE PUEDE GRITAR TANTO.",
       "MI MAMÁ CREE QUE TRABAJO EN UNA OFICINA. SI ME ESTÁS ESCUCHANDO, MAMÁ... ¡ES UNA OFICINA MUY HÚMEDA!!!",
-      "CADA LUNES ARMO LA ROTACIÓN SEMANAL A MANO, DISCO POR DISCO. ¡AMOR AL ARTE, QUERIDO AUDITOR!!!"
+      "CADA LUNES ARMO LA ROTACIÓN SEMANAL A MANO, DISCO POR DISCO. ¡AMOR AL ARTE, QUERIDO AUDITOR!!!",
+      "MI SILLA DE LOCUTOR ES UN CAJÓN DE TOMATES CON UN COJÍN ENCIMA. ¡LA MÁS CÓMODA DE TODA LA RADIOFONÍA!!!",
+      "APRENDÍ A HABLAR FUERTE EN LAS TOCATAS. SI NO GRITAS, NADIE TE ESCUCHA ENTRE CANCIÓN Y CANCIÓN.",
+      "TENGO UN TOCADISCOS QUE SOLO FUNCIONA SI LE CANTO PRIMERO. YA NOS ENTENDEMOS.",
+      "EL RELOJ DE LA CABINA ESTÁ PARADO EN LAS 6:66 DESDE QUE LLEGUÉ. NADIE SABE CÓMO.",
+      "LA PRIMERA VEZ QUE SALÍ AL AIRE ME TEMBLABA TANTO LA VOZ QUE LOS OYENTES PENSARON QUE ERA UN EFECTO DE SONIDO.",
+      "MI SUEÑO ES TRANSMITIR UNA TOCATA ENTERA EN VIVO. EL PROBLEMA ES QUE EL CABLE SOLO LLEGA HASTA LA ESQUINA.",
+      "CUANDO LLUEVE, LA CABINA SE LLENA DE AGUA HASTA LOS TOBILLOS. YO LE DIGO REVERB NATURAL.",
+      "TENGO MÁS AFICHES PEGADOS EN LAS PAREDES QUE PAREDES. ALGUNOS SOSTIENEN EL TECHO.",
+      "NUNCA HE VISTO LA CARA DE UN OYENTE. PERO LOS RECONOZCO A TODOS POR CÓMO RESPIRAN EN EL TELÉFONO.",
+      "MI APODO VIENE DE UN TOCADISCOS QUE ENCONTRÉ CON UNA ETIQUETA QUE DECÍA «TOLOZA». NUNCA SUPE QUIÉN ERA."
     ],
     "anecdotaInicio": [
       "¡UNA ANÉCDOTA!!! ¡TENGO MILES!!!",
@@ -624,7 +759,17 @@
       "¿QUIERES SABER CÓMO ERAN LAS TOCATAS DE ANTES??? ¡ESCUCHA ESTO!!!",
       "SOPLEMOS EL POLVO DE UNA FICHA VIEJA...",
       "¡HISTORIAS DE TOCATA, CONTADAS POR QUIENES ESTUVIERON AHÍ!!!",
-      "LA MEMORIA FALLA, PERO EL ARCHIVO NO. ¡AQUÍ VA UNA!!!"
+      "LA MEMORIA FALLA, PERO EL ARCHIVO NO. ¡AQUÍ VA UNA!!!",
+      "¡ESTA ME LA CONTARON EN LA FILA DEL BAÑO DE UNA TOCATA!!!",
+      "DEL BAÚL DE LAS FICHAS, UNA QUE TODAVÍA HACE REÍR A LA CABINA...",
+      "¡HISTORIAS REALES DEL CIRCUITO, SIN FILTRO!!!",
+      "PREPÁRATE, QUERIDA AUDITORA, QUE ESTA ESTÁ BUENA...",
+      "¡LO QUE PASA EN LA TOCATA SE QUEDA EN EL ARCHIVO!!! Y AHORA, EN LA RADIO...",
+      "ESTO LO ANOTÓ ALGUIEN QUE ESTUVO AHÍ, CON PELOS Y SEÑALES...",
+      "¡ABRIMOS UNA FICHA AL AZAR Y SALIÓ ESTA JOYA!!!",
+      "PONTE CÓMODO, QUERIDO AUDITOR, QUE ESTA ANÉCDOTA TIENE DE TODO...",
+      "¡LAS PAREDES DEL ARCHIVO HABLAN, Y HOY DIJERON ESTO!!!",
+      "¡SE VIENE UNA HISTORIA DE LAS QUE SE CUENTAN EN LOS CARRETES!!!"
     ],
     "anecdotaReaccion": [
       "¡QUÉ TIEMPOS AQUELLOS!!!",
@@ -639,7 +784,17 @@
       "¡QUÉ NOCHE, POR FAVOR, QUÉ NOCHE!!!",
       "SI ESTUVISTE AHÍ, SALUDOS. SI NO... ¡NO TE PIERDAS LA PRÓXIMA!!!",
       "¡HISTORIA PURA DE LA BASURA MODERNA!!!",
-      "Y PENSAR QUE TODO ESO CABE EN UNA SOLA FICHA..."
+      "Y PENSAR QUE TODO ESO CABE EN UNA SOLA FICHA...",
+      "¡NO ME LO PUEDO CREER, Y ESO QUE LO LEÍ YO MISMO!!!",
+      "¡ESO SE MERECE UNA PELÍCULA, QUERIDO AUDITOR!!!",
+      "...BUENO, NADIE DIJO QUE ORGANIZAR TOCATAS FUERA FÁCIL.",
+      "¡Y AUN ASÍ SIGUIERON HACIENDO TOCATAS!!! ¡ESO ES AMOR!!!",
+      "ESA HISTORIA YA ES LEYENDA EN TODAS LAS CAÑERÍAS.",
+      "¡SI NO LO VEO, NO LO CREO!!! ¡Y NO LO VI, PERO LO CREO!!!",
+      "¡ASÍ SE VIVE LA ESCENA, CON TODO Y A PESAR DE TODO!!!",
+      "...ME QUEDÉ SIN PALABRAS. Y ESO EN UN LOCUTOR ES GRAVE.",
+      "¡QUE ALGUIEN LE HAGA UN MONUMENTO A ESA NOCHE!!!",
+      "¡Y ESO QUE NO TE CONTÉ LO QUE PASÓ DESPUÉS!!! ...PORQUE NO LO SÉ."
     ],
     "cierres": [
       "LAMENTABLEMENTE SE NOS ESTÁ ACABANDO EL TIEMPO, ¡GRACIAS POR LLAMARNOS, QUERIDO AUDITOR!!!",
@@ -654,7 +809,17 @@
       "¡SE NOS CORTA LA SEÑAL!!! ¡GRACIAS POR LLAMAR, QUERIDO AUDITOR!!!",
       "ME HACEN SEÑAS DESDE EL CONTROL... ¡HAY QUE CORTAR!!! ¡HASTA LA PRÓXIMA!!!",
       "Y CON ESTO NOS VAMOS A COMERCIALES... BUENO, NO TENEMOS COMERCIALES. ¡PERO NOS VAMOS IGUAL!!!",
-      "¡GRACIAS POR SINTONIZAR LA 66.6, QUERIDA AUDITORA!!! ¡NO APAGUES TU RADIO!!!"
+      "¡GRACIAS POR SINTONIZAR LA 66.6, QUERIDA AUDITORA!!! ¡NO APAGUES TU RADIO!!!",
+      "¡SE ACABÓ LA CINTA, QUERIDO AUDITOR!!! ¡GRACIAS POR LLAMAR A LA 66.6!!!",
+      "EL TELÉFONO SE ESTÁ RECALENTANDO... ¡HAY QUE CORTAR!!! ¡HASTA LA PRÓXIMA!!!",
+      "¡NOS VAMOS, PERO LA RADIO SIGUE PRENDIDA!!! ¡NO TOQUES EL DIAL!!!",
+      "¡FUE UN GUSTO, QUERIDA AUDITORA!!! ¡SALUDOS A TU CASA Y A TUS RATAS!!!",
+      "Y ASÍ TERMINA OTRA EDICIÓN DE «ROEDORES EN VIVO»... ¡CORTO Y CAMBIO!!!",
+      "ME AVISAN QUE SE INUNDÓ LA CAÑERÍA DE AL LADO... ¡TENGO QUE IRME, QUERIDO AUDITOR!!!",
+      "¡SE TERMINÓ EL MINUTO Y MEDIO DE HOY!!! ¡RÉCORD DE DURACIÓN!!!",
+      "¡GRACIAS POR TU LLAMADA!!! ¡AHORA CUELGA, QUE LA CUENTA LA PAGO YO!!!",
+      "¡ESO FUE TODO, QUERIDOS AUDITORES!!! ¡NOS ESCUCHAMOS EN LA PRÓXIMA TOCATA!!!",
+      "¡SE APAGA LA LUCECITA ROJA!!! ¡HASTA LUEGO, DESDE LAS PROFUNDIDADES!!!"
     ],
     "efemeridesInicio": [
       "¡SECCIÓN EFEMÉRIDES!!! ¡LA HISTORIA SE REPITE, QUERIDO AUDITOR!!!",
@@ -669,7 +834,17 @@
       "DÉJAME VER QUÉ DICE LA AGENDA DE AÑOS ANTERIORES...",
       "¡LA MÁQUINA DEL TIEMPO DE LA 66.6 ESTÁ ENCENDIDA!!!",
       "PARA LOS NOSTÁLGICOS DEL CIRCUITO, ¡AQUÍ VA UNA FECHA!!!",
-      "¿TE ACUERDAS DE ESTA FECHA? YO SÍ, Y TENGO PRUEBAS..."
+      "¿TE ACUERDAS DE ESTA FECHA? YO SÍ, Y TENGO PRUEBAS...",
+      "¡ABRAN EL ÁLBUM DE FOTOS DEL SUBSUELO!!!",
+      "¡RETROCEDAMOS LA CINTA, QUERIDOS AUDITORES!!!",
+      "EL CALENDARIO DE LA CABINA ESTÁ LLENO DE FECHAS ENCERRADAS CON PLUMÓN ROJO... VEAMOS UNA...",
+      "¡SECCIÓN «UN DÍA COMO HOY, PERO CON MÁS RUIDO»!!!",
+      "PREPAREN LOS PAÑUELOS, QUE SE VIENE LA NOSTALGIA...",
+      "¡EL ARCHIVO DE WARÉN FM RECUERDA LO QUE TÚ OLVIDASTE!!!",
+      "DÉJAME REVISAR LA AGENDA VIEJA, ESA QUE TIENE LAS HOJAS PEGADAS POR LA HUMEDAD...",
+      "¡LA HISTORIA DEL CIRCUITO SE ESCRIBE TOCATA A TOCATA, Y HOY TOCA RECORDAR!!!",
+      "QUERIDA AUDITORA, ¿SABES QUÉ PASÓ POR ESTAS FECHAS EN OTROS AÑOS???",
+      "¡SUBIMOS AL DELOREAN DE LA CAÑERÍA!!! ¡DESTINO: EL PASADO!!!"
     ],
     "efemeridesNada": [
       "...NADA. NI UNA SOLA TOCATA POR ESTAS FECHAS. ¡QUÉ SEMANAS MÁS FOMES LAS DE ESOS AÑOS!!!",
@@ -684,7 +859,17 @@
       "...EL ARCHIVO NO DICE NADA DE ESTA FECHA. SOSPECHOSO, MUY SOSPECHOSO...",
       "...CERO TOCATAS. LAS RATAS ESTÁBAMOS DE VACACIONES.",
       "...ESTA FECHA ES TERRITORIO VIRGEN, QUERIDO AUDITOR. ¡NADIE HA TOCADO AQUÍ TODAVÍA!!!",
-      "...NADA DE NADA. PERO TRANQUILO, QUE EL AÑO QUE VIENE ESTO SE LLENA."
+      "...NADA DE NADA. PERO TRANQUILO, QUE EL AÑO QUE VIENE ESTO SE LLENA.",
+      "...NADA. SOLO UN PAPEL QUE DICE «AQUÍ VA UNA TOCATA», PERO NADIE LA HIZO.",
+      "...EL ARCHIVO ESTÁ EN BLANCO. ESTAS FECHAS PIDEN A GRITOS UN AFICHE NUEVO.",
+      "...NI UNA. PARECE QUE ESTAS SEMANAS EL CIRCUITO SE TOMÓ UN RESPIRO.",
+      "...NADA ANOTADO. SOLO UNA RATA DURMIENDO SOBRE EL CALENDARIO.",
+      "...VACÍO TOTAL. SI ORGANIZAS ALGO ESTA SEMANA, PASAS DIRECTO A LA HISTORIA.",
+      "...EL CALENDARIO SE QUEDÓ MUDO. NI UN AMPLI ENCENDIDO EN ESTAS FECHAS.",
+      "...NADA DE NADA. HASTA LOS GRILLOS TOCARON MÁS QUE NOSOTROS ESTOS DÍAS.",
+      "...CERO TOCATAS. LA CAÑERÍA ESTABA EN MANTENCIÓN.",
+      "...NO HAY REGISTROS. O LOS HAY, PERO SE LOS COMIÓ LA HUMEDAD.",
+      "...PÁGINA EN BLANCO, QUERIDA AUDITORA. ¿LA ESCRIBIMOS JUNTOS ESTE AÑO?"
     ],
     "efemeridesReaccion": [
       "¡CÓMO PASA EL TIEMPO!!!",
@@ -699,7 +884,17 @@
       "¡ESO ES HISTORIA, QUERIDA AUDITORA!!!",
       "SI QUIERES REVIVIRLA, LA FICHA ESTÁ EN EL ARCHIVO. ¡ÁBRELA!!!",
       "¡SALUDOS A LAS BANDAS, DONDE SEA QUE ESTÉN HOY!!!",
-      "¡ASÍ SE CONSTRUYE UNA ESCENA, UNA FECHA A LA VEZ!!!"
+      "¡ASÍ SE CONSTRUYE UNA ESCENA, UNA FECHA A LA VEZ!!!",
+      "¡QUÉ NOCHE ESA, QUERIDO AUDITOR!!!",
+      "TODAVÍA HAY GENTE QUE NO SE RECUPERA DE ESA TOCATA.",
+      "¡SI LAS PAREDES DE ESE LOCAL HABLARAN!!!",
+      "¡OTRO AÑO MÁS Y SEGUIMOS AQUÍ, HACIENDO RUIDO!!!",
+      "¡ESA FECHA MERECE UNA ESTATUA EN LA PLAZA!!!",
+      "¿TE ACUERDAS DE LO QUE TOCARON? YO TODAVÍA LO TARAREO.",
+      "¡CUÁNTA AGUA HA PASADO POR LA CAÑERÍA DESDE ENTONCES!!!",
+      "¡UN APLAUSO PARA TODOS LOS QUE CARGARON AMPLIS ESE DÍA!!!",
+      "LOS AFICHES SE DESTIÑEN, PERO LOS RECUERDOS NO.",
+      "¡QUE VUELVAN ESAS NOCHES, QUERIDA AUDITORA!!!"
     ],
     "correoInicio": [
       "¡LLEGÓ CORREO A LA CABINA!!!",
@@ -714,7 +909,17 @@
       "¡CORRESPONDENCIA DEL SUBSUELO!!!",
       "ENTRE TANTAS CUENTAS IMPAGAS, ¡APARECIÓ UNA CARTA DE UN OYENTE!!!",
       "¡LLEGÓ UNA PALOMA MENSAJERA A LA CABINA!!! TRAÍA ESTO...",
-      "QUERIDOS AUDITORES, HOY RESPONDEMOS SUS CARTAS..."
+      "QUERIDOS AUDITORES, HOY RESPONDEMOS SUS CARTAS...",
+      "¡EL BUZÓN DE LA CAÑERÍA ESTÁ REPLETO!!! ¡SAQUEMOS UNA!!!",
+      "¡ESTA CARTA VIENE CON OLOR A ENSAYO!!! LEAMOS...",
+      "UN OYENTE NOS ESCRIBIÓ EN UNA SERVILLETA DE TOCATA. DICE ASÍ...",
+      "¡CARTA URGENTE PARA DJ TOLOZA!!! VENÍA CON TRES ESTAMPILLAS Y UNA CURITA...",
+      "¡SECCIÓN «QUERIDO DJ»!!! LA FAVORITA DE LAS ABUELITAS DEL CERRO...",
+      "ESTA CARTA LLEGÓ MOJADA, PERO SE ALCANZA A LEER...",
+      "¡RESPONDEMOS SUS DUDAS EXISTENCIALES EN VIVO!!! VAMOS CON LA PRIMERA...",
+      "UNA AUDITORA NOS ESCRIBE CON LETRA MUY BONITA. DICE...",
+      "¡EL CORREO DE LA 66.6 NUNCA DUERME!!! ESCUCHEN ESTO...",
+      "ESTA CARTA LA TRAJO UNA RATA EN LA BOCA. LA LEO CON GUANTES..."
     ],
     "correo": [
       {
@@ -768,6 +973,46 @@
       {
         "carta": "Querido DJ: mi gato se esconde cada vez que pongo Warén FM. ¿Le pasa algo? —Dueña preocupada, San Antonio",
         "respuesta": "NO LE PASA NADA, QUERIDA AUDITORA. ES QUE LOS GATOS Y LAS RATAS TODAVÍA NO HACEMOS LAS PACES. DILE QUE LO ESTAMOS TRABAJANDO."
+      },
+      {
+        "carta": "Querido DJ: llevo años yendo a tocatas y nunca me he atrevido a pedir una polera de la banda. —Tímido, Viña del Mar",
+        "respuesta": "¡QUERIDO AUDITOR, LAS BANDAS VIVEN DE ESO!!! PIDE LA POLERA, PÁGALA Y ÚSALA EN LA PRÓXIMA TOCATA. ¡ASÍ SE APOYA LA ESCENA!!!"
+      },
+      {
+        "carta": "Querido DJ: mi banda tiene cinco integrantes y solo uno tiene auto. —Logística, Quilpué",
+        "respuesta": "¡ESE INTEGRANTE ES EL MÁS IMPORTANTE DE LA BANDA!!! TRÁTENLO BIEN Y PÁGUENLE LA BENCINA. LA BATERÍA NO SE CARGA SOLA."
+      },
+      {
+        "carta": "Querido DJ: ¿se puede ir sola a una tocata? —Primeriza, Santiago",
+        "respuesta": "¡CLARO QUE SÍ, QUERIDA AUDITORA!!! VAS SOLA Y VUELVES CON TRES BANDAS FAVORITAS NUEVAS. ESO SÍ, AVÍSALE A ALGUIEN DÓNDE ESTÁS."
+      },
+      {
+        "carta": "Querido DJ: el vocalista de mi banda canta con los ojos cerrados y se cae del escenario. —Preocupada, La Calera",
+        "respuesta": "ESO SE LLAMA ENTREGA ARTÍSTICA. PERO PÓNGANLE UNA HUINCHA EN EL BORDE, QUE LOS ESCENARIOS NO VIENEN CON COLCHÓN."
+      },
+      {
+        "carta": "Querido DJ: hice un fanzine y nadie lo quiere comprar. —Editor frustrado, Valparaíso",
+        "respuesta": "¡REGÁLALO, QUERIDO AUDITOR!!! EL PRIMER NÚMERO SIEMPRE SE REGALA. EL SEGUNDO YA LO VAN A ESTAR ESPERANDO."
+      },
+      {
+        "carta": "Querido DJ: ¿por qué en las tocatas siempre hay un tipo que baila solo adelante? —Observadora, Quillota",
+        "respuesta": "PORQUE ALGUIEN TIENE QUE EMPEZAR, QUERIDA AUDITORA. ESE TIPO ES UN HÉROE. LA PRÓXIMA VEZ, ACOMPÁÑALO."
+      },
+      {
+        "carta": "Querido DJ: mi abuela dice que la música de ahora es puro ruido. —Nieto, Limache",
+        "respuesta": "DILE QUE TIENE RAZÓN Y QUE POR ESO ES BUENA. Y LLÉVALA A UNA TOCATA: LAS ABUELAS SON EL PÚBLICO MÁS EXIGENTE."
+      },
+      {
+        "carta": "Querido DJ: perdí la micro de vuelta después de una tocata y caminé dos horas. —Cansado, Villa Alemana",
+        "respuesta": "¡ESO ES UN RITO DE INICIACIÓN, QUERIDO AUDITOR!!! YA ERES PARTE DEL CIRCUITO. LA PRÓXIMA, ORGANIZA EL REGRESO ANTES."
+      },
+      {
+        "carta": "Querido DJ: ¿cuántas bandas son demasiadas para una sola tocata? —Organizadora, Concepción",
+        "respuesta": "SI LA ÚLTIMA BANDA TOCA CUANDO YA ESTÁ AMANECIENDO, ERAN DEMASIADAS. SI NO, ¡FALTÓ UNA!!!"
+      },
+      {
+        "carta": "Querido DJ: encontré una rata en mi sala de ensayo y le puse nombre. —Ratero de corazón, San Antonio",
+        "respuesta": "¡FELICIDADES, YA TIENEN MASCOTA OFICIAL!!! DÉJALA ESCUCHAR LOS ENSAYOS. SI SE QUEDA, ES PORQUE VAN BIEN."
       }
     ],
     "horoscopoInicio": [
@@ -783,7 +1028,17 @@
       "¡ATENCIÓN, QUE LLEGÓ EL HORÓSCOPO!!! ¡NO SE ACEPTAN RECLAMOS!!!",
       "LAS CARTAS DEL TAROT ESTÁN UN POCO MOJADAS, PERO SE LEEN...",
       "¡MERCURIO ESTÁ RETRÓGRADO Y LA SEÑAL TAMBIÉN!!! VAMOS CON EL HORÓSCOPO...",
-      "HOY LAS ESTRELLAS LE HABLAN A UN SOLO SIGNO..."
+      "HOY LAS ESTRELLAS LE HABLAN A UN SOLO SIGNO...",
+      "¡LAS ESTRELLAS SE VEN BORROSAS DESDE LA CAÑERÍA, PERO SE VEN!!!",
+      "¡SECCIÓN ASTRAL DE WARÉN FM!!! ¡AJÚSTENSE LOS CINTURONES CÓSMICOS!!!",
+      "MADAME RATA SACÓ SUS CARTAS DEL TAROT DE UNA CAJA DE ZAPATOS. ESTO DICEN...",
+      "¡EL UNIVERSO TIENE UN MENSAJE PARA TI, QUERIDA AUDITORA!!!",
+      "LEÍ EL FONDO DE MI TAZA DE TÉ. ERA PURO AZÚCAR, PERO IGUAL SALIÓ ESTO...",
+      "¡CONSULTAMOS A LOS ASTROS POR TELÉFONO!!! CONTESTÓ SATURNO...",
+      "¡ATENCIÓN, SIGNOS DEL ZODIACO, QUE HOY HAY NOTICIAS!!!",
+      "LA LUNA ESTÁ LLENA Y LA CABINA TAMBIÉN. VAMOS CON EL HORÓSCOPO...",
+      "¡PREDICCIONES CALENTITAS, RECIÉN SALIDAS DEL HORNO ESTELAR!!!",
+      "¡EL HORÓSCOPO QUE NINGÚN DIARIO SE ATREVE A PUBLICAR!!!"
     ],
     "horoscopoA": [
       "HOY UN AMPLI TE VA A FALLAR,",
@@ -798,7 +1053,17 @@
       "VAS A ENCONTRAR UN FANZINE EN UN LUGAR RARO,",
       "LA MICRO VA A PASAR LLENA,",
       "VAS A TARAREAR UNA CANCIÓN QUE NO EXISTE,",
-      "ALGUIEN DE TU PASADO VA A APARECER EN PRIMERA FILA,"
+      "ALGUIEN DE TU PASADO VA A APARECER EN PRIMERA FILA,",
+      "VAS A DESCUBRIR UNA BANDA EN UN AFICHE MEDIO ROTO,",
+      "ALGUIEN TE VA A PISAR EN LA PRIMERA FILA,",
+      "SE TE VA A QUEDAR UNA CANCIÓN PEGADA TODO EL DÍA,",
+      "VAS A ENCONTRAR PLATA EN UNA CHAQUETA VIEJA,",
+      "UN DESCONOCIDO TE VA A RECOMENDAR UN DISCO,",
+      "TUS AUDÍFONOS VAN A FALLAR DE UN SOLO LADO,",
+      "VAS A CANTAR EN VOZ ALTA SIN DARTE CUENTA,",
+      "LA SALA VA A ESTAR MÁS LLENA DE LO QUE PENSABAS,",
+      "UNA GAVIOTA TE VA A ROBAR LA SOPAIPILLA,",
+      "ALGUIEN VA A GRITAR TU NOMBRE DESDE UN ESCENARIO,"
     ],
     "horoscopoB": [
       "PERO NO TE PREOCUPES: TODO SE ARREGLA CON UNA TOCATA.",
@@ -813,7 +1078,17 @@
       "LOS ASTROS DICEN QUE LO APROVECHES.",
       "CUÉNTASELO A TUS AMIGOS... O MEJOR NO.",
       "AL FINAL DEL DÍA, VAS A TENER UNA BUENA HISTORIA.",
-      "PERO NADA QUE UN BUEN DISCO NO PUEDA ARREGLAR."
+      "PERO NADA QUE UN BUEN DISCO NO PUEDA ARREGLAR.",
+      "Y ESO NO SE ARREGLA CON NADA, ASÍ QUE DISFRÚTALO.",
+      "PERO LA NOCHE VA A TERMINAR MEJOR DE LO QUE EMPEZÓ.",
+      "ASÍ QUE LLEVA TAPONES Y UNA SONRISA.",
+      "NO TE ENOJES: ES EL UNIVERSO PONIÉNDOTE A PRUEBA.",
+      "Y ESA VA A SER LA ANÉCDOTA DEL MES.",
+      "HAZLE CASO, QUE LOS DESCONOCIDOS SABEN COSAS.",
+      "Y NADIE SE VA A DAR CUENTA, SALVO TÚ.",
+      "RESPIRA, QUE TODO LO BUENO EMPIEZA ASÍ.",
+      "PERO TRANQUILO: PARA ESO ESTÁ LA MÚSICA.",
+      "ASÍ QUE PREPÁRATE Y ANDA CON CHAQUETA."
     ],
     "horoscopoCierre": [
       "ESO DICEN LOS ASTROS... O LAS RATAS, NO ME ACUERDO.",
@@ -828,7 +1103,17 @@
       "¡QUE TENGAS UN DÍA ASTRALMENTE RUIDOSO!!!",
       "LAS ESTRELLAS NUNCA MIENTEN... CASI NUNCA.",
       "¡Y ESE FUE EL HORÓSCOPO MÁS EXACTO DE TODA LA RADIO CHILENA!!!",
-      "GUARDA ESTA PREDICCIÓN. MAÑANA YA NO SIRVE."
+      "GUARDA ESTA PREDICCIÓN. MAÑANA YA NO SIRVE.",
+      "¡Y ESO FUE TODO LO QUE DIJO EL COSMOS ANTES DE CORTARSE LA LLAMADA!!!",
+      "MADAME RATA SE FUE A DORMIR. MAÑANA LEE OTRO SIGNO.",
+      "¡SI SE CUMPLE, LLAMA A CONTARNOS!!! ¡SI NO, TAMBIÉN!!!",
+      "LOS ASTROS NO SE EQUIVOCAN. LA RADIO, A VECES.",
+      "¡PALABRA DEL ZODIACO DEL SUBSUELO!!!",
+      "ANÓTALO EN EL CALENDARIO Y DESPUÉS ME DICES SI ACERTÉ.",
+      "¡ASTROLOGÍA DE CAÑERÍA, PRECISIÓN GARANTIZADA... MÁS O MENOS!!!",
+      "Y RECUERDA: LAS ESTRELLAS PROPONEN, PERO TÚ ELIGES LA TOCATA.",
+      "¡QUE LOS PLANETAS TE ACOMPAÑEN, QUERIDA AUDITORA!!!",
+      "ESO ES TODO DESDE EL OBSERVATORIO HÚMEDO DE WARÉN FM."
     ],
     "boletinInicio": [
       "¡INTERRUMPIMOS LA PROGRAMACIÓN CON UN BOLETÍN URGENTE!!!",
@@ -843,7 +1128,17 @@
       "SEGÚN FUENTES QUE PREFIEREN MANTENERSE EN LA OSCURIDAD...",
       "¡TITULARES DEL BASURAL!!!",
       "¡ALERTA INFORMATIVA!!! ¡ESTO ACABA DE PASAR!!!",
-      "DESDE NUESTRA SALA DE PRENSA, QUE ES LA MISMA CABINA..."
+      "DESDE NUESTRA SALA DE PRENSA, QUE ES LA MISMA CABINA...",
+      "¡CORTAMOS LA MÚSICA PORQUE ESTO NO PUEDE ESPERAR!!!",
+      "¡NOTICIAS FRESCAS, RECIÉN SALIDAS DEL DESAGÜE!!!",
+      "NUESTRO CORRESPONSAL EN EL PUERTO NOS MANDA ESTE INFORME...",
+      "¡ESTO SE ESTÁ VIRALIZANDO EN TODAS LAS CAÑERÍAS DE LA REGIÓN!!!",
+      "¡FLASH INFORMATIVO!!! ¡SÍ, CON FLASH Y TODO!!!",
+      "DESDE LA SALA DE REDACCIÓN, QUE ES UN BALDE DADO VUELTA, INFORMAMOS...",
+      "¡ÚLTIMA HORA!!! ¡BUENO, ÚLTIMA HORA DE AYER!!!",
+      "SEGÚN UNA RATA QUE PIDIÓ NO SER NOMBRADA...",
+      "¡EL TELETIPO DE LA CABINA ESTÁ ESCUPIENDO PAPEL!!! LEAMOS...",
+      "¡ESTO LO VAN A VER EN TODOS LOS NOTICIEROS... DE NUESTRA CABINA!!!"
     ],
     "boletin": [
       "LA CAÑERÍA NORTE AMANECIÓ INUNDADA. LAS RATAS DEL SECTOR SE TRASLADARON A LA CAÑERÍA SUR, QUE TIENE MEJOR ACÚSTICA.",
@@ -858,7 +1153,17 @@
       "LA CABINA RECIBIÓ UNA MULTA POR EXCESO DE DECIBELES. SE PAGARÁ CON ENTRADAS PARA LA PRÓXIMA TOCATA.",
       "CIENTÍFICOS CONFIRMAN QUE EL PITO EN LOS OÍDOS DESPUÉS DE UNA TOCATA ES, EN REALIDAD, UNA CANCIÓN DEL PRÓXIMO DISCO.",
       "SE ESCAPÓ UN SINTETIZADOR DE UNA SALA DE ENSAYO. SI LO VE, NO LO TOQUE: ESTÁ DESAFINADO.",
-      "LAS PALOMAS DE LA PLAZA ANUNCIARON UN PARO INDEFINIDO. EXIGEN QUE LAS TOCATAS EMPIECEN A LA HORA."
+      "LAS PALOMAS DE LA PLAZA ANUNCIARON UN PARO INDEFINIDO. EXIGEN QUE LAS TOCATAS EMPIECEN A LA HORA.",
+      "UNA BANDA DE RATAS INTENTÓ ENSAYAR EN SILENCIO PARA NO MOLESTAR A LOS VECINOS. FUE SU MEJOR CONCIERTO.",
+      "SE ENCONTRÓ UN CABLE PLUG QUE FUNCIONA A LA PRIMERA. LOS EXPERTOS NO SALEN DE SU ASOMBRO.",
+      "UNA TOCATA EMPEZÓ A LA HORA ANUNCIADA. EL PÚBLICO, QUE LLEGÓ UNA HORA TARDE, EXIGE QUE SE REPITA.",
+      "UN ASCENSOR DE VALPARAÍSO SE NEGÓ A SUBIR HASTA QUE SONARA SU CANCIÓN FAVORITA.",
+      "EL AFICHE MÁS VIEJO DE LA REGIÓN SIGUE PEGADO EN UN POSTE. YA ES MÁS POSTE QUE AFICHE.",
+      "UN BAJISTA FUE VISTO SONRIENDO EN PLENA TOCATA. SE INVESTIGAN LAS CAUSAS.",
+      "LAS RATAS DE LA CAÑERÍA ESTE LANZARON SU PRIMER DISCO. DURA CUARENTA SEGUNDOS Y ES PURO CHILLIDO. LA CRÍTICA LO ADORA.",
+      "UN PEDAL DE DISTORSIÓN SE ENCENDIÓ SOLO EN UNA FERIA DE LAS PULGAS. NADIE SE ATREVE A APAGARLO.",
+      "EL CERRO DONDE ESTÁ LA CABINA CRECIÓ DOS CENTÍMETROS. LOS VECINOS CULPAN AL BAJO.",
+      "SE CONFIRMA QUE LA ÚLTIMA CANCIÓN DE LA NOCHE SIEMPRE ES LA MEJOR. SE RECOMIENDA NO IRSE ANTES."
     ],
     "boletinRemate": [
       "¡SEGUIREMOS INFORMANDO!!!",
@@ -873,7 +1178,17 @@
       "¡QUÉ TIEMPOS LOS QUE VIVIMOS, QUERIDOS AUDITORES!!!",
       "ESTO Y MUCHO MÁS, SOLO EN LA 66.6.",
       "¡CAMBIO Y FUERA... DE LA SALA DE PRENSA!!!",
-      "LA REDACCIÓN DE WARÉN FM LAMENTA LO OCURRIDO. O LO CELEBRA. TODAVÍA NO DECIDIMOS."
+      "LA REDACCIÓN DE WARÉN FM LAMENTA LO OCURRIDO. O LO CELEBRA. TODAVÍA NO DECIDIMOS.",
+      "¡AMPLIAREMOS ESTA INFORMACIÓN CUANDO SE NOS OCURRA!!!",
+      "¡ESTO FUE NOTICIA, QUERIDOS AUDITORES!!! ¡O ALGO PARECIDO!!!",
+      "LA REDACCIÓN SE VA A TOMAR UN TÉ. VOLVEMOS EN SEGUIDA.",
+      "¡INFORMÓ DJ TOLOZA, CON LOS PIES MOJADOS Y LA FRENTE EN ALTO!!!",
+      "¡NO CAMBIEN DE DIAL, QUE LA REALIDAD ES MÁS RARA QUE ESTO!!!",
+      "FUENTE: UNA RATA. CONFIABILIDAD: DOS RATAS DE CINCO.",
+      "¡ESTO FUE TODO EL PERIODISMO DE INVESTIGACIÓN QUE NOS PERMITE EL PRESUPUESTO!!!",
+      "VOLVEMOS CON LA MÚSICA, QUE ES LO ÚNICO QUE NO NOS DA MALAS NOTICIAS.",
+      "¡ESTA NOTICIA SE AUTODESTRUIRÁ EN CINCO SEGUNDOS!!! ...NO, MENTIRA.",
+      "¡SEGUIMOS CON LA OREJA PEGADA A LA CAÑERÍA PARA TRAERTE MÁS!!!"
     ],
     "secretoAparicion": "01001000 01010101 01000101 01010110 01001111",
     "secretoDialogo": [
@@ -898,32 +1213,32 @@
     "temas": [
       {
         "id": "LD2cY-UMZ4Q",
-        "titulo": "LUSTSICKPUPPY A2B2 NIGHT OF FIRE",
+        "titulo": "LUSTSICKPUPPY - A2B2 NIGHT OF FIRE [LIVE SET]",
         "segundos": 867
       },
       {
         "id": "EuDZuVYoQlc",
-        "titulo": "GLOBAL FANDEMIC [MACHINE GIRL SET @ A2B2 NIGHT OF FIRE]",
+        "titulo": "MACHINE GIRL - GLOBAL FANDEMIC A2B2 NIGHT OF FIRE [LIVE SET]",
         "segundos": 996
       },
       {
         "id": "GiaD7WSdb4M",
-        "titulo": "MEOW MIX",
+        "titulo": "MEOWBALLZ - MEOW MIX",
         "segundos": 295
       },
       {
         "id": "csnlNLRf-ps",
-        "titulo": "ZOBI",
+        "titulo": "OEUVRE - ZOBI",
         "segundos": 82
       },
       {
         "id": "um0ETkJABmI",
-        "titulo": "DANCING CATS - GO KITTY GO! - YOUTUBE.FLV",
+        "titulo": "DANCING CATS - GO KITTY GO!",
         "segundos": 79
       },
       {
         "id": "3gCyZMw1sks",
-        "titulo": "MARINEROS - CAE LA NOCHE (NICONICORITO REMIX)",
+        "titulo": "MARINEROS - CAE LA NOCHE [NICONICORITO REMIX]",
         "segundos": 288
       },
       {
@@ -933,7 +1248,7 @@
       },
       {
         "id": "HDKNUZoCxMk",
-        "titulo": "EN LA PUPILA REVIENTA EL MAR",
+        "titulo": "ANTONIO MONASTERIO ENSAMBLE - EN LA PUPILA REVIENTA EL MAR",
         "segundos": 527
       },
       {
@@ -943,72 +1258,72 @@
       },
       {
         "id": "qH4UzT_hdSA",
-        "titulo": "3. MÁS DE LO QUE PUEDO DAR",
+        "titulo": "NIÑOS DEL CERRO - MÁS DE LO QUE PUEDO DAR",
         "segundos": 229
       },
       {
         "id": "EvpbjQGxQnY",
-        "titulo": "CAMALEÓNICA - KNOM / MARTINA ESTELA / MATIAH CHINASKI",
+        "titulo": "KNOM / MARTINA ESTELA / MATIAH CHINASKI - CAMALEÓNICA",
         "segundos": 181
       },
       {
         "id": "XtarQakfT5E",
-        "titulo": "STO TO+",
+        "titulo": "112B - STO TO+",
         "segundos": 220
       },
       {
         "id": "OvI0wnY-YIA",
-        "titulo": "[AS]",
+        "titulo": "TRASHIII - [AS]",
         "segundos": 132
       },
       {
         "id": "hazf1x1Dm3s",
-        "titulo": "FAMI",
+        "titulo": "LECHU - FAMI",
         "segundos": 140
       },
       {
         "id": "1CgojpF6Pno",
-        "titulo": "SUPERHEAVEN - “SPONGE” (OFFICIAL VISUALIZER)",
+        "titulo": "SUPERHEAVEN - SPONGE",
         "segundos": 264
       },
       {
         "id": "xMEpp-d49Ek",
-        "titulo": "MORDERÉ MIS LABIOS HASTA SANGRAR DE LA RABIA",
+        "titulo": "T.M.A.E.T - MORDERÉ MIS LABIOS HASTA SANGRAR DE LA RABIA",
         "segundos": 297
       },
       {
         "id": "ZJhd9SeBD2I",
-        "titulo": "RIO BABEL",
+        "titulo": "GUSTAVO CERATI - RIO BABEL",
         "segundos": 285
       },
       {
         "id": "FuMV_Th3EN4",
-        "titulo": "DOUGLASS - FLOATINNN (OFFICIAL VIDEO)",
+        "titulo": "DOUGLASS - FLOATINNN",
         "segundos": 154
       },
       {
         "id": "spHR9P7Z_Nc",
-        "titulo": "HYMN_SERAPH_EISHETH",
+        "titulo": "DUSQK - HYMN_SERAPH_EISHETH",
         "segundos": 304
       },
       {
         "id": "JKs--_lKYeo",
-        "titulo": "IS YOUR ONLINE PERSONA AN UNTAMED UNFILTERED VERSION OF YOURSELF?",
+        "titulo": "PISCA - IS YOUR ONLINE PERSONA AN UNTAMED UNFILTERED VERSION OF YOURSELF?",
         "segundos": 213
       },
       {
         "id": "2xZG4UnRM_o",
-        "titulo": "ALEPH",
+        "titulo": "TORTUGANÓNIMA - ALEPH",
         "segundos": 366
       },
       {
         "id": "yIAB1qysVIE",
-        "titulo": "THESE WEONES - PABLO CHILL-E",
+        "titulo": "PABLO CHILL-E - THESE WEONES",
         "segundos": 145
       },
       {
         "id": "6LkFRv_l8p0",
-        "titulo": "ESCALOFRÍOS",
+        "titulo": "CATARATAS EN SIBERIA - ESCALOFRÍOS",
         "segundos": 234
       },
       {
@@ -1018,12 +1333,12 @@
       },
       {
         "id": "ra-myQuD-1o",
-        "titulo": "IRIS",
+        "titulo": "VICTORIA - IRIS",
         "segundos": 291
       },
       {
         "id": "xii37uwwja4",
-        "titulo": "LIVING MICE BUT IT'S MIDWEST EMO",
+        "titulo": "SADDYOWNER - LIVING MICE",
         "segundos": 169
       },
       {
@@ -1033,27 +1348,27 @@
       },
       {
         "id": "eMfPwfdnZOY",
-        "titulo": "TANTA PLATA W/ 2UU!",
+        "titulo": "ENZOCEROBULTO / 2UU! - TANTA PLATA",
         "segundos": 175
       },
       {
         "id": "xpQ2KyNiVAU",
-        "titulo": "SLAYR - EYESIGHT (OFFICIAL MUSIC VIDEO)",
+        "titulo": "SLAYR - EYESIGHT",
         "segundos": 166
       },
       {
         "id": "SNE2oCZH_4k",
-        "titulo": "M.O.O.N. - 'HYDROGEN' [HOTLINE MIAMI SOUNDTRACK]",
+        "titulo": "M.O.O.N. - HYDROGEN",
         "segundos": 291
       },
       {
         "id": "TYYyMu3pzL4",
-        "titulo": "SKRILLEX - FIRST OF THE YEAR (EQUINOX) [OFFICIAL AUDIO]",
+        "titulo": "SKRILLEX - FIRST OF THE YEAR (EQUINOX)",
         "segundos": 262
       },
       {
         "id": "MRVH7Zlcnt8",
-        "titulo": "PABLO CHILL-E & JULIANNO SOSA - FETTY (OFFICIAL VIDEO)",
+        "titulo": "PABLO CHILL-E / JULIANNO SOSA - FETTY",
         "segundos": 181
       },
       {
@@ -1063,17 +1378,17 @@
       },
       {
         "id": "JukTvlrh-Wk",
-        "titulo": "RAGE AGAINST THE MACHINE - KNOW YOUR ENEMY (OFFICIAL AUDIO)",
+        "titulo": "RAGE AGAINST THE MACHINE - KNOW YOUR ENEMY",
         "segundos": 297
       },
       {
         "id": "yF_YZZeVtms",
-        "titulo": "VASE BREAKING (SOUND EFFECT)",
+        "titulo": "VASO - ROMPIENDOSE",
         "segundos": 5
       },
       {
         "id": "NkFmI9WpGPU",
-        "titulo": "1996: THEY CALL ME SONIC MUSIC VIDEO IN 240P UPSCALED TO 4K",
+        "titulo": "ANDREA HUSAK - THEY CALL ME SONIC",
         "segundos": 201
       },
       {
@@ -1083,22 +1398,22 @@
       },
       {
         "id": "o3QRwGFVjDw",
-        "titulo": "MARCEL DUCHAMP - NO TENGO BANDERAS EN MI CASA @GALPÓN EXPOSICIÓN",
+        "titulo": "MARCEL DUCHAMP - NO TENGO BANDERAS EN MI CASA [EN VIVO]",
         "segundos": 74
       },
       {
         "id": "nhbGVa0Y60w",
-        "titulo": "MACHINE GIRL - PSYCHIC ATTACK (OFFICIAL VIDEO)",
+        "titulo": "MACHINE GIRL - PSYCHIC ATTACK",
         "segundos": 267
       },
       {
         "id": "ECNMlOnYBTs",
-        "titulo": "SIEN, TOS",
+        "titulo": "JAVIERA ELECTRA - SIEN, TOS",
         "segundos": 264
       },
       {
         "id": "4PafUgFiaaw",
-        "titulo": "HELLA　「BIBLICAL　VIOLENCE」",
+        "titulo": "HELLA - BIBLICAL VIOLENCE",
         "segundos": 438
       },
       {
@@ -1113,12 +1428,12 @@
       },
       {
         "id": "bPIMfOIuEe4",
-        "titulo": "THE AVALANCHES - SUBWAYS (OFFICIAL VIDEO)",
+        "titulo": "THE AVALANCHES - SUBWAYS",
         "segundos": 231
       },
       {
         "id": "EndEkt7_JNE",
-        "titulo": "TORTUGANÓNIMA - EL HOMBRE PÁNICO (AUSTIN TV COVER)",
+        "titulo": "TORTUGANÓNIMA - EL HOMBRE PÁNICO [AUSTIN TV COVER]",
         "segundos": 148
       },
       {
@@ -1133,12 +1448,12 @@
       },
       {
         "id": "ly3EJbzRPjc",
-        "titulo": "MEAN IT - LOUIS COLE (FT. SAM GENDEL)",
+        "titulo": "LOUIS COLE / SAM GENDEL - MEAN IT",
         "segundos": 266
       },
       {
         "id": "C3xT4IOod48",
-        "titulo": "BRONKO YOTTE - HUSH PAPI (VIDEO OFICIAL)",
+        "titulo": "BRONKO YOTTE - HUSH PAPI",
         "segundos": 167
       },
       {
@@ -1148,32 +1463,32 @@
       },
       {
         "id": "zQA-vg43H48",
-        "titulo": "MORIOH CHO RADIO THEME EXTENDED - JOJO'S BIZARRE ADVENTURE: DIAMOND IS UNBREAKABLE OST",
+        "titulo": "YUGO KANNO - MORIOH CHO RADIO!",
         "segundos": 312
       },
       {
         "id": "I0S5CyJoZpw",
-        "titulo": "DELTARUNE CH. 5: EGG ROOM (FULL VERSION)",
+        "titulo": "TREVOR ALAN GOMES - EGG ROOM",
         "segundos": 456
       },
       {
         "id": "AVblOqZBlJw",
-        "titulo": "M.O.O.N. - 'CRYSTALS' [HOTLINE MIAMI SOUNDTRACK]",
+        "titulo": "M.O.O.N. - CRYSTALS",
         "segundos": 290
       },
       {
         "id": "ESZ_O0_anJU",
-        "titulo": "MACHINE GIRL - COME ON BABY, SCRAPE MY DATA (OFFICIAL VIDEO)",
+        "titulo": "MACHINE GIRL - COME ON BABY, SCRAPE MY DATA",
         "segundos": 194
       },
       {
         "id": "az1ZCGKVMBo",
-        "titulo": "TRAVIS MORENO - A FAVOR DE LA NOCHE 🌕",
+        "titulo": "TRAVIS MORENO - A FAVOR DE LA NOCHE",
         "segundos": 333
       },
       {
         "id": "t1grew31ah4",
-        "titulo": "MILLENNIUM ESCALATOR",
+        "titulo": "MACHINE GIRL - MILLENNIUM ESCALATOR",
         "segundos": 326
       },
       {
@@ -1183,7 +1498,7 @@
       },
       {
         "id": "AmOE8Bxr7r8",
-        "titulo": "ALICE GAS A2B2 NIGHT OF FIRE MIX (OFFICIAL VISUALS)",
+        "titulo": "ALICE GAS - A2B2 NIGHT OF FIRE [LIVE SET]",
         "segundos": 883
       },
       {
@@ -1198,12 +1513,12 @@
       },
       {
         "id": "WwyE61bc3uA",
-        "titulo": "SOLUCIÓN VIOLETA - EL CLUB DE LAS CABEZAS BLANCAS - MUSIQUITA EN LA COCINA #359",
+        "titulo": "SOLUCIÓN VIOLETA - EL CLUB DE LAS CABEZAS BLANCAS [EN VIVO]",
         "segundos": 286
       },
       {
         "id": "2PWMiy4RysI",
-        "titulo": "100 GECS - DORITOS & FRITOS {OFFICIAL MUSIC VIDEO}",
+        "titulo": "100 GECS - DORITOS & FRITOS",
         "segundos": 210
       },
       {
@@ -1218,57 +1533,57 @@
       },
       {
         "id": "cXvoNtuZS4s",
-        "titulo": "BOMBTRACK",
+        "titulo": "RAGE AGAINST THE MACHINE - BOMBTRACK",
         "segundos": 244
       },
       {
         "id": "7fDvxlK2FMc",
-        "titulo": "CARPENTER BRUT - LE PERV (OFFICIAL VIDEO)",
+        "titulo": "CARPENTER BRUT - LE PERV",
         "segundos": 275
       },
       {
         "id": "bWXazVhlyxQ",
-        "titulo": "RAGE AGAINST THE MACHINE - KILLING IN THE NAME (OFFICIAL HD VIDEO)",
+        "titulo": "RAGE AGAINST THE MACHINE - KILLING IN THE NAME",
         "segundos": 314
       },
       {
         "id": "OseKKumHfW4",
-        "titulo": "SLAYR - SLOPPY JOE (OFFICIAL MUSIC VIDEO)",
+        "titulo": "SLAYR - SLOPPY JOE",
         "segundos": 175
       },
       {
         "id": "kKi0WQx2kbg",
-        "titulo": "RUFFNECK (FLEX) - SKRILLEX",
+        "titulo": "SKRILLEX - RUFFNECK (FLEX)",
         "segundos": 284
       },
       {
         "id": "YJVmu6yttiw",
-        "titulo": "SKRILLEX - BANGARANG FEAT. SIRAH [OFFICIAL MUSIC VIDEO]",
+        "titulo": "SKRILLEX / SIRAH - BANGARANG",
         "segundos": 219
       },
       {
         "id": "Ua0KpfJsxKo",
-        "titulo": "BENNY BENASSI 'CINEMA' (SKRILLEX REMIX)",
+        "titulo": "SKRILLEX - CINEMA",
         "segundos": 308
       },
       {
         "id": "BUULBlDcju4",
-        "titulo": "SKRILLEX & THE DOORS - BREAKN' A SWEAT",
+        "titulo": "SKRILLEX / THE DOORS - BREAKN' A SWEAT",
         "segundos": 214
       },
       {
         "id": "BGpzGu9Yp6Y",
-        "titulo": "SKRILLEX & DAMIAN \"JR. GONG\" MARLEY - MAKE IT BUN DEM [OFFICIAL VIDEO]",
+        "titulo": "SKRILLEX / JR. GONG - MAKE IT BUN DEM",
         "segundos": 219
       },
       {
         "id": "WSeNSzJ2-Jw",
-        "titulo": "SKRILLEX - SCARY MONSTERS AND NICE SPRITES (OFFICIAL AUDIO)",
+        "titulo": "SKRILLEX - SCARY MONSTERS AND NICE SPRITES",
         "segundos": 246
       },
       {
         "id": "vRfGx51VHrs",
-        "titulo": "CHRONOSTASIS",
+        "titulo": "VICTORIA - CHRONOSTASIS",
         "segundos": 265
       },
       {
@@ -1278,98 +1593,68 @@
       },
       {
         "id": "4jBYUm3ux-I",
-        "titulo": "ALWAYS SOMEWHERE",
+        "titulo": "DEATHBRAIN - ALWAYS SOMEWHERE",
         "segundos": 500
       },
       {
         "id": "RY66fdMt4vc",
-        "titulo": "PERTURBATOR - \"FUTURE CLUB\" [DANGEROUS DAYS PREMIERE - 2014]",
+        "titulo": "PERTURBATOR - FUTURE CLUB",
         "segundos": 290
       },
       {
         "id": "aMzRqLa7zis",
-        "titulo": "DECADE DANCE (GAME MIX)",
+        "titulo": "JASPER BYRNE - DECADE DANCE",
         "segundos": 280
       },
       {
         "id": "w15oWDh02K4",
-        "titulo": "GIGI D'AGOSTINO - L'AMOUR TOUJOURS ( OFFICIAL VIDEO )",
+        "titulo": "GIGI D'AGOSTINO - L'AMOUR TOUJOURS",
         "segundos": 243
       },
       {
         "id": "cEnXiH6rSqg",
-        "titulo": "SOMOS FLAYTE",
+        "titulo": "BENJITALKAPONE - SOMOS FLAYTE",
         "segundos": 180
       },
       {
         "id": "P0sPWVe2h3I",
-        "titulo": "FREDDIE DREDD - SACRIFICE MYSELF (OFFICIAL VIDEO)",
+        "titulo": "FREDDIE DREDD - SACRIFICE MYSELF",
         "segundos": 133
       },
       {
-        "id": "1J3XWfvDi9c",
-        "titulo": "FREDDIE DREDD - TAKE A LOOK (OFFICIAL VIDEO)",
-        "segundos": 130
-      },
-      {
-        "id": "BICW3RwBwgk",
-        "titulo": "FREDDIE DREDD - YOU AIN'T (OFFICIAL VIDEO)",
-        "segundos": 101
-      },
-      {
-        "id": "W0s_c496TSw",
-        "titulo": "FREDDIE DREDD - DIE WITHOUT A FIGHT (VISUALIZER)",
-        "segundos": 93
-      },
-      {
         "id": "XCY7YXnx-Nc",
-        "titulo": "FREDDIE DREDD - PLENTY GUNS (OFFICIAL VIDEO)",
+        "titulo": "FREDDIE DREDD - PLENTY GUNS",
         "segundos": 86
       },
       {
         "id": "XpwpJPYlzLk",
-        "titulo": "FREDDIE DREDD - FIVE NIGHTS (VISUALIZER) FT. DANNY BROWN",
+        "titulo": "FREDDIE DREDD / DANNY BROWN - FIVE NIGHTS",
         "segundos": 148
       },
       {
-        "id": "dX7wxswku0s",
-        "titulo": "FREDDIE DREDD - MAKE A DEAL (VISUALIZER)",
-        "segundos": 135
-      },
-      {
-        "id": "IoogV2nyHYQ",
-        "titulo": "FREDDIE DREDD - LIMGRAVE (VISUALIZER)",
-        "segundos": 124
-      },
-      {
         "id": "HJ4kex8NUNI",
-        "titulo": "ZELTRON 6 BILLION",
+        "titulo": "DENZEL CURRY / LIL UGLY MANE - ZELTRON 6 BILLION",
         "segundos": 190
       },
       {
         "id": "qYqmoEFg4T8",
-        "titulo": "MARLON BREEZE - FETTY (VIDEO OFICIAL)",
+        "titulo": "MARLON BREEZE - FETTY",
         "segundos": 190
       },
       {
         "id": "NAytqCrMHv0",
-        "titulo": "MACHINE GIRL - MOTHERFATHER (OFFICIAL VIDEO)",
+        "titulo": "MACHINE GIRL - MOTHERFATHER",
         "segundos": 217
       },
       {
         "id": "X2_2uNEyKes",
-        "titulo": "MOOGCITY",
+        "titulo": "AKIBA - MOOGCITY",
         "segundos": 136
       },
       {
         "id": "W5GvGxGASHA",
-        "titulo": "POPIPO00",
+        "titulo": "AKIBA - POPIPO00",
         "segundos": 157
-      },
-      {
-        "id": "OewKcRJbD5c",
-        "titulo": "HIDEKI NAGANUMA X HYDRAA DNB TYPE BEAT  - \"BUTTER\" [PROD. HYDRAA]",
-        "segundos": 203
       },
       {
         "id": "ZJRarGVsRGQ",
@@ -1378,12 +1663,12 @@
       },
       {
         "id": "37nIpCH7TPw",
-        "titulo": "DANCE IN THE FIRE",
+        "titulo": "MACHINE GIRL - DANCE IN THE FIRE",
         "segundos": 179
       },
       {
         "id": "HEXWRTEbj1I",
-        "titulo": "HADDAWAY - WHAT IS LOVE (OFFICIAL 4K VIDEO)",
+        "titulo": "HADDAWAY - WHAT IS LOVE",
         "segundos": 241
       },
       {
@@ -1393,17 +1678,17 @@
       },
       {
         "id": "gqX0sz1bA6A",
-        "titulo": "INNERMISSION",
+        "titulo": "MACHINE GIRL - INNERMISSION",
         "segundos": 142
       },
       {
         "id": "wGplqcPvqUA",
-        "titulo": "JOINING",
+        "titulo": "T E L E P A T H - JOINING",
         "segundos": 764
       },
       {
         "id": "MjUxW3MG0sk",
-        "titulo": "JUSTIFY YOUR LIFE",
+        "titulo": "GEORGE CLANTON - JUSTIFY YOUR LIFE",
         "segundos": 206
       },
       {
@@ -1413,107 +1698,107 @@
       },
       {
         "id": "KqnezE0qLSM",
-        "titulo": "I",
+        "titulo": "APHEX TWIN - I",
         "segundos": 78
       },
       {
         "id": "2gK-bKG2SIU",
-        "titulo": "MARICONEO",
+        "titulo": "FLORES - MARICONEO",
         "segundos": 135
       },
       {
         "id": "gQPHlUlCrng",
-        "titulo": "IN YER MEMORY",
+        "titulo": "TAKKYU ISHINO - IN YER MEMORY",
         "segundos": 395
       },
       {
         "id": "S1oGMJzxtKI",
-        "titulo": "1 800 PAIN - LEGO (OFFICIAL VIDEO)",
+        "titulo": "1 800 PAIN - LEGO",
         "segundos": 156
       },
       {
         "id": "fHz6hs72WCY",
-        "titulo": "1 800 PAIN - LURK (OFFICIAL VIDEO)",
+        "titulo": "1 800 PAIN - LURK",
         "segundos": 212
       },
       {
         "id": "yt8L0K14Q6E",
-        "titulo": "1 800 PAIN - HURT (OFFICIAL AUDIO)",
+        "titulo": "1 800 PAIN - HURT",
         "segundos": 174
       },
       {
         "id": "lh5oSs6K92w",
-        "titulo": "1 800 PAIN - HURT (OFFICIAL VIDEO)",
+        "titulo": "1 800 PAIN - HURT",
         "segundos": 174
       },
       {
         "id": "Bln9DQb1iCk",
-        "titulo": "THE GARDEN - \"CALIFORNIA HERE WE GO\"",
+        "titulo": "THE GARDEN - CALIFORNIA HERE WE GO",
         "segundos": 155
       },
       {
         "id": "37l2J2IMfd4",
-        "titulo": "THE GARDEN - \"EGG\"",
+        "titulo": "THE GARDEN - EGG",
         "segundos": 186
       },
       {
         "id": "DIf8odh6qMw",
-        "titulo": "U BASTARD!",
+        "titulo": "TURKEY - U BASTARD!",
         "segundos": 101
       },
       {
         "id": "ug9mDoK2hDA",
-        "titulo": "ENJOY - SMALL CAR BIG WHEELS (OFFICIAL VIDEO)",
+        "titulo": "ENJOY - SMALL CAR BIG WHEELS",
         "segundos": 181
       },
       {
         "id": "2YBIUpDY820",
-        "titulo": "HESSE KASSEL - SANCHO PLAGIO Y MATAR AL PRESIDENTE / ROJAS EN VIVO / CCRM",
+        "titulo": "HESSE KASSEL - SANCHO PLAGIO / MATAR AL PRESIDENTE [EN VIVO]",
         "segundos": 378
       },
       {
         "id": "zHGcMFsN9lY",
-        "titulo": "TIRO DE GRACIA - LEYENDA NEGRA VIDEO CLIP",
+        "titulo": "TIRO DE GRACIA - LEYENDA NEGRA",
         "segundos": 372
       },
       {
         "id": "a_7bxPiJfl4",
-        "titulo": "SEGUNDA MORDIDA - 🖤 EN EL AIRE [VIDEO OFICIAL] ★",
+        "titulo": "SEGUNDA MORDIDA - EN EL AIRE",
         "segundos": 203
       },
       {
         "id": "DCmWGzIndiE",
-        "titulo": "SEGUNDA MORDIDA - PERMADEATH [Oᶠᶠⁱᶜⁱᵃˡ.Vⁱᵈᵉᵒ]",
+        "titulo": "SEGUNDA MORDIDA - PERMADEATH",
         "segundos": 448
       },
       {
         "id": "qAT0bomAQ_A",
-        "titulo": "SSSSELVANEGRA!!",
+        "titulo": "TEAM MEKANO - SSSSELVANEGRA!!",
         "segundos": 183
       },
       {
         "id": "HWl1Tu9oZmY",
-        "titulo": "NINAJIRACHI - FUCK MY COMPUTER (OFFICIAL VIDEO)",
+        "titulo": "NINAJIRACHI - FUCK MY COMPUTER",
         "segundos": 193
       },
       {
         "id": "lEwVS_UjzTE",
-        "titulo": "PAPITO FT. IBA ONE - YEREYIRA",
+        "titulo": "PAPITO / IBA ONE - YEREYIRA",
         "segundos": 258
       },
       {
         "id": "4zH9Zca1vRM",
-        "titulo": "THE GOVT. KNOWS - KNOWER",
+        "titulo": "KNOWER - THE GOVT. KNOWS",
         "segundos": 228
       },
       {
         "id": "tJWq2VlNg7k",
-        "titulo": "FELINE INVADER",
+        "titulo": "RIDICULION - FELINE INVADER",
         "segundos": 206
       },
       {
         "id": "gC4VuI0lmEc",
-        "titulo": "WE'RE DEAD",
+        "titulo": "RIDICULION - WE'RE DEAD",
         "segundos": 199
       },
       {
@@ -1523,7 +1808,7 @@
       },
       {
         "id": "K2ZOjgS2XeY",
-        "titulo": "SOPHIAAAAHJKL;8901 - CHEMICAL BURN (ORIGINAL MIX) *EPILEPSY WARNING*",
+        "titulo": "SOPHIAAAAHJKL;8901 - CHEMICAL BURN",
         "segundos": 267
       },
       {
@@ -1533,42 +1818,42 @@
       },
       {
         "id": "z2jEHyhBXe8",
-        "titulo": "IN MY EYES",
+        "titulo": "MINOR THREAT - IN MY EYES",
         "segundos": 170
       },
       {
         "id": "4PL1twWQj74",
-        "titulo": "BISOGNO",
+        "titulo": "VEN Y MIRA - BISOGNO",
         "segundos": 122
       },
       {
         "id": "o2-AK8T8uko",
-        "titulo": "𝘱𝘦𝘵𝘳𝘰𝘴𝘺𝘢𝘯 𝘴𝘵𝘺𝘭𝘦𝘳𝘻 TECHNOTUNERZ (JUMPSTYLE ДЖАМПСТАЙЛ ПЕТРОСЯН)",
+        "titulo": "TECHNOTUNERZ - PETROSYAN STYLERZ",
         "segundos": 40
       },
       {
         "id": "H_-PK5eOY_g",
-        "titulo": "KEFKA2006.DEKISHI2.7",
+        "titulo": "STARCATCHER - KEFKA2006.DEKISHI2.7",
         "segundos": 72
       },
       {
         "id": "CPJdg54Cy3M",
-        "titulo": "YABUJIN - CHALICE OF MIND 守卫大门的鲸鱼。(MUSIC VIDEO)",
+        "titulo": "YABUJIN - CHALICE OF MIND 守卫大门的鲸鱼。",
         "segundos": 138
       },
       {
         "id": "0pPDPdxt_fU",
-        "titulo": "SEGUNDOS AUXILIOS - VEN Y MIRA - TE DIJE QUE NO",
+        "titulo": "SEGUNDOS AUXILIOS / VEN Y MIRA - TE DIJE QUE NO",
         "segundos": 125
       },
       {
         "id": "zfjekO_l-TY",
-        "titulo": "COTICA",
+        "titulo": "KIDCHEN - COTICA",
         "segundos": 181
       },
       {
         "id": "6Gv4kdrEhSw",
-        "titulo": "ALOPECIA",
+        "titulo": "VEN Y MIRA - ALOPECIA",
         "segundos": 292
       },
       {
@@ -1578,82 +1863,82 @@
       },
       {
         "id": "2PXS02SVHvA",
-        "titulo": "SAD CLAPS",
+        "titulo": "MACHINE GIRL - SAD CLAPS",
         "segundos": 80
       },
       {
         "id": "AlAf3YVMlag",
-        "titulo": "MIDORI (ミドリ) - HIMITSU NO FUTARI (ひみつの2人) LIVE",
+        "titulo": "MIDORI - HIMITSU NO FUTARI [EN VIVO]",
         "segundos": 243
       },
       {
         "id": "fkWfFXnLpYg",
-        "titulo": "おとぼけビ～バ～OTOBOKE BEAVER - DON'T LIGHT MY FIRE ハートに火をつけたならばちゃんと消して帰って [OFFICIAL MUSIC VIDEO]",
+        "titulo": "OTOBOKE BEAVER - DON'T LIGHT MY FIRE",
         "segundos": 146
       },
       {
         "id": "BTevuW9xeuE",
-        "titulo": "「CREDITLESS」DEATH NOTE OP / OPENING 2「UHD 60FPS」",
+        "titulo": "MAXIMUM THE HORMONE - WHAT'S UP PEOPLE?!",
         "segundos": 93
       },
       {
         "id": "K2wKBYrDxew",
-        "titulo": "CANZONI PREFERITE",
+        "titulo": "YUGO KANNO - CANZONI PREFERITE",
         "segundos": 145
       },
       {
         "id": "t-BIwxvGRRI",
-        "titulo": "WHAT WE DID IN THE DESERT",
+        "titulo": "EOGHTIESHEADACHETAPE - WHAT WE DID IN THE DESERT",
         "segundos": 268
       },
       {
         "id": "0Ga45bB5J1o",
-        "titulo": "ALONDRA NOCTVRNA - \"HIJXS SIN NOMBRE FT. JAVIERA ELECTRA\"  (LYRIC VIDEO)",
+        "titulo": "ALONDRA NOCTVRNA / JAVIERA ELECRTA - HIJXS SIN NOMBRE",
         "segundos": 191
       },
       {
         "id": "_964YEY8qfk",
-        "titulo": "KEYGEN 2 MY H34RT.EXE",
+        "titulo": "ALONDRA NOCTVRNA - KEYGEN 2 MY H34RT.EXE",
         "segundos": 214
       },
       {
         "id": "FtutLA63Cp8",
-        "titulo": "【東方】BAD APPLE!! ＰＶ【影絵】",
+        "titulo": "MASAYOSHI MINOSHIMA - BAD APPLE!!",
         "segundos": 220
       },
       {
         "id": "OUEJ0GeyfeU",
-        "titulo": "DANIELA ROMO | MENTIRAS #VIDEOCLIP",
+        "titulo": "DANIELA ROMO - MENTIRAS",
         "segundos": 228
       },
       {
         "id": "Qi5ePDLFdQ0",
-        "titulo": "LUIS MIGUEL - \"ORO DE LEY\" (VIDEO OFICIAL)",
+        "titulo": "LUIS MIGUEL - ORO DE LEY",
         "segundos": 240
       },
       {
         "id": "LZy7VEnCX4I",
-        "titulo": "ESPERAME",
+        "titulo": "ÁNGEL PARRA TRIO - ESPERAME",
         "segundos": 187
       },
       {
         "id": "VIld4_mc-Os",
-        "titulo": "CALL OF DUTY GHOSTS RAP | ZARCORT (CON PITER-G)",
+        "titulo": "ZARCORT - CALL OF DUTY GHOSTS",
         "segundos": 153
       },
       {
         "id": "VZzSBv6tXMw",
-        "titulo": "MINECRAFT - \"MINERO\" FT. STARKINDJ (PARODIA DE \"TORERO\" DE CHAYANNE)",
+        "titulo": "ELRUBIUS / STARKINDJ - MINERO",
         "segundos": 234
       },
       {
         "id": "PDJLvF1dUek",
-        "titulo": "CARAMELLA GIRLS - CARAMELLDANSEN HD VERSION (SWEDISH ORIGINAL)",
+        "titulo": "CARAMELLA GIRLS - CARAMELLDANSEN",
         "segundos": 177
       },
       {
         "id": "eZ2PtEx9-ls",
-        "titulo": "TUNAK TUNAK TUN | DALER MEHNDI | FULL VIDEO | SUPERHIT PUNJABI SONG",
+        "titulo": "DALER MEHNDI  - TUNAK TUNAK TUN",
         "segundos": 257
       },
       {
@@ -1663,22 +1948,22 @@
       },
       {
         "id": "MD56vYi_-DE",
-        "titulo": "SUITE RECOLETA",
+        "titulo": "FULANO - SUITE RECOLETA",
         "segundos": 381
       },
       {
         "id": "xV728qcU_p8",
-        "titulo": "BEBIDA MAGICA",
+        "titulo": "LOS JAIVAS - BEBIDA MAGICA",
         "segundos": 179
       },
       {
         "id": "VNWMLAkygpQ",
-        "titulo": "CABROS CHICOS AL PODER",
+        "titulo": "DOLOR DE MUELAS - CABROS CHICOS AL PODER",
         "segundos": 94
       },
       {
         "id": "OHs5UZ7Ru70",
-        "titulo": "FRANCISCO DEJASTE LA CUENTA ABIERTA EN EL PARIS PLAZA VESPUCIO XD",
+        "titulo": "FRANCISCO DEJASTE LA CUENTA ABIERTA EN EL PARIS PLAZA VESPUCIO",
         "segundos": 22
       },
       {
@@ -1688,8 +1973,78 @@
       },
       {
         "id": "-JqHXGynU0M",
-        "titulo": "PUELCHE",
+        "titulo": "FREDDY TORREALBA - PUELCHE",
         "segundos": 342
+      },
+      {
+        "id": "NMenC13L8q0",
+        "titulo": "LOS CHICOS - SON ILUSIONES",
+        "segundos": 181
+      },
+      {
+        "id": "VhS2djlicNU",
+        "titulo": "YERKO URRA - NO TE JOTEES A UNA JAPONESA",
+        "segundos": 248
+      },
+      {
+        "id": "_zGNYgW8z44",
+        "titulo": "E.C.S.D.L.Q.H.P - MIREMOS AL ESPACIO / SAYI",
+        "segundos": 328
+      },
+      {
+        "id": "wCPCwsiR9RA",
+        "titulo": "CÓCLEA - SERAFÍN + NÍFARES",
+        "segundos": 444
+      },
+      {
+        "id": "49ege0OP4Jc",
+        "titulo": "DISTANCIA CRÍTICA - OTRO FRACASO",
+        "segundos": 232
+      },
+      {
+        "id": "rcAYtcQEDXE",
+        "titulo": "PHUYU Y LA FANTASMA - RECUERDO MI INFANCIA, CUANDO ERA VIEJO",
+        "segundos": 371
+      },
+      {
+        "id": "HU0AdjBiwJo",
+        "titulo": "DESTRUYENDO AUTOS - TÍTULO (YO VS UNA PIEDRA)",
+        "segundos": 160
+      },
+      {
+        "id": "GCXdivseASI",
+        "titulo": "LA ESTRATEGIA DEL CARACOL - NEO TRIBAL",
+        "segundos": 226
+      },
+      {
+        "id": "oFQ-HZkDn3s",
+        "titulo": "SCOTT Y LOS PELMAZOS - SOLANGE",
+        "segundos": 245
+      },
+      {
+        "id": "xRyUgBxaE6U",
+        "titulo": "RENA EN EL SIGLO 40 - ESCONDIDAS",
+        "segundos": 315
+      },
+      {
+        "id": "ROwSZUZLKHg",
+        "titulo": "CUANDO EL PROBLEMA NO EXISTE - FACGCEREMIX",
+        "segundos": 167
+      },
+      {
+        "id": "1-h8z15A73w",
+        "titulo": "MATAR A GRAX - CEBOLLA",
+        "segundos": 118
+      },
+      {
+        "id": "pfBFrtzAM7Y",
+        "titulo": "MATAR A GRAX - EL BAU$$ER",
+        "segundos": 231
+      },
+      {
+        "id": "OSKzC0UmEZQ",
+        "titulo": "MATAR A GRAX - VIDRIOS",
+        "segundos": 139
       }
     ],
     "planilla": ""

@@ -111,7 +111,7 @@
     { id: "compartir", nivel: 2, forma: "globo", color: "acido", icono: "↗" },
     { id: "manager", nivel: 2, forma: "afiche", color: "oro", icono: "30" },
     { id: "locales", nivel: 2, forma: "puerta", color: "cromo", icono: "✓" },
-    { id: "konami", nivel: 3, forma: "estrella", color: "magenta", icono: "BA" },
+    { id: "konami", nivel: 3, forma: "estrella", color: "magenta", icono: "BM" },
     { id: "fichas40", nivel: 3, imagen: true, forma: "afiche", color: "rojo", icono: "40" },
     { id: "copion", nivel: 3, forma: "copia", color: "cromo", icono: "C+V" },
     { id: "calera", nivel: 3, forma: "estrella", color: "rojo", icono: "SE" },
@@ -943,6 +943,7 @@
   const hoy = fechaChile();
   const hora = +new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hourCycle: "h23" }).format(new Date());
   const MENU = ["inicio", "tocatas", "editorial", "radio"];
+  const MENU_TAS = ["inicio", "tocatas", "artistas", "editorial", "radio", "ticketera"];  // 18.7: TAS ANY%, las seis del menú, como dice la planilla
   const seccion = pagina === "ficha" || pagina === "artista" ? "tocatas" : pagina;
   // Foro (hasta la 6.0) y Artistas (6.1 a 6.3) ya no son páginas del menú: no cuentan.
   estado.paginas = (estado.paginas || []).filter(p => MENU.includes(p));
@@ -1037,7 +1038,7 @@
   // 18.1: también imprimiendo Tocatas con una ficha abierta en su ventanita (sale la ficha: js/ventana-ficha.js)
   addEventListener("beforeprint", () => { if (pagina === "ficha" || document.querySelector(".ventanita-ficha:not([hidden])")) desbloquear("secreto5"); });
   // CÓDIGO RATAMI: con el teclado en la página de inicio, o pegando las flechas en el buscador (celular).
-  const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
+  const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "m"];  // 18.7: B M (Basura Moderna), como dice la planilla
   let konami = 0;
   if (pagina === "inicio") addEventListener("keydown", e => {
     if (e.target.closest?.("input, textarea, select")) return;
@@ -1047,7 +1048,7 @@
   });
   document.addEventListener("input", e => {
     if (e.target.id !== "buscador-sitio-campo") return;
-    if (e.target.value.replace(/\s+/g, "").toLowerCase() === "↑↑↓↓←→←→ba") desbloquear("konami");
+    if (e.target.value.replace(/\s+/g, "").toLowerCase() === "↑↑↓↓←→←→bm") desbloquear("konami");
   });
 
   // Una ficha de tocata vista: en su página propia o (18.1) en una ventanita de Tocatas, que avisa con bm:ficha
@@ -1158,13 +1159,13 @@
   sesion.escribir("recargas", recargas);
   if (recargas >= 4) setTimeout(() => desbloquear("recarga"), 1000);
 
-  // TAS ANY%: las cuatro páginas del menú en menos de 5 segundos.
-  if (MENU.includes(pagina)) {
+  // TAS ANY%: las seis páginas del menú en menos de 5 segundos (18.7; antes eran cuatro).
+  if (MENU_TAS.includes(pagina)) {
     const ahora = Date.now();
     const visitas = { ...sesion.leer("speedrun", {}), [pagina]: ahora };
     sesion.escribir("speedrun", visitas);
-    const tiempos = MENU.filter(p => visitas[p]).map(p => visitas[p]);
-    if (tiempos.length === MENU.length && ahora - Math.min(...tiempos) <= 5000) setTimeout(() => desbloquear("tas"), 600);
+    const tiempos = MENU_TAS.filter(p => visitas[p]).map(p => visitas[p]);
+    if (tiempos.length === MENU_TAS.length && ahora - Math.min(...tiempos) <= 5000) setTimeout(() => desbloquear("tas"), 600);
   }
 
   // ROGUELIKE: llegar al inicio por tres caminos distintos (menú, logo del pie, botón 88×31, página 404...).

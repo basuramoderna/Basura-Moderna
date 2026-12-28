@@ -1749,7 +1749,8 @@
       "ciudad": "Valparaíso",
       "generos": [
         "POST-HARDCORE",
-        "EMO-POP"
+        "EMO-POP",
+        "VISUAL-KEY"
       ],
       "redes": [
         {
@@ -1780,6 +1781,10 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "POP",
+        "MATH-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -2074,7 +2079,9 @@
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
       "generos": [
-        "INDIE-POP"
+        "INDIE-POP",
+        "ELECTRO-POP",
+        "INDIETRONICA"
       ],
       "redes": [
         {
@@ -2233,6 +2240,9 @@
       "tipo": "musical",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
+      "generos": [
+        "DJ"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -3222,7 +3232,8 @@
       "ciudad": "Viña del Mar",
       "generos": [
         "BEDROOM-POP",
-        "INDIETRONICA"
+        "INDIETRONICA",
+        "DJ"
       ],
       "redes": [
         {
@@ -3379,6 +3390,11 @@
       "tipo": "musical",
       "region": "Región Metropolitana",
       "ciudad": "Santiago",
+      "generos": [
+        "INDIETRONICA",
+        "DREAM-POP",
+        "INDIE-POP"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -3671,7 +3687,7 @@
       "region": "Región de Valparaíso",
       "generos": [
         "RAP-FUSIÓN",
-        "JAZZ"
+        "JAZZ-RAP"
       ],
       "redes": [
         {
@@ -3863,6 +3879,9 @@
       "nombre": "Lobotomia Dreams",
       "tipo": "musical",
       "region": "Región de Valparaíso",
+      "generos": [
+        "DJ"
+      ],
       "redes": [
         {
           "red": "Instagram",
@@ -4210,7 +4229,9 @@
       "ciudad": "Santiago",
       "generos": [
         "MATHCORE",
-        "POST-HARDCORE"
+        "POST-HARDCORE",
+        "MATH-ROCK",
+        "SWANCORE"
       ],
       "discografia": [
         {
@@ -4701,7 +4722,8 @@
       "ciudad": "Concepción y Chillán",
       "generos": [
         "ANTICUECA",
-        "NOISE-ROCK"
+        "NOISE-ROCK",
+        "POST-HARDCORE"
       ],
       "redes": [
         {
@@ -5259,7 +5281,8 @@
       ],
       "region": "Región de Valparaíso",
       "generos": [
-        "INDIE-FOLK"
+        "INDIE-FOLK",
+        "BLUES-ROCK"
       ],
       "redes": [
         {
@@ -5763,7 +5786,9 @@
       "region": "Región de Valparaíso",
       "ciudad": "Quillota",
       "generos": [
-        "PROG-ROCK"
+        "PROG-ROCK",
+        "ROCK-PSICODÉLICO",
+        "ART-ROCK"
       ],
       "redes": [
         {
@@ -6045,6 +6070,88 @@
       "id": "yerko-urra"
     },
     {
+      "nombre": "Tchang!",
+      "tipo": "musical",
+      "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "MIDWEST-EMO"
+      ],
+      "id": "tchang"
+    },
+    {
+      "nombre": "Destruyendo Autos",
+      "tipo": "musical",
+      "region": "Región Metropolitana",
+      "ciudad": "Santiago",
+      "generos": [
+        "MIDWEST-EMO"
+      ],
+      "id": "destruyendo-autos"
+    },
+    {
+      "nombre": "Honey Pot!",
+      "tipo": "musical",
+      "region": "Fuera de Chile",
+      "ciudad": "México",
+      "generos": [
+        "ALT-ROCK",
+        "MIDWEST-EMO"
+      ],
+      "id": "honey-pot"
+    },
+    {
+      "nombre": "Yakuza3000",
+      "tipo": "musical",
+      "region": "Región del Biobío",
+      "ciudad": "Concepción",
+      "generos": [
+        "POST-PUNK"
+      ],
+      "id": "yakuza3000"
+    },
+    {
+      "nombre": "La Chica de Las Camelias",
+      "tipo": "musical",
+      "region": "Región del Biobío",
+      "ciudad": "Concepción",
+      "generos": [
+        "HARDCORE",
+        "EMO-ROCK",
+        "POST-HARDCORE"
+      ],
+      "id": "la-chica-de-las-camelias"
+    },
+    {
+      "nombre": "Sapos sin Lengua",
+      "tipo": "musical",
+      "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "generos": [
+        "PROG-METAL"
+      ],
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/sapossinlengua/"
+        }
+      ],
+      "id": "sapos-sin-lengua"
+    },
+    {
+      "nombre": "Piknic",
+      "tipo": "musical",
+      "region": "Región de Valparaíso",
+      "ciudad": "Valparaíso",
+      "redes": [
+        {
+          "red": "Instagram",
+          "url": "https://www.instagram.com/piknicbanda/"
+        }
+      ],
+      "id": "piknic"
+    },
+    {
       "nombre": "Bastián Suazo",
       "tipo": "visual",
       "region": "Región Metropolitana",
@@ -6222,85 +6329,11 @@
       "id": "valentina-wawaxica-diaz"
     },
     {
-      "nombre": "Tchang!",
-      "tipo": "musical",
-      "region": "Región de Valparaíso",
-      "ciudad": "Valparaíso",
-      "generos": [
-        "MIDWEST-EMO"
-      ],
-      "id": "tchang"
-    },
-    {
-      "nombre": "Destruyendo Autos",
-      "tipo": "musical",
-      "region": "Región Metropolitana",
-      "ciudad": "Santiago",
-      "generos": [
-        "MIDWEST-EMO"
-      ],
-      "id": "destruyendo-autos"
-    },
-    {
-      "nombre": "Honey Pot!",
-      "tipo": "musical",
-      "region": "Fuera de Chile",
-      "ciudad": "México",
-      "generos": [
-        "ALT-ROCK",
-        "MIDWEST-EMO"
-      ],
-      "id": "honey-pot"
-    },
-    {
       "nombre": "Pablo \"Ojo Disperso\" Bañados",
       "tipo": "visual",
       "region": "Región de Valparaíso",
       "ciudad": "Valparaíso",
       "id": "pablo-ojo-disperso-banados"
-    },
-    {
-      "nombre": "Yakuza3000",
-      "tipo": "musical",
-      "region": "Región del Biobío",
-      "ciudad": "Concepción",
-      "id": "yakuza3000"
-    },
-    {
-      "nombre": "La Chica de Las Camelias",
-      "tipo": "musical",
-      "region": "Región del Biobío",
-      "ciudad": "Concepción",
-      "id": "la-chica-de-las-camelias"
-    },
-    {
-      "nombre": "Sapos sin Lengua",
-      "tipo": "musical",
-      "region": "Región de Valparaíso",
-      "ciudad": "Valparaíso",
-      "generos": [
-        "PROG-METAL"
-      ],
-      "redes": [
-        {
-          "red": "Instagram",
-          "url": "https://www.instagram.com/sapossinlengua/"
-        }
-      ],
-      "id": "sapos-sin-lengua"
-    },
-    {
-      "nombre": "Piknic",
-      "tipo": "musical",
-      "region": "Región de Valparaíso",
-      "ciudad": "Valparaíso",
-      "redes": [
-        {
-          "red": "Instagram",
-          "url": "https://www.instagram.com/piknicbanda/"
-        }
-      ],
-      "id": "piknic"
     }
   ]
 }

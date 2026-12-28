@@ -8,6 +8,14 @@ Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la e
   - En la planilla hay un menú «Radio 66.6» con el botón «Traer canciones nuevas y completar» (`herramientas/planilla_radio.gs`). Agrega a la pestaña «Radio» los videos nuevos de la lista de YouTube, escribe las duraciones que falten y pasa los títulos a mayúsculas. Usa la cuenta de Google de quien lo aprieta, sin claves.
   - Si la pestaña «Radio» se publica en la web, la construcción diaria la lee sola (`data/radio.json` → «enVivo.planilla»). Ya no hace falta importarla a mano.
 - **Títulos de la radio en mayúsculas**, en la planilla y en la página (el importador los pasa a mayúsculas siempre).
+- **Todo lo nuevo de la planilla, pasado al sitio:**
+  - Radio: 167 canciones (657 min), 14 nuevas; 6 sacadas de la planilla. Todas con título «ARTISTA - TEMA». Videoteca: 31 videos.
+  - Textos, estilos, mouses, logros y NOISAAC: nombres y frases nuevas (317 textos, 125 logros).
+  - Tragamonedas «CASINO BASURA»: dos subtítulos, una probabilidad al azar entre 8, y ahora también se puede perder (1 de cada 3 tiradas; el jackpot sigue en 1 de 25).
+  - Logros: el código Konami termina en «B M»; el speedrun TAS pide las seis páginas del menú.
+  - Tocatas: descripciones nuevas de 3 fichas. Artistas: géneros al día (209, ninguno perdido).
+  - Colegas: logos de integrales ediciones y TENGO UNA ESPINA.
+  - DJ TOLOZA: 10 frases nuevas en cada bloque (23 por bloque), para revisar en la planilla.
 
 ### Versión 18.6
 
