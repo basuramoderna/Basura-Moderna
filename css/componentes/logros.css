@@ -411,6 +411,7 @@
     grid-area: datos;
     align-self: end;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);  /* 18.9: lo de adentro no se sale de la columna (los botones bajan) */
     justify-items: center;
     gap: 16px;
   }
@@ -481,6 +482,7 @@
   .memoria .tarjeta-acciones {
     flex: none;
     justify-content: center;
+    max-width: 100%;  /* 18.9: con «Ver inventario» son cuatro: bajan a otra fila en vez de meterse bajo el último logro */
     margin: 0;
     align-self: auto;
   }

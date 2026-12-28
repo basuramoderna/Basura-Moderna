@@ -9,6 +9,15 @@ Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la e
   - Puntaje: revisados, bien, con error, no cargan y duración distinta a la de la planilla (más de 5 s de diferencia).
   - La lista de los que fallan va con su motivo y su link, y se copia con un botón para pegarla en la planilla.
   - No guarda ni cambia nada. Probada contra YouTube: las 167 en 66 s.
+- **Tarjetas de artista:**
+  - Cada ficha de artista trae su tarjeta, con un botón «Reclamar» arriba a la derecha que la manda al inventario. La ficha muestra la tarjeta en la rareza que tú tienes.
+  - En el perfil basura, «Ver inventario» abre `inventario_de_tarjetas.exe` con todas las reclamadas (solo el dibujo). Al tocar una se abre `equipar_tarjetas.exe` para ponerla en una de las 5 ranuras o sacarla.
+  - Las 5 equipadas van abajo del perfil, con su barra de días. Cada tarjeta suma un día por cada día que pasa equipada (hora de Chile) y nunca lo pierde, aunque la saques.
+  - Rarezas por días en total: Base, Laminada (6), Holográfica (12), Policroma (30) y Negativa (66). Cada una con su brillo, que sigue al puntero y se queda quieto con «menos movimiento».
+  - El .sav guarda y carga también las tarjetas y las ranuras. Si cargas uno, cada tarjeta se queda con los días más altos.
+  - Por ahora hay dibujo para Flores, Calcopiritas, Cuando el Problema No Existe, Phuyu y la Fantasma, La Bebé y Seba & el Monstruo; los demás llevan la tarjeta de reserva. Los dibujos se pasan con `herramientas/tarjetas.py`.
+  - Privacidad explica que la memoria guarda tus tarjetas y desde qué día están equipadas (solo en tu navegador).
+- Perfil basura: los cuatro botones de la memoria bajan de línea en vez de pasar bajo «último logro».
 
 ### Versión 18.8
 

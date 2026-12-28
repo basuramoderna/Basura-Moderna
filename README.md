@@ -86,7 +86,7 @@ afiches chicos en `assets/afiches/celu/`), `calendario` (`cartelera.ics`) y
 `tipografias` (versión web, licencia y .zip).
 
 Herramientas que se corren a mano: `cursores.py` (dibuja los cursores), `sprites_noisaac.py` (dibuja
-el atlas de NOISAAC y escribe `js/noisaac/atlas.js`; usa los cuadros dibujados a mano de `assets/noisaac/dibujos/`), `plantillas_noisaac.py` (arma las plantillas de Photoshop para dibujar a Noise y los jefes, y pasa lo dibujado a `assets/noisaac/dibujos/`; necesita `pip install psd-tools`), `rata_recorta.py` (genera la
+el atlas de NOISAAC y escribe `js/noisaac/atlas.js`; usa los cuadros dibujados a mano de `assets/noisaac/dibujos/`), `plantillas_noisaac.py` (arma las plantillas de Photoshop para dibujar a Noise y los jefes, y pasa lo dibujado a `assets/noisaac/dibujos/`; necesita `pip install psd-tools`), `tarjetas.py` (pasa los dibujos `TARJETA_<NOMBRE>` a `assets/tarjetas/` y escribe `data/tarjetas.json`; el artista que no tiene dibujo usa `placeholder`), `rata_recorta.py` (genera la
 tipografía Rata Recorta) y `frecuencias.mjs` (cifra las transmisiones de las frecuencias impresas a
 partir de un archivo privado que nunca se sube; ver `.gitignore`).
 

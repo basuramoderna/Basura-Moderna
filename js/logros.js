@@ -269,7 +269,9 @@
     const texto = await archivo.text();
     const datos = JSON.parse(texto);
     if (datos?.formato !== "BM1" || typeof datos.memoria?.logros !== "object") throw new Error("formato");
+    const tarjetasPropias = estado.tarjetas, equipadasPropias = estado.equipadas;
     estado = mezclar(estado, datos.memoria);
+    tarjetasAlCargar(tarjetasPropias, datos.memoria, equipadasPropias);  // 18.9: la experiencia mayor de cada tarjeta y las ranuras del archivo
     if (typeof datos.memoria.nombre === "string" && datos.memoria.nombre.trim()) estado.nombre = datos.memoria.nombre.trim().slice(0, 32);  // la partida cargada trae su nombre
     if (PERFILES.includes(datos.memoria.perfil)) estado.perfil = datos.memoria.perfil;  // y su imagen (13.9)
     // 16.3: y su sticker rayado (solo una imagen PNG, de tamaño razonable) y su último logro
@@ -918,7 +920,7 @@
       const archivo = campoSav.files?.[0];
       campoSav.value = "";
       if (!archivo) return;
-      try { await importarSav(archivo); pintarNombre(); pintarPerfil(); pintarDibujo(); avisar("Memoria cargada. Se sumó a lo que ya tenías en este navegador."); }
+      try { await importarSav(archivo); pintarNombre(); pintarPerfil(); pintarDibujo(); pintarTarjetas(); avisar("Memoria cargada. Se sumó a lo que ya tenías en este navegador."); }
       catch { avisar("No se puede leer ese archivo. Elige un .sav descargado desde este sitio."); }
     });
     const borrar = panel.querySelector(".borrar-logros");
@@ -936,7 +938,7 @@
       estado = VACIO();
       if (teniaPlatino) estado.formateos = 1;  // para un logro futuro (NEW GAME+)
       try { ["recargas", "speedrun", "camino"].forEach(c => sessionStorage.removeItem("bm-" + c)); } catch {}
-      guardar(); pintarPanel(); pintarNombre(); pintarPerfil(); pintarDibujo();
+      guardar(); pintarPanel(); pintarNombre(); pintarPerfil(); pintarDibujo(); pintarTarjetas();
       armado = false; borrar.textContent = "Formatear";
       avisar("Memory card formateada.");
       if (teniaPlatino) desbloquear("secreto3");
@@ -1405,6 +1407,223 @@
   (window.datosListos || Promise.resolve()).finally(() => setTimeout(() => { esconderHuevo(); soltarRatita(); }, 600));
   document.addEventListener("bm:ficha", e => setTimeout(() => esconderHuevo(0, "ficha:" + e.detail.id, e.detail.raiz), 600));
   document.addEventListener("bm:artista", e => setTimeout(() => esconderHuevo(0, "artista:" + e.detail.id, e.detail.raiz), 600));
+
+  // ------------------------------------------------------------------
+  // 8. Tarjetas de artista (18.9). Se reclaman en la ficha de cada artista, se equipan hasta 5 en el perfil basura
+  //    y cada una sube de rareza con los días que lleva equipada (cuentan los días que pasan, aunque no se entre).
+  //    La experiencia es de cada tarjeta y no se pierde al desequiparla. En la memoria: «tarjetas» ({id: {dias,
+  //    desde}}: dias juntados y desde qué día está equipada) y «equipadas» (5 ranuras); viajan en el .sav.
+  //    Dibujos: assets/tarjetas/<id>.webp (herramientas/tarjetas.py); sin dibujo, la de relleno.
+  // ------------------------------------------------------------------
+  const RAREZAS = [["base", "Base", 0], ["laminada", "Laminada", 6], ["holografica", "Holográfica", 12], ["policroma", "Policroma", 30], ["negativa", "Negativa", 66]];
+  const RANURAS = 5;
+  const conDibujo = fetch("data/tarjetas.json").then(r => (r.ok ? r.json() : [])).then(l => new Set(l)).catch(() => new Set());
+  const nombres = (window.datosListos || Promise.resolve({})).then(d => new Map((d.artistas || []).map(a => [a.id, a.nombre]))).catch(() => new Map());
+  const entreDias = (desde, hasta) => Math.max(0, Math.round((Date.parse(hasta) - Date.parse(desde)) / 864e5));
+  const tarjetas = () => (estado.tarjetas && typeof estado.tarjetas === "object" ? estado.tarjetas : (estado.tarjetas = {}));
+  const equipadas = () => {
+    const l = Array.isArray(estado.equipadas) ? estado.equipadas : [];
+    return estado.equipadas = Array.from({ length: RANURAS }, (_, i) => (l[i] && tarjetas()[l[i]] ? l[i] : null));
+  };
+  const diasDe = id => { const t = tarjetas()[id]; return t ? (Number(t.dias) || 0) + (t.desde ? entreDias(t.desde, fechaChile()) : 0) : 0; };
+  const rarezaDe = id => { const d = diasDe(id); let i = 0; while (i + 1 < RAREZAS.length && d >= RAREZAS[i + 1][2]) i++; return i; };
+  const avanceDe = id => {  // [días hacia la siguiente, días que pide] o null en la última
+    const i = rarezaDe(id);
+    if (i + 1 >= RAREZAS.length) return null;
+    return [diasDe(id) - RAREZAS[i][2], RAREZAS[i + 1][2] - RAREZAS[i][2]];
+  };
+  function equipar(id, ranura) {
+    const l = equipadas();
+    const t = tarjetas()[id];
+    if (!t) return;
+    const antes = l[ranura];
+    if (antes && antes !== id) quitar(antes, false);
+    const donde = l.indexOf(id);
+    if (donde >= 0) l[donde] = null;
+    l[ranura] = id;
+    if (!t.desde) t.desde = fechaChile();
+    guardar();
+    pintarTarjetas();
+  }
+  function quitar(id, pintar = true) {
+    const t = tarjetas()[id], l = equipadas();
+    if (t?.desde) { t.dias = diasDe(id); delete t.desde; }  // lo juntado queda en la tarjeta
+    const donde = l.indexOf(id);
+    if (donde >= 0) l[donde] = null;
+    guardar();
+    if (pintar) pintarTarjetas();
+  }
+  // Al cargar un .sav: cada tarjeta queda con la experiencia mayor y las 5 equipadas son las del archivo
+  function tarjetasAlCargar(propia, cargada, equipadasPropias) {
+    const hoyCarga = fechaChile();
+    const dias = t => (t ? (Number(t.dias) || 0) + (t.desde ? entreDias(t.desde, hoyCarga) : 0) : 0);
+    const juntas = {};
+    for (const fuente of [propia, cargada?.tarjetas]) {
+      for (const [id, t] of Object.entries(fuente && typeof fuente === "object" ? fuente : {})) {
+        if (!/^[a-z0-9-]{1,80}$/.test(id) || !t || typeof t !== "object") continue;
+        juntas[id] = { dias: Math.max(juntas[id]?.dias || 0, dias(t)) };
+      }
+    }
+    estado.tarjetas = juntas;
+    const l = Array.isArray(cargada?.equipadas) ? cargada.equipadas : Array.isArray(equipadasPropias) ? equipadasPropias : [];  // un .sav de antes de la 18.9 no trae ranuras: quedan las tuyas
+    estado.equipadas = Array.from({ length: RANURAS }, (_, i) => (typeof l[i] === "string" && juntas[l[i]] ? l[i] : null));
+    for (const id of estado.equipadas) if (id) juntas[id].desde = hoyCarga;
+  }
+
+  // Una tarjeta dibujada, con el brillo de su rareza (css/componentes/tarjetas.css). El brillo sigue al mouse.
+  function tarjetaVisual(id, { chica = false, rareza = rarezaDe(id) } = {}) {
+    const caja = nodo("span", "tarjeta-bm");
+    caja.dataset.rareza = RAREZAS[rareza][0];
+    const img = Object.assign(nodo("img"), { alt: "", width: chica ? 448 : 1120, height: chica ? 320 : 800, decoding: "async", loading: "lazy" });
+    caja.append(img, decorativo(nodo("span", "tarjeta-brillo")));
+    conDibujo.then(hay => {
+      const src = "assets/tarjetas/" + (hay.has(id) ? id : "placeholder") + (chica ? "-chica" : "") + ".webp";
+      img.src = src;
+      caja.style.setProperty("--dibujo", `url("${new URL(src, document.baseURI).href}")`);  // el brillo se recorta con la forma del dibujo
+    });
+    caja.addEventListener("pointermove", e => {
+      const r = caja.getBoundingClientRect();
+      caja.style.setProperty("--x", ((e.clientX - r.left) / r.width).toFixed(3));
+      caja.style.setProperty("--y", ((e.clientY - r.top) / r.height).toFixed(3));
+    });
+    caja.addEventListener("pointerleave", () => { caja.style.removeProperty("--x"); caja.style.removeProperty("--y"); });
+    return caja;
+  }
+  const describir = (id, nombre) => "Tarjeta de " + (nombre || id) + ", " + RAREZAS[rarezaDe(id)][1].toLowerCase() + ", " + diasDe(id) + (diasDe(id) === 1 ? " día" : " días") + " equipada";
+
+  // Avisos: una ventanita chica con su OK, junto a lo que se apretó
+  function aviso(titulo, texto, junto) {
+    const ok = Object.assign(nodo("button", "boton-sistema", "OK"), { type: "button" });
+    const r = junto.getBoundingClientRect();
+    const v = ventanaMovil({ titulo, clase: "ventana-tarjeta-aviso", contenido: [nodo("p", "", texto), ok],
+      x: Math.round(Math.max(8, Math.min(innerWidth - 300, r.right - 280)) + scrollX), y: Math.round(r.bottom + 8 + scrollY), alCerrar: () => junto.focus({ preventScroll: true }) });
+    const ficha = junto.closest(".ventanita-ficha");
+    if (ficha) v.style.zIndex = String((Number(getComputedStyle(ficha).zIndex) || 800) + 1);  // encima de la ventanita de la ficha
+    ok.addEventListener("click", () => { v.remove(); junto.focus({ preventScroll: true }); });
+    v.addEventListener("keydown", e => { if (e.key === "Escape") ok.click(); });
+    ok.focus();
+  }
+
+  // En la ficha del artista: su tarjeta, en la rareza que tú tienes, y el botón Reclamar arriba a la derecha
+  async function tarjetaEnFicha(figura) {
+    if (figura.dataset.lista) return;
+    figura.dataset.lista = "1";
+    const id = figura.dataset.artista, nombre = figura.dataset.nombre || (await nombres).get(id) || id;
+    const boton = Object.assign(nodo("button", "boton-sistema tarjeta-reclamar"), { type: "button" });
+    const pintar = () => {
+      const tiene = !!tarjetas()[id];
+      figura.replaceChildren(tarjetaVisual(id, { rareza: tiene ? rarezaDe(id) : 0 }), boton);
+      figura.firstChild.setAttribute("role", "img");
+      figura.firstChild.setAttribute("aria-label", tiene ? describir(id, nombre) : "Tarjeta de " + nombre);
+      boton.textContent = tiene ? "En tu inventario" : "Reclamar";
+      boton.disabled = tiene;
+      boton.setAttribute("aria-label", tiene ? "La tarjeta de " + nombre + " ya está en tu inventario" : "Reclamar la tarjeta de " + nombre);
+    };
+    boton.addEventListener("click", () => {
+      if (tarjetas()[id]) return;
+      tarjetas()[id] = { dias: 0 };
+      guardar();
+      window.sonidoEfecto?.("grapa", { volumen: .16 });
+      pintar();
+      aviso("tarjeta.exe", "Tarjeta añadida a tu inventario", boton);
+      pintarTarjetas();
+    });
+    boton.dataset.sonidoPropio = "";
+    pintar();
+  }
+  window.BM_TARJETAS = { ficha: f => tarjetaEnFicha(f) };
+  const llenarFichas = (raiz = document) => raiz.querySelectorAll(".tarjeta-ficha[data-artista]").forEach(f => tarjetaEnFicha(f));
+  llenarFichas();
+  document.addEventListener("bm:artista", e => llenarFichas(e.detail.raiz || document));
+
+  // Perfil basura: las 5 ranuras abajo de todo, el inventario y la ventana para equipar
+  const zonaEquipadas = document.querySelector("#logros .tarjetas-equipadas");
+  let ventanaInventario = null, ventanaEquipar = null;
+  function ranuraVacia(clase) { const s = nodo("span", clase + " vacia"); s.append(decorativo(nodo("span", "", "VACÍA"))); return s; }
+  async function pintarTarjetas() {
+    const n = await nombres;
+    if (zonaEquipadas) {
+      const fila = zonaEquipadas.querySelector(".fila-equipadas");
+      fila.replaceChildren(...equipadas().map((id, i) => {
+        const celda = nodo("li", "ranura-tarjeta");
+        if (!id) { celda.append(ranuraVacia("ranura-hueco")); return celda; }
+        const b = Object.assign(nodo("button", "ranura-boton"), { type: "button" });
+        b.setAttribute("aria-label", "Ranura " + (i + 1) + ": " + describir(id, n.get(id)) + ". Cambiar");
+        b.append(tarjetaVisual(id));
+        b.addEventListener("click", () => abrirEquipar(id, b));
+        const avance = avanceDe(id), barra = decorativo(nodo("span", "tarjeta-avance"));
+        barra.style.setProperty("--avance", avance ? avance[0] / avance[1] : 1);
+        celda.append(b, barra, nodo("span", "tarjeta-rareza", RAREZAS[rarezaDe(id)][1] + (avance ? " · " + avance[0] + "/" + avance[1] + " días" : "")));
+        return celda;
+      }));
+    }
+    if (ventanaInventario?.isConnected) llenarInventario();
+    if (ventanaEquipar?.isConnected) ventanaEquipar.repintar?.();
+  }
+  function llenarInventario() {
+    const grilla = ventanaInventario.querySelector(".inventario-grilla");
+    const ids = Object.keys(tarjetas());
+    nombres.then(n => {
+      if (!ids.length) { grilla.replaceChildren(nodo("p", "inventario-vacio", "Todavía no tienes tarjetas. Reclámalas en la ficha de cada artista.")); return; }
+      ids.sort((a, b) => (n.get(a) || a).localeCompare(n.get(b) || b, "es"));
+      grilla.replaceChildren(...ids.map(id => {
+        const b = Object.assign(nodo("button", "inventario-tarjeta"), { type: "button" });
+        const ranura = equipadas().indexOf(id);
+        b.setAttribute("aria-label", describir(id, n.get(id)) + (ranura >= 0 ? ", en la ranura " + (ranura + 1) : ""));
+        b.classList.toggle("equipada", ranura >= 0);
+        b.append(tarjetaVisual(id, { chica: true }));
+        b.addEventListener("click", () => abrirEquipar(id, b));
+        return b;
+      }));
+    });
+  }
+  function abrirInventario(boton) {
+    if (ventanaInventario?.isConnected) { ventanaInventario.restaurar(); return; }
+    const grilla = nodo("div", "inventario-grilla");
+    const r = boton.getBoundingClientRect();
+    ventanaInventario = ventanaMovil({ titulo: "inventario_de_tarjetas.exe", clase: "ventana-inventario", contenido: [grilla],
+      x: Math.round(Math.max(8, Math.min(innerWidth - Math.min(900, innerWidth - 16) - 8, r.left - 200)) + scrollX), y: Math.round(Math.max(8, r.top - 120) + scrollY),
+      alCerrar: () => { boton.setAttribute("aria-expanded", "false"); boton.focus({ preventScroll: true }); } });
+    ventanaInventario.addEventListener("keydown", e => { if (e.key === "Escape") ventanaInventario.querySelector(".ventanita-cerrar").click(); });
+    boton.setAttribute("aria-expanded", "true");
+    llenarInventario();
+    setTimeout(() => grilla.querySelector("button")?.focus(), 0);
+  }
+  function abrirEquipar(id, desde) {
+    ventanaEquipar?.remove();
+    const cuerpo = nodo("div", "equipar-cuerpo");
+    const r = desde.getBoundingClientRect();
+    ventanaEquipar = ventanaMovil({ titulo: "equipar_tarjetas.exe", clase: "ventana-equipar", contenido: [cuerpo],
+      x: Math.round(Math.max(8, Math.min(innerWidth - 760, r.left)) + scrollX), y: Math.round(r.bottom + 10 + scrollY),
+      alCerrar: () => { ventanaEquipar = null; if (desde.isConnected) desde.focus({ preventScroll: true }); } });
+    ventanaEquipar.style.zIndex = String(Number(ventanaEquipar.style.zIndex) + 1);
+    ventanaEquipar.addEventListener("keydown", e => { if (e.key === "Escape") ventanaEquipar.querySelector(".ventanita-cerrar").click(); });
+    ventanaEquipar.repintar = async () => {
+      const n = await nombres, nombre = n.get(id) || id, puesta = equipadas().indexOf(id);
+      const avance = avanceDe(id);
+      const ranuras = nodo("ol", "equipar-ranuras");
+      ranuras.setAttribute("aria-label", "Elige la ranura para la tarjeta de " + nombre);
+      equipadas().forEach((otra, i) => {
+        const li = nodo("li");
+        const b = Object.assign(nodo("button", "equipar-ranura"), { type: "button" });
+        b.setAttribute("aria-label", "Ranura " + (i + 1) + (otra ? ": " + (otra === id ? "aquí está" : "tiene la tarjeta de " + (n.get(otra) || otra)) : ": vacía"));
+        b.setAttribute("aria-pressed", String(otra === id));
+        b.append(otra ? tarjetaVisual(otra, { chica: true }) : ranuraVacia("ranura-hueco"), decorativo(nodo("span", "equipar-numero", String(i + 1))));
+        b.addEventListener("click", () => { if (otra !== id) { equipar(id, i); window.sonidoEfecto?.("blip", { volumen: .114 }); } });
+        li.append(b);
+        ranuras.append(li);
+      });
+      const datos = nodo("p", "equipar-datos", nombre + " · " + RAREZAS[rarezaDe(id)][1] + " · " + diasDe(id) + " días equipada" + (avance ? " · faltan " + (avance[1] - avance[0]) + " para " + RAREZAS[rarezaDe(id) + 1][1] : ""));
+      const quitarBoton = Object.assign(nodo("button", "boton-sistema", "Desequipar"), { type: "button", hidden: puesta < 0 });
+      quitarBoton.addEventListener("click", () => quitar(id));
+      cuerpo.replaceChildren(datos, ranuras, quitarBoton);
+    };
+    ventanaEquipar.repintar().then(() => cuerpo.querySelector(".equipar-ranura")?.focus());
+  }
+  const botonInventario = document.querySelector("#panel-logros .ver-inventario");
+  botonInventario?.addEventListener("click", () => abrirInventario(botonInventario));
+  pintarTarjetas();
+  alCambiarEnOtraPestana.add(pintarTarjetas);
 
   // ------------------------------------------------------------------
   // 7. Galletas de verdad: un aviso de cookies que no pide nada, una sola vez por navegador.

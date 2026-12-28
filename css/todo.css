@@ -6712,6 +6712,7 @@ font: 400 clamp(1.1rem, 2vw, 1.6rem)/1.2 var(--letra-pixel);
 grid-area: datos;
 align-self: end;
 display: grid;
+grid-template-columns: minmax(0, 1fr);  
 justify-items: center;
 gap: 16px;
 }
@@ -6781,6 +6782,7 @@ margin: 0;
 .memoria .tarjeta-acciones {
 flex: none;
 justify-content: center;
+max-width: 100%;  
 margin: 0;
 align-self: auto;
 }
@@ -7391,6 +7393,163 @@ max-width: none;
 transform: none;
 z-index: var(--capa-logro-info);
 }
+}
+}
+@layer sitio {
+.tarjeta-bm {
+--x: .5;
+--y: .5;
+position: relative;
+display: block;
+width: 100%;
+aspect-ratio: 7 / 5;
+isolation: isolate;
+}
+.tarjeta-bm img {
+display: block;
+width: 100%;
+height: 100%;
+object-fit: contain;
+}
+.tarjeta-brillo {
+position: absolute;
+inset: 0;
+opacity: 0;
+pointer-events: none;
+-webkit-mask: var(--dibujo) center / 100% 100% no-repeat;
+mask: var(--dibujo) center / 100% 100% no-repeat;
+transition: background-position .25s ease-out;
+}
+.tarjeta-bm[data-rareza="laminada"] img { filter: saturate(.4) brightness(1.06) contrast(1.06); }
+.tarjeta-bm[data-rareza="laminada"] .tarjeta-brillo {
+opacity: 1;
+background:
+linear-gradient(115deg, transparent 20%, rgba(235, 245, 255, .5) calc(25% + var(--x) * 40%), transparent calc(55% + var(--x) * 40%)),
+repeating-radial-gradient(circle at calc(var(--x) * 100%) calc(var(--y) * 100%), rgba(90, 140, 255, 0) 0 6px, rgba(90, 140, 255, .22) 9px, rgba(90, 140, 255, 0) 13px),
+linear-gradient(rgba(80, 130, 255, .45), rgba(150, 190, 255, .35));
+mix-blend-mode: overlay;
+}
+.tarjeta-bm[data-rareza="holografica"] .tarjeta-brillo {
+opacity: .85;
+background:
+repeating-linear-gradient(60deg, rgba(255, 255, 255, .45) 0 1px, transparent 1px 12px),
+repeating-linear-gradient(-60deg, rgba(255, 255, 255, .45) 0 1px, transparent 1px 12px),
+linear-gradient(calc(110deg + var(--x) * 80deg), #ff7ad9, #ffe07a, #8aff9a, #7ad8ff, #c08aff, #ff7ad9);
+background-size: auto, auto, 300% 300%;
+background-position: 0 0, 0 0, calc(var(--x) * 100%) calc(var(--y) * 100%);
+mix-blend-mode: overlay;
+}
+.tarjeta-bm[data-rareza="policroma"] img { filter: saturate(1.35) contrast(1.05); }
+.tarjeta-bm[data-rareza="policroma"] .tarjeta-brillo {
+opacity: .8;
+background: linear-gradient(calc(135deg + var(--x) * 60deg), #ff3b6b, #ffb13b, #e6ff3b, #3bff8f, #3bd6ff, #6b3bff, #ff3bd6, #ff3b6b) 0 0 / 300% 300%;
+mix-blend-mode: hue;
+animation: tarjeta-policroma 12s linear infinite;
+}
+@keyframes tarjeta-policroma { to { background-position: 300% 300%; } }
+.tarjeta-bm[data-rareza="negativa"] img { filter: invert(1) brightness(.95) contrast(1.05); }
+.tarjeta-bm[data-rareza="negativa"] .tarjeta-brillo {
+opacity: .5;
+background: linear-gradient(120deg, transparent 25%, rgba(160, 200, 255, .55) calc(30% + var(--x) * 35%), transparent calc(60% + var(--x) * 35%));
+mix-blend-mode: screen;
+}
+:root.quieto .tarjeta-brillo { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .tarjeta-brillo { animation: none; transition: none; } }
+.tarjeta-ficha {
+position: relative;
+grid-column: 2;
+grid-row: 1;
+align-self: start;
+width: clamp(220px, 24vw, 320px);
+margin: 0;
+filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, .45));
+}
+.hero-artista:has(> .tarjeta-ficha) > .hero-artista-texto { grid-row: 1 / span 2; }
+.hero-artista:has(> .tarjeta-ficha) > .hud-artista { grid-column: 2; grid-row: 2; }
+.tarjeta-ficha .tarjeta-reclamar {
+position: absolute;
+top: 8px;
+right: 8px;
+min-height: 32px;
+padding: 0 12px;
+font-size: 14px;
+}
+.tarjeta-ficha .tarjeta-reclamar:disabled { opacity: .85; cursor: default; }
+.tarjetas-equipadas { margin-top: 28px; }
+.equipadas-titulo { margin: 0 0 12px; font: 400 18px/1.2 "BM Esten", var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.fila-equipadas {
+display: grid;
+grid-template-columns: repeat(5, minmax(0, 1fr));
+gap: clamp(8px, 1.6vw, 20px);
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.ranura-tarjeta { display: grid; gap: 6px; align-content: start; }
+.ranura-boton { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.ranura-boton:focus-visible, .inventario-tarjeta:focus-visible, .equipar-ranura:focus-visible { outline: 3px solid var(--acido); outline-offset: 3px; }
+.ranura-hueco {
+display: grid;
+place-items: center;
+width: 100%;
+aspect-ratio: 7 / 5;
+border: 2px dashed color-mix(in srgb, currentColor 45%, transparent);
+border-radius: 6% / 8.4%;
+color: color-mix(in srgb, currentColor 60%, transparent);
+font: 400 13px/1 "BM Esten", var(--display);
+letter-spacing: .1em;
+}
+.tarjeta-avance { height: 4px; background: linear-gradient(90deg, var(--acido) calc(var(--avance) * 100%), rgba(128, 128, 128, .35) 0); }
+.tarjeta-rareza { font: 400 13px/1.2 var(--letra-texto); }
+.ventana-inventario { width: min(900px, calc(100vw - 16px)); }
+.inventario-grilla {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+gap: 14px;
+max-height: min(70dvh, 620px);
+padding: 4px;
+overflow: auto;
+}
+.inventario-tarjeta { position: relative; padding: 0; border: 0; background: none; cursor: pointer; }
+.inventario-tarjeta.equipada::after {
+content: "";
+position: absolute;
+inset: -4px;
+border: 3px solid var(--acido);
+border-radius: 8% / 11%;
+pointer-events: none;
+}
+.inventario-vacio { margin: 8px; font-size: 16px; }
+.ventana-equipar { width: min(760px, calc(100vw - 16px)); }
+.equipar-cuerpo { display: grid; gap: 12px; }
+.equipar-datos { margin: 0; font-size: 16px; }
+.equipar-ranuras {
+display: grid;
+grid-template-columns: repeat(5, minmax(0, 1fr));
+gap: 10px;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.equipar-ranura { position: relative; display: block; width: 100%; padding: 4px; border: 2px solid transparent; background: none; cursor: pointer; }
+.equipar-ranura[aria-pressed="true"] { border-color: var(--acido); }
+.equipar-numero {
+position: absolute;
+left: 6px;
+top: 6px;
+min-width: 20px;
+padding: 2px 4px;
+background: #0b0b0b;
+color: #fff;
+font: 400 13px/1 "BM Esten", var(--display);
+}
+.ventana-tarjeta-aviso { width: 280px; }
+.ventana-tarjeta-aviso p { margin: 0 0 12px; font-size: 16px; }
+@media (max-width: 760px) {
+.tarjeta-ficha { grid-column: auto; grid-row: auto; width: min(100%, 320px); }
+.hero-artista:has(> .tarjeta-ficha) > :is(.hero-artista-texto, .hud-artista) { grid-column: auto; grid-row: auto; }
+.fila-equipadas, .equipar-ranuras { gap: 6px; }
+.tarjeta-rareza { font-size: 13px; overflow-wrap: anywhere; }
 }
 }
 @layer sitio {
