@@ -2,6 +2,14 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.9
+
+- **Prueba de la radio** (`prueba_de_radio`, sin enlaces desde el sitio): pasa los 167 videos de 66.6 EN VIVO por tres reproductores de YouTube sin sonido, como los pone la radio.
+  - Cada video espera hasta que suena o da error (máximo 2 s). Los que no contestan se repiten al final con 6 s.
+  - Puntaje: revisados, bien, con error, no cargan y duración distinta a la de la planilla (más de 5 s de diferencia).
+  - La lista de los que fallan va con su motivo y su link, y se copia con un botón para pegarla en la planilla.
+  - No guarda ni cambia nada. Probada contra YouTube: las 167 en 66 s.
+
 ### Versión 18.8
 
 - **Estilos Terminal y Nuevo Milenio, con sus fondos en capas** (los PNG nuevos, como en los demás estilos):
