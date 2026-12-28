@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="18.8">
+<html lang="es-CL" data-version="18.9">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -59,7 +59,7 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=60413db7c7">
+    <link rel="stylesheet" href="css/todo.css?v=eee4e8285c">
     <!-- /comun -->
     <!-- comun:scripts inicio -->
     <script src="js/textos.js?v=adaa87354e" defer></script>
@@ -67,11 +67,11 @@
     <script src="js/comun.js?v=c5e8a56b85" defer></script>
     <script src="js/inicio.js?v=3cb5b0688e" defer></script>
     <script src="js/y2k.js?v=dab9af26f3" defer></script>
-    <script src="js/ps2.js?v=04fae6d12e" defer></script>
+    <script src="js/ps2.js?v=8c31001712" defer></script>
     <script src="js/webcore.js?v=b3d9d6e415" defer></script>
     <script src="js/ventanitas.js?v=003221040a" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
-    <script src="js/logros.js?v=c2c133b6c3" defer></script>
+    <script src="js/logros.js?v=7dcc83bce9" defer></script>
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
@@ -199,6 +199,7 @@
             <div class="tarjeta-acciones">
               <button class="boton-sistema guardar-sav" type="button">Guardar .sav</button>
               <button class="boton-sistema cargar-sav" type="button">Cargar .sav</button>
+              <button class="boton-sistema ver-inventario" type="button" aria-expanded="false">Ver inventario</button>
               <button class="boton-sistema borrar-logros" type="button">Formatear</button>
               <input class="campo-sav" type="file" accept=".sav,application/json" hidden>
             </div>
@@ -211,6 +212,11 @@
           </section>
           <div class="ventanas-logros"></div>
         </div>
+        <!-- 18.9: las tarjetas de artista equipadas (js/logros.js, «8. Tarjetas»); se reclaman en cada ficha de artista -->
+        <section class="tarjetas-equipadas" aria-labelledby="equipadas-titulo">
+          <h3 id="equipadas-titulo" class="equipadas-titulo">Tarjetas equipadas</h3>
+          <ol class="fila-equipadas"></ol>
+        </section>
       </section>
       <!-- 15.3: sellos, colectivos y productoras amigas (data/colegas.json, pestaña «Colegas» de la planilla) -->
       <section class="ancho seccion colegas" aria-labelledby="colegas-titulo">

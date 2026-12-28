@@ -292,8 +292,12 @@ function armarFichaArtista(artistas, artista, { ir, idTitulo } = {}) {
   dato("Afiches", artista.afiches.length && String(artista.afiches.length).padStart(2, "0"));
   dato("Registros", artista.fotos.length && String(artista.fotos.length).padStart(2, "0"));
   if (todas.length) dato("Desde", fechaCL(todas[0].fecha, { month: "short", year: "numeric" }).replace(".", ""));
-  cabeza.append(texto);
+  // 18.9: la tarjeta del artista, para reclamarla (la llena js/logros.js, «8. Tarjetas»)
+  const tarjeta = nodo("figure", "tarjeta-ficha");
+  Object.assign(tarjeta.dataset, { artista: artista.id, nombre: artista.nombre });
+  cabeza.append(texto, tarjeta);
   if (hud.children.length) cabeza.append(hud);
+  window.BM_TARJETAS?.ficha(tarjeta);
 
   const cuerpo = nodo("div", "cuerpo-artista");
   if (artista.descripcion) {

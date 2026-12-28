@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 18.8
+# BASURAMODERNA.CL VERSIÓN 18.9
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -29,6 +29,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `privacidad.html` | Privacidad y uso de datos: qué se guarda, para qué y cuándo se borra. La abre el botón «Sin rastreo» del pie. |
 | `404.html` | Página de error. También reconoce enlaces viejos y códigos (BMT1, bma3) y manda a la ficha. |
 | `noisaac.html`, `basuraware.html` | Los dos juegos: NOISAAC (en `js/noisaac/`, por partes: mapa, salas, mundo, enemigos, jefes, objetos, audio, dibujo, interfaz y juego; los dibujos en `assets/noisaac/atlas.webp`) y BASURAWARE. Desde la 15.3 se abren en su propia ventana, como 66.6 EN VIVO. `The_Bolsing_Of_Noisac.html` solo lleva a `noisaac.html`. |
+| `prueba_de_radio.html` | Herramienta: prueba los videos de 66.6 EN VIVO uno por uno (tres reproductores sin sonido) y lista los que no se pueden poner o tienen otra duración. Sin enlaces desde el sitio; no cambia nada. |
 | `senal.html` | 66.6 EN VIVO en una ventanita aparte (botón ⧉ de la radio), para seguir oyendo mientras se recorre el sitio. |
 | `colectivo.html`, `editorial-laucha.html`, `waren-fm.html`, `foro.html` | Redirecciones de direcciones antiguas, para que los enlaces viejos sigan funcionando. |
 | `data/` | Todo el contenido en JSON: tocatas, artistas, radio, editorial, frases, códigos. Se edita desde el panel. |
@@ -85,7 +86,7 @@ afiches chicos en `assets/afiches/celu/`), `calendario` (`cartelera.ics`) y
 `tipografias` (versión web, licencia y .zip).
 
 Herramientas que se corren a mano: `cursores.py` (dibuja los cursores), `sprites_noisaac.py` (dibuja
-el atlas de NOISAAC y escribe `js/noisaac/atlas.js`; usa los cuadros dibujados a mano de `assets/noisaac/dibujos/`), `plantillas_noisaac.py` (arma las plantillas de Photoshop para dibujar a Noise y los jefes, y pasa lo dibujado a `assets/noisaac/dibujos/`; necesita `pip install psd-tools`), `rata_recorta.py` (genera la
+el atlas de NOISAAC y escribe `js/noisaac/atlas.js`; usa los cuadros dibujados a mano de `assets/noisaac/dibujos/`), `plantillas_noisaac.py` (arma las plantillas de Photoshop para dibujar a Noise y los jefes, y pasa lo dibujado a `assets/noisaac/dibujos/`; necesita `pip install psd-tools`), `tarjetas.py` (pasa los dibujos `TARJETA_<NOMBRE>` a `assets/tarjetas/` y escribe `data/tarjetas.json`; el artista que no tiene dibujo usa `placeholder`), `rata_recorta.py` (genera la
 tipografía Rata Recorta) y `frecuencias.mjs` (cifra las transmisiones de las frecuencias impresas a
 partir de un archivo privado que nunca se sube; ver `.gitignore`).
 
