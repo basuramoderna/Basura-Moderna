@@ -19,8 +19,14 @@
     background: #0b0b0b;
   }
 
+  /* el ancho del plano del circuito (columna izquierda en computador); la consola de arriba mide lo mismo */
+  :root {
+    --ancho-plano: clamp(286px, 23vw, 380px);
+  }
   /* ---- 18.5: sonido y movimiento en su consola negra con huincha de obra (la de la 18.1). En computador sube a la
-     altura del menú rojo, a la izquierda, sobre el plano, y lo tapa ahí: no es parte del menú (js/comun.js) ---- */
+     altura del menú rojo, a la izquierda, sobre el plano: no es parte del menú (js/comun.js).
+     18.8 (la maqueta de Ignacio): ocupa justo el ancho del plano, siempre con los rótulos, y el menú rojo empieza
+     a su derecha: sus botones se centran en lo que queda. ---- */
   .poste-mandos {
     display: flex;
     align-items: center;
@@ -41,19 +47,18 @@
     transform: none;
   }
   @media (min-width: 1000px) {
+    .franja-localidades:has(> .poste-mandos) {
+      padding-left: var(--ancho-plano);
+    }
     .franja-localidades > .poste-mandos {
       position: absolute;
       inset: -1px auto -1px 0;
       z-index: 3;
-      max-width: clamp(286px, 23vw, 380px);  /* nunca más ancha que el plano */
+      width: var(--ancho-plano);
       box-sizing: border-box;
       padding: 0 8px 4px;
       border-right: 2px solid #000;
     }
-  }
-  /* sin espacio para los rótulos «SONIDO / MOVIMIENTO» antes del menú: solo la luz y el dibujo */
-  @media (min-width: 1000px) and (max-width: 1599px) {
-    .franja-localidades > .poste-mandos .lcd-texto { display: none; }
   }
 
   /* ---- el plano del circuito: papel doblado con curvas de nivel ---- */
@@ -659,7 +664,7 @@
     html.en-programa:has(main.poste) body { height: max(100dvh, 560px); }
     html.en-programa .poste {
       display: grid;
-      grid-template-columns: clamp(286px, 23vw, 380px) minmax(0, 1fr);
+      grid-template-columns: var(--ancho-plano) minmax(0, 1fr);
       grid-template-rows: minmax(0, 1fr) auto;
       grid-template-areas: "plano muro" "plano barra";
     }

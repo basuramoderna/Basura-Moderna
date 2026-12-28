@@ -90,10 +90,11 @@
   }
 
   /* ---- Galletas de verdad: aviso falso de cookies, abajo a la izquierda ---- */
+  /* 18.8: arriba a la derecha, bajo las barras (js/logros.js): abajo a la izquierda tapaba sonido, movimiento y el Paint */
   .galletas {
     position: fixed;
-    left: 16px;
-    bottom: 16px;
+    right: 16px;
+    top: var(--tope-avisos, 110px);
     z-index: var(--capa-galletas);
     width: min(360px, calc(100vw - 32px));
     animation: aviso-entra .3s steps(4) both;
@@ -383,6 +384,7 @@
     .galletas {
       left: 10px;
       right: 10px;
+      top: auto;
       bottom: calc(72px + env(safe-area-inset-bottom));
       width: auto;
     }

@@ -6,6 +6,6 @@
   document.addEventListener("submit", e => {
     if (!buzon.contains(e.target)) return;
     buzon.classList.add("enviando");
-    window.sonidoEfecto?.("buzon", { volumen: .5 });
+    window.sonidoEfecto?.("buzon", { volumen: .127 });  // 18.8: como el clic general
   }, true);
 })();

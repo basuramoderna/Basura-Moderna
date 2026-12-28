@@ -967,14 +967,11 @@
   .avisos-logro {
     position: fixed;
     right: 16px;
-    top: 64px;
+    top: var(--tope-avisos, 64px);  /* 18.8: justo bajo las barras de arriba (js/logros.js) */
     z-index: var(--capa-avisos-logro);
     display: grid;
     gap: 10px;
     pointer-events: none;
-  }
-  html.anclas-visibles .avisos-logro {
-    top: 110px;
   }
   .aviso-logro {
     display: flex;

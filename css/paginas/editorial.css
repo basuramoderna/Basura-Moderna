@@ -70,6 +70,7 @@
     background: repeating-linear-gradient(20deg,#41403c 0 1px,transparent 1px 4px),#262623;
   }
   .folio {
+    container-type: inline-size;  /* 18.8: el título de la portada se mide con el folio */
     width: min(100%,245px);
     aspect-ratio: 4/5;
     position: relative;
@@ -96,6 +97,7 @@
   }
   .folio.cubierta strong {
     font: italic 900 2.5rem/.88 var(--display);
+    font-size: min(2.5rem, 17cqi);  /* 18.8: en el folio chico del Paint «PAPEL DE TOCATA» salía cortado */
     text-transform: uppercase;
     letter-spacing: -.075em;
   }
@@ -395,6 +397,15 @@
   }
   .nombre-corto {
     display: none;
+  }
+  /* 18.8: con las caras angostas (en el Paint), «Contraportada» se montaba sobre «Portada»: van los nombres cortos.
+     Cada cara mide su columna (la grilla es de cuatro iguales), no su contenido. */
+  .ranura-cara {
+    container: cara / inline-size;
+  }
+  @container cara (max-width: 130px) {
+    .nombre-largo { display: none; }
+    .nombre-corto { display: inline; }
   }
   .ranura-cara:hover .vista-cara,
   .ranura-cara:focus-within .vista-cara,

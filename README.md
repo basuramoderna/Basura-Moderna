@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 18.7
+# BASURAMODERNA.CL VERSIÓN 18.8
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -17,11 +17,12 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | Carpeta o archivo | Qué hay |
 |---|---|
 | `index.html` | Inicio, con interfaz propia (16.0): cartelera en mazo bajo la barra negra, banner, qué es Basura Moderna (el manifiesto y las fotos se abren en ventanas), contacto (tiras que se arrancan), colegas (carrusel de sellos y productoras amigas, `data/colegas.json`) y la memory card de los logros. |
-| `tocatas/index.html` | Tocatas: archivo de tocatas, cartel de artistas y mapa del circuito. |
-| `editorial.html` | Editorial Laucha: Publicaciones, Habla Basura, Haz tu fanzine y Tipografías. |
+| `tocatas/index.html` | Tocatas: archivo de tocatas, cartel de artistas y mapa del circuito. Las fichas (de tocata y de artista) se abren en ventanitas (`js/ventana-ficha.js`). |
+| `artistas/index.html` | Artistas: el directorio como un Messenger. Cada ficha de artista se abre en una ventanita, como las de tocata. |
+| `editorial.html` | Editorial Laucha, dentro de un Paint: Publicaciones, Habla Basura, Haz tu fanzine y Tipografías. Se puede dibujar encima (`js/paint.js`: herramientas, sellos, texto con las tipografías de la editorial, capas, y todo también con teclado); cada sección tiene su dibujo, que se borra al cambiar de sección. |
 | `radio.html` | Warén FM: 66.6 EN VIVO, Frecuencia modulada, Videoteca (y Warén XM), Rotación semanal y La cabina. |
 | `tocata.html`, `artista.html` | Plantillas de ficha. La construcción las copia a `tocatas/BMT001/…` y `artistas/BMA001/…`. |
-| `ticketera.html` | Ticketera: los afiches de las tocatas a la venta; cada uno abre su ficha con lineup, mapa, precios y compra (de muestra, sin cobro). |
+| `ticketera.html` | Ticketera, un tótem de autoatención: arriba una franja con los cuatro pasos de la compra y los botones «Cómo funciona» y «Preguntas» (abren ventanitas); abajo, los afiches enteros con su talón. Cada afiche abre en otra pestaña su página de entradas (`entradas/<id>.html`, la arma la construcción): en dos columnas, el afiche con sus datos y la compra con Flow. |
 | `cartelera/` | Cartelera para el celular (el enlace de la bio de Instagram): la próxima tocata con su afiche y entradas, lo que se viene, tocatas pasadas y quiénes somos. Liviana y quieta, solo estilo Noctan, sin logros. La arma `herramientas/cartelera_celu.py` (no editar a mano). |
 | `feedback.html` | Formulario para reportar errores y mandar sugerencias (se abre desde el botón del pie). Para que llegue solo con pantallazos: `herramientas/worker-feedback/`. |
 | `registro.html` | «Manda tu registro»: formulario para mandar fotos de una tocata (.zip o enlace), con condiciones de crédito y curatoría. Se abre desde cada ficha. |
@@ -29,7 +30,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `404.html` | Página de error. También reconoce enlaces viejos y códigos (BMT1, bma3) y manda a la ficha. |
 | `noisaac.html`, `basuraware.html` | Los dos juegos: NOISAAC (en `js/noisaac/`, por partes: mapa, salas, mundo, enemigos, jefes, objetos, audio, dibujo, interfaz y juego; los dibujos en `assets/noisaac/atlas.webp`) y BASURAWARE. Desde la 15.3 se abren en su propia ventana, como 66.6 EN VIVO. `The_Bolsing_Of_Noisac.html` solo lleva a `noisaac.html`. |
 | `senal.html` | 66.6 EN VIVO en una ventanita aparte (botón ⧉ de la radio), para seguir oyendo mientras se recorre el sitio. |
-| `colectivo.html`, `editorial-laucha.html`, `waren-fm.html`, `foro.html`, `artistas/index.html` | Redirecciones de direcciones antiguas, para que los enlaces viejos sigan funcionando. |
+| `colectivo.html`, `editorial-laucha.html`, `waren-fm.html`, `foro.html` | Redirecciones de direcciones antiguas, para que los enlaces viejos sigan funcionando. |
 | `data/` | Todo el contenido en JSON: tocatas, artistas, radio, editorial, frases, códigos. Se edita desde el panel. |
 | `js/` | Un archivo por página (`inicio`, `archivo`, `artistas`, `editorial`, `fanzine`, `radio`, `mapa`) más los compartidos: `datos` (carga data/), `comun` (utilidades), `y2k` (barra de sistema, buscador, sub-barra, temas), `ps2` (HUD y efectos), `logros`, `juegos`. |
 | `css/sitio.css` | Hoja principal: importa todo en orden. `base/` (fuentes, variables, reglas base), `componentes/` (piezas que se repiten), `paginas/` (lo propio de cada página), `movil.css` y `estados.css` (movimiento reducido, impresión). Las páginas cargan `css/todo.css`, que la construcción arma con todas esas partes juntas y sin comentarios: se edita en las partes, nunca en `todo.css`. |

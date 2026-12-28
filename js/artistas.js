@@ -111,7 +111,7 @@ function iniciarCartel(artistas) {
 // tocatas, afiches y fotos en carruseles infinitos. Cada dato aparece una sola vez.
 
 // Tarjeta de tocata para los carruseles: afiche entero, nombre, fecha y lugar.
-function tarjetaTocata(tocata, detalle) {
+function tarjetaTocataArtista(tocata, detalle) {  // 18.8: con otro nombre que la del muro (js/archivo.js): ahora conviven en Tocatas
   const a = enlace("", fichaURL(tocata.id), "tarjeta-tocata-artista");
   const marco = nodo("span", "tarjeta-tocata-afiche");
   if (tocata.afiche) {
@@ -136,7 +136,7 @@ const tituloCinta = texto => nodo("h2", "titulo-cinta", texto);
 function seccionCarrusel(titulo, tocatas, detalle) {
   if (!tocatas.length) return null;
   const seccion = nodo("section", "seccion-artista");
-  seccion.append(tituloCinta(titulo + " · " + tocatas.length), carruselInfinito(tocatas.map(t => tarjetaTocata(t, detalle?.(t)))));
+  seccion.append(tituloCinta(titulo + " · " + tocatas.length), carruselInfinito(tocatas.map(t => tarjetaTocataArtista(t, detalle?.(t)))));
   return seccion;
 }
 
@@ -171,7 +171,8 @@ function tarjetaDisco(disco, artista) {
 
 // Al final de cada ficha (9.6): artista anterior, aleatorio y siguiente, en orden alfabético.
 // El aleatorio cambia de canal como la tocata aleatoria; el número es su lugar en el abecedario.
-function navegacionArtistas(artistas, artista) {
+// 18.8: con «ir» (la ficha está en una ventanita, js/ventana-ficha.js) cambian la ficha dentro de la ventanita.
+function navegacionArtistas(artistas, artista, ir) {
   const orden = [...artistas].sort((a, b) => a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" }));
   const i = orden.indexOf(artista);
   const canal = a => "CH" + String(1 + orden.indexOf(a)).padStart(2, "0");
@@ -185,6 +186,11 @@ function navegacionArtistas(artistas, artista) {
     }
     const a = enlace(texto, fichaArtistaURL(otro.id), "boton boton-secundario " + clase);
     a.title = canal(otro) + " · " + otro.nombre;
+    if (ir) a.addEventListener("click", e => {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;  // así se abre como enlace normal
+      e.preventDefault();
+      ir(otro.id);
+    });
     return a;
   };
   const azar = nodo("button", "boton canal-azar", "Artista aleatorio");
@@ -192,7 +198,7 @@ function navegacionArtistas(artistas, artista) {
   azar.addEventListener("click", () => {
     const id = sacarDelMazo("artistas", orden.map(a => a.id), artista.id);  // sin repetir hasta verlos todos
     const destino = orden.find(a => a.id === id);
-    if (destino) zappingA(fichaArtistaURL(destino.id), canal(destino));
+    if (destino) ir ? ir(destino.id, { zapping: canal(destino) }) : zappingA(fichaArtistaURL(destino.id), canal(destino));
   });
   barra.append(vecino(orden[i - 1], "← Artista anterior", "tocata-anterior"), azar, vecino(orden[i + 1], "Artista siguiente →", "tocata-siguiente"));
   return barra;
@@ -216,6 +222,15 @@ function iniciarFichaArtista(artistas) {
     return;
   }
   document.title = artista.nombre + " — Artistas — Basura Moderna";
+  ficha.classList.add("ficha-artista-91");
+  const armada = armarFichaArtista(artistas, artista);
+  ficha.replaceChildren(...armada.nodos);
+  armada.montar();
+}
+
+// 18.8: la ficha armada, para su página propia o para una ventanita (js/ventana-ficha.js, en Artistas y Tocatas).
+// «ir» cambia de artista dentro de la ventanita; «idTitulo» nombra la ventanita con el nombre del artista.
+function armarFichaArtista(artistas, artista, { ir, idTitulo } = {}) {
   const visual = esVisual(artista), musical = esMusical(artista);
   const todas = [...new Set([...artista.tocatas, ...artista.afiches, ...artista.fotos])].sort((a, b) => a.fecha.localeCompare(b.fecha));
 
@@ -229,6 +244,7 @@ function iniciarFichaArtista(artistas) {
   if (musical) etiquetas.append(nodo("span", "etiqueta-artista", "Artista musical"));
   if (visual) etiquetas.append(nodo("span", "etiqueta-artista visual", "Artista visual"));
   const nombre = nodo("h1", "nombre-artista", artista.nombre);
+  if (idTitulo) nombre.id = idTitulo;
   nombre.style.setProperty("--largo", Math.max(...artista.nombre.split(/\s+/).map(p => [...p].length)));
   const codigo = codigoFicha("artistas", artista.id);
   if (codigo) texto.append(nodo("p", "codigo-ficha", codigo));
@@ -307,10 +323,8 @@ function iniciarFichaArtista(artistas) {
     !artista.descripcion && !artista.generos.length && "géneros"
   ].filter(Boolean);
   if (faltan.length) cuerpo.append(nodo("p", "ficha-en-obra", "FICHA EN OBRA — faltan: " + faltan.join(" · ")));
-  ficha.classList.add("ficha-artista-91");
-  cuerpo.append(navegacionArtistas(artistas, artista));
-  ficha.replaceChildren(cabeza, cuerpo);
-  recortar(nombre);
+  cuerpo.append(navegacionArtistas(artistas, artista, ir));
+  return { nodos: [cabeza, cuerpo], montar: () => recortar(nombre) };  // recortar mide: va con la ficha ya puesta
 }
 
 window.datosListos.then(datos => {
@@ -319,6 +333,8 @@ window.datosListos.then(datos => {
   // 13.9: en la página de Artistas, un botón que lleva a una ficha al azar (sin repetir hasta verlas todas)
   document.querySelector(".artista-azar")?.addEventListener("click", () => {
     const id = sacarDelMazo("artistas", (datos.artistas || []).map(a => a.id), "");
-    if (id) zappingA(fichaArtistaURL(id), "CH ?");
+    if (!id) return;
+    if (window.bmAbrirFicha) window.bmAbrirFicha("artistas", id);  // 18.8: en su ventanita
+    else zappingA(fichaArtistaURL(id), "CH ?");
   });
 });

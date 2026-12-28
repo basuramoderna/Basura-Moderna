@@ -9,11 +9,14 @@
   const unidades = botones.map(b => document.getElementById(b.hash.slice(1))).filter(Boolean);
   const enRack = () => document.documentElement.classList.contains("en-programa");
 
+  // 18.8: cada grabación con su volumen, para que suenen como el clic general (unos -35 LUFS, medidos)
+  const VOLUMEN = { bandeja: .122, casete: .157, tecla: .243 };
   for (const b of botones) b.addEventListener("click", e => {
     const unidad = document.getElementById(b.hash.slice(1));
     if (!unidad) return;
     e.preventDefault();
-    window.sonidoEfecto?.(b.hash === "#rotacion" ? "bandeja" : b.hash === "#videoteca-seccion" ? "casete" : "tecla", { volumen: .55 });
+    const sonido = b.hash === "#rotacion" ? "bandeja" : b.hash === "#videoteca-seccion" ? "casete" : "tecla";
+    window.sonidoEfecto?.(sonido, { volumen: VOLUMEN[sonido] });
     unidad.scrollIntoView({ behavior: movimientoReducido.matches ? "auto" : "smooth", block: "start" });
     history.replaceState(null, "", b.hash);
     marcar(unidad);

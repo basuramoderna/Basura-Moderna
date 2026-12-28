@@ -9,7 +9,8 @@
   .paint-herramientas,
   .paint-estado,
   .paint-capas,
-  .paint-boton-capas {
+  .paint-usar,
+  .paint-cinta {
     display: none;
   }
   :is(.en-paint, .en-programa) :is(.barra-anclas, .cromo-costados, .estrellas-costados) {
@@ -42,13 +43,13 @@
       grid-template-areas: "secciones lienzo" "controles lienzo" "capas abajo" "estado estado";
       /* sin fondo propio: el lienzo deja ver el fondo del estilo; cada parte del marco pinta el suyo */
     }
-    .paint > :is(.paint-secciones, .paint-pie-izq, .paint-boton-capas, .paint-abajo, .paint-estado) {
+    .paint > :is(.paint-secciones, .paint-pie-izq, .paint-usar, .paint-abajo, .paint-estado) {
       background: var(--marco);
       color: var(--marco-tinta);
     }
     /* letra de Windows solo en el marco: lo de adentro del lienzo conserva la de cada sección */
     .paint > :is(.paint-abajo, .paint-pie-izq, .paint-estado),
-    .paint-ventana-capas {
+    :is(.paint-ventana-capas, .paint-ventana-atajos) {
       font: 400 13px/1.2 Tahoma, "MS Sans Serif", Verdana, sans-serif;
     }
 
@@ -270,12 +271,20 @@
       width: auto;
       height: max-content;
     }
+    /* 18.8: en el banner bajo del Paint, el radar BM-SCAN tapaba la L de LAUCHA: sube a la esquina libre */
+    .paint-hoja #editorial .hud-radar {
+      top: 8px;
+      bottom: auto;
+      scale: .7;
+      transform-origin: top left;
+    }
     .paint-hoja .escenario-publicacion {
       min-height: 0;
       margin: 0;
     }
     .paint-hoja .publicacion {
       height: 100%;
+      grid-template-rows: minmax(0, 1fr);  /* 18.8: las propiedades se salían 9 px por debajo, hasta el nombre de archivo */
     }
     .paint-hoja .fotocopiadora {
       display: flex;
@@ -297,11 +306,12 @@
     }
     .paint-hoja .propiedades {
       min-height: 0;
+      max-height: 100%;
       overflow: auto;
     }
     /* Haz tu fanzine: la mesa de corte se achica hasta caber de alto */
     .paint-hoja .taller-fanzine {
-      grid-template-columns: minmax(240px, 330px) minmax(220px, 300px) auto;
+      grid-template-columns: minmax(240px, 330px) minmax(220px, 300px) minmax(0, 1fr);  /* 18.8: la mesa, lo que queda (antes «auto»: medía su contenido) */
       grid-template-areas: "intro mandos mesa" "intro progreso mesa" "intro aviso mesa";
       grid-template-rows: auto auto 1fr;
       margin: 0;
@@ -378,9 +388,11 @@
     .paint[data-herramienta="texto"] .paint-capas {
       cursor: var(--cursor-texto);
     }
-    .paint-texto {
+    main.paint .paint-texto {
       position: absolute;
+      width: auto;
       min-width: 160px;
+      min-height: 0;
       padding: 2px;
       border: 1px dashed #000080;
       background: rgba(255, 255, 255, .85);
@@ -388,105 +400,307 @@
       line-height: 1;
     }
 
-    /* abajo a la izquierda, el botón de las capas */
-    .paint-boton-capas {
+    /* 18.8: abajo a la izquierda, «Usar la página» (antes «Mostrar capas», que pasó a las acciones) */
+    .paint-usar {
       grid-area: capas;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       margin: 0;
-      padding: 0 6px;
+      padding: 4px 8px;
       border: 0;
-      color: var(--marco-tinta);
-      font: 700 12px/1.1 Tahoma, Verdana, sans-serif;
-      letter-spacing: .04em;
-      text-transform: uppercase;
+      font: 700 13px/1.15 Tahoma, Verdana, sans-serif;
+      text-align: left;
       box-shadow: var(--relieve);
       cursor: var(--cursor-mano);
     }
-    .paint-boton-capas[aria-expanded="true"],
-    .paint-boton-capas:active {
+    .paint-usar svg {
+      flex: none;
+    }
+    .paint-usar[aria-pressed="true"] {
+      background: repeating-conic-gradient(var(--herr-fondo) 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+      color: #000;
       box-shadow: var(--hundido);
     }
-    .paint-boton-capas:focus-visible {
+    .paint-usar:focus-visible {
       outline: 1px dotted currentColor;
-      outline-offset: -6px;
+      outline-offset: -5px;
     }
 
-    /* abajo: herramientas, grosor, color puesto, paleta y, a la derecha, el menú del sitio (lo trae js/paint.js) */
+    /* 18.8: mientras se dibuja, la página no responde: lo dice una cinta arriba del lienzo */
+    .paint-cinta {
+      display: block;
+      position: absolute;
+      z-index: 4;
+      top: 8px;
+      left: 50%;
+      translate: -50% 0;
+      margin: 0;
+      padding: 4px 10px;
+      border: 2px solid #111;
+      background: var(--amarillo);
+      color: #111;
+      box-shadow: 3px 3px 0 #111;
+      font: 700 13px/1.2 Tahoma, Verdana, sans-serif;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .paint[data-herramienta="mano"] .paint-cinta {
+      display: none;
+    }
+    /* el lienzo enfocado con el teclado: borde punteado y la mira */
+    .paint-capas:focus-visible {
+      outline: 2px dashed var(--acido);
+      outline-offset: -4px;
+    }
+    .paint-mira {
+      display: none;
+      position: absolute;
+      z-index: 3;
+      top: -10px;
+      left: -10px;
+      width: 21px;
+      height: 21px;
+      background:
+        linear-gradient(#000, #000) center / 1px 100% no-repeat,
+        linear-gradient(#000, #000) center / 100% 1px no-repeat;
+      filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+      pointer-events: none;
+    }
+    .paint-capas:focus-visible .paint-mira {
+      display: block;
+    }
+    /* el espejo: la línea del medio */
+    .paint-capas[data-espejo="true"]::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - .5px);
+      border-left: 1px dashed rgba(255, 55, 47, .75);
+      pointer-events: none;
+    }
+    /* al cambiar de sección, lo dibujado se va de arriba abajo con la luz de la fotocopiadora (js/paint.js) */
+    .paint-capas.barriendo {
+      animation: paint-barrido .34s linear forwards;
+    }
+    .paint-capas.barriendo::after {
+      content: "";
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #fff;
+      box-shadow: 0 0 10px 3px var(--acido);
+      animation: paint-barrido-luz .34s linear forwards;
+    }
+    @keyframes paint-barrido {
+      from { clip-path: inset(0 0 0 0); }
+      to { clip-path: inset(100% 0 0 0); }
+    }
+    @keyframes paint-barrido-luz {
+      to { top: 100%; }
+    }
+
+    /* abajo: herramientas, sus opciones, los colores y las acciones (18.8); si no caben, bajan a otra fila */
     .paint-abajo {
       grid-area: abajo;
       display: flex;
       align-items: center;
-      gap: 12px;
       min-width: 0;
       padding: 4px 6px;
     }
     .paint-herramientas {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 6px 12px;
       min-width: 0;
     }
     .paint-caja-herramientas {
       display: grid;
-      grid-template-columns: repeat(6, 28px);
+      grid-template-columns: repeat(6, 32px);
+      grid-auto-rows: 32px;
       gap: 2px;
     }
-    .paint-herramienta,
-    .paint-tamano {
+    :is(.paint-herramienta, .paint-sello) {
       display: grid;
       place-items: center;
-      height: 25px;
       padding: 0;
       border: 0;
       background: var(--herr-fondo);
+      color: #000;
       box-shadow: var(--relieve);
       cursor: var(--cursor-mano);
     }
-    .paint-herramienta svg {
-      width: 17px;
-      height: 17px;
-    }
-    .paint-herramienta[aria-pressed="true"],
-    .paint-tamano[aria-pressed="true"] {
+    :is(.paint-herramienta, .paint-sello)[aria-pressed="true"],
+    :is(.paint-opcion, .paint-accion)[aria-pressed="true"] {
       background: repeating-conic-gradient(var(--herr-fondo) 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+      color: #000;
       box-shadow: var(--hundido);
     }
-    .paint-herramienta[aria-pressed="true"] svg {
+    :is(.paint-herramienta, .paint-sello)[aria-pressed="true"] svg {
       translate: 1px 1px;
     }
-    :is(.paint-herramienta, .paint-tamano, .paint-color):focus-visible {
+    :is(.paint-herramienta, .paint-grosor, .paint-opcion, .paint-sello, .paint-color, .paint-accion):focus-visible {
       outline: 1px dotted var(--marco-tinta);
-      outline-offset: -5px;
+      outline-offset: -4px;
     }
-    .paint-tamanos {
-      display: grid;
-      gap: 1px;
-      width: 46px;
-      padding: 3px;
+    /* las opciones de la herramienta elegida, en su cajita hundida */
+    .paint-opciones {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      align-items: center;
+      gap: 3px 4px;
+      width: 196px;
+      height: 66px;
+      padding: 3px 5px;
       box-shadow: var(--hundido);
     }
-    .paint-tamano {
-      height: 16px;
+    .paint-opciones > [hidden] {
+      display: none;
     }
-    .paint-tamano i {
-      width: 28px;
-      background: var(--herr-tinta);
+    .paint-grosores,
+    .paint-relleno {
+      display: flex;
+      gap: 2px;
+    }
+    .paint-grosor {
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: var(--cursor-mano);
+    }
+    .paint-grosor i {
+      display: block;
+      border-radius: 50%;
+      background: var(--marco-tinta);
+    }
+    .paint-grosor[aria-pressed="true"] {
+      background: var(--elegido);
+    }
+    .paint-grosor[aria-pressed="true"] i {
+      background: #fff;
+    }
+    .paint-opcion {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 22px;
+      padding: 0 6px;
+      border: 0;
+      background: var(--marco);
+      color: var(--marco-tinta);
+      font: 400 13px/1 Tahoma, Verdana, sans-serif;
+      box-shadow: var(--relieve);
+      cursor: var(--cursor-mano);
+    }
+    /* el espejo, al final de la fila (después del grosor o de los sellos) */
+    .paint-espejo {
+      order: 1;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+    }
+    .paint-relleno,
+    .paint-letra {
+      flex: 1 0 100%;
+    }
+    .paint-letra {
+      display: grid;
+      gap: 3px;
+    }
+    .paint-etiqueta {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      align-items: center;
+      gap: 4px;
+    }
+    /* los campos del sitio son grandes y oscuros (base.css): en el marco del Paint van como los de Windows */
+    main.paint .paint-etiqueta select {
+      width: 100%;
+      min-width: 0;
+      height: 24px;
+      min-height: 0;
+      padding: 0 22px 0 6px;
+      border: 1px solid var(--marco-sombra);
+      background-color: #fff;
+      background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%);
+      background-position: calc(100% - 12px) 50%, calc(100% - 7px) 50%;
+      color: #000;
+      font: 400 13px/1 Tahoma, Verdana, sans-serif;
+    }
+    .paint-fila-sellos {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .paint-sellos {
+      display: grid;
+      grid-template-columns: repeat(5, 23px);
+      grid-auto-rows: 24px;
+      gap: 2px;
+    }
+    .paint-tamanos-sello {
+      display: grid;
+      gap: 2px;
+    }
+    .paint-tamano-sello {
+      width: 26px;
+      min-height: 17px;
+      padding: 0;
+    }
+    .paint-tamano-sello i {
+      display: block;
+      background: currentColor;
+    }
+    .paint-pista {
+      margin: 0;
+      line-height: 1.25;
+    }
+    /* los colores: el puesto, con su nombre; la paleta de Paint y uno a elección */
+    .paint-colores {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .paint-color-puesto {
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      width: 70px;
     }
     .paint-color-actual {
-      flex: none;
-      width: 36px;
-      height: 36px;
-      border: 5px solid var(--marco);
+      width: 34px;
+      height: 34px;
+      border: 4px solid var(--marco);
       box-shadow: var(--hundido), 0 0 0 1px var(--marco-sombra);
+    }
+    .paint-color-nombre {
+      max-width: 70px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
     .paint-paleta {
       display: grid;
-      grid-template-columns: repeat(14, minmax(14px, 22px));
+      grid-template-columns: repeat(14, 20px);
+      grid-auto-rows: 20px;
       gap: 2px;
-      min-width: 0;
     }
     .paint-color {
-      height: 20px;
       padding: 0;
       border: 0;
       box-shadow: var(--hundido);
@@ -495,6 +709,75 @@
     .paint-color[aria-pressed="true"] {
       outline: 2px solid var(--marco-tinta);
       outline-offset: 1px;
+    }
+    main.paint input.paint-color-libre {
+      flex: none;
+      width: 30px;
+      min-width: 30px;
+      height: 42px;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: conic-gradient(#f22, #ff0, #0f0, #0ff, #00f, #f0f, #f22);
+      box-shadow: var(--relieve);
+      cursor: var(--cursor-mano);
+    }
+    /* un arcoíris: el color elegido se ve en la muestra de al lado, no en el botón */
+    .paint-color-libre::-webkit-color-swatch-wrapper { padding: 0; }
+    .paint-color-libre::-webkit-color-swatch { border: 0; opacity: 0; }
+    .paint-color-libre::-moz-color-swatch { border: 0; opacity: 0; }
+    .paint-color-libre:focus-visible {
+      outline: 2px dotted var(--marco-tinta);
+      outline-offset: 2px;
+    }
+    /* las acciones, en dos filas */
+    .paint-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      width: 266px;
+    }
+    .paint-accion {
+      min-height: 26px;
+      padding: 0 8px;
+      border: 0;
+      background: var(--marco);
+      color: var(--marco-tinta);
+      font: 400 13px/1 Tahoma, Verdana, sans-serif;
+      box-shadow: var(--relieve);
+      cursor: var(--cursor-mano);
+    }
+    .paint-accion.solo-icono {
+      min-width: 30px;
+      padding: 0 6px;
+      font-size: 16px;
+    }
+    .paint-accion:active,
+    .paint-accion[aria-expanded="true"] {
+      box-shadow: var(--hundido);
+    }
+    /* atajos.txt */
+    .paint-ventana-atajos {
+      width: 400px;
+    }
+    :is(.paint-ventana-capas, .paint-ventana-atajos) .ventana-movil-cuerpo {
+      overflow: auto;  /* el alto máximo lo pone js/paint.js: lo que cabe en la hoja */
+    }
+    .paint-atajos-nota {
+      margin: 0 0 8px;
+      line-height: 1.45;
+    }
+    .paint-atajos {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 3px 14px;
+      margin: 0;
+    }
+    .paint-atajos dt {
+      font-weight: 700;
+    }
+    .paint-atajos dd {
+      margin: 0;
     }
     /* el menú del sitio dentro del marco: sin su franja ni lo pegado arriba, más chico */
     :root:is(*, [data-paleta]) main.paint .franja-localidades {
@@ -515,9 +798,6 @@
       max-width: none;
       margin: 0;
       padding: 0;
-    }
-    main.paint .franja-interior::before {
-      content: none;
     }
     main.paint .localidades {
       justify-content: flex-end;
@@ -566,7 +846,11 @@
     .paint-capa input {
       width: 16px;
       height: 16px;
+      min-height: 0;  /* 18.8: sin el alto de los campos del sitio (las filas medían 47 px) */
       margin: 0;
+      padding: 0;
+      color-scheme: light;  /* blancos, como en Windows */
+      accent-color: #000080;
     }
     .paint-lista-capas {
       display: grid;

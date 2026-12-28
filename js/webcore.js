@@ -443,6 +443,7 @@
     const lector = nodo("p", "solo-lector", LINEAS.map(l => l.join("")).join(" "));
     const seguir = nodo("button", "dialogo-rpg-seguir", "▼");
     seguir.type = "button";
+    seguir.dataset.sonidoPropio = "";  // 18.8: suena el diálogo; antes sonaban dos
     seguir.setAttribute("aria-label", "Seguir leyendo");
     caja.append(visible, lector, seguir);
     aviso404.after(caja);
@@ -457,7 +458,7 @@
       if (quieto()) { pintar(total); return; }
       let n = 0;
       escribiendo = setInterval(() => { pintar(++n); if (n >= total) clearInterval(escribiendo); }, 55);
-      window.sonidoEfecto?.("blip", { volumen: .2, velocidad: .6 });
+      window.sonidoEfecto?.("blip", { volumen: .1, velocidad: .6 });
     };
     seguir.addEventListener("click", () => { linea = (linea + 1) % LINEAS.length; mostrar(); });
     mostrar();

@@ -71,37 +71,47 @@
   }
 
   /* ---- A la venta: los afiches grandes, en fila; uno solo va al centro y más grande ---- */
+  /* 18.8: el afiche entero (antes se cortaba), derecho y con su talón debajo; caben los 4 en una fila y su alto
+     sale de lo que mide la pantalla */
   .afiches-venta {
-    display: flex;
-    flex-wrap: wrap;
+    --alto-afiche: clamp(240px, calc(100dvh - 570px), 500px);  /* con 900 px de alto, el botón del talón queda a la vista */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));  /* con «1fr» de máximo, auto-fit cuenta por el mínimo: caben los 4 */
     justify-content: center;
-    gap: clamp(18px, 3vw, 40px);
+    align-items: start;
+    gap: clamp(18px, 2.4vw, 32px);
   }
   .afiche-venta {
     position: relative;
-    width: clamp(200px, calc((100% - 3 * clamp(18px, 3vw, 40px)) / 4), 300px);  /* 15.3: caben los 4 en una fila */
+    display: flex;
+    flex-direction: column;
     padding: 0;
     border: 3px solid #050505;
     background: #050505;
+    color: #050505;
+    text-decoration: none;
     cursor: pointer;
     box-shadow: 8px 8px 0 var(--acento);
     transition: transform .15s steps(3), box-shadow .15s steps(3);
   }
-  .afiches-venta.es-una .afiche-venta {
-    width: min(100%, 440px);
-  }
-  .afiche-venta:nth-child(odd) { transform: rotate(-1.2deg); }
-  .afiche-venta:nth-child(even) { transform: rotate(1deg); }
+  .afiches-venta.es-una { grid-template-columns: minmax(0, 420px); }
   .afiche-venta img,
   .afiche-venta .afiche-tipografico {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 5 / 7;  /* lo común de un afiche; si la pantalla es baja, manda el alto máximo */
+    max-height: var(--alto-afiche);
+    object-fit: contain;
+    background: #050505;
   }
   .afiche-venta:is(:hover, :focus-visible) {
-    transform: rotate(0) translateY(-4px);
+    transform: translateY(-4px);
     box-shadow: 12px 12px 0 var(--acento);
+  }
+  .afiche-venta:focus-visible {
+    outline: 4px solid var(--acido);
+    outline-offset: 4px;
   }
   .afiche-venta[aria-expanded="true"] {
     transform: rotate(0);
@@ -136,6 +146,7 @@
   }
   .afiche-venta-fecha {
     position: absolute;
+    z-index: 1;
     left: -10px;
     top: 14px;
     padding: 4px 10px;
@@ -147,12 +158,14 @@
   /* 14.2: el talón bajo el afiche: papel hueso, troquelado arriba, lo justo para decidir y el botón */
   .afiche-venta-talon {
     position: relative;
+    flex: 1 1 auto;
     display: grid;
+    align-content: start;
     gap: 4px;
-    padding: 14px 14px 12px;
+    padding: 16px 14px 14px;
     background: var(--hueso);
     color: #050505;
-    font: var(--cuerpo-sistema)/1.25 var(--letra-sistema);
+    font: 400 16px/1.3 var(--letra-texto);
     text-align: left;
   }
   .afiche-venta-talon::before {
@@ -163,7 +176,8 @@
     background: radial-gradient(circle at 50% 0, #050505 3.5px, transparent 4px) 0 0 / 14px 8px repeat-x;
   }
   .afiche-venta-titulo {
-    font: 900 1.1rem/1.1 var(--display);
+    margin-bottom: 2px;
+    font: 900 1.15rem/1.1 var(--display);
     text-transform: uppercase;
   }
   .afiche-venta-precio {
@@ -172,11 +186,11 @@
     font-weight: 700;
   }
   .afiche-venta-boton {
-    margin-top: 6px;
-    padding: 8px 10px 7px;
+    margin-top: 8px;
+    padding: 10px 10px 9px;
     border: 2px solid #050505;
-    background: var(--rojo);
-    color: #fff;
+    background: var(--acento);  /* 18.8: el color del afiche con su tinta (el blanco sobre rojo no llegaba a 4,5:1) */
+    color: var(--tinta-acento);
     font: 700 var(--cuerpo-sistema)/1 var(--letra-sistema);
     letter-spacing: .06em;
     text-align: center;
@@ -233,9 +247,16 @@
     font: var(--cuerpo-texto)/1.45 var(--letra-texto);
   }
   .dudas-ticketera a {
-    color: var(--rojo-profundo, #b3100a);
+    color: color-mix(in srgb, var(--rojo-profundo, #b3100a) 60%, #000);  /* 18.8: más oscuro: en Aero, Moneyman y Talasofóbia no llegaba a 4,5:1 */
     font-weight: 700;
   }
+  /* 18.8: dentro de las ventanitas de la Ticketera, una columna y letra de 16 px */
+  .totem-ventana .pasos-ticketera { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .totem-ventana .pasos-ticketera li { font-size: 16px; }
+  .totem-ventana .pasos-ticketera li:nth-child(n) { transform: none; }
+  .totem-ventana .dudas-ticketera { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0 8px 8px 0; }
+  .totem-ventana .dudas-ticketera :is(summary, p) { font-size: 16px; }
+
   /* ---- 14.2: para quien organiza: un aviso de poste, chico, al final ---- */
   .nota-organiza {
     max-width: 640px;
@@ -254,48 +275,76 @@
   }
   .nota-organiza p {
     margin: 0;
-    font: var(--cuerpo-texto)/1.4 var(--letra-texto);
+    font: 400 16px/1.45 var(--letra-texto);
   }
   .nota-organiza a {
     color: #050505;
     font-weight: 700;
   }
 
-  /* ---- La ficha de venta: se abre bajo los afiches ---- */
+  /* ---- La ficha de venta (la página entradas/<id>) ---- */
+  /* 18.8: en dos columnas y sin scroll adentro: a la izquierda el afiche entero y los datos (cuándo, dónde, lineup,
+     mapa); a la derecha la compra, que queda a la vista al bajar. En celular, una columna: lo de comprar va antes que
+     el lineup y el mapa. */
   .detalle-venta {
-    margin-top: clamp(28px, 5vw, 56px);
+    margin-top: 18px;
   }
+  .detalle-venta:first-child { margin-top: 0; }  /* al volver de Flow va primero (js/ticketera.js) */
   .ficha-venta {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(20px, 4vw, 48px);
-    padding: clamp(18px, 3vw, 32px);
+    grid-template-columns: minmax(200px, 300px) minmax(0, 1fr) minmax(340px, 420px);
+    grid-template-areas: "afiche cabeza compra" "afiche mas compra" "mapa mapa compra" "resultado resultado resultado";
+    grid-template-rows: auto minmax(0, 1fr) auto auto;  /* lo que el afiche mide de más va bajo el lineup, no entre los datos */
+    align-items: start;
+    gap: 14px clamp(18px, 2.4vw, 32px);
+    padding: clamp(16px, 2vw, 26px);
     border: 2px solid var(--tinta-fotocopia);
     border-top: 10px solid var(--acento);
     background: rgba(5, 5, 5, .86);
   }
-  .venta-info .codigo-ficha {
+  .venta-afiche { grid-area: afiche; margin: 0; }
+  .venta-afiche :is(img, .afiche-tipografico) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(560px, calc(100dvh - 300px));
+    object-fit: contain;
+    object-position: center top;
+    box-shadow: 6px 6px 0 var(--acento);
+  }
+  .venta-cabeza { grid-area: cabeza; min-width: 0; }
+  .venta-mas { grid-area: mas; min-width: 0; }
+  .ficha-venta > .marco-mapa-local { grid-area: mapa; }
+  .venta-compra {
+    grid-area: compra;
+    position: sticky;
+    top: calc(var(--alto-menu, 47px) + 12px);  /* bajo el menú rojo, que también se pega arriba */
+    padding: 14px;
+    border: 2px solid color-mix(in srgb, var(--acento) 70%, #050505);
+    background: #0b0b0b;
+  }
+  .venta-cabeza .codigo-ficha {
     margin: 0 0 4px;
     color: var(--acento);
-    font: var(--cuerpo-chico)/1 var(--letra-pixel);
+    font: 15px/1 var(--letra-pixel);
   }
   .venta-titulo {
     margin: 0;
     color: var(--hueso);
-    font: 900 clamp(2rem, 5vw, 3.6rem)/.95 var(--display);
+    font: 900 clamp(1.7rem, 2.6vw, 2.8rem)/.95 var(--display);
     text-transform: uppercase;
   }
   .venta-titulo:focus { outline: 0; }
   .venta-cuando {
     margin: 10px 0 0;
     color: var(--acento);
-    font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
+    font: 20px/1.2 var(--letra-sistema);
   }
   .venta-lineup {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 10px;
-    margin: 18px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -309,30 +358,32 @@
   .venta-lineup li:nth-child(3n + 2) { background: var(--otro); color: var(--tinta-otro); transform: rotate(-1.5deg); }
   .venta-lineup li:nth-child(3n) { transform: rotate(1deg); }
   .venta-descripcion {
-    max-width: 60ch;
-    margin: 18px 0 0;
-    font: var(--cuerpo-texto)/1.5 var(--letra-texto);
+    max-width: 62ch;
+    margin: 14px 0 0;
+    font: 400 16px/1.5 var(--letra-texto);
   }
+  .venta-lineup + .venta-descripcion { margin-top: 14px; }
+  .venta-mas > .venta-descripcion:first-child { margin-top: 0; }
   .venta-lugar {
-    margin: 18px 0 8px;
-    font: 700 var(--cuerpo-texto)/1.3 var(--letra-texto);
+    margin: 10px 0 0;
+    font: 700 16px/1.35 var(--letra-texto);
   }
   .marco-mapa-local {
     box-shadow: 6px 6px 0 var(--acento);
   }
   .mapa-local {
-    height: clamp(220px, 32vh, 320px);
+    height: clamp(200px, 28vh, 300px);
   }
   .venta-compra-titulo {
-    margin: 0 0 12px;
-    font: var(--cuerpo-sistema-x2)/1 var(--letra-sistema);
+    margin: 0 0 10px;
+    font: var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
     letter-spacing: .08em;
     text-transform: uppercase;
   }
   .tramos-venta {
     display: grid;
-    gap: 6px;
-    margin: 0 0 18px;
+    gap: 4px;
+    margin: 0 0 12px;
     padding: 0;
     list-style: none;
   }
@@ -340,10 +391,10 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
-    padding: 8px 12px;
+    padding: 6px 10px;
     border-left: 5px solid var(--acento);
     background: rgba(241, 240, 233, .08);
-    font: var(--cuerpo-texto)/1.3 var(--letra-texto);
+    font: 400 16px/1.3 var(--letra-texto);
   }
   .tramos-venta b {
     margin-left: auto;
@@ -357,25 +408,39 @@
     padding: 1px 6px;
     background: var(--rojo);
     color: #050505;
-    font: var(--cuerpo-chico)/1.2 var(--letra-pixel);
+    font: 14px/1.2 var(--letra-pixel);
     font-style: normal;
     transform: rotate(-3deg);
   }
   .boton-pagar {
     width: 100%;
     justify-content: center;
-    min-height: 52px;
+    min-height: 48px;
     font-size: 1.15rem;
   }
+  /* 18.8: seis columnas: entrada (4) y cantidad (2); nombre y correo, uno al lado del otro si la caja es ancha */
+  .venta-compra { container: compra / inline-size; }
   .form-compra {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
   }
+  .form-compra label:nth-of-type(1) { grid-column: span 4; }
+  .form-compra label:nth-of-type(2) { grid-column: span 2; }
+  .fila-pagar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding-top: 8px;
+    border-top: 2px dashed var(--tinta-fotocopia);
+  }
+  .fila-pagar .total-compra { flex: none; margin: 0; padding: 0; border: 0; }
+  .fila-pagar .boton-pagar { flex: 1 1 170px; width: auto; }  /* si no cabe al lado del total, baja entero */
   .form-compra label {
     display: grid;
-    gap: 6px;
-    font: 700 var(--cuerpo-chico)/1.2 var(--mono);
+    gap: 4px;
+    font: 700 14px/1.2 var(--mono);
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -383,13 +448,16 @@
   .form-compra > :not(label) {
     grid-column: 1 / -1;
   }
+  @container compra (min-width: 360px) {
+    .form-compra label:is(:nth-of-type(3), :nth-of-type(4)) { grid-column: span 3; }
+  }
   .form-compra :is(input, select) {
-    min-height: 46px;
+    min-height: 44px;
     padding: 6px 10px;
     border: 2px solid #050505;
     background: var(--hueso);
     color: #050505;
-    font: var(--cuerpo-texto)/1.2 var(--letra-texto);
+    font: 400 16px/1.2 var(--letra-texto);  /* 16 px: además, el celular no acerca la página al escribir */
   }
   .form-compra :is(input, select):user-invalid {
     border-color: var(--rojo);
@@ -399,25 +467,27 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin: 4px 0 0;
-    padding-top: 10px;
+    gap: 10px;
+    margin: 2px 0 0;
+    padding-top: 8px;
     border-top: 2px dashed var(--tinta-fotocopia);
     font: var(--cuerpo-sistema-x15)/1 var(--letra-sistema);
   }
   .total-compra b {
-    font-size: 1.6em;
+    font-size: 1.4em;
   }
   .caja-privacidad {
     margin: 0;
     padding: 8px 12px;
     border: 2px solid var(--tinta-fotocopia);
-    font: var(--cuerpo-chico)/1.4 var(--letra-texto);
+    font: 400 15px/1.4 var(--letra-texto);
   }
   .caja-privacidad a {
     color: var(--acido);
   }
   .resultado-compra {
     grid-column: 1 / -1;
+    grid-area: resultado;
   }
   .resultado-compra:empty {
     display: none;
@@ -427,7 +497,7 @@
   }
   .aviso-prueba {
     margin: 0 0 16px;
-    font: var(--cuerpo-chico)/1.3 var(--letra-pixel);
+    font: 16px/1.35 var(--letra-pixel);
     color: var(--acido);
   }
 
@@ -471,7 +541,7 @@
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    font: 700 var(--cuerpo-mini)/1 var(--mono);
+    font: 700 13px/1 var(--mono);
     letter-spacing: .16em;
     text-transform: uppercase;
   }
@@ -504,7 +574,7 @@
   .ea-tramo,
   .ea-nombre {
     margin: 0;
-    font: var(--cuerpo-chico)/1.4 var(--letra-texto);
+    font: 400 15px/1.4 var(--letra-texto);
   }
   .ea-tramo {
     font-weight: 700;
@@ -533,7 +603,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font: 700 var(--cuerpo-mini)/1 var(--mono);
+    font: 700 13px/1 var(--mono);
     letter-spacing: .1em;
     text-transform: uppercase;
   }
@@ -543,7 +613,7 @@
   }
   .ea-tira dd {
     margin: 0;
-    font: 700 var(--cuerpo-chico)/1.25 var(--letra-texto);
+    font: 700 15px/1.25 var(--letra-texto);
   }
   /* el talón, separado por la línea perforada */
   .ea-talon {
@@ -567,11 +637,11 @@
   }
   .ea-codigo {
     margin: 0;
-    font: var(--cuerpo-chico)/1 var(--letra-pixel);
+    font: 15px/1 var(--letra-pixel);
   }
   .ea-conserve {
     margin: 0;
-    font: 700 .62rem/1.2 var(--mono);
+    font: 700 13px/1.2 var(--mono);
     letter-spacing: .12em;
     text-transform: uppercase;
   }
@@ -590,10 +660,30 @@
     opacity: .8;
   }
 
+  @media (max-width: 1359px) {
+    /* con menos ancho, a la izquierda van uno sobre otro: cuándo y dónde primero, después el afiche */
+    .ficha-venta {
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+      grid-template-areas: "cabeza compra" "afiche compra" "mas compra" "mapa compra" "resultado resultado";
+      grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    }
+    .venta-afiche :is(img, .afiche-tipografico) { width: auto; max-width: 100%; max-height: min(460px, 55dvh); }
+  }
+  @media (max-width: 999px) {
+    .afiches-venta { --alto-afiche: auto; grid-template-columns: minmax(0, 360px); }
+    .afiche-venta img { aspect-ratio: auto; max-height: 75dvh; }
+    .afiche-venta .afiche-tipografico { aspect-ratio: 4 / 5; max-height: 75dvh; }
+    .ficha-venta {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "afiche" "cabeza" "compra" "mas" "mapa" "resultado";
+      grid-template-rows: none;
+      padding: 14px;
+    }
+    .venta-compra { position: static; }
+    .venta-afiche :is(img, .afiche-tipografico) { margin-inline: auto; max-height: 70dvh; }
+  }
   @media (max-width: 760px) {
     .arte-ticketera { display: none; }
-    .ficha-venta { grid-template-columns: minmax(0, 1fr); }
-    .afiche-venta { width: min(78vw, 320px); }
     .entrada-antigua { grid-template-columns: minmax(0, 1fr); }
     .ea-cuerpo { padding-inline: 20px; }
     .ea-tira { margin-inline: -20px; padding-inline: 20px; grid-template-columns: minmax(0, 1fr); }

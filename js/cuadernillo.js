@@ -31,6 +31,7 @@ function cuadernilloTocata(evento, buscarArtista) {
     const b = nodo("button", clase, texto);
     b.type = "button";
     b.setAttribute("aria-label", rotulo);
+    b.dataset.sonidoPropio = "";  // 18.8: ya suena la hoja; antes sonaban dos (la hoja y el clic general)
     return b;
   };
   const esquinaAtras = boton("cuadernillo-esquina esquina-atras", "Página anterior");
@@ -247,7 +248,7 @@ function cuadernilloTocata(evento, buscarArtista) {
   function voltear(paso) {
     const destino = pos + paso;
     if (girando || destino < primero() || destino > ultimo()) return;
-    window.sonidoEfecto?.("hoja", { volumen: .5 });
+    window.sonidoEfecto?.("hoja", { volumen: .1, largo: .3 });  // 18.8: más bajo y corto, como el clic general (-35 LUFS): cansaba al hojear
     if (quieto()) { pos = destino; mostrar(); return; }
     girando = true;
     const volteo = nodo("div", "cuadernillo-volteo");

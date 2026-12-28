@@ -17,7 +17,7 @@
     ventana.dataset.vista = nombre;
     botonesVista.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vista === nombre)));
   }
-  botonesVista.forEach(b => b.addEventListener("click", () => { vista(b.dataset.vista); window.sonidoEfecto?.("mensaje", { volumen: .4 }); }));
+  botonesVista.forEach(b => b.addEventListener("click", () => { vista(b.dataset.vista); window.sonidoEfecto?.("mensaje", { volumen: .142 }); }));
   botonesVista.forEach(b => { b.dataset.sonidoPropio = ""; });
   vista("cartel");  // 18.3: se abre en el cartel
 
@@ -174,7 +174,7 @@
     const zumbar = nodo("button", "boton boton-sistema messenger-zumbido", "¡Zumbido!");
     zumbar.type = "button"; zumbar.dataset.sonidoPropio = "";
     zumbar.addEventListener("click", () => {
-      window.sonidoEfecto?.("zumbido", { volumen: .6 });
+      window.sonidoEfecto?.("zumbido", { volumen: .057 });  // 18.8: como el clic general (antes, 20 dB más fuerte)
       if (movimientoReducido.matches || document.documentElement.classList.contains("quieto")) return;
       ventana.classList.remove("zumbando"); void ventana.offsetWidth; ventana.classList.add("zumbando");
     });

@@ -225,7 +225,7 @@ function mostrarCartelera(datos) {
     if (paso > 0) barajar(cartas[antes], 0, (antes - actual + n) % n * ASOMA);
     else barajar(cartas[actual], (actual - antes + n) % n * ASOMA, 0);
     ordenar(true);
-    window.sonidoEfecto?.("blip", { volumen: .3, velocidad: paso < 0 ? .9 : 1.2 });
+    window.sonidoEfecto?.("blip", { volumen: .114, velocidad: paso < 0 ? .9 : 1.2 });  // 18.8: como el clic general
   };
   mazo.append(pila);
   if (cartas.length > 1) {
@@ -410,6 +410,7 @@ async function montarColegas() {
   const fila = nodo("div", "fila-colegas");
   fila.append(...botones);
   fila.addEventListener("click", e => { const b = e.target.closest(".colega"); if (b) abrirColega(colegas[b.dataset.colega], colegas.length); });
+  fila.dataset.sonidoPropio = "";  // 18.8: suena la ventana de la ficha; antes sonaban dos
   const deslizador = Object.assign(nodo("input", "deslizador-colegas"), { type: "range", min: 0, max: 1000, value: 0 });
   deslizador.setAttribute("aria-label", "Mover la fila de colegas");
   const play = Object.assign(nodo("button", "colegas-play"), { type: "button" });
@@ -497,6 +498,6 @@ function abrirColega(c, total) {
   cuerpo.append(logo, nodo("h3", "ficha-colega-nombre", c.nombre), nodo("p", "ficha-colega-region", c.region), redes);
   contarHecho("colegas", c.nombre, total);  // RELACIONES LABORALES (15.4)
   ventanaFlotante("Ficha de " + c.nombre, c.nombre.toLowerCase().replace(/\s+/g, "_") + ".exe", cuerpo);
-  window.sonidoEfecto?.("blip", { volumen: .3 });
+  window.sonidoEfecto?.("blip", { volumen: .114 });
 }
 montarColegas();
