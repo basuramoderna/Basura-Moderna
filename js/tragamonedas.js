@@ -4,10 +4,16 @@
 // uno tras otro, en el destino que eligió la bolsa barajada (sacarDelMazo): siempre se gana el mismo destino
 // en los tres. Una de cada 25 tiradas los tres frenan en la rata: JACKPOT. Ahí no se va a ninguna parte:
 // explota, da el logro 777 y la palanca queda lista para otra tirada.
+// 18.7: textos de la planilla (pestaña «Textos»): título, dos subtítulos, varias «probabilidades» (sale una al
+// azar) y «perdio»: una de cada 3 tiradas los rodillos no coinciden, se pierde y se puede tirar otra vez.
 // Se tira con la palanca (o con la barra espaciadora); con «Movimiento: no», los rodillos no giran.
 (() => {
   const ALTO = 98;  // alto de cada casilla del rodillo (igual que en juguetes.css)
   const RATA = { icono: "assets/decoracion/sticker-rata-roja.webp", tipo: "rata" };
+  const probabilidad = () => {
+    const claves = Object.keys(window.BM_TEXTOS?.textos || {}).filter(k => k.startsWith("tragamonedas.probabilidad"));
+    return claves.length ? texto(claves[Math.floor(Math.random() * claves.length)]) : "Probabilidad de ir: 0,0000034 %";
+  };
   const casilla = d => {
     const c = nodo("span", "rodillo-casilla casilla-" + d.tipo);
     c.append(Object.assign(nodo("img"), { src: d.icono, alt: "", decoding: "async" }));
@@ -27,6 +33,7 @@
     const titulo = nodo("p", "tragamonedas-titulo");
     titulo.setAttribute("aria-hidden", "true");
     [...texto("tragamonedas.titulo", "¡PUEDES GANAR!")].forEach((letra, i) => titulo.append(nodo("span", "letra-" + (i % 6), letra)));
+    const subtitulos = ["tragamonedas.subtítulo", "tragamonedas.subtítulo2"].map((clave, i) => texto(clave, "") && nodo("p", "tragamonedas-sub" + (i + 1), texto(clave, ""))).filter(Boolean);
     const ventana = nodo("div", "tragamonedas-rodillos");
     ventana.setAttribute("aria-hidden", "true");
     const rodillos = [0, 1, 2].map(() => {
@@ -36,11 +43,11 @@
       ventana.append(r);
       return cinta;
     });
-    const estado = nodo("p", "tragamonedas-estado", texto("tragamonedas.probabilidad", "Probabilidad de ir: 0,0000034 %"));
+    const estado = nodo("p", "tragamonedas-estado", probabilidad());
     estado.setAttribute("role", "status");
     const palanca = Object.assign(nodo("button", "tragamonedas-palanca", texto("tragamonedas.palanca", "TIRAR LA PALANCA")), { type: "button" });
     const cuerpo = nodo("div", "tragamonedas-cuerpo");
-    cuerpo.append(titulo, ventana, estado, palanca);
+    cuerpo.append(titulo, ...subtitulos, ventana, estado, palanca);
     caja.append(barra, cuerpo);
     document.body.append(caja);
     arrastrable(caja, barra);
@@ -70,8 +77,10 @@
       caja.classList.remove("jackpot");
       caja.classList.add("tirando");
       contarHecho("tiradas");
-      const jackpot = Math.random() < 1 / 25;
-      rodillos.forEach(c => llenar(c, jackpot ? RATA : destino));
+      const suerte = Math.random(), jackpot = suerte < 1 / 25, pierde = !jackpot && suerte < 1 / 25 + 1 / 3;
+      // al perder, cada rodillo frena en una casilla distinta (si hay con qué)
+      const otros = destinos.filter(d => d.icono !== destino.icono), perdida = [destino, ...otros.sort(() => Math.random() - .5)].slice(0, 3);
+      rodillos.forEach((c, i) => llenar(c, jackpot ? RATA : pierde ? perdida[i % perdida.length] : destino));
       const quieto = movimientoReducido.matches;
       window.sonidoEfecto?.("cinta_frena", { volumen: .25, velocidad: 1.6 });
       rodillos.forEach((cinta, i) => {
@@ -89,6 +98,12 @@
           explotar(innerWidth / 2, innerHeight / 2);
           window.pantallaPuntaje?.({ titulo: "TRAGAMONEDAS", filas: [["Ratas en línea", 3], ["Páginas visitadas", 0]], rango: "S", frase: "¡JACKPOT!" });
           setTimeout(() => { tirada = false; palanca.disabled = false; }, 2400);
+          return;
+        }
+        if (pierde) {
+          estado.textContent = texto("tragamonedas.perdio", "PERDISTE: inténtalo de nuevo");
+          window.sonidoEfecto?.("error");
+          setTimeout(() => { tirada = false; palanca.disabled = false; palanca.focus(); }, 900);
           return;
         }
         estado.textContent = texto("tragamonedas.gano", "¡GANASTE! Te vas a «{destino}».", { destino: destino.nombre, tocata: destino.nombre });

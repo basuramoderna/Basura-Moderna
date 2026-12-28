@@ -2,7 +2,7 @@
 
 18.6: la planilla manda (la lista de YouTube ya no se lee). Cada fila es una canción. Columnas: Vista (la miniatura,
 sale sola) · Título (como sale en la radio; con «Artista - Tema» la radio evita el mismo artista seguido) ·
-Link de YouTube · Duración (m:ss o h:mm:ss, como la muestra YouTube). Las filas sin link se saltan; un video repetido
+Link de YouTube · Duración (m:ss o h:mm:ss, como la muestra YouTube). Los títulos pasan en mayúsculas (18.7). Las filas sin link se saltan; un video repetido
 va una vez; una canción sin duración no suena hasta que se le ponga. El orden no importa: la radio mezcla.
 La construcción diaria (herramientas/en_vivo.py) marca las que YouTube bloquea fuera de su página.
 
@@ -49,7 +49,7 @@ def temas(filas, conocidos):
             continue
         vistos.add(v)
         antes = conocidos.get(v, {})
-        tema = {"id": v, "titulo": titulo or antes.get("titulo", "")}
+        tema = {"id": v, "titulo": (titulo or antes.get("titulo", "")).upper()}  # 18.7: todo en mayúsculas
         s = segundos(columna(f, "Duración"))
         if s:
             tema["segundos"] = s

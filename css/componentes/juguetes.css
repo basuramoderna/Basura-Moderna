@@ -45,6 +45,17 @@
     paint-order: stroke fill;
     text-shadow: 3px 3px 0 #000;
   }
+  /* 18.7: subtítulos de la planilla bajo el letrero */
+  .tragamonedas-sub1 {
+    margin: 0;
+    font: 700 15px/1.25 var(--letra-pixel);
+    color: #ffe14a;
+  }
+  .tragamonedas-sub2 {
+    margin: -2px 0 0;
+    font: 13px/1.25 var(--letra-pixel);
+    color: #cfd2ff;
+  }
   .letra-0 { color: #ff3b30; }
   .letra-1 { color: #ffb020; }
   .letra-2 { color: #ffe14a; }

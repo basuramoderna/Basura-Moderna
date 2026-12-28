@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 18.6
+# BASURAMODERNA.CL VERSIÓN 18.7
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -60,6 +60,10 @@ Cortes de pantalla del CSS: 1000 px (tablet), 760 px (celular), 520 px y 365 px 
   miniatura sale sola). Pasa al sitio con `importar_radio.py Radio.csv` (a `data/radio.json`, «enVivo.temas»). La
   construcción diaria (`en_vivo.py`, con internet) marca las que YouTube bloquea fuera de su página (oEmbed), y el
   sitio se las salta. La lista de YouTube ya no se lee.
+  18.7: en la planilla, el menú «Radio 66.6» (`herramientas/planilla_radio.gs`, en Extensiones → Apps Script con el
+  servicio YouTube Data API v3) trae los videos nuevos de la lista de YouTube, completa las duraciones y pasa los
+  títulos a mayúsculas. Si la pestaña está publicada en la web, su link CSV va en `data/radio.json`
+  («enVivo.planilla») y la construcción diaria la lee sola; si no, se importa a mano.
 - **Tipografías:** todas van bajo la SIL Open Font License 1.1. Subir una al panel es aceptarla.
 
 ## Construcción
