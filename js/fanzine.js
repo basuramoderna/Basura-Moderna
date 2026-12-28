@@ -299,7 +299,7 @@ function iniciarTallerFanzine() {
   const mandos = nodo("div", "taller-mandos");
   const modo = nodo("label", "taller-modo", "Ajuste de las imágenes ");
   const selector = nodo("select");
-  selector.append(new Option("Llenar la página (recorta lo que sobra)", "llenar"), new Option("Encajar entera (deja bordes blancos)", "encajar"));
+  selector.append(new Option("Llenar la página (recorta)", "llenar"), new Option("Encajar (con bordes blancos)", "encajar"));
   modo.append(selector);
   const trato = nodo("label", "taller-modo", "Tratamiento ");
   const tratamiento = nodo("select");

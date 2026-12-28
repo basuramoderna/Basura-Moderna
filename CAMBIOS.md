@@ -2,6 +2,56 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.8
+
+- **Estilos Terminal y Nuevo Milenio, con sus fondos en capas** (los PNG nuevos, como en los demás estilos):
+  - Terminal: tres capas sobre negro. Para que se lea encima, las capas van al 60 % y los títulos recortados llevan un halo negro.
+  - Nuevo Milenio: de fondo, la foto del campo de Windows XP con sus capas encima. La cartelera del inicio y el fondo de la Ticketera son del verde azulado de Windows 98.
+  - Se borraron dos archivos que ya no usa nadie: `xp-colina.webp` y `mate-matrix.svg`.
+- **Barras de arriba:**
+  - Ninguna lleva ya la columna de puntitos de la izquierda.
+  - La barra blanca del inicio («Ir a:») va centrada.
+  - Tocatas: sonido y movimiento van en una consola del ancho del plano, a la izquierda del menú rojo, como en el mockup. Sus pantallitas ya no se esconden entre 1000 y 1599 px.
+- **La franja de boletos del pie se lee mejor:** letra de 13 px y tonos que dan 4,5:1 o más en los 11 estilos.
+- **Sonidos parejos:**
+  - Los 12 clics suenan igual de fuerte (unos -35 LUFS, medidos con la norma BS.1770). Antes iban de -46 a -25: unos casi no se oían y otros sonaban diez veces más.
+  - Los botones con sonido propio también suenan así: copiadora de Publicaciones, cartelera del inicio, colegas, logros, ventanas de ficha, rueda de años de Tocatas, Messenger y su zumbido, el equipo de la radio, fichas, buzón, el Paint, la Ticketera. Antes iban de -34 a -14.
+  - Donde sonaban dos a la vez (el clic y el propio), ahora suena uno: cuadernillo, fichas, ventanas de ficha, colegas, hoja de contacto de Publicaciones, diálogo del 404 y botones de la Ticketera.
+  - La hoja del cuadernillo suena más bajo y más corto.
+  - Los sonidos de eventos (logros, errores, juegos, radio, ventanitas que aparecen solas, la impresora de la Ticketera) siguen igual.
+- **Avisos de logro y de cookies:** salen justo bajo las barras de arriba que se vean, sin taparlas. El de cookies espera a que terminen los de logro.
+- **Las fichas de artista se abren en ventanitas**, como las de tocata: desde Artistas y desde el lineup de Tocatas. Adentro funcionan anterior, siguiente, aleatorio, contacto y Atrás, y cuentan los logros y huevos de siempre.
+- **Las ventanitas de ficha** son un poco más bajas: quedan bajo el menú rojo, sin taparlo.
+- **Editorial, revisada entera:**
+  - El dibujo ya no pasa de una sección a otra. Hay uno por sección y, al cambiar de sección, se borra con un barrido rápido de arriba abajo (sin barrido con movimiento reducido).
+  - Ninguna herramienta tapa los botones: se parte con «Usar la página» y Esc vuelve a ella.
+  - El Paint, rehecho:
+    - Doce herramientas con su tecla: lápiz, pincel, aerógrafo, borrador, relleno, gotero, texto, sellos, línea, rectángulo, elipse y rectángulo redondeado.
+    - Cinco grosores. Las formas van solo borde o rellenas.
+    - Espejo: lo que se dibuja a un lado se repite al otro.
+    - Diez sellos dibujados para el sitio (ratita, sello BM, destello, explosión, rayo, ojo, calavera, corazón, casete y chorreo), en tres tamaños.
+    - Texto con las tipografías de la editorial (Basura Pixel, Rata Recorta, Bebida Mágica, Arwen Escripta) y Roboto, en cinco tamaños.
+    - Paleta de 28 colores y uno a elección.
+    - Deshacer y rehacer (10 pasos), limpiar, fotocopiar, capas (capas.exe), guardar PNG, pasar el dibujo al fanzine y atajos.txt con las teclas.
+    - capas.exe y atajos.txt abren dentro de la hoja: no se tapan entre ellas ni tapan las herramientas.
+  - Accesible:
+    - Se dibuja también con teclado: flechas para la mira, Espacio para el lápiz o las puntas de una forma, Enter para sellos, texto, relleno y gotero.
+    - Las barras de herramientas son grupos: 8 paradas de Tab en vez de 43.
+    - El lector de pantalla oye cada herramienta y cada acción.
+    - Las teclas de una letra solo funcionan con el foco en el Paint, y el foco siempre se ve.
+  - Arreglos: el título de la portada cabe, la ventana de propiedades cabe, las opciones del fanzine son más cortas y el BM-SCAN ya no tapa nada.
+  - La barra de sistema (la negra de arriba) es una región con nombre para el lector de pantalla, en todo el sitio.
+- **Ticketera, repensada para leerse bien:**
+  - Arriba, una franja con el logo, los cuatro pasos de la compra (se leen y el lector de pantalla dice en cuál vas), la impresora que saca la entrada y dos botones, «Cómo funciona» y «Preguntas». Abren ventanitas que se mueven y se cierran con ✕ o Esc. También están en las páginas de entradas.
+  - Los afiches se ven enteros (antes se cortaban), cuatro por fila, cada uno con su talón: título, día y hora, lugar, precio y el botón, del color del afiche. Letra de leer a 16 px.
+  - «¿Organizas una tocata?» va al pie.
+  - Página de entradas en dos columnas: a la izquierda el afiche, los datos, el lineup y el mapa; a la derecha la compra, con el total y el botón de pagar en una fila, a la vista. No hay scroll adentro: baja la página entera.
+  - Al volver de Flow, las entradas (o el aviso) van primero.
+  - La alerta del HUD («HAZ CLIC AQUÍ») va en la barra de abajo.
+  - En la entrada impresa no queda letra de menos de 13 px.
+  - Los colores dan 4,5:1 o más en los 11 estilos.
+  - En celular, todo en una columna y los pasos en dos filas.
+
 ### Versión 18.7
 
 - **66.6 EN VIVO, automática otra vez:**

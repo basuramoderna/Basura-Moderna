@@ -3,9 +3,12 @@
 (() => {
   const carta = document.querySelector(".carpeta-cartas");
   const sonido = carta ? "carta" : "grapa";
+  const BOTONES = ".barra-ficha a, .barra-ficha button, .ver-afiche-completo, .acciones-ficha a, .acciones-ficha button";
   document.addEventListener("click", e => {
-    if (e.target.closest(".barra-ficha a, .barra-ficha button, .ver-afiche-completo, .acciones-ficha a, .acciones-ficha button")) window.sonidoEfecto?.(sonido, { volumen: .5 });
+    if (e.target.closest(BOTONES)) window.sonidoEfecto?.(sonido, { volumen: carta ? .126 : .16 });  // 18.8: como el clic general
   });
+  // 18.8: estos botones suenan solo a lo suyo, sin el clic general: sonaban dos
+  document.addEventListener("pointerdown", e => { const b = e.target.closest?.(BOTONES); if (b) b.dataset.sonidoPropio = ""; }, { capture: true, passive: true });
   if (!carta) return;
   carta.addEventListener("pointermove", e => {
     const hero = e.target.closest?.(".hero-artista");

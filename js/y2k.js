@@ -39,6 +39,9 @@
     if (!franja) return;
     barraSistema = franja;
     franja.classList.add("barra-sistema");
+    // 18.8: es una región con nombre, para que el lector de pantalla la encuentre (antes quedaba fuera de toda región)
+    franja.setAttribute("role", "region");
+    franja.setAttribute("aria-label", "Barra del sistema");
     const interior = nodo("div", "ancho barra-sistema-interior");
     const izquierda = nodo("div", "barra-sistema-marca");
     const icono = nodo("img", "barra-sistema-icono");

@@ -52,17 +52,19 @@ function montarPublicacion(obra, codigo) {
     anterior.disabled = numero === 0;
     siguiente.disabled = numero === paginas.length - 1;
     contacto.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", String(i === numero)));
+    // 18.8: suena a la sonoridad del clic general, y también con movimiento reducido (sin luz, pero los botones suenan)
+    if (conLuz) window.sonidoEfecto?.("blip", { volumen: .11, velocidad: .8 });
     if (conLuz && !movimientoReducido.matches) {
       atril.classList.remove("escaneando");
       void atril.offsetWidth;  // reinicia la pasada de luz
       atril.classList.add("escaneando");
-      window.sonidoEfecto?.("blip", { volumen: .25, velocidad: .8 });
     }
   }
   if (paginas.length) {
     paginas.forEach((p, i) => {
       const b = nodo("button", "miniatura-pagina");
       b.type = "button";
+      b.dataset.sonidoPropio = "";  // 18.8: suena la luz de la copiadora; antes sonaban dos
       b.setAttribute("aria-label", "Página " + (i + 1));
       // 14.2: la hoja de contacto usa la miniatura de cada afiche (antes bajaba el original, de 1 a 2 MB, para 50 px)
       const mini = imagen(String(p.imagen).replace(/(assets\/afiches\/[^/]+?)(?<!-mini|-medio)\.webp$/, "$1-mini.webp"), "");

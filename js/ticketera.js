@@ -6,6 +6,8 @@
 // cobra de verdad con Flow (herramientas/worker-feedback). Sin eso, arma la entrada de muestra.
 // La tocata simulada solo se cobra con ?prueba=<clave> en la dirección (la clave vive en el Worker).
 // Las tocatas «simuladas» no salen en el inicio ni en el archivo, pero sí aquí, de relleno.
+// 18.8: para leerse bien: los afiches enteros con su talón, y la página de entradas en dos columnas (el afiche y los
+// datos; la compra), sin scroll adentro. «Cómo funciona» y «Preguntas» van en ventanitas (js/totem.js).
 
 const pesos = n => "$" + Number(n).toLocaleString("es-CL");
 const tonosDe = evento => (window.datosTonos || {})[evento.afiche] || {};
@@ -134,7 +136,10 @@ function formularioDeCompra(evento, resultado) {
   privacidad.append("Si tienes dudas respecto al uso de datos, consulta nuestra ", enlace("política de privacidad", "privacidad", ""), ".");
   const pagar = nodo("button", "boton rojo boton-pagar", "Ir a pagar");
   pagar.type = "submit";
-  form.append(campo("Entrada", tipo), campo("Cantidad", cantidad), campo("Nombre", nombre), campo("Correo", correo), total, privacidad, pagar);
+  // 18.8: el total y el botón de pagar en una fila (así el botón queda a la vista); la nota de privacidad, debajo
+  const filaPagar = nodo("div", "fila-pagar");
+  filaPagar.append(total, pagar);
+  form.append(campo("Entrada", tipo), campo("Cantidad", cantidad), campo("Nombre", nombre), campo("Correo", correo), filaPagar, privacidad);
   form.addEventListener("submit", async e => {
     e.preventDefault();
     // 15.4: VERDADERO BASURA y BASURA MÁXIMA SUPREMA cuentan solo aquí, en la Ticketera de la casa (no en
@@ -173,22 +178,27 @@ function formularioDeCompra(evento, resultado) {
 function fichaDeVenta(evento) {
   const ficha = nodo("article", "ficha-venta");
   pintarTonos(ficha, evento);
-  const info = nodo("div", "venta-info");
+  // 18.8: piezas sueltas para la grilla (css/paginas/ticketera.css): en computador, el afiche y los datos a la izquierda
+  // y la compra a la derecha; en celular, en este orden: afiche, cuándo y dónde, la compra, el lineup y el mapa.
+  const figura = nodo("figure", "venta-afiche");
+  if (evento.afiche) figura.append(imagen(evento.medio || evento.afiche, evento.alt || "Afiche de " + evento.titulo));
+  else figura.append(aficheTipografico(evento));
+  const cabeza = nodo("div", "venta-cabeza");
   const codigo = codigoFicha("tocatas", evento.id);
-  if (codigo) info.append(nodo("p", "codigo-ficha", codigo));
+  if (codigo) cabeza.append(nodo("p", "codigo-ficha", codigo));
   const titulo = nodo("h3", "venta-titulo", evento.titulo);
   titulo.tabIndex = -1;
-  info.append(titulo, nodo("p", "venta-cuando", fechaCL(evento.fecha) + (evento.hora ? " · " + evento.hora + " h" : "")));
+  cabeza.append(titulo, nodo("p", "venta-cuando", fechaCL(evento.fecha) + (evento.hora ? " · " + evento.hora + " h" : "")),
+    nodo("p", "venta-lugar", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")));
+  const mas = nodo("div", "venta-mas");
   if (evento.bandas?.length) {
     const lineup = nodo("ul", "venta-lineup");
+    lineup.setAttribute("aria-label", "Lineup");
     for (const banda of evento.bandas) lineup.append(nodo("li", "", banda));
-    info.append(lineup);
+    mas.append(lineup);
   }
-  if (evento.descripcion) info.append(nodo("p", "venta-descripcion", evento.descripcion));
-  info.append(nodo("p", "venta-lugar", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")));
+  if (evento.descripcion) mas.append(nodo("p", "venta-descripcion", evento.descripcion));
   const marco = nodo("div", "marco-mapa marco-mapa-local");
-  info.append(marco);
-  mapaDelLocal(marco, evento);
 
   const compra = nodo("div", "venta-compra");
   compra.append(nodo("h4", "venta-compra-titulo", "Entradas"));
@@ -208,7 +218,10 @@ function fichaDeVenta(evento) {
   if (!evento.ventaEntradas && !urlExterna(evento.entrada)) {
     compra.append(evento.tramos?.length ? formularioDeCompra(evento, resultado) : nodo("p", "ticket-vacio", "Entradas por anunciar."));
   }
-  ficha.append(info, compra, resultado);
+  ficha.append(figura, cabeza, compra);
+  if (mas.childElementCount) ficha.append(mas);
+  ficha.append(marco, resultado);
+  mapaDelLocal(marco, evento);  // si el local no tiene mapa, el marco se va
   return ficha;
 }
 
@@ -241,6 +254,8 @@ async function mostrarPedido(id, cartelera, detalle, intento = 0) {
 window.datosListos.then(({ cartelera, sitio }) => {
   window.datosSitio = sitio || {};
   const detalleInicial = document.getElementById("detalle-venta");
+  // 18.8: al volver de Flow, las entradas (o el aviso) van primero, antes que los afiches
+  if ((parametros.get("entradas") && ventas()) || parametros.get("compra") === "error") document.getElementById("afiches-venta").before(detalleInicial);
   if (parametros.get("entradas") && ventas()) mostrarPedido(parametros.get("entradas"), cartelera, detalleInicial);
   else if (parametros.get("compra") === "error") {
     detalleInicial.hidden = false;
@@ -253,12 +268,15 @@ window.datosListos.then(({ cartelera, sitio }) => {
   const detalle = document.getElementById("detalle-venta");
   // 13.9: la página propia de una tocata (entradas/<id>.html, la arma herramientas/compartir.py): solo su venta
   const propia = document.documentElement.dataset.ficha;
-  // 14.2: en la página de entradas de una tocata no van las dudas ni la nota para quien organiza
-  if (propia) document.querySelectorAll(".seccion-como, .seccion-dudas, .seccion-organiza").forEach(s => s.remove());
+  // 14.2: en la página de entradas de una tocata no va la nota para quien organiza. 18.8: «Cómo funciona» y «Preguntas»
+  // se quedan: ya no ocupan lugar (son ventanitas que se abren desde la franja) y ayudan justo al comprar
+  if (propia) document.querySelectorAll(".seccion-organiza, .totem-ayuda-venta").forEach(s => s.remove());
   if (propia) {
     const evento = (cartelera || []).find(t => t.id === propia);
     document.getElementById("titulo-venta").textContent = "ENTRADAS";
-    fila.replaceChildren(enlace("← Todas las tocatas a la venta", "ticketera", "enlace-linea volver-ticketera"));
+    // 18.8: la vuelta va junto al título, a la izquierda (antes iba al centro, en el lugar de los afiches)
+    document.querySelector(".totem-cabeza")?.append(enlace("← Todas las tocatas a la venta", "ticketera", "enlace-linea volver-ticketera"));
+    fila.hidden = true;
     if (!evento || (evento.fecha < hoy && !evento.simulada)) {
       detalle.hidden = false;
       detalle.replaceChildren(nodo("p", "ticket-vacio", "Esta tocata ya pasó. "), enlace("Ver su ficha en el archivo", evento ? fichaURL(evento.id) : "tocatas/", "boton boton-secundario"));

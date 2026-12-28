@@ -34,7 +34,7 @@
     /* 16.2: cada estilo con su fondo de collage */
     :root[data-paleta="aero"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-aero.webp"); }
     :root[data-paleta="mate"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-mate.webp"); }
-    :root[data-paleta="w2k"] .techo-inicio .cartelera { background: url("../../assets/drive/terceros/xp-colina.webp") center / cover, #008080; }  /* 18.5: la colina de Windows XP */
+    :root[data-paleta="w2k"] .techo-inicio .cartelera { background: #008080; }  /* 18.8: el verde azulado de Windows 98 (la colina pasó al fondo del estilo) */
     :root[data-paleta="calico"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-calico.webp"); }
     :root[data-paleta="acido"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-acido.webp"); }
     :root[data-paleta="oro"] .techo-inicio .cartelera { background-image: url("../../assets/decoracion/fondos/cartelera-oro.webp"); }

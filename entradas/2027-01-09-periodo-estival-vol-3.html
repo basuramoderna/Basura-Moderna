@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-ficha="2027-01-09-periodo-estival-vol-3" data-codigo="BMT069" data-version="18.7">
+<html lang="es-CL" data-ficha="2027-01-09-periodo-estival-vol-3" data-codigo="BMT069" data-version="18.8">
   <head>
     <meta charset="utf-8">
     <base href="../">
@@ -62,23 +62,23 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=5256167c00">
+    <link rel="stylesheet" href="css/todo.css?v=60413db7c7">
     <!-- /comun -->
-    <link rel="stylesheet" href="css/mapa-vendor.css?v=4f7c3c011a">
+    <link rel="stylesheet" href="css/mapa-vendor.css?v=4ebb50d4b2">
     <script src="vendor/qr/qrcode.min.js?v=b6c116d1ba" defer></script>
     <!-- comun:scripts mapa ticketera totem -->
     <script src="js/textos.js?v=adaa87354e" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
-    <script src="js/comun.js?v=5a1d4d32b1" defer></script>
+    <script src="js/comun.js?v=c5e8a56b85" defer></script>
     <script src="js/mapa.js?v=b592c46ae5" defer></script>
-    <script src="js/ticketera.js?v=7589fc388c" defer></script>
-    <script src="js/totem.js?v=194675257c" defer></script>
-    <script src="js/y2k.js?v=4dc775fa9d" defer></script>
-    <script src="js/ps2.js?v=a9117554a3" defer></script>
-    <script src="js/webcore.js?v=14712c8f41" defer></script>
-    <script src="js/ventanitas.js?v=14b85df879" defer></script>
+    <script src="js/ticketera.js?v=8f9c5062a3" defer></script>
+    <script src="js/totem.js?v=1ecb0a152a" defer></script>
+    <script src="js/y2k.js?v=dab9af26f3" defer></script>
+    <script src="js/ps2.js?v=04fae6d12e" defer></script>
+    <script src="js/webcore.js?v=b3d9d6e415" defer></script>
+    <script src="js/ventanitas.js?v=003221040a" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
-    <script src="js/logros.js?v=9622fb0fe5" defer></script>
+    <script src="js/logros.js?v=c2c133b6c3" defer></script>
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
@@ -105,82 +105,77 @@
     </header>
     <!-- /comun -->
     <main id="principal" class="totem" data-programa="totem">
-      <!-- 18.0: la Ticketera es un tótem de autoatención (js/totem.js, css/paginas/totem.css): el cartel luminoso arriba,
-           la pantalla con los pasos y lo que está a la venta, y abajo el lector, el teclado y la ranura de la entrada.
-           Las instrucciones y la nota para quien organiza van pegadas a un costado; las preguntas, al otro (AYUDA).
-           Las páginas entradas/<id>.html son copias de esta (herramientas/compartir.py): el mismo tótem con una tocata. -->
-      <div class="totem-costado">
-      <section class="ancho seccion seccion-como totem-instrucciones" id="como-funciona" aria-labelledby="titulo-como">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-como">CÓMO FUNCIONA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <ol class="pasos-ticketera">
-          <li><b>Eliges</b> tocata y entradas (hasta 10 por compra).</li>
-          <li><b>Pagas en Flow.</b> Tu tarjeta nunca pasa por aquí.</li>
-          <li><b>Te llega la entrada</b> al correo, con su QR.</li>
-          <li><b>En la puerta</b> escaneamos el QR. Listo.</li>
-        </ol>
-      </section>
-      <section class="ancho seccion seccion-organiza totem-organiza" aria-labelledby="titulo-organiza">
-        <div class="nota-organiza">
-          <h2 id="titulo-organiza">¿Organizas una tocata?</h2>
-          <p>La Ticketera también vende entradas de quienes apañan a la escena. Escríbenos a <a class="copiar-correo" href="mailto:contacto@basuramoderna.cl">contacto@basuramoderna.cl</a> y lo conversamos.</p>
-        </div>
-      </section>
-      </div>
+      <!-- 18.0: la Ticketera es un tótem de autoatención (js/totem.js, css/paginas/totem.css). 18.8: rehecha para leerse
+           bien: arriba, el cartel luminoso es una franja con el logo, los cuatro pasos de la compra y dos botones que
+           abren «Cómo funciona» y «Preguntas» en ventanitas; en la pantalla, los afiches enteros con su talón. Las
+           páginas entradas/<id>.html son copias de esta (herramientas/compartir.py): la misma franja con la venta de
+           una tocata, en dos columnas. -->
       <div class="totem-maquina" data-paso="1">
-        <div class="totem-cartel">
-          <section class="cab-seccion banner">
-            <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas></div>
-            <div class="ancho interior-cab">
-              <div class="nombre-banner">
-                <div class="caja-frases" aria-hidden="true"></div>
-                <h1 class="titulo-marca"><img class="logo-alto" src="assets/marcas/basura-tickets-blanco.webp" alt="Basura Tickets: la ticketera" width="1400" height="585"></h1>
-              </div>
-              <div class="banner-arte arte-ticketera" aria-hidden="true">
-                <div class="plancha">
-                  <span class="boleto-gigante boleto-a"><b>ADMITE</b><i>1</i></span>
-                  <span class="boleto-gigante boleto-b"><b>BASURA</b><i>BMT</i></span>
-                  <span class="boleto-gigante boleto-c"><b>PASE</b><i>★</i></span>
-                  <i class="destello sol-uno"></i>
-                  <i class="destello sol-tres"></i>
-                </div>
-              </div>
+        <section class="cab-seccion banner totem-franja">
+          <div class="ancho interior-cab totem-franja-interior">
+            <div class="nombre-banner">
+              <h1 class="titulo-marca"><img class="logo-alto" src="assets/marcas/basura-tickets-blanco.webp" alt="Basura Tickets: la ticketera" width="1400" height="585"></h1>
             </div>
-          </section>
-        </div>
+            <ol class="totem-pasos" aria-label="Pasos de la compra">
+              <li data-paso="1"><b aria-hidden="true">1</b> Elige</li>
+              <li data-paso="2"><b aria-hidden="true">2</b> Entradas</li>
+              <li data-paso="3"><b aria-hidden="true">3</b> Paga en Flow</li>
+              <li data-paso="4"><b aria-hidden="true">4</b> Tu QR</li>
+            </ol>
+            <span class="totem-impresora" aria-hidden="true"><i class="totem-boleto">BM · ADMITE UNO</i></span>
+            <div class="totem-ayudas">
+              <button type="button" class="boton-sistema totem-abrir totem-abrir-como" aria-controls="como-funciona" aria-expanded="false">Cómo funciona</button>
+              <button type="button" class="boton-sistema totem-abrir totem-abrir-dudas" aria-controls="dudas" aria-expanded="false">Preguntas</button>
+            </div>
+          </div>
+        </section>
         <div class="totem-pantalla">
-          <ol class="totem-pasos" aria-hidden="true">
-            <li data-paso="1"><b>1</b> Elige</li>
-            <li data-paso="2"><b>2</b> Entradas</li>
-            <li data-paso="3"><b>3</b> Paga en Flow</li>
-            <li data-paso="4"><b>4</b> Tu QR</li>
-          </ol>
           <section class="ancho seccion" id="a-la-venta" aria-labelledby="titulo-venta">
-            <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-venta">A LA VENTA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+            <div class="totem-cabeza">
+              <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-venta">A LA VENTA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
+              <p class="totem-ayuda-venta">Elige una tocata: su página de entradas se abre en otra pestaña.</p>
+            </div>
             <div id="afiches-venta" class="afiches-venta"></div>
             <section id="detalle-venta" class="detalle-venta" aria-live="polite" hidden></section>
           </section>
-        </div>
-        <div class="totem-panel" aria-hidden="true">
-          <span class="totem-lector"><i></i>PAGO SEGURO · FLOW</span>
-          <span class="totem-teclado"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>✕</i><i>0</i><i>✓</i></span>
-          <span class="totem-impresora"><i class="totem-boleto">BM · ADMITE UNO</i></span>
+          <section class="seccion-organiza totem-organiza" aria-labelledby="titulo-organiza">
+            <div class="nota-organiza">
+              <h2 id="titulo-organiza">¿Organizas una tocata?</h2>
+              <p>La Ticketera también vende entradas de quienes apañan a la escena. Escríbenos a <a class="copiar-correo" href="mailto:contacto@basuramoderna.cl">contacto@basuramoderna.cl</a> y lo conversamos.</p>
+            </div>
+          </section>
         </div>
       </div>
-      <section class="ancho seccion seccion-dudas totem-ayuda" id="dudas" aria-labelledby="titulo-dudas">
-        <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-dudas">PREGUNTAS FRECUENTES</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
-        <div class="dudas-ticketera">
-          <details><summary>¿Cómo me llega la entrada?</summary><p>Al correo que escribas al comprar, con un código QR. Apenas Flow confirma el pago también la ves en pantalla.</p></details>
-          <details><summary>¿Tengo que imprimirla?</summary><p>No. Basta con mostrar el QR en el celular. Si la prefieres en papel, imprímela: el talón sirve igual.</p></details>
-          <details><summary>¿Mi tarjeta pasa por esta página?</summary><p>No. El pago se hace en la página de Flow; aquí no vemos ni guardamos datos de tarjetas.</p></details>
-          <details><summary>¿El QR lleva mis datos?</summary><p>No. Lleva el código de la tocata, el número de la entrada y una firma que comprueba que es de verdad. Tu nombre y tu correo no van en el QR.</p></details>
-          <details><summary>¿Cuántas personas entran con una entrada?</summary><p>Una. Cada QR sirve una sola vez en la puerta: si ya entró alguien con él, el lector lo avisa.</p></details>
-          <details><summary>No me llegó el correo, ¿qué hago?</summary><p>Revisa la carpeta de spam. Si no está, escríbenos a <a class="copiar-correo" href="mailto:contacto@basuramoderna.cl">contacto@basuramoderna.cl</a> con el nombre y el correo con que compraste.</p></details>
-          <details><summary>¿Qué hacen con mi nombre y mi correo?</summary><p>Los usamos para mandarte la entrada y nada más. Todo está explicado en la <a href="privacidad">política de privacidad</a>.</p></details>
+      <!-- Las dos ventanitas de la franja (js/totem.js las abre, las mueve y las cierra). Sin JavaScript se leen aquí abajo. -->
+      <section class="ventanita totem-ventana seccion-como" id="como-funciona" aria-labelledby="titulo-como">
+        <div class="ventanita-barra"><h2 id="titulo-como">Cómo funciona</h2><span class="ventanita-botones-barra"><button type="button" class="ventanita-cerrar" aria-label="Cerrar «Cómo funciona»">✕</button></span></div>
+        <div class="totem-ventana-cuerpo">
+          <ol class="pasos-ticketera">
+            <li><b>Eliges</b> tocata y entradas (hasta 10 por compra).</li>
+            <li><b>Pagas en Flow.</b> Tu tarjeta nunca pasa por aquí.</li>
+            <li><b>Te llega la entrada</b> al correo, con su QR.</li>
+            <li><b>En la puerta</b> escaneamos el QR. Listo.</li>
+          </ol>
+        </div>
+      </section>
+      <section class="ventanita totem-ventana seccion-dudas" id="dudas" aria-labelledby="titulo-dudas">
+        <div class="ventanita-barra"><h2 id="titulo-dudas">Preguntas frecuentes</h2><span class="ventanita-botones-barra"><button type="button" class="ventanita-cerrar" aria-label="Cerrar «Preguntas frecuentes»">✕</button></span></div>
+        <div class="totem-ventana-cuerpo">
+          <div class="dudas-ticketera">
+            <details><summary>¿Cómo me llega la entrada?</summary><p>Al correo que escribas al comprar, con un código QR. Apenas Flow confirma el pago también la ves en pantalla.</p></details>
+            <details><summary>¿Tengo que imprimirla?</summary><p>No. Basta con mostrar el QR en el celular. Si la prefieres en papel, imprímela: el talón sirve igual.</p></details>
+            <details><summary>¿Mi tarjeta pasa por esta página?</summary><p>No. El pago se hace en la página de Flow; aquí no vemos ni guardamos datos de tarjetas.</p></details>
+            <details><summary>¿El QR lleva mis datos?</summary><p>No. Lleva el código de la tocata, el número de la entrada y una firma que comprueba que es de verdad. Tu nombre y tu correo no van en el QR.</p></details>
+            <details><summary>¿Cuántas personas entran con una entrada?</summary><p>Una. Cada QR sirve una sola vez en la puerta: si ya entró alguien con él, el lector lo avisa.</p></details>
+            <details><summary>No me llegó el correo, ¿qué hago?</summary><p>Revisa la carpeta de spam. Si no está, escríbenos a <a class="copiar-correo" href="mailto:contacto@basuramoderna.cl">contacto@basuramoderna.cl</a> con el nombre y el correo con que compraste.</p></details>
+            <details><summary>¿Qué hacen con mi nombre y mi correo?</summary><p>Los usamos para mandarte la entrada y nada más. Todo está explicado en la <a href="privacidad">política de privacidad</a>.</p></details>
+          </div>
         </div>
       </section>
 
       <div class="programa-barra totem-barra">
         <div data-ranura="controles"></div>
+        <span class="totem-alerta"></span>
         <p class="totem-rotulo" aria-hidden="true">BASURA TICKETS · AUTOATENCIÓN · UNA ENTRADA, UNA PERSONA</p>
       </div>
     </main>

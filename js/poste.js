@@ -215,7 +215,7 @@
       if (viaje?.animacion !== animacion) return;
       const t = Math.min(1, (ahora - t0) / duracion), e = suave(t);
       if (y1 !== y0) ponerY(y0 + (y1 - y0) * e);
-      for (const cruzadas = Math.round(e * pasos); muescas < cruzadas; muescas++) window.sonidoEfecto?.("rueda", { volumen: .45 });
+      for (const cruzadas = Math.round(e * pasos); muescas < cruzadas; muescas++) window.sonidoEfecto?.("rueda", { volumen: .4 });
       if (t < 1) requestAnimationFrame(cuadro);
     };
     requestAnimationFrame(cuadro);

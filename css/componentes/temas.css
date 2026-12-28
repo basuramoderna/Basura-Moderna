@@ -91,10 +91,48 @@
   :root[data-paleta="aero"] .fondo-capa {
     display: block;
   }
+  /* Terminal en capas (18.8, dibujadas por Noctan): pantalla negra quieta; el arranque de Linux, la lista de
+     archivos y la de /etc suben al bajar. Reemplazan a los números a lo Matrix. La capa 0 es negro liso: va en CSS. */
+  :root[data-paleta="mate"] {
+    --fondo-paleta: linear-gradient(#000, #000);
+    --fondo-capa1: url("../../assets/decoracion/fondos/mate-capa1.webp");
+    --fondo-capa2: url("../../assets/decoracion/fondos/mate-capa2.webp");
+    --fondo-capa3: url("../../assets/decoracion/fondos/mate-capa3.webp");
+  }
+  /* Nuevo Milenio en capas (18.8, dibujadas por Noctan): la colina de Windows XP quieta, centrada sobre el verde
+     azulado del escritorio de Windows 98 (como un fondo «centrado»); las ventanas y los íconos suben al bajar. */
+  :root[data-paleta="w2k"] {
+    --fondo-paleta: url("../../assets/decoracion/fondos/w2k-capa0.webp") center bottom / auto max(1440px, 100vh) no-repeat;
+    --fondo-capa1: url("../../assets/decoracion/fondos/w2k-capa1.webp");
+    --fondo-capa2: none;
+    --fondo-capa3: url("../../assets/decoracion/fondos/w2k-capa3.webp");
+  }
+  :root:is([data-paleta="mate"], [data-paleta="w2k"]) .fondo-capa {
+    display: block;
+  }
+  /* Las capas de Terminal son texto: van más tenues y los títulos recortados llevan un halo negro, para que el
+     texto de la página no se mezcle con el de la pantalla de fondo. */
+  :root[data-paleta="mate"] .fondo-capa {
+    opacity: .6;
+  }
+  :root[data-paleta="mate"] .recortes {
+    text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 10px #000;
+  }
   /* 17.3: en celular solo se ve el centro de cada capa (van a 1440 px de alto, centradas, sin achicarse): se usa
      un recorte de 800 px del centro, sin pérdida, que dibuja exactamente los mismos píxeles. Cada capa entera
-     ocupaba ~15 MB de memoria descomprimida; las capas 2 y 3 de Noctan no tienen nada en el centro y no se bajan. */
+     ocupaba ~15 MB de memoria descomprimida; las capas 2 y 3 de Noctan no tienen nada en el centro y no se bajan.
+     18.8: la colina de Nuevo Milenio es una foto: su centro va con pérdida, como la entera (sin pérdida pesaría 1 MB). */
   @media (max-width: 760px) {
+    :root[data-paleta="mate"] {
+      --fondo-capa1: url("../../assets/decoracion/fondos/mate-capa1-centro.webp");
+      --fondo-capa2: url("../../assets/decoracion/fondos/mate-capa2-centro.webp");
+      --fondo-capa3: url("../../assets/decoracion/fondos/mate-capa3-centro.webp");
+    }
+    :root[data-paleta="w2k"] {
+      --fondo-paleta: url("../../assets/decoracion/fondos/w2k-capa0-centro.webp") center bottom / auto max(1440px, 100vh) no-repeat;
+      --fondo-capa1: url("../../assets/decoracion/fondos/w2k-capa1-centro.webp");
+      --fondo-capa3: url("../../assets/decoracion/fondos/w2k-capa3-centro.webp");
+    }
     :root:is(:not([data-paleta]), [data-paleta="noctan"]) {
       --fondo-paleta: url("../../assets/decoracion/fondos/noctan-capa0-centro.webp") center bottom / auto max(1440px, 100vh) no-repeat;
       --fondo-capa1: url("../../assets/decoracion/fondos/noctan-capa1-centro.webp");
@@ -108,16 +146,8 @@
       --fondo-capa3: url("../../assets/decoracion/fondos/aero-capa3-centro.webp");
     }
   }
-  .fondo-webcore[data-paleta="aero"] {
+  .fondo-webcore:is([data-paleta="aero"], [data-paleta="mate"]) {
     display: none;
-  }
-  /* Consola: columnas de números a lo Matrix */
-  :root[data-paleta="mate"] {
-    --fondo-paleta: url("../../assets/decoracion/fondos/mate-matrix.svg") 0 0 / 480px 440px;
-  }
-  /* Ventanas: tramado de puntos azules, como un fondo de escritorio de 16 colores */
-  :root[data-paleta="w2k"] {
-    --fondo-paleta: radial-gradient(rgba(91, 143, 208, .09) 1px, transparent 1.4px) 0 0 / 6px 6px;
   }
   /* Calico: flores grandes */
   :root[data-paleta="calico"] {
@@ -128,11 +158,21 @@
     --fondo-paleta: url("../../assets/decoracion/fondos/acido-salpicaduras.svg") 0 0 / 600px 520px;
   }
 
-  /* Con un acento claro (Reactor y Cenicero), la franja de boletos cambia sus letras para leerse */
+  /* Franja de boletos (18.8): cuánto se oscurece el color de cada estilo para llegar a 4,5:1 contra el blanco
+     (Noctanasia, 85 %, va por defecto en css/componentes/pie.css) */
+  :root[data-paleta="aero"] { --tono-franja: 65%; }
+  :root[data-paleta="w2k"] { --tono-franja: 80%; }
+  :root:is([data-paleta="calico"], [data-paleta="carton"]) { --tono-franja: 75%; }
+  :root[data-paleta="sinte"] { --tono-franja: 90%; }
+  /* Con un acento claro (Radiación, Terminal, Moneyman, Talasofóbia y Fotocopia), la franja de boletos va con el
+     color tal cual y letras oscuras */
+  :root:is([data-paleta="acido"], [data-paleta="mate"], [data-paleta="oro"], [data-paleta="abisal"], [data-paleta="fotocopia"]) {
+    --tono-franja: 100%;
+  }
   :root:is([data-paleta="acido"], [data-paleta="mate"]) .franja-boletos span:nth-child(odd) {
     color: var(--rojo-profundo);
   }
-  :root:is([data-paleta="acido"], [data-paleta="mate"]) .franja-boletos span:nth-child(even) {
+  :root:is([data-paleta="acido"], [data-paleta="mate"], [data-paleta="oro"], [data-paleta="abisal"], [data-paleta="fotocopia"]) .franja-boletos span:nth-child(even) {
     color: #0b0b0b;
   }
 
@@ -1853,12 +1893,13 @@
 
 /* ==========================================================================
    17.0: Ventanas = Windows 98 de verdad
-   El escritorio es verde azulado liso (#008080), hecho con CSS: sin imagen ni lienzo de fondo.
+   El escritorio es verde azulado liso (#008080), hecho con CSS: sin lienzo de fondo.
    18.5: la barra negra de arriba (BM//OS) ya no cambia con el estilo: es igual en todos; la roja sí cambia.
+   18.8: encima del verde azulado va la colina de Windows XP con sus capas (ver «Nuevo Milenio en capas»).
    ========================================================================== */
 @layer sitio {
   :root[data-paleta="w2k"] body::before {
-    background: #008080;
+    background: var(--fondo-paleta), #008080;
   }
   .fondo-webcore[data-paleta="w2k"] {
     display: none;

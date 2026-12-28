@@ -137,7 +137,7 @@
       acciones: [["Enviar zumbido", ({ caja, dice }) => {
         dice.textContent = "Zumbido enviado. Noctan_666 aparece como «ausente».";
         if (!movimientoReducido.matches) { caja.classList.remove("zumbido"); void caja.offsetWidth; caja.classList.add("zumbido"); }
-        window.sonidoEfecto?.("tartamudeo", { volumen: .25, largo: .4 });
+        window.sonidoEfecto?.("tartamudeo", { volumen: .079, largo: .4 });  // 18.8: como el clic general
         return true;
       }], ["Cerrar"]] }),
     () => ({ titulo: "caritas.exe", icono: "sonrisa", texto: "Se escaparon las caritas del Messenger. Estamos trabajando para atraparlas.",

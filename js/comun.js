@@ -639,7 +639,7 @@ const sonido = (() => {
     osc.type = "square";
     osc.frequency.setValueAtTime(880, t);
     osc.frequency.setValueAtTime(1320, t + .045);
-    ganancia.gain.setValueAtTime(.045, t);
+    ganancia.gain.setValueAtTime(.133, t);
     ganancia.gain.exponentialRampToValueAtTime(.0001, t + .11);
     osc.connect(ganancia).connect(c.destination);
     osc.start(t); osc.stop(t + .12);
@@ -659,9 +659,9 @@ const sonido = (() => {
     filtro.frequency.exponentialRampToValueAtTime(380, t + .2);
     const ganancia = c.createGain();
     ganancia.gain.setValueAtTime(.0001, t);
-    ganancia.gain.exponentialRampToValueAtTime(.16, t + .02);
-    ganancia.gain.exponentialRampToValueAtTime(.05, t + .09);
-    ganancia.gain.exponentialRampToValueAtTime(.12, t + .12);
+    ganancia.gain.exponentialRampToValueAtTime(.587, t + .02);
+    ganancia.gain.exponentialRampToValueAtTime(.18, t + .09);
+    ganancia.gain.exponentialRampToValueAtTime(.44, t + .12);
     ganancia.gain.exponentialRampToValueAtTime(.0001, t + dur);
     fuente.connect(filtro).connect(ganancia).connect(c.destination);
     fuente.start(t); fuente.stop(t + dur);
@@ -679,7 +679,7 @@ const sonido = (() => {
     for (let i = 0; i < 256; i++) { const x = i / 128 - 1; curva[i] = Math.tanh(x * 3.5); }
     saturacion.curve = curva;
     const ganancia = c.createGain();
-    ganancia.gain.setValueAtTime(.22, t);
+    ganancia.gain.setValueAtTime(.121, t);
     ganancia.gain.exponentialRampToValueAtTime(.0001, t + .3);
     osc.connect(saturacion).connect(filtro).connect(ganancia).connect(c.destination);
     osc.start(t); osc.stop(t + .32);
@@ -709,9 +709,9 @@ const sonido = (() => {
     });
     setTimeout(() => salida.disconnect(), 1500);
   }
-  const confirmar = () => tono("sine", [[1046, 0], [1568, .06]], .06, .22, .09);   // «aceptar» de menú
-  const moneda = () => tono("square", [[988, 0], [1319, .07]], .035, .16);         // moneda de 8 bits
-  const cristal = () => tono("triangle", [[2093, 0], [2637, .04], [3136, .08]], .03, .18, .07);
+  const confirmar = () => tono("sine", [[1046, 0], [1568, .06]], .072, .22, .09);   // «aceptar» de menú
+  const moneda = () => tono("square", [[988, 0], [1319, .07]], .072, .16);         // moneda de 8 bits
+  const cristal = () => tono("triangle", [[2093, 0], [2637, .04], [3136, .08]], .063, .18, .07);
   function laser() {
     const c = ctx(); if (!c) return;
     const t = c.currentTime;
@@ -719,7 +719,7 @@ const sonido = (() => {
     osc.frequency.setValueAtTime(1800, t);
     osc.frequency.exponentialRampToValueAtTime(140, t + .18);
     const g = c.createGain();
-    g.gain.setValueAtTime(.04, t);
+    g.gain.setValueAtTime(.145, t);
     g.gain.exponentialRampToValueAtTime(.0001, t + .2);
     osc.connect(g).connect(c.destination);
     osc.start(t); osc.stop(t + .21);
@@ -755,8 +755,10 @@ const sonido = (() => {
   window.sonidoEfecto = efecto;
 
   // Cada clic elige un sonido: 8-bit, scratch, bajo, menú de consola, moneda, cristal o láser.
+  // 18.8: todos suenan igual de fuerte (unos -35 LUFS de sonoridad, medida con la norma BS.1770): antes iban de
+  // -46 (scratch, láser) a -25 (los grabados), y unos clics casi no se oían mientras otros sonaban diez veces más.
   const repertorio = [blip, blip, scratch, bajo, confirmar, confirmar, moneda, cristal, laser,
-    () => efecto("blip", { volumen: .35 }), () => efecto("tartamudeo", { largo: .22, volumen: .35 }), () => efecto("blip", { volumen: .35, velocidad: 1.5 })];
+    () => efecto("blip", { volumen: .114 }), () => efecto("tartamudeo", { largo: .22, volumen: .114 }), () => efecto("blip", { volumen: .126, velocidad: 1.5 })];
   let anterior = -1;
   function clic() {
     let i;

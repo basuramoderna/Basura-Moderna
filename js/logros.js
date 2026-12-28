@@ -384,6 +384,14 @@
   }
   const fanfarria = () => sonar([523, 659, 784, 1047], "square", .1);
 
+  // 18.8: los avisos (logros y cookies) van justo bajo las barras de arriba que se vean (la negra, la roja y la blanca),
+  // para no tapar el menú; los de logro, además, bajo el de cookies si está abierto. En celular manda movil.css.
+  function bajoLasBarras(conGalletas) {
+    const tope = Math.max(8, ...[".barra-sistema", ".franja-localidades", ".barra-anclas.visible", conGalletas && ".galletas"]
+      .filter(Boolean).map(s => document.querySelector(s)?.getBoundingClientRect())
+      .filter(r => r && r.height && r.bottom > 0 && r.top < innerHeight / 3).map(r => r.bottom + 8));
+    document.documentElement.style.setProperty("--tope-avisos", Math.round(tope) + "px");
+  }
   // Avisos «LOGRO DESBLOQUEADO», uno tras otro. Se anuncian sin robar el foco.
   const avisos = nodo("div", "avisos-logro");
   avisos.setAttribute("role", "status");
@@ -394,6 +402,7 @@
   function siguienteAviso() {
     if (mostrando || !cola.length) return;
     mostrando = true;
+    bajoLasBarras(true);
     const logro = cola.shift();
     const aviso = nodo("div", "aviso-logro" + (secreto(logro) ? " aviso-secreto" : ""));
     const icono = nodo("div", "aviso-medalla nivel-" + logro.nivel);
@@ -613,7 +622,7 @@
     ventana.setAttribute("aria-label", "Logros de " + dificultad);
     if (nivel !== 5) ventana.querySelector(".ventanita-barra > span").after(nodo("span", "logros-slide-cuenta", hechos + " / " + cuentan));
     ventanasNivel.set(nivel, ventana);
-    window.sonidoEfecto?.("blip", { volumen: .3 });
+    window.sonidoEfecto?.("blip", { volumen: .114 });
     ventana.querySelector(".ventanita-barra").focus({ preventScroll: true });
   }
 
@@ -1062,20 +1071,24 @@
     const primera = [...datos.tocatas].sort((x, y) => x.fecha.localeCompare(y.fecha))[0];
     if (primera?.id === id) desbloquear("primera");
   }
+  // Una ficha de artista vista: en su página propia o (18.8) en una ventanita de Artistas o Tocatas (bm:artista)
+  function artistaVisto(datos, id) {
+    if (!(datos.artistas || []).some(a => a.id === id)) return;
+    desbloquear("groupie");
+    const porRegion = new Map((datos.artistas || []).map(a => [a.id, a.region]));
+    if (agregarA("artistas", id) >= 30) desbloquear("manager");
+    if (id === "vicente-vroppet-bravo") desbloquear("vroppet");  // EL CHACAL DE RODELILLO (15.4)
+    // BASURICAN PSYCHO: todas las fichas de artistas
+    if (estado.artistas.filter(a => porRegion.has(a)).length >= (datos.artistas || []).length) desbloquear("enciclopedia");
+    // ESTE PUERTO ESCURRE CULTURA: 15 fichas distintas de artistas de la región de Valparaíso
+    if (estado.artistas.filter(a => porRegion.get(a) === "Región de Valparaíso").length >= 15) desbloquear("porteno");
+  }
   window.datosListos?.then(datos => {
     const id = idDeFicha();
     if (pagina === "ficha") fichaVista(datos, id);
     document.addEventListener("bm:ficha", e => fichaVista(datos, e.detail.id));
-    if (pagina === "artista" && (datos.artistas || []).some(a => a.id === id)) {
-      desbloquear("groupie");
-      const porRegion = new Map((datos.artistas || []).map(a => [a.id, a.region]));
-      if (agregarA("artistas", id) >= 30) desbloquear("manager");
-      if (id === "vicente-vroppet-bravo") desbloquear("vroppet");  // EL CHACAL DE RODELILLO (15.4)
-      // BASURICAN PSYCHO: todas las fichas de artistas
-      if (estado.artistas.filter(a => porRegion.has(a)).length >= (datos.artistas || []).length) desbloquear("enciclopedia");
-      // ESTE PUERTO ESCURRE CULTURA: 15 fichas distintas de artistas de la región de Valparaíso
-      if (estado.artistas.filter(a => porRegion.get(a) === "Región de Valparaíso").length >= 15) desbloquear("porteno");
-    }
+    if (pagina === "artista") artistaVisto(datos, id);
+    document.addEventListener("bm:artista", e => artistaVisto(datos, e.detail.id));
   }).catch(() => {});
 
   // 13.9: lo que hacen las otras partes del sitio, con una sola señal:
@@ -1300,8 +1313,8 @@
     "otra:pagina-privacidad": ["#privacidad", "right:4px;bottom:4px;--giro:160deg"],
     "otra:pagina-feedback": ["#form-feedback", "right:6px;top:6px;--giro:12deg"],
     "otra:pagina-404": [".error-404", "left:6px;bottom:6px;--giro:-60deg"],
-    "artista:vicente-vroppet-bravo": ["main.ficha-artista", "right:4px;top:4px;--giro:8deg"],
-    "artista:flores": ["main.ficha-artista", "left:4px;bottom:4px;--giro:-120deg"],
+    "artista:vicente-vroppet-bravo": [".ficha-artista", "right:4px;top:4px;--giro:8deg"],  // 18.8: la página o la ventanita
+    "artista:flores": [".ficha-artista", "left:4px;bottom:4px;--giro:-120deg"],
     "ficha:2022-11-19-festival-no-somos-indies": [".figura-afiche", "right:-10px;bottom:22%;--giro:30deg"],
     "ficha:2024-11-01-festival-rizoma": [".desc-evento", "right:0;top:0;--giro:20deg"],
     "ficha:2025-04-12-antropofagia-en-valparaiso": [".figura-afiche", "left:-8px;top:-8px;--giro:-150deg"],
@@ -1391,12 +1404,15 @@
   // Los huevos de las fichas esperan a que la ficha exista.
   (window.datosListos || Promise.resolve()).finally(() => setTimeout(() => { esconderHuevo(); soltarRatita(); }, 600));
   document.addEventListener("bm:ficha", e => setTimeout(() => esconderHuevo(0, "ficha:" + e.detail.id, e.detail.raiz), 600));
+  document.addEventListener("bm:artista", e => setTimeout(() => esconderHuevo(0, "artista:" + e.detail.id, e.detail.raiz), 600));
 
   // ------------------------------------------------------------------
   // 7. Galletas de verdad: un aviso de cookies que no pide nada, una sola vez por navegador.
   // ------------------------------------------------------------------
   function galletas() {
     if (estado.galletas || pagina === "otra") return;
+    if (mostrando || cola.length) { setTimeout(galletas, 1500); return; }  // 18.8: después del aviso de logro, no encima
+    bajoLasBarras(false);
     const caja = nodo("div", "galletas ventana");
     caja.setAttribute("role", "region");
     caja.setAttribute("aria-label", "Aviso sobre cookies");

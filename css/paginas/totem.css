@@ -1,7 +1,9 @@
 /* ==========================================================================
-   La Ticketera (y cada entradas/<id>) como tótem de autoatención (18.0, js/totem.js). Gabinete de metal con el cartel
-   luminoso (el banner), la pantalla con bisel y la barra de pasos, y abajo el lector de pago, el teclado y la ranura
-   por donde sale la entrada. A los costados, tarjetas plastificadas: cómo funciona, ¿organizas una tocata? y AYUDA.
+   La Ticketera (y cada entradas/<id>) como tótem de autoatención (18.0, js/totem.js). 18.8: rehecha para que se lea
+   bien: el gabinete de metal lleva arriba el cartel luminoso como una franja (el logo, los cuatro pasos de la compra,
+   la impresora que saca la entrada y dos botones que abren «Cómo funciona» y «Preguntas» en ventanitas) y abajo la
+   pantalla con lo que está a la venta. La página baja entera (sin scroll adentro); la barra con sonido y movimiento
+   queda pegada abajo, como en los demás programas. Texto de leer a 16 px.
    Colores del aparato de cada estilo (--aparato-…, --pantalla-…) y del papel (--hoja-…).
    ========================================================================== */
 @layer sitio {
@@ -14,196 +16,201 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 16px 18px 14px;
-    border-radius: 28px 28px 10px 10px;
-    background: var(--tornillo) 12px 12px / 8px 8px no-repeat, var(--tornillo) calc(100% - 12px) 12px / 8px 8px no-repeat, var(--metal);
+    gap: 10px;
+    padding: 12px 14px 14px;
+    border-radius: 22px 22px 8px 8px;
+    background: var(--tornillo) 10px 10px / 8px 8px no-repeat, var(--tornillo) calc(100% - 10px) 10px / 8px 8px no-repeat, var(--metal);
     color: var(--aparato-tinta);
     box-shadow: inset 0 0 0 3px var(--aparato-sombra), inset 0 3px 0 6px color-mix(in srgb, var(--aparato-luz) 25%, transparent), 10px 12px 0 rgba(0, 0, 0, .45);
   }
-  /* el cartel luminoso */
-  .totem-cartel {
-    flex: none;
-    position: relative;
+
+  /* ---- la franja: el cartel luminoso, ahora de una línea ---- */
+  .totem .totem-franja.cab-seccion {
+    height: auto;
     overflow: hidden;
-    border: 6px solid #050505;
+    border: 5px solid #050505;
     border-radius: 14px 14px 4px 4px;
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--aparato-luz) 40%, #000), 0 0 26px color-mix(in srgb, var(--aparato-acento) 45%, transparent);
+    background: radial-gradient(120% 160% at 12% 0, color-mix(in srgb, var(--aparato-acento) 22%, transparent), transparent 60%), #0b0b0b;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--aparato-luz) 40%, #000), 0 0 22px color-mix(in srgb, var(--aparato-acento) 40%, transparent);
   }
-  .totem-cartel .cab-seccion.banner { margin: 0; }
-  /* la pantalla */
-  .totem-pantalla {
-    position: relative;
-    min-height: 0;
-    padding: 12px;
-    border: 14px solid #060606;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--pantalla) 35%, #0b0b0b);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--aparato-luz) 35%, #000), inset 0 0 30px rgba(0, 0, 0, .8);
+  /* lo que js/comun.js y js/ps2.js le ponen a cada banner (estrellas, barrido, HUD) no cabe en una franja: la alerta
+     del HUD baja a la barra (js/totem.js) */
+  .totem-franja::before,
+  .totem-franja > :is(.hud-ps2, .capa-estrellas, .barrido-senal) { display: none; }
+  .totem .totem-franja-interior.interior-cab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 10px 16px;
   }
-  .totem-pantalla::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 2px;
-    background: linear-gradient(115deg, rgba(255, 255, 255, .07) 0 22%, transparent 23%);
-    pointer-events: none;
+  .totem-franja .nombre-banner { flex: none; align-self: center; }
+  .totem .totem-franja .titulo-marca { margin: 0; line-height: 0; }
+  .totem .totem-franja .titulo-marca img { width: auto; height: 54px; max-height: none; }
+  /* los pasos de la compra: el de ahora prendido, los hechos con la tinta de la pantalla (aria-current="step",
+     js/totem.js). Se leen: los colores dan 4,5:1 o más en los 11 estilos. Van sobre el chorreo del logo. */
+  .totem-franja {
+    --paso-apagado: #b5b5b0;
+    --paso-hecho: var(--pantalla-tinta);
+    --paso-tinta: #050505;
   }
+  :root[data-paleta="w2k"] .totem-franja { --paso-hecho: #9fbcff; --paso-tinta: #fff; }
+  :root[data-paleta="calico"] .totem-franja { --paso-tinta: #fff; }
+  :root[data-paleta="fotocopia"] .totem-franja { --paso-hecho: #fff; --paso-tinta: #fff; --paso-apagado: #9a9a96; }
   .totem-pasos {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 480px;  /* con 480 cabe todo en una línea desde 1280 px de ancho */
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
-    margin: 0 0 12px;
+    min-width: 0;
+    margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: none;
   }
   .totem-pasos li {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 10px;
-    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%, 10px 50%);
+    gap: 8px;
+    min-width: 0;
+    padding: 9px 14px 9px 18px;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
     background: color-mix(in srgb, var(--pantalla-tinta) 12%, #111);
-    color: color-mix(in srgb, var(--pantalla-tinta) 55%, #777);
-    font: 400 1.05rem/1 "BM Terminal", var(--mono);
+    color: var(--paso-apagado);
+    font: 400 1.05rem/1.1 "BM Terminal", var(--mono);
     text-transform: uppercase;
   }
-  .totem-pasos li:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); }
-  .totem-pasos b { font: 400 1.2rem/1 "BM Segmentos", var(--mono); }
+  .totem-pasos li:first-child { padding-left: 12px; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+  .totem-pasos b { flex: none; font: 400 1.3rem/1 "BM Segmentos", var(--mono); }
   .totem-maquina[data-paso="1"] .totem-pasos li[data-paso="1"],
   .totem-maquina[data-paso="2"] .totem-pasos li[data-paso="2"],
   .totem-maquina[data-paso="3"] .totem-pasos li[data-paso="3"],
   .totem-maquina[data-paso="4"] .totem-pasos li[data-paso="4"] {
     background: var(--aparato-acento);
-    color: #fff;
-    text-shadow: 0 0 6px rgba(255, 255, 255, .6);
+    color: var(--paso-tinta);
   }
   .totem-maquina:is([data-paso="2"], [data-paso="3"], [data-paso="4"]) .totem-pasos li[data-paso="1"],
   .totem-maquina:is([data-paso="3"], [data-paso="4"]) .totem-pasos li[data-paso="2"],
-  .totem-maquina[data-paso="4"] .totem-pasos li[data-paso="3"] { color: var(--pantalla-tinta); }
-  .totem .totem-pantalla .seccion { width: auto; max-width: none; margin: 0; padding: 0; }
-  .totem .totem-pantalla .titular { justify-content: flex-start; margin: 0 0 10px; }
-  .totem .totem-pantalla .cinta-titulo { display: none; }
-  .totem .totem-pantalla .caja-titulo { transform: scale(.8) rotate(-.5deg); transform-origin: left center; }
-
-  /* el panel de abajo: lector, teclado e impresora (decorativos) */
-  .totem-panel {
-    flex: none;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 18px;
-    padding: 4px 6px 0;
-  }
-  .totem-lector {
-    display: grid;
-    gap: 6px;
-    justify-items: center;
-    color: color-mix(in srgb, var(--aparato-tinta) 80%, transparent);
-    font: 400 13px/1 "BM Esten", var(--display);
-    letter-spacing: .1em;
-  }
-  .totem-lector i {
-    width: 120px;
-    height: 16px;
-    border-radius: 3px;
-    background: linear-gradient(#000, #1a1a1a);
-    box-shadow: inset 0 3px 4px #000, 0 1px 0 var(--aparato-luz), 0 0 0 3px color-mix(in srgb, var(--aparato-acento) 70%, #000);
-  }
-  .totem-teclado { display: grid; grid-template-columns: repeat(6, 26px); gap: 4px; }
-  .totem-teclado i {
-    display: grid;
-    place-items: center;
-    height: 20px;
-    border-radius: 3px;
-    background: linear-gradient(color-mix(in srgb, var(--aparato-luz) 70%, #fff), color-mix(in srgb, var(--aparato-sombra) 30%, var(--aparato-luz)));
-    color: #111;
-    font: 700 11px/1 var(--mono);
-    font-style: normal;
-    box-shadow: 0 2px 0 var(--aparato-sombra);
-  }
+  .totem-maquina[data-paso="4"] .totem-pasos li[data-paso="3"] { color: var(--paso-hecho); }
+  /* la impresora, al lado del paso 4: cuando aparecen las entradas, la entrada sale por la ranura */
   .totem-impresora {
     position: relative;
-    justify-self: end;
-    width: 150px;
-    height: 16px;
+    flex: none;
+    width: 120px;
+    height: 48px;
+    overflow: hidden;
+  }
+  .totem-impresora::before {
+    content: "";
+    position: absolute;
+    z-index: 1;  /* la ranura va encima: la entrada sale de adentro */
+    inset: 4px 0 auto;
+    height: 12px;
     border-radius: 3px;
     background: linear-gradient(#000, #222);
-    box-shadow: inset 0 3px 4px #000, 0 1px 0 var(--aparato-luz);
+    box-shadow: inset 0 3px 4px #000, 0 1px 0 var(--aparato-luz), 0 0 0 2px color-mix(in srgb, var(--aparato-acento) 60%, #000);
   }
   .totem-boleto {
     position: absolute;
-    top: 8px;
-    left: 14px;
-    right: 14px;
+    top: 10px;
+    left: 12px;
+    right: 12px;
     height: 34px;
-    padding: 8px 6px 0;
+    padding: 9px 6px 0;
     background: repeating-linear-gradient(90deg, transparent 0 6px, rgba(0, 0, 0, .08) 6px 7px), var(--hoja);
     color: var(--hoja-tinta);
-    font: 400 11px/1 "BM Esten", var(--display);
+    font: 400 11px/1 "BM Esten", var(--display);  /* decorativo (aria-hidden) */
     font-style: normal;
     letter-spacing: .1em;
     text-align: center;
+    white-space: nowrap;
     clip-path: polygon(0 0, 100% 0, 100% 86%, 92% 100%, 84% 86%, 76% 100%, 68% 86%, 60% 100%, 52% 86%, 44% 100%, 36% 86%, 28% 100%, 20% 86%, 12% 100%, 4% 86%, 0 100%);
-    transform: translateY(-26px);
-    z-index: -1;
+    transform: translateY(-48px);  /* guardada, fuera de la vista */
   }
   @keyframes sacar-boleto { to { transform: translateY(0); } }
   .totem-maquina.imprimiendo .totem-boleto { animation: sacar-boleto .9s steps(9) forwards; }
   :root.quieto .totem-maquina.imprimiendo .totem-boleto { animation: none; transform: none; }
   @media (prefers-reduced-motion: reduce) { .totem-maquina.imprimiendo .totem-boleto { animation: none; transform: none; } }
-
-  /* ---- tarjetas plastificadas de los costados ---- */
-  .totem :is(.totem-instrucciones, .totem-ayuda, .totem-organiza) {
-    position: relative;
-    width: auto;
-    max-width: none;
-    margin: 0;
-    padding: 16px 16px 18px;
-    border-radius: 6px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, .5), transparent 30%), var(--hoja);
-    color: var(--hoja-tinta);
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5), 0 0 0 1px rgba(0, 0, 0, .35), 5px 6px 0 rgba(0, 0, 0, .4);
-  }
-  .totem :is(.totem-instrucciones, .totem-ayuda, .totem-organiza)::before {
+  /* los dos botones que abren las ventanitas */
+  .totem-ayudas { display: flex; flex: none; gap: 8px; margin-left: auto; }
+  .totem .totem-abrir { min-height: 40px; padding: 0 14px 0 10px; font-size: 16px; }
+  .totem .totem-abrir::before {
     content: "";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    width: 12px;
-    height: 12px;
-    margin-left: -6px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff, #8a8a8a 45%, #2a2a2a);
-    box-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+    flex: none;
+    width: 22px;
+    height: 22px;
+    background: url("../../assets/drive/icono-info.webp") center / contain no-repeat;
   }
-  .totem :is(.totem-instrucciones, .totem-ayuda) .titular { justify-content: flex-start; margin: 4px 0 10px; }
-  .totem :is(.totem-instrucciones, .totem-ayuda) .cinta-titulo { display: none; }
-  .totem :is(.totem-instrucciones, .totem-ayuda) .caja-titulo { transform: scale(.72) rotate(-1deg); transform-origin: left center; }
-  :root:is(*, [data-paleta]) .totem .pasos-ticketera { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; padding: 0; }
-  :root:is(*, [data-paleta]) .totem .dudas-ticketera { display: grid; grid-template-columns: 1fr; gap: 6px; }
-  :root:is(*, [data-paleta]) .totem .pasos-ticketera li {
-    min-height: 0;
-    padding: 8px 62px 8px 10px;
-    color: var(--hoja-tinta);
-    font: 400 .92rem/1.3 "BM Maquina", var(--mono);
-  }
-  .totem .pasos-ticketera li :is(img, svg) { max-width: 30px; max-height: 30px; }
-  .totem .pasos-ticketera li b { color: var(--hoja-tinta); background: color-mix(in srgb, var(--aparato-acento) 25%, transparent); }
-  .totem .totem-ayuda .caja-titulo::before { content: "? "; }
-  .totem .dudas-ticketera details { border-color: color-mix(in srgb, var(--hoja-tinta) 30%, transparent); }
-  .totem .dudas-ticketera summary { color: var(--hoja-tinta); font: 700 .95rem/1.3 Tahoma, var(--letra-texto); }
-  .totem .dudas-ticketera p { color: var(--hoja-tinta); font: 400 .95rem/1.4 Tahoma, var(--letra-texto); }
-  .totem .dudas-ticketera a { color: var(--hoja-tinta); }
-  .totem .totem-organiza .nota-organiza { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; transform: none; }
-  .totem .totem-organiza :is(h2, p, a) { color: var(--hoja-tinta); }
-  .totem .totem-organiza h2 { margin-top: 6px; font: 400 1.3rem/1.1 "BM Plumon", var(--display); }
+  .totem .totem-abrir-dudas::before { background-image: url("../../assets/drive/icono-pregunta.webp"); }
+  .totem .totem-abrir[aria-expanded="true"] { box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .45), inset -1px -1px 0 rgba(255, 255, 255, .35); }
 
-  /* ---- la base y el menú: botones del tótem ---- */
+  /* ---- la pantalla ---- */
+  .totem-pantalla {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 16px 18px 20px;
+    border: 8px solid #060606;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--pantalla) 35%, #0b0b0b);
+    color: var(--hueso);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--aparato-luz) 35%, #000), inset 0 0 30px rgba(0, 0, 0, .8);
+  }
+  .totem .totem-pantalla .seccion { width: auto; max-width: none; margin: 0; padding: 0; }
+  .totem-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 16px; }
+  .totem .totem-cabeza .titular { justify-content: flex-start; margin: 0; }
+  .totem .totem-pantalla .cinta-titulo { display: none; }
+  .totem .totem-cabeza .titular { zoom: .62; }  /* «zoom» achica también su lugar (scale lo dejaba del tamaño grande) */
+  .totem .totem-cabeza .caja-titulo { transform: rotate(-.5deg); }
+  .totem-cabeza .volver-ticketera { font-size: 16px; }
+  /* la pieza con el código de la próxima tocata (js/ps2.js) va al lado del título: sin las cintas, caía encima */
+  .totem .totem-cabeza .pz-cinta { position: static; translate: none; align-self: center; }
+  .totem-ayuda-venta { margin: 0; color: var(--hueso); font: 400 16px/1.4 var(--letra-texto); }
+
+  /* ---- las ventanitas de «Cómo funciona» y «Preguntas» (js/totem.js las abre, las mueve y las cierra) ---- */
+  .totem .totem-ventana {
+    width: min(420px, calc(100vw - 24px));
+    animation: none;
+    font-size: 16px;
+  }
+  .totem .totem-ventana.seccion-dudas { width: min(540px, calc(100vw - 24px)); }
+  html.js .totem-ventana:not(.abierta) { display: none; }
+  .totem-ventana:focus { outline: 0; }
+  .totem-ventana:focus-visible { outline: 3px solid var(--acido); outline-offset: 2px; }
+  .totem-ventana .ventanita-barra h2 { margin: 0; color: inherit; font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; }
+  .totem-ventana-cuerpo {
+    max-height: min(68dvh, 600px);
+    padding: 14px 16px 16px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  html:not(.js) .totem-ventana {
+    position: static;
+    width: auto;
+    max-width: 760px;
+    margin: 18px auto 0;
+  }
+  html:not(.js) .totem-ventana .ventanita-cerrar { display: none; }
+
+  /* ---- la nota para quien organiza: al pie de la pantalla ---- */
+  .totem-organiza { margin: 0; }
+  .totem .totem-organiza .nota-organiza { max-width: 760px; transform: none; }
+
+  /* ---- la base: sonido y movimiento, la alerta del HUD y el rótulo ---- */
   .totem-barra {
     background: linear-gradient(color-mix(in srgb, var(--aparato-sombra) 60%, var(--aparato)), var(--aparato-sombra));
     border-top: 2px solid #000;
+  }
+  .totem-alerta:empty { display: none; }
+  .totem .totem-alerta .hud-alerta {
+    position: static;
+    max-width: min(420px, 42vw);
+    pointer-events: auto;
   }
   .totem-rotulo {
     flex: 1 1 auto;
@@ -216,66 +223,59 @@
     white-space: nowrap;
     text-overflow: ellipsis;
   }
-  .totem [data-ranura="menu"] .localidades a {
-    border: 0;
-    border-radius: 6px;
-    background: linear-gradient(color-mix(in srgb, var(--aparato-luz) 60%, #fff), color-mix(in srgb, var(--aparato-sombra) 25%, var(--aparato-luz)));
-    color: #111;
-    font: 400 .85rem/1 "BM Esten", var(--display);
-    letter-spacing: .05em;
-    text-shadow: none;
-    box-shadow: 0 3px 0 var(--aparato-sombra);
-  }
-  .totem [data-ranura="menu"] .localidades a[aria-current="page"] { background: var(--aparato-acento); color: #fff; }
 
-  /* ================= computador ================= */
+  /* ================= computador: la página baja entera, sin scroll adentro ================= */
   @media (min-width: 1000px) {
-    html.en-programa .totem {
-      display: grid;
-      grid-template-columns: minmax(200px, 1fr) minmax(600px, 920px) minmax(220px, 1fr);
-      grid-template-rows: minmax(0, 1fr) auto;
-      grid-template-areas: "izq maquina der" "barra barra barra";
-      gap: 14px clamp(14px, 2vw, 30px);
+    html.en-programa:has(main.totem) body { height: auto; min-height: max(100dvh, 820px); overflow: visible; }
+    html.en-programa main.totem {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
       padding: 14px clamp(12px, 2vw, 30px) 0;
     }
-    html.en-programa .totem-costado { grid-area: izq; display: flex; flex-direction: column; gap: 16px; min-height: 0; padding: 4px 6px 12px; overflow: auto; overscroll-behavior: contain; }
-    html.en-programa .totem-instrucciones { transform: rotate(-1.2deg); }
-    html.en-programa .totem-organiza { transform: rotate(1deg); }
-    html.en-programa .totem-ayuda { grid-area: der; align-self: start; max-height: 100%; overflow: auto; transform: rotate(.8deg); }
-    html.en-programa .totem-maquina { grid-area: maquina; min-height: 0; margin-bottom: 12px; }
-    html.en-programa .totem-cartel .cab-seccion { zoom: .3; }
-    html.en-programa .totem-cartel .pantalla-fondo { display: none; }  /* como en la publicidad del messenger: ver messenger.css */
-    html.en-programa .totem-pantalla { flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; }
-    html.en-programa .totem > .totem-barra { grid-area: barra; }
-    html.en-programa .totem .afiches-venta { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    html.en-programa .totem-maquina { width: min(100%, 1480px); margin: 0 auto; }
+    html.en-programa .totem > .totem-barra { margin: auto calc(-1 * clamp(12px, 2vw, 30px)) 0; }
   }
 
-  /* ================= celular: el tótem de bolsillo ================= */
+  /* ================= celular: el tótem de bolsillo, en una columna ================= */
   @media (max-width: 999px) {
     .totem { display: flex; flex-direction: column; gap: 14px; padding: 0 0 14px; }
-    .totem-maquina { order: -1; margin: 0 8px; padding: 10px; border-radius: 18px 18px 8px 8px; }
-    .totem-pantalla { border-width: 8px; padding: 8px; }
-    .totem-pasos li { padding: 5px 6px; font-size: .85rem; }
-    .totem-pasos b { font-size: .95rem; }
-    .totem-panel { grid-template-columns: 1fr 1fr; }
-    .totem-teclado { display: none; }
-    .totem-lector i { width: 90px; }
-    .totem-impresora { width: 110px; }
-    .totem :is(.totem-instrucciones, .totem-ayuda, .totem-organiza) { margin: 0 12px; }
-    .totem-costado { display: contents; }
-    .totem-barra { margin: 0; }
-    .totem-rotulo { white-space: normal; font-size: 13px; text-align: center; }
+    .totem-maquina { margin: 8px 8px 0; padding: 8px; border-radius: 18px 18px 8px 8px; }
+    .totem .totem-franja-interior.interior-cab { justify-content: center; gap: 10px; padding: 10px; }
+    .totem .totem-franja .titulo-marca img { height: 46px; }
+    .totem-franja { display: flex; flex-direction: column; }
+    .totem .totem-franja .controles-banner { position: static; order: -1; align-self: flex-start; margin: 8px 0 0 8px; }
+    .totem-pasos { flex: 1 1 100%; }
+    .totem-pasos li { gap: 4px; padding: 7px 6px 7px 14px; font-size: 14px; }
+    .totem-pasos li:first-child { padding-left: 8px; }
+    .totem-pasos b { font-size: 1rem; }
+    .totem-impresora { display: none; }
+    .totem-ayudas { flex: 1 1 100%; justify-content: center; margin: 0; }
+    .totem .totem-abrir { flex: 1 1 0; max-width: 220px; }
+    .totem-pantalla { border-width: 6px; padding: 12px; }
+    .totem .totem-ventana {
+      position: fixed;
+      inset: auto 8px calc(var(--alto-menu, 56px) + 10px);  /* sobre el menú de abajo del celular, sin taparlo */
+      width: auto;
+      max-width: none;
+    }
+    .totem .totem-ventana.seccion-dudas { width: auto; }
+    .totem-ventana-cuerpo { max-height: 70dvh; }
+    .totem-barra { margin: 0; flex-wrap: wrap; justify-content: center; }
+    .totem-rotulo { white-space: normal; text-align: center; }
+    .totem .totem-alerta .hud-alerta { max-width: none; }
+  }
+  @media (max-width: 560px) {
+    /* en el celular, los pasos en dos filas: caben enteros y se leen */
+    .totem-pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .totem-pasos li, .totem-pasos li:first-child { justify-content: flex-start; padding: 8px 10px; font-size: 15px; clip-path: none; border-radius: 3px; }
+    .totem .totem-cabeza .titular { zoom: .8; }
   }
 
-  /* 18.3: en el estilo Ventanas, la Ticketera vuelve a tener de fondo la foto del escritorio de Windows XP
-     (assets/drive/terceros/xp-colina.webp). En computador cubre todo el programa; en celular queda arriba y el
-     contenido sigue sobre el turquesa de siempre. */
+  /* 18.8: en Nuevo Milenio la Ticketera tiene de fondo el verde azulado del escritorio de Windows 98 (la colina de
+     Windows XP pasó al fondo de todo el estilo, en capas). */
   :root[data-paleta="w2k"] main.totem {
-    background: url("../../assets/drive/terceros/xp-colina.webp") top center / 100% auto no-repeat, #008080;
-  }
-  @media (min-width: 1000px) {
-    :root[data-paleta="w2k"] main.totem {
-      background: url("../../assets/drive/terceros/xp-colina.webp") center 40% / cover no-repeat, #008080;
-    }
+    background: #008080;
   }
 }

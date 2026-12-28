@@ -10,7 +10,7 @@
     display: flex;
     flex-direction: column;
     width: min(1060px, calc(100vw - 28px));
-    height: min(calc(100dvh - 70px), 940px);
+    height: min(calc(100dvh - 116px), 940px);  /* 18.8: cabe bajo el menú rojo, sin taparlo (js/ventana-ficha.js) */
     min-width: 0;
   }
   .ventanita-ficha.al-frente { z-index: 61; }

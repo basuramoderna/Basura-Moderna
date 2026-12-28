@@ -63,19 +63,6 @@
     min-height: 28px;
     font: 400 var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
-  /* «Agarradera» punteada, como las toolbars de Internet Explorer */
-  .barra-sistema-interior::before,
-  .con-buscador .franja-interior::before,
-  .barra-anclas-interior::before {
-    content: "";
-    position: absolute;
-    left: -12px;
-    top: 50%;
-    width: 4px;
-    height: 70%;
-    transform: translateY(-50%);
-    background: radial-gradient(circle, rgba(255, 255, 255, .55) 0 1px, transparent 1.2px) 0 0 / 4px 4px;
-  }
   .barra-sistema-marca {
     display: flex;
     align-items: center;
@@ -271,9 +258,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 18px;
-  }
-  .con-buscador .franja-interior::before {
-    background-image: radial-gradient(circle, rgba(0, 0, 0, .55) 0 1px, transparent 1.2px);
   }
   .con-buscador .franja-interior {
     justify-content: center;
@@ -519,12 +503,10 @@
     left: auto;
     right: 0;
   }
-  .barra-anclas-interior::before {
-    height: 60%;
-    background-image: radial-gradient(circle, rgba(0, 0, 0, .45) 0 1px, transparent 1.2px);
-  }
+  /* 18.8: «Ir a:» y sus botones van al centro (cuando el buscador pasa a esta barra, sigue a la derecha) */
   .barra-anclas-rotulo {
     flex: none;
+    margin-left: auto;
     color: #555;
     font: 400 var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
@@ -533,6 +515,7 @@
     justify-content: flex-start;
     gap: 8px;
     min-width: 0;
+    margin-right: auto;
     overflow-x: auto;
     scrollbar-width: none;
   }
