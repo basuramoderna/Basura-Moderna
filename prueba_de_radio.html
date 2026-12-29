@@ -9,6 +9,7 @@
       18.9: prueba los videos de 66.6 EN VIVO (data/radio.json) como los pone la radio: tres reproductores de YouTube
       sin sonido, cada video hasta que suena o da error (máximo 2 s; los que no contestan se repiten al final con 6 s).
       No guarda nada ni cambia nada: solo muestra el puntaje y la lista de los que fallan. Sin enlaces desde el sitio.
+      18.10: «Ver» en cada falla la pone en un reproductor normal (con controles), para leer lo que dice YouTube.
     -->
     <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
     <style>
@@ -37,6 +38,11 @@
       th { color: var(--gris); font-weight: 400; }
       a { color: var(--acido); }
       .vacio { color: var(--gris); }
+      .visor { margin: 0 0 20px; }
+      .visor iframe { display: block; width: min(100%, 640px); aspect-ratio: 16 / 9; border: 1px solid #333; background: #000; }
+      .visor figcaption { margin-top: 6px; color: var(--gris); }
+      td button { min-height: 32px; padding: 0 10px; font-size: 14px; }
+      tr.mirando td { background: #1d2410; }
     </style>
   </head>
   <body>
@@ -58,9 +64,13 @@
       <progress id="avance" value="0" max="1" aria-label="Avance"></progress>
       <p id="estado" role="status">Cargando la lista…</p>
       <div class="reproductores" aria-hidden="true"></div>
+      <figure class="visor" id="visor" hidden>
+        <iframe id="visor-marco" title="Video con falla" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <figcaption id="visor-rotulo"></figcaption>
+      </figure>
       <table>
-        <thead><tr><th>#</th><th>Canción</th><th>Qué pasa</th><th>Link</th></tr></thead>
-        <tbody id="fallas"><tr><td colspan="4" class="vacio">Todavía nada.</td></tr></tbody>
+        <thead><tr><th>#</th><th>Canción</th><th>Qué pasa</th><th>Link</th><th><span class="vacio">Mirar</span></th></tr></thead>
+        <tbody id="fallas"><tr><td colspan="5" class="vacio">Todavía nada.</td></tr></tbody>
       </table>
     </main>
     <script>
@@ -70,7 +80,7 @@
         const MOTIVOS = { 2: "Link inválido", 5: "Error del reproductor", 100: "No existe o es privado", 101: "No se puede poner fuera de YouTube", 150: "No se puede poner aquí (bloqueado fuera de YouTube, pide edad o ya no existe)", auth: "YouTube pide iniciar sesión (edad, región o link roto)" };
         const $ = id => document.getElementById(id);
         const caja = document.querySelector(".reproductores");
-        let temas = [], corriendo = false, cuenta = {};
+        let temas = [], corriendo = false, cuenta = {}, mirando = null;
         const fallas = [];
         const minutos = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
 
@@ -134,11 +144,28 @@
             link.textContent = f.tema.id;
             for (const texto of [String(f.tema.n), f.tema.titulo, f.motivo]) { const td = document.createElement("td"); td.textContent = texto; tr.append(td); }
             const td = document.createElement("td"); td.append(link); tr.append(td);
+            const ver = document.createElement("button");
+            ver.type = "button";
+            ver.textContent = "Ver";
+            ver.setAttribute("aria-label", "Ver en el reproductor: " + f.tema.titulo);
+            ver.addEventListener("click", () => mirar(f));
+            const td2 = document.createElement("td"); td2.append(ver); tr.append(td2);
+            tr.classList.toggle("mirando", mirando === f.tema.id);
             return tr;
           });
-          if (!filas.length) { const tr = document.createElement("tr"); tr.innerHTML = '<td colspan="4" class="vacio">Ninguna falla.</td>'; filas.push(tr); }
+          if (!filas.length) { const tr = document.createElement("tr"); tr.innerHTML = '<td colspan="5" class="vacio">Ninguna falla.</td>'; filas.push(tr); }
           $("fallas").replaceChildren(...filas);
           $("copiar").disabled = !fallas.length;
+        }
+
+        // Una falla en un reproductor normal, como la vería alguien: con controles y el mensaje de YouTube a la vista
+        function mirar(f) {
+          mirando = f.tema.id;
+          $("visor-marco").src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(f.tema.id) + "?autoplay=1&playsinline=1&rel=0";
+          $("visor-rotulo").textContent = "#" + f.tema.n + " · " + f.tema.titulo + " · " + f.motivo;
+          $("visor").hidden = false;
+          $("visor").scrollIntoView({ block: "nearest" });
+          pintar();
         }
 
         // Reparte una lista entre los tres reproductores; devuelve los que no contestaron a tiempo
