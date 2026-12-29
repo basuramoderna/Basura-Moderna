@@ -2,6 +2,18 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.10
+
+- **Tarjetas de artista, 18 nuevas:** Abducción, A Veces Millä, Chico Eléctrico, Distancia Crítica, El Significado de las Flores, Fabe, Fco. Chandía, Frucola Frappé, Gomitas Ácidas, itamaldita, Jota Ampuero, Mai Maj7, Monito Guitarra, Mora Lucay, Playa Gótica, Seba Encina, Siniestra Pandora y Trazo Elina. Son 24 con dibujo.
+- **La tarjeta es la ficha:** en la ficha de cada artista el dibujo va de fondo de la cabecera (7:5, como la tarjeta) y el nombre, la procedencia, los géneros, las redes y los números van encima. En la esquina queda solo «Reclamar». El marco holográfico de antes no se muestra cuando hay tarjeta. En celular la cabecera crece con el texto y el dibujo se recorta.
+  - La procedencia lleva fondo de papel, para leerse sobre cualquier dibujo. El brillo de la rareza sigue al mouse en toda la cabecera.
+- **Experiencia continua:** la barra de cada equipada sube de a poco con el tiempo (se pone al día cada minuto), no un tirón por día. Bajo la tarjeta solo dice la rareza («Base»). En equipar_tarjetas.exe, el nombre y la rareza.
+  - La memoria guarda desde cuándo está equipada (la hora, no el día). Las tarjetas guardadas en la 18.9 se leen igual.
+- **Prueba de tarjetas** (`prueba_de_tarjetas`, sin enlaces desde el sitio): elige cualquier tarjeta y la muestra en sus cinco rarezas, con los mismos brillos. Tamaño inventario, menos movimiento y fondo claro. No toca la memoria: mirarla no la reclama.
+- **Prueba de la radio:** cada falla tiene «Ver», que la pone en un reproductor normal para leer lo que dice YouTube.
+- **Radio 66.6 EN VIVO** al día con la planilla: 260 canciones (antes 167), 985 min.
+- Privacidad: la fila de la memory card dice «desde cuándo» en vez de «desde qué día».
+
 ### Versión 18.9
 
 - **Prueba de la radio** (`prueba_de_radio`, sin enlaces desde el sitio): pasa los 167 videos de 66.6 EN VIVO por tres reproductores de YouTube sin sonido, como los pone la radio.

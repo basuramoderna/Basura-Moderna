@@ -1410,27 +1410,29 @@
 
   // ------------------------------------------------------------------
   // 8. Tarjetas de artista (18.9). Se reclaman en la ficha de cada artista, se equipan hasta 5 en el perfil basura
-  //    y cada una sube de rareza con los días que lleva equipada (cuentan los días que pasan, aunque no se entre).
-  //    La experiencia es de cada tarjeta y no se pierde al desequiparla. En la memoria: «tarjetas» ({id: {dias,
-  //    desde}}: dias juntados y desde qué día está equipada) y «equipadas» (5 ranuras); viajan en el .sav.
+  //    y cada una sube de rareza con el tiempo que lleva equipada (corre aunque no se entre; 18.10: de a poco, no
+  //    por día). La experiencia es de cada tarjeta y no se pierde al desequiparla. En la memoria: «tarjetas» ({id:
+  //    {dias, desde}}: días juntados, con decimales, y desde cuándo está equipada, en ms) y «equipadas» (5
+  //    ranuras); viajan en el .sav.
   //    Dibujos: assets/tarjetas/<id>.webp (herramientas/tarjetas.py); sin dibujo, la de relleno.
   // ------------------------------------------------------------------
   const RAREZAS = [["base", "Base", 0], ["laminada", "Laminada", 6], ["holografica", "Holográfica", 12], ["policroma", "Policroma", 30], ["negativa", "Negativa", 66]];
   const RANURAS = 5;
   const conDibujo = fetch("data/tarjetas.json").then(r => (r.ok ? r.json() : [])).then(l => new Set(l)).catch(() => new Set());
   const nombres = (window.datosListos || Promise.resolve({})).then(d => new Map((d.artistas || []).map(a => [a.id, a.nombre]))).catch(() => new Map());
-  const entreDias = (desde, hasta) => Math.max(0, Math.round((Date.parse(hasta) - Date.parse(desde)) / 864e5));
+  const desdeMs = d => (typeof d === "number" ? d : Date.parse(d + "T00:00:00-03:00")) || Date.now();  // la 18.9 guardaba el día («2026-12-28»)
+  const juntados = (t, ahora = Date.now()) => (t ? (Number(t.dias) || 0) + (t.desde ? Math.max(0, (ahora - desdeMs(t.desde)) / 864e5) : 0) : 0);
   const tarjetas = () => (estado.tarjetas && typeof estado.tarjetas === "object" ? estado.tarjetas : (estado.tarjetas = {}));
   const equipadas = () => {
     const l = Array.isArray(estado.equipadas) ? estado.equipadas : [];
     return estado.equipadas = Array.from({ length: RANURAS }, (_, i) => (l[i] && tarjetas()[l[i]] ? l[i] : null));
   };
-  const diasDe = id => { const t = tarjetas()[id]; return t ? (Number(t.dias) || 0) + (t.desde ? entreDias(t.desde, fechaChile()) : 0) : 0; };
+  const diasDe = id => juntados(tarjetas()[id]);
   const rarezaDe = id => { const d = diasDe(id); let i = 0; while (i + 1 < RAREZAS.length && d >= RAREZAS[i + 1][2]) i++; return i; };
-  const avanceDe = id => {  // [días hacia la siguiente, días que pide] o null en la última
+  const avanceDe = id => {  // cuánto lleva hacia la siguiente rareza, de 0 a 1 (1 en la última)
     const i = rarezaDe(id);
-    if (i + 1 >= RAREZAS.length) return null;
-    return [diasDe(id) - RAREZAS[i][2], RAREZAS[i + 1][2] - RAREZAS[i][2]];
+    if (i + 1 >= RAREZAS.length) return 1;
+    return Math.min(1, (diasDe(id) - RAREZAS[i][2]) / (RAREZAS[i + 1][2] - RAREZAS[i][2]));
   };
   function equipar(id, ranura) {
     const l = equipadas();
@@ -1441,7 +1443,7 @@
     const donde = l.indexOf(id);
     if (donde >= 0) l[donde] = null;
     l[ranura] = id;
-    if (!t.desde) t.desde = fechaChile();
+    if (!t.desde) t.desde = Date.now();
     guardar();
     pintarTarjetas();
   }
@@ -1455,8 +1457,7 @@
   }
   // Al cargar un .sav: cada tarjeta queda con la experiencia mayor y las 5 equipadas son las del archivo
   function tarjetasAlCargar(propia, cargada, equipadasPropias) {
-    const hoyCarga = fechaChile();
-    const dias = t => (t ? (Number(t.dias) || 0) + (t.desde ? entreDias(t.desde, hoyCarga) : 0) : 0);
+    const ahora = Date.now(), dias = t => juntados(t, ahora);
     const juntas = {};
     for (const fuente of [propia, cargada?.tarjetas]) {
       for (const [id, t] of Object.entries(fuente && typeof fuente === "object" ? fuente : {})) {
@@ -1467,11 +1468,11 @@
     estado.tarjetas = juntas;
     const l = Array.isArray(cargada?.equipadas) ? cargada.equipadas : Array.isArray(equipadasPropias) ? equipadasPropias : [];  // un .sav de antes de la 18.9 no trae ranuras: quedan las tuyas
     estado.equipadas = Array.from({ length: RANURAS }, (_, i) => (typeof l[i] === "string" && juntas[l[i]] ? l[i] : null));
-    for (const id of estado.equipadas) if (id) juntas[id].desde = hoyCarga;
+    for (const id of estado.equipadas) if (id) juntas[id].desde = ahora;
   }
 
   // Una tarjeta dibujada, con el brillo de su rareza (css/componentes/tarjetas.css). El brillo sigue al mouse.
-  function tarjetaVisual(id, { chica = false, rareza = rarezaDe(id) } = {}) {
+  function tarjetaVisual(id, { chica = false, rareza = rarezaDe(id), zona = null } = {}) {
     const caja = nodo("span", "tarjeta-bm");
     caja.dataset.rareza = RAREZAS[rareza][0];
     const img = Object.assign(nodo("img"), { alt: "", width: chica ? 448 : 1120, height: chica ? 320 : 800, decoding: "async", loading: "lazy" });
@@ -1481,15 +1482,15 @@
       img.src = src;
       caja.style.setProperty("--dibujo", `url("${new URL(src, document.baseURI).href}")`);  // el brillo se recorta con la forma del dibujo
     });
-    caja.addEventListener("pointermove", e => {
+    (zona || caja).addEventListener("pointermove", e => {  // en la ficha, el texto va encima: sigue al mouse en toda la cabecera
       const r = caja.getBoundingClientRect();
       caja.style.setProperty("--x", ((e.clientX - r.left) / r.width).toFixed(3));
       caja.style.setProperty("--y", ((e.clientY - r.top) / r.height).toFixed(3));
     });
-    caja.addEventListener("pointerleave", () => { caja.style.removeProperty("--x"); caja.style.removeProperty("--y"); });
+    (zona || caja).addEventListener("pointerleave", () => { caja.style.removeProperty("--x"); caja.style.removeProperty("--y"); });
     return caja;
   }
-  const describir = (id, nombre) => "Tarjeta de " + (nombre || id) + ", " + RAREZAS[rarezaDe(id)][1].toLowerCase() + ", " + diasDe(id) + (diasDe(id) === 1 ? " día" : " días") + " equipada";
+  const describir = (id, nombre) => { const d = Math.floor(diasDe(id)); return "Tarjeta de " + (nombre || id) + ", " + RAREZAS[rarezaDe(id)][1].toLowerCase() + ", " + d + (d === 1 ? " día" : " días") + " equipada"; };
 
   // Avisos: una ventanita chica con su OK, junto a lo que se apretó
   function aviso(titulo, texto, junto) {
@@ -1512,7 +1513,7 @@
     const boton = Object.assign(nodo("button", "boton-sistema tarjeta-reclamar"), { type: "button" });
     const pintar = () => {
       const tiene = !!tarjetas()[id];
-      figura.replaceChildren(tarjetaVisual(id, { rareza: tiene ? rarezaDe(id) : 0 }), boton);
+      figura.replaceChildren(tarjetaVisual(id, { rareza: tiene ? rarezaDe(id) : 0, zona: figura.closest(".hero-artista") }), boton);
       figura.firstChild.setAttribute("role", "img");
       figura.firstChild.setAttribute("aria-label", tiene ? describir(id, nombre) : "Tarjeta de " + nombre);
       boton.textContent = tiene ? "En tu inventario" : "Reclamar";
@@ -1551,9 +1552,10 @@
         b.setAttribute("aria-label", "Ranura " + (i + 1) + ": " + describir(id, n.get(id)) + ". Cambiar");
         b.append(tarjetaVisual(id));
         b.addEventListener("click", () => abrirEquipar(id, b));
-        const avance = avanceDe(id), barra = decorativo(nodo("span", "tarjeta-avance"));
-        barra.style.setProperty("--avance", avance ? avance[0] / avance[1] : 1);
-        celda.append(b, barra, nodo("span", "tarjeta-rareza", RAREZAS[rarezaDe(id)][1] + (avance ? " · " + avance[0] + "/" + avance[1] + " días" : "")));
+        const barra = decorativo(nodo("span", "tarjeta-avance"));
+        Object.assign(barra.dataset, { tarjeta: id, rareza: RAREZAS[rarezaDe(id)][0] });
+        barra.style.setProperty("--avance", avanceDe(id).toFixed(5));
+        celda.append(b, barra, nodo("span", "tarjeta-rareza", RAREZAS[rarezaDe(id)][1]));
         return celda;
       }));
     }
@@ -1600,7 +1602,6 @@
     ventanaEquipar.addEventListener("keydown", e => { if (e.key === "Escape") ventanaEquipar.querySelector(".ventanita-cerrar").click(); });
     ventanaEquipar.repintar = async () => {
       const n = await nombres, nombre = n.get(id) || id, puesta = equipadas().indexOf(id);
-      const avance = avanceDe(id);
       const ranuras = nodo("ol", "equipar-ranuras");
       ranuras.setAttribute("aria-label", "Elige la ranura para la tarjeta de " + nombre);
       equipadas().forEach((otra, i) => {
@@ -1613,7 +1614,7 @@
         li.append(b);
         ranuras.append(li);
       });
-      const datos = nodo("p", "equipar-datos", nombre + " · " + RAREZAS[rarezaDe(id)][1] + " · " + diasDe(id) + " días equipada" + (avance ? " · faltan " + (avance[1] - avance[0]) + " para " + RAREZAS[rarezaDe(id) + 1][1] : ""));
+      const datos = nodo("p", "equipar-datos", nombre + " · " + RAREZAS[rarezaDe(id)][1]);
       const quitarBoton = Object.assign(nodo("button", "boton-sistema", "Desequipar"), { type: "button", hidden: puesta < 0 });
       quitarBoton.addEventListener("click", () => quitar(id));
       cuerpo.replaceChildren(datos, ranuras, quitarBoton);
@@ -1624,6 +1625,14 @@
   botonInventario?.addEventListener("click", () => abrirInventario(botonInventario));
   pintarTarjetas();
   alCambiarEnOtraPestana.add(pintarTarjetas);
+  // La barra de cada equipada sube sola, de a poco; al llegar a la siguiente rareza se repinta la tarjeta
+  if (zonaEquipadas) setInterval(() => {
+    if (document.hidden) return;
+    for (const b of zonaEquipadas.querySelectorAll(".tarjeta-avance[data-tarjeta]")) {
+      if (RAREZAS[rarezaDe(b.dataset.tarjeta)][0] !== b.dataset.rareza) { pintarTarjetas(); return; }
+      b.style.setProperty("--avance", avanceDe(b.dataset.tarjeta).toFixed(5));
+    }
+  }, 60000);
 
   // ------------------------------------------------------------------
   // 7. Galletas de verdad: un aviso de cookies que no pide nada, una sola vez por navegador.

@@ -70,27 +70,47 @@
   :root.quieto .tarjeta-brillo { animation: none; transition: none; }
   @media (prefers-reduced-motion: reduce) { .tarjeta-brillo { animation: none; transition: none; } }
 
-  /* ---- En la ficha del artista ---- */
-  .tarjeta-ficha {
-    position: relative;
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-    width: clamp(220px, 24vw, 320px);
-    margin: 0;
-    filter: drop-shadow(4px 6px 0 rgba(0, 0, 0, .45));
+  /* ---- En la ficha del artista (18.10): la tarjeta es la cabecera; el nombre y los datos van encima y en la
+     esquina queda solo el botón. Mide 7:5 como el dibujo; si el texto no cabe (celular), crece y el dibujo se recorta. ---- */
+  :root:is(*, [data-paleta]) .hero-artista:has(> .tarjeta-ficha) {
+    aspect-ratio: 7 / 5;
+    padding: clamp(14px, 3vw, 30px);
+    padding-top: clamp(52px, 6vw, 64px);
+    border: 0;
+    overflow: visible;  /* con overflow escondido, aspect-ratio no deja crecer la cabecera cuando el texto no cabe */
+    border-radius: 5.5% / 7.7%;
+    background: var(--hoja, #e9e6dc);
+    box-shadow: 0 0 0 3px #0b0b0b, 0 22px 38px rgba(0, 0, 0, .55);
   }
-  .hero-artista:has(> .tarjeta-ficha) > .hero-artista-texto { grid-row: 1 / span 2; }
-  .hero-artista:has(> .tarjeta-ficha) > .hud-artista { grid-column: 2; grid-row: 2; }
+  .hero-artista:has(> .tarjeta-ficha)::before, .hero-artista:has(> .tarjeta-ficha)::after { display: none; }
+  .tarjeta-ficha {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border-radius: inherit;
+    pointer-events: none;  /* el texto de encima se puede tocar; el brillo sigue al mouse en toda la cabecera */
+  }
+  .tarjeta-ficha .tarjeta-bm { position: absolute; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; overflow: hidden; border-radius: inherit; }
+  .tarjeta-ficha .tarjeta-bm img { object-fit: cover; }
+  .tarjeta-ficha .tarjeta-brillo { -webkit-mask-size: cover; mask-size: cover; }
   .tarjeta-ficha .tarjeta-reclamar {
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: 12px;
+    right: 14px;
     min-height: 32px;
     padding: 0 12px;
     font-size: 14px;
+    pointer-events: auto;
   }
   .tarjeta-ficha .tarjeta-reclamar:disabled { opacity: .85; cursor: default; }
+  /* lo que no tenía fondo propio lo lleva, para leerse sobre cualquier dibujo */
+  :root:is(*, [data-paleta]) .hero-artista:has(> .tarjeta-ficha) .bajada-artista {
+    padding: 6px 10px;
+    border: 2px solid #0b0b0b;
+    background: var(--hoja, #e9e6dc);
+    color: var(--hoja-tinta, #0b0b0b);
+  }
+  .hero-artista:has(> .tarjeta-ficha) .codigo-ficha { top: 0; }
 
   /* ---- Perfil basura: las cinco equipadas, abajo de todo ---- */
   .tarjetas-equipadas { margin-top: 28px; }
@@ -167,8 +187,7 @@
   .ventana-tarjeta-aviso p { margin: 0 0 12px; font-size: 16px; }
 
   @media (max-width: 760px) {
-    .tarjeta-ficha { grid-column: auto; grid-row: auto; width: min(100%, 320px); }
-    .hero-artista:has(> .tarjeta-ficha) > :is(.hero-artista-texto, .hud-artista) { grid-column: auto; grid-row: auto; }
+    .hero-artista:has(> .tarjeta-ficha) .codigo-ficha { position: static; justify-self: start; }
     .fila-equipadas, .equipar-ranuras { gap: 6px; }
     .tarjeta-rareza { font-size: 13px; overflow-wrap: anywhere; }
   }
