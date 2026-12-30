@@ -1,8 +1,0 @@
-# Lo que la vista previa de Cloudflare (wrangler.jsonc) no publica
-.git
-.github
-herramientas
-wrangler.jsonc
-.assetsignore
-CNAME
-*.md

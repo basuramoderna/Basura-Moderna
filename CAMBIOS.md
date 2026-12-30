@@ -16,7 +16,6 @@ La barra negra de arriba se hace cargo de más cosas, y el buscador encuentra ca
   - cada tocata por su nombre cuando son pocas, con su ficha en ventanita donde la página la tiene; las entradas a la venta;
   - los discos de cada artista, las publicaciones y tipografías de Laucha y los logros por su nombre (los secretos, solo si ya los tienes);
   - la 66.6 en su ventana, RANDOM, BASURAWARE, NOISAAC y sin_señal.exe; «dj» lleva a La cabina y «memory card» al perfil.
-- **Vista previa en Cloudflare:** `wrangler.jsonc`, `.assetsignore` y `_headers` para que cada rama tenga su dirección de prueba en workers.dev (sin indexar en Google y sin `herramientas/`). basuramoderna.cl sigue en GitHub Pages.
 - **Pista de CÁLLATE:** «la nota musical de la barra negra de arriba» (antes «del pie de página»), también en la planilla.
 
 ### Versión 19.2
