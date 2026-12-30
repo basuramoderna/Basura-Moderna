@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 18.16
+# BASURAMODERNA.CL VERSIÓN 19.1
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -18,7 +18,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | Carpeta o archivo | Qué hay |
 |---|---|
 | `index.html` | Inicio, con interfaz propia (16.0): en celular y tablet, la franja «Próximas fechas» (18.12, la escribe `cartelera_celu.py` en el HTML); cartelera en mazo bajo la barra negra, banner, qué es Basura Moderna (el manifiesto y las fotos se abren en ventanas), contacto (tiras que se arrancan), colegas (carrusel de sellos y productoras amigas, `data/colegas.json`) y la memory card de los logros. |
-| `tocatas/index.html` | Tocatas: el muro de afiches por año (el archivo) y el mapa del circuito. Las fichas (de tocata y de artista) se abren en ventanitas (`js/ventana-ficha.js`). |
+| `tocatas/index.html` | Tocatas: el muro de afiches por año (el archivo) y el mapa del circuito. Las fichas (de tocata y de artista) se abren en ventanitas (`js/ventana-ficha.js`). Filtros (19.1): tocata, artista y ciudad, con dirección `?q=`, `?banda=`, `?ciudad=` y `?anio=` (el año sale de la línea de tiempo). |
 | `artistas/index.html` | Artistas: el directorio como un Messenger. Cada ficha de artista se abre en una ventanita, como las de tocata. |
 | `editorial.html` | Editorial Laucha, dentro de un Paint: Publicaciones, Haz tu fanzine, Tipografías y Habla Basura (cerrado por ahora). Se puede dibujar encima (`js/paint.js`: herramientas, sellos, texto con las tipografías de la editorial, capas, y todo también con teclado); cada sección tiene su dibujo, que se borra al cambiar de sección. |
 | `radio.html` | Warén FM: 66.6 EN VIVO, Frecuencia modulada, Videoteca (y Warén XM), Rotación semanal y La cabina. |

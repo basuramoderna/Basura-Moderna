@@ -295,36 +295,26 @@
     transition: background .12s, transform .12s;
     white-space: nowrap;
   }
-  .globo-ne b {
-    left: 16px;
-    bottom: 16px;
-  }
-  .globo-no b {
-    right: 16px;
-    bottom: 16px;
-  }
-  .globo-se b {
-    left: 16px;
-    top: 16px;
-  }
-  .globo-so b {
-    right: 16px;
-    top: 16px;
-  }
+  /* 19.1: --lejos (1 a 3, js/mapa.js) alarga la punta cuando el globo tiene que irse más lejos para no tapar a otro */
+  .pin-circuito { --d: calc(16px * var(--lejos, 1)); --p: calc(30px * var(--lejos, 1)); }
+  .globo-ne b { left: var(--d); bottom: var(--d); }
+  .globo-no b { right: var(--d); bottom: var(--d); }
+  .globo-se b { left: var(--d); top: var(--d); }
+  .globo-so b { right: var(--d); top: var(--d); }
   /* La punta del globo: un triángulo negro desde el punto exacto hasta el borde del cuadrito */
   .pin-circuito::before {
     content: "";
     position: absolute;
-    width: 30px;
-    height: 30px;
+    width: var(--p);
+    height: var(--p);
     left: 0;
-    top: -30px;
+    top: calc(-1 * var(--p));
     background: var(--negro-profundo);
     clip-path: polygon(0 100%, 50% 47%, 100% 47%);
     pointer-events: none;
   }
   .globo-no::before {
-    left: -30px;
+    left: calc(-1 * var(--p));
     transform: scaleX(-1);
   }
   .globo-se::before {
@@ -332,7 +322,7 @@
     transform: scaleY(-1);
   }
   .globo-so::before {
-    left: -30px;
+    left: calc(-1 * var(--p));
     top: 0;
     transform: scale(-1, -1);
   }

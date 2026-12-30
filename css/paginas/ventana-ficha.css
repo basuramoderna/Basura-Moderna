@@ -1,6 +1,6 @@
 /* ==========================================================================
    Fichas de tocata en ventanitas (18.1, js/ventana-ficha.js). Son ventanitas del sitio (cada estilo las viste como a
-   las otras: css/componentes/temas.css), más grandes porque llevan la ficha entera, con minimizar (a la bandeja de
+   las otras: css/componentes/temas.css), más grandes porque llevan la ficha entera, con minimizar (19.1: se pliega en su lugar; antes iba a la bandeja de
    abajo del muro) y pantalla completa. En celular se abren a pantalla completa. Al imprimir sale la del frente.
    ========================================================================== */
 @layer sitio {
@@ -61,33 +61,9 @@
   .ficha-en-ventana { width: auto; max-width: 1000px; margin: 0 auto; padding: 0; }
   .ficha-en-ventana .hero-tocata { margin-top: 6px; }
 
-  /* la bandeja: las fichas minimizadas, como en una barra de tareas, abajo del muro */
-  .bandeja-fichas {
-    position: fixed;
-    z-index: 9000;  /* encima de las ventanitas de ficha (js/ventana-ficha.js les sube la capa desde 800) */
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    max-width: 70vw;
-  }
-  .bandeja-fichas[hidden] { display: none; }
-  .bandeja-ficha {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    max-width: 240px;
-    height: 34px;
-    padding: 0 10px 0 6px;
-    border: 2px solid #000;
-    background: linear-gradient(#ffffff 0%, #f0efe9 55%, #d8d7d0 100%);
-    color: #0b0b0b;
-    font: 400 13px/1 var(--letra-sistema);
-    box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9890, 3px 3px 0 rgba(0, 0, 0, .55);
-    cursor: var(--cursor-mano);
-  }
-  .bandeja-ficha b { padding: 3px 4px 2px; background: var(--rojo); color: #fff; font-weight: 400; }
-  .bandeja-ficha span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .bandeja-ficha:is(:hover, :focus-visible) { background: linear-gradient(#ffffff, #fff2b8); }
+  /* 19.1: minimizada se pliega en su lugar: queda solo la barra con el nombre (js/ventana-ficha.js) */
+  .ventanita.ventanita-ficha.minimizada { height: auto !important; min-height: 0; resize: none; }
+  .ventanita-ficha.minimizada > .ventanita-ficha-cuerpo { display: none; }
 
   @media (max-width: 999px) {
     .ventanita.ventanita-ficha {
@@ -98,9 +74,9 @@
       animation: none;
     }
     .ventanita-ficha .ventanita-maximizar { display: none; }
+    .ventanita.ventanita-ficha.minimizada { bottom: auto !important; }  /* 19.1: plegada, solo la barra arriba */
     .ventanita-ficha .ventanita-barra { padding-block: 8px; }
     .ventanita-ficha :is(.ventanita-cerrar, .ventanita-minimizar) { width: 34px; height: 30px; }
-    .bandeja-fichas { position: fixed; left: 8px; right: 8px; bottom: calc(80px + env(safe-area-inset-bottom)); }
   }
 
   @media print {

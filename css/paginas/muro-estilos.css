@@ -6,16 +6,15 @@
    CSS, a 4 cuadros por segundo, y se queda quieto sin movimiento.
    ========================================================================== */
 @layer sitio {
-  /* ---- común a los 10: el año con letra, no con recorte ---- */
-  :root[data-paleta] .muro-anio-recorte,
-  :root[data-paleta] .muro-anio .chorreo { display: none; }
-  :root[data-paleta] .muro-anio-letras {
+  /* ---- común a los 10 (19.1): el año va con los recortes de Ignacio, como en Noctan; con letra solo los años que
+     todavía no tienen recorte (js/poste.js, RECORTES) ---- */
+  :root[data-paleta] .muro-anio.sin-recorte .muro-anio-letras {
     display: flex;
     gap: 1%;
     font-size: calc(150cqi / var(--letras, 4));
     line-height: 1;
   }
-  :root[data-paleta] .muro-anio-letras > span {
+  :root[data-paleta] .muro-anio.sin-recorte .muro-anio-letras > span {
     display: inline-block;
     flex: none;
     height: auto;
@@ -112,7 +111,7 @@
   :root[data-paleta="mate"] .poste .afiche-pie :is(h3, .meta) { color: #3dff7a; font-family: "BM Terminal", var(--mono); }
   :root[data-paleta="mate"] .poste .afiche-pie h3 { font-size: 1.1rem; }
   :root[data-paleta="mate"] .poste .afiche-fecha { background: #3dff7a; color: #030603; font-family: "BM Terminal", var(--mono); transform: none; text-shadow: none; }
-  :root[data-paleta="mate"] .poste .afiche-card:is(:hover, :focus-visible) { transform: translateY(-3px); box-shadow: 0 0 0 2px #3dff7a, 0 0 18px rgba(61, 255, 122, .5); }
+  :root[data-paleta="mate"] .poste .afiche-card:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px #3dff7a, 0 0 18px rgba(61, 255, 122, .5); }
   :root[data-paleta="mate"] .poste .ventana-filtros { background: #050905; color: #3dff7a; border: 1px solid #3dff7a; transform: none; box-shadow: 0 0 14px rgba(61, 255, 122, .2); }
   :root[data-paleta="mate"] .poste .ventana-filtros::before { opacity: 0; }
   :root[data-paleta="mate"] .poste .ventana-filtros::after { content: none; }
@@ -377,7 +376,7 @@
   :root[data-paleta="sinte"] .poste .afiche-card::after { opacity: 0; }
   :root[data-paleta="sinte"] .poste .afiche-pie :is(h3, .meta) { color: #f6d8ff; }
   :root[data-paleta="sinte"] .poste .afiche-fecha { background: #2bfdff; color: #12002b; text-shadow: none; box-shadow: 0 0 10px #2bfdff; }
-  :root[data-paleta="sinte"] .poste .afiche-card:is(:hover, :focus-visible) { transform: skewX(0) translateY(-5px) scale(1.035); box-shadow: 0 0 20px #ff6ec7, 0 0 34px #2bfdff; }
+  :root[data-paleta="sinte"] .poste .afiche-card:is(:hover, :focus-visible) { box-shadow: 0 0 20px #ff6ec7, 0 0 34px #2bfdff; }
   :root[data-paleta="sinte"] .poste .ventana-filtros { background: rgba(26, 6, 54, .92); color: #f6d8ff; border: 2px solid #2bfdff; box-shadow: 0 0 16px rgba(43, 253, 255, .5); transform: none; }
   :root[data-paleta="sinte"] .poste .ventana-filtros::before { opacity: 0; }
   :root[data-paleta="sinte"] .poste .ventana-filtros::after { content: none; }

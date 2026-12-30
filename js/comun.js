@@ -1613,9 +1613,8 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
 // En computador (1000 px o más), una página con main[data-programa] ocupa la pantalla entre la barra de sistema y el
 // pie (html.en-programa; css/componentes/programa.css hace el resto). El menú rojo queda arriba, igual en todas las
 // páginas (18.3). Sonido y movimiento, en computador, bajan a la barra del programa ([data-ranura=controles]); en
-// celular vuelven al banner. En Tocatas su consola sube a la altura del menú, a la izquierda, sobre el plano (18.5).
+// celular vuelven al banner. En Tocatas su consola va arriba de la columna del plano (19.1).
 (() => {
-  const menu = document.querySelector(".franja-localidades");
   const programa = document.querySelector("main[data-programa]");
   const ranura = document.querySelector('[data-ranura="controles"]'), mandos = document.querySelector(".poste-mandos");
   function ajustar() {
@@ -1623,7 +1622,9 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
     if (programa) document.documentElement.classList.toggle("en-programa", si);
     const caja = document.querySelector(".controles-banner"), banner = document.querySelector(".cab-seccion");
     if (caja && ranura && banner) si ? ranura.append(caja) : banner.append(caja);
-    if (mandos && menu) si ? menu.prepend(mandos) : programa?.prepend(mandos);
+    // 19.1: en computador, arriba de la columna del plano (antes en el menú rojo); en celular, arriba del muro
+    const plano = document.querySelector(".poste-plano");
+    if (mandos) si && plano ? plano.prepend(mandos) : programa?.prepend(mandos);
     document.dispatchEvent(new CustomEvent("bm:programa", { detail: { grande: si } }));
   }
   ARRIBA.addEventListener("change", ajustar);

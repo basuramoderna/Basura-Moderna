@@ -34,6 +34,15 @@
   .cuadernillo.doble .cuadernillo-libro { width: calc(var(--hoja-ancho) * 2); }
   /* cerrado: la tapa (lado derecho) queda al centro */
   .cuadernillo.doble .cuadernillo-libro[data-estado="cerrado"] { transform: translateX(-25%); }
+  /* 19.1: cerrado por detrás, la contraportada (lado izquierdo) queda al centro */
+  .cuadernillo.doble .cuadernillo-libro[data-estado="contra"] { transform: translateX(25%); }
+  .contraportada .hoja-cuerpo { justify-content: center; text-align: center; }
+  .contra-sitio { margin: auto 0 0; font: 400 13px/1.3 "BM Maquina", var(--mono); }
+  /* 19.1: los nombres [[ ]] del cuadernillo en rojo oscuro (el ácido no se leía sobre el papel) */
+  .cuadernillo .hoja .corchetes { color: var(--rojo-oscuro, #a3150f); }
+  /* 19.1: entre las flechas, qué se ve (Portada, Páginas 1–2…, Contraportada) y abajo el contador */
+  .cuadernillo-centro { display: grid; justify-items: center; gap: 2px; }
+  .cuadernillo-contador { margin: 0; font: 400 13px/1 var(--mono); opacity: .8; }
   .cuadernillo-lado {
     position: absolute;
     top: 0;
@@ -282,8 +291,10 @@
   }
   .esquina-adelante { right: 0; }
   .esquina-atras { left: 0; }
+  /* 19.1: el borde se puede tocar, pero ya no se dibuja la esquina doblada (se veía fuera de la hoja con el libro cerrado) */
+  .cuadernillo-esquina { top: 0; width: 34px; height: auto; }
   .cuadernillo-esquina::before {
-    content: "";
+    content: none;
     position: absolute;
     inset: 0;
     background: linear-gradient(135deg, transparent 50%, #d9cfb6 50%, #f6f0e0 78%, #cbbf9f);
@@ -296,8 +307,6 @@
   .esquina-atras:is(:hover, :focus-visible)::before { transform: scaleX(-1.5) scaleY(1.5); }
   .cuadernillo-esquina:disabled { display: none; }
   .cuadernillo-esquina:focus-visible { outline: 3px solid var(--acento); outline-offset: -3px; }
-  .cuadernillo-libro[data-estado="cerrado"] .esquina-adelante::before { animation: esquina-llama 2.4s steps(3) infinite; }
-  @keyframes esquina-llama { 0%, 75%, 100% { transform: scale(1); } 85% { transform: scale(1.45); } }
   .cuadernillo-mandos {
     display: flex;
     align-items: center;
