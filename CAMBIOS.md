@@ -2,6 +2,22 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.3
+
+La barra negra de arriba se hace cargo de más cosas, y el buscador encuentra casi todo.
+
+- **Barra negra:** a la izquierda BM//OS y el nombre del colectivo (sin el ratoncito de 18 px); al centro el buscador; a la derecha, en todas las páginas y también en celular:
+  - **sonido y movimiento**, que salen de todos los otros lugares (banners, la consola cromada de Tocatas y los botones 88×31 del pie). Las páginas de los juegos, que no tienen barra, los siguen teniendo en el pie;
+  - **66.6:** abre la radio en su ventana aparte, la que sigue sonando al cambiar de página. Su luz se prende en rojo mientras esa ventana suena (y el tema sale al pasar el mouse);
+  - **campanita:** un desplegable con la próxima tocata (abre su ficha) y tus últimos logros, con enlace a la memory card.
+  - Se fueron EN VIVO, CH 66.6, la señal, la batería y la hora, que eran de adorno (y el reloj trabajaba cada 15 s).
+- **Buscador:** además de tocatas, artistas, locales, rotación, videos y secciones, ahora encuentra:
+  - propiedades de pantalla, apariencia y mouse (abre BM//OS en esa pestaña) y cada estilo y mouse por su nombre (lo aplica ahí mismo);
+  - cada tocata por su nombre cuando son pocas, con su ficha en ventanita donde la página la tiene; las entradas a la venta;
+  - los discos de cada artista, las publicaciones y tipografías de Laucha y los logros por su nombre (los secretos, solo si ya los tienes);
+  - la 66.6 en su ventana, RANDOM, BASURAWARE, NOISAAC y sin_señal.exe; «dj» lleva a La cabina y «memory card» al perfil.
+- **Pista de CÁLLATE:** «la nota musical de la barra negra de arriba» (antes «del pie de página»), también en la planilla.
+
 ### Versión 19.2
 
 Ajustes de Tocatas sobre la 19.1.

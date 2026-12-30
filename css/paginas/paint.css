@@ -144,12 +144,7 @@
       grid-area: controles;
       padding: 4px 8px 8px;
     }
-    .paint-pie-izq .controles-banner {
-      position: static;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 4px;
-    }
+    .paint-pie-izq:empty { display: none; }  /* 19.3: sonido y movimiento se fueron a la barra negra */
 
     /* el lienzo: el fondo de Paint alrededor (con sus tiradores) y la hoja con el fondo del estilo */
     .paint-lienzo {

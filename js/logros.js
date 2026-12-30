@@ -473,6 +473,11 @@
     bloqueados: () => CUENTAN.filter(l => !estado.logros[l.id] && l.id !== "platino").map(({ id, nombre, pista, nivel }) => ({ id, nombre, pista, nivel })),
     nombre: () => estado.nombre || "",  // nombre de la partida (La cabina lo usa para quien llama)
     perfil: () => PERFILES.includes(estado.perfil) ? "assets/drive/perfil/" + estado.perfil + ".webp" : "",  // 13.9: su imagen (la cabina la pinta en verde)
+    // 19.3: la campanita de la barra negra (los últimos conseguidos, el más nuevo primero) y el buscador (los que no
+    // son secretos, más los secretos ya conseguidos)
+    recientes: n => LOGROS.filter(l => estado.logros[l.id]).map(l => ({ id: l.id, nombre: l.nombre, fecha: String(estado.logros[l.id]) }))
+      .sort((a, b) => (b.id === estado.ultimo) - (a.id === estado.ultimo) || b.fecha.localeCompare(a.fecha)).slice(0, n),
+    publicos: () => LOGROS.filter(l => !l.proximamente && (!secreto(l) || estado.logros[l.id])).map(l => ({ id: l.id, nombre: l.nombre, como: l.como, hecho: !!estado.logros[l.id] })),
     secretosBloqueados: () => LOGROS.filter(l => secreto(l) && !estado.logros[l.id] && l.pista).map(({ id, nombre, pista, nivel }) => ({ id, nombre, pista, nivel })),
     // Resultados especiales del buscador (js/y2k.js). Con «accion» se pueden elegir; sin ella son solo un aviso.
     buscador(texto) {

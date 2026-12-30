@@ -342,8 +342,7 @@
     const r = os.getBoundingClientRect();
     const datos = { titulo: "BM//OS", icono: "configuracion", sonido: "blip", clase: "ventanita-aviso-os", texto: "↖ Presiona BM//OS para cambiar el estilo y el mouse del sitio.",
       acciones: [["Abrir", () => { os.click(); }], ["Ahora no"]] };
-    const mandos = document.querySelector(".controles-banner")?.getBoundingClientRect();  // al lado, sin taparlos
-    const x = Math.max(8, r.left, mandos ? mandos.right + 12 : 0);
+    const x = Math.max(8, r.left);
     const listo = !document.hidden && !abiertas.length && ventanita({ ...datos, donde: { x: x + scrollX, y: r.bottom + 10 + scrollY }, comprobar: true });
     if (!listo) return setTimeout(() => avisoEstilos(intentos + 1), 6000);
     try { localStorage.setItem("bm-aviso-estilos", "1"); } catch {}

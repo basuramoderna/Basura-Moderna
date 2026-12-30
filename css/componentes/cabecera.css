@@ -77,12 +77,6 @@
     gap: 10px;
     min-width: 0;
   }
-  .barra-sistema-icono {
-    flex: none;
-    width: 18px;
-    height: 18px;
-    image-rendering: pixelated;
-  }
   .barra-sistema-os {
     flex: none;
     padding: 3px 8px;
@@ -119,68 +113,70 @@
     color: var(--hueso);
     font: var(--cuerpo-sistema)/1 var(--letra-sistema);
   }
-  /* 18.13: EN VIVO en pantallita LCD (letra verde sobre negro verdoso) con el punto rojo: el rojo queda para lo que se aprieta */
-  .barra-sistema-envivo {
-    display: inline-block;
-    padding: 2px 6px 1px;
+  /* 19.3: a la derecha, sonido y movimiento (la cápsula de cromo, js/comun.js), la 66.6 y la campanita */
+  .barra-sistema .controles-banner {
+    position: static;
+    inset: auto;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 11px;
+    box-shadow: inset 0 1px 0 #fff, 0 2px 0 #000;
+  }
+  .barra-sistema .controles-banner .boton-sonido { height: 30px; padding: 0 9px 0 7px; border-radius: 8px; }
+  .barra-sistema-radio,
+  .barra-sistema-campana {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 9px;
     border: 1px solid #000;
     background: #0c1505;
     color: var(--acido);
-    box-shadow: inset 0 0 0 1px #24380f;
-    animation: hud-latido 2s steps(1) infinite;
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
+    box-shadow: inset 0 0 0 1px #24380f, 2px 2px 0 var(--rojo);
+    cursor: var(--cursor-mano);
   }
-  .barra-sistema-envivo::first-letter {
-    color: var(--rojo);
+  .barra-sistema-radio:is(:hover, :focus-visible),
+  .barra-sistema-campana:is(:hover, :focus-visible, [aria-expanded="true"]) { background: #182a09; }
+  .barra-sistema-radio-luz {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3d4a30;
+    box-shadow: inset 0 -1px 1px rgba(0, 0, 0, .5);
   }
-  .barra-sistema-senal {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 12px;
-  }
-  .barra-sistema-senal i {
-    width: 3px;
-    height: 4px;
-    background: var(--acido);
-  }
-  .barra-sistema-senal i:nth-child(2) {
-    height: 6px;
-  }
-  .barra-sistema-senal i:nth-child(3) {
-    height: 9px;
-  }
-  .barra-sistema-senal i:nth-child(4) {
-    height: 12px;
-    background: #4a4a4a;
-  }
-  .barra-sistema-bateria {
-    position: relative;
-    width: 22px;
-    height: 11px;
-    border: 1px solid var(--hueso);
-  }
-  .barra-sistema-bateria::after {
-    content: "";
+  /* sonando en su ventana aparte: la luz roja de «al aire» */
+  .barra-sistema-radio.sonando .barra-sistema-radio-luz { background: var(--rojo); box-shadow: 0 0 6px var(--rojo); animation: hud-latido 2s steps(1) infinite; }
+  :root.quieto .barra-sistema-radio.sonando .barra-sistema-radio-luz { animation: none; }
+  .barra-sistema-campana { padding: 0 7px; }
+  .barra-sistema-avisos { position: relative; }
+  .barra-sistema-desplegable {
     position: absolute;
-    right: -4px;
-    top: 3px;
-    width: 2px;
-    height: 3px;
-    background: var(--hueso);
+    z-index: 20;
+    top: calc(100% + 10px);
+    right: 0;
+    display: grid;
+    gap: 12px;
+    width: min(300px, calc(100vw - 16px));
+    padding: 12px;
+    border: 1px solid var(--acido);
+    background: #0b0b0c;
+    color: var(--hueso);
+    box-shadow: 4px 4px 0 var(--rojo), 0 12px 24px rgba(0, 0, 0, .6);
+    font: 400 13px/1.3 var(--mono);
   }
-  .barra-sistema-bateria i {
-    position: absolute;
-    inset: 1px auto 1px 1px;
-    width: 35%;
-    background: var(--rojo);
-  }
-  .barra-sistema-reloj {
-    display: inline-flex;
-    gap: .5em;
-    color: var(--acido);
-    text-align: right;
-    white-space: nowrap;
-  }
+  .barra-sistema-desplegable[hidden] { display: none; }
+  .desplegable-titulo { margin: 0 0 6px; color: var(--acido); font: var(--cuerpo-sistema)/1 var(--letra-sistema); letter-spacing: .06em; text-transform: uppercase; }
+  .desplegable-tocata { display: grid; gap: 2px; color: #fff; text-decoration: none; }
+  .desplegable-tocata b { color: var(--rojo); text-transform: uppercase; }
+  .desplegable-tocata span { font-weight: 700; }
+  .desplegable-tocata small, .desplegable-logros small { color: #b9b6ad; font-size: 13px; }
+  .desplegable-tocata:is(:hover, :focus-visible) span { text-decoration: underline; }
+  .desplegable-logros { display: grid; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .desplegable-logros li { display: flex; justify-content: space-between; gap: 8px; }
+  .desplegable-vacio { margin: 0; color: #b9b6ad; }
+  .desplegable-mas { color: var(--acido); }
   /* 11.4: en computador la barra de sistema crece para que quepa el buscador, al centro */
   @media (min-width: 1001px) {
     .barra-sistema-interior {
@@ -610,9 +606,11 @@
     }
   }
 
+  @media (max-width: 380px) { .barra-sistema-radio-rotulo { display: none; } }  /* 19.3: en los más angostos, la radio es su luz */
+
   /* ---- Celular ---- */
   @media (max-width: 760px) {
-    /* Barra de sistema pegada arriba: solo BM//OS, la hora y la lupa */
+    /* Barra de sistema pegada arriba: BM//OS, sonido y movimiento, la radio, la campanita y la lupa (19.3) */
     .barra-sistema {
       position: sticky;
       top: 0;
@@ -622,17 +620,15 @@
       gap: 8px;
       min-height: 40px;
     }
-    .barra-sistema-nombre,
-    .barra-sistema-canal,
-    .barra-sistema-senal,
-    .barra-sistema-bateria,
-    .barra-sistema-fecha {
+    .barra-sistema-nombre {
       display: none;
     }
+    .barra-sistema-desplegable { position: fixed; top: calc(var(--alto-barra-sistema, 41px) + 6px); right: 8px; }
     .barra-sistema-estado {
-      gap: 10px;
+      gap: 6px;
       margin-left: auto;
-      padding-left: 10px;
+      padding-left: 8px;
+      border-left: 0;
     }
     .barra-sistema-lupa {
       display: inline-grid;

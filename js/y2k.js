@@ -17,23 +17,83 @@
   const CELULAR = "(max-width: 760px)", TABLET = "(max-width: 1000px)";
 
   // ------------------------------------------------------------------
-  // 1. Barra de sistema: junta la franja «Colectivo artístico Basura Moderna»
-  // con el «EN VIVO / reloj». En celular queda pegada arriba con BM//OS, la hora y la lupa.
+  // 1. Barra de sistema: a la izquierda BM//OS y «Colectivo artístico Basura Moderna»; al centro el buscador; a la
+  // derecha (19.3) sonido y movimiento (js/comun.js los deja en la franja y aquí se pasan), la radio y la campanita.
+  // Antes a la derecha iban EN VIVO, CH 66.6, señal, batería y la hora: eran de adorno.
   // ------------------------------------------------------------------
-  const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
-  // 17.3: armar un formateador de fechas es caro (en un celular lento, ~100 ms la primera vez): se arman una vez
-  const ZONA = "America/Santiago";
-  const FORMATO_HORA = new Intl.DateTimeFormat("es-CL", { timeZone: ZONA, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  const FORMATO_DIA = new Intl.DateTimeFormat("en-US", { timeZone: ZONA, weekday: "short" });
-  const FORMATO_FECHA = new Intl.DateTimeFormat("es-CL", { timeZone: ZONA, day: "2-digit", month: "2-digit" });
-  function relojChile() {
-    const ahora = new Date();
-    const hora = FORMATO_HORA.format(ahora);
-    const indice = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(FORMATO_DIA.format(ahora));
-    const fecha = FORMATO_FECHA.format(ahora).replace(/\D+/g, ".");
-    return { fecha: (DIAS[indice] || "") + " " + fecha, hora };  // «sáb 12.12», «04:14»
-  }
   let barraSistema = null;
+  // La radio: abre la 66.6 en su ventana aparte (senal.html), la que sigue sonando al cambiar de página. Se prende
+  // mientras esa ventana suena (avisa por el canal «bm-senal», js/senal.js).
+  function botonRadio() {
+    const boton = nodo("button", "barra-sistema-radio");
+    boton.type = "button";
+    boton.append(Object.assign(nodo("span", "barra-sistema-radio-luz"), { ariaHidden: "true" }), nodo("span", "barra-sistema-radio-rotulo", "66.6"));
+    const pintar = (sonando, tema) => {
+      boton.classList.toggle("sonando", sonando);
+      boton.setAttribute("aria-label", sonando ? "66.6 en vivo: sonando" + (tema ? " «" + tema + "»" : "") + ". Abrir su ventana" : "Abrir la 66.6 en vivo en una ventana aparte (sigue sonando al cambiar de página)");
+      boton.title = sonando && tema ? "Suena: " + tema : "66.6 en vivo";
+    };
+    pintar(false);
+    boton.addEventListener("click", () => {
+      open("senal.html", "senal666", "popup,width=236,height=280");
+      document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "magia" } }));  // como el ⧉ de la radio
+    });
+    if ("BroadcastChannel" in window) {
+      const canal = new BroadcastChannel("bm-senal");
+      canal.addEventListener("message", e => { if (e.data && "sonando" in e.data) pintar(!!e.data.sonando, e.data.tema); });
+      canal.postMessage({ pregunta: true });  // si la ventana ya estaba abierta, contesta cómo está
+    }
+    return boton;
+  }
+  // La campanita: un desplegable con la próxima tocata y los últimos logros, para no ocupar la barra.
+  const SVG_CAMPANA = '<svg viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v1h2v1h1v5h1v2h1v2H2v-2h1V8h1V3h1V2h2zM6 13h4v1H9v1H7v-1H6z"/></svg>';
+  function campanita() {
+    const caja = nodo("div", "barra-sistema-avisos");
+    const boton = nodo("button", "barra-sistema-campana");
+    boton.type = "button";
+    boton.innerHTML = SVG_CAMPANA;
+    boton.setAttribute("aria-label", "Avisos: la próxima tocata y tus últimos logros");
+    boton.setAttribute("aria-expanded", "false");
+    const panel = nodo("div", "barra-sistema-desplegable");
+    panel.id = "barra-sistema-desplegable";
+    panel.hidden = true;
+    boton.setAttribute("aria-controls", panel.id);
+    const seccion = (titulo, ...hijos) => { const s = nodo("section", "desplegable-seccion"); s.append(nodo("h2", "desplegable-titulo", titulo), ...hijos); return s; };
+    async function llenar() {
+      const datos = window.datosListos ? await window.datosListos.catch(() => null) : null;
+      const hoy = hoyEnChile();
+      const proxima = (datos?.cartelera || datos?.tocatas || []).filter(t => t.fecha >= hoy && !t.simulada).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+      let tocata;
+      if (proxima) {
+        tocata = enlace("", fichaURL(proxima.id), "desplegable-tocata");
+        tocata.append(nodo("b", "", fechaCL(proxima.fecha)), nodo("span", "", proxima.titulo), nodo("small", "", [proxima.sala, proxima.ciudad].filter(Boolean).join(" · ")));
+        tocata.addEventListener("click", e => { if (window.bmAbrirFicha) { e.preventDefault(); cerrar(); window.bmAbrirFicha("tocata", proxima.id); } });
+      } else tocata = nodo("p", "desplegable-vacio", "Próxima fecha por anunciar.");
+      const recientes = window.BM_LOGROS?.recientes?.(4) || [];
+      const lista = nodo("ul", "desplegable-logros");
+      recientes.forEach(l => { const li = nodo("li"); li.append(nodo("b", "", l.nombre), nodo("small", "", l.fecha)); lista.append(li); });
+      if (!recientes.length) lista.append(nodo("li", "desplegable-vacio", "Todavía ninguno."));
+      panel.replaceChildren(seccion("Próxima tocata", tocata), seccion("Últimos logros", lista, enlace("Ver tu memory card", "./#logros", "desplegable-mas")));
+    }
+    const fuera = e => { if (!caja.contains(e.target)) cerrar(); };
+    const tecla = e => { if (e.key === "Escape") { cerrar(); boton.focus(); } };
+    function cerrar() {
+      panel.hidden = true;
+      boton.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", fuera);
+      document.removeEventListener("keydown", tecla);
+    }
+    boton.addEventListener("click", async () => {
+      if (!panel.hidden) return cerrar();
+      await llenar();
+      panel.hidden = false;
+      boton.setAttribute("aria-expanded", "true");
+      document.addEventListener("pointerdown", fuera);
+      document.addEventListener("keydown", tecla);
+    });
+    caja.append(boton, panel);
+    return caja;
+  }
   function montarBarraSistema() {
     const franja = document.querySelector(".cabecera-identidad");
     if (!franja) return;
@@ -42,10 +102,9 @@
     // 18.8: es una región con nombre, para que el lector de pantalla la encuentre (antes quedaba fuera de toda región)
     franja.setAttribute("role", "region");
     franja.setAttribute("aria-label", "Barra del sistema");
+    const controles = franja.querySelector(".controles-banner");  // sonido y movimiento (js/comun.js)
     const interior = nodo("div", "ancho barra-sistema-interior");
     const izquierda = nodo("div", "barra-sistema-marca");
-    const icono = nodo("img", "barra-sistema-icono");
-    Object.assign(icono, { src: "assets/marcas/icono-rajon.png", alt: "", width: 18, height: 18 });
     const nombre = nodo("a", "barra-sistema-nombre");
     nombre.href = "./";  // 12.10: vuelve al inicio
     nombre.append(nodo("span", "barra-sistema-colectivo", "Colectivo artístico "), nodo("strong", "", "Basura Moderna"));
@@ -53,23 +112,11 @@
     os.type = "button";
     os.setAttribute("aria-haspopup", "dialog");
     os.title = "Propiedades de pantalla";
-    os.addEventListener("click", abrirTemas);
-    izquierda.append(icono, os, nombre);
+    os.addEventListener("click", () => abrirTemas());
+    izquierda.append(os, nombre);  // 19.3: sin el ratoncito de 18 px
     const derecha = nodo("div", "barra-sistema-estado");
-    const reloj = nodo("span", "barra-sistema-reloj");
-    const fecha = nodo("span", "barra-sistema-fecha"), hora = nodo("span", "barra-sistema-hora");
-    reloj.append(fecha, hora);
-    const pintarReloj = () => { const r = relojChile(); fecha.textContent = r.fecha; hora.textContent = r.hora; };
-    pintarReloj();
-    setInterval(() => { if (!document.hidden) pintarReloj(); }, 15000);
-    const indicadores = nodo("span", "barra-sistema-indicadores");
-    indicadores.setAttribute("aria-hidden", "true");
-    derecha.append(
-      Object.assign(nodo("span", "barra-sistema-envivo", "● EN VIVO"), { ariaHidden: "true" }),
-      Object.assign(nodo("span", "barra-sistema-canal", "CH 66.6"), { ariaHidden: "true" }),
-      Object.assign(nodo("span", "barra-sistema-senal"), { innerHTML: "<i></i><i></i><i></i><i></i>", ariaHidden: "true" }),
-      Object.assign(nodo("span", "barra-sistema-bateria"), { innerHTML: "<i></i>", ariaHidden: "true" }), reloj);
-    reloj.setAttribute("aria-hidden", "true");
+    if (controles) derecha.append(controles);
+    derecha.append(botonRadio(), campanita());
     interior.append(izquierda, derecha);
     franja.replaceChildren(interior);
     // En celular la barra se pega arriba: la barra de anclas necesita saber su alto.
@@ -154,7 +201,8 @@
   const PUNTEROS = [["flecha", "Selección normal"], ["mano", "Selección de vínculo"], ["texto", "Selección de texto"], ["espera", "Ocupado"],
     ["prohibido", "No disponible"], ["lupa-mas", "Acercar"], ["lupa-menos", "Alejar"], ["mira", "Selección de precisión"], ["mapa", "Mover el mapa"], ["arrastrar", "Arrastrar"]];
   let temaAlAbrir = null;
-  function abrirTemas() {
+  // 19.3: el buscador la abre en una pestaña ({ pestana: "mouse" }) o con un estilo o mouse ya elegido ({ clave, valor })
+  function abrirTemas(pedido) {
     precargarCursores();
     if (!dialogoTema) {
       dialogoTema = nodo("dialog", "ventana dialogo-tema");
@@ -275,9 +323,12 @@
     }
     temaAlAbrir = leerTema();
     marcar();
-    if (dialogoTema.open) return;
-    dialogoTema.show();  // 17.0: fija en pantalla y no modal: abrirla no mueve la página
-    moverTema((innerWidth - dialogoTema.offsetWidth) / 2, Math.min(170, innerHeight - dialogoTema.offsetHeight - 8));
+    if (!dialogoTema.open) {
+      dialogoTema.show();  // 17.0: fija en pantalla y no modal: abrirla no mueve la página
+      moverTema((innerWidth - dialogoTema.offsetWidth) / 2, Math.min(170, innerHeight - dialogoTema.offsetHeight - 8));
+    }
+    if (pedido?.pestana) dialogoTema.querySelector("#tema-pestana-" + pedido.pestana)?.click();
+    if (pedido?.valor) dialogoTema.querySelector(`input[name="${pedido.clave}"][value="${pedido.valor}"]`)?.click();  // se aplica como al tocarlo
   }
   montarBarraSistema();
 
@@ -313,7 +364,8 @@
   const ALIAS = [
     [/\bvalpo\b/, "valparaiso"], [/\bvina\b/, "vina del mar"], [/^calera$/, "la calera"],
     [/^(laucha|lucha|editorial)$/, "editorial laucha"], [/^(waren|radio|fm|66\.?6)$/, "waren fm"],
-    [/^(xm|tele)$/, "waren xm"], [/^logros?$/, "perfil basura"], [/^(stgo|santiasco)$/, "santiago"]
+    [/^(xm|tele)$/, "waren xm"], [/^(logros?|memory ?card|medallas)$/, "perfil basura"], [/^(stgo|santiasco)$/, "santiago"],
+    [/^(dj|toloza|dj toloza)$/, "la cabina"]
   ];
   const plano = t => normalizar(t).replace(/^["“«]+|["”»]+$/g, "");
   const conAlias = q => ALIAS.reduce((texto, [patron, valor]) => texto.replace(patron, valor), q);
@@ -321,15 +373,28 @@
   async function cargarIndice() {
     if (indice) return indice;
     const datos = window.datosListos ? await window.datosListos.catch(() => null) : null;
-    let salas = [];
+    let salas = [], editorial = {};
     try { salas = (await (await fetch("data/salas.json")).json()).salas || []; } catch {}
-    indice = { datos: datos || {}, salas };
+    try { editorial = await (await fetch("data/editorial.json")).json(); } catch {}  // 19.3: publicaciones y tipografías
+    indice = { datos: datos || {}, salas, editorial };
     return indice;
   }
   // 18.11: cada atajo con su ícono de escritorio (los del Drive que no se usaban: documentos, programas, red, iTunes, WMP…)
   const ICONOS_SECCION = { "Archivo de tocatas": "disco", "Artistas": "pintura", "Mapa del circuito": "globo", "Rotación semanal": "disco", "Videoteca": "disco", "Habla Basura": "chat",
     "Publicaciones": "documentos", "Tipografías": "documentos", "Haz tu fanzine": "programas", "Editorial Laucha": "programas", "66.6 En vivo": "nota", "Frecuencia modulada": "red",
     "Warén XM": "wmp", "La cabina": "suspender", "Perfil basura": "encendido", "Privacidad y uso de datos": "windows" };
+  // 19.3: lo que el buscador abre ahí mismo (ventanas y juegos): palabras con que se encuentra, título, detalle y qué hace
+  const ABRE = [
+    [["propiedades de pantalla", "pantalla", "apariencia", "estilo", "estilos", "bm//os", "bmos", "colores", "temas"], "Propiedades de pantalla", "BM//OS › Apariencia", () => abrirTemas({ pestana: "apariencia" })],
+    [["mouse", "cursor", "cursores", "puntero", "raton"], "Propiedades de pantalla", "BM//OS › Mouse", () => abrirTemas({ pestana: "mouse" })],
+    [["66.6 en vivo", "radio en vivo", "en vivo", "senal", "reproductor", "ventana de la radio"], "66.6 en vivo", "Abrir en una ventana aparte", () => document.querySelector(".barra-sistema-radio")?.click()],
+    [["random", "tragamonedas", "al azar", "pagina al azar"], "RANDOM", "Tirar la palanca de la tragamonedas", () => document.querySelector(".boton-azar")?.click()],
+    [["basuraware", "microjuegos", "nanojuego"], "BASURAWARE", "Jugar en una ventana aparte", () => abrirJuego("basuraware")],
+    [["noisaac", "noisac", "the bolsing of noisac"], "NOISAAC", "Jugar en una ventana aparte", () => document.dispatchEvent(new CustomEvent("bm:noisac"))],
+    [["sin senal", "dinosaurio", "juego sin internet"], "sin_señal.exe", "Jugar", () => document.dispatchEvent(new CustomEvent("bm:sin-senal"))]
+  ];
+  // Las fichas se abren en su ventanita donde la página las tiene (Tocatas, Messenger…); si no, se va a la ficha
+  const enVentana = (tipo, id) => window.bmAbrirFicha ? () => window.bmAbrirFicha(tipo, id) : undefined;
   function resultados(texto) {
     const original = plano(texto);
     if (original.length < 2 || !indice) return [];
@@ -346,11 +411,27 @@
       const ficha = id && (tipo === "tocatas" ? (datos.tocatas || []).find(t => t.id === id) : (datos.artistas || []).find(a => a.id === id));
       if (ficha) lista.push({ nombre: codigoFicha(tipo, id) + " · " + (ficha.titulo || ficha.nombre), seccion: tipo === "tocatas" ? "Archivo de tocatas" : "Artistas", ruta: tipo === "tocatas" ? "Tocatas › Archivo › Ficha" : "Tocatas › Artistas › Ficha", href: tipo === "tocatas" ? fichaURL(id) : fichaArtistaURL(id) });
     }
+    const largo = q.length >= 3;  // con dos letras saldría media lista
+    if (largo) ABRE.filter(([palabras]) => palabras.some(w => w.startsWith(q) || w.startsWith(original) || q.startsWith(w)))
+      .forEach(([, titulo, detalle, accion]) => lista.push({ titulo, detalle, accion }));
+    if (largo) for (const [clave, opciones, rotulo] of [["paleta", PALETAS, "Estilo"], ["cursor", CURSORES, "Mouse"]])
+      opciones.filter(([, nombre]) => normalizar(nombre).includes(q)).slice(0, 2).forEach(([valor, nombre]) =>
+        lista.push({ nombre: rotulo + " «" + nombre + "»", seccion: "Propiedades de pantalla", ruta: "BM//OS › " + (clave === "paleta" ? "Apariencia" : "Mouse"), href: "#", accion: () => abrirTemas({ clave, valor }) }));
     const tocatas = (datos.tocatas || []).filter(t => coincide([t.titulo, t.sala, t.ciudad, ...(t.bandas || [])]));
-    if (tocatas.length) lista.push({ que: dicho, seccion: "Archivo de tocatas", ruta: "Tocatas › Archivo · " + plural(tocatas.length, "tocata", "tocatas"), href: "tocatas/?q=" + encodeURIComponent(dicho) + "#archivo" });
+    // 19.3: si son pocas, cada una con su ficha (en su ventanita donde se puede); si son más, todas en el archivo
+    if (tocatas.length && tocatas.length <= 3) tocatas.forEach(t =>
+      lista.push({ nombre: t.titulo, seccion: "Archivo de tocatas", ruta: "Tocatas › " + fechaCL(t.fecha) + (t.ciudad ? " · " + t.ciudad : ""), href: fichaURL(t.id), accion: enVentana("tocatas", t.id) }));
+    const hoy = hoyEnChile();
+    (datos.cartelera || []).filter(t => t.fecha >= hoy && !t.simulada && !t.entradaLiberada && (t.entrada || t.tramos?.length) && coincide([t.titulo, ...(t.bandas || [])])).slice(0, 2)
+      .forEach(t => lista.push({ nombre: "Entradas para " + t.titulo, seccion: "Ticketera", ruta: "Ticketera › " + fechaCL(t.fecha), href: "entradas/" + t.id + ".html" }));
+    if (tocatas.length > 3) lista.push({ que: dicho, seccion: "Archivo de tocatas", ruta: "Tocatas › Archivo · " + plural(tocatas.length, "tocata", "tocatas"), href: "tocatas/?q=" + encodeURIComponent(dicho) + "#archivo" });
     const artistas = (datos.artistas || []).filter(a => (a.tocatas.length || a.afiches.length || a.fotos.length) && coincide([a.nombre, ...(a.alias || [])]));
     const exacto = artistas.find(a => normalizar(a.nombre) === original) || (artistas.length === 1 ? artistas[0] : null);
-    if (exacto) lista.push({ nombre: exacto.nombre, seccion: "Artistas", ruta: "Tocatas › Artistas › Ficha", href: fichaArtistaURL(exacto.id) });
+    if (exacto) lista.push({ nombre: exacto.nombre, seccion: "Artistas", ruta: "Tocatas › Artistas › Ficha", href: fichaArtistaURL(exacto.id), accion: enVentana("artistas", exacto.id) });
+    // 19.3: los discos de cada artista (su discografía), a su ficha
+    if (largo) (datos.artistas || []).filter(a => a.tocatas.length || a.afiches.length || a.fotos.length)
+      .flatMap(a => (a.discografia || []).filter(d => d?.titulo && normalizar(d.titulo).includes(q)).map(d => [a, d])).slice(0, 3)
+      .forEach(([a, d]) => lista.push({ nombre: d.titulo + " de " + a.nombre, seccion: "Artistas", ruta: "Ficha › Discografía" + (d.anio ? " · " + d.anio : ""), href: fichaArtistaURL(a.id), accion: enVentana("artistas", a.id) }));
     if (artistas.length > 1) lista.push({ que: dicho, seccion: "Artistas", ruta: "Artistas · " + plural(artistas.length, "artista", "artistas"), href: "artistas/?artista=" + encodeURIComponent(dicho) });
     const vistos = new Set();
     salas.filter(s => s.sigla && coincide([s.nombre, s.lugar, s.ciudad, s.sigla])).forEach(s => {
@@ -367,11 +448,20 @@
       ? { nombre: rotacion[0].tema + " de " + rotacion[0].banda, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "radio#rotacion" }
       : { que: dicho, seccion: "Rotación semanal", ruta: "Radio › Rotación semanal", href: "radio#rotacion" });
     if ((radio.videos || []).some(v => coincide([v.titulo, v.credito]))) lista.push({ que: dicho, seccion: "Videoteca", ruta: "Radio › Videoteca", href: "radio#videoteca-seccion" });
+    // 19.3: publicaciones y tipografías de Laucha, y los logros por su nombre (los secretos, solo si ya los tienes)
+    const { editorial = {} } = indice;
+    if (largo) (editorial.ejemplos || []).filter(e => e.titulo && normalizar(e.titulo).includes(q)).slice(0, 2)
+      .forEach(e => lista.push({ nombre: e.titulo, seccion: "Publicaciones", ruta: "Editorial › Publicaciones", href: "editorial#publicaciones" }));
+    if (largo) (editorial.tipografias || []).filter(t => t.nombre && normalizar(t.nombre).includes(q)).slice(0, 2)
+      .forEach(t => lista.push({ nombre: t.nombre, seccion: "Tipografías", ruta: "Editorial › Tipografías", href: "editorial#tipografias" }));
+    if (largo) (window.BM_LOGROS?.publicos?.() || []).filter(l => l.nombre && normalizar(l.nombre).includes(q)).slice(0, 2)
+      .forEach(l => lista.push({ nombre: "Logro «" + l.nombre + "»", seccion: "Perfil basura", ruta: "Memory card · " + (l.hecho ? "conseguido" : "por conseguir"), href: "./#logros" }));
     SUBTITULOS.filter(([titulo]) => { const t = normalizar(titulo); return t.includes(q) || t.includes(original); })
       .forEach(([titulo, pagina, href]) => lista.push({ ir: true, seccion: titulo, ruta: pagina, href }));
     // Resultados especiales de los logros (js/logros.js) que se pueden elegir: van primero.
     const especiales = (window.BM_LOGROS?.buscador?.(texto) || []).filter(e => e.accion);
-    return [...especiales, ...lista].slice(0, 8);
+    const vistosR = new Set();  // BASURAWARE y NOISAAC también salen de js/logros.js: una vez
+    return [...especiales, ...lista].filter(o => { const k = [o.titulo, o.nombre, o.que, o.seccion].join("|"); return !vistosR.has(k) && vistosR.add(k); }).slice(0, 10);
   }
 
   // Frecuencias impresas: códigos «BM#…» que solo existen en papel. Si el código es real,
@@ -482,7 +572,7 @@
       } else if (!opciones.length && !avisos.length) {
         const vacio = nodo("li", "buscador-vacio");
         vacio.setAttribute("role", "presentation");
-        vacio.append(nodo("strong", "", "Sin señal. "), "Prueba con una banda, un local o una ciudad.");
+        vacio.append(nodo("strong", "", "Sin señal. "), "Prueba con una banda, una tocata, un disco, un estilo o un logro.");
         lista.append(vacio);
       }
       opciones.forEach((o, i) => {
@@ -493,15 +583,14 @@
         const a = enlace("", o.href || "#");
         a.tabIndex = -1;
         // 13.8: ícono de escritorio según qué es (recursos del colectivo, assets/drive)
-        const icono = o.accion ? "sonrisa" : ICONOS_SECCION[o.seccion] || (o.ir ? "ejecutar" : "carpeta");
+        const icono = o.accion && !o.nombre ? "sonrisa" : ICONOS_SECCION[o.seccion] || (o.ir ? "ejecutar" : "carpeta");
         a.append(Object.assign(nodo("span", "buscador-icono buscador-icono-" + icono), { ariaHidden: "true" }));
-        if (o.accion) {
-          a.append(nodo("span", "buscador-que", o.titulo), nodo("small", "buscador-pagina", o.detalle || ""));
-          a.addEventListener("click", e => { e.preventDefault(); o.accion(); campo.value = ""; cerrar(); });
-        } else if (o.ir) a.append(nodo("span", "buscador-que", "Ir a "), nodo("strong", "buscador-seccion", o.seccion));
+        if (o.accion) a.addEventListener("click", e => { e.preventDefault(); o.accion(); campo.value = ""; cerrar(); });
+        if (o.accion && !o.nombre) a.append(nodo("span", "buscador-que", o.titulo), nodo("small", "buscador-pagina", o.detalle || ""));
+        else if (o.ir) a.append(nodo("span", "buscador-que", "Ir a "), nodo("strong", "buscador-seccion", o.seccion));
         else if (o.nombre) a.append(nodo("span", "buscador-que", o.nombre), " en ", nodo("strong", "buscador-seccion", o.seccion));
         else a.append(nodo("span", "buscador-que", "“" + o.que + "”"), " en ", nodo("strong", "buscador-seccion", o.seccion));
-        if (!o.accion) a.append(nodo("small", "buscador-pagina", o.ruta));
+        if (o.nombre || !o.accion) a.append(nodo("small", "buscador-pagina", o.ruta));
         item.append(a);
         item.addEventListener("pointerdown", e => e.preventDefault());  // que el campo no pierda el foco antes del clic
         lista.append(item);
