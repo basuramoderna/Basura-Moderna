@@ -1662,8 +1662,10 @@
   // ------------------------------------------------------------------
   // 18.12: no en Radio, Ticketera ni Entradas (tapaba el panel y la compra); en el resto, después del primer gesto
   function galletas() {
-    if (estado.galletas || ["otra", "radio", "ticketera", "entradas"].includes(pagina)) return;
-    if (!huboGesto || mostrando || cola.length) { setTimeout(galletas, 1500); return; }  // 18.8: después del aviso de logro, no encima
+    if (estado.galletas || ["otra", "radio", "ticketera", "entradas"].includes(pagina) || document.querySelector(".galletas")) return;
+    // 18.14: sin gesto todavía, espera uno (antes revisaba cada 1,5 s para siempre, también en reposo)
+    if (!huboGesto) { for (const t of ["pointerdown", "keydown"]) addEventListener(t, () => setTimeout(galletas, 1500), { once: true }); return; }
+    if (mostrando || cola.length) { setTimeout(galletas, 1500); return; }  // 18.8: después del aviso de logro, no encima
     bajoLasBarras(false);
     const caja = nodo("div", "galletas ventana");
     caja.setAttribute("role", "region");
