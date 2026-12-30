@@ -128,7 +128,7 @@
     charla.replaceChildren();
     const cabeza = nodo("div", "messenger-charla-cabeza");
     const foto = nodo("span", "messenger-foto");
-    const src = c ? avatar(c.a) : "assets/marcas/icono-180.png";
+    const src = c ? avatar(c.a) : "assets/marcas/icono-112.webp";  // 18.16: 112 px en WebP (7 KB) en vez del PNG de 180 px (31 KB) para un avatar de 56 px
     if (src) foto.append(imagen(src, ""));
     else foto.append(nodo("span", "messenger-iniciales", c.a.nombre.replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).slice(0, 2).map(p => p[0]).join("").toUpperCase()));
     const titulo = nodo("div", "messenger-para");

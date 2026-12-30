@@ -1002,9 +1002,11 @@
   .en-vivo-avance span {
     display: block;
     height: 100%;
-    width: 0;
+    /* 18.16: avanza recortando (clip-path) en vez de cambiar el ancho: el ancho rehacía el diseño de la página
+       60 veces por segundo mientras duraba la transición, o sea siempre. Se ve igual: las rayas no se estiran. */
+    clip-path: inset(0 100% 0 0);
     background: repeating-linear-gradient(90deg, var(--rojo) 0 6px, var(--rojo-claro, #ff8c7a) 6px 8px);
-    transition: width 1s linear;
+    transition: clip-path 1s linear;
   }
   /* 14.2: Sintonizar es la tecla de encendido de un equipo: gruesa, con el símbolo ⏻ y una luz que se
      prende sonando; el volumen de la señal va justo debajo */

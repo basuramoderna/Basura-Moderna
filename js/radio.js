@@ -972,7 +972,7 @@ function iniciarEnVivo(vivo = {}) {
       pintarHistorial();
       sonando = i;
     }
-    relleno.style.width = pct.toFixed(2) + "%";
+    relleno.style.clipPath = "inset(0 " + (100 - pct).toFixed(2) + "% 0 0)";  // 18.16: recorte, no ancho (ver css/paginas/radio.css)
     avance.setAttribute("aria-valuenow", String(Math.round(pct)));
     reproductor.revisar(i);
   };

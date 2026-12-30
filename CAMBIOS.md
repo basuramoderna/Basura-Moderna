@@ -2,6 +2,15 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.16
+
+Revisión de rendimiento de todas las páginas (celular lento simulado y computador). Nada cambia a la vista.
+
+- **Radio en reposo:** la barra de avance del tema cambiaba de ancho con una transición de 1 s que se repetía cada segundo, así que la página rehacía su diseño unas 57 veces por segundo sin parar. Ahora avanza recortándose (`clip-path`): el diseño se rehace menos de una vez por segundo y el procesador en reposo baja de 59 % a 45 % (celular simulado 4× más lento). Las rayas de la barra se ven igual.
+- **Ticketera en computador:** las tarjetas, que miden 278 px, bajaban el afiche de 1040 px (unos 745 KB entre las cuatro). Ahora el navegador elige entre la miniatura, la de celular y la mediana según la pantalla: unos 130 KB en una pantalla común. La página de entradas también elige la que le calza.
+- **Logos de Basura Tickets y de Amigos, vecinos, parientes:** versión de 760 px para computador (40 y 48 KB en vez de 80 y 88 KB). El celular sigue con la grande.
+- **Avatar de Messenger** (el que sale sin contacto elegido): WebP de 112 px, 7 KB en vez del PNG de 180 px de 31 KB.
+
 ### Versión 18.15
 
 - **Filtros de Artistas:** si la página se abría en una ventana angosta y después se agrandaba, género y año quedaban plegados y sin botón para abrirlos. Ahora se abren solos al pasar a computador.
