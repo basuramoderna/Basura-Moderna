@@ -42,10 +42,11 @@
   92% { clip-path: none; transform: translateX(3px); filter: drop-shadow(-3px 0 var(--magenta)) drop-shadow(3px 0 var(--cian)); }
 }
 
+/* 18.11: con transform, como la versión táctil: el mismo recorrido (de -20 % a 110 % del banner, 8,125 veces su
+   alto) sin recalcular el diseño ni contar como salto de página */
 @keyframes barrido {
-  0% { top: -20%; }
-  14% { top: 110%; }
-  100% { top: 110%; }
+  0% { transform: translateY(0); }
+  14%, 100% { transform: translateY(812.5%); }
 }
 
 @keyframes pasar-loop { to { transform: translateX(var(--desplazar, -50%)); } }

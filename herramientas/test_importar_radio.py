@@ -33,5 +33,10 @@ class Radio(unittest.TestCase):
             {"id": "BBBBBBBBBBB", "titulo": "OTRA"},                              # sin duración: el sitio no la pone
             {"id": "CCCCCCCCCCC", "titulo": "BLOQUEADA", "segundos": 90, "bloqueado": True}])  # sin título usa el que tenía
 
+    def test_borrar(self):  # 18.11: «BORRAR» en COMENTARIOS la saca; «REVISAR…» no
+        filas = [{T: "Fuera", L: "https://youtu.be/DDDDDDDDDDD", D: "1:00", "COMENTARIOS RANDOM": "BORRAR"},
+                 {T: "Queda", L: "https://youtu.be/EEEEEEEEEEE", D: "1:00", "COMENTARIOS RANDOM": "REVISAR SI NO GUEBEA"}]
+        self.assertEqual([t["id"] for t in temas(filas, {})], ["EEEEEEEEEEE"])
+
 if __name__ == "__main__":
     unittest.main()

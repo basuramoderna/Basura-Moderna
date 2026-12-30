@@ -174,13 +174,17 @@
     /* Menú de abajo: seis casilleros en una sola fila, rótulo chico */
     .localidades,
     .con-buscador .localidades {
-      min-height: 52px;
-      font-size: 10.5px;
-      letter-spacing: 0;
+      min-height: 56px;
+      font-size: 13px;  /* 18.11: la letra mínima de la casa (antes 10,5 px) */
+      letter-spacing: -.02em;
+    }
+    @media (max-width: 340px) {  /* en 320 px «TICKETERA» no cabe a 13 px */
+      .localidades,
+      .con-buscador .localidades { font-size: 12px; }
     }
     .localidades a {
       gap: 4px;
-      min-height: 52px;
+      min-height: 56px;
       padding: 7px 1px 6px;
       overflow-wrap: anywhere;
     }

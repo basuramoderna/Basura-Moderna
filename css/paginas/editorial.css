@@ -964,4 +964,7 @@
   .quitar-cara[hidden] {
     display: none;
   }
+
+  /* 18.11: en celular el estante guarda su lugar mientras llegan las publicaciones (antes empujaba Haz tu fanzine) */
+  @media (max-width: 999px) { html.js #estante:empty { min-height: 100svh; } }
 }

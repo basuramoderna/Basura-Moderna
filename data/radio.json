@@ -1542,11 +1542,6 @@
         "segundos": 314
       },
       {
-        "id": "OseKKumHfW4",
-        "titulo": "SLAYR - SLOPPY JOE",
-        "segundos": 175
-      },
-      {
         "id": "kKi0WQx2kbg",
         "titulo": "SKRILLEX - RUFFNECK (FLEX)",
         "segundos": 284
@@ -1700,16 +1695,6 @@
         "id": "fHz6hs72WCY",
         "titulo": "1 800 PAIN - LURK",
         "segundos": 212
-      },
-      {
-        "id": "yt8L0K14Q6E",
-        "titulo": "1 800 PAIN - HURT",
-        "segundos": 174
-      },
-      {
-        "id": "lh5oSs6K92w",
-        "titulo": "1 800 PAIN - HURT",
-        "segundos": 174
       },
       {
         "id": "Bln9DQb1iCk",
@@ -2127,16 +2112,6 @@
         "segundos": 159
       },
       {
-        "id": "z1CSneHgd6c",
-        "titulo": "EL PERRO DUQUE - DOGGY STYLE",
-        "segundos": 106
-      },
-      {
-        "id": "QOQ1CHBjxIU",
-        "titulo": "FREDDY TURBINA - MI EQUILIBRIO ESPIRITUAL",
-        "segundos": 147
-      },
-      {
         "id": "6cpNMqFrbIk",
         "titulo": "FUSION - DEDOS",
         "segundos": 252
@@ -2185,11 +2160,6 @@
         "id": "i9heSqOLNkc",
         "titulo": "MAMBORAP / UHVERAS BEATS - CLUB DE PORROS",
         "segundos": 197
-      },
-      {
-        "id": "C4QX8Oa9bd8",
-        "titulo": "LIRICISTAS / DIEGUELZ BORDERLINE - ESTILO LIBRE",
-        "segundos": 241
       },
       {
         "id": "Yole0TOHfgY",
@@ -2492,24 +2462,49 @@
         "segundos": 152
       },
       {
-        "id": "XZhU9QqqDns",
-        "titulo": "ELRUBIUSOMG / STARKINDJ - MINERO",
-        "segundos": 218
+        "id": "Al_ukv2Fenw",
+        "titulo": "N. SAIKO / JAZZZ DESKO - DESPIERTA",
+        "segundos": 214
       },
       {
-        "id": "MDzm_Ic6Nf8",
-        "titulo": "NINAJIRACHI - F*CK MY COMPUTER",
-        "segundos": 192
+        "id": "RHjp__916fQ",
+        "titulo": "SIX SEX / DILLOM / DJ G2G / DBBD - TÓCAME",
+        "segundos": 176
       },
       {
-        "id": "RYtVf0wvPpc",
+        "id": "ucrvnu5a8NQ",
+        "titulo": "SIX SEX / KING DOUDOU - 4 NOVIOSS",
+        "segundos": 163
+      },
+      {
+        "id": "utC0P_j3ZC8",
+        "titulo": "FILIPH /BROKEBOIRICHIE / AKACRAZYMONEY / EMVSK - TA ENAMORA DE MI",
+        "segundos": 181
+      },
+      {
+        "id": "wy9r2qeouiQ",
+        "titulo": "CARPENTER BRUT - TURBO KILLER",
+        "segundos": 209
+      },
+      {
+        "id": "jwIWJIdpNFs",
+        "titulo": "IZAR - BORN OF A STAR",
+        "segundos": 289
+      },
+      {
+        "id": "FH32HtwsC7c",
+        "titulo": "LIRICISTAS - ESTILO LIBRE",
+        "segundos": 188
+      },
+      {
+        "id": "BzuPI7tk9B8",
         "titulo": "CARPENTER BRUT - LE PERV",
-        "segundos": 259
+        "segundos": 258
       },
       {
-        "id": "PZVjS0Jl17s",
-        "titulo": "MAXIMUM THE HORMONE - WHAT'S UP PEOPLE?",
-        "segundos": 81
+        "id": "WKpSsRMTIig",
+        "titulo": "DAMIAN MARLEY - WELCOME TO JAMROCK",
+        "segundos": 203
       }
     ],
     "planilla": ""

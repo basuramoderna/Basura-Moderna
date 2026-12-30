@@ -46,7 +46,7 @@ function iniciarCartel(artistas) {
   for (const region of regiones) {
     const { musicales: musicos, visuales: graficos } = porRegion.get(region);
     const bloque = nodo("div", "bloque-region" + (region === SIN_REGION ? " sin-region" : ""));
-    const titulo = nodo("h3", "titulo-region");
+    const titulo = nodo("h2", "titulo-region");
     titulo.append(nodo("span", "", region), nodo("small", "cuantos-region", String(musicos.length + graficos.length)));
     titulo.lastChild.title = plural(musicos.length + graficos.length, "artista", "artistas");
     bloque.append(titulo);
@@ -90,7 +90,7 @@ function iniciarCartel(artistas) {
       n.classList.toggle("apagado", !coincide);
       if (coincide) visibles++;
     }
-    cuenta.textContent = texto || genero || anio ? plural(visibles, "coincidencia", "coincidencias") : "Haz clic en un artista para ver su ficha";
+    cuenta.textContent = texto || genero || anio ? plural(visibles, "coincidencia", "coincidencias") : "Toca un artista para ver su ficha";
   };
   // Desde el buscador del sitio: artistas/?artista=flores llega con el cartel filtrado.
   const pedido = new URLSearchParams(location.search).get("artista");
@@ -162,10 +162,10 @@ function tarjetaDisco(disco, artista) {
   const [tipo, red] = tipoDeRed("", disco.url || "");
   const linea = nodo("span", "tarjeta-disco-datos");
   if (disco.anio) linea.append(nodo("time", "", disco.anio));
-  if (url) { linea.insertAdjacentHTML("beforeend", iconoRed(tipo)); linea.append(nodo("span", "", red)); }
-  texto.append(linea);
+  if (url) { linea.insertAdjacentHTML("beforeend", iconoRed(tipo)); linea.append(" ", nodo("span", "", red)); }
+  texto.append(" ", linea);  // 18.11: espacios entre partes, para que el texto que se ve calce con el nombre del enlace
   tarjeta.append(portada, texto);
-  if (url) tarjeta.setAttribute("aria-label", disco.titulo + (disco.anio ? " (" + disco.anio + ")" : "") + ", de " + artista.nombre + ", en " + red);
+  if (url) tarjeta.setAttribute("aria-label", disco.titulo + (disco.anio ? " " + disco.anio : "") + " " + red + ": de " + artista.nombre);  // 18.11: en el orden en que se ve
   return tarjeta;
 }
 

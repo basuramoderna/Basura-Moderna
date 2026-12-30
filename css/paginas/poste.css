@@ -105,10 +105,10 @@
     box-shadow: 2px 2px 0 var(--hoja-tinta);
   }
   :root:is(*, [data-paleta]) .poste-plano .boton-ciudad :is(.codigo-ciudad, small) { color: color-mix(in srgb, var(--hoja-tinta) 82%, var(--hoja)); opacity: 1; }
-  :root:is(*, [data-paleta]) .poste-plano .boton-ciudad[aria-pressed="true"] :is(.codigo-ciudad, small) { color: #fff; }
+  :root:is(*, [data-paleta]) .poste-plano .boton-ciudad[aria-pressed="true"] :is(.codigo-ciudad, small) { color: var(--negro); }  /* 18.11: texto casi negro sobre el acento, AA en los 11 estilos */
   .poste-plano .boton-ciudad[aria-pressed="true"] {
     background: var(--acento);
-    color: #fff;
+    color: var(--negro);
     transform: rotate(-2deg);
   }
   .poste-plano .marco-mapa {
@@ -187,6 +187,11 @@
 
   /* ---- el muro: una pista con un panel por año que se corre entera ---- */
   .poste-muro { position: relative; min-width: 0; }
+  /* 18.11: en celular, la consola y el muro guardan su lugar mientras se arman (antes empujaban el mapa: CLS 0,86) */
+  @media (max-width: 999px) {
+    html.js .poste-mandos:empty { box-sizing: border-box; min-height: 54px; }
+    html.js .muro-pista:empty { min-height: 100svh; }
+  }
   .muro-vista {
     position: relative;
     overflow: hidden;

@@ -214,7 +214,9 @@ def generar():
     tocatas = leer_json("data/tocatas.json").get("tocatas", [])
     rutas = leer_json("data/codigos.json").get("tocatas", {})
     limite = leer_json("data/sitio.json").get("limiteCartelera", 5)
-    vienen = sorted((t for t in agenda(tocatas) if t["fecha"] >= hoy.isoformat()), key=lambda t: (t["fecha"], t.get("hora") or ""))[:limite]
+    # 18.11: igual que el inicio, las fechas con venta de entradas van antes que las de entrada liberada.
+    con_venta = lambda t: not t.get("entradaLiberada") and bool(t.get("entrada") or t.get("tramos"))
+    vienen = sorted((t for t in agenda(tocatas) if t["fecha"] >= hoy.isoformat()), key=lambda t: (not con_venta(t), t["fecha"], t.get("hora") or ""))[:limite]
     reales = [t for t in tocatas if t.get("id") and not t.get("simulada") and t.get("fecha", "") < hoy.isoformat()]
     viejas = sorted(reales, key=lambda t: t["fecha"], reverse=True)[:PASADAS]
 

@@ -1,10 +1,14 @@
-"""Pasa la pestaña «Artistas» de la planilla de Google a data/artistas.json.
+"""Pasa las pestañas de artistas de la planilla de Google a data/artistas.json.
 
 La planilla («Archivo de tocatas Basura Moderna», pestaña «Artistas») es donde varias
 personas completan las fichas al mismo tiempo. Este script lee una exportación de esa
 pestaña (Archivo → Descargar → CSV) y reescribe data/artistas.json.
 
-    python3 herramientas/importar_artistas.py Artistas.csv
+    python3 herramientas/importar_artistas.py "Artistas musicales.csv" "Artistas visuales.csv"
+
+18.11: la planilla tiene dos pestañas, «Artistas musicales» y «Artistas visuales». Se pasan las dos juntas
+(en cualquier orden): importar una sola borraría la otra del sitio. Con una sola, avisa y no escribe nada,
+salvo con --solo-una.
 
 Columnas: ID · Nombre · Tipo · Otros nombres (alias) · Ciudad · Región · Descripción ·
 Instagram · Spotify · Bandcamp · SoundCloud · YouTube · Otras redes · Discografía ·
@@ -104,17 +108,34 @@ def fila_a_artista(f):
     return a
 
 
-def main(ruta):
-    with open(ruta, encoding="utf-8") as archivo:
-        filas = list(csv.DictReader(archivo))
+def leer(rutas):
+    """Las filas de todas las pestañas, en el orden en que vienen, ya convertidas en artistas."""
+    filas = []
+    for ruta in rutas:
+        with open(ruta, encoding="utf-8-sig") as archivo:
+            filas += list(csv.DictReader(archivo))
     artistas = [a for a in map(fila_a_artista, filas) if a]
     ids = [a["id"] for a in artistas]
     repetidos = {i for i in ids if ids.count(i) > 1}
     if repetidos:
-        sys.exit(f"IDs repetidos en la planilla: {', '.join(sorted(repetidos))}")
+        raise ValueError(f"IDs repetidos en la planilla: {', '.join(sorted(repetidos))}")
+    return artistas
+
+
+def main(argumentos):
+    rutas = [a for a in argumentos if not a.startswith("--")]
+    if not rutas:
+        sys.exit(__doc__)
+    if len(rutas) == 1 and "--solo-una" not in argumentos:
+        sys.exit("Falta una pestaña: pasa «Artistas musicales» y «Artistas visuales» juntas (o --solo-una si de verdad es una).")
+    try:
+        artistas = leer(rutas)
+    except ValueError as error:
+        sys.exit(str(error))
     escribir_json("data/artistas.json", {"artistas": artistas})
-    print(f"artistas: {len(artistas)} fichas en data/artistas.json")
+    tipos = {t: sum(a["tipo"] == t for a in artistas) for t in {a["tipo"] for a in artistas}}
+    print(f"artistas: {len(artistas)} fichas en data/artistas.json ({', '.join(f'{n} {t}' for t, n in sorted(tipos.items()))})")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1:])

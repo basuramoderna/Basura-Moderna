@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 18.10
+# BASURAMODERNA.CL VERSIÓN 18.11
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -6,9 +6,10 @@ con GitHub Pages en https://basuramoderna.cl.
 
 **Reglas de la casa:** sin rastreo (ni analítica, ni cookies, ni publicidad, ni perfiles). Se guarda
 solo lo necesario y se dice: qué datos, para qué, cuándo se usan y cuándo se borran, en
-[/privacidad](privacidad.html). Hoy lo único que se guarda queda en el navegador de cada visitante
-(tema, logros, preferencias). Si se suma algo que pida datos (por ejemplo, la venta de entradas),
-primero se actualiza esa página.
+[/privacidad](privacidad.html). Lo del juego queda en el navegador de cada visitante (estilo, logros,
+preferencias); lo único que llega al colectivo es lo que alguien manda (feedback, registro) y el nombre y
+correo de una compra de entradas, que se borran 30 días después de la tocata. Si se suma algo que pida
+datos, primero se actualiza esa página.
 
 El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md).
 
@@ -17,9 +18,9 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | Carpeta o archivo | Qué hay |
 |---|---|
 | `index.html` | Inicio, con interfaz propia (16.0): cartelera en mazo bajo la barra negra, banner, qué es Basura Moderna (el manifiesto y las fotos se abren en ventanas), contacto (tiras que se arrancan), colegas (carrusel de sellos y productoras amigas, `data/colegas.json`) y la memory card de los logros. |
-| `tocatas/index.html` | Tocatas: archivo de tocatas, cartel de artistas y mapa del circuito. Las fichas (de tocata y de artista) se abren en ventanitas (`js/ventana-ficha.js`). |
+| `tocatas/index.html` | Tocatas: el muro de afiches por año (el archivo) y el mapa del circuito. Las fichas (de tocata y de artista) se abren en ventanitas (`js/ventana-ficha.js`). |
 | `artistas/index.html` | Artistas: el directorio como un Messenger. Cada ficha de artista se abre en una ventanita, como las de tocata. |
-| `editorial.html` | Editorial Laucha, dentro de un Paint: Publicaciones, Habla Basura, Haz tu fanzine y Tipografías. Se puede dibujar encima (`js/paint.js`: herramientas, sellos, texto con las tipografías de la editorial, capas, y todo también con teclado); cada sección tiene su dibujo, que se borra al cambiar de sección. |
+| `editorial.html` | Editorial Laucha, dentro de un Paint: Publicaciones, Haz tu fanzine, Tipografías y Habla Basura (cerrado por ahora). Se puede dibujar encima (`js/paint.js`: herramientas, sellos, texto con las tipografías de la editorial, capas, y todo también con teclado); cada sección tiene su dibujo, que se borra al cambiar de sección. |
 | `radio.html` | Warén FM: 66.6 EN VIVO, Frecuencia modulada, Videoteca (y Warén XM), Rotación semanal y La cabina. |
 | `tocata.html`, `artista.html` | Plantillas de ficha. La construcción las copia a `tocatas/BMT001/…` y `artistas/BMA001/…`. |
 | `ticketera.html` | Ticketera, un tótem de autoatención: arriba una franja con los cuatro pasos de la compra y los botones «Cómo funciona» y «Preguntas» (abren ventanitas); abajo, los afiches enteros con su talón. Cada afiche abre en otra pestaña su página de entradas (`entradas/<id>.html`, la arma la construcción): en dos columnas, el afiche con sus datos y la compra con Flow. |
@@ -29,8 +30,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `privacidad.html` | Privacidad y uso de datos: qué se guarda, para qué y cuándo se borra. La abre el botón «Sin rastreo» del pie. |
 | `404.html` | Página de error. También reconoce enlaces viejos y códigos (BMT1, bma3) y manda a la ficha. |
 | `noisaac.html`, `basuraware.html` | Los dos juegos: NOISAAC (en `js/noisaac/`, por partes: mapa, salas, mundo, enemigos, jefes, objetos, audio, dibujo, interfaz y juego; los dibujos en `assets/noisaac/atlas.webp`) y BASURAWARE. Desde la 15.3 se abren en su propia ventana, como 66.6 EN VIVO. `The_Bolsing_Of_Noisac.html` solo lleva a `noisaac.html`. |
-| `prueba_de_radio.html` | Herramienta: prueba los videos de 66.6 EN VIVO uno por uno (tres reproductores sin sonido) y lista los que no se pueden poner o tienen otra duración. Sin enlaces desde el sitio; no cambia nada. «Ver» pone una falla en un reproductor normal. |
-| `prueba_de_tarjetas.html` | Herramienta: muestra cualquier tarjeta de artista en sus cinco rarezas, con los brillos del sitio. Sin enlaces desde el sitio; no lee ni toca la memoria (mirar una tarjeta no la reclama). |
+| `debugeardo.html` | Herramientas de prueba del colectivo, en una sola página (18.11), sin enlaces desde el sitio y sin cambiar nada: los videos de 66.6 EN VIVO uno por uno (lista los que no se pueden poner o tienen otra duración; «Ver» pone una falla en un reproductor normal), cualquier tarjeta de artista en sus cinco rarezas (no toca la memoria) y la rotación semanal (qué semana sale en qué fecha; «Abrir en la radio» la muestra con `radio?debug_semana=N`). `prueba_de_radio.html` y `prueba_de_tarjetas.html` mandan aquí. |
 | `senal.html` | 66.6 EN VIVO en una ventanita aparte (botón ⧉ de la radio), para seguir oyendo mientras se recorre el sitio. |
 | `colectivo.html`, `editorial-laucha.html`, `waren-fm.html`, `foro.html` | Redirecciones de direcciones antiguas, para que los enlaces viejos sigan funcionando. |
 | `data/` | Todo el contenido en JSON: tocatas, artistas, radio, editorial, frases, códigos. Se edita desde el panel. |
@@ -47,8 +47,10 @@ Cortes de pantalla del CSS: 1000 px (tablet), 760 px (celular), 520 px y 365 px 
 
 - **Contenido:** desde el panel de Pages CMS (https://app.pagescms.org), que escribe en `data/` y sube
   archivos a `assets/`. Cada cambio guardado dispara la construcción automática.
-- **Planilla «Archivo de página Basura Moderna»:** las pestañas Artistas, Rotación y Videoteca se pasan
+- **Planilla «Archivo de página Basura Moderna»:** las pestañas de artistas, Rotación y Videoteca se pasan
   al sitio con `herramientas/importar_artistas.py`, `importar_rotacion.py` e `importar_videoteca.py`.
+  18.11: «Artistas musicales» y «Artistas visuales» se pasan juntas (`importar_artistas.py "Artistas musicales.csv"
+  "Artistas visuales.csv"`); con una sola, el importador avisa y no escribe nada.
   18.3: las pestañas «Ventanitas» y «Estilos y mouses» van con una fila por ventanita (o estilo, o mouse), con su vista
   (imágenes de `assets/planilla/`, que arma `herramientas/planilla_vistas.js` con Playwright; las de NOISAAC son los
   sprites del atlas) y las celdas para editar en amarillo. Antes de cambiar la planilla hay un respaldo en el Drive.
@@ -60,7 +62,8 @@ Cortes de pantalla del CSS: 1000 px (tablet), 760 px (celular), 520 px y 365 px 
   Logros.csv NOISAAC.csv`), y escribe `js/textos.js`. La planilla manda:
   si se cambia en el código un texto que también está ahí, hay que cambiarlo en la planilla.
   18.6: la pestaña «Radio» es la lista de 66.6 EN VIVO (título, link de YouTube y duración de cada canción; la
-  miniatura sale sola). Pasa al sitio con `importar_radio.py Radio.csv` (a `data/radio.json`, «enVivo.temas»). La
+  miniatura sale sola). Pasa al sitio con `importar_radio.py Radio.csv` (a `data/radio.json`, «enVivo.temas»);
+  18.11: una fila con «BORRAR» en COMENTARIOS no pasa. La
   construcción diaria (`en_vivo.py`, con internet) marca las que YouTube bloquea fuera de su página (oEmbed), y el
   sitio se las salta. La lista de YouTube ya no se lee.
   18.7: en la planilla, el menú «Radio 66.6» (`herramientas/planilla_radio.gs`, en Extensiones → Apps Script con el
@@ -83,8 +86,9 @@ python3 herramientas/construir.py --sin-red  # solo lo que se hace sin internet
 Pasos: `paginas` (partes compartidas de los HTML desde `herramientas/plantillas/` y la versión `?v=`),
 `imagenes` (afiches livianos, copias locales, tonos de cada afiche), `codigos` (BMT#… y BMA#…),
 `compartir` (fichas con dirección propia e imágenes para redes), `cartelera_celu` (`cartelera/` y sus
-afiches chicos en `assets/afiches/celu/`), `calendario` (`cartelera.ics`) y
-`tipografias` (versión web, licencia y .zip).
+afiches chicos en `assets/afiches/celu/`), `calendario` (`cartelera.ics`),
+`tipografias` (versión web, licencia y .zip), `en_vivo` (canciones bloqueadas fuera de YouTube, con internet)
+y `sitemap` (`sitemap.xml` y `robots.txt`: secciones, fichas y entradas reales; nunca las pruebas ni lo escondido).
 
 Herramientas que se corren a mano: `cursores.py` (dibuja los cursores), `sprites_noisaac.py` (dibuja
 el atlas de NOISAAC y escribe `js/noisaac/atlas.js`; usa los cuadros dibujados a mano de `assets/noisaac/dibujos/`), `plantillas_noisaac.py` (arma las plantillas de Photoshop para dibujar a Noise y los jefes, y pasa lo dibujado a `assets/noisaac/dibujos/`; necesita `pip install psd-tools`), `tarjetas.py` (pasa los dibujos `TARJETA_<NOMBRE>` a `assets/tarjetas/` y escribe `data/tarjetas.json`; el artista que no tiene dibujo usa `placeholder`), `rata_recorta.py` (genera la

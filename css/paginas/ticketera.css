@@ -303,6 +303,11 @@
     background: rgba(5, 5, 5, .86);
   }
   .venta-afiche { grid-area: afiche; margin: 0; }
+  /* 18.11: lugar reservado mientras el JavaScript arma la página (antes el pie y lo de abajo saltaban, CLS 0,23 a 0,84) */
+  html.js body:not(.pagina-entradas) .afiches-venta:empty { min-height: 430px; }  /* lo que mide la fila de afiches en computador */
+  @media (max-width: 999px) { html.js body:not(.pagina-entradas) .afiches-venta:empty { min-height: 100svh; } }  /* en celular van uno bajo otro */
+  html.js .pagina-entradas #a-la-venta { min-height: 100svh; }
+
   .venta-afiche :is(img, .afiche-tipografico) {
     display: block;
     width: 100%;
@@ -363,6 +368,9 @@
     font: 400 16px/1.5 var(--letra-texto);
   }
   .venta-lineup + .venta-descripcion { margin-top: 14px; }
+  /* 18.11: aviso de fotos, chico y al final */
+  .aviso-fotos { max-width: 62ch; margin: 14px 0 0; font: 400 14px/1.45 var(--letra-texto); opacity: .85; }
+  .aviso-fotos a { color: inherit; }
   .venta-mas > .venta-descripcion:first-child { margin-top: 0; }
   .venta-lugar {
     margin: 10px 0 0;
@@ -671,7 +679,7 @@
   }
   @media (max-width: 999px) {
     .afiches-venta { --alto-afiche: auto; grid-template-columns: minmax(0, 360px); }
-    .afiche-venta img { aspect-ratio: auto; max-height: 75dvh; }
+    .afiche-venta img { aspect-ratio: auto 4 / 5; max-height: 75dvh; }  /* 18.11: 4/5 mientras carga, después el real */
     .afiche-venta .afiche-tipografico { aspect-ratio: 4 / 5; max-height: 75dvh; }
     .ficha-venta {
       grid-template-columns: minmax(0, 1fr);

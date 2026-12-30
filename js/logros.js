@@ -487,7 +487,7 @@
       // LOGRO AL DENTE: hay que escribir la frase completa.
       if (t === "quiero un logro") lista.push(estado.logros.pedido
         ? { titulo: "Lo siento, es solo uno por persona." }
-        : { titulo: "¿Un logro? Claro, aquí tienes.", detalle: "Haz clic para recibirlo", accion: () => desbloquear("pedido") });
+        : { titulo: "¿Un logro? Claro, aquí tienes.", detalle: "Tócalo para recibirlo", accion: () => desbloquear("pedido") });
       return lista;
     }
   };
@@ -570,7 +570,7 @@
     tandas.forEach(([nivel, color, nombre, dificultad]) => {
       const [hechos, cuentan] = cuentaDe(nivel);
       const b = Object.assign(nodo("button", "logros-nodo nodo-" + color), { type: "button" });
-      b.setAttribute("aria-label", "Logros de " + dificultad + (nivel === 5 ? "" : ": " + hechos + " de " + cuentan) + ". Abrir su ventana");
+      b.setAttribute("aria-label", nombre + (nivel === 5 ? "" : " " + hechos + "/" + cuentan) + ": logros de " + dificultad + ". Abrir su ventana");  // 18.11: empieza con el rótulo que se ve
       b.dataset.sonidoPropio = "";
       const celdas = nodo("span", "logros-nodo-celdas");
       celdas.setAttribute("aria-hidden", "true");
@@ -790,7 +790,7 @@
       const rotulo = "[[" + (estado.nombre || "MEMORYCARD") + "]]";
       botonNombre.firstElementChild.textContent = rotulo;
       botonNombre.style.setProperty("--largo", rotulo.length);
-      botonNombre.setAttribute("aria-label", estado.nombre ? "Memory card de " + estado.nombre + ". Cambiar el nombre" : "Ponerle nombre a tu memory card");
+      botonNombre.setAttribute("aria-label", estado.nombre ? estado.nombre + ": cambiar el nombre de tu memory card" : "MEMORYCARD: ponerle nombre a tu memory card");  // 18.11: con el texto que se ve
     };
     botonNombre?.addEventListener("click", () => {
       const campo = nodo("input", "campo-nombre-partida");
@@ -953,10 +953,10 @@
   // ------------------------------------------------------------------
   const hoy = fechaChile();
   const hora = +new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hourCycle: "h23" }).format(new Date());
-  const MENU = ["inicio", "tocatas", "editorial", "radio"];
-  const MENU_TAS = ["inicio", "tocatas", "artistas", "editorial", "radio", "ticketera"];  // 18.7: TAS ANY%, las seis del menú, como dice la planilla
-  const seccion = pagina === "ficha" || pagina === "artista" ? "tocatas" : pagina;
-  // Foro (hasta la 6.0) y Artistas (6.1 a 6.3) ya no son páginas del menú: no cuentan.
+  // 18.11: TURISTA DE LA V pide las seis páginas del menú, igual que TAS ANY% (18.7).
+  const MENU = ["inicio", "tocatas", "artistas", "editorial", "radio", "ticketera"];
+  const MENU_TAS = MENU;
+  const seccion = pagina === "ficha" ? "tocatas" : pagina === "artista" ? "artistas" : pagina;
   estado.paginas = (estado.paginas || []).filter(p => MENU.includes(p));
   if (estado.ratitas) estado.ratitas = estado.ratitas.filter(p => p !== "foro" && p !== "artistas");
   if (MENU.includes(seccion) && !estado.paginas.includes(seccion)) estado.paginas.push(seccion);
@@ -1135,6 +1135,24 @@
     guardar();
     if (estado.minutosEnVivo >= 66 * 60) desbloquear("secreto13");
   });
+  // 18.11: lo que se escuchó en la ventanita de la señal (senal.html) se suma aquí, al cargar y mientras está abierta
+  function sumarSenal() {
+    let minutos = 0, media = false;
+    try {
+      minutos = Number(localStorage.getItem("bm-senal-minutos")) || 0;
+      media = localStorage.getItem("bm-senal-oyente30") === "1";
+      localStorage.removeItem("bm-senal-minutos");
+      localStorage.removeItem("bm-senal-oyente30");
+    } catch {}
+    if (minutos > 0) {
+      estado.minutosEnVivo = (estado.minutosEnVivo || 0) + minutos;
+      guardar();
+      if (estado.minutosEnVivo >= 66 * 60) desbloquear("secreto13");
+    }
+    if (media) desbloquear("oyente30");
+  }
+  setTimeout(sumarSenal, 1200);  // como los otros de la carga: después de que se arma la página
+  addEventListener("storage", e => { if (e.key === "bm-senal-minutos" || e.key === "bm-senal-oyente30") sumarSenal(); });
   document.addEventListener("bm:fanzine", () => {
     estado.fanzines = (estado.fanzines || 0) + 1;
     guardar();

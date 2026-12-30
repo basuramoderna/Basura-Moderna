@@ -344,6 +344,7 @@ function iniciarTallerFanzine() {
       a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       aviso.textContent = "Listo: revisa tus descargas. Imprímelo a tamaño real.";
+      window.sonidoEfecto?.("ding", { volumen: .133 });  // 18.11: el fanzine salió de la fotocopiadora
       document.dispatchEvent(new CustomEvent("bm:fanzine"));
     } catch (error) {
       console.error(error);

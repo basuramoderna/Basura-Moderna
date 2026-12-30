@@ -179,6 +179,8 @@
     return true;
   }
 
+  // 18.11: en Tocatas el afiche se despega del muro al abrir su ficha (rasgar) y se vuelve a pegar al cerrarla (pegar)
+  const delMuro = v => v.tipo === "tocatas" && /(^|,)rasgar(,|$)/.test(document.body.dataset.sonidos || "");
   async function abrir(ficha, desde) {
     const ya = abiertas.find(v => v.id === ficha.id && v.tipo === ficha.tipo);
     if (ya) { restaurar(ya); return; }
@@ -193,7 +195,9 @@
     alFrente(v);
     marcarDireccion();
     v.caja.focus({ preventScroll: true });
-    window.sonidoEfecto?.("blip", { volumen: .114 });  // 18.8: como el clic general
+    if (delMuro(v)) window.sonidoEfecto?.("rasgar", { volumen: .127 });  // a volumen de clic (mismo nivel que la grapa)
+    else window.sonidoEfecto?.("blip", { volumen: .114 });  // 18.8: como el clic general
+    if (delMuro(v)) v.cerrarB.dataset.sonidoPropio = "";  // suena el «pegar» de cerrar(), no el clic general
   }
   // 18.8: para el botón «Artista aleatorio» de Artistas (js/artistas.js)
   window.bmAbrirFicha = (tipo, id) => { if (TIPOS[tipo]?.puede()) abrir({ tipo, id }); else location.href = TIPOS[tipo].url(id); };
@@ -231,6 +235,7 @@
     if (i < 0) return;
     abiertas.splice(i, 1);
     v.caja.remove();
+    if (delMuro(v)) window.sonidoEfecto?.("pegar", { volumen: .2 });
     if (v.chip) { v.chip.remove(); bandeja.hidden = !bandeja.childElementCount; ubicarBandeja(); }
     contarHecho("cerradas");  // logros NO GRACIAS y ADBLOCKER, como las otras ventanitas
     if (abiertas.length) { marcarDireccion(); const otra = delFrente(); if (!otra.caja.hidden) otra.caja.focus({ preventScroll: true }); return; }

@@ -37,4 +37,14 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   const revisar = () => { const { i } = enElAire(temas, vivo.inicio); tema.textContent = temas[i].titulo; reproductor.revisar(i); };
   revisar();
   setInterval(revisar, 1000);
+  // 18.11: lo escuchado aquí también suma para OYENTE DE FONDO y las 66 horas. Esta ventana no carga los logros:
+  // deja los minutos anotados (bm-senal-minutos, bm-senal-oyente30) y js/logros.js los suma en la página abierta.
+  let segundos = 0;
+  setInterval(() => {
+    segundos = reproductor.reproduciendo ? segundos + 1 : 0;
+    try {
+      if (segundos && segundos % 60 === 0) localStorage.setItem("bm-senal-minutos", String((Number(localStorage.getItem("bm-senal-minutos")) || 0) + 1));
+      if (segundos === 1800) localStorage.setItem("bm-senal-oyente30", "1");
+    } catch {}
+  }, 1000);
 }).catch(() => document.querySelector(".senal-flotante-cuerpo")?.append(nodo("p", "senal-tema", "No se pudo cargar la señal."))));

@@ -249,7 +249,7 @@
   }
   .messenger-foto img { width: 100%; height: 100%; object-fit: cover; }
   .messenger-iniciales { color: var(--tirador); font: 400 2rem/1 "BM Esten", var(--display); }
-  .messenger-para h3 { margin: 0; color: var(--marco-tinta); font: 700 1.35rem/1.1 "BM Chat", Tahoma, sans-serif; }
+  .messenger-para :is(h2, h3) { margin: 0; color: var(--marco-tinta); font: 700 1.35rem/1.1 "BM Chat", Tahoma, sans-serif; }
   .messenger-para-rotulo { margin: 0; font-size: 13px; opacity: .8; }
   .messenger-para-estado { margin: 2px 0 0; font-size: 13px; }
   .messenger-para-estado::first-letter { color: var(--estado); }
@@ -427,5 +427,12 @@
     .messenger-mensaje { font-size: 13px; }
     .messenger-barra { margin: 0 8px; }
     .messenger .cartel-festival { margin: 0; }
+  }
+}
+
+@layer sitio {
+  /* 18.11: en celular el cartel guarda su lugar mientras se arma (antes empujaba el pie: CLS 0,17) */
+  @media (max-width: 999px) {
+    html.js #cartel-musicales:empty { min-height: 100svh; }
   }
 }

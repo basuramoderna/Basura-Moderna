@@ -30,6 +30,14 @@
     background: #090909;
     border-bottom: 1px solid var(--rojo);
   }
+  /* 18.11: con JavaScript, la franja ya mide lo que va a medir la barra de BM//OS (antes todo bajaba 18 px al armarse) */
+  html.js .cabecera-identidad {
+    box-sizing: border-box;
+    min-height: 53px;
+  }
+  @media (max-width: 760px) {
+    html.js .cabecera-identidad { min-height: 41px; }
+  }
   .cabecera-identidad .cabecera-interior {
     display: flex;
     align-items: center;
@@ -430,6 +438,17 @@
   .buscador-icono-chat { background-image: url("../../assets/drive/escritorio-globo-chat.webp"); }
   .buscador-icono-carpeta { background-image: url("../../assets/drive/escritorio-carpeta.webp"); }
   .buscador-icono-sonrisa { background-image: url("../../assets/drive/icono-sonrisa.webp"); }
+  .buscador-icono-documentos { background-image: url("../../assets/drive/inicio-documentos.webp"); }
+  .buscador-icono-programas { background-image: url("../../assets/drive/inicio-programas.webp"); }
+  .buscador-icono-ejecutar { background-image: url("../../assets/drive/inicio-ejecutar.webp"); }
+  .buscador-icono-red { background-image: url("../../assets/drive/win-globo-red.webp"); }
+  .buscador-icono-encendido { background-image: url("../../assets/drive/escritorio-encendido.webp"); }
+  .buscador-icono-suspender { background-image: url("../../assets/drive/inicio-suspender.webp"); }
+  .buscador-icono-nota { background-image: url("../../assets/drive/terceros/escritorio-itunes-nota.webp"); }
+  .buscador-icono-wmp { background-image: url("../../assets/drive/terceros/wmp-xp.webp"); }
+  .buscador-icono-windows { background-image: url("../../assets/drive/terceros/logo-windows.webp"); }
+  /* 18.11: «Estática» (frecuencia que no existe) con la equis de error de Windows */
+  .buscador-icono-vacio { display: inline-block; width: 18px; height: 18px; margin-right: 6px; vertical-align: -4px; background: url("../../assets/drive/win-error.webp") center / contain no-repeat; }
   .buscador-seccion {
     padding: 1px 6px;
     background: var(--acido);

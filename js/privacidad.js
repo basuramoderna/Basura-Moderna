@@ -6,7 +6,7 @@ let confirmando = false;
 botonBorrar?.addEventListener("click", () => {
   if (!confirmando) {
     confirmando = true;
-    botonBorrar.textContent = "¿Seguro? Haz clic otra vez para borrar";
+    botonBorrar.textContent = "¿Seguro? Toca otra vez para borrar";
     return;
   }
   for (const almacen of [localStorage, sessionStorage]) {
@@ -19,4 +19,5 @@ botonBorrar?.addEventListener("click", () => {
   botonBorrar.disabled = true;
   botonBorrar.textContent = "Listo: no queda nada guardado";
   estadoBorrar.textContent = "Se borró todo. Al recargar, el sitio parte de cero.";
+  window.sonidoEfecto?.("ding", { volumen: .133 });  // 18.11: el «listo» del panel de control
 });

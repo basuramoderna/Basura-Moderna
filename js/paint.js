@@ -99,8 +99,8 @@
     ["borrador", "Borrador", "Borra lo dibujado en la capa elegida.", "B", '<path d="M2 13l8-8 7 7-5 5H6z" fill="#ffb3c7" stroke="#000"/><path d="M6 17l-4-4 3-3 7 7z" fill="#fff" stroke="#000"/>'],
     ["balde", "Relleno", "Rellena una zona cerrada de la capa con el color.", "R", '<path d="M4 9l6-6 7 7-6 6z" fill="#ddd" stroke="#000"/><path d="M17 10c1 2 2 4 1 6-2 0-2-3-1-6z" fill="#f22" stroke="#000"/>'],
     ["gotero", "Gotero", "Toma un color de lo que ya dibujaste.", "G", '<path d="M14 2l4 4-2 2-4-4z" fill="#000"/><path d="M12 6l2 2-8 8-3 1 1-3z" fill="#9ee" stroke="#000"/>'],
-    ["texto", "Texto", "Haz clic donde quieras escribir y aprieta Enter. Abajo eliges la letra y el tamaño.", "T", '<path d="M4 17L10 3l6 14M6.5 12h7" fill="none" stroke="#000" stroke-width="2"/>'],
-    ["sellos", "Sellos", "Haz clic para estampar el sello elegido, en el color puesto.", "S", '<path d="M8 2h4v6H8z" fill="#8a5a2b" stroke="#000"/><path d="M4 9h12v4H4z" fill="#ddd" stroke="#000"/><path d="M3 15h14v3H3z" fill="#f22" stroke="#000"/>'],
+    ["texto", "Texto", "Toca donde quieras escribir y aprieta Enter. Abajo eliges la letra y el tamaño.", "T", '<path d="M4 17L10 3l6 14M6.5 12h7" fill="none" stroke="#000" stroke-width="2"/>'],
+    ["sellos", "Sellos", "Toca para estampar el sello elegido, en el color puesto.", "S", '<path d="M8 2h4v6H8z" fill="#8a5a2b" stroke="#000"/><path d="M4 9h12v4H4z" fill="#ddd" stroke="#000"/><path d="M3 15h14v3H3z" fill="#f22" stroke="#000"/>'],
     ["linea", "Línea", "Arrastra para trazar una línea recta (Mayús: en ángulos de 45°).", "I", '<path d="M3 17L17 3" stroke="#000" stroke-width="2"/>'],
     ["rectangulo", "Rectángulo", "Arrastra para dibujar (Mayús: cuadrado).", "C", '<rect x="3" y="5" width="14" height="10" fill="none" stroke="#000" stroke-width="2"/>'],
     ["elipse", "Elipse", "Arrastra para dibujar (Mayús: círculo).", "E", '<ellipse cx="10" cy="10" rx="7" ry="5" fill="none" stroke="#000" stroke-width="2"/>'],
@@ -695,7 +695,7 @@
     muestra.style.background = color;
     nombreMuestra.textContent = nombreColor;
     for (const el of opciones.children) el.hidden = !el.dataset.para.split(" ").includes(herramienta);
-    pista.textContent = herramienta === "mano" ? "Elige una herramienta para dibujar encima." : herramienta === "balde" ? "Haz clic en una zona cerrada." : "Haz clic en algo que hayas dibujado.";
+    pista.textContent = herramienta === "mano" ? "Elige una herramienta para dibujar encima." : herramienta === "balde" ? "Toca una zona cerrada." : "Toca algo que hayas dibujado.";
     const reflejo = espejo && (A_MANO.includes(herramienta) || herramienta === "sellos");
     caja.dataset.espejo = String(reflejo);
     cinta.textContent = "Modo dibujo · " + datoHerramienta(herramienta)[1] + (reflejo ? " · espejo" : "") + " · Esc: usar la página";
