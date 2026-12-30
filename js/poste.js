@@ -366,6 +366,17 @@
     banda.value = params.get("banda") || "";
     combo(consulta, () => unicos(eventos.map(e => e.titulo)));
     combo(banda, () => unicos(eventos.flatMap(e => e.bandas || [])));
+    // 19.4: los ejemplos de tocata y artista van rotando cada 4 s: seis al azar del archivo, distintos en cada visita
+    const seis = lista => { const l = unicos(lista); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l.slice(0, 6); };
+    const ejemplos = { consulta: seis(eventos.map(e => e.titulo)), banda: seis(eventos.flatMap(e => e.bandas || [])) };
+    let giro = 0;
+    const rotar = () => {
+      for (const [nombre, lista] of Object.entries(ejemplos)) if (lista.length)
+        document.querySelectorAll(`.poste input[name=${nombre}]`).forEach(c => { c.placeholder = "Ej. " + lista[giro % lista.length]; });
+      giro++;
+    };
+    rotar();
+    setInterval(() => { if (!document.hidden) rotar(); }, 4000);
     if (ciudades.includes(params.get("ciudad"))) ciudad.value = params.get("ciudad");
     // 18.1: sin año en la dirección, parte en «todas»
     anio.value = anios.includes(params.get("anio")) ? params.get("anio") : "";

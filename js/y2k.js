@@ -65,13 +65,21 @@
       const proxima = (datos?.cartelera || datos?.tocatas || []).filter(t => t.fecha >= hoy && !t.simulada).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
       let tocata;
       if (proxima) {
+        // 19.4: más llamativa: su afiche, la fecha en sticker rojo, el título grande y cuántos días faltan en LCD
         tocata = enlace("", fichaURL(proxima.id), "desplegable-tocata");
-        tocata.append(nodo("b", "", fechaCL(proxima.fecha)), nodo("span", "", proxima.titulo), nodo("small", "", [proxima.sala, proxima.ciudad].filter(Boolean).join(" · ")));
+        const dias = Math.round((new Date(proxima.fecha + "T12:00") - new Date(hoy + "T12:00")) / 864e5);
+        const datosTocata = nodo("span", "desplegable-datos");
+        datosTocata.append(nodo("b", "desplegable-fecha", fechaCL(proxima.fecha, { weekday: "short", day: "numeric", month: "short" })), nodo("strong", "", proxima.titulo),
+          nodo("small", "", [proxima.sala, proxima.ciudad].filter(Boolean).join(" · ")), nodo("span", "desplegable-faltan", dias <= 0 ? "¡ES HOY!" : dias === 1 ? "FALTA 1 DÍA" : "FALTAN " + dias + " DÍAS"));
+        const mini = proxima.mini || proxima.afiche;
+        if (mini) tocata.append(Object.assign(imagen(mini, "", "desplegable-afiche"), { width: 72, height: 90 }));
+        tocata.append(datosTocata);
         tocata.addEventListener("click", e => { if (window.bmAbrirFicha) { e.preventDefault(); cerrar(); window.bmAbrirFicha("tocata", proxima.id); } });
       } else tocata = nodo("p", "desplegable-vacio", "Próxima fecha por anunciar.");
       const recientes = window.BM_LOGROS?.recientes?.(4) || [];
       const lista = nodo("ul", "desplegable-logros");
-      recientes.forEach(l => { const li = nodo("li"); li.append(nodo("b", "", l.nombre), nodo("small", "", l.fecha)); lista.append(li); });
+      // 19.4: cada logro en el color de su dificultad (verde, azul, rojo, platino y morado los secretos)
+      recientes.forEach(l => { const li = nodo("li", "nivel-" + l.nivel); li.append(nodo("b", "", l.nombre), nodo("small", "", l.fecha.split("-").reverse().join("/"))); lista.append(li); });
       if (!recientes.length) lista.append(nodo("li", "desplegable-vacio", "Todavía ninguno."));
       panel.replaceChildren(seccion("Próxima tocata", tocata), seccion("Últimos logros", lista, enlace("Ver tu memory card", "./#logros", "desplegable-mas")));
     }

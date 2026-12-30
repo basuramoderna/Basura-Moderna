@@ -27,23 +27,14 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   const mandos = nodo("div", "en-vivo-mandos");
   mandos.append(boton, volumen);
   cuerpo.append(reproductor.recorte, tema, mandos);
-  // 19.3: le cuenta a la barra negra de las páginas abiertas (el botón 66.6, js/y2k.js) si está sonando y qué
-  const estado = "BroadcastChannel" in window ? new BroadcastChannel("bm-senal") : null;
-  const contar = () => estado?.postMessage({ sonando: reproductor.encendido, tema: tema.textContent });
-  estado?.addEventListener("message", e => { if (e.data?.pregunta) contar(); });
-  addEventListener("pagehide", () => estado?.postMessage({ sonando: false }));
-  const pintar = () => { rotulo.textContent = reproductor.encendido ? "Apagar" : "Sintonizar"; boton.setAttribute("aria-pressed", String(reproductor.encendido)); contar(); };
+  const pintar = () => { rotulo.textContent = reproductor.encendido ? "Apagar" : "Sintonizar"; boton.setAttribute("aria-pressed", String(reproductor.encendido)); };
   boton.addEventListener("click", () => {
     if (reproductor.encendido) reproductor.apagar();
     else { reproductor.encender(); volumen.aplicar(); }
     pintar();
   });
   alSonarOtro("envivo", () => { reproductor.apagar(); pintar(); });  // sonó otra cosa en el sitio
-  const revisar = () => {
-    const { i } = enElAire(temas, vivo.inicio);
-    if (tema.textContent !== temas[i].titulo) { tema.textContent = temas[i].titulo; if (reproductor.encendido) contar(); }
-    reproductor.revisar(i);
-  };
+  const revisar = () => { const { i } = enElAire(temas, vivo.inicio); tema.textContent = temas[i].titulo; reproductor.revisar(i); };
   revisar();
   setInterval(revisar, 1000);
   // 18.11: lo escuchado aquí también suma para OYENTE DE FONDO y las 66 horas. Esta ventana no carga los logros:

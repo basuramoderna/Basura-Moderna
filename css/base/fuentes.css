@@ -75,3 +75,7 @@
 @font-face { font-family: "BM Chorreo"; src: url("../../assets/fuentes/rubik-wet-paint.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "BM Segmentos"; src: url("../../assets/fuentes/dseg7.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "BM Letrero"; src: url("../../assets/fuentes/dseg14.woff2") format("woff2"); font-display: swap; }
+/* 19.4: el nombre en la tarjeta «HOLA, MI NOMBRE ES» del perfil basura. Shoguns Clan, de Chris Hansen (2004), freeware
+   de uso no comercial (decisión de Noctan, 30-12-2026). Reducida a los caracteres del español. */
+@font-face { font-family: "BM Shoguns"; src: url("../../assets/fuentes/shoguns-clan.woff2") format("woff2"); font-display: swap; }
+
