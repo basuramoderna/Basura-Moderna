@@ -13,6 +13,7 @@ Ajustes de Tocatas sobre la 19.1.
 - **Recortes de año y XSIEMPRE:** ahora son los PNG de Ignacio con la tinta en blanco y lo demás transparente, igual que el título (antes se rellenaba el papel de blanco). Cada estilo los tiñe como al título. `herramientas/recortes_anio.py` hace eso ahora.
 - **Muro** con un poco más de margen a los lados.
 - **Consola de sonido y movimiento:** todo el rectángulo es del cromo de los botones (con su huincha); en computador los botones van a la derecha, que el «● REC» del visor quede libre.
+- **Hover de los afiches, igual para todos y en todos los estilos:** cada afiche crece un poquito (3,5 %) y gira 1,2° desde su lugar, con el marco en cian a la izquierda y rojo a la derecha, y la imagen vuelve al relieve con colores a tope de antes de la 13.6 (reemplaza a la fotocopia de 4 tintas). Antes unos se movían y otros no. Sin movimiento, solo cambia el color.
 - **Línea de tiempo en Noctanasia (computador):** misma regla, con rayitas, riel y perilla más finos y los años más chicos y separados.
 
 ### Versión 19.1

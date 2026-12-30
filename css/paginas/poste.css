@@ -519,7 +519,7 @@
     /* 19.1: filas casi parejas, con un poquito de desorden: giro, altura y tamaño cambian apenas (ciclos de 3, 4 y 7,
        que no calzan con las 5 columnas: ninguna fila se repite igual) */
     transform: translateY(var(--baja, 0px)) rotate(var(--giro)) scale(var(--tam, 1));
-    transition: box-shadow .14s;
+    transition: box-shadow .14s, transform .16s ease-out;
   }
   .poste .afiche-card:nth-of-type(3n+1) { --giro: .7deg; }
   .poste .afiche-card:nth-of-type(3n+2) { --giro: -.4deg; }
@@ -601,14 +601,21 @@
     transform: rotate(-3deg);
     box-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
   }
-  /* 19.1: al pasar, el afiche no se mueve: vuelve la fotocopia de 4 tintas (los colores saturados, js/webcore.js) */
-  .poste .afiche-card:is(:hover, :focus-visible) {
+  /* 19.2: el mismo hover para todos los afiches (en todos los estilos): crece y gira un poquito desde su lugar, con
+     los canales corridos en el marco, y la imagen vuelve al relieve con colores a tope de antes de la 13.6
+     (#relieve-ps2, js/ps2.js) en vez de la fotocopia de 4 tintas */
+  :root:is(*, [data-paleta]) .poste .afiche-card:is(:hover, :focus-visible) {
     z-index: 3;
-    box-shadow: 3px 5px 0 rgba(0, 0, 0, .55), 12px 20px 22px rgba(0, 0, 0, .5);
+    transform: translateY(var(--baja, 0px)) rotate(calc(var(--giro, 0deg) - 1.2deg)) scale(calc(var(--tam, 1) * 1.035));
   }
+  .poste .afiche-card:is(:hover, :focus-visible) {
+    box-shadow: -4px 0 0 var(--cian), 6px 6px 0 var(--rojo), 12px 20px 22px rgba(0, 0, 0, .5);
+  }
+  :root.quieto:is(*, [data-paleta]) .poste .afiche-card:is(:hover, :focus-visible) { transform: translateY(var(--baja, 0px)) rotate(var(--giro, 0deg)) scale(var(--tam, 1)); }
+  @media (prefers-reduced-motion: reduce) { :root:is(*, [data-paleta]) .poste .afiche-card:is(:hover, :focus-visible) { transform: translateY(var(--baja, 0px)) rotate(var(--giro, 0deg)) scale(var(--tam, 1)); } }
   @media (hover: hover) {
     .poste .afiche-card:is(:hover, :focus-within) > img {
-      filter: url(#fotocopia) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta));
+      filter: url(#relieve-ps2) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta));
     }
   }
   .poste .afiche-card:focus-visible { outline: 4px solid var(--pantalla-tinta); outline-offset: 3px; }

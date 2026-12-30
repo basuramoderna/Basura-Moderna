@@ -313,6 +313,12 @@
   filtros.setAttribute("aria-hidden", "true");
   filtros.setAttribute("class", "filtros-ps2");
   filtros.innerHTML = `
+    <filter id="relieve-ps2" color-interpolation-filters="sRGB">
+      <!-- 19.2: vuelve (era el de antes de la 13.6) para el hover de los afiches de Tocatas: relieve, posterizado y colores a tope -->
+      <feConvolveMatrix order="3" kernelMatrix="-2 -1 0 -1 1 1 0 1 2" preserveAlpha="true"/>
+      <feComponentTransfer><feFuncR type="discrete" tableValues="0 .25 .5 .75 1"/><feFuncG type="discrete" tableValues="0 .25 .5 .75 1"/><feFuncB type="discrete" tableValues="0 .25 .5 .75 1"/></feComponentTransfer>
+      <feColorMatrix type="saturate" values="1.7"/>
+    </filter>
     <filter id="posterizar-ps2" color-interpolation-filters="sRGB">
       <feComponentTransfer><feFuncR type="discrete" tableValues="0 .33 .66 1"/><feFuncG type="discrete" tableValues="0 .33 .66 1"/><feFuncB type="discrete" tableValues="0 .33 .66 1"/></feComponentTransfer>
       <feColorMatrix type="saturate" values="1.9"/>
