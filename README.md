@@ -117,3 +117,7 @@ Cada versión es una rama `version-X.Y` con un PR titulado «X.Y»; se aprueba h
 de trabajo e Y la entrega de ese día. Al subir de versión se cambian `data/sitio.json` («version»), la
 línea 2 de `js/ps2.js`, el título de este README y se agrega la entrada en `CAMBIOS.md`; luego
 `construir.py --sin-red` actualiza los `?v=`.
+
+## Vista previa (19.3)
+
+Cada rama se publica sola en Cloudflare (Workers Builds, con `wrangler.jsonc`) en una dirección `*.workers.dev`, para revisar una versión antes del merge. No se indexa (`_headers`) y no lleva `herramientas/` (`.assetsignore`). El sitio de verdad sigue en GitHub Pages.

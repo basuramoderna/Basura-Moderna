@@ -1,0 +1,3 @@
+# Solo lo lee la vista previa de Cloudflare (wrangler.jsonc): que Google no la indexe. GitHub Pages lo ignora.
+/*
+  X-Robots-Tag: noindex

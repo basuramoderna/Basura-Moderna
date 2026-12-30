@@ -1,0 +1,14 @@
+// Vista previa del sitio en Cloudflare (19.3): cada rama version-X.Y queda en su propia dirección *.workers.dev para
+// revisarla antes del merge. El sitio de verdad (basuramoderna.cl) sigue saliendo de GitHub Pages; esto no lo toca.
+// Sirve los archivos tal cual (ya vienen construidos en cada rama); lo que no se publica está en .assetsignore.
+{
+  "name": "basuramoderna-vista",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
