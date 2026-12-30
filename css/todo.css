@@ -10144,7 +10144,8 @@ cursor: var(--cursor-mano);
 background: var(--acido);
 color: #000;
 }
-html.js .ficha-previa { visibility: hidden; min-height: 100svh; }
+html.js .ficha-previa { visibility: hidden; min-height: 100svh; animation: previa-a-la-vista 0s 10s forwards; }
+@keyframes previa-a-la-vista { to { visibility: visible; } }
 .ficha-previa { display: grid; gap: 12px; max-width: 70ch; padding: 16px; background: var(--negro); color: var(--hueso); }
 .ficha-previa img { width: min(100%, 420px); height: auto; }
 .ficha-previa a { color: inherit; }

@@ -2,9 +2,16 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.15
+
+- **Filtros de Artistas:** si la página se abría en una ventana angosta y después se agrandaba, género y año quedaban plegados y sin botón para abrirlos. Ahora se abren solos al pasar a computador.
+- **cookies.txt** esperaba el primer gesto revisando cada 1,5 s para siempre, también en reposo; ahora espera el gesto sin trabajar.
+- **Ficha escrita en el HTML:** si el JavaScript falla y no arma la ficha en 10 s, lo escrito se muestra (antes quedaba invisible).
+
 ### Versión 18.14
 
 - **El afiche de la ficha vuelve a ser rápido en computador:** desde la 18.13 el computador bajaba dos versiones del afiche (la liviana para el fondo de la cabecera y la mediana para la imagen) y la imagen aparecía casi un segundo después. Ahora cada pantalla baja una sola: el celular la liviana y el computador la mediana, también para el fondo y para lo que viene escrito en el HTML, y cada una se pide antes que todo. Con buen wifi, en computador el afiche aparece a 1,06 s (antes de la 18.13, 1,10 s; con la 18.13, 2,0 s); en celular, a 0,59 s (antes 1,07 s).
+
 
 ### Versión 18.13
 

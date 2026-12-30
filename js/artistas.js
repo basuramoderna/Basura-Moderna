@@ -91,7 +91,10 @@ function iniciarCartel(artistas) {
   if ([...campoGenero.options].some(o => o.value === pedidoGenero)) campoGenero.value = pedidoGenero;
   // 18.13: plegados solo en celular; abiertos si llega un género elegido
   const mas = buscador.querySelector(".filtros-mas");
-  if (mas && (matchMedia("(min-width: 1000px)").matches || campoGenero.value)) mas.open = true;
+  const ancho = matchMedia("(min-width: 1000px)");
+  if (mas && (ancho.matches || campoGenero.value)) mas.open = true;
+  // 18.14: en computador «Filtros ▾» no se ve: si la ventana se agranda con los filtros plegados, se abren (si no, quedaban inalcanzables)
+  if (mas) ancho.addEventListener("change", e => { if (e.matches) mas.open = true; });
   const filtrar = () => {
     const texto = normalizar(consulta.value), genero = campoGenero.value, anio = campoAnio.value;
     let visibles = 0;
