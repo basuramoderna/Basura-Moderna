@@ -100,6 +100,8 @@ function afichePorTamano(img, evento) {
   if (evento?.celu && matchMedia("(max-width: 760px)").matches) img.src = ruta(copiaLocal(evento.celu));
   return img;
 }
+// 18.14: la versión del afiche para fondos (la cabecera de las fichas): la misma que la imagen, para bajarla una sola vez
+const aficheDeFondo = evento => (matchMedia("(max-width: 760px)").matches && evento.celu) || evento.medio || evento.mini || evento.afiche;
 
 // ---- Íconos de cromo para redes (9.1) ----
 // Pictogramas propios (no los logos de las marcas): cámara, tele, disco, nube, casete, sobre y globo,

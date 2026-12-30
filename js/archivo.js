@@ -154,7 +154,7 @@ function armarFicha(evento, tocatas, buscarArtista, { ir = null, idTitulo = "" }
   // Cabecera (11.2): el afiche fotocopiado de fondo, sello de estado, título recortado, los datos en un boleto con
   // íconos de cromo y, desde la 18.1, «Compartir» (y «Agregar al calendario» si viene) debajo del boleto.
   const cabeza = nodo("header", "hero-artista hero-tocata");
-  if (evento.afiche) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(evento.celu || evento.medio || evento.mini || evento.afiche), document.baseURI).href}")`);
+  if (evento.afiche) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(aficheDeFondo(evento)), document.baseURI).href}")`);
   const texto = nodo("div", "hero-artista-texto");
   if (codigo) texto.append(nodo("p", "codigo-ficha", codigo));
   const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);
