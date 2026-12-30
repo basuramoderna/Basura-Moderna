@@ -51,6 +51,33 @@ function direccionDelGlobo(local, locales) {
   return norte + este;
 }
 
+// 19.1: en la pantalla, cada globo busca un lado (y un largo de punta) donde no tape a otro ni a los puntos.
+// Primero los locales con más tocatas, que se quedan con su lado preferido. Se rehace al acercar, alejar o mover.
+const LADOS = ["ne", "no", "se", "so"];
+function acomodarGlobos(mapa, marcas) {
+  const tam = mapa.getSize(), borde = mapa.getBounds().pad(.25);
+  const visibles = marcas.filter(m => borde.contains(m.marca.getLatLng()) && m.marca.getElement());
+  const punto = m => mapa.latLngToContainerPoint(m.marca.getLatLng());
+  const puestos = visibles.map(m => { const p = punto(m); return { x: p.x - 6, y: p.y - 6, w: 12, h: 12 }; });  // los puntos exactos
+  const solape = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+  const fuera = r => r.w * r.h - solape(r, { x: 0, y: 0, w: tam.x, h: tam.y });
+  for (const m of [...visibles].sort((a, b) => b.local.tocatas.length - a.local.tocatas.length)) {
+    const el = m.marca.getElement(), b = el.querySelector("b"), p = punto(m);
+    const w = (b?.offsetWidth || 52) + 4, h = (b?.offsetHeight || 28) + 4;
+    let mejor = null;
+    busqueda: for (const lejos of [1, 2, 3]) for (const lado of [m.preferido, ...LADOS.filter(l => l !== m.preferido)]) {
+      const d = 16 * lejos;
+      const r = { x: lado.endsWith("e") ? p.x + d : p.x - d - w, y: lado.startsWith("n") ? p.y - d - h : p.y + d, w, h };
+      const choque = puestos.reduce((s, q) => s + solape(r, q), 0) + fuera(r) * .6 + (lejos - 1) * 40;
+      if (!mejor || choque < mejor.choque) mejor = { lado, lejos, choque, r };
+      if (choque === (lejos - 1) * 40 && lejos === 1) break busqueda;
+    }
+    puestos.push(mejor.r);
+    LADOS.forEach(l => el.classList.toggle("globo-" + l, l === mejor.lado));
+    el.style.setProperty("--lejos", mejor.lejos);
+  }
+}
+
 function iconoDelLocal(local, direccion) {
   return L.divIcon({
     className: "pin-circuito globo-" + direccion,
@@ -221,8 +248,9 @@ async function iniciarMapaCircuito(tocatas) {
       });
       marca.on("keypress", e => { if (e.originalEvent.key === "Enter") marca.fire("click"); });
       marca.addTo(mapa);
-      marcas.push({ local, marca });
+      marcas.push({ local, marca, preferido: direccionDelGlobo(local, locales) });
     }
+    mapa.on("zoomend moveend", () => acomodarGlobos(mapa, marcas));
   } else {
     contenedor.classList.add("sin-mapa");
     contenedor.textContent = "El mapa no pudo cargar. Recarga la página en un rato.";

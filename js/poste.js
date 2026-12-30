@@ -1,8 +1,7 @@
 // Tocatas (18.1): un muro de ladrillo que se desliza por año. El muro tiene un panel por año y, al final, uno con todas
 // («XSIEMPRE»); cada panel lleva el título BASURA EN VIVO con su año, el buscador y los afiches de a 6. Elegir un año
 // en la línea de tiempo (o en el buscador) desliza el muro entero, pasando por los años de en medio, con la perilla de
-// la línea de tiempo al mismo paso. Al deslizarse se queda a la misma altura; si el panel nuevo no llega a esa altura,
-// queda al final. El buscador es uno solo: viaja al panel que se ve, y en los que pasan va una copia quieta. Al buscar,
+// la línea de tiempo al mismo paso. Al deslizarse vuelve arriba, al título (19.1). El buscador es uno solo: viaja al panel que se ve, y en los que pasan va una copia quieta. Al buscar,
 // el muro se va a «todas» y, al borrar, vuelve al año que estaba. Parte en «todas». Con el dedo, deslizar el muro
 // hacia el lado cambia de año. Las fichas se abren en ventanitas (js/ventana-ficha.js).
 (() => {
@@ -12,7 +11,7 @@
   const filtros = document.getElementById("filtros");
   const barra = document.getElementById("poste-anios");
   if (!vista || !pista || !bloque || !filtros || !barra) return;
-  const { consulta, ciudad, anio } = filtros.elements;
+  const { consulta, banda, ciudad, anio } = filtros.elements;  // 19.1: «anio» es un campo escondido: el año se elige en la línea de tiempo
   const cuenta = document.getElementById("cuenta-archivo");
   const grande = matchMedia("(min-width: 1000px)");
   const quieto = () => movimientoReducido.matches;
@@ -30,8 +29,13 @@
   // ---- altura: en computador el muro se scrollea por dentro; en celular, la página ----
   const yDe = () => (grande.matches ? vista.scrollTop : scrollY);
   const ponerY = y => (grande.matches ? (vista.scrollTop = y) : scrollTo(0, y));
-  const altoTotal = () => (grande.matches ? vista.scrollHeight : document.documentElement.scrollHeight);
-  const altoVisible = () => (grande.matches ? vista.clientHeight : innerHeight);
+  // 19.1: la altura del título del muro (en celular, bajo la línea de tiempo pegada arriba)
+  const arriba = () => {
+    if (grande.matches) return 0;
+    const pegada = document.querySelector(".poste-barra"), estilo = pegada && getComputedStyle(pegada);
+    const alto = estilo?.position === "sticky" ? pegada.offsetHeight + (parseFloat(estilo.top) || 0) : 0;
+    return Math.max(0, Math.round(vista.getBoundingClientRect().top + scrollY - alto));
+  };
   const suave = t => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);  // = cubic-bezier(.65,0,.35,1)
 
   // ---- los paneles ----
@@ -77,7 +81,7 @@
     const panel = paneles.get(clave);
     const lista = clave ? seleccion.filter(e => e.fecha.startsWith(clave)) : seleccion;
     const nuevos = [];
-    if (!lista.length) nuevos.push(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra banda, ciudad o año."));
+    if (!lista.length) nuevos.push(nodo("p", "sin-resultados", "Ninguna tocata coincide. Prueba con otra tocata, artista o ciudad."));
     const porAnio = {};
     lista.forEach(e => { const a = e.fecha.slice(0, 4); porAnio[a] = (porAnio[a] || 0) + 1; });
     let grupo = "";
@@ -113,8 +117,6 @@
     copia.querySelectorAll("[id], [role]").forEach(e => { e.removeAttribute("id"); e.removeAttribute("role"); });
     copia.inert = true;
     copia.setAttribute("aria-hidden", "true");
-    const selector = copia.querySelector("select[name=anio]");
-    if (selector) selector.value = clave;
     paneles.get(clave).querySelector(".muro-ranura").replaceChildren(copia);
   }
 
@@ -197,11 +199,11 @@
     tramo.forEach(k => { if (sucios.has(k)) pintarPanel(k); });
     actual = clave;
     marcar();
-    if (desde < 0 || quieto()) { barra.style.setProperty("--viaje", "0s"); activar(clave); return; }
+    if (desde < 0 || quieto()) { barra.style.setProperty("--viaje", "0s"); activar(clave); if (desde >= 0) ponerY(arriba()); return; }
     // los paneles del camino se despiertan, uno al lado del otro, con una copia del buscador
     tramo.forEach(k => { if (k !== orden[desde]) ponerCopia(k); paneles.get(k).classList.remove("dormido"); });
     const y0 = yDe();
-    const y1 = Math.min(y0, Math.max(0, altoTotal() - pista.offsetHeight + paneles.get(clave).offsetHeight - altoVisible()));
+    const y1 = arriba();  // 19.1: al cambiar de año se vuelve arriba, al título
     const pasos = Math.abs(hasta - desde);
     const duracion = Math.min(1250, 460 + 150 * (pasos - 1));
     barra.style.setProperty("--viaje", duracion + "ms");
@@ -227,20 +229,90 @@
     };
   }
 
+  // ---- 19.1: tocata y artista se completan solos (Tab o →) y tienen su lista con ▾ ----
+  function combo(input, opciones) {
+    const caja = input.parentElement, sombra = caja.querySelector(".combo-sombra"), flecha = caja.querySelector(".combo-flecha");
+    const lista = nodo("ul", "combo-lista");
+    lista.id = "lista-" + input.name;
+    lista.setAttribute("role", "listbox");
+    lista.setAttribute("aria-label", flecha.getAttribute("aria-label").replace("Ver la lista de ", ""));
+    lista.hidden = true;
+    caja.append(lista);
+    Object.entries({ role: "combobox", "aria-autocomplete": "both", "aria-controls": lista.id, "aria-expanded": "false" }).forEach(([k, v]) => input.setAttribute(k, v));
+    flecha.setAttribute("aria-controls", lista.id);
+    flecha.setAttribute("aria-expanded", "false");
+    flecha.tabIndex = -1;  // con el teclado, la flecha ↓ abre la lista desde el campo
+    let sugerencia = "", activo = -1;
+    const poner = valor => { input.value = valor; sombra.replaceChildren(); sugerencia = ""; input.dispatchEvent(new Event("input", { bubbles: true })); };
+    function sugerir() {
+      const escrito = input.value, n = normalizar(escrito);
+      sugerencia = n && document.activeElement === input && input.selectionStart === escrito.length
+        ? opciones().find(o => normalizar(o).startsWith(n) && o.length > escrito.length) || "" : "";
+      // la sombra calza letra por letra con lo escrito; si el texto ya no cabe en el campo, no se muestra
+      if (!sugerencia || input.scrollWidth > input.clientWidth) { sombra.replaceChildren(); sugerencia = ""; return; }
+      sombra.replaceChildren(nodo("span", "combo-escrito", escrito), sugerencia.slice(escrito.length));
+    }
+    const abierta = () => !lista.hidden;
+    function marcar(i) {
+      const items = lista.children;
+      activo = Math.max(0, Math.min(items.length - 1, i));
+      [...items].forEach((li, k) => li.setAttribute("aria-selected", String(k === activo)));
+      if (items[activo]) { input.setAttribute("aria-activedescendant", items[activo].id); items[activo].scrollIntoView({ block: "nearest" }); }
+    }
+    function abrir() {
+      const n = normalizar(input.value);
+      const todas = opciones(), lasQue = todas.filter(o => normalizar(o).includes(n));
+      lista.replaceChildren(...(lasQue.length ? lasQue : todas).slice(0, 120).map((o, i) => {
+        const li = nodo("li", "", o);
+        li.id = lista.id + "-" + i;
+        li.setAttribute("role", "option");
+        li.addEventListener("pointerdown", e => e.preventDefault());  // el foco se queda en el campo
+        li.addEventListener("click", () => { poner(o); cerrar(); });
+        return li;
+      }));
+      lista.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      flecha.setAttribute("aria-expanded", "true");
+      activo = -1;
+    }
+    function cerrar() {
+      lista.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      flecha.setAttribute("aria-expanded", "false");
+      input.removeAttribute("aria-activedescendant");
+    }
+    input.addEventListener("input", () => { sugerir(); if (abierta()) abrir(); });
+    input.addEventListener("focus", sugerir);
+    input.addEventListener("blur", () => { sombra.replaceChildren(); sugerencia = ""; cerrar(); });
+    input.addEventListener("keydown", e => {
+      const alFinal = input.selectionStart === input.value.length;
+      if ((e.key === "Tab" && !e.shiftKey || e.key === "ArrowRight") && sugerencia && alFinal && !abierta()) { e.preventDefault(); poner(sugerencia); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); if (!abierta()) abrir(); marcar(activo + 1); }
+      else if (e.key === "ArrowUp" && abierta()) { e.preventDefault(); marcar(activo - 1); }
+      else if (e.key === "Enter" && abierta() && activo >= 0) { e.preventDefault(); poner(lista.children[activo].textContent); cerrar(); }
+      else if (e.key === "Escape" && abierta()) { e.preventDefault(); cerrar(); }
+    });
+    flecha.addEventListener("pointerdown", e => e.preventDefault());
+    flecha.addEventListener("click", () => { if (abierta()) cerrar(); else { input.focus(); abrir(); } });
+  }
+  const unicos = lista => [...new Set(lista.filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+
   // ---- filtros ----
   function filtrar() {
-    const texto = normalizar(consulta.value);
+    const texto = normalizar(consulta.value), artista = normalizar(banda.value.trim());
     seleccion = eventos.filter(e =>
       (!ciudad.value || zonasDe(e).includes(ciudad.value)) &&
+      (!artista || (e.bandas || []).some(b => normalizar(b).includes(artista))) &&
       normalizar([e.titulo, e.sala, ...ciudadesDe(e), ...zonasDe(e), ...(e.otrasFechas || []).map(f => f && f.sala), ...(e.bandas || [])].join(" ")).includes(texto)
     );
     cambios = new URLSearchParams();
     if (consulta.value) cambios.set("q", consulta.value);
+    if (banda.value) cambios.set("banda", banda.value);
     if (ciudad.value) cambios.set("ciudad", ciudad.value);
     if (anio.value) cambios.set("anio", anio.value);
     // Solo se tocan los filtros del archivo; otros parámetros (?local=, ?artista=) se conservan. Con una ficha al frente
     // la dirección es la de la ficha: la del muro queda guardada para cuando se cierre (js/ventana-ficha.js).
-    for (const clave of ["q", "ciudad", "anio"]) {
+    for (const clave of ["q", "banda", "ciudad", "anio"]) {
       if (cambios.has(clave)) dirMuro.set(clave, cambios.get(clave)); else dirMuro.delete(clave);
     }
     window.bmDireccionMuro = rutaMuro + (dirMuro.size ? "?" + dirMuro : "");
@@ -249,8 +321,8 @@
   }
   // Buscar: todos los años mientras haya texto (antes que lo demás: escucha en la captura)
   filtros.addEventListener("input", e => {
-    if (e.target !== consulta) return;
-    const hay = Boolean(consulta.value.trim());
+    if (e.target !== consulta && e.target !== banda) return;
+    const hay = Boolean(consulta.value.trim() || banda.value.trim());
     if (hay && anioAntes === null && anio.value) { anioAntes = anio.value; anio.value = ""; }
     else if (!hay && anioAntes !== null) { anio.value = anioAntes; anioAntes = null; }
   }, true);
@@ -258,7 +330,7 @@
     if (!orden.length) return;
     filtrar();
     // las copias que van pasando muestran lo que se va escribiendo
-    if (e.target === consulta) pista.querySelectorAll(".muro-buscador.copia input[name=consulta]").forEach(c => { c.value = consulta.value; });
+    if (e.target === consulta || e.target === banda) pista.querySelectorAll(`.muro-buscador.copia input[name=${e.target.name}]`).forEach(c => { c.value = e.target.value; });
     ir(anio.value);
   });
   filtros.addEventListener("submit", e => e.preventDefault());
@@ -284,16 +356,18 @@
     orden = [...anios, ""];
     const ciudades = Array.from(new Set(eventos.flatMap(zonasDe))).sort((a, b) => a.localeCompare(b, "es"));
     ciudades.forEach(c => ciudad.add(new Option(c, c)));
-    [...anios].reverse().forEach(a => anio.add(new Option(a, a)));
     const params = new URLSearchParams(location.search);
     consulta.value = params.get("q") || "";
+    banda.value = params.get("banda") || "";
+    combo(consulta, () => unicos(eventos.map(e => e.titulo)));
+    combo(banda, () => unicos(eventos.flatMap(e => e.bandas || [])));
     if (ciudades.includes(params.get("ciudad"))) ciudad.value = params.get("ciudad");
     // 18.1: sin año en la dirección, parte en «todas»
     anio.value = anios.includes(params.get("anio")) ? params.get("anio") : "";
     // la ficha de la dirección (#t-<id>, al volver de una ficha) decide el año si no venía
     const pedido = decodeURIComponent(location.hash.slice(1));
     const vuelta = pedido.startsWith("t-") && eventos.find(e => e.id === pedido.slice(2));
-    if (vuelta && !params.get("q") && !anio.value) anio.value = vuelta.fecha.slice(0, 4);
+    if (vuelta && !params.get("q") && !params.get("banda") && !anio.value) anio.value = vuelta.fecha.slice(0, 4);
     for (const clave of orden) { const panel = crearPanel(clave); paneles.set(clave, panel); pista.append(panel); }
     pista.style.setProperty("--n", orden.length);
     armarLinea();

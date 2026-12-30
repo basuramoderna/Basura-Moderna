@@ -34,15 +34,22 @@ function cuadernilloTocata(evento, buscarArtista) {
     b.dataset.sonidoPropio = "";  // 18.8: ya suena la hoja; antes sonaban dos (la hoja y el clic general)
     return b;
   };
+  // 19.1: los bordes de las hojas se pueden tocar para pasar de hoja, pero no se marcan (antes, esquinas dobladas);
+  // con el teclado se usan las flechas de abajo
   const esquinaAtras = boton("cuadernillo-esquina esquina-atras", "Página anterior");
   const esquinaAdelante = boton("cuadernillo-esquina esquina-adelante", "Página siguiente");
+  for (const b of [esquinaAtras, esquinaAdelante]) { b.tabIndex = -1; b.setAttribute("aria-hidden", "true"); }
   libro.append(izq, der, esquinaAtras, esquinaAdelante);
   const mandos = nodo("div", "cuadernillo-mandos");
   const atras = boton("cuadernillo-paso", "Página anterior", "◄");
   const adelante = boton("cuadernillo-paso", "Página siguiente", "►");
   const folio = nodo("p", "cuadernillo-folio");
   folio.setAttribute("aria-live", "polite");
-  mandos.append(atras, folio, adelante);
+  const contador = nodo("p", "cuadernillo-contador");  // 19.1: 0/X en la portada, X/X en la contraportada
+  contador.setAttribute("aria-hidden", "true");
+  const centro = nodo("div", "cuadernillo-centro");
+  centro.append(folio, contador);
+  mandos.append(atras, centro, adelante);
   const impresion = nodo("div", "cuadernillo-impresion");  // al imprimir salen todas las hojas, una tras otra
   raiz.append(libro, mandos, impresion);
 
@@ -192,6 +199,12 @@ function cuadernilloTocata(evento, buscarArtista) {
     if (hoja) { hoja.remove(); salida.push(hoja); }
     return salida;
   }
+  // 19.1: se puede seguir hasta cerrar el cuadernillo por detrás
+  function contraportada() {
+    const hoja = nuevaHoja("tapa contraportada");
+    hoja.cuerpo.append(nodo("p", "tapa-serie", "Archivo Basura Moderna"), nodo("p", "tapa-codigo", codigo || "BM"), nodo("p", "contra-sitio", "basuramoderna.cl · autogestión desde 2022"));
+    return hoja;
+  }
   function colofon() {
     const hoja = nuevaHoja("hoja-colofon");
     hoja.cuerpo.append(nodo("p", "colofon-fin", "FIN"), nodo("p", "colofon-texto", "Cuadernillo del archivo de tocatas de Basura Moderna. Autogestión desde 2022, V Región."), nodo("p", "colofon-codigo", codigo || "BM"));
@@ -220,14 +233,16 @@ function cuadernilloTocata(evento, buscarArtista) {
     hojas = [tapa(), cartel(taller), hojaDesc, ...hojasDeNotas(taller), ...hojasDeFotos(taller, usadas)];
     if (doble && (hojas.length - 1) % 2) hojas.push(colofon());
     hojas.slice(1).forEach((hoja, i) => hoja.append(nodo("span", "hoja-numero", "— " + (i + 1) + " —")));
+    hojas.push(contraportada());
     taller.remove();
     if (!habia) pos = quieto() ? (doble ? 0 : 1) : (doble ? -1 : 0);
     else pos = doble ? (antes < 1 ? -1 : Math.floor((Math.min(antes, hojas.length - 1) - 1) / 2)) : Math.min(antes, hojas.length - 1);
     mostrar();
   }
 
-  const ultimo = () => (doble ? Math.ceil((hojas.length - 1) / 2) - 1 : hojas.length - 1);
-  const primero = () => (doble ? -1 : 0);
+  const ultimo = () => (doble ? Math.ceil((hojas.length - 1) / 2) - 1 : hojas.length - 1);  // la contraportada
+  const primero = () => (doble ? -1 : 0);  // la portada
+  const estado = k => (k === primero() ? "cerrado" : k === ultimo() ? "contra" : "abierto");
   function mostrar() {
     izq.replaceChildren();
     der.replaceChildren();
@@ -235,11 +250,11 @@ function cuadernilloTocata(evento, buscarArtista) {
       if (hojas[2 * pos + 1]) izq.append(hojas[2 * pos + 1]);
       if (hojas[2 * pos + 2]) der.append(hojas[2 * pos + 2]);
     } else der.append(hojas[doble ? 0 : pos]);
-    const cerrado = pos === primero();
-    libro.dataset.estado = cerrado ? "cerrado" : "abierto";
-    const total = hojas.length - 1;
-    folio.textContent = cerrado ? "Tapa · " + total + (total === 1 ? " página" : " páginas")
-      : doble ? "Páginas " + (2 * pos + 1) + (hojas[2 * pos + 2] ? "–" + (2 * pos + 2) : "") + " de " + total : "Página " + pos + " de " + total;
+    const cerrado = pos === primero(), contra = pos === ultimo();
+    libro.dataset.estado = estado(pos);
+    folio.textContent = cerrado ? "Portada" : contra ? "Contraportada"
+      : doble ? "Páginas " + (2 * pos + 1) + (hojas[2 * pos + 2] ? "–" + (2 * pos + 2) : "") : "Página " + pos;
+    contador.textContent = (pos - primero()) + "/" + (ultimo() - primero());
     for (const b of [atras, esquinaAtras]) b.disabled = pos <= primero();
     for (const b of [adelante, esquinaAdelante]) b.disabled = pos >= ultimo();
   }
@@ -249,7 +264,7 @@ function cuadernilloTocata(evento, buscarArtista) {
     const destino = pos + paso;
     if (girando || destino < primero() || destino > ultimo()) return;
     // 18.11: abrir o cerrar la tapa suena a estuche de CD; dar vuelta una hoja adentro, a hoja
-    if (pos === primero() || destino === primero()) window.sonidoEfecto?.("estuche", { volumen: .21 });
+    if ([pos, destino].some(k => k === primero() || k === ultimo())) window.sonidoEfecto?.("estuche", { volumen: .21 });
     else window.sonidoEfecto?.("hoja", { volumen: .1, largo: .3 });  // 18.8: más bajo y corto, como el clic general (-35 LUFS): cansaba al hojear
     if (quieto()) { pos = destino; mostrar(); return; }
     girando = true;
@@ -283,7 +298,7 @@ function cuadernilloTocata(evento, buscarArtista) {
     }
     libro.append(volteo);
     // al abrir o cerrar del todo, el libro se corre para quedar centrado (css: data-estado)
-    if (doble) libro.dataset.estado = destino === primero() ? "cerrado" : "abierto";
+    if (doble) libro.dataset.estado = estado(destino);
     const animacion = volteo.animate(giro, { duration: 640, easing: "cubic-bezier(.45,.05,.25,1)" });
     animacion.onfinish = animacion.oncancel = () => { volteo.remove(); pos = destino; mostrar(); girando = false; };
   }

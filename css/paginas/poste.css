@@ -21,7 +21,7 @@
 
   /* el ancho del plano del circuito (columna izquierda en computador); la consola de arriba mide lo mismo */
   :root {
-    --ancho-plano: clamp(286px, 23vw, 380px);
+    --ancho-plano: clamp(300px, 25vw, 480px);  /* 19.1 (maqueta de Ignacio): un cuarto de la pantalla, con más aire */
   }
   /* ---- 18.5: sonido y movimiento en su consola negra con huincha de obra (la de la 18.1). En computador sube a la
      altura del menú rojo, a la izquierda, sobre el plano: no es parte del menú (js/comun.js).
@@ -46,18 +46,15 @@
     margin: 0;
     transform: none;
   }
+  /* 19.1: en computador va arriba de la columna del plano, bajo el menú rojo (el menú queda igual que en las demás
+     páginas). js/comun.js la mueve ahí. */
   @media (min-width: 1000px) {
-    .franja-localidades:has(> .poste-mandos) {
-      padding-left: var(--ancho-plano);
-    }
-    .franja-localidades > .poste-mandos {
-      position: absolute;
-      inset: -1px auto -1px 0;
+    html.en-programa .poste-plano > .poste-mandos {
+      position: sticky;
+      top: -12px;
       z-index: 3;
-      width: var(--ancho-plano);
-      box-sizing: border-box;
-      padding: 0 8px 4px;
-      border-right: 2px solid #000;
+      margin: -12px -12px 12px;
+      padding: 6px 8px 9px;
     }
   }
 
@@ -214,10 +211,11 @@
     transform: translateX(calc(var(--i) * -100% / var(--n)));
   }
   .muro-panel {
+    --lado: clamp(24px, 5vw, 96px);  /* 19.1: más margen a los lados */
     flex: 0 0 calc(100% / var(--n));
     min-width: 0;
     box-sizing: border-box;
-    padding: 0 clamp(14px, 2.4vw, 40px) 56px;
+    padding: 0 var(--lado) 56px;
     color: var(--muro-tinta);
   }
   .muro-panel.dormido { content-visibility: hidden; visibility: hidden; }
@@ -227,8 +225,9 @@
     position: relative;
     display: flex;
     align-items: center;
-    height: clamp(214px, calc(34vh + 64px), 444px);
-    margin-bottom: -64px;  /* 18.5: su borde de abajo queda detrás del buscador: el chorreo se corta ahí, no antes */
+    height: clamp(196px, calc(27vh + 64px), 370px);  /* 19.1: más chico */
+    margin: 0 calc(-1 * var(--lado, 0px)) -64px;  /* 19.1: de borde a borde del muro, para que la cinta cruce su esquina */
+    padding: 0 var(--lado, 0px);  /* 18.5: su borde de abajo queda detrás del buscador: el chorreo se corta ahí, no antes */
     overflow: hidden;
     container-type: size;
   }
@@ -300,10 +299,10 @@
   .muro-cabeza .cinta-diagonal {
     position: absolute;
     z-index: 3;
-    top: 34px;
-    right: -670px;  /* 18.3: larga, para que salga del muro por los dos lados (mismo centro que antes) */
+    top: 40px;
+    right: -745px;  /* 19.1: el centro a 55 px de la esquina de arriba a la derecha del muro: la cruza, de borde a borde */
     width: 1600px;
-    transform: rotate(28deg);
+    transform: rotate(35deg);
     pointer-events: none;
   }
   .muro-cabeza .estrella-cromo {
@@ -381,7 +380,7 @@
   :root:is(*, [data-paleta]) .poste .filtros {
     padding: 0;
     display: grid;
-    grid-template-columns: minmax(180px, 2fr) repeat(2, minmax(110px, 1fr)) auto;
+    grid-template-columns: repeat(2, minmax(160px, 2fr)) minmax(178px, 1fr) auto;  /* 19.1: tocata, artista, ciudad */
     align-items: end;
     gap: 10px 16px;
     background: none;
@@ -404,17 +403,70 @@
     font: 400 1rem/1.2 "BM Maquina", var(--mono);
     box-shadow: inset 2px 2px 0 rgba(0, 0, 0, .12);
   }
+  /* 19.1: campo con sugerencia (la sombra gris, se acepta con Tab o →) y lista con ▾ */
+  .poste .combo { position: relative; display: block; margin-top: 4px; }
+  :root:is(*, [data-paleta]) .poste .filtros .combo input { margin-top: 0; padding-right: 34px; }
+  .poste .combo-sombra {
+    position: absolute;
+    inset: 0 34px 0 0;
+    overflow: hidden;
+    padding: 5px 8px;
+    border: 2px solid transparent;
+    color: color-mix(in srgb, var(--hoja-tinta) 45%, transparent);
+    font: 400 1rem/1.2 "BM Maquina", var(--mono);
+    white-space: pre;
+    text-transform: none;
+    letter-spacing: normal;
+    pointer-events: none;
+  }
+  .poste .combo-escrito { color: transparent; }
+  :root:is(*, [data-paleta]) .poste .filtros .combo-flecha {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+    width: 30px;
+    padding: 0;
+    border: 0;
+    border-left: 2px solid var(--hoja-tinta);
+    background: color-mix(in srgb, var(--hoja-tinta) 10%, transparent);
+    color: var(--hoja-tinta);
+    font: 400 1rem/1 var(--mono);
+    cursor: var(--cursor-mano);
+  }
+  .poste .combo-lista {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    max-height: 260px;
+    overflow: auto;
+    margin: 0;
+    padding: 2px 0;
+    list-style: none;
+    border: 2px solid var(--hoja-tinta);
+    background: var(--hoja);
+    color: var(--hoja-tinta);
+    box-shadow: 3px 4px 0 rgba(0, 0, 0, .55);
+    font: 400 .95rem/1.25 "BM Maquina", var(--mono);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .poste .combo-lista li { padding: 6px 10px; cursor: var(--cursor-mano); }
+  .poste .combo-lista li:is(:hover, [aria-selected="true"]) { background: var(--hoja-tinta); color: var(--hoja); }
+  .poste .muro-buscador.copia .combo-lista { display: none; }
   :root:is(*, [data-paleta]) .poste .filtros .enlace-linea {
     color: var(--hoja-tinta);
     font: 400 .95rem/1 "BM Plumon", var(--letra-texto);
     text-decoration: underline wavy color-mix(in srgb, var(--acento) 80%, transparent);
   }
 
-  /* ---- los afiches, de a 6 ---- */
+  /* ---- los afiches, de a 5 (19.1) ---- */
   :root:is(*, [data-paleta]) .poste .muro-afiches {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 34px clamp(14px, 1.6vw, 24px);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 38px clamp(18px, 2vw, 30px);
     padding: 22px 4px 12px;
   }
   /* en «todas», cada año va pintado con esténcil en el muro, detrás de su primera fila de afiches */
@@ -443,12 +495,14 @@
   .poste .banner-anio::before,
   .poste .banner-anio::after { content: none; }
   .poste .banner-anio .cuenta-anio {
+    position: relative;
+    top: -.9em;  /* 19.1: más arriba, que no la tape la primera fila */
     color: var(--muro-tinta);
     font: 400 1rem/1 "BM Plumon", var(--letra-texto);
     text-shadow: 1px 1px 0 #000;
   }
   .poste .afiche-card {
-    --giro: -1.4deg;
+    --giro: -.9deg;
     position: relative;
     height: auto;
     padding: 6px 6px 0;
@@ -456,26 +510,35 @@
     background: var(--hoja);
     color: var(--hoja-tinta);
     box-shadow: 2px 3px 0 rgba(0, 0, 0, .55), 6px 10px 14px rgba(0, 0, 0, .45);
-    transform: rotate(var(--giro));
-    transition: transform .14s steps(3), box-shadow .14s;
+    /* 19.1: filas casi parejas, con un poquito de desorden: giro, altura y tamaño cambian apenas (ciclos de 3, 4 y 7,
+       que no calzan con las 5 columnas: ninguna fila se repite igual) */
+    transform: translateY(var(--baja, 0px)) rotate(var(--giro)) scale(var(--tam, 1));
+    transition: box-shadow .14s;
   }
-  .poste .afiche-card:nth-of-type(5n+2) { --giro: 1.2deg; }
-  .poste .afiche-card:nth-of-type(5n+3) { --giro: -.5deg; }
-  .poste .afiche-card:nth-of-type(5n+4) { --giro: 2deg; }
-  .poste .afiche-card:nth-of-type(5n) { --giro: -2.3deg; }
+  .poste .afiche-card:nth-of-type(3n+1) { --giro: .7deg; }
+  .poste .afiche-card:nth-of-type(3n+2) { --giro: -.4deg; }
+  .poste .afiche-card:nth-of-type(7n+3) { --giro: 1.3deg; }
+  .poste .afiche-card:nth-of-type(7n+6) { --giro: -1.4deg; }
+  .poste .afiche-card:nth-of-type(4n+1) { --baja: 5px; }
+  .poste .afiche-card:nth-of-type(4n+3) { --baja: -4px; }
+  .poste .afiche-card:nth-of-type(7n+2) { --baja: 8px; }
+  .poste .afiche-card:nth-of-type(3n) { --tam: .975; }
+  .poste .afiche-card:nth-of-type(7n+5) { --tam: 1.02; }
   /* el scotch de arriba, del color de cada estilo, con las puntas cortadas a mano */
+  /* 19.1: siempre arriba a la derecha, cruzando la esquina (la fecha va arriba a la izquierda) */
   .poste .afiche-card::before {
-    top: -12px;
-    left: 50%;
+    top: -6px;
+    left: auto;
+    right: -22px;
     width: 84px;
     height: 24px;
     background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .14) 0 2px, transparent 2px 7px), var(--scotch);
     clip-path: polygon(0 12%, 6% 0, 10% 14%, 15% 2%, 85% 4%, 90% 16%, 95% 0, 100% 10%, 100% 88%, 94% 100%, 90% 86%, 84% 98%, 16% 96%, 11% 84%, 5% 100%, 0 90%);
     box-shadow: none;
-    transform: translateX(-50%) rotate(-3deg);
+    transform: rotate(38deg);
   }
-  .poste .afiche-card:nth-of-type(3n)::before { left: 28%; transform: translateX(-50%) rotate(7deg); }
-  .poste .afiche-card:nth-of-type(4n)::before { left: 70%; transform: translateX(-50%) rotate(-9deg); background-image: none; }
+  .poste .afiche-card:nth-of-type(3n)::before { transform: rotate(32deg); }
+  .poste .afiche-card:nth-of-type(4n)::before { transform: rotate(44deg); background-image: none; }
   /* engrudo seco encima del afiche */
   .poste .afiche-card::after {
     content: "";
@@ -525,15 +588,22 @@
     padding: 3px 8px 2px;
     background: var(--acento);
     color: #fff;
-    font: 400 .9rem/1 "BM Plumon", var(--letra-texto);
+    font: 700 13px/1.1 var(--mono);  /* 19.1: DejaVu Mono negrita, más sobria */
+    letter-spacing: .02em;
+    text-transform: uppercase;
     text-shadow: 1px 1px 0 rgba(0, 0, 0, .5);
-    transform: rotate(-4deg);
+    transform: rotate(-3deg);
     box-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
   }
+  /* 19.1: al pasar, el afiche no se mueve: vuelve la fotocopia de 4 tintas (los colores saturados, js/webcore.js) */
   .poste .afiche-card:is(:hover, :focus-visible) {
     z-index: 3;
     box-shadow: 3px 5px 0 rgba(0, 0, 0, .55), 12px 20px 22px rgba(0, 0, 0, .5);
-    transform: rotate(0) translateY(-5px) scale(1.035);
+  }
+  @media (hover: hover) {
+    .poste .afiche-card:is(:hover, :focus-within) > img {
+      filter: url(#fotocopia) drop-shadow(-4px 0 var(--cian)) drop-shadow(4px 0 var(--magenta));
+    }
   }
   .poste .afiche-card:focus-visible { outline: 4px solid var(--pantalla-tinta); outline-offset: 3px; }
   .poste .afiche-card.recien-vuelto { outline: 5px solid var(--acento); outline-offset: 5px; }
@@ -693,7 +763,7 @@
       box-shadow: 6px 0 0 rgba(0, 0, 0, .35), inset -3px 0 0 rgba(0, 0, 0, .12);
     }
     html.en-programa .poste-plano .circuito-cuerpo { display: flex; flex-direction: column; gap: 14px; }
-    html.en-programa .poste-plano .mapa-circuito { height: clamp(190px, 34vh, 360px); }
+    html.en-programa .poste-plano .mapa-circuito { height: clamp(260px, 46vh, 540px); }  /* 19.1: más grande, los locales se enciman menos */
     html.en-programa .poste-plano .panel-local:not(.vacio) { transform: rotate(.6deg); }
     html.en-programa .poste-plano .panel-local:not(.vacio)::before {
       content: "";
@@ -753,7 +823,7 @@
       transform: rotate(-.4deg);
     }
     .poste .muro-pista { --muro-tamano: 720px auto; }
-    .poste .muro-panel { padding: 0 12px 34px; }
+    .poste .muro-panel { --lado: 12px; padding: 0 12px 34px; }
     .poste .muro-cabeza { height: clamp(194px, calc(30vh + 64px), 304px); }
     .poste .muro-titulo { flex-direction: column; gap: 4px; padding: 14px 4% 8px; }
     .poste .muro-marca-caja { width: min(90cqw, 50cqh * 1400 / 454); }
@@ -768,7 +838,7 @@
     :root:is(*, [data-paleta]) .poste .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .poste .filtros label:first-child { grid-column: 1 / -1; }
     :root:is(*, [data-paleta]) .poste .muro-afiches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 14px; padding-inline: 2px; }
-    .poste .banner-anio { font-size: 3rem; }
+    .poste .banner-anio { font-size: 3rem; margin-bottom: -8px; }  /* 19.1: que la fecha del primer afiche no tape el año */
     .poste-plano > .hud-alerta { display: flex; }
     /* la línea de tiempo ya hace de atajo: sin la barra de anclas, que se pegaba en el mismo lugar */
     :root:has(main.poste) .barra-anclas { display: none; }

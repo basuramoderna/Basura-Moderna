@@ -2,6 +2,21 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.1
+
+Rediseño de Tocatas según el boceto de Noctan. Los cambios de orden y tamaño son para computador; el celular mantiene su orden y columnas.
+
+- **Mapa del circuito:** la columna izquierda ocupa 1/4 de la pantalla y el mapa es más alto. Cuando dos locales quedan encima, sus etiquetas apuntan a lados distintos (y se alejan un poco si hace falta); se reacomodan al hacer zoom o mover el mapa.
+- **Sonido y movimiento** (solo en Tocatas): debajo de la barra roja, pegados arriba de la columna del mapa.
+- **Muro más chico y con más margen** a los lados. Filas de 5 afiches en vez de 6, un poco más grandes, levemente desfasados en altura, tamaño y giro.
+- **Recortes de año** (XSIEMPRE, 2027, 2026…) junto a BASURA EN VIVO en todos los estilos, no solo en Noctanasia.
+- **Buscador:** «Buscar tocata», «Buscar artista» y «Ciudad» (el año se elige en la línea de tiempo). Tocata y artista sugieren mientras escribes (Tab o → completa) y tienen una flechita ▾ con la lista. La dirección guarda el artista como `?banda=`.
+- **Cinta diagonal** otra vez en la esquina de arriba a la derecha.
+- **Afiches:** la cinta adhesiva siempre arriba a la derecha; la fecha en una letra más sobria (DejaVu Mono negrita); la cantidad de tocatas del año va más arriba, sin que la tape la primera fila. Al pasar el mouse el afiche ya no se mueve: vuelve la sobresaturación de color de antes (los estilos mate, w2k, oro y abisal mantienen sus filas rectas).
+- **Al cambiar de año** el muro vuelve siempre arriba, al título.
+- **Cuadernillo:** sin la esquina doblada que indicaba pasar página (tocar el borde sigue funcionando, sin aviso). Entre las flechas dice «Portada», «Páginas 1–2»… o «Contraportada», y abajo un contador 0/X…X/X (la portada es la 0). Nueva contraportada al final. Los nombres en las páginas van en rojo oscuro, que se lee.
+- **Minimizar una ficha** la pliega en su lugar, como las demás ventanitas (queda la barra; se vuelve a abrir con el mismo botón). Ya no hay bandeja abajo del muro.
+
 ### Versión 18.16
 
 Revisión de rendimiento de todas las páginas (celular lento simulado y computador). Nada cambia a la vista.

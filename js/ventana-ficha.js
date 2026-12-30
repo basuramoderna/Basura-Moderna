@@ -2,7 +2,7 @@
 // Los afiches del muro, los del panel del local, los resultados del buscador de arriba, los nombres del lineup, el cartel
 // y los contactos de BM Messenger abren la ficha en una ventanita de la página, de la misma familia que las otras (se
 // arrastra por la barra, se cierra con ✕ o Esc y cuenta para los logros de ventanitas), pero más grande, y que además se
-// minimiza a la bandeja de abajo y se pone en pantalla completa. Se pueden tener varias. Anterior, siguiente y aleatoria
+// se pliega en su lugar (19.1) y se pone en pantalla completa. Se pueden tener varias. Anterior, siguiente y aleatoria
 // cambian la ficha dentro de la misma ventanita. Mientras hay una abierta, la dirección del navegador es la de la ficha
 // del frente (se puede copiar o compartir) y «Atrás» la cierra. Cada ficha sigue teniendo su página propia, como siempre.
 // Con Ctrl, Cmd, Mayús o la rueda del mouse, el enlace se abre como enlace normal.
@@ -16,18 +16,6 @@
     artistas: { url: id => fichaArtistaURL(id), vieja: "artista", puede: () => typeof armarFichaArtista === "function" }
   };
   const abiertas = [];  // en orden de capas: la última es la del frente
-  const bandeja = nodo("div", "bandeja-fichas");
-  bandeja.setAttribute("role", "group");
-  bandeja.setAttribute("aria-label", "Fichas minimizadas");
-  bandeja.hidden = true;
-  document.body.append(bandeja);  // encima de las ventanitas, como una barra de tareas, en la esquina de abajo del muro
-  const zona = () => (muro.querySelector(".muro-vista") || muro).getBoundingClientRect();
-  const ubicarBandeja = () => {
-    if (bandeja.hidden || innerWidth < 1000) { bandeja.style.removeProperty("left"); bandeja.style.removeProperty("top"); return; }
-    const z = zona();
-    Object.assign(bandeja.style, { left: z.left + 10 + "px", top: Math.max(0, z.bottom - bandeja.offsetHeight - 10) + "px" });
-  };
-  addEventListener("resize", ubicarBandeja);
   const base = new URL(document.baseURI).pathname;
   const rutas = {};  // por tipo: dirección propia → id
   let capa = 800, cuantas = 0, ignorarVuelta = false, direccionBase = "";
@@ -65,7 +53,7 @@
   }, { capture: true, passive: true });
 
   const direccion = v => new URL(TIPOS[v.tipo].url(v.id), document.baseURI).pathname;
-  const delFrente = () => abiertas.findLast(v => !v.caja.hidden) || abiertas.at(-1);
+  const delFrente = () => abiertas.findLast(v => !v.caja.classList.contains("minimizada")) || abiertas.at(-1);
   const estado = v => ({ bmFicha: v.id, bmTipo: v.tipo });
   // La dirección es la de la ficha del frente: la primera ventanita agrega un paso en el historial, las otras lo cambian
   function marcarDireccion() {
@@ -88,6 +76,7 @@
     abiertas.push(v);
     for (const otra of abiertas) otra.caja.classList.toggle("al-frente", otra === v);
   }
+  const zona = () => (muro.querySelector(".muro-vista") || muro).getBoundingClientRect();
   function lugarInicial(caja) {
     const z = zona();
     const paso = (cuantas++ % 6) * 28;
@@ -111,7 +100,8 @@
     barra.append(nombre, botones);
     const cuerpo = nodo("div", "ventanita-ficha-cuerpo");
     caja.append(barra, cuerpo);
-    const v = { caja, barra, nombre, cuerpo, minimizar, maximizar, cerrarB, tipo: "", id: "", titulo: "", chip: null };
+    const v = { caja, barra, nombre, cuerpo, minimizar, maximizar, cerrarB, tipo: "", id: "", titulo: "" };
+    minimizar.setAttribute("aria-expanded", "true");
     minimizar.addEventListener("click", () => achicar(v));
     maximizar.addEventListener("click", () => agrandar(v));
     cerrarB.addEventListener("click", () => cerrar(v));
@@ -202,23 +192,23 @@
   // 18.8: para el botón «Artista aleatorio» de Artistas (js/artistas.js)
   window.bmAbrirFicha = (tipo, id) => { if (TIPOS[tipo]?.puede()) abrir({ tipo, id }); else location.href = TIPOS[tipo].url(id); };
 
+  // 19.1: minimizar la pliega en su lugar, como las demás ventanitas (queda su barra; se mueve y se vuelve a abrir
+  // con el mismo botón). Antes iba a una bandeja abajo del muro.
+  function plegar(v, si) {
+    if (si && v.caja.classList.contains("pantalla-completa")) agrandar(v);
+    v.caja.classList.toggle("minimizada", si);
+    v.cuerpo.hidden = si;
+    v.minimizar.textContent = si ? "▣" : "▁";
+    v.minimizar.setAttribute("aria-expanded", String(!si));
+    v.minimizar.setAttribute("aria-label", (si ? "Restaurar «" : "Minimizar «") + v.titulo + "»");
+  }
   function achicar(v) {
-    v.caja.hidden = true;
-    const chip = nodo("button", "bandeja-ficha");
-    chip.type = "button";
-    chip.append(nodo("b", "", codigoFicha(v.tipo, v.id) || "BM"), nodo("span", "", v.titulo));
-    chip.setAttribute("aria-label", "Volver a abrir «" + v.titulo + "»");
-    chip.addEventListener("click", () => restaurar(v));
-    v.chip = chip;
-    bandeja.append(chip);
-    bandeja.hidden = false;
-    ubicarBandeja();
+    if (v.caja.classList.contains("minimizada")) { restaurar(v); return; }
+    plegar(v, true);
     marcarDireccion();
-    (abiertas.findLast(o => !o.caja.hidden)?.caja || bandeja.querySelector("button"))?.focus({ preventScroll: true });
   }
   function restaurar(v) {
-    if (v.chip) { v.chip.remove(); v.chip = null; bandeja.hidden = !bandeja.childElementCount; ubicarBandeja(); }
-    v.caja.hidden = false;
+    plegar(v, false);
     alFrente(v);
     marcarDireccion();
     v.caja.focus({ preventScroll: true });
@@ -236,9 +226,8 @@
     abiertas.splice(i, 1);
     v.caja.remove();
     if (delMuro(v)) window.sonidoEfecto?.("pegar", { volumen: .2 });
-    if (v.chip) { v.chip.remove(); bandeja.hidden = !bandeja.childElementCount; ubicarBandeja(); }
     contarHecho("cerradas");  // logros NO GRACIAS y ADBLOCKER, como las otras ventanitas
-    if (abiertas.length) { marcarDireccion(); const otra = delFrente(); if (!otra.caja.hidden) otra.caja.focus({ preventScroll: true }); return; }
+    if (abiertas.length) { marcarDireccion(); const otra = delFrente(); otra.caja.focus({ preventScroll: true }); return; }
     // la última: vuelve la dirección de la página (sin dejar el paso de la ficha en el historial)
     if (!porAtras && history.state?.bmFicha) { ignorarVuelta = true; history.back(); }
     else devolverDireccion();
@@ -259,6 +248,6 @@
     else devolverDireccion();
   });
   // Al imprimir con una ficha abierta, sale esa ficha (css/paginas/ventana-ficha.css)
-  addEventListener("beforeprint", () => document.documentElement.classList.toggle("imprimiendo-ficha", abiertas.some(v => !v.caja.hidden)));
+  addEventListener("beforeprint", () => document.documentElement.classList.toggle("imprimiendo-ficha", abiertas.some(v => !v.caja.classList.contains("minimizada"))));
   addEventListener("afterprint", () => document.documentElement.classList.remove("imprimiendo-ficha"));
 })();
