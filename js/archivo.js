@@ -191,6 +191,9 @@ function armarFicha(evento, tocatas, buscarArtista, { ir = null, idTitulo = "" }
   talon.append(nodo("span", "talon-marca", "BASURA MODERNA"), nodo("span", "talon-codigo", codigo || "BM"), nodo("span", "talon-fecha", evento.fecha.split("-").reverse().join("·")));
   boleto.append(datos, talon);
   const acciones = nodo("div", "acciones-ficha");
+  // 18.12: la ficha de una tocata que viene también vende: lleva a su página de entradas (ahí está todo para comprar)
+  if (evento.fecha >= hoy && !evento.entradaLiberada && (evento.entrada || evento.tramos?.length || evento.ventaEntradas))
+    acciones.append(enlace("Comprar entradas", "entradas/" + evento.id, "boton rojo boton-entradas-ficha"));
   acciones.append(botonCompartir(evento));
   if (evento.fecha >= hoy) acciones.append(botonCalendario(evento));
   texto.append(boleto, acciones);

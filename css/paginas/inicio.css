@@ -1622,4 +1622,88 @@
   /* 18.11: la cartelera guarda su lugar mientras llegan las fechas (antes empujaba el manifiesto: CLS) */
   html.js #lista-cartelera:has(> p:only-child) { min-height: 500px; }
   @media (max-width: 999px) { html.js #lista-cartelera:has(> p:only-child) { min-height: 100svh; } }
+
+  /* ---- 18.12: franja «Próximas fechas» sobre el mazo (la escribe herramientas/cartelera_celu.py en el HTML) ---- */
+  .proximas-fechas {
+    margin: 0 auto 18px;
+    max-width: 760px;
+    border: 2px solid var(--hueso);
+    background: var(--negro-profundo);
+    color: var(--hueso);
+    box-shadow: 4px 4px 0 var(--rojo);
+  }
+  .pf-titulo {
+    margin: 0;
+    padding: 4px 10px;
+    background: var(--hueso);
+    color: var(--negro);
+    font: 400 13px/1.4 var(--letra-sistema);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .proximas-fechas ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .proximas-fechas li {
+    display: grid;
+    grid-template-columns: 3.6em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+  }
+  .proximas-fechas li + li {
+    border-top: 1px dashed color-mix(in srgb, var(--hueso) 40%, transparent);
+  }
+  .pf-fecha {
+    font: 400 13px/1.1 var(--letra-sistema);
+    text-align: center;
+  }
+  .pf-fecha b {
+    display: block;
+    font-size: 1.7em;
+    font-weight: 400;
+  }
+  .pf-texto {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .pf-texto a {
+    font-weight: 700;
+    color: inherit;
+  }
+  .pf-lugar {
+    font-size: 13px;
+    opacity: .85;
+  }
+  .proximas-fechas .boton {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  /* «Liberada» no se aprieta: sello de borde punteado, no botón */
+  .sello-liberada {
+    padding: 6px 10px;
+    border: 2px dashed currentColor;
+    font: 400 13px/1.2 var(--letra-sistema);
+    text-transform: uppercase;
+  }
+  /* En computador el mazo ya muestra la próxima fecha y su botón en la primera pantalla: la franja es para el celular y la tablet */
+  @media (min-width: 1000px) {
+    .proximas-fechas {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .proximas-fechas {
+      margin-bottom: 14px;
+    }
+    .proximas-fechas li {
+      grid-template-columns: 3em minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 7px 8px;
+    }
+  }
 }

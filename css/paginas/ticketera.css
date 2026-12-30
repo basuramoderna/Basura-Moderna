@@ -493,6 +493,43 @@
   .caja-privacidad a {
     color: var(--acido);
   }
+  /* 18.12: «Antes de comprar» (quién vende, retracto, devoluciones) y la casilla para aceptarlo */
+  .condiciones-compra {
+    margin: 12px 0;
+    padding: 8px 12px;
+    border: 2px dashed currentColor;
+    font: 400 14px/1.45 var(--letra-texto);
+  }
+  .condiciones-compra h5 {
+    margin: 0 0 4px;
+    font: 400 var(--cuerpo-sistema) var(--letra-sistema);
+    text-transform: uppercase;
+  }
+  .condiciones-compra ul {
+    margin: 0;
+    padding-left: 1.1em;
+  }
+  .condiciones-compra a {
+    color: inherit;
+  }
+  .form-compra .acepta-condiciones {
+    grid-column: 1 / -1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font: 400 14px/1.4 var(--letra-texto);
+  }
+  .form-compra .acepta-condiciones input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--rojo);
+  }
   .resultado-compra {
     grid-column: 1 / -1;
     grid-area: resultado;

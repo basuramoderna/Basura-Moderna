@@ -79,7 +79,7 @@ def vista_artista(artista, destino):
             origenes.append(ruta)
     origenes = origenes[:5]
     if not origenes:
-        return False
+        return destino.is_file()  # 18.12: sin afiches, vale una hecha a mano (la de Valentina «wawaxica» Díaz)
     if _al_dia(destino, origenes):
         return True
     afiches = [Image.open(o).convert("RGB") for o in origenes]
@@ -101,7 +101,40 @@ def _reemplazar_meta(texto, nombre, valor, atributo="property"):
     return patron.sub(lambda m: m.group(1) + valor + m.group(2), texto, count=1)
 
 
-def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noindex=False):
+def evento_ld(t, ruta, hoy):
+    """18.12: datos de evento (schema.org MusicEvent) para que Google muestre la tocata en la búsqueda de eventos.
+    Solo las que vienen, con dirección (sin dirección no hay marcado: puede ser una casa)."""
+    if t.get("fecha", "") < hoy or not t.get("direccion"):
+        return None
+    hora = t.get("hora") or "20:00"
+    inicio = datetime.fromisoformat(f"{t['fecha']}T{hora}").replace(tzinfo=ZoneInfo("America/Santiago"))
+    datos = {
+        "@context": "https://schema.org", "@type": "MusicEvent", "name": t["titulo"],
+        "startDate": inicio.isoformat(), "url": SITIO + ruta,
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {"@type": "Place", "name": t.get("sala") or t["direccion"],
+                     "address": {"@type": "PostalAddress", "streetAddress": t["direccion"], "addressLocality": t.get("ciudad", ""),
+                                 "addressRegion": "Región de Valparaíso", "addressCountry": "CL"}},
+        "description": resumir(t.get("descripcion")) or t["titulo"],
+        "performer": [{"@type": "MusicGroup", "name": b} for b in t.get("bandas") or []],
+        "organizer": [{"@type": "Organization", "name": o["nombre"], **({"url": o["url"]} if o.get("url") else {})} for o in t.get("organiza") or [] if o.get("nombre")]
+                     or {"@type": "Organization", "name": "Basura Moderna", "url": SITIO},
+    }
+    if t.get("afiche"):
+        datos["image"] = [SITIO + t["afiche"]]
+    libres = [x["precio"] for x in t.get("tramos") or [] if not x.get("agotado") and x.get("precio")]
+    if t.get("entradaLiberada"):
+        datos["isAccessibleForFree"] = True
+        datos["offers"] = {"@type": "Offer", "price": 0, "priceCurrency": "CLP", "availability": "https://schema.org/InStock", "url": SITIO + ruta}
+    elif t.get("tramos"):
+        datos["offers"] = {"@type": "Offer", "price": min(libres) if libres else min(x["precio"] for x in t["tramos"]), "priceCurrency": "CLP",
+                           "availability": "https://schema.org/InStock" if libres else "https://schema.org/SoldOut",
+                           "url": SITIO + "entradas/" + t["id"]}
+    return json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
+
+
+def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noindex=False, ld=None):
     """Copia de tocata.html o artista.html con su dirección propia. noindex: fuera de Google (la tocata simulada)."""
     e = lambda s: html.escape(s, quote=True)
     profundidad = ruta.count("/")
@@ -120,6 +153,8 @@ def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noinde
     # 18.11: la plantilla puede traer su propio canonical (ticketera.html, para las entradas): va el de esta página
     texto = re.sub(r'\s*<meta property="og:url" content="[^"]*">|\s*<link rel="canonical" href="[^"]*">', "", texto)
     texto = texto.replace('<meta property="og:image"', f'<meta property="og:url" content="{e(url)}">\n    <link rel="canonical" href="{e(url)}">\n    <meta property="og:image"', 1)
+    if ld:
+        texto = texto.replace("</head>", f'  <script type="application/ld+json">{ld}</script>\n  </head>', 1)
     destino = RAIZ / (ruta + ".html")
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(texto, encoding="utf-8")
@@ -136,6 +171,7 @@ def generar():
         if carpeta.is_dir():
             shutil.rmtree(carpeta)
     n_fichas = 0
+    hoy = datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
     imagen_general = SITIO + "assets/compartir.jpg"
     for t in tocatas:
         fecha = "-".join(reversed(t["fecha"].split("-")))
@@ -146,7 +182,7 @@ def generar():
         numero, ruta = codigos["tocatas"][t["id"]]
         datos = {"codigo": f"BMT{numero:03d}", "ruta": ruta}
         alt = t.get("alt") or "Afiche de " + t["titulo"]
-        ficha(plantilla_t, datos["ruta"], t["id"], datos["codigo"], t["titulo"], descripcion, alt, imagen)
+        ficha(plantilla_t, datos["ruta"], t["id"], datos["codigo"], t["titulo"], descripcion, alt, imagen, ld=evento_ld(t, datos["ruta"], hoy))
         n_fichas += 1
 
     for a in indice(tocatas, leer_json("data/artistas.json").get("artistas", [])):

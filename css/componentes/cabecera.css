@@ -780,4 +780,37 @@
       transition: none;
     }
   }
+
+  /* 18.12: solo dentro de Instagram o Facebook (js/comun.js): abrir la página en el navegador de verdad */
+  .franja-app-social {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--hueso);
+    color: var(--negro);
+    border-bottom: 3px solid var(--rojo);
+    font: 400 14px/1.4 var(--letra-texto);
+  }
+  .franja-app-social p {
+    flex: 1;
+    margin: 0;
+  }
+  .franja-app-social .boton {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-top: 4px;
+  }
+  .franja-app-cerrar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 24px;
+  }
 }

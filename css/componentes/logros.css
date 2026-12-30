@@ -986,6 +986,7 @@
     box-shadow: 0 0 0 2px #000, 5px 5px 0 2px var(--rojo);
     color: #fff;
     animation: aviso-entra .3s steps(4) both;
+    pointer-events: none;  /* 18.12: los toques y clics pasan a lo que haya debajo */
   }
   .aviso-logro.saliendo {
     animation: aviso-sale .45s steps(4) both;
@@ -1063,22 +1064,25 @@
   }
   @media (max-width: 760px) {
     /* Avisos de logros y textos de ayuda: arriba de la barra */
+    /* 18.12: justo sobre el menú de abajo y corto (sin la frase): arriba tapaba sonido, movimiento, Contactos y la
+       radio. Los toques pasan a lo que hay debajo (pointer-events: none también en el aviso). */
     .avisos-logro {
       left: 10px;
       right: 10px;
-      top: calc(var(--alto-barra-sistema, 41px) + 8px);
-    }
-    html.anclas-visibles .avisos-logro {
-      top: calc(var(--alto-barra-sistema, 41px) + 50px);
+      top: auto;
+      bottom: calc(56px + 8px + env(safe-area-inset-bottom));
     }
     .aviso-logro {
       width: auto;
-      padding: 8px 10px;
+      padding: 6px 10px;
       gap: 10px;
     }
+    .aviso-logro .aviso-texto small {
+      display: none;
+    }
     .aviso-medalla {
-      width: 42px;
-      height: 42px;
+      width: 36px;
+      height: 36px;
     }
     .aviso-texto strong {
       font-size: var(--cuerpo-texto);

@@ -2,6 +2,20 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.12
+
+- **La ficha vende:** cada tocata que viene con venta tiene «Comprar entradas» en su ficha, que lleva a su página de entradas; la página de entradas tiene «Ver la ficha de la tocata».
+- **Próximas fechas:** en celular y tablet, arriba de la cartelera del inicio, una franja con fecha, título (lleva a la ficha), lugar y hora, y el botón «Entradas» o el sello «Liberada». Va escrita en el HTML, sin esperar al JavaScript: en celular, el primer botón de compra pasa de 1.312 px a 372 px desde arriba. En computador no sale (el mazo ya lo muestra).
+- **Antes de comprar:** la página de entradas dice quién vende, el precio, qué pasa si se cancela o cambia y los derechos de quien compra. En la venta propia: vende Basura Moderna, sin retracto (art. 3 bis, Ley 19.496), 100 % de vuelta si se cancela y devolución a quien la pida si cambia fecha o lugar; hay que marcar la casilla para pagar (el Worker lo revisa) y el correo de las entradas repite las condiciones. El texto lo revisa el abogado.
+- **Avisos que no tapan:** en celular, el aviso de logro sale corto, justo sobre el menú de abajo; en ninguna pantalla atrapa toques ni clics. El primero espera el primer gesto o 5 segundos. cookies.txt ya no sale en Radio, Ticketera ni Entradas, y en el resto espera el primer gesto.
+- **Aforo por tocata:** columna «Aforo» en la planilla (`importar_tocatas.py`); con venta propia es obligatorio y la construcción se detiene si falta.
+- **Texto de los afiches:** columna «Texto del afiche» en la planilla, con borradores para los 52 afiches que no tenían (ya publicados; corrígelos ahí cuando quieras).
+- **Privacidad, versión 2:** plazos para feedback y correos, Gmail en la lista de servicios, quiénes guardan datos fuera de Chile, qué pueden guardar YouTube y Spotify al reproducir, los derechos con respuesta en 30 días y dónde reclamar, y la responsable con su correo.
+- **Imágenes para compartir:** Tocatas, Artistas, Editorial, Radio y Ticketera tienen la suya (1200×630), y Valentina «wawaxica» Díaz también.
+- **Datos de evento para Google** en las fichas de las tocatas que vienen (fecha con hora de Chile, lugar, precio, bandas y organiza).
+- **Dentro de Instagram o Facebook:** una franja invita a abrir la página en el navegador («Abrir en Chrome» en Android); «Agregar al calendario» abre Google Calendar, porque ahí la descarga falla.
+- Una prueba de la puerta fallaba de vez en cuando (cambiaba las dos últimas letras de la firma, que a veces no cambian nada); ahora cambia una del medio.
+
 ### Versión 18.11
 
 - **Cartelera:** las fechas con venta de entradas van antes que las de entrada liberada (Periodo Estival sobre Rock pesado, cerveza fría), en el inicio y en la cartelera de celular. La marquesina sigue anunciando la que viene primero en el calendario.

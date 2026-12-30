@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 18.11
+# BASURAMODERNA.CL VERSIÓN 18.12
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -17,13 +17,13 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 
 | Carpeta o archivo | Qué hay |
 |---|---|
-| `index.html` | Inicio, con interfaz propia (16.0): cartelera en mazo bajo la barra negra, banner, qué es Basura Moderna (el manifiesto y las fotos se abren en ventanas), contacto (tiras que se arrancan), colegas (carrusel de sellos y productoras amigas, `data/colegas.json`) y la memory card de los logros. |
+| `index.html` | Inicio, con interfaz propia (16.0): en celular y tablet, la franja «Próximas fechas» (18.12, la escribe `cartelera_celu.py` en el HTML); cartelera en mazo bajo la barra negra, banner, qué es Basura Moderna (el manifiesto y las fotos se abren en ventanas), contacto (tiras que se arrancan), colegas (carrusel de sellos y productoras amigas, `data/colegas.json`) y la memory card de los logros. |
 | `tocatas/index.html` | Tocatas: el muro de afiches por año (el archivo) y el mapa del circuito. Las fichas (de tocata y de artista) se abren en ventanitas (`js/ventana-ficha.js`). |
 | `artistas/index.html` | Artistas: el directorio como un Messenger. Cada ficha de artista se abre en una ventanita, como las de tocata. |
 | `editorial.html` | Editorial Laucha, dentro de un Paint: Publicaciones, Haz tu fanzine, Tipografías y Habla Basura (cerrado por ahora). Se puede dibujar encima (`js/paint.js`: herramientas, sellos, texto con las tipografías de la editorial, capas, y todo también con teclado); cada sección tiene su dibujo, que se borra al cambiar de sección. |
 | `radio.html` | Warén FM: 66.6 EN VIVO, Frecuencia modulada, Videoteca (y Warén XM), Rotación semanal y La cabina. |
-| `tocata.html`, `artista.html` | Plantillas de ficha. La construcción las copia a `tocatas/BMT001/…` y `artistas/BMA001/…`. |
-| `ticketera.html` | Ticketera, un tótem de autoatención: arriba una franja con los cuatro pasos de la compra y los botones «Cómo funciona» y «Preguntas» (abren ventanitas); abajo, los afiches enteros con su talón. Cada afiche abre en otra pestaña su página de entradas (`entradas/<id>.html`, la arma la construcción): en dos columnas, el afiche con sus datos y la compra con Flow. |
+| `tocata.html`, `artista.html` | Plantillas de ficha. La construcción las copia a `tocatas/BMT001/…` y `artistas/BMA001/…`. Las fichas de tocatas que vienen llevan «Comprar entradas» y datos de evento para Google (18.12). |
+| `ticketera.html` | Ticketera, un tótem de autoatención: arriba una franja con los cuatro pasos de la compra y los botones «Cómo funciona» y «Preguntas» (abren ventanitas); abajo, los afiches enteros con su talón. Cada afiche abre en otra pestaña su página de entradas (`entradas/<id>.html`, la arma la construcción): en dos columnas, el afiche con sus datos y la compra con Flow. 18.12: antes de pagar, «Antes de comprar» (quién vende, precio, retracto, devoluciones; el texto lo revisa el abogado) y, en la venta propia, una casilla que el Worker exige. |
 | `cartelera/` | Cartelera para el celular (el enlace de la bio de Instagram): la próxima tocata con su afiche y entradas, lo que se viene, tocatas pasadas y quiénes somos. Liviana y quieta, solo estilo Noctan, sin logros. La arma `herramientas/cartelera_celu.py` (no editar a mano). |
 | `feedback.html` | Formulario para reportar errores y mandar sugerencias (se abre desde el botón del pie). Para que llegue solo con pantallazos: `herramientas/worker-feedback/`. |
 | `registro.html` | «Manda tu registro»: formulario para mandar fotos de una tocata (.zip o enlace), con condiciones de crédito y curatoría. Se abre desde cada ficha. |
@@ -51,6 +51,9 @@ Cortes de pantalla del CSS: 1000 px (tablet), 760 px (celular), 520 px y 365 px 
   al sitio con `herramientas/importar_artistas.py`, `importar_rotacion.py` e `importar_videoteca.py`.
   18.11: «Artistas musicales» y «Artistas visuales» se pasan juntas (`importar_artistas.py "Artistas musicales.csv"
   "Artistas visuales.csv"`); con una sola, el importador avisa y no escribe nada.
+  18.12: de la pestaña «Tocatas» pasan dos columnas con `importar_tocatas.py Tocatas.csv`: «Aforo» (obligatorio con
+  venta propia: sin él la construcción se detiene) y «Texto del afiche» (lo que lee un lector de pantalla). Lo demás
+  de cada tocata se sigue editando en el panel.
   18.3: las pestañas «Ventanitas» y «Estilos y mouses» van con una fila por ventanita (o estilo, o mouse), con su vista
   (imágenes de `assets/planilla/`, que arma `herramientas/planilla_vistas.js` con Playwright; las de NOISAAC son los
   sprites del atlas) y las celdas para editar en amarillo. Antes de cambiar la planilla hay un respaldo en el Drive.
@@ -89,6 +92,10 @@ Pasos: `paginas` (partes compartidas de los HTML desde `herramientas/plantillas/
 afiches chicos en `assets/afiches/celu/`), `calendario` (`cartelera.ics`),
 `tipografias` (versión web, licencia y .zip), `en_vivo` (canciones bloqueadas fuera de YouTube, con internet)
 y `sitemap` (`sitemap.xml` y `robots.txt`: secciones, fichas y entradas reales; nunca las pruebas ni lo escondido).
+Antes de todo revisa que cada tocata con venta propia tenga aforo.
+
+Imágenes para compartir de las secciones (18.12): `assets/compartir/seccion-<sección>.jpg`, 1200×630. Facebook las guarda
+por su dirección: si se cambian, va con nombre nuevo (y se pasa la página por el Sharing Debugger de Meta).
 
 Herramientas que se corren a mano: `cursores.py` (dibuja los cursores), `sprites_noisaac.py` (dibuja
 el atlas de NOISAAC y escribe `js/noisaac/atlas.js`; usa los cuadros dibujados a mano de `assets/noisaac/dibujos/`), `plantillas_noisaac.py` (arma las plantillas de Photoshop para dibujar a Noise y los jefes, y pasa lo dibujado a `assets/noisaac/dibujos/`; necesita `pip install psd-tools`), `tarjetas.py` (pasa los dibujos `TARJETA_<NOMBRE>` a `assets/tarjetas/` y escribe `data/tarjetas.json`; el artista que no tiene dibujo usa `placeholder`), `rata_recorta.py` (genera la

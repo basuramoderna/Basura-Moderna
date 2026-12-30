@@ -18,4 +18,8 @@ assert "Se está cocinando" in c.sin_fechas() and c.despues([]) == ""
 libre = c.proxima({**base, "entradaLiberada": True}, 70, 2, {"2030-01-05-x": [70, "tocatas/BMT070/x"]})
 assert "Entrada liberada" in libre and "Comprar entradas" not in libre, "liberada: sin venta"
 assert c.entradas({"id": "2030-01-05-x", "entradaLiberada": True}, {"2030-01-05-x": [70, "tocatas/BMT070/x"]}) == ("../tocatas/BMT070/x", False), "liberada: el afiche va a la ficha"
+# 18.12: franja «Próximas fechas» del inicio (máximo 3, ficha enlazada, botón o sello)
+franja = c.franja([base, {**base, "id": "l", "titulo": "L", "entradaLiberada": True}, base, base], {"2030-01-05-x": [7, "tocatas/BMT007/x"]})
+assert franja.count("<li>") == 3 and 'href="tocatas/BMT007/x"' in franja and "Liberada" in franja and 'href="tocata?id=l"' in franja
+assert 'target="_blank"' in franja and "se abre en otra pestaña" in franja and c.franja([], {}) == ""
 print("cartelera_celu: ok")

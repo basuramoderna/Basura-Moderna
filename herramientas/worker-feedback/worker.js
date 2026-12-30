@@ -135,6 +135,11 @@ const SITIO = "https://basuramoderna.cl";
 // shortcut: si Flow igual confirmara un pago pasado el plazo, se acepta y puede pasarse del aforo por esas pocas entradas.
 const RESERVA_MIN = 20;
 const MAX_ENTRADAS = 10;
+// 18.12: las condiciones que se aceptan en la página de entradas (js/ticketera.js); el correo las repite (art. 12 A).
+// Texto para revisar con el abogado.
+export const CONDICIONES = "Condiciones: vende Basura Moderna (contacto@basuramoderna.cl). Esta entrada no tiene derecho a retracto " +
+  "(art. 3 bis, Ley 19.496). Si la tocata se cancela, devolvemos el 100 % de lo pagado. Si cambia la fecha o el lugar, " +
+  "devolvemos lo pagado a quien lo pida. Siempre puedes reclamar ante el SERNAC o los tribunales.";
 const AFORO = 150;                 // si data/sitio.json no trae aforoPorTocata
 const REMITENTE_ENTRADAS = "Entradas Basura Moderna <entradas@basuramoderna.cl>";
 const json = (datos, estado, origen) => new Response(JSON.stringify(datos), { status: estado, headers: { ...cors(origen), "Content-Type": "application/json" } });
@@ -207,6 +212,8 @@ export function armarPedido(entrada, tocatas, sitio, codigos, hoy, clavePrueba) 
   const correo = corto(entrada.correo, 80);
   if (!nombre) return { error: "Falta el nombre." };
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return { error: "Revisa el correo." };
+  // 18.12: las condiciones (sin retracto, devolución si se cancela) se aceptan antes de pagar (Ley 21.398)
+  if (entrada.acepta !== true) return { error: "Falta aceptar las condiciones de compra." };
   return {
     pedido: {
       tocata: evento.id, titulo: evento.titulo, fecha: evento.fecha, tipo, cantidad, nombre, correo,
@@ -261,6 +268,7 @@ export function correoEntradas(p, evento, responder) {
       `${fila("Entrada", `${p.cantidad} × ${tramo}`)}${fila(p.cantidad === 1 ? "Número" : "Números", numeros)}</table>` +
       `<p><a href="${enlace}">Ver ${n} con su código QR</a></p>` +
       `<p>Muestra el QR en la puerta, desde el celular o impreso. Cada código entra una sola vez: no lo compartas.</p>` +
+      `<p style="font-size:13px">${CONDICIONES}</p>` +
       `<p style="color:#666;font-size:12px">Pedido ${escapar(p.orden)}. Si algo falla, responde este correo.</p>`,
     reply_to: responder
   };

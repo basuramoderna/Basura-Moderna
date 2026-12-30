@@ -132,6 +132,10 @@ function formularioDeCompra(evento, resultado) {
   tipo.addEventListener("change", actualizar);
   cantidad.addEventListener("input", actualizar);
   actualizar();
+  // 18.12: las condiciones se aceptan antes de pagar; el Worker no vende sin esta marca
+  const acepta = Object.assign(document.createElement("input"), { type: "checkbox", name: "acepta", required: true });
+  const aceptar = nodo("label", "acepta-condiciones");
+  aceptar.append(acepta, " Leí las condiciones de compra: sin retracto, y devolución si la tocata se cancela o cambia.");
   const privacidad = nodo("p", "caja-privacidad");
   privacidad.append("Si tienes dudas respecto al uso de datos, consulta nuestra ", enlace("política de privacidad", "privacidad", ""), ".");
   const pagar = nodo("button", "boton rojo boton-pagar", "Ir a pagar");
@@ -139,7 +143,7 @@ function formularioDeCompra(evento, resultado) {
   // 18.8: el total y el botón de pagar en una fila (así el botón queda a la vista); la nota de privacidad, debajo
   const filaPagar = nodo("div", "fila-pagar");
   filaPagar.append(total, pagar);
-  form.append(campo("Entrada", tipo), campo("Cantidad", cantidad), campo("Nombre", nombre), campo("Correo", correo), filaPagar, privacidad);
+  form.append(campo("Entrada", tipo), campo("Cantidad", cantidad), campo("Nombre", nombre), campo("Correo", correo), aceptar, filaPagar, privacidad);
   form.addEventListener("submit", async e => {
     e.preventDefault();
     // 15.4: VERDADERO BASURA y BASURA MÁXIMA SUPREMA cuentan solo aquí, en la Ticketera de la casa (no en
@@ -151,7 +155,7 @@ function formularioDeCompra(evento, resultado) {
       try {
         const r = await fetch(ventas() + "/compra", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ tocata: evento.id, tipo: Number(tipo.value), cantidad: Number(cantidad.value), nombre: nombre.value, correo: correo.value, prueba: parametros.get("prueba") || "" })
+          body: JSON.stringify({ tocata: evento.id, tipo: Number(tipo.value), cantidad: Number(cantidad.value), nombre: nombre.value, correo: correo.value, acepta: acepta.checked, prueba: parametros.get("prueba") || "" })
         });
         const datos = await r.json().catch(() => ({}));
         if (datos.url) { location.href = datos.url; return; }
@@ -175,6 +179,34 @@ function formularioDeCompra(evento, resultado) {
   return form;
 }
 
+// 18.12: lo que hay que saber antes de pagar (Ley 21.398: el retracto se excluye solo si se avisa antes).
+// En la venta propia lo repite el correo de las entradas (herramientas/worker-feedback/worker.js, CONDICIONES).
+// Texto para revisar con el abogado.
+function condicionesDeCompra(evento) {
+  const caja = nodo("div", "condiciones-compra");
+  caja.append(nodo("h5", "", "Antes de comprar"));
+  const lista = nodo("ul");
+  const fila = (rotulo, ...texto) => { const li = nodo("li"); li.append(nodo("b", "", rotulo + ": "), ...texto); lista.append(li); };
+  const correo = () => enlace("contacto@basuramoderna.cl", "mailto:contacto@basuramoderna.cl", "copiar-correo");
+  const desde = evento.tramos?.length ? Math.min(...evento.tramos.filter(t => !t.agotado).map(t => t.precio)) : 0;
+  const organiza = (evento.organiza || []).map(o => o.nombre).join(", ");
+  if (evento.ventaEntradas || urlExterna(evento.entrada)) {
+    const boleteria = evento.ventaEntradas || "la boletería";
+    fila("Vende", boleteria + ", con sus condiciones" + (organiza ? ". Organiza " + organiza : "") + ".");
+    if (Number.isFinite(desde) && desde > 0) fila("Precio", "desde " + pesos(desde) + ", más el cargo que cobre " + boleteria + ", si lo hay.");
+    fila("Si se cancela o cambia", "la devolución se pide en " + boleteria + ". Si no te responden, escríbenos a ", correo(), ".");
+  } else {
+    fila("Vende", "Basura Moderna, colectivo artístico. Contacto: ", correo(), ".");
+    fila("Precio", "el total que ves al elegir, sin cargos aparte.");
+    fila("Retracto", "esta entrada no tiene derecho a retracto (art. 3 bis, Ley 19.496).");
+    fila("Si se cancela", "devolvemos el 100 % de lo pagado.");
+    fila("Si cambia la fecha o el lugar", "devolvemos lo pagado a quien lo pida.");
+  }
+  fila("Tus derechos", "siempre puedes reclamar ante el SERNAC o los tribunales.");
+  caja.append(lista);
+  return caja;
+}
+
 function fichaDeVenta(evento) {
   const ficha = nodo("article", "ficha-venta");
   pintarTonos(ficha, evento);
@@ -191,6 +223,8 @@ function fichaDeVenta(evento) {
   titulo.tabIndex = -1;
   cabeza.append(titulo, nodo("p", "venta-cuando", fechaCL(evento.fecha) + (evento.hora ? " · " + evento.hora + " h" : "")),
     nodo("p", "venta-lugar", [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(" · ")));
+  // 18.12: de vuelta a la ficha del archivo (cartel completo, notas, cuadernillo)
+  if (document.documentElement.dataset.ficha) cabeza.append(enlace("Ver la ficha de la tocata →", fichaURL(evento.id), "enlace-linea ver-ficha"));
   const mas = nodo("div", "venta-mas");
   if (evento.bandas?.length) {
     const lineup = nodo("ul", "venta-lineup");
@@ -219,6 +253,7 @@ function fichaDeVenta(evento) {
   }
   if (urlExterna(evento.entrada)) compra.append(externo("Comprar en " + (evento.ventaEntradas || "la boletería"), evento.entrada, "boton rojo boton-pagar"));
   else if (evento.ventaEntradas) compra.append(nodo("p", "boton rojo deshabilitado boton-pagar", "Venta vía " + evento.ventaEntradas + ", pronto"));
+  if (evento.tramos?.length || evento.ventaEntradas || urlExterna(evento.entrada)) compra.append(condicionesDeCompra(evento));
   const resultado = nodo("div", "resultado-compra");
   if (!evento.ventaEntradas && !urlExterna(evento.entrada)) {
     compra.append(evento.tramos?.length ? formularioDeCompra(evento, resultado) : nodo("p", "ticket-vacio", "Entradas por anunciar."));
