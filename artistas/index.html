@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="18.12">
+<html lang="es-CL" data-version="18.13">
   <head>
     <meta charset="utf-8">
     <base href="../">
@@ -62,18 +62,18 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=b985be983c">
+    <link rel="stylesheet" href="css/todo.css?v=75d5ed2951">
     <!-- /comun -->
-    <link rel="stylesheet" href="css/mapa-vendor.css?v=81fa6daa28">
+    <link rel="stylesheet" href="css/mapa-vendor.css?v=aa3350fb7e">
     <!-- comun:scripts artistas messenger ventana-ficha -->
     <script src="js/textos.js?v=afadc5669d" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
     <script src="js/comun.js?v=5734609e86" defer></script>
-    <script src="js/artistas.js?v=81c1a8a7c4" defer></script>
+    <script src="js/artistas.js?v=52eb6d713a" defer></script>
     <script src="js/messenger.js?v=5c6807b7e5" defer></script>
     <script src="js/ventana-ficha.js?v=9cc008e6dc" defer></script>
     <script src="js/y2k.js?v=09eb6264c3" defer></script>
-    <script src="js/ps2.js?v=05877e362d" defer></script>
+    <script src="js/ps2.js?v=4146afe5d0" defer></script>
     <script src="js/webcore.js?v=b3d9d6e415" defer></script>
     <script src="js/ventanitas.js?v=ff16ffb7ef" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
@@ -132,13 +132,17 @@
               <div class="ventana-cuerpo">
                 <form class="filtros" id="buscar-cartel" role="search" aria-label="Buscar en el cartel">
                   <label>Buscar artista, ciudad o región<input type="search" name="consulta" placeholder="Ej. Flores" autocomplete="off"></label>
-                  <label>Género<select name="genero">
-                      <option value="">Todos los géneros</option>
-                    </select></label>
-                  <label>Llegó al archivo<select name="anio">
-                      <option value="">Todos los años</option>
-                    </select></label>
-                  <button class="enlace-linea" type="reset">Limpiar filtros</button>
+                  <!-- 18.13: en celular, género y año van plegados para que el cartel suba; en computador, siempre abiertos -->
+                  <details class="filtros-mas">
+                    <summary>Filtros ▾</summary>
+                    <label>Género<select name="genero">
+                        <option value="">Todos los géneros</option>
+                      </select></label>
+                    <label>Llegó al archivo<select name="anio">
+                        <option value="">Todos los años</option>
+                      </select></label>
+                    <button class="enlace-linea" type="reset">Limpiar filtros</button>
+                  </details>
                   <button type="button" class="boton boton-secundario artista-azar">Artista al azar</button>
                 </form>
               </div>

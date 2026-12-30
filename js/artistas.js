@@ -43,6 +43,7 @@ function iniciarCartel(artistas) {
   const detalleVisual = a => [a.afiches.length && plural(a.afiches.length, "afiche", "afiches"), a.fotos.length && "fotos en " + plural(a.fotos.length, "tocata", "tocatas")].filter(Boolean).join(" · ");
   const posicion = r => r === SIN_REGION ? 999 : (ORDEN_REGIONES.indexOf(r) + 1 || 900);
   const regiones = [...porRegion.keys()].sort((a, b) => posicion(a) - posicion(b) || a.localeCompare(b, "es"));
+  const hoy = hoyEnChile();
   for (const region of regiones) {
     const { musicales: musicos, visuales: graficos } = porRegion.get(region);
     const bloque = nodo("div", "bloque-region" + (region === SIN_REGION ? " sin-region" : ""));
@@ -56,6 +57,12 @@ function iniciarCartel(artistas) {
         if (i) renglon.append(nodo("span", "separador-cartel", " ✶ "));
         const n = nombre(a, plural(a.tocatas.length, "tocata", "tocatas"));
         n.classList.add("nivel-" + nivelEnCartel(a.tocatas.length));
+        // 18.13: punto verde junto a quien toca pronto (antes solo se veía en Contactos)
+        const pronto = a.tocatas.map(t => t.fecha).filter(f => f >= hoy).sort()[0];
+        if (pronto) {
+          n.classList.add("toca-pronto");
+          n.append(nodo("span", "solo-lector", " (toca el " + fechaCL(pronto, { day: "numeric", month: "long" }) + ")"));
+        }
         renglon.append(n);
       });
       bloque.append(renglon);
@@ -82,6 +89,9 @@ function iniciarCartel(artistas) {
   // Desde la ficha de artista: artistas/?genero=SHOEGAZE llega con ese género elegido.
   const pedidoGenero = (new URLSearchParams(location.search).get("genero") || "").toUpperCase();
   if ([...campoGenero.options].some(o => o.value === pedidoGenero)) campoGenero.value = pedidoGenero;
+  // 18.13: plegados solo en celular; abiertos si llega un género elegido
+  const mas = buscador.querySelector(".filtros-mas");
+  if (mas && (matchMedia("(min-width: 1000px)").matches || campoGenero.value)) mas.open = true;
   const filtrar = () => {
     const texto = normalizar(consulta.value), genero = campoGenero.value, anio = campoAnio.value;
     let visibles = 0;

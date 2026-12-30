@@ -2,6 +2,12 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.13
+
+- **Artistas en celular:** género, año y «Limpiar filtros» van plegados tras «Filtros ▾», al lado de «Artista al azar»: el cartel empieza 160 px más arriba (a 696 px, dentro de la primera pantalla). En computador siguen abiertos. Si se llega con un género elegido, se abren solos.
+- **Punto verde en el cartel** junto a quien toca pronto (antes solo se veía en Contactos); el lector de pantalla dice cuándo toca.
+- **El rojo es para apretar:** EN VIVO (barra de arriba) y AL AIRE (66.6 EN VIVO y la rotación) pasan a pantallita LCD, con letra verde y un punto rojo. «Entrada liberada» es un sello de borde punteado, no un botón, en el inicio y en la cartelera de la bio.
+
 ### Versión 18.12
 
 - **La ficha vende:** cada tocata que viene con venta tiene «Comprar entradas» en su ficha, que lleva a su página de entradas; la página de entradas tiene «Ver la ficha de la tocata».

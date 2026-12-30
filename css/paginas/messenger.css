@@ -150,6 +150,7 @@
   }
   .messenger .filtros .enlace-linea { color: var(--marco-tinta); font-size: 13px; }
   .messenger .filtros .artista-azar {
+    align-self: stretch;  /* 18.13: del alto de «Filtros ▾», al lado */
     border: 0;
     border-radius: 0;
     background: var(--marco);
@@ -157,6 +158,42 @@
     font: 700 13px/1 "BM Chat", Tahoma, sans-serif;
     text-shadow: none;
     box-shadow: var(--relieve);
+  }
+  /* 18.13: género, año y «Limpiar» plegados tras «Filtros ▾» (en computador quedan abiertos y sin el botón) */
+  .messenger .filtros-mas[open] {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+  }
+  .messenger .filtros-mas > summary {
+    grid-column: 1 / -1;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    background: var(--marco);
+    color: var(--marco-tinta);
+    font: 700 13px/1 "BM Chat", Tahoma, sans-serif;
+    box-shadow: var(--relieve);
+    cursor: pointer;
+    list-style: none;
+  }
+  .messenger .filtros-mas > summary::-webkit-details-marker { display: none; }
+  @media (min-width: 1000px) {
+    .messenger .filtros-mas > summary { display: none; }
+  }
+  /* 18.13: punto verde junto a quien toca pronto, como el «en línea» de Contactos */
+  .messenger .nombre-cartel.toca-pronto::before {
+    content: "";
+    display: inline-block;
+    width: .5em;
+    height: .5em;
+    margin-right: .25em;
+    border-radius: 50%;
+    background: var(--verde-msn);
+    box-shadow: 0 0 0 2px #0b3d10;
+    vertical-align: .15em;
   }
   .messenger .cuenta-cartel {
     margin: 2px 0 6px;

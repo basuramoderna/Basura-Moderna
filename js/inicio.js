@@ -168,7 +168,7 @@ function mostrarCartelera(datos) {
     if (vigente) {
       const acciones = nodo("div", "ticket-acciones");
       // 18.3: con entrada liberada no hay nada que comprar: el botón lo dice y no lleva a ninguna parte
-      if (evento.entradaLiberada) acciones.append(nodo("span", "boton rojo entrada-liberada", "Entrada liberada"));
+      if (evento.entradaLiberada) acciones.append(nodo("span", "sello-liberada", "Entrada liberada"));  // 18.13: sello, no botón (no se aprieta)
       else if (urlExterna(evento.entrada)) {
         const boton = externo("Entradas", evento.entrada, "boton rojo enlace-ticket");
         boton.setAttribute("aria-label", "Entradas para " + evento.titulo + " (se abre en otra pestaña)");
