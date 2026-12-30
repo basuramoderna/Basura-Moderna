@@ -42,7 +42,7 @@
     background: none;
     box-shadow: none;
     color: var(--hoja-tinta);
-    font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+    font-size: clamp(1.65rem, 2.25vw, 2.2rem);  /* 19.4: un 50 % más grande */
     text-shadow: 2px 2px 0 color-mix(in srgb, var(--acento) 60%, transparent);
     transform: rotate(-1.2deg);
   }

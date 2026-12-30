@@ -761,7 +761,13 @@ function perillaVolumen(nombre, aplicar) {
 // 14.2: el reproductor de la señal en vivo, aparte, para la página de la radio y para su ventana suelta
 // (senal.html). El reloj manda (enElAire): todxs oyen el mismo segundo. El video va recortado a 200 × 113
 // (14.2): el reproductor sigue de 200 × 200, el mínimo de YouTube, pero solo se ve el rectángulo del video.
+// 19.4: el botón 66.6 de la barra negra (js/y2k.js) tintinea mientras la 66.6 suena, aquí o en su ventana aparte
+// (senal.html usa este mismo reproductor): se le cuenta por el canal «bm-senal» y contesta cuando pregunta.
+const canalSenal = "BroadcastChannel" in window ? new BroadcastChannel("bm-senal") : null;
 function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
+  const contar = () => canalSenal?.postMessage({ sonando: !!marco, tema: marco && sonando >= 0 ? temas[sonando].titulo : "" });
+  canalSenal?.addEventListener("message", e => { if (e.data?.pregunta && marco) contar(); });
+  addEventListener("pagehide", () => { if (marco) canalSenal?.postMessage({ sonando: false }); });
   const recorte = nodo("div", "senal-recorte");
   const bloqueado = nodo("div", "en-vivo-bloqueado");
   bloqueado.hidden = true;
@@ -774,6 +780,7 @@ function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
   const poner = (ahora = Date.now()) => {
     const { i, segundo } = enElAire(temas, inicio, ahora);
     sonando = i;
+    contar();
     marco.hidden = false;
     bloqueado.hidden = true;
     if (listo) { mandar("loadVideoById", [{ videoId: temas[i].id, startSeconds: Math.floor(segundo) }]); return; }
@@ -833,7 +840,7 @@ function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
       poner();
       avisarSonando("envivo");
     },
-    apagar() { marco?.remove(); marco = null; reproduciendo = false; bloqueado.hidden = true; alCambiar(); },
+    apagar() { const habia = !!marco; marco?.remove(); marco = null; reproduciendo = false; bloqueado.hidden = true; alCambiar(); if (habia) contar(); },
     // cada segundo: si el tema cambió (terminó, o el navegador se quedó dormido), se carga el que toca
     revisar(i) { if (marco && i !== sonando) poner(); if (!marco) sonando = i; },
     volumen(n, m) { nivel = n; mudo = m; volumen(); }

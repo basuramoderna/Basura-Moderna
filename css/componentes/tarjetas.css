@@ -112,12 +112,12 @@
   }
   .hero-artista:has(> .tarjeta-ficha) .codigo-ficha { top: 0; }
 
-  /* ---- Perfil basura: las cinco equipadas, abajo de todo ---- */
+  /* ---- Perfil basura: las cuatro equipadas (19.4), abajo de todo ---- */
   .tarjetas-equipadas { margin-top: 28px; }
   .equipadas-titulo { margin: 0 0 12px; font: 400 18px/1.2 "BM Esten", var(--display); letter-spacing: .08em; text-transform: uppercase; }
   .fila-equipadas {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(8px, 1.6vw, 20px);
     margin: 0;
     padding: 0;
@@ -125,7 +125,7 @@
   }
   .ranura-tarjeta { display: grid; gap: 6px; align-content: start; }
   .ranura-boton { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-  .ranura-boton:focus-visible, .inventario-tarjeta:focus-visible, .equipar-ranura:focus-visible { outline: 3px solid var(--acido); outline-offset: 3px; }
+  .ranura-boton:focus-visible, .inventario-tarjeta:focus-visible { outline: 3px solid var(--acido); outline-offset: 3px; }
   .ranura-hueco {
     display: grid;
     place-items: center;
@@ -140,7 +140,7 @@
   .tarjeta-avance { height: 4px; background: linear-gradient(90deg, var(--acido) calc(var(--avance) * 100%), rgba(128, 128, 128, .35) 0); }
   .tarjeta-rareza { font: 400 13px/1.2 var(--letra-texto); }
 
-  /* ---- inventario_de_tarjetas.exe y equipar_tarjetas.exe ---- */
+  /* ---- elegir_tarjeta.exe (19.4; antes inventario_de_tarjetas.exe y equipar_tarjetas.exe) ---- */
   .ventana-inventario { width: min(900px, calc(100vw - 16px)); }
   .inventario-grilla {
     display: grid;
@@ -160,35 +160,21 @@
     pointer-events: none;
   }
   .inventario-vacio { margin: 8px; font-size: 16px; }
-  .ventana-equipar { width: min(760px, calc(100vw - 16px)); }
-  .equipar-cuerpo { display: grid; gap: 12px; }
-  .equipar-datos { margin: 0; font-size: 16px; }
-  .equipar-ranuras {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .equipar-ranura { position: relative; display: block; width: 100%; padding: 4px; border: 2px solid transparent; background: none; cursor: pointer; }
-  .equipar-ranura[aria-pressed="true"] { border-color: var(--acido); }
-  .equipar-numero {
-    position: absolute;
-    left: 6px;
-    top: 6px;
-    min-width: 20px;
-    padding: 2px 4px;
-    background: #0b0b0b;
-    color: #fff;
-    font: 400 13px/1 "BM Esten", var(--display);
-  }
+  .inventario-vaciar { align-self: center; justify-self: start; }
+  .ranura-libre:is(:hover, :focus-visible) .ranura-hueco { border-color: var(--acido); color: var(--acido); }
+  .tarjeta-opciones-botones { display: flex; gap: 8px; }
+  /* «Ver»: la tarjeta en grande en el visor de fotos, con el artista arriba entre [[ ]] */
+  .visor-tarjeta { display: grid; place-items: center; }
+  .tarjeta-grande { display: grid; justify-items: center; gap: 14px; width: min(100%, 1000px); margin: 0; }
+  .tarjeta-grande .tarjeta-bm { width: 100%; }
+  .tarjeta-grande .tarjeta-bm img { width: 100%; height: auto; object-fit: contain; }
+  .tarjeta-grande-nombre { font: 400 clamp(1.2rem, 3vw, 2rem)/1.1 var(--letra-pixel); text-align: center; }
   .ventana-tarjeta-aviso { width: 280px; }
   .ventana-tarjeta-aviso p { margin: 0 0 12px; font-size: 16px; }
 
   @media (max-width: 760px) {
     .hero-artista:has(> .tarjeta-ficha) .codigo-ficha { position: static; justify-self: start; }
-    .fila-equipadas, .equipar-ranuras { gap: 6px; }
+    .fila-equipadas { gap: 6px; }
     .tarjeta-rareza { font-size: 13px; overflow-wrap: anywhere; }
   }
 }

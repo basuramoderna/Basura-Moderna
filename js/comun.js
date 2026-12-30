@@ -510,8 +510,9 @@ const svgSemaforo = quieto => boton88(quieto ? "#c4161c" : "#1f9d3a",
 const ARRIBA = matchMedia("(min-width: 1000px)");
 const lugarControles = () => document.querySelector(".cabecera-identidad");
 const hayBanner = () => !!lugarControles();
-const interruptorLCD = (rotulo, si, icono) =>
-  '<span class="lcd-led" aria-hidden="true"></span><svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-texto" aria-hidden="true">' + rotulo + " <b>" + (si ? "ON" : "OFF") + "</b></span>";
+// 19.4: en la barra negra son pantallitas LCD: el ícono y ON/OFF (css/componentes/botones.css)
+const interruptorLCD = (si, icono) =>
+  '<svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-estado" aria-hidden="true">' + (si ? "ON" : "OFF") + "</span>";
 
 // Interruptores de sonido y movimiento (13.7; 19.3 en la barra negra). En las páginas sin ella, al principio de la
 // fila de botones del pie.
@@ -537,7 +538,7 @@ function iniciarBotonMovimiento() {
   boton.type = "button";
   const pintar = () => {
     const quieto = movimientoReducido.quieto;
-    boton.innerHTML = hayBanner() ? interruptorLCD("MOVIMIENTO", !quieto, quieto ? MONITO_QUIETO : MONITO_CAMINA) : svgSemaforo(quieto);
+    boton.innerHTML = hayBanner() ? interruptorLCD(!quieto, quieto ? MONITO_QUIETO : MONITO_CAMINA) : svgSemaforo(quieto);
     boton.title = quieto ? "Movimiento: no" : "Movimiento: sí";
     boton.setAttribute("aria-pressed", String(!quieto));
     boton.setAttribute("aria-label", hayBanner() ? (quieto ? "Movimiento OFF: volver a activar el movimiento de la página" : "Movimiento ON: detener carruseles y animaciones de la página")
@@ -789,7 +790,7 @@ const sonido = (() => {
     const boton = nodo("button", "boton-88 boton-icono boton-sonido");
     boton.type = "button";
     const pintar = () => {
-      boton.innerHTML = hayBanner() ? interruptorLCD("SONIDO", !silenciado, SVG_NOTA + (silenciado ? SVG_TACHADO : "")) : boton88("#9a9a9a", SVG_NOTA + (silenciado ? SVG_TACHADO : ""));
+      boton.innerHTML = hayBanner() ? interruptorLCD(!silenciado, SVG_NOTA + (silenciado ? SVG_TACHADO : "")) : boton88("#9a9a9a", SVG_NOTA + (silenciado ? SVG_TACHADO : ""));
       boton.title = silenciado ? "Sonido: no" : "Sonido: sí";
       boton.setAttribute("aria-pressed", String(!silenciado));
       boton.setAttribute("aria-label", hayBanner() ? (silenciado ? "Sonido OFF: activar sonidos de la página" : "Sonido ON: silenciar sonidos de la página")

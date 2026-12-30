@@ -188,93 +188,52 @@
     height: auto;
     aspect-ratio: 88 / 31;
   }
-  /* 13.7: sonido y movimiento van arriba a la izquierda del banner, a tamaño real (88 × 31). En las
-     páginas sin banner siguen en la fila del pie, como dos botones más de la grilla. */
+  /* 19.4: sonido y movimiento en la barra negra, como pantallitas LCD (las mismas del 66.6): ícono y ON en ácido;
+     apagados, OFF en un rojo apagado. En las páginas sin barra (los juegos) siguen siendo botones 88×31 del pie. */
   .controles-banner {
-    position: absolute;
-    z-index: 6;
-    top: 32px;  /* bajo el «● REC» del visor */
-    left: max(16px, env(safe-area-inset-left));
     display: flex;
     gap: 6px;
   }
-  /* 13.9: cápsula de cromo con dos pantallitas verdes (inspiradas en la piel «Metrix» del Drive) */
-  .controles-banner {
-    padding: 4px;
-    border: 1px solid #050505;
-    border-radius: 14px;
-    background: linear-gradient(180deg, #fdfdfd 0%, #cfcfcf 38%, #7a7a7a 52%, #bdbdbd 100%);
-    box-shadow: inset 0 1px 0 #fff, 0 3px 0 #000;
-  }
   .controles-banner .boton-sonido {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 7px;
-    height: 34px;
-    padding: 0 11px 0 9px;
-    border: 1px solid #142200;
-    border-radius: 10px;
-    background: radial-gradient(120% 100% at 50% 0%, #ecff8a 0%, #a6dc1e 55%, #5f9200 100%);
-    color: #0d1a00;
-    box-shadow: inset 0 0 8px rgba(0, 0, 0, .45);
+    gap: 6px;
+    height: 30px;
+    padding: 0 9px 0 7px;
+    border: 1px solid #000;
+    background: #0c1505;
+    color: var(--acido);
+    font: var(--cuerpo-sistema)/1 var(--letra-sistema);
+    box-shadow: inset 0 0 0 1px #24380f, 2px 2px 0 var(--rojo);
     cursor: var(--cursor-mano);
   }
   .controles-banner .boton-sonido[aria-pressed="false"] {
-    background: radial-gradient(120% 100% at 50% 0%, #8e9a5c 0%, #55602a 60%, #343c14 100%);
-    color: #11160a;
+    background: #150605;
+    color: #b8443a;
+    box-shadow: inset 0 0 0 1px #3a1410, 2px 2px 0 #3a3a3a;
   }
   .controles-banner .boton-sonido:is(:hover, :focus-visible) {
-    filter: brightness(1.1);
+    filter: brightness(1.25);
   }
   .controles-banner svg {
     display: block;
-    width: 17px;
-    height: 19px;
+    width: 15px;
+    height: 17px;
   }
   .controles-banner svg g:not([fill="none"]) {
     fill: currentColor;
   }
-  .lcd-led {
-    flex: none;
-    width: 9px;
-    height: 9px;
-    border: 1px solid #063d0d;
-    border-radius: 50%;
-    background: #35ff5a;
-    box-shadow: 0 0 6px #35ff5a, inset 0 -1px 1px rgba(0, 0, 0, .4);
-  }
-  [aria-pressed="false"] > .lcd-led {
-    border-color: #5a0600;
-    background: #ff2e1f;
-    box-shadow: 0 0 6px #ff2e1f, inset 0 -1px 1px rgba(0, 0, 0, .4);
-  }
-  .lcd-texto {
-    display: grid;
-    gap: 1px;
-    font: 11px/1 var(--letra-pixel);
-    letter-spacing: .05em;
+  .lcd-estado {
+    min-width: 2.2em;
     text-align: left;
-  }
-  .lcd-texto b {
-    font-size: 13px;
-    font-weight: 400;
   }
   .controles-pie {
     display: contents;
   }
   @media (max-width: 760px) {
-    .controles-banner {
-      top: 8px;
-      left: 8px;
-      gap: 4px;
-    }
-    .controles-banner .boton-sonido {
-      height: 30px;  /* sobre el mínimo de 24 px para tocar */
-      padding: 0 8px;
-    }
-    .controles-banner .lcd-texto {
-      display: none;
-    }
+    .controles-banner { gap: 4px; }
+    .controles-banner .boton-sonido { padding: 0 7px; }
+    .controles-banner .lcd-estado { display: none; }  /* en celular, solo el ícono (el color dice si está prendido) */
   }
   .boton-movimiento .paso-b {
     opacity: 0;

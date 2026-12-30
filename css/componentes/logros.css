@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Logros: la memory card con las medallas, avisos de logro y huevos de cromo.
+   Logros: el perfil basura con las medallas, avisos de logro y huevos de cromo.
    ========================================================================== */
 @layer sitio {
 
@@ -164,256 +164,99 @@
   .tarjeta-estado:empty {
     display: none;
   }
-  /* ---- 16.0: memory card del inicio ----
-     A la izquierda la tarjeta SD con un nodo por color (un cuadrito por logro); al medio el nombre, el
-     contador y los botones; a la derecha la foto. Cada nodo abre su ventana .SAV en cascada. */
-  .panel-logros.memoria {
+  /* ---- 19.4: el perfil vuelve a la ventana siempre abierta de la 15.4 ----
+     Arriba el contador; a la derecha la tarjeta «HOLA, MI NOMBRE ES» y la foto; al medio los botones y el último
+     logro; abajo los logros de cada color en slides que se pasan con flechas, y el platino. */
+  .ventana-logros .panel-logros {
     position: relative;
     isolation: isolate;  /* las ventanas quedan bajo las barras pegadas arriba */
     display: grid;
-    /* 16.4: proporciones del boceto. Centro/derecha = 1,8, el mismo ancho/alto del sticker: así el sticker y la
-       foto (cuadrada) quedan del mismo alto, y abajo se alinean el contador y el último logro */
-    grid-template-columns: minmax(0, 30fr) minmax(0, 36fr) minmax(0, 20fr);
-    grid-template-areas: "sd sticker foto" "sd datos ultimo";
-    align-items: start;
-    gap: 36px clamp(26px, 3.2vw, 46px);  /* 17.0: un poco más de aire entre cada cosa */
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 360px) minmax(120px, 170px);
+    grid-template-areas: "cabeza sticker foto" "acciones ultimo ultimo" "estado ultimo ultimo" "lista lista lista";
+    align-items: center;
+    gap: 18px clamp(18px, 2.6vw, 36px);
   }
+  .panel-logros .logros-cabeza { grid-area: cabeza; margin: 0; }
+  .panel-logros .tarjeta-acciones { grid-area: acciones; flex: none; justify-content: flex-start; margin: 0; align-self: start; }
+  .panel-logros .tarjeta-estado { grid-area: estado; margin: 0; }
+  .panel-logros .lista-logros { grid-area: lista; }
   .slide-verde { --color-slide: var(--nivel-1, #35e05a); }
   .slide-azul { --color-slide: var(--nivel-2, #3a7bff); }
   .slide-rojo { --color-slide: var(--nivel-3, #ff2b2b); }
   .slide-morado { --color-slide: var(--nivel-5, #a944ff); }
-  /* La tarjeta: carcasa gris con la esquina cortada, etiqueta clara y franja roja abajo */
-  /* 16.1: más del sitio: sombra roja corrida, cinta adhesiva arriba, sticker de la rata y etiqueta fotocopiada */
-  .tarjeta-sd-marco {
-    grid-area: sd;
-    align-self: stretch;
-    position: relative;
-    filter: drop-shadow(7px 7px 0 var(--rojo));
+  .lista-logros {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    grid-template-areas: "izq vista der" "platino platino platino";
+    align-items: center;
+    gap: 12px 10px;
   }
-  .tarjeta-sd-marco::before {
-    content: "";
-    position: absolute;
-    z-index: 2;
-    top: -12px;
-    left: 8%;
-    width: 110px;
-    height: 28px;
-    background: url("../../assets/decoracion/cinta-amarilla.webp") center / 100% 100% no-repeat;
-    transform: rotate(-6deg);
-    pointer-events: none;
-  }
-  .sd-sticker {
-    position: absolute;
-    z-index: 2;
-    right: -22px;
-    bottom: 6%;
-    width: clamp(70px, 7vw, 104px);
-    rotate: 14deg;
-    pointer-events: none;
-  }
-  .tarjeta-sd {
-    position: relative;
-    padding: 11% 6.5% 12%;
-    border-radius: 14px 0 12px 12px;
-    background: linear-gradient(135deg, #4a4a4a, #262626 60%, #1c1c1c);
-    clip-path: polygon(0 0, 80% 0, 100% 13%, 100% 100%, 0 100%);
-    box-shadow: inset 0 0 0 3px #111, inset 4px 4px 0 rgba(255, 255, 255, .12);
-  }
-  .tarjeta-sd::before {
-    content: "";
-    position: absolute;
-    left: -1px;
-    top: 24%;
-    width: 9px;
-    height: 46px;
-    border-radius: 0 3px 3px 0;
-    background: #9b9b9b;
-    box-shadow: inset -2px 0 0 #555;
-  }
-  .tarjeta-sd::after {
-    content: "";
-    position: absolute;
-    left: 18%;
-    right: 18%;
-    bottom: 3.5%;
-    height: 9px;
-    border: 2px solid #111;
-    border-radius: 6px;
-    background: #2c2c2c;
-  }
-  .sd-etiqueta {
-    container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+  .logros-vista {
+    grid-area: vista;
     overflow: hidden;
-    padding-top: 9%;
-    border-radius: 18px 18px 6px 6px;
-    background: linear-gradient(rgba(241, 240, 233, .9), rgba(241, 240, 233, .9)), url("../../assets/decoracion/fotocopia.webp") center / 300px, var(--hueso);
+    padding: 6px 4px 10px;
   }
-  .sd-etiqueta > * {
-    flex: none;
+  .logros-pista {
+    display: flex;
+    gap: 24px;
+    transform: translateX(calc(var(--slide, 0) * (-100% - 24px)));
+    transition: transform .35s steps(7);
   }
-  /* 16.4: el título es el nombre de la memory card ([[MEMORYCARD]] o el que se escriba): se toca para cambiarlo */
-  .sd-titulo {
-    display: block;
-    width: 100%;
-    border: 0;
-    background: none;
-    text-align: left;
-    cursor: var(--cursor-texto);
-    margin: 0;
-    padding: 0 4% 0 6%;
-    color: var(--tinta-fotocopia);
-    font: 400 min(11.5cqi, calc(118cqi / var(--largo, 14)))/1.1 var(--letra-pixel);
-    letter-spacing: -.05em;
-    white-space: nowrap;
-    text-shadow: 3px 0 var(--rojo), -2px 0 var(--cian, #2ff3ff), 4px 4px 0 rgba(0, 0, 0, .25);
-    transform: skewX(-6deg) scaleY(1.9);
-    transform-origin: 50% 0;
-    margin-bottom: 1em;  /* el estirón no ocupa lugar: se lo reserva aquí */
-  }
-  .sd-ayuda {
-    margin: 6px 0 8px;
-    padding-inline: 4%;
-    color: #111;
-    font: 700 max(13px, 3.7cqi)/1.2 Arial, Helvetica, sans-serif;
-    text-align: center;
-    text-transform: uppercase;
-  }
-  /* 16.2: los nodos son chips de memoria sobre una placa: patitas de cobre arriba y abajo, luces que se
-     prenden con brillo cuando el logro está conseguido y un rótulo con la cuenta */
-  .panel-logros.memoria .lista-logros {
-    display: block;
-    margin: 0 4%;
-    padding: 10px 8px 6px;
+  :root.quieto .logros-pista { transition: none; }
+  @media (prefers-reduced-motion: reduce) { .logros-pista { transition: none; } }
+  .logros-slide {
+    flex: 0 0 100%;
     border: 2px solid #000;
-    background:
-      linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 12px 12px,
-      linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px) 0 0 / 12px 12px,
-      #0e1410;
-    box-shadow: inset 0 0 0 1px #2b3a2f;
+    border-radius: 7px 7px 3px 3px;
+    background: #0b0b0b;
+    box-shadow: 0 0 0 2px var(--color-slide), 4px 4px 0 #000;
   }
-  .logros-nodos {
+  .logros-slide-barra {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
+    padding: 5px 10px 4px;
+    border-radius: 5px 5px 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-slide) 70%, #fff), var(--color-slide) 50%, color-mix(in srgb, var(--color-slide) 60%, #000));
+    color: #fff;
+    font: 700 13px/1.2 var(--letra-pixel);
+    text-shadow: 1px 1px 0 #000;
   }
-  .logros-nodo {
-    --color-nodo: var(--nivel-1, #35e05a);
-    flex: 6 1 0;
+  .logros-slide-cuenta {
+    color: #fff;
+  }
+  .logros-grilla {
+    list-style: none;
+    margin: 0;
+    padding: 12px 10px 14px;
     display: grid;
-    gap: 5px;
-    padding: 0;
-    border: 0;
-    background: none;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px 6px;
+  }
+  .logros-flecha {
+    align-self: center;
+    width: 34px;
+    height: 64px;
+    border: 2px solid #000;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #4a4a4a, #151515);
+    color: var(--acido);
+    font: 18px/1 var(--letra-pixel);
+    box-shadow: 0 3px 0 #000;
     cursor: var(--cursor-mano);
-    transition: transform .12s steps(2);
   }
-  .nodo-azul { --color-nodo: var(--nivel-2, #2ff3ff); }
-  .nodo-rojo { --color-nodo: var(--nivel-3, #ff2b2b); }
-  .nodo-morado { --color-nodo: var(--nivel-5, #a944ff); flex: 2 1 0; }
-  .logros-nodo-celdas {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 3px;
-    padding: 5px;
-    border-radius: 2px;
-    background: linear-gradient(#262626, #111);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 1px #000, 2px 2px 0 rgba(0, 0, 0, .6);
+  .logros-flecha-izq { grid-area: izq; }
+  .logros-flecha-der { grid-area: der; }
+  .logros-flecha:is(:hover, :focus-visible) {
+    background: var(--acido);
+    color: #000;
   }
-  /* patitas del chip */
-  .logros-nodo-celdas::before,
-  .logros-nodo-celdas::after {
-    content: "";
-    position: absolute;
-    left: 8%;
-    right: 8%;
-    height: 4px;
-    background: repeating-linear-gradient(90deg, #c9a24a 0 3px, transparent 3px 7px);
-  }
-  .logros-nodo-celdas::before { top: -4px; }
-  .logros-nodo-celdas::after { bottom: -4px; }
-  .nodo-morado .logros-nodo-celdas {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .logros-nodo-celdas i {
-    aspect-ratio: 1;
-    border-radius: 1px;
-    background: #2c2c2c;
-    box-shadow: inset 1px 1px 0 rgba(0, 0, 0, .6);
-  }
-  .logros-nodo-celdas i.prendido {
-    background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--color-nodo) 45%, color-mix(in srgb, var(--color-nodo) 60%, #000));
-    box-shadow: 0 0 4px var(--color-nodo);
-  }
-  .logros-nodo-celdas i.pronto {
-    background: repeating-linear-gradient(45deg, #2c2c2c 0 2px, #4a4a4a 2px 4px);
-  }
-  .logros-nodo-rotulo {
-    color: var(--color-nodo);
-    font: 400 11px/1 var(--letra-pixel);
-    letter-spacing: .04em;
-    text-align: left;
-    white-space: nowrap;
-    text-shadow: 0 0 4px color-mix(in srgb, var(--color-nodo) 60%, transparent);
-  }
-  .logros-nodo:is(:hover, :focus-visible) {
-    transform: translateY(-2px);
-    outline: 2px solid var(--acido);
-    outline-offset: 5px;
-  }
-  .sd-banda {
-    display: flex;
-    align-items: center;
-    gap: 6%;
-    min-height: 19%;
-    margin-top: 10px;
-    padding: 6px 6%;
-    background: linear-gradient(color-mix(in srgb, var(--rojo) 88%, transparent), color-mix(in srgb, var(--rojo) 88%, transparent)), url("../../assets/decoracion/fotocopia-oscura.webp") center / 260px, var(--rojo);
-  }
-  .sd-banda img {
-    flex: 1 1 auto;
-    min-width: 0;
-    max-height: 64px;
-    object-fit: contain;
-    object-position: left center;
-    filter: brightness(0);
-  }
-  .sd-banda .logros-platino {
-    flex: none;
-    width: clamp(46px, 4.4vw, 64px);
+  .logros-platino {
+    grid-area: platino;
+    justify-self: center;
+    width: clamp(96px, 10vw, 128px);
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-  .sd-titulo:is(:hover, :focus-visible) .etiqueta-texto {
-    text-decoration: underline wavy var(--rojo) 2px;
-    text-underline-offset: 3px;
-  }
-  .sd-etiqueta .campo-nombre-partida {
-    width: 90%;
-    max-width: none;
-    margin: 4% 5% 2%;
-    padding: 4px 8px;
-    border: 2px solid var(--tinta-fotocopia);
-    background: #fff;
-    color: var(--tinta-fotocopia);
-    font: 400 clamp(1.1rem, 2vw, 1.6rem)/1.2 var(--letra-pixel);
-  }
-  .memoria-datos {
-    grid-area: datos;
-    align-self: end;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);  /* 18.9: lo de adentro no se sale de la columna (los botones bajan) */
-    justify-items: center;
-    gap: 16px;
   }
   /* 16.3: sticker «Hola, mi nombre es» (en el color del estilo). El lienzo lo cubre entero para rayarlo */
   .etiqueta-nombre {
@@ -474,21 +317,53 @@
     background: #000;
     outline: 2px solid #fff;
   }
-  .memoria .logros-cabeza {
-    flex-wrap: nowrap;
-    justify-content: center;
-    margin: 0;
+  /* 19.4: en la tarjeta, el nombre escrito en Shoguns Clan, en mayúsculas y un poco más alto que la franja blanca;
+     con dibujo, en Comic Sans muy suave debajo. Sin nombre, una ayuda chica. */
+  .etiqueta-nombre { container-type: inline-size; }
+  .etiqueta-blanco { position: relative; z-index: 1; }
+  .etiqueta-nombre .etiqueta-escrito {
+    position: absolute;
+    inset: -22% 2%;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #111;
+    font: 400 min(30cqw, calc(150cqw / var(--largo, 5)))/1 "BM Shoguns", "Arial Black", sans-serif;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: var(--cursor-texto);
   }
-  .memoria .tarjeta-acciones {
-    flex: none;
-    justify-content: center;
-    max-width: 100%;  /* 18.9: con «Ver inventario» son cuatro: bajan a otra fila en vez de meterse bajo el último logro */
-    margin: 0;
-    align-self: auto;
+  .etiqueta-nombre .etiqueta-escrito:focus-visible { outline: 3px solid var(--acido); outline-offset: 2px; }
+  .etiqueta-nombre.con-dibujo .etiqueta-escrito {
+    color: rgba(0, 0, 0, .11);
+    font: 700 min(14cqw, calc(80cqw / var(--largo, 5)))/1 "Comic Sans MS", "Comic Neue", sans-serif;
   }
-  .memoria .tarjeta-estado {
-    margin: 0;
+  .etiqueta-nombre.sin-nombre .etiqueta-escrito::before {
+    content: "toca para escribir tu nombre";
+    color: #8f8b84;
+    font: 400 13px/1.2 var(--letra-sistema);
+    text-transform: none;
   }
+  .etiqueta-nombre.sin-nombre.con-dibujo .etiqueta-escrito::before { content: none; }
+  .etiqueta-nombre .campo-nombre-partida {
+    position: absolute;
+    z-index: 4;
+    inset: 8% 4%;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 6px;
+    border: 2px dashed #111;
+    background: #fff;
+    color: #111;
+    font: 400 min(18cqw, 2.6rem)/1 "BM Shoguns", "Arial Black", sans-serif;
+    text-transform: uppercase;
+    text-align: center;
+  }
+  .etiqueta-nombre .etiqueta-dibujo { z-index: 2; }
+  .etiqueta-nombre .etiqueta-borrar { z-index: 3; }
   .memoria-foto {
     grid-area: foto;
   }
@@ -556,7 +431,7 @@
     margin: 0;
     font: 400 13px/1.35 Tahoma, Verdana, sans-serif;
   }
-  .memoria .perfil-partida {
+  .panel-logros .perfil-partida {
     position: relative;
     width: 100%;
     height: auto;
@@ -581,8 +456,6 @@
     width: 52px;
     height: 52px;
   }
-  /* La zona desde donde se miden las ventanas de cada color (en cascada sobre la memory card). 18.5: las ventanas
-     van en el body, con la misma prioridad que las demás ventanitas, y se mueven por toda la pantalla */
   .ventanas-logros {
     position: absolute;
     inset: 0;
@@ -592,78 +465,21 @@
   .ventanas-logros > * {
     pointer-events: auto;
   }
-  .ventana-movil.ventana-nivel {
-    width: min(900px, calc(100vw - 24px));
-    border: 2px solid #000;
-    border-radius: 7px 7px 3px 3px;
-    background: #0b0b0b;
-    color: #e8e5de;
-    box-shadow: 0 0 0 2px var(--color-slide), 5px 5px 0 #000;
-  }
-  .ventana-nivel .ventanita-barra {
-    border-radius: 5px 5px 0 0;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--color-slide) 70%, #fff), var(--color-slide) 50%, color-mix(in srgb, var(--color-slide) 60%, #000));
-    font: 700 13px/1.2 var(--letra-pixel);
-    text-shadow: 1px 1px 0 #000;
-  }
-  .ventana-nivel .ventanita-barra > span:first-child {
-    flex: 1;
-  }
-  .logros-slide-cuenta {
-    color: #fff;
-  }
-  .logros-grilla {
-    list-style: none;
-    margin: 0;
-    padding: 12px 10px 14px;
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 12px 6px;
-  }
-  .ventana-nivel .logros-grilla {
-    min-height: 60px;
-  }
-  /* Computador chico: tarjeta y foto más angostas, y el contador baja si no cabe */
-  /* Computador chico: el contador baja de fila si no cabe */
-  @media (max-width: 1400px) {
-    .memoria .logros-cabeza {
-      flex-wrap: wrap;
-    }
-  }
-  /* Tablet: la tarjeta a la izquierda y, al lado, sticker y foto; abajo el contador y el último logro */
+  /* Tablet: la tarjeta y la foto arriba, al lado; abajo el contador, los botones, el último logro y los slides */
   @media (max-width: 1000px) {
-    .panel-logros.memoria {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas: "sd sticker" "sd foto" "datos ultimo";
-    }
-    .memoria-foto {
-      justify-self: center;
-      width: min(100%, 220px);
+    .ventana-logros .panel-logros {
+      grid-template-columns: minmax(0, 1fr) minmax(120px, 170px);
+      grid-template-areas: "sticker foto" "cabeza cabeza" "acciones acciones" "estado estado" "ultimo ultimo" "lista lista";
     }
   }
   @media (max-width: 760px) {
-    .panel-logros.memoria {
+    .ventana-logros .panel-logros {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "sd" "sticker" "foto" "datos" "ultimo";
+      grid-template-areas: "sticker" "foto" "cabeza" "acciones" "estado" "ultimo" "lista";
     }
-    .tarjeta-sd-marco {
-      justify-self: center;
-      width: min(100%, 360px);
-    }
-    .etiqueta-nombre {
-      justify-self: center;
-      width: min(100%, 380px);
-    }
-    .memoria .logros-cabeza {
-      justify-content: center;
-    }
-    .memoria-foto {
-      justify-self: center;
-      width: 160px;
-    }
-    .sd-sticker {
-      right: -8px;
-    }
+    .etiqueta-nombre { justify-self: center; width: min(100%, 380px); }
+    .memoria-foto { justify-self: center; width: 140px; }
+    .logros-grilla { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 4px; }
   }
   /* Imagen de perfil de la partida, como las cuentas de Windows XP */
   .perfil-partida {
@@ -948,7 +764,7 @@
   .logro:not(.hecho) .logro-info strong {
     color: #9d9a92;
   }
-  /* 16.5: en las ventanas de nivel la pista va en una copia flotante sobre todo (js/logros.js), no cortada */
+  /* 16.5: la pista va en una copia flotante sobre todo (js/logros.js), no cortada por el slide (19.4) */
   .logro-flotante {
     position: fixed;
     z-index: var(--capa-logro-info);
@@ -961,7 +777,7 @@
     transform: none;
   }
   @media (min-width: 761px) {
-    .ventana-nivel .logro:is(:hover, :focus-within) .logro-info {
+    #lista-logros .logro:is(:hover, :focus-within) .logro-info {
       display: none;
     }
   }

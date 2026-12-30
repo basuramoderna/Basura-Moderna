@@ -475,7 +475,7 @@
     perfil: () => PERFILES.includes(estado.perfil) ? "assets/drive/perfil/" + estado.perfil + ".webp" : "",  // 13.9: su imagen (la cabina la pinta en verde)
     // 19.3: la campanita de la barra negra (los últimos conseguidos, el más nuevo primero) y el buscador (los que no
     // son secretos, más los secretos ya conseguidos)
-    recientes: n => LOGROS.filter(l => estado.logros[l.id]).map(l => ({ id: l.id, nombre: l.nombre, fecha: String(estado.logros[l.id]) }))
+    recientes: n => LOGROS.filter(l => estado.logros[l.id]).map(l => ({ id: l.id, nombre: l.nombre, nivel: l.nivel, fecha: String(estado.logros[l.id]) }))
       .sort((a, b) => (b.id === estado.ultimo) - (a.id === estado.ultimo) || b.fecha.localeCompare(a.fecha)).slice(0, n),
     publicos: () => LOGROS.filter(l => !l.proximamente && (!secreto(l) || estado.logros[l.id])).map(l => ({ id: l.id, nombre: l.nombre, como: l.como, hecho: !!estado.logros[l.id] })),
     secretosBloqueados: () => LOGROS.filter(l => secreto(l) && !estado.logros[l.id] && l.pista).map(({ id, nombre, pista, nivel }) => ({ id, nombre, pista, nivel })),
@@ -562,83 +562,60 @@
       li.append(boton, info);
       return li;
     };
-    // 16.0: en la memory card, un nodo por color: un cuadrito por logro, prendido si ya lo tienes. Al tocarlo
-    // se abre la ventana .SAV de ese color con sus medallas (en cascada; se mueven, se minimizan y se cierran).
-    // Los secretos no dicen cuántos son: su nodo sale con el primero y solo tiene los conseguidos.
+    // 19.4: vuelven los slides de la 15.4: una ventana por color (verdes, azules, rojos y, si ya hay alguno, secretos)
+    // que se pasan con flechas; el platino queda siempre abajo. (De la 16.0 a la 19.3 era una tarjeta SD con nodos.)
     const hayPorVer = LOGROS.some(l => secreto(l) && estado.logros[l.id]);
     const tandas = NIVELES_PANEL.filter(([nivel]) => nivel !== 5 || hayPorVer);
-    const nodos = nodo("div", "logros-nodos");
-    const grillaDe = nivel => {
-      const grilla = nodo("ul", "logros-grilla");
-      LOGROS.filter(l => l.nivel === nivel && (nivel !== 5 || estado.logros[l.id])).forEach(l => grilla.append(item(l)));
-      return grilla;
-    };
-    const cuentaDe = nivel => {
-      const propios = LOGROS.filter(l => l.nivel === nivel);
-      return [propios.filter(l => estado.logros[l.id]).length, propios.filter(l => !l.proximamente).length];
-    };
+    if (slidePanel >= tandas.length) slidePanel = 0;
+    const pista = nodo("div", "logros-pista");
     tandas.forEach(([nivel, color, nombre, dificultad]) => {
-      const [hechos, cuentan] = cuentaDe(nivel);
-      const b = Object.assign(nodo("button", "logros-nodo nodo-" + color), { type: "button" });
-      b.setAttribute("aria-label", nombre + (nivel === 5 ? "" : " " + hechos + "/" + cuentan) + ": logros de " + dificultad + ". Abrir su ventana");  // 18.11: empieza con el rótulo que se ve
-      b.dataset.sonidoPropio = "";
-      const celdas = nodo("span", "logros-nodo-celdas");
-      celdas.setAttribute("aria-hidden", "true");
-      LOGROS.filter(l => l.nivel === nivel && (nivel !== 5 || estado.logros[l.id]))
-        .forEach(l => celdas.append(nodo("i", estado.logros[l.id] ? "prendido" : l.proximamente ? "pronto" : "")));
-      // 16.2: el nodo es un chip de memoria: luces que se prenden, patitas y su rótulo abajo
-      b.append(celdas, Object.assign(nodo("span", "logros-nodo-rotulo", nombre + (nivel === 5 ? "" : " " + hechos + "/" + cuentan)), { ariaHidden: "true" }));
-      b.addEventListener("click", () => abrirVentanaNivel(nivel, color, nombre, dificultad));
-      nodos.append(b);
-      // Si su ventana está abierta, se pone al día sin moverla
-      const abierta = ventanasNivel.get(nivel);
-      if (abierta?.isConnected) {
-        abierta.querySelector(".logros-grilla").replaceWith(grillaDe(nivel));
-        const cuenta = abierta.querySelector(".logros-slide-cuenta");
-        if (cuenta) cuenta.textContent = hechos + " / " + cuentan;
+      const propios = LOGROS.filter(l => l.nivel === nivel);
+      const hechos = propios.filter(l => estado.logros[l.id]).length;
+      const cuentan = propios.filter(l => !l.proximamente).length;
+      const ventana = nodo("section", "logros-slide slide-" + color);
+      const barra = nodo("div", "logros-slide-barra");
+      barra.append(nodo("span", "", "logros_" + nombre + ".sav"));
+      const grilla = nodo("ul", "logros-grilla");
+      // 14.1: los secretos no dicen cuántos son: solo se ven los conseguidos, sin conteo ni siluetas
+      if (nivel === 5) {
+        ventana.setAttribute("aria-label", "Logros de " + dificultad);
+        propios.filter(l => estado.logros[l.id]).forEach(l => grilla.append(item(l)));
+      } else {
+        ventana.setAttribute("aria-label", "Logros de " + dificultad + ": " + hechos + " de " + cuentan);
+        barra.append(nodo("span", "logros-slide-cuenta", hechos + " / " + cuentan));
+        propios.forEach(l => grilla.append(item(l)));
       }
+      ventana.append(barra, grilla);
+      pista.append(ventana);
     });
-    grillaPanel = grillaDe;
-    cuentaPanel = cuentaDe;
+    const mostrar = () => {
+      pista.style.setProperty("--slide", slidePanel);
+      [...pista.children].forEach((v, n) => { v.inert = n !== slidePanel; });  // las de los lados no se tabulan
+    };
+    mostrar();
+    const flecha = (dir, etiqueta) => {
+      const b = Object.assign(nodo("button", "logros-flecha logros-flecha-" + (dir < 0 ? "izq" : "der"), dir < 0 ? "◀" : "▶"), { type: "button" });
+      b.setAttribute("aria-label", etiqueta);
+      b.dataset.sonidoPropio = "";
+      b.addEventListener("click", () => {
+        slidePanel = (slidePanel + dir + tandas.length) % tandas.length;
+        mostrar();
+        window.sonidoEfecto?.("blip", { volumen: .3, velocidad: dir < 0 ? .9 : 1.2 });
+      });
+      return b;
+    };
+    const vista = nodo("div", "logros-vista");
+    vista.append(pista);
     const platino = nodo("ul", "logros-platino");
     platino.append(item(porId("platino")));
-    lista.replaceChildren(nodos);
-    // El platino va en la franja roja de la tarjeta (sin tarjeta, debajo de los nodos)
-    const banda = lista.closest(".tarjeta-sd")?.querySelector(".sd-banda");
-    banda?.querySelector(".logros-platino")?.remove();
-    if (banda) banda.prepend(platino); else lista.append(platino);
+    lista.replaceChildren(flecha(-1, "Ver los logros del color anterior"), vista, flecha(1, "Ver los logros del color siguiente"), platino);
   }
-  // 1 verde · 2 azul · 3 rojo · 5 morado (secretos).
+  // 1 verde · 2 azul · 3 rojo · 5 morado (secretos); el slide que se ve sobrevive a los repintados.
   // 14.1: en pantalla, rótulos crípticos (DF, DM, DD, DS); el lector de pantalla oye la dificultad.
   const NIVELES_PANEL = [[1, "verde", "DF", "dificultad fácil"], [2, "azul", "DM", "dificultad media"], [3, "rojo", "DD", "dificultad difícil"], [5, "morado", "DS", "dificultad secreta"]];
-  // Dónde se abre cada ventana, como en una cascada: [x, y] en px desde la esquina de la memory card
-  const LUGAR_VENTANA = { 1: [300, -90], 2: [550, 14], 3: [855, 142], 5: [515, 266] };
-  const ANCHO_NIVEL = 900;  // 16.5: más grandes, para que se vean bien las medallas (también en css/componentes/logros.css)
-  const ventanasNivel = new Map();
-  let grillaPanel = () => nodo("ul"), cuentaPanel = () => [0, 0];
-  function abrirVentanaNivel(nivel, color, nombre, dificultad) {
-    const abierta = ventanasNivel.get(nivel);
-    // 18.5: tocar el nodo con su ventana abierta la contrae (y si estaba contraída, la vuelve a abrir)
-    if (abierta?.isConnected) { abierta.classList.contains("minimizada") ? abierta.restaurar() : abierta.querySelector(".ventanita-minimizar").click(); return; }
-    const zona = document.querySelector("#panel-logros .ventanas-logros");
-    if (!zona) return;
-    const [hechos, cuentan] = cuentaPanel(nivel);
-    const ancho = zona.clientWidth, [x, y] = LUGAR_VENTANA[nivel];
-    // 18.5: van en el body, como las demás ventanitas (con su misma prioridad), medidas desde la memory card
-    const caja = zona.getBoundingClientRect(), x0 = caja.left + scrollX, y0 = caja.top + scrollY;
-    // En pantallas angostas van bajo la tarjeta, para no tapar los nodos
-    const angosto = ancho < 900, sd = zona.parentElement.querySelector(".tarjeta-sd");
-    const debajo = angosto && sd ? sd.getBoundingClientRect().bottom + scrollY + 12 : 0;
-    const ventana = ventanaMovil({ titulo: "LOGROS_" + nombre + ".SAV", clase: "ventana-nivel slide-" + color, contenido: [grillaPanel(nivel)],
-      x: x0 + (angosto ? 0 : Math.max(0, Math.min(x, ancho - ANCHO_NIVEL))), y: angosto ? debajo + [1, 2, 3, 5].indexOf(nivel) * 40 : y0 + y });
-    ventana.setAttribute("aria-label", "Logros de " + dificultad);
-    if (nivel !== 5) ventana.querySelector(".ventanita-barra > span").after(nodo("span", "logros-slide-cuenta", hechos + " / " + cuentan));
-    ventanasNivel.set(nivel, ventana);
-    window.sonidoEfecto?.("blip", { volumen: .114 });
-    ventana.querySelector(".ventanita-barra").focus({ preventScroll: true });
-  }
+  let slidePanel = 0;
 
-  // 16.5: en las ventanas de nivel la pista sale flotando sobre todo, sin quedar cortada por su ventana.
+  // 16.5: la pista sale flotando sobre todo, sin quedar cortada por su ventana (19.4: la de los slides, que recortan).
   // Es una copia solo para la vista: el lector de pantalla sigue leyendo la original (aria-describedby).
   const ESCRITORIO = matchMedia("(min-width: 761px)");
   let flotante = null, pistaDe = null;
@@ -660,7 +637,7 @@
     flotante.style.left = Math.max(8, Math.min(m.left + m.width / 2 - w / 2, innerWidth - w - 8)) + "px";
     flotante.style.top = (arriba >= 8 ? arriba : m.bottom + 6) + "px";
   };
-  const pistaPara = e => { const li = e.target.closest?.(".ventana-nivel .logro"); if (li) mostrarPista(li); else soltarPista(); };
+  const pistaPara = e => { const li = e.target.closest?.("#lista-logros .logro"); if (li) mostrarPista(li); else soltarPista(); };
   document.addEventListener("pointerover", pistaPara);
   document.addEventListener("focusin", pistaPara);
   document.addEventListener("click", soltarPista);
@@ -728,7 +705,7 @@
     });
   }
   document.addEventListener("click", e => {
-    const boton = e.target.closest?.("#panel-logros .logro-medalla, .ventana-nivel .logro-medalla");
+    const boton = e.target.closest?.("#panel-logros .logro-medalla");
     if (boton) ampliarMedalla(boton);
   });
 
@@ -792,27 +769,27 @@
     const avisar = texto => { if (estadoTarjeta) estadoTarjeta.textContent = texto; };
     panel.querySelector(".guardar-sav")?.addEventListener("click", () => { const archivo = exportarSav(); avisar("Memoria guardada en " + archivo + "."); });
 
-    // Nombre de la partida: [[Inserta tu nombre aquí]] → clic → se escribe → Enter.
-    const botonNombre = panel.querySelector(".nombre-partida");
+    // 19.4: la tarjeta «HOLA, MI NOMBRE ES» lleva el nombre y el dibujo. Un toque (o Enter en el nombre) lo escribe:
+    // queda en Shoguns Clan, en mayúsculas. Arrastrando se raya encima; con dibujo, el nombre queda en Comic Sans muy
+    // suave debajo. El nombre es el que usan la cabina y el .sav; el dibujo viaja en el .sav.
+    const etiqueta = panel.querySelector(".etiqueta-nombre"), lienzoDibujo = panel.querySelector(".etiqueta-dibujo");
+    const borrarDibujo = panel.querySelector(".etiqueta-borrar"), escrito = panel.querySelector(".etiqueta-escrito");
     const pintarNombre = () => {
-      if (!botonNombre) return;
-      // 16.4: el nombre reemplaza a MEMORYCARD en la tarjeta, entre [[ ]]; la letra se achica si es largo
-      const rotulo = "[[" + (estado.nombre || "MEMORYCARD") + "]]";
-      botonNombre.firstElementChild.textContent = rotulo;
-      botonNombre.style.setProperty("--largo", rotulo.length);
-      botonNombre.setAttribute("aria-label", estado.nombre ? estado.nombre + ": cambiar el nombre de tu memory card" : "MEMORYCARD: ponerle nombre a tu memory card");  // 18.11: con el texto que se ve
+      if (!escrito) return;
+      escrito.textContent = estado.nombre || "";
+      escrito.style.setProperty("--largo", Math.max(5, (estado.nombre || "").length));
+      etiqueta.classList.toggle("sin-nombre", !estado.nombre);
+      escrito.setAttribute("aria-label", estado.nombre ? "Tu nombre: " + estado.nombre + ". Cambiarlo" : "Escribir tu nombre en la tarjeta");
     };
-    botonNombre?.addEventListener("click", () => {
+    const escribirNombre = () => {
+      if (!escrito || etiqueta.querySelector(".campo-nombre-partida")) return;
       const campo = nodo("input", "campo-nombre-partida");
-      campo.type = "text";
-      campo.maxLength = 32;
-      campo.value = estado.nombre || "";
-      campo.placeholder = "Tu nombre";
-      campo.setAttribute("aria-label", "Nombre de tu partida");
-      campo.autocomplete = "off";
-      botonNombre.hidden = true;
-      botonNombre.before(campo);
+      Object.assign(campo, { type: "text", maxLength: 32, value: estado.nombre || "", placeholder: "Tu nombre", autocomplete: "off" });
+      campo.setAttribute("aria-label", "Tu nombre");
+      escrito.hidden = true;
+      escrito.after(campo);
       campo.focus();
+      campo.select();
       let listo = false;
       const terminar = guardarNombre => {
         if (listo) return;
@@ -824,26 +801,23 @@
           if (nombre && estado.perfil) desbloquear("avatar");  // BASURITA OFICIAL (15.4): nombre y foto
         }
         campo.remove();
-        botonNombre.hidden = false;
+        escrito.hidden = false;
         pintarNombre();
-        botonNombre.focus();
+        escrito.focus({ preventScroll: true });
       };
       campo.addEventListener("keydown", e => {
         if (e.key === "Enter") { e.preventDefault(); terminar(true); }
         else if (e.key === "Escape") { e.preventDefault(); terminar(false); }
       });
       campo.addEventListener("blur", () => terminar(true));
-    });
+    };
+    escrito?.addEventListener("click", escribirNombre);
     pintarNombre();
-    // 16.3: el sticker «Hola, mi nombre es» se raya manteniendo el clic y arrastrando, encima de todo el sticker
-    // (el lienzo lo cubre entero y nada sale de sus bordes; 16.4: solo dibujo, el nombre va en la tarjeta).
-    // El dibujo se guarda en la memory card (y viaja en el .sav).
-    const etiqueta = panel.querySelector(".etiqueta-nombre"), lienzoDibujo = panel.querySelector(".etiqueta-dibujo");
-    const borrarDibujo = panel.querySelector(".etiqueta-borrar");
     const pintarDibujo = () => {
       if (!lienzoDibujo) return;
       const ctx = lienzoDibujo.getContext("2d");
       ctx.clearRect(0, 0, lienzoDibujo.width, lienzoDibujo.height);
+      etiqueta.classList.toggle("con-dibujo", !!estado.dibujo);
       if (borrarDibujo) borrarDibujo.hidden = !estado.dibujo;
       if (!estado.dibujo) return;
       const img = new Image();
@@ -853,15 +827,16 @@
     if (etiqueta && lienzoDibujo) {
       const ctx = lienzoDibujo.getContext("2d");
       const punto = e => [e.offsetX / lienzoDibujo.clientWidth * lienzoDibujo.width, e.offsetY / lienzoDibujo.clientHeight * lienzoDibujo.height];
-      let previo = null, rayo = false;
+      let previo = null, inicio = null, rayo = false;
       lienzoDibujo.addEventListener("pointerdown", e => {
         if (e.button) return;
         lienzoDibujo.setPointerCapture(e.pointerId);
-        previo = punto(e); rayo = false;
+        previo = punto(e); inicio = [e.clientX, e.clientY]; rayo = false;
       });
       lienzoDibujo.addEventListener("pointermove", e => {
         if (!previo) return;
-        rayo = true;
+        if (!rayo && Math.hypot(e.clientX - inicio[0], e.clientY - inicio[1]) < 4) return;  // un toque con temblor no raya
+        if (!rayo) { rayo = true; etiqueta.classList.add("con-dibujo"); }
         const ahora = punto(e);
         Object.assign(ctx, { strokeStyle: "#111", lineWidth: 7, lineCap: "round", lineJoin: "round" });
         ctx.beginPath(); ctx.moveTo(...previo); ctx.lineTo(...ahora); ctx.stroke();
@@ -870,13 +845,13 @@
       const soltar = () => {
         if (!previo) return;
         previo = null;
-        if (!rayo) return;
+        if (!rayo) { escribirNombre(); return; }  // un toque sin arrastrar escribe el nombre
         estado.dibujo = lienzoDibujo.toDataURL("image/png");
         guardar();
         if (borrarDibujo) borrarDibujo.hidden = false;
       };
       lienzoDibujo.addEventListener("pointerup", soltar);
-      lienzoDibujo.addEventListener("pointercancel", soltar);
+      lienzoDibujo.addEventListener("pointercancel", () => { if (previo && rayo) soltar(); previo = null; });
       borrarDibujo?.addEventListener("click", () => { delete estado.dibujo; guardar(); pintarDibujo(); });
       pintarDibujo();
     }
@@ -896,7 +871,7 @@
       const grilla = nodo("div", "perfil-grilla");
       grilla.setAttribute("role", "group");
       grilla.setAttribute("aria-label", "Elige tu imagen de perfil");
-      grilla.append(nodo("p", "perfil-grilla-titulo", "Elige una imagen. Se verá en tu memory card y cuando llames a la cabina."));
+      grilla.append(nodo("p", "perfil-grilla-titulo", "Elige una imagen. Se verá en tu perfil y cuando llames a la cabina."));
       for (const id of PERFILES) {
         const b = Object.assign(nodo("button", "perfil-opcion"), { type: "button" });
         b.setAttribute("aria-label", "Imagen «" + id.replace(/-/g, " ") + "»");
@@ -1437,7 +1412,7 @@
   document.addEventListener("bm:artista", e => setTimeout(() => esconderHuevo(0, "artista:" + e.detail.id, e.detail.raiz), 600));
 
   // ------------------------------------------------------------------
-  // 8. Tarjetas de artista (18.9). Se reclaman en la ficha de cada artista, se equipan hasta 5 en el perfil basura
+  // 8. Tarjetas de artista (18.9). Se reclaman en la ficha de cada artista, se equipan hasta 4 (19.4; antes 5) en el perfil basura
   //    y cada una sube de rareza con el tiempo que lleva equipada (corre aunque no se entre; 18.10: de a poco, no
   //    por día). La experiencia es de cada tarjeta y no se pierde al desequiparla. En la memoria: «tarjetas» ({id:
   //    {dias, desde}}: días juntados, con decimales, y desde cuándo está equipada, en ms) y «equipadas» (5
@@ -1445,7 +1420,7 @@
   //    Dibujos: assets/tarjetas/<id>.webp (herramientas/tarjetas.py); sin dibujo, la de relleno.
   // ------------------------------------------------------------------
   const RAREZAS = [["base", "Base", 0], ["laminada", "Laminada", 6], ["holografica", "Holográfica", 12], ["policroma", "Policroma", 30], ["negativa", "Negativa", 66]];
-  const RANURAS = 5;
+  const RANURAS = 4;
   const conDibujo = fetch("data/tarjetas.json").then(r => (r.ok ? r.json() : [])).then(l => new Set(l)).catch(() => new Set());
   const nombres = (window.datosListos || Promise.resolve({})).then(d => new Map((d.artistas || []).map(a => [a.id, a.nombre]))).catch(() => new Map());
   const desdeMs = d => (typeof d === "number" ? d : Date.parse(d + "T00:00:00-03:00")) || Date.now();  // la 18.9 guardaba el día («2026-12-28»)
@@ -1453,6 +1428,8 @@
   const tarjetas = () => (estado.tarjetas && typeof estado.tarjetas === "object" ? estado.tarjetas : (estado.tarjetas = {}));
   const equipadas = () => {
     const l = Array.isArray(estado.equipadas) ? estado.equipadas : [];
+    // 19.4: de 5 ranuras a 4: la que sobra se desequipa guardando lo que juntó
+    for (const id of l.slice(RANURAS)) { const t = id && tarjetas()[id]; if (t?.desde) { t.dias = juntados(t); delete t.desde; } }
     return estado.equipadas = Array.from({ length: RANURAS }, (_, i) => (l[i] && tarjetas()[l[i]] ? l[i] : null));
   };
   const diasDe = id => juntados(tarjetas()[id]);
@@ -1565,21 +1542,30 @@
   llenarFichas();
   document.addEventListener("bm:artista", e => llenarFichas(e.detail.raiz || document));
 
-  // Perfil basura: las 5 ranuras abajo de todo, el inventario y la ventana para equipar
+  // Perfil basura (19.4): 4 ranuras abajo de todo. Una vacía abre la ventana para elegir qué tarjeta poner; una con
+  // tarjeta pregunta «Ver» (la tarjeta en grande, como una foto, con el artista arriba entre [[ ]]) o «Reemplazar».
   const zonaEquipadas = document.querySelector("#logros .tarjetas-equipadas");
-  let ventanaInventario = null, ventanaEquipar = null;
+  let ventanaElegir = null, ventanaOpciones = null;
   function ranuraVacia(clase) { const s = nodo("span", clase + " vacia"); s.append(decorativo(nodo("span", "", "VACÍA"))); return s; }
+  const junto = (desde, ancho) => { const r = desde.getBoundingClientRect(); return { x: Math.round(Math.max(8, Math.min(innerWidth - ancho - 8, r.left)) + scrollX), y: Math.round(r.bottom + 10 + scrollY) }; };
   async function pintarTarjetas() {
     const n = await nombres;
     if (zonaEquipadas) {
       const fila = zonaEquipadas.querySelector(".fila-equipadas");
       fila.replaceChildren(...equipadas().map((id, i) => {
         const celda = nodo("li", "ranura-tarjeta");
-        if (!id) { celda.append(ranuraVacia("ranura-hueco")); return celda; }
         const b = Object.assign(nodo("button", "ranura-boton"), { type: "button" });
-        b.setAttribute("aria-label", "Ranura " + (i + 1) + ": " + describir(id, n.get(id)) + ". Cambiar");
+        if (!id) {
+          b.classList.add("ranura-libre");
+          b.setAttribute("aria-label", "Ranura " + (i + 1) + ": vacía. Poner una tarjeta");
+          b.append(ranuraVacia("ranura-hueco"));
+          b.addEventListener("click", () => abrirElegir(i, b));
+          celda.append(b);
+          return celda;
+        }
+        b.setAttribute("aria-label", "Ranura " + (i + 1) + ": " + describir(id, n.get(id)) + ". Ver o reemplazar");
         b.append(tarjetaVisual(id));
-        b.addEventListener("click", () => abrirEquipar(id, b));
+        b.addEventListener("click", () => abrirOpciones(id, i, b));
         const barra = decorativo(nodo("span", "tarjeta-avance"));
         Object.assign(barra.dataset, { tarjeta: id, rareza: RAREZAS[rarezaDe(id)][0] });
         barra.style.setProperty("--avance", avanceDe(id).toFixed(5));
@@ -1587,70 +1573,75 @@
         return celda;
       }));
     }
-    if (ventanaInventario?.isConnected) llenarInventario();
-    if (ventanaEquipar?.isConnected) ventanaEquipar.repintar?.();
+    if (ventanaElegir?.isConnected) ventanaElegir.repintar?.();
   }
-  function llenarInventario() {
-    const grilla = ventanaInventario.querySelector(".inventario-grilla");
-    const ids = Object.keys(tarjetas());
-    nombres.then(n => {
+  // Elegir qué tarjeta va en una ranura: las del inventario, por nombre (la que ya está en otra ranura se cambia aquí)
+  function abrirElegir(ranura, desde) {
+    ventanaOpciones?.remove();
+    ventanaElegir?.remove();
+    const grilla = nodo("div", "inventario-grilla");
+    const { x, y } = junto(desde, Math.min(900, innerWidth - 16));
+    ventanaElegir = ventanaMovil({ titulo: "elegir_tarjeta.exe", clase: "ventana-inventario", contenido: [grilla], x, y,
+      alCerrar: () => { ventanaElegir = null; if (desde.isConnected) desde.focus({ preventScroll: true }); } });
+    ventanaElegir.addEventListener("keydown", e => { if (e.key === "Escape") ventanaElegir.querySelector(".ventanita-cerrar").click(); });
+    const cerrar = () => ventanaElegir?.querySelector(".ventanita-cerrar").click();
+    ventanaElegir.repintar = async () => {
+      const n = await nombres, ids = Object.keys(tarjetas()), puesta = equipadas()[ranura];
       if (!ids.length) { grilla.replaceChildren(nodo("p", "inventario-vacio", "Todavía no tienes tarjetas. Reclámalas en la ficha de cada artista.")); return; }
       ids.sort((a, b) => (n.get(a) || a).localeCompare(n.get(b) || b, "es"));
-      grilla.replaceChildren(...ids.map(id => {
+      const botones = ids.map(id => {
         const b = Object.assign(nodo("button", "inventario-tarjeta"), { type: "button" });
-        const ranura = equipadas().indexOf(id);
-        b.setAttribute("aria-label", describir(id, n.get(id)) + (ranura >= 0 ? ", en la ranura " + (ranura + 1) : ""));
-        b.classList.toggle("equipada", ranura >= 0);
+        const donde = equipadas().indexOf(id);
+        b.setAttribute("aria-label", describir(id, n.get(id)) + (donde === ranura ? ", ya está en esta ranura" : donde >= 0 ? ", en la ranura " + (donde + 1) + ": cambiarla a la " + (ranura + 1) : ": ponerla en la ranura " + (ranura + 1)));
+        b.classList.toggle("equipada", donde >= 0);
         b.append(tarjetaVisual(id, { chica: true }));
-        b.addEventListener("click", () => abrirEquipar(id, b));
+        b.addEventListener("click", () => { if (donde !== ranura) { equipar(id, ranura); window.sonidoEfecto?.("blip", { volumen: .114 }); } cerrar(); });
         return b;
-      }));
-    });
-  }
-  function abrirInventario(boton) {
-    if (ventanaInventario?.isConnected) { ventanaInventario.restaurar(); return; }
-    const grilla = nodo("div", "inventario-grilla");
-    const r = boton.getBoundingClientRect();
-    ventanaInventario = ventanaMovil({ titulo: "inventario_de_tarjetas.exe", clase: "ventana-inventario", contenido: [grilla],
-      x: Math.round(Math.max(8, Math.min(innerWidth - Math.min(900, innerWidth - 16) - 8, r.left - 200)) + scrollX), y: Math.round(Math.max(8, r.top - 120) + scrollY),
-      alCerrar: () => { boton.setAttribute("aria-expanded", "false"); boton.focus({ preventScroll: true }); } });
-    ventanaInventario.addEventListener("keydown", e => { if (e.key === "Escape") ventanaInventario.querySelector(".ventanita-cerrar").click(); });
-    boton.setAttribute("aria-expanded", "true");
-    llenarInventario();
-    setTimeout(() => grilla.querySelector("button")?.focus(), 0);
-  }
-  function abrirEquipar(id, desde) {
-    ventanaEquipar?.remove();
-    const cuerpo = nodo("div", "equipar-cuerpo");
-    const r = desde.getBoundingClientRect();
-    ventanaEquipar = ventanaMovil({ titulo: "equipar_tarjetas.exe", clase: "ventana-equipar", contenido: [cuerpo],
-      x: Math.round(Math.max(8, Math.min(innerWidth - 760, r.left)) + scrollX), y: Math.round(r.bottom + 10 + scrollY),
-      alCerrar: () => { ventanaEquipar = null; if (desde.isConnected) desde.focus({ preventScroll: true }); } });
-    ventanaEquipar.style.zIndex = String(Number(ventanaEquipar.style.zIndex) + 1);
-    ventanaEquipar.addEventListener("keydown", e => { if (e.key === "Escape") ventanaEquipar.querySelector(".ventanita-cerrar").click(); });
-    ventanaEquipar.repintar = async () => {
-      const n = await nombres, nombre = n.get(id) || id, puesta = equipadas().indexOf(id);
-      const ranuras = nodo("ol", "equipar-ranuras");
-      ranuras.setAttribute("aria-label", "Elige la ranura para la tarjeta de " + nombre);
-      equipadas().forEach((otra, i) => {
-        const li = nodo("li");
-        const b = Object.assign(nodo("button", "equipar-ranura"), { type: "button" });
-        b.setAttribute("aria-label", "Ranura " + (i + 1) + (otra ? ": " + (otra === id ? "aquí está" : "tiene la tarjeta de " + (n.get(otra) || otra)) : ": vacía"));
-        b.setAttribute("aria-pressed", String(otra === id));
-        b.append(otra ? tarjetaVisual(otra, { chica: true }) : ranuraVacia("ranura-hueco"), decorativo(nodo("span", "equipar-numero", String(i + 1))));
-        b.addEventListener("click", () => { if (otra !== id) { equipar(id, i); window.sonidoEfecto?.("blip", { volumen: .114 }); } });
-        li.append(b);
-        ranuras.append(li);
       });
-      const datos = nodo("p", "equipar-datos", nombre + " · " + RAREZAS[rarezaDe(id)][1]);
-      const quitarBoton = Object.assign(nodo("button", "boton-sistema", "Desequipar"), { type: "button", hidden: puesta < 0 });
-      quitarBoton.addEventListener("click", () => quitar(id));
-      cuerpo.replaceChildren(datos, ranuras, quitarBoton);
+      // al reemplazar también se puede dejar la ranura vacía (lo que antes hacía «Desequipar»)
+      if (puesta) {
+        const vaciar = Object.assign(nodo("button", "boton-sistema inventario-vaciar", "Dejar la ranura vacía"), { type: "button" });
+        vaciar.addEventListener("click", () => { quitar(puesta); cerrar(); });
+        botones.push(vaciar);
+      }
+      grilla.replaceChildren(...botones);
     };
-    ventanaEquipar.repintar().then(() => cuerpo.querySelector(".equipar-ranura")?.focus());
+    ventanaElegir.repintar().then(() => grilla.querySelector("button")?.focus());
   }
-  const botonInventario = document.querySelector("#panel-logros .ver-inventario");
-  botonInventario?.addEventListener("click", () => abrirInventario(botonInventario));
+  // Una tarjeta equipada: «Ver» o «Reemplazar»
+  async function abrirOpciones(id, ranura, desde) {
+    ventanaOpciones?.remove();
+    const nombre = (await nombres).get(id) || id;
+    const ver = Object.assign(nodo("button", "boton-sistema", "Ver"), { type: "button" });
+    const cambiar = Object.assign(nodo("button", "boton-sistema", "Reemplazar"), { type: "button" });
+    const botones = nodo("div", "tarjeta-opciones-botones");
+    botones.append(ver, cambiar);
+    const { x, y } = junto(desde, 300);
+    ventanaOpciones = ventanaMovil({ titulo: "tarjeta.exe", clase: "ventana-tarjeta-aviso", contenido: [nodo("p", "", nombre + " · " + RAREZAS[rarezaDe(id)][1]), botones], x, y,
+      alCerrar: () => { ventanaOpciones = null; if (desde.isConnected) desde.focus({ preventScroll: true }); } });
+    ventanaOpciones.addEventListener("keydown", e => { if (e.key === "Escape") ventanaOpciones.querySelector(".ventanita-cerrar").click(); });
+    ver.addEventListener("click", () => { ventanaOpciones.remove(); ventanaOpciones = null; verTarjeta(id, nombre, desde); });
+    cambiar.addEventListener("click", () => { ventanaOpciones.remove(); ventanaOpciones = null; abrirElegir(ranura, desde); });
+    ver.focus();
+  }
+  // «Ver»: la tarjeta en primer plano, como al tocar una foto (el mismo visor), con el artista arriba entre [[ ]]
+  function verTarjeta(id, nombre, desde) {
+    const visor = nodo("dialog", "visor visor-tarjeta");
+    visor.setAttribute("aria-label", "Tarjeta de " + nombre);
+    const cerrar = Object.assign(nodo("button", "boton", "Cerrar"), { type: "button" });
+    const figura = nodo("figure", "tarjeta-grande");
+    const titulo = nodo("figcaption", "tarjeta-grande-nombre");
+    titulo.append(nodo("span", "corchetes", "[[" + nombre + "]]"));
+    figura.append(titulo, tarjetaVisual(id));
+    figura.lastChild.setAttribute("role", "img");
+    figura.lastChild.setAttribute("aria-label", describir(id, nombre));
+    visor.append(cerrar, figura);
+    document.body.append(visor);
+    cerrar.addEventListener("click", () => visor.close());
+    visor.addEventListener("click", e => { if (e.target === visor) visor.close(); });
+    visor.addEventListener("close", () => { visor.remove(); if (desde.isConnected) desde.focus({ preventScroll: true }); }, { once: true });
+    visor.showModal();
+  }
   pintarTarjetas();
   alCambiarEnOtraPestana.add(pintarTarjetas);
   // La barra de cada equipada sube sola, de a poco; al llegar a la siguiente rareza se repinta la tarjeta

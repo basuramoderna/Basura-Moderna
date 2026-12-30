@@ -2,6 +2,18 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.4
+
+- **Sonido y movimiento** en la barra negra son pantallitas LCD como la del 66.6: el ícono y ON en ácido; apagados, OFF en rojo apagado (en celular, solo el ícono). Se fue la cápsula de cromo de los banners.
+- **66.6:** mientras la 66.6 en vivo suena (en su ventana aparte o dentro de Radio) el botón entero tintinea en rojo, una vez por segundo; sin movimiento queda rojo fijo. Ahora lo avisa el mismo reproductor, en los dos lugares.
+- **Campanita:** la próxima tocata va con su afiche, la fecha en sticker rojo, el título grande y «FALTAN N DÍAS» en LCD. Los últimos logros salen en el color de su dificultad (verde, azul, rojo, platino y morado).
+- **Tocatas:** «MAPA DEL CIRCUITO» un 50 % más grande. Los ejemplos de «Buscar tocata» y «Buscar artista» rotan cada 4 s entre seis títulos y seis artistas al azar del archivo, en el mismo gris suave.
+- **Perfil basura:**
+  - Vuelve la ventana siempre abierta de antes de la 16.0 (memory_card_bm1.sav): contador con su barra, Guardar/Cargar/Formatear y los logros de cada color en slides que se pasan con las flechas, con el platino abajo. Se fueron la tarjeta SD, sus nodos y las ventanas por color. Se quedan la foto de perfil, el nivel y el último logro.
+  - **Tarjeta «HOLA, MI NOMBRE ES»:** un toque escribe el nombre, que queda en Shoguns Clan, en mayúsculas y un poco más alto que la franja blanca. Arrastrando se dibuja encima; con dibujo, el nombre queda en Comic Sans muy suave. Ese nombre es el que usan la cabina y el .sav.
+  - **Tarjetas de artista:** 4 ranuras en vez de 5 (la quinta se desequipa sin perder lo juntado). Sin «Ver inventario»: una ranura vacía abre la ventana para elegir una tarjeta; una ocupada pregunta «Ver» (la tarjeta en grande, como una foto, con [[el artista]] arriba) o «Reemplazar» (que también deja vaciar la ranura).
+- **Tipografía nueva:** Shoguns Clan (Chris Hansen, 2004, freeware no comercial), reducida al español, en `assets/fuentes/shoguns-clan.woff2`.
+
 ### Versión 19.3
 
 La barra negra de arriba se hace cargo de más cosas, y el buscador encuentra casi todo.

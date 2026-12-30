@@ -19,3 +19,6 @@ black-ops-one-OFL.txt y pixelify-sans-OFL.txt.
 Special Elite y Permanent Marker (Font Diner / Astigmatic). Apache License 2.0: véanse special-elite-Apache.txt y
 permanent-marker-Apache.txt.
 DSEG7 y DSEG14 Classic (keshikan). Licencia SIL OFL 1.1: véase DSEG-OFL.txt.
+
+19.4: Shoguns Clan (Chris Hansen, 2004, todos los derechos reservados; freeware de uso no comercial), reducida a los
+caracteres del español, para el nombre de la tarjeta «HOLA, MI NOMBRE ES».
