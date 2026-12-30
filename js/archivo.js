@@ -94,7 +94,7 @@ function armarFicha(evento, tocatas, buscarArtista, { ir = null, idTitulo = "" }
     // 12.8: con más de una, tocar el afiche trae la siguiente al frente; el original se abre con
     // el botón «Ver afiche completo», bajo el crédito.
     const cartas = [
-      { src: evento.afiche, medio: evento.medio, alt: evento.alt || "Afiche de " + evento.titulo, titulo: "Afiche" },
+      { src: evento.afiche, medio: evento.medio, celu: evento.celu, alt: evento.alt || "Afiche de " + evento.titulo, titulo: "Afiche" },
       ...(evento.adicionales || []).filter(a => a && a.src)
     ];
     const varias = cartas.length > 1;
@@ -103,7 +103,7 @@ function armarFicha(evento, tocatas, buscarArtista, { ir = null, idTitulo = "" }
       const carta_ = nodo(varias ? "button" : "div", "afiche-completo");
       if (varias) carta_.type = "button";
       // En la ficha se muestra la versión mediana (más liviana)
-      const img = imagen(carta.medio || carta.src, carta.alt || "Imagen adicional de " + evento.titulo);
+      const img = afichePorTamano(imagen(carta.medio || carta.src, carta.alt || "Imagen adicional de " + evento.titulo), carta);
       if (i) img.loading = "lazy";
       carta_.append(img);
       mazo.append(carta_);
@@ -154,7 +154,7 @@ function armarFicha(evento, tocatas, buscarArtista, { ir = null, idTitulo = "" }
   // Cabecera (11.2): el afiche fotocopiado de fondo, sello de estado, título recortado, los datos en un boleto con
   // íconos de cromo y, desde la 18.1, «Compartir» (y «Agregar al calendario» si viene) debajo del boleto.
   const cabeza = nodo("header", "hero-artista hero-tocata");
-  if (evento.afiche) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(evento.medio || evento.mini || evento.afiche), document.baseURI).href}")`);
+  if (evento.afiche) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(evento.celu || evento.medio || evento.mini || evento.afiche), document.baseURI).href}")`);
   const texto = nodo("div", "hero-artista-texto");
   if (codigo) texto.append(nodo("p", "codigo-ficha", codigo));
   const paradas = (evento.otrasFechas || []).filter(p => p && p.fecha);

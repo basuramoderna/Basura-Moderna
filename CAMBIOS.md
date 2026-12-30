@@ -2,6 +2,14 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.13
+
+- **Artistas en celular:** género, año y «Limpiar filtros» van plegados tras «Filtros ▾», al lado de «Artista al azar»: el cartel empieza 160 px más arriba (a 696 px, dentro de la primera pantalla). En computador siguen abiertos. Si se llega con un género elegido, se abren solos.
+- **Punto verde en el cartel** junto a quien toca pronto (antes solo se veía en Contactos); el lector de pantalla dice cuándo toca.
+- **Fichas escritas en el HTML:** cada ficha de tocata (título, fecha, hora, lugar, afiche con su tamaño, cartel con enlaces a los artistas y descripción) y de artista (nombre, procedencia, descripción y sus tocatas, afiches y fotos con enlace) llega escrita desde la construcción, no solo «Ficha de tocata». Google y quien no tiene JavaScript la leen entera. Con JavaScript queda invisible guardando su lugar y se reemplaza por la ficha de siempre: las capturas de antes y después son iguales.
+- **Fichas más rápidas en celular:** cada afiche tiene una versión «celu» de 720 px (la mitad de peso que la mediana). En celular la ficha y la página de entradas usan esa, la cabecera la usa de fondo y el navegador la pide antes que todo. En un celular lento simulado, lo más grande de la ficha se ve a los 3,9 s en vez de 6,9 s (Periodo Estival), a los 3,5 s en vez de 6,7 s (No Somos Indies) y la página de entradas a los 4,2 s en vez de 6,6 s; el resto de la ficha aparece igual que antes. Se ve igual.
+- **El rojo es para apretar:** EN VIVO (barra de arriba) y AL AIRE (66.6 EN VIVO y la rotación) pasan a pantallita LCD, con letra verde y un punto rojo. «Entrada liberada» es un sello de borde punteado, no un botón, en el inicio y en la cartelera de la bio.
+
 ### Versión 18.12
 
 - **La ficha vende:** cada tocata que viene con venta tiene «Comprar entradas» en su ficha, que lleva a su página de entradas; la página de entradas tiene «Ver la ficha de la tocata».

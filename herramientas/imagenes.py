@@ -28,9 +28,10 @@ from PIL import Image
 
 from comun import RAIZ, escribir_json, leer_json
 
-TAMANOS = {"mini": 360, "medio": 1040}
-# Calidad WebP de cada versión (9.9): la miniatura se ve chica en el archivo y puede ir más liviana
-CALIDAD = {"mini": 70, "medio": 78}
+TAMANOS = {"mini": 360, "medio": 1040, "celu": 720}
+# Calidad WebP de cada versión (9.9): la miniatura se ve chica en el archivo y puede ir más liviana.
+# 18.13: «celu» (720 px) es la que baja el celular en la ficha y la de fondo de la cabecera: la mitad de peso que «medio»
+CALIDAD = {"mini": 70, "medio": 78, "celu": 72}
 LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
 
 

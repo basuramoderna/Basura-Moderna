@@ -214,7 +214,7 @@ function fichaDeVenta(evento) {
   // y la compra a la derecha; en celular, en este orden: afiche, cuándo y dónde, la compra, el lineup y el mapa.
   const figura = nodo("figure", "venta-afiche");
   // 18.11: alto y ancho del afiche típico (1040×1300): reserva su lugar mientras carga; al llegar manda el real
-  if (evento.afiche) figura.append(Object.assign(imagen(evento.medio || evento.afiche, evento.alt || "Afiche de " + evento.titulo), { width: 1040, height: 1300 }));
+  if (evento.afiche) figura.append(afichePorTamano(Object.assign(imagen(evento.medio || evento.afiche, evento.alt || "Afiche de " + evento.titulo), { width: 1040, height: 1300 }), evento));
   else figura.append(aficheTipografico(evento));
   const cabeza = nodo("div", "venta-cabeza");
   const codigo = codigoFicha("tocatas", evento.id);
@@ -352,7 +352,7 @@ window.datosListos.then(({ cartelera, sitio }) => {
     pintarTonos(boton, evento);
     // 18.11 (2.5.3): el nombre del enlace es lo que se lee en el talón; el afiche va sin texto alternativo aquí
     if (evento.afiche) {
-      const img = Object.assign(imagen(evento.medio || evento.afiche, ""), { width: 1040, height: 1300 });  // 18.11: lugar reservado
+      const img = afichePorTamano(Object.assign(imagen(evento.medio || evento.afiche, ""), { width: 1040, height: 1300 }), evento);  // 18.11: lugar reservado
       img.loading = "lazy";
       boton.append(img);
     } else boton.append(aficheTipografico(evento));

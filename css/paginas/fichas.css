@@ -261,7 +261,12 @@
      Cabecera de fotocopia con el afiche más reciente de fondo, nombre recortado, redes de cromo
      y un HUD con lo que hay en el archivo. Después, secciones con título en cinta adhesiva. */
   /* 18.11: la carta guarda su lugar mientras se arma (antes el pie saltaba: CLS 0,84) */
-  html.js #ficha-artista:has(> h1:only-child) { min-height: 100svh; }
+  /* 18.13: la ficha llega escrita en el HTML (herramientas/compartir.py). Con JavaScript queda invisible, guardando su
+     lugar, hasta que js/archivo.js o js/artistas.js la reemplazan; sin JavaScript se lee tal cual. */
+  html.js .ficha-previa { visibility: hidden; min-height: 100svh; }
+  .ficha-previa { display: grid; gap: 12px; max-width: 70ch; padding: 16px; background: var(--negro); color: var(--hueso); }
+  .ficha-previa img { width: min(100%, 420px); height: auto; }
+  .ficha-previa a { color: inherit; }
   .ficha-artista-91 {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

@@ -322,6 +322,12 @@ content:
             hidden: true
             options:
               media: afiches
+          - name: celu
+            label: Versión para celular del afiche (se hace sola)
+            type: image
+            hidden: true
+            options:
+              media: afiches
           - name: id
             label: Identificador interno (se hace solo)
             type: string

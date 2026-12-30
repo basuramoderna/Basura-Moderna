@@ -94,6 +94,13 @@ function imagen(origen, alternativo, clase) {
   return img;
 }
 
+// 18.13: en celular el afiche es «celu» (720 px, la mitad de peso que «medio»), el mismo de fondo de la cabecera:
+// se baja una sola vez. Sin srcset a propósito: con pantallas de 2,6× el navegador elegía «medio» y bajaba los dos.
+function afichePorTamano(img, evento) {
+  if (evento?.celu && matchMedia("(max-width: 760px)").matches) img.src = ruta(copiaLocal(evento.celu));
+  return img;
+}
+
 // ---- Íconos de cromo para redes (9.1) ----
 // Pictogramas propios (no los logos de las marcas): cámara, tele, disco, nube, casete, sobre y globo,
 // pintados con el mismo cromo líquido del contador de logros.
