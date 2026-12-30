@@ -24,13 +24,19 @@ import codigos
 import compartir
 import en_vivo
 import imagenes
+import importar_tocatas
 import paginas
 import sitemap
 import tipografias
+from comun import leer_json
 
 
 def main():
     con_red = "--sin-red" not in sys.argv
+    # 18.12: con venta propia, cada tocata dice cuántas personas caben (columna «Aforo» de la planilla)
+    faltan = importar_tocatas.sin_aforo(leer_json("data/tocatas.json").get("tocatas", []))
+    if faltan:
+        sys.exit("Falta el aforo de estas tocatas con venta propia: " + ", ".join(faltan) + " (columna «Aforo» de la planilla)")
     paginas.generar()
     imagenes.generar(con_red)
     codigos.generar()

@@ -401,8 +401,13 @@
   document.body.append(avisos);
   const cola = [];
   let mostrando = false;
+  // 18.12: el primer aviso espera el primer gesto o 5 s, para no sumarse al arranque y a la carga
+  let avisosListos = false, huboGesto = false;
+  const soltarAvisos = e => { if (e) huboGesto = true; if (avisosListos) return; avisosListos = true; siguienteAviso(); };
+  for (const tipo of ["pointerdown", "keydown", "scroll"]) addEventListener(tipo, soltarAvisos, { once: true, passive: true });
+  setTimeout(() => soltarAvisos(), 5000);
   function siguienteAviso() {
-    if (mostrando || !cola.length) return;
+    if (!avisosListos || mostrando || !cola.length) return;
     mostrando = true;
     bajoLasBarras(true);
     const logro = cola.shift();
@@ -1655,9 +1660,10 @@
   // ------------------------------------------------------------------
   // 7. Galletas de verdad: un aviso de cookies que no pide nada, una sola vez por navegador.
   // ------------------------------------------------------------------
+  // 18.12: no en Radio, Ticketera ni Entradas (tapaba el panel y la compra); en el resto, después del primer gesto
   function galletas() {
-    if (estado.galletas || pagina === "otra") return;
-    if (mostrando || cola.length) { setTimeout(galletas, 1500); return; }  // 18.8: después del aviso de logro, no encima
+    if (estado.galletas || ["otra", "radio", "ticketera", "entradas"].includes(pagina)) return;
+    if (!huboGesto || mostrando || cola.length) { setTimeout(galletas, 1500); return; }  // 18.8: después del aviso de logro, no encima
     bajoLasBarras(false);
     const caja = nodo("div", "galletas ventana");
     caja.setAttribute("role", "region");

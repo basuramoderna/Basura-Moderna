@@ -1184,6 +1184,28 @@ function fechaHoraICS(fecha, hora, horasExtra = 0) {
 function textoICS(texto) {
   return String(texto || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
 }
+// 18.12: navegador interno de Instagram o Facebook (ahí fallan las descargas y el pago queda encerrado)
+const EN_APP_SOCIAL = /Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent);
+// Franja solo ahí: «ábrelo en Chrome». En Android, intent:// abre Chrome de verdad; en iPhone se explica el menú.
+function franjaAppSocial() {
+  if (!EN_APP_SOCIAL || document.querySelector(".franja-app-social")) return;
+  const franja = nodo("div", "franja-app-social");
+  franja.setAttribute("role", "note");
+  const texto = nodo("p", "", "Para comprar entradas o guardar tu memory card, abre esta página en tu navegador. ");
+  if (/Android/i.test(navigator.userAgent)) {
+    const destino = location.host + location.pathname + location.search + location.hash;
+    texto.append(enlace("Abrir en Chrome", "intent://" + destino + "#Intent;scheme=https;package=com.android.chrome;end", "boton rojo"));
+  } else texto.append(nodo("b", "", "Toca ··· arriba y elige «Abrir en el navegador»."));
+  const cerrar = nodo("button", "franja-app-cerrar", "×");
+  cerrar.type = "button";
+  cerrar.setAttribute("aria-label", "Cerrar el aviso");
+  cerrar.addEventListener("click", () => franja.remove());
+  franja.append(texto, cerrar);
+  const saltar = document.querySelector(".saltar");
+  if (saltar) saltar.after(franja); else document.body.prepend(franja);
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", franjaAppSocial); else franjaAppSocial();
+
 function descargarCalendario(evento) {
   const lugar = [evento.sala, evento.direccion, evento.ciudad].filter(Boolean).join(", ");
   const detalle = [evento.bandas?.length && "Cartel: " + evento.bandas.join(", "), urlExterna(evento.entrada) && "Entradas: " + evento.entrada].filter(Boolean).join("\n");
@@ -1200,6 +1222,13 @@ function descargarCalendario(evento) {
     urlExterna(evento.entrada) && "URL:" + evento.entrada,
     "END:VEVENT", "END:VCALENDAR"
   ].filter(Boolean);
+  // 18.12: dentro de Instagram o Facebook la descarga del .ics falla: va a Google Calendar con los mismos datos
+  if (EN_APP_SOCIAL) {
+    const q = new URLSearchParams({ action: "TEMPLATE", text: evento.titulo, ctz: "America/Santiago",
+      dates: fechaHoraICS(evento.fecha, evento.hora) + "/" + fechaHoraICS(evento.fecha, evento.hora, 4), location: lugar, details: detalle });
+    open("https://calendar.google.com/calendar/render?" + q, "_blank", "noopener");
+    return;
+  }
   const archivo = new Blob([lineas.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(archivo);

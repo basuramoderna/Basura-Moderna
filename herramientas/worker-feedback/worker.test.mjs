@@ -63,7 +63,7 @@ const ESQUEMA_TEST = async db => { await db.prepare(ESQUEMA).run(); await db.pre
 
 const TOCATAS = [{ id: "t1", titulo: "T", fecha: "2030-01-01", ventaPropia: true, tramos: [{ nombre: "Preventa", precio: 4000, cantidad: 3 }, { nombre: "General", precio: 6000 }], aforo: 5 },
   { id: "vieja", ventaPropia: true, fecha: "2020-01-01", tramos: [{ nombre: "G", precio: 1 }] }, { id: "fuera", ventaPropia: true, fecha: "2030-01-01", entrada: "https://x", tramos: [{ nombre: "G", precio: 1 }] }];
-const pedir = (cambios = {}) => armarPedido({ tocata: "t1", tipo: 0, cantidad: 2, nombre: "Ana", correo: "a@b.cl", ...cambios }, TOCATAS, { aforoPorTocata: 150 }, { tocatas: { t1: { codigo: "BMT001" } } }, "2026-12-23");
+const pedir = (cambios = {}) => armarPedido({ tocata: "t1", tipo: 0, cantidad: 2, nombre: "Ana", correo: "a@b.cl", acepta: true, ...cambios }, TOCATAS, { aforoPorTocata: 150 }, { tocatas: { t1: { codigo: "BMT001" } } }, "2026-12-23");
 
 test("el pedido toma precio y aforo del sitio, no del navegador", () => {
   const { pedido } = pedir({ precio: 1 });
@@ -77,14 +77,16 @@ test("el pedido toma precio y aforo del sitio, no del navegador", () => {
   assert.ok(pedir({ cantidad: 1.5 }).error);
   assert.ok(pedir({ tipo: 9 }).error);
   assert.ok(pedir({ correo: "x" }).error);
+  assert.ok(pedir({ acepta: false }).error);
+  assert.ok(pedir({ acepta: "true" }).error);
   const sim = [{ id: "s", simulada: true, fecha: "2030-01-01", tramos: [{ nombre: "G", precio: 1000 }] }];
-  const base = { tocata: "s", tipo: 0, cantidad: 1, nombre: "a", correo: "a@b.cl" };
+  const base = { tocata: "s", tipo: 0, cantidad: 1, nombre: "a", correo: "a@b.cl", acepta: true };
   assert.ok(armarPedido(base, sim, {}, {}, "2026-01-01", "clave").error);
   assert.ok(armarPedido({ ...base, prueba: "otra" }, sim, {}, {}, "2026-01-01", "clave").error);
   assert.ok(armarPedido({ ...base, prueba: "clave" }, sim, {}, {}, "2026-01-01", "clave").pedido);
   assert.ok(armarPedido({ ...base, prueba: "" }, sim, {}, {}, "2026-01-01", undefined).error);
   assert.ok(armarPedido({ ...base, tocata: "t1" }, [{ ...TOCATAS[0], ventaPropia: false }], {}, {}, "2026-01-01").error);
-  const sinAforo = armarPedido({ tocata: "t1", tipo: 1, cantidad: 1, nombre: "a", correo: "a@b.cl" }, [{ ...TOCATAS[0], aforo: undefined }], {}, {}, "2026-01-01");
+  const sinAforo = armarPedido({ tocata: "t1", tipo: 1, cantidad: 1, nombre: "a", correo: "a@b.cl", acepta: true }, [{ ...TOCATAS[0], aforo: undefined }], {}, {}, "2026-01-01");
   assert.equal(sinAforo.pedido.aforo, 150);
   assert.equal(sinAforo.pedido.codigo, "BMT000");
 });
@@ -137,7 +139,9 @@ test("la puerta marca una vez, rechaza falsas y no pagadas, y cuenta", async () 
   const otra = await marcarEntrada(db, privada, e1, "cel2", 200);
   assert.deepEqual([otra.estado, otra.hora, otra.otroCelular], ["usada", 100, true]);
   assert.equal((await marcarEntrada(db, privada, e3, "cel1", 300)).estado, "anulada");
-  assert.equal((await marcarEntrada(db, privada, e1.slice(0, -2) + "AA", "cel1", 300)).estado, "falsa");
+  // 18.12: se cambia una letra del medio de la firma (las dos últimas de base64 pueden no cambiar los bytes: fallaba a veces)
+  const cambiada = e1.slice(0, -10) + (e1.at(-10) === "A" ? "B" : "A") + e1.slice(-9);
+  assert.equal((await marcarEntrada(db, privada, cambiada, "cel1", 300)).estado, "falsa");
   assert.equal((await marcarEntrada(db, privada, "hola", "cel1", 300)).estado, "falsa");
   assert.deepEqual(await cuentaPuerta(db, "BMT001"), { dentro: 1, vendidas: 2 });
 });

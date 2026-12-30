@@ -209,6 +209,39 @@ def nosotros(manifiesto):
   </section>"""
 
 
+def franja(vienen, rutas):
+    """18.12: «Próximas fechas» arriba de la cartelera del inicio, escrita en el HTML (no espera al JavaScript):
+    fecha, título con enlace a la ficha, lugar y hora, y el botón de entradas o el sello de entrada liberada."""
+    filas = []
+    for t in vienen[:3]:
+        d = date.fromisoformat(t["fecha"])
+        ruta = rutas.get(t["id"])
+        ficha = ruta[1] if ruta and ruta[1] else "tocata?id=" + quote_plus(t["id"])
+        lugar = " · ".join(p for p in [t.get("sala"), t.get("ciudad"), t.get("hora") and t["hora"] + " h"] if p)
+        if t.get("entradaLiberada"):
+            accion = '<span class="sello-liberada">Liberada</span>'
+        else:
+            destino, afuera = entradas(t, rutas)
+            destino = destino.removeprefix("../")
+            extra = ' target="_blank" rel="noopener"' if afuera else ""
+            accion = f'<a class="boton rojo" href="{e(destino)}"{extra}>Entradas<span class="solo-lector"> para {e(t["titulo"])}{" (se abre en otra pestaña)" if afuera else ""}</span></a>'
+        filas.append(f'<li><span class="pf-fecha"><b>{d.day}</b> {MESES[d.month - 1][:3].upper()}</span>'
+                     f'<span class="pf-texto"><a href="{e(ficha)}">{e(t["titulo"])}</a><span class="pf-lugar">{e(lugar)}</span></span>{accion}</li>')
+    if not filas:
+        return ""
+    return ('<div class="proximas-fechas"><h3 class="pf-titulo">Próximas fechas</h3>\n<ul>\n'
+            + "\n".join(filas) + "\n</ul></div>\n")
+
+
+def poner_franja(html_franja):
+    inicio = RAIZ / "index.html"
+    texto = inicio.read_text(encoding="utf-8")
+    nuevo = re.sub(r"(<!-- proximas -->\n).*?([ \t]*<!-- /proximas -->)", lambda m: m[1] + html_franja + m[2], texto, count=1, flags=re.S)
+    assert nuevo != texto or html_franja in texto, "index.html no tiene la marca <!-- proximas -->"
+    if nuevo != texto:
+        inicio.write_text(nuevo, encoding="utf-8")
+
+
 def generar():
     hoy = datetime.now(ZoneInfo("America/Santiago")).date()
     tocatas = leer_json("data/tocatas.json").get("tocatas", [])
@@ -242,6 +275,7 @@ def generar():
     destino = RAIZ / "cartelera" / "index.html"
     destino.parent.mkdir(exist_ok=True)
     destino.write_text(pagina, encoding="utf-8")
+    poner_franja(franja(vienen, rutas))
     print(f"cartelera de celular: {len(vienen)} fechas que vienen y {len(viejas)} pasadas en cartelera/index.html")
 
 

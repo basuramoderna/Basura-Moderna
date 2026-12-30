@@ -49,3 +49,7 @@ Flujo: Ticketera → `/compra` (aparta en D1 y crea el pago en Flow) → la pers
 Flow avisa a `/flow/confirmacion` (se marca pagado, se numeran las entradas y sale el correo desde
 entradas@ con el enlace) y la devuelve por `/flow/retorno` a `ticketera?entradas=<pedido>`, que
 muestra las entradas con su QR firmado. Pruebas: `node --test herramientas/worker-feedback/worker.test.mjs`.
+
+18.12: `/compra` exige `acepta: true` (la casilla de las condiciones de la página de entradas) y el correo de las
+entradas repite las condiciones (`CONDICIONES` en `worker.js`). Publicar el Worker **después** de que el sitio 18.12
+esté en línea: un Worker nuevo con el sitio viejo rechazaría todas las compras.

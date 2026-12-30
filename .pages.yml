@@ -146,8 +146,8 @@ content:
                 label: Agotada
                 type: boolean
           - name: aforo
-            label: Aforo total (opcional)
-            description: Cuántas personas caben en total, sumando todos los tipos de entrada. Vacío = 150 (el número por defecto de data/sitio.json, «aforoPorTocata»).
+            label: Aforo total
+            description: Cuántas personas caben en total, sumando todos los tipos de entrada. Obligatorio con venta propia (si falta, la construcción se detiene). También va en la columna «Aforo» de la planilla (importar_tocatas.py).
             type: number
           # -- El afiche --
           - name: afiche
@@ -158,7 +158,7 @@ content:
               media: afiches
           - name: alt
             label: Qué se ve en el afiche (para personas ciegas)
-            description: Una frase que describa la imagen, por ejemplo «Rata roja tocando guitarra sobre un cerro».
+            description: Una frase que describa la imagen, por ejemplo «Rata roja tocando guitarra sobre un cerro». También va en la columna «Texto del afiche» de la planilla (importar_tocatas.py), que manda.
             type: string
           - name: afichista
             label: Quién hizo el afiche (opcional)

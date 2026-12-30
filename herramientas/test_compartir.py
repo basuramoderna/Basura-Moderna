@@ -1,0 +1,31 @@
+"""python3 herramientas/test_compartir.py — datos de evento para Google en las fichas que vienen (18.12)."""
+import json
+import unittest
+
+from compartir import evento_ld
+
+T = {"id": "x", "titulo": "T</script>", "fecha": "2027-01-09", "hora": "17:00", "sala": "S", "direccion": "Calle 1", "ciudad": "Valparaíso",
+     "bandas": ["A"], "organiza": [], "afiche": "assets/afiches/x.webp",
+     "tramos": [{"nombre": "P1", "precio": 5000, "agotado": True}, {"nombre": "G", "precio": 8000}]}
+
+
+class Evento(unittest.TestCase):
+    def test_proxima_con_hora_de_chile_y_precio_libre(self):
+        texto = evento_ld(T, "tocatas/BMT001/t", "2026-12-30")
+        self.assertNotIn("</script>", texto)
+        d = json.loads(texto)
+        self.assertEqual(d["startDate"], "2027-01-09T17:00:00-03:00")
+        self.assertEqual(d["offers"]["price"], 8000)
+        self.assertEqual(d["organizer"]["name"], "Basura Moderna")
+
+    def test_agotada_liberada_pasada_y_sin_direccion(self):
+        agotada = json.loads(evento_ld({**T, "tramos": [{"precio": 5000, "agotado": True}]}, "r", "2026-12-30"))
+        self.assertTrue(agotada["offers"]["availability"].endswith("SoldOut"))
+        libre = json.loads(evento_ld({**T, "tramos": None, "entradaLiberada": True}, "r", "2026-12-30"))
+        self.assertEqual(libre["offers"]["price"], 0)
+        self.assertIsNone(evento_ld(T, "r", "2027-02-01"))
+        self.assertIsNone(evento_ld({**T, "direccion": ""}, "r", "2026-12-30"))
+
+
+if __name__ == "__main__":
+    unittest.main()
