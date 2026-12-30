@@ -6,6 +6,7 @@ Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la e
 
 - **Artistas en celular:** género, año y «Limpiar filtros» van plegados tras «Filtros ▾», al lado de «Artista al azar»: el cartel empieza 160 px más arriba (a 696 px, dentro de la primera pantalla). En computador siguen abiertos. Si se llega con un género elegido, se abren solos.
 - **Punto verde en el cartel** junto a quien toca pronto (antes solo se veía en Contactos); el lector de pantalla dice cuándo toca.
+- **Fichas escritas en el HTML:** cada ficha de tocata (título, fecha, hora, lugar, afiche con su tamaño, cartel con enlaces a los artistas y descripción) y de artista (nombre, procedencia, descripción y sus tocatas, afiches y fotos con enlace) llega escrita desde la construcción, no solo «Ficha de tocata». Google y quien no tiene JavaScript la leen entera. Con JavaScript queda invisible guardando su lugar y se reemplaza por la ficha de siempre: las capturas de antes y después son iguales.
 - **El rojo es para apretar:** EN VIVO (barra de arriba) y AL AIRE (66.6 EN VIVO y la rotación) pasan a pantallita LCD, con letra verde y un punto rojo. «Entrada liberada» es un sello de borde punteado, no un botón, en el inicio y en la cartelera de la bio.
 
 ### Versión 18.12

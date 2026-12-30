@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from compartir import evento_ld
+from compartir import evento_ld, previa_artista, previa_tocata
 
 T = {"id": "x", "titulo": "T</script>", "fecha": "2027-01-09", "hora": "17:00", "sala": "S", "direccion": "Calle 1", "ciudad": "Valparaíso",
      "bandas": ["A"], "organiza": [], "afiche": "assets/afiches/x.webp",
@@ -25,6 +25,22 @@ class Evento(unittest.TestCase):
         self.assertEqual(libre["offers"]["price"], 0)
         self.assertIsNone(evento_ld(T, "r", "2027-02-01"))
         self.assertIsNone(evento_ld({**T, "direccion": ""}, "r", "2026-12-30"))
+
+
+class Previa(unittest.TestCase):
+    def test_tocata_escapa_enlaza_y_limpia_corchetes(self):
+        t = {**T, "descripcion": "Con [[A]] <b>", "afiche": ""}
+        h = previa_tocata(t, {"a": "artistas/BMA001/a"}, "alt")
+        self.assertIn("<h1>T&lt;/script&gt;</h1>", h)
+        self.assertIn('<a href="artistas/BMA001/a">A</a>', h)
+        self.assertIn("Con A &lt;b&gt;", h)
+        self.assertIn("9 de enero de 2027 · 17:00 h", h)
+
+    def test_artista_lista_sus_tocatas(self):
+        a = {"nombre": "A", "ciudad": "Quilpué", "region": "", "descripcion": "", "tocatas": [T], "afiches": [], "fotos": []}
+        h = previa_artista(a, {"x": "tocatas/BMT001/t"})
+        self.assertIn('<h2>Tocatas</h2><ul><li><a href="tocatas/BMT001/t">', h)
+        self.assertNotIn("<h2>Afiches</h2>", h)
 
 
 if __name__ == "__main__":

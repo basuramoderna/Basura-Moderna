@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image, ImageFilter
 
-from artistas import indice
+from artistas import clave, indice
 from codigos import ARCHIVO as CODIGOS
 from comun import RAIZ, SITIO, leer_json
 
@@ -134,7 +134,52 @@ def evento_ld(t, ruta, hoy):
     return json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
 
 
-def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noindex=False, ld=None):
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def _fecha(f):
+    a, m, d = f.split("-")
+    return f"{int(d)} de {MESES[int(m) - 1]} de {a}"
+
+
+def previa_tocata(t, rutas_artistas, alt):
+    """18.13: lo esencial de la ficha escrito en el HTML (título, fecha, lugar, afiche, cartel y descripción), para
+    Google y para quien no tiene JavaScript. Con JavaScript queda invisible, guardando el lugar, y js/archivo.js lo
+    reemplaza por la ficha entera."""
+    e = lambda x: html.escape(str(x), quote=True)
+    cuando = " · ".join(p for p in [_fecha(t["fecha"]), t.get("hora") and t["hora"] + " h"] if p)
+    donde = ", ".join(p for p in [t.get("sala"), t.get("direccion"), t.get("ciudad")] if p)
+    partes = [f"<h1>{e(t['titulo'])}</h1>", f'<p class="previa-datos"><time datetime="{e(t["fecha"])}">{e(cuando)}</time>' + (f" · {e(donde)}" if donde else "") + "</p>"]
+    origen = RAIZ / (t.get("medio") or t.get("afiche") or "")
+    if t.get("afiche") and origen.is_file():
+        with Image.open(origen) as im:
+            ancho, alto = im.size
+        partes.append(f'<img src="{e(t.get("medio") or t["afiche"])}" alt="{e(alt)}" width="{ancho}" height="{alto}">')
+    if t.get("bandas"):
+        items = "".join(f'<li><a href="{e(rutas_artistas[clave(b)])}">{e(b)}</a></li>' if clave(b) in rutas_artistas else f"<li>{e(b)}</li>" for b in t["bandas"])
+        partes.append(f"<h2>Cartel</h2><ul>{items}</ul>")
+    if limpiar(t.get("descripcion")):
+        partes.append(f"<p>{e(limpiar(t['descripcion']))}</p>")
+    return '<div class="ficha-previa">' + "".join(partes) + "</div>"
+
+
+def previa_artista(a, rutas_tocatas):
+    """18.13: igual que previa_tocata, para la ficha de artista (js/artistas.js la reemplaza)."""
+    e = lambda x: html.escape(str(x), quote=True)
+    partes = [f"<h1>{e(a['nombre'])}</h1>"]
+    procedencia = ", ".join(p for p in [a.get("ciudad"), a.get("region")] if p)
+    if procedencia:
+        partes.append(f'<p class="previa-datos">{e(procedencia)}</p>')
+    if limpiar(a.get("descripcion")):
+        partes.append(f"<p>{e(limpiar(a['descripcion']))}</p>")
+    for rotulo, lista in [("Tocatas", a["tocatas"]), ("Afiches", a["afiches"]), ("Fotos", a["fotos"])]:
+        if lista:
+            items = "".join(f'<li><a href="{e(rutas_tocatas.get(t["id"], "tocata?id=" + t["id"]))}">{e(t["titulo"])}</a> · {e(_fecha(t["fecha"]))}</li>' for t in lista)
+            partes.append(f"<h2>{rotulo}</h2><ul>{items}</ul>")
+    return '<div class="ficha-previa">' + "".join(partes) + "</div>"
+
+
+def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noindex=False, ld=None, previa=None):
     """Copia de tocata.html o artista.html con su dirección propia. noindex: fuera de Google (la tocata simulada)."""
     e = lambda s: html.escape(s, quote=True)
     profundidad = ruta.count("/")
@@ -153,6 +198,9 @@ def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noinde
     # 18.11: la plantilla puede traer su propio canonical (ticketera.html, para las entradas): va el de esta página
     texto = re.sub(r'\s*<meta property="og:url" content="[^"]*">|\s*<link rel="canonical" href="[^"]*">', "", texto)
     texto = texto.replace('<meta property="og:image"', f'<meta property="og:url" content="{e(url)}">\n    <link rel="canonical" href="{e(url)}">\n    <meta property="og:image"', 1)
+    if previa:  # 18.13: el contenido de la ficha, en vez del «Ficha de tocata» de la plantilla
+        texto, n = re.subn(r"<h1>Ficha de (?:tocata|artista)</h1>", lambda m: previa, texto, count=1)
+        assert n == 1, "la plantilla de ficha ya no trae <h1>Ficha de …</h1>"
     if ld:
         texto = texto.replace("</head>", f'  <script type="application/ld+json">{ld}</script>\n  </head>', 1)
     destino = RAIZ / (ruta + ".html")
@@ -170,6 +218,9 @@ def generar():
     for carpeta in [*RAIZ.glob("tocatas/BMT[0-9]*"), *RAIZ.glob("artistas/BMA[0-9]*")]:
         if carpeta.is_dir():
             shutil.rmtree(carpeta)
+    artistas = indice(tocatas, leer_json("data/artistas.json").get("artistas", []))
+    rutas_artistas = {clave(n): codigos["artistas"][a["id"]][1] for a in artistas if a["id"] in codigos["artistas"] for n in [a["nombre"], *a.get("alias", [])]}
+    rutas_tocatas = {i: r for i, (_, r) in codigos["tocatas"].items()}
     n_fichas = 0
     hoy = datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
     imagen_general = SITIO + "assets/compartir.jpg"
@@ -182,10 +233,10 @@ def generar():
         numero, ruta = codigos["tocatas"][t["id"]]
         datos = {"codigo": f"BMT{numero:03d}", "ruta": ruta}
         alt = t.get("alt") or "Afiche de " + t["titulo"]
-        ficha(plantilla_t, datos["ruta"], t["id"], datos["codigo"], t["titulo"], descripcion, alt, imagen, ld=evento_ld(t, datos["ruta"], hoy))
+        ficha(plantilla_t, datos["ruta"], t["id"], datos["codigo"], t["titulo"], descripcion, alt, imagen, ld=evento_ld(t, datos["ruta"], hoy), previa=previa_tocata(t, rutas_artistas, alt))
         n_fichas += 1
 
-    for a in indice(tocatas, leer_json("data/artistas.json").get("artistas", [])):
+    for a in artistas:
         partes = []
         if a["tocatas"]:
             partes.append(f"{len(a['tocatas'])} {'tocata' if len(a['tocatas']) == 1 else 'tocatas'} en el archivo")
@@ -199,7 +250,7 @@ def generar():
         numero, ruta = codigos["artistas"][a["id"]]
         datos = {"codigo": f"BMA{numero:03d}", "ruta": ruta}
         alt = "Afiches de tocatas de " + a["nombre"]
-        ficha(plantilla_a, datos["ruta"], a["id"], datos["codigo"], a["nombre"], descripcion, alt, imagen)
+        ficha(plantilla_a, datos["ruta"], a["id"], datos["codigo"], a["nombre"], descripcion, alt, imagen, previa=previa_artista(a, rutas_tocatas))
         n_fichas += 1
 
     # 13.9: cada tocata a la venta (las próximas y la simulada de prueba) tiene su página de entradas,

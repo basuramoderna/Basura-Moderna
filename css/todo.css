@@ -10144,7 +10144,10 @@ cursor: var(--cursor-mano);
 background: var(--acido);
 color: #000;
 }
-html.js #ficha-artista:has(> h1:only-child) { min-height: 100svh; }
+html.js .ficha-previa { visibility: hidden; min-height: 100svh; }
+.ficha-previa { display: grid; gap: 12px; max-width: 70ch; padding: 16px; background: var(--negro); color: var(--hueso); }
+.ficha-previa img { width: min(100%, 420px); height: auto; }
+.ficha-previa a { color: inherit; }
 .ficha-artista-91 {
 display: grid;
 grid-template-columns: minmax(0, 1fr);
