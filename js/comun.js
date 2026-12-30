@@ -505,17 +505,16 @@ const svgSemaforo = quieto => boton88(quieto ? "#c4161c" : "#1f9d3a",
 
 // 13.9: en el banner, los interruptores son una cápsula de cromo con pantallita verde (como la piel «Metrix»
 // de la carpeta del colectivo): luz, ícono, rótulo y ON/OFF. En el pie siguen siendo botones de 88 × 31.
-// 18.5: sonido y movimiento tienen un lugar propio en cada página (no van en el menú rojo): el banner, la consola de
-// Tocatas sobre el plano o, en computador, la barra de abajo de cada programa ([data-ranura=controles]). Ahí son de
-// cápsula; en una página sin ninguno de esos, van al pie como botones 88×31.
+// 19.3: sonido y movimiento viven solo en la barra negra de arriba, a la derecha, en todas las páginas que la tienen
+// (js/y2k.js los saca de la franja al armarla). En las que no (los juegos), van al pie como botones 88×31.
 const ARRIBA = matchMedia("(min-width: 1000px)");
-const lugarControles = () => document.querySelector(".cab-seccion, .portada, .poste-mandos") || (ARRIBA.matches ? document.querySelector('[data-ranura="controles"]') : null);
+const lugarControles = () => document.querySelector(".cabecera-identidad");
 const hayBanner = () => !!lugarControles();
 const interruptorLCD = (rotulo, si, icono) =>
   '<span class="lcd-led" aria-hidden="true"></span><svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-texto" aria-hidden="true">' + rotulo + " <b>" + (si ? "ON" : "OFF") + "</b></span>";
 
-// Interruptores de sonido y movimiento (13.7): van en el banner de la página, arriba a la izquierda. En las
-// páginas sin banner (fichas, privacidad…) quedan donde estaban, al principio de la fila de botones del pie.
+// Interruptores de sonido y movimiento (13.7; 19.3 en la barra negra). En las páginas sin ella, al principio de la
+// fila de botones del pie.
 let cajaControles = null;
 function controles() {
   if (cajaControles) return cajaControles;
@@ -1612,22 +1611,14 @@ if (HTMLScriptElement.supports?.("speculationrules")) {
 // ---- 18.0: cada página es un programa (o un aparato) de BM//OS ----
 // En computador (1000 px o más), una página con main[data-programa] ocupa la pantalla entre la barra de sistema y el
 // pie (html.en-programa; css/componentes/programa.css hace el resto). El menú rojo queda arriba, igual en todas las
-// páginas (18.3). Sonido y movimiento, en computador, bajan a la barra del programa ([data-ranura=controles]); en
-// celular vuelven al banner. En Tocatas su consola va arriba de la columna del plano (19.1).
+// páginas (18.3). (19.3: sonido y movimiento ya no se mueven: están en la barra negra.)
 (() => {
   const programa = document.querySelector("main[data-programa]");
-  const ranura = document.querySelector('[data-ranura="controles"]'), mandos = document.querySelector(".poste-mandos");
   function ajustar() {
     const si = ARRIBA.matches;
     if (programa) document.documentElement.classList.toggle("en-programa", si);
-    const caja = document.querySelector(".controles-banner"), banner = document.querySelector(".cab-seccion");
-    if (caja && ranura && banner) si ? ranura.append(caja) : banner.append(caja);
-    // 19.1: en computador, arriba de la columna del plano (antes en el menú rojo); en celular, arriba del muro
-    const plano = document.querySelector(".poste-plano");
-    if (mandos) si && plano ? plano.prepend(mandos) : programa?.prepend(mandos);
     document.dispatchEvent(new CustomEvent("bm:programa", { detail: { grande: si } }));
   }
   ARRIBA.addEventListener("change", ajustar);
   ajustar();
-  setTimeout(ajustar);  // sonido y movimiento se arman al cargar
 })();

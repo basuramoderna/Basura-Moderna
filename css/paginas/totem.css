@@ -245,7 +245,6 @@
     .totem .totem-franja-interior.interior-cab { justify-content: center; gap: 10px; padding: 10px; }
     .totem .totem-franja .titulo-marca img { height: 46px; }
     .totem-franja { display: flex; flex-direction: column; }
-    .totem .totem-franja .controles-banner { position: static; order: -1; align-self: flex-start; margin: 8px 0 0 8px; }
     .totem-pasos { flex: 1 1 100%; }
     .totem-pasos li { gap: 4px; padding: 7px 6px 7px 14px; font-size: 14px; }
     .totem-pasos li:first-child { padding-left: 8px; }

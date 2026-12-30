@@ -23,48 +23,6 @@
   :root {
     --ancho-plano: clamp(300px, 25vw, 480px);  /* 19.1 (maqueta de Ignacio): un cuarto de la pantalla, con más aire */
   }
-  /* ---- 18.5: sonido y movimiento en su consola negra con huincha de obra (la de la 18.1). En computador sube a la
-     altura del menú rojo, a la izquierda, sobre el plano: no es parte del menú (js/comun.js).
-     18.8 (la maqueta de Ignacio): ocupa justo el ancho del plano, siempre con los rótulos, y el menú rojo empieza
-     a su derecha: sus botones se centran en lo que queda. ---- */
-  .poste-mandos {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-width: 0;
-    padding: 6px 10px;
-    /* 19.2: toda la consola es del cromo de la cápsula de los botones (css/componentes/botones.css), con su huincha */
-    background:
-      repeating-linear-gradient(-45deg, #0b0b0b 0 9px, var(--amarillo) 9px 18px) bottom / 100% 4px no-repeat,
-      linear-gradient(180deg, #fdfdfd 0%, #cfcfcf 38%, #7a7a7a 52%, #bdbdbd 100%);
-    border-bottom: 2px solid #000;
-    box-shadow: inset 0 1px 0 #fff;
-  }
-  .poste-mandos .controles-banner {
-    position: static;
-    display: flex;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    box-shadow: none;
-    transform: none;
-  }
-  /* 19.1: en computador va arriba de la columna del plano, bajo el menú rojo (el menú queda igual que en las demás
-     páginas). js/comun.js la mueve ahí. */
-  @media (min-width: 1000px) {
-    html.en-programa .poste-plano > .poste-mandos {
-      position: sticky;
-      top: -12px;
-      z-index: 3;
-      margin: -12px -12px 12px;
-      padding: 6px 10px 9px;
-      justify-content: flex-end;  /* 19.2: a la derecha, que el «● REC» del visor quede libre a la izquierda */
-    }
-  }
-
   /* ---- el plano del circuito: papel doblado con curvas de nivel ---- */
   .poste-plano {
     --pliegue: color-mix(in srgb, var(--hoja-tinta) 12%, transparent);
@@ -195,7 +153,6 @@
   .poste-muro { position: relative; min-width: 0; }
   /* 18.11: en celular, la consola y el muro guardan su lugar mientras se arman (antes empujaban el mapa: CLS 0,86) */
   @media (max-width: 999px) {
-    html.js .poste-mandos:empty { box-sizing: border-box; min-height: 54px; }
     html.js .muro-pista:empty { min-height: 100svh; }
   }
   .muro-vista {

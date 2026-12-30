@@ -92,20 +92,5 @@
       min-width: 0;
       padding: 4px 8px;
     }
-    /* 18.5: sonido y movimiento vuelven a la barra de cada programa, a la izquierda */
-    [data-ranura="controles"] {
-      flex: none;
-      display: flex;
-      align-items: center;
-    }
-    [data-ranura="controles"] .controles-banner {
-      position: static;
-      inset: auto;
-      display: flex;
-      flex-direction: row;
-      gap: 4px;
-      margin: 0;
-      transform: none;
-    }
   }
 }
