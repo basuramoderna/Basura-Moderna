@@ -154,7 +154,7 @@ def previa_tocata(t, rutas_artistas, alt):
     if t.get("afiche") and origen.is_file():
         with Image.open(origen) as im:
             ancho, alto = im.size
-        partes.append(f'<img src="{e(t.get("medio") or t["afiche"])}" alt="{e(alt)}" width="{ancho}" height="{alto}">')
+        partes.append(f'<img src="{e(t.get("celu") or t.get("medio") or t["afiche"])}" alt="{e(alt)}" width="{ancho}" height="{alto}">')
     if t.get("bandas"):
         items = "".join(f'<li><a href="{e(rutas_artistas[clave(b)])}">{e(b)}</a></li>' if clave(b) in rutas_artistas else f"<li>{e(b)}</li>" for b in t["bandas"])
         partes.append(f"<h2>Cartel</h2><ul>{items}</ul>")
@@ -179,7 +179,7 @@ def previa_artista(a, rutas_tocatas):
     return '<div class="ficha-previa">' + "".join(partes) + "</div>"
 
 
-def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noindex=False, ld=None, previa=None):
+def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noindex=False, ld=None, previa=None, precarga=None, solo_celu=False):
     """Copia de tocata.html o artista.html con su dirección propia. noindex: fuera de Google (la tocata simulada)."""
     e = lambda s: html.escape(s, quote=True)
     profundidad = ruta.count("/")
@@ -198,6 +198,9 @@ def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noinde
     # 18.11: la plantilla puede traer su propio canonical (ticketera.html, para las entradas): va el de esta página
     texto = re.sub(r'\s*<meta property="og:url" content="[^"]*">|\s*<link rel="canonical" href="[^"]*">', "", texto)
     texto = texto.replace('<meta property="og:image"', f'<meta property="og:url" content="{e(url)}">\n    <link rel="canonical" href="{e(url)}">\n    <meta property="og:image"', 1)
+    if precarga:  # 18.13: el afiche liviano de la cabecera, pedido antes que todo (es lo más grande que se ve)
+        media = ' media="(max-width: 760px)"' if solo_celu else ""  # en las entradas, el computador usa «medio»
+        texto = texto.replace("</title>", f'</title>\n    <link rel="preload" as="image" href="{e(precarga)}" fetchpriority="high"{media}>', 1)
     if previa:  # 18.13: el contenido de la ficha, en vez del «Ficha de tocata» de la plantilla
         texto, n = re.subn(r"<h1>Ficha de (?:tocata|artista)</h1>", lambda m: previa, texto, count=1)
         assert n == 1, "la plantilla de ficha ya no trae <h1>Ficha de …</h1>"
@@ -233,7 +236,7 @@ def generar():
         numero, ruta = codigos["tocatas"][t["id"]]
         datos = {"codigo": f"BMT{numero:03d}", "ruta": ruta}
         alt = t.get("alt") or "Afiche de " + t["titulo"]
-        ficha(plantilla_t, datos["ruta"], t["id"], datos["codigo"], t["titulo"], descripcion, alt, imagen, ld=evento_ld(t, datos["ruta"], hoy), previa=previa_tocata(t, rutas_artistas, alt))
+        ficha(plantilla_t, datos["ruta"], t["id"], datos["codigo"], t["titulo"], descripcion, alt, imagen, ld=evento_ld(t, datos["ruta"], hoy), previa=previa_tocata(t, rutas_artistas, alt), precarga=t.get("celu"))
         n_fichas += 1
 
     for a in artistas:
@@ -272,7 +275,7 @@ def generar():
         jpg = RAIZ / "assets/compartir" / f"{t['id']}.jpg"
         imagen = SITIO + f"assets/compartir/{t['id']}.jpg" if jpg.exists() else imagen_general
         ficha(plantilla_v, "entradas/" + t["id"], t["id"], codigo, "Entradas · " + t["titulo"], descripcion, t.get("alt") or "Afiche de " + t["titulo"], imagen,
-              noindex=bool(t.get("simulada")))
+              noindex=bool(t.get("simulada")), precarga=t.get("celu"), solo_celu=True)
         n_entradas += 1
 
     print(f"compartir: {n_fichas} fichas con dirección propia y {n_entradas} páginas de entradas")

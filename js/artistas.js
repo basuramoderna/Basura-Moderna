@@ -248,7 +248,7 @@ function armarFichaArtista(artistas, artista, { ir, idTitulo } = {}) {
   const cabeza = nodo("header", "hero-artista");
   const reciente = [...todas].reverse().find(t => t.afiche);
   // URL completa: dentro de una variable CSS, una ruta relativa se leería desde la carpeta del CSS.
-  if (reciente) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(reciente.medio || reciente.mini || reciente.afiche), document.baseURI).href}")`);
+  if (reciente) cabeza.style.setProperty("--fondo-hero", `url("${new URL(ruta(reciente.celu || reciente.medio || reciente.mini || reciente.afiche), document.baseURI).href}")`);
   const texto = nodo("div", "hero-artista-texto");
   const etiquetas = nodo("p", "etiquetas-artista");
   if (musical) etiquetas.append(nodo("span", "etiqueta-artista", "Artista musical"));
