@@ -2,6 +2,10 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.14
+
+- **El afiche de la ficha vuelve a ser rápido en computador:** desde la 18.13 el computador bajaba dos versiones del afiche (la liviana para el fondo de la cabecera y la mediana para la imagen) y la imagen aparecía casi un segundo después. Ahora cada pantalla baja una sola: el celular la liviana y el computador la mediana, también para el fondo y para lo que viene escrito en el HTML, y cada una se pide antes que todo. Con buen wifi, en computador el afiche aparece a 1,06 s (antes de la 18.13, 1,10 s; con la 18.13, 2,0 s); en celular, a 0,59 s (antes 1,07 s).
+
 ### Versión 18.13
 
 - **Artistas en celular:** género, año y «Limpiar filtros» van plegados tras «Filtros ▾», al lado de «Artista al azar»: el cartel empieza 160 px más arriba (a 696 px, dentro de la primera pantalla). En computador siguen abiertos. Si se llega con un género elegido, se abren solos.
