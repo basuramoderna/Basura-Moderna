@@ -96,8 +96,14 @@ function imagen(origen, alternativo, clase) {
 
 // 18.13: en celular el afiche es «celu» (720 px, la mitad de peso que «medio»), el mismo de fondo de la cabecera:
 // se baja una sola vez. Sin srcset a propósito: con pantallas de 2,6× el navegador elegía «medio» y bajaba los dos.
-function afichePorTamano(img, evento) {
+// 18.16: con «ancho» (el que mide en computador), el computador elige entre mini, celu y medio según la pantalla:
+// las tarjetas de la Ticketera (278 px) bajaban la mediana de 1040 px, unos 720 KB entre las tres.
+function afichePorTamano(img, evento, ancho) {
   if (evento?.celu && matchMedia("(max-width: 760px)").matches) img.src = ruta(copiaLocal(evento.celu));
+  else if (ancho && evento?.celu) {
+    img.srcset = [[evento.mini, 360], [evento.celu, 720], [evento.medio, 1040]].filter(([u]) => u).map(([u, w]) => ruta(copiaLocal(u)) + " " + w + "w").join(", ");
+    img.sizes = ancho + "px";
+  }
   return img;
 }
 // 18.14: la versión del afiche para fondos (la cabecera de las fichas): la misma que la imagen, para bajarla una sola vez
