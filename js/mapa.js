@@ -58,23 +58,35 @@ function acomodarGlobos(mapa, marcas) {
   const tam = mapa.getSize(), borde = mapa.getBounds().pad(.25);
   const visibles = marcas.filter(m => borde.contains(m.marca.getLatLng()) && m.marca.getElement());
   const punto = m => mapa.latLngToContainerPoint(m.marca.getLatLng());
-  const puestos = visibles.map(m => { const p = punto(m); return { x: p.x - 6, y: p.y - 6, w: 12, h: 12 }; });  // los puntos exactos
+  const puntos = visibles.map(m => { const p = punto(m); return { x: p.x - 6, y: p.y - 6, w: 12, h: 12, k: 1 }; });  // los puntos exactos
   const solape = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
   const fuera = r => r.w * r.h - solape(r, { x: 0, y: 0, w: tam.x, h: tam.y });
-  for (const m of [...visibles].sort((a, b) => b.local.tocatas.length - a.local.tocatas.length)) {
-    const el = m.marca.getElement(), b = el.querySelector("b"), p = punto(m);
+  const orden = [...visibles].sort((a, b) => b.local.tocatas.length - a.local.tocatas.length);
+  const lugar = new Map();  // marca → { r, punta, lado, lejos }
+  const elegirLugar = m => {
+    const b = m.marca.getElement().querySelector("b"), p = punto(m);
     const w = (b?.offsetWidth || 52) + 4, h = (b?.offsetHeight || 28) + 4;
+    // los demás globos ya puestos (su punta negra también tapa, 19.2, pero pesa menos)
+    const otros = [...puntos];
+    for (const [o, l] of lugar) if (o !== m) otros.push({ ...l.r, k: 1 }, { ...l.punta, k: .15 });
     let mejor = null;
     busqueda: for (const lejos of [1, 2, 3]) for (const lado of [m.preferido, ...LADOS.filter(l => l !== m.preferido)]) {
-      const d = 16 * lejos;
+      const d = 16 * lejos, P = 30 * lejos;
       const r = { x: lado.endsWith("e") ? p.x + d : p.x - d - w, y: lado.startsWith("n") ? p.y - d - h : p.y + d, w, h };
-      const choque = puestos.reduce((s, q) => s + solape(r, q), 0) + fuera(r) * .6 + (lejos - 1) * 40;
-      if (!mejor || choque < mejor.choque) mejor = { lado, lejos, choque, r };
-      if (choque === (lejos - 1) * 40 && lejos === 1) break busqueda;
+      const punta = { x: lado.endsWith("e") ? p.x : p.x - P, y: lado.startsWith("n") ? p.y - P : p.y, w: P, h: P };
+      const choque = otros.reduce((s, q) => s + q.k * (solape(r, q) + .15 * solape(punta, q)), 0) + fuera(r) * .6 + (lejos - 1) * 40;
+      if (!mejor || choque < mejor.choque) mejor = { lado, lejos, choque, r, punta };
+      if (choque === 0) break busqueda;
     }
-    puestos.push(mejor.r);
-    LADOS.forEach(l => el.classList.toggle("globo-" + l, l === mejor.lado));
-    el.style.setProperty("--lejos", mejor.lejos);
+    lugar.set(m, mejor);
+  };
+  // 19.2: una pasada en orden (los locales con más tocatas eligen primero) y dos más en que cada globo se vuelve a
+  // acomodar viendo a todos los demás: en Valparaíso, con los locales apiñados, así se enciman mucho menos
+  for (let vuelta = 0; vuelta < 3; vuelta++) orden.forEach(elegirLugar);
+  for (const [m, { lado, lejos }] of lugar) {
+    const el = m.marca.getElement();
+    LADOS.forEach(l => el.classList.toggle("globo-" + l, l === lado));
+    el.style.setProperty("--lejos", lejos);
   }
 }
 
@@ -113,7 +125,7 @@ function pintarPanel(panel, local) {
     return;
   }
   const cabeza = nodo("header", "panel-cabeza");
-  cabeza.append(nodo("p", "panel-sigla", local.sigla), nodo("h3", "", local.nombre));
+  cabeza.append(nodo("p", "panel-sigla", "BMV#" + local.sigla), nodo("h3", "", local.nombre));
   if (local.salas.length > 1) cabeza.append(nodo("p", "panel-salas", local.salas.join(" · ")));
   cabeza.append(nodo("p", "panel-direccion", [local.direccion, local.ciudad].filter(Boolean).join(", ")));
   // Carrusel que avanza solo y nunca se detiene: fotos propias del local o, si no hay,
@@ -256,6 +268,7 @@ async function iniciarMapaCircuito(tocatas) {
     contenedor.textContent = "El mapa no pudo cargar. Recarga la página en un rato.";
   }
 
+  const AJUSTE_ZOOM = { "Valparaíso": 1, "Santiago": -1 };
   function elegir(zona) {
     for (const boton of selector.querySelectorAll("button")) boton.setAttribute("aria-pressed", String(boton.dataset.zona === zona));
     pintarPanel(panel, null);
@@ -266,8 +279,10 @@ async function iniciarMapaCircuito(tocatas) {
     if (propias.length === 1) mapa.setView(propias[0].getLatLng(), 16);
     else {
       mapa.fitBounds(L.featureGroup(propias).getBounds(), { padding: enCelular.matches ? [30, 30] : [70, 70], maxZoom: 16 });
-      // En el celular, medio paso más de zoom: las siglas se enciman menos (los bordes se ven arrastrando)
-      if (enCelular.matches) mapa.setZoom(mapa.getZoom() + .5, { animate: false });
+      // En el celular, medio paso más de zoom: las siglas se enciman menos (los bordes se ven arrastrando).
+      // 19.2: Valparaíso, con los locales apiñados, un paso más cerca; Santiago, uno más lejos (pedido de Noctan).
+      const ajuste = AJUSTE_ZOOM[zona] ?? (enCelular.matches ? .5 : 0);
+      if (ajuste) mapa.setZoom(mapa.getZoom() + ajuste, { animate: false });
     }
   }
   for (const zona of zonas) {

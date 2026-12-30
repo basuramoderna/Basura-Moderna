@@ -73,8 +73,13 @@
     const n = clave ? cuentas[clave] : eventos.length;
     const anios = Object.keys(cuentas).sort();
     const [cinta, aviso, ...estrellas] = window.bmHUD?.muro(clave ? clave + " ★ " + con(n).toUpperCase() : con(n).toUpperCase() + " ★ " + anios[0] + "–" + anios.at(-1)) || [];
-    if (cinta) cabeza.append(cinta, aviso, ...estrellas);  // el aviso, bajo el título, apunta al año
-    panel.append(cabeza, nodo("div", "muro-ranura"), nodo("div", "muro muro-afiches"));
+    // 19.2: la cinta y el aviso solo en XSIEMPRE; el aviso va bajo el buscador, a la derecha (fuera de la ranura,
+    // que se reemplaza al mover el buscador)
+    if (estrellas.length) cabeza.append(...estrellas);
+    if (cinta && !clave) cabeza.append(cinta);
+    panel.append(cabeza, nodo("div", "muro-ranura"));
+    if (aviso && !clave) panel.append(aviso);
+    panel.append(nodo("div", "muro muro-afiches"));
     return panel;
   }
   function pintarPanel(clave) {

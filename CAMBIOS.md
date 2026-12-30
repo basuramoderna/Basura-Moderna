@@ -2,6 +2,20 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.2
+
+Ajustes de Tocatas sobre la 19.1.
+
+- **Mapa:** Valparaíso abre un paso de zoom más cerca (los locales ya no se ven apiñados) y Santiago uno más lejos. Las etiquetas se acomodan en tres pasadas y cuentan también su punta negra, así se tapan mucho menos. El punto del local elegido se pone ácido.
+- **Panel del local:** la dirección ya no es negro sobre negro (Noctanasia) y el código dice «BMV#POL» (Basura Moderna Venue).
+- **«Limpiar filtros»** es un botón, sin el subrayado rojo.
+- **La cinta «SANTIAGO NO ES CHILE» y el aviso «REVISA NUESTRA TRAYECTORIA»** solo en XSIEMPRE; el aviso va bajo el buscador, a la derecha.
+- **Recortes de año y XSIEMPRE:** ahora son los PNG de Ignacio con la tinta en blanco y lo demás transparente, igual que el título (antes se rellenaba el papel de blanco). Cada estilo los tiñe como al título. `herramientas/recortes_anio.py` hace eso ahora.
+- **Muro** con un poco más de margen a los lados.
+- **Consola de sonido y movimiento:** todo el rectángulo es del cromo de los botones (con su huincha); en computador los botones van a la derecha, que el «● REC» del visor quede libre.
+- **Hover de los afiches, igual para todos y en todos los estilos:** cada afiche crece un poquito (3,5 %) y gira 1,2° desde su lugar, con el marco en cian a la izquierda y rojo a la derecha, y la imagen vuelve al relieve con colores a tope de antes de la 13.6 (reemplaza a la fotocopia de 4 tintas). Antes unos se movían y otros no. Sin movimiento, solo cambia el color.
+- **Línea de tiempo en Noctanasia (computador):** misma regla, con rayitas, riel y perilla más finos y los años más chicos y separados.
+
 ### Versión 19.1
 
 Rediseño de Tocatas según el boceto de Noctan. Los cambios de orden y tamaño son para computador; el celular mantiene su orden y columnas.
