@@ -310,6 +310,17 @@
       "sigla": "CVZ",
       "descripcion": "Bar en calle Blanco, en el plan de Valparaíso.",
       "fotos": []
+    },
+    {
+      "nombre": "Terraza Miaw",
+      "ciudad": "Valparaíso",
+      "direccion": "Almirante Montt 109B",
+      "lat": -33.04327596239994,
+      "lng": -71.6261649279784,
+      "verificada": true,
+      "sigla": "MIA",
+      "descripcion": "Terraza en Almirante Montt, Valparaíso, donde se hizo Miaw Brat en julio de 2024.",
+      "fotos": []
     }
   ]
 }

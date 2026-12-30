@@ -155,9 +155,9 @@ function montarTipografias(tipos, buscarArtista) {
     const item = nodo("li", "caja-tipografia");
     const bajar = enlace("", ruta(tipo.descarga), "descargar-tipo");
     bajar.download = "";
-    bajar.setAttribute("aria-label", "Descargar " + tipo.nombre + " (.zip" + (tipo.peso ? ", " + tipo.peso + " KB" : "") + ")");
+    bajar.setAttribute("aria-label", "Descargar ZIP" + (tipo.peso ? " · " + tipo.peso + " KB" : "") + ": " + tipo.nombre);  // 18.11: con el texto que se ve
     bajar.innerHTML = '<span class="flecha-descarga" aria-hidden="true">⬇</span>';
-    bajar.append(nodo("span", "", "Descargar"), nodo("small", "", "ZIP" + (tipo.peso ? " · " + tipo.peso + " KB" : "")));
+    bajar.append(nodo("span", "", "Descargar"), " ", nodo("small", "", "ZIP" + (tipo.peso ? " · " + tipo.peso + " KB" : "")));
     const cuerpo = nodo("div", "cuerpo-tipografia");
     const muestra = nodo("p", "muestra-tipo", tipo.nombre);
     muestra.style.fontFamily = `"${familia}", var(--letra-texto)`;

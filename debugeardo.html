@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>debugeardo.exe — Basura Moderna</title>
+    <!--
+      18.11: una sola página para probar lo que no se ve a simple vista. Junta prueba_de_radio (los videos de
+      66.6 EN VIVO), prueba_de_tarjetas (las cinco rarezas de cada tarjeta) y una prueba de la rotación semanal
+      (qué semana sale en qué fecha). No guarda nada ni cambia nada. Sin enlaces desde el sitio.
+      Las direcciones viejas (prueba_de_radio, prueba_de_tarjetas) mandan aquí.
+    -->
+    <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
+    <link rel="stylesheet" href="css/componentes/tarjetas.css">
+    <style>
+      @font-face { font-family: "BM Sistema"; src: url("assets/fuentes/dotgothic16-gruesa.woff2") format("woff2"); font-display: swap; }
+      :root { color-scheme: dark; --acido: #c6ff1a; --rojo: #ff372f; --hueso: #f1f0e9; --gris: #9a9890; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 24px; background: #0b0b0b; color: var(--hueso); font: 16px/1.4 Tahoma, Verdana, sans-serif; }
+      main { max-width: 980px; margin: 0 auto; }
+      h1 { margin: 0 0 4px; color: var(--acido); font: 400 28px/1.1 "BM Sistema", monospace; }
+      p { margin: 0 0 16px; color: var(--gris); }
+      .mandos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+      button { min-height: 40px; padding: 0 16px; border: 2px solid var(--hueso); background: #000; color: var(--hueso); font: 400 16px/1 "BM Sistema", monospace; cursor: pointer; }
+      button.principal { border-color: var(--acido); background: var(--acido); color: #000; }
+      button:disabled { opacity: .45; cursor: default; }
+      button:focus-visible, a:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+      .puntaje { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+      .puntaje li { padding: 10px 12px; border: 1px solid #333; background: #141414; }
+      .puntaje b { display: block; font: 400 30px/1 "BM Sistema", monospace; }
+      .bien b { color: var(--acido); } .mal b { color: var(--rojo); }
+      progress { width: 100%; height: 10px; accent-color: var(--acido); }
+      .reproductores { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+      .reproductor { margin: 0; font-size: 13px; color: var(--gris); }
+      .reproductor iframe { display: block; width: 200px; height: 200px; border: 1px solid #333; background: #000; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { padding: 8px; border-bottom: 1px solid #2a2a2a; text-align: left; vertical-align: top; }
+      th { color: var(--gris); font-weight: 400; }
+      a { color: var(--acido); }
+      .vacio { color: var(--gris); }
+      .visor { margin: 0 0 20px; }
+      .visor iframe { display: block; width: min(100%, 640px); aspect-ratio: 16 / 9; border: 1px solid #333; background: #000; }
+      .visor figcaption { margin-top: 6px; color: var(--gris); }
+      td button { min-height: 32px; padding: 0 10px; font-size: 14px; }
+      tr.mirando td { background: #1d2410; }
+      .mandos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 20px; }
+      label { display: inline-flex; align-items: center; gap: 8px; }
+      select, button { min-height: 40px; padding: 0 12px; border: 2px solid var(--hueso); background: #000; color: var(--hueso); font: 400 16px/1 "BM Sistema", monospace; }
+      button { cursor: pointer; }
+      input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--acido); }
+      :is(select, button, input):focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+      .rarezas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ancho, 420px)), 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+      .rarezas figure { margin: 0; }
+      .rarezas figcaption { margin-top: 8px; font: 400 16px/1.2 "BM Sistema", monospace; }
+      .rarezas figcaption span { color: var(--gris); }
+      .fondo-claro { background: #e9e6dc; color: #0b0b0b; }
+      .fondo-claro p, .fondo-claro .rarezas figcaption span { color: #4a4943; }
+      h1 { margin: 0 0 4px; color: var(--acido); font: 400 34px/1.1 "BM Sistema", monospace; }
+      h2 { margin: 0 0 4px; color: var(--acido); font: 400 28px/1.1 "BM Sistema", monospace; }
+      .indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; padding: 0; list-style: none; }
+      .indice a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 2px solid var(--hueso); color: var(--hueso); text-decoration: none; font: 400 16px/1 "BM Sistema", monospace; }
+      .herramienta { margin: 0 0 48px; padding-top: 24px; border-top: 2px dashed #333; scroll-margin-top: 12px; }
+      .rot-mandos { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; margin-bottom: 16px; }
+      .rot-mandos label { display: grid; gap: 6px; }
+      input[type="date"], input[type="number"] { min-height: 40px; padding: 0 10px; border: 2px solid var(--hueso); background: #000; color: var(--hueso); font: 400 16px/1 "BM Sistema", monospace; color-scheme: dark; }
+      .rot-semana td:first-child { white-space: nowrap; }
+      .rot-semana.al-aire td { background: #1d2410; }
+      .rot-semana ul { margin: 0; padding-left: 18px; }
+      .rot-estado { display: inline-block; padding: 2px 8px; background: var(--rojo); color: #101010; font: 400 14px/1.2 "BM Sistema", monospace; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>debugeardo.exe</h1>
+      <p>Herramientas de prueba del colectivo, todas en un lugar. No guardan nada ni cambian nada del sitio.</p>
+      <ul class="indice">
+        <li><a href="#radio">66.6 EN VIVO</a></li>
+        <li><a href="#tarjetas">Tarjetas</a></li>
+        <li><a href="#rotacion">Rotación semanal</a></li>
+      </ul>
+      <section class="herramienta" id="radio" aria-labelledby="titulo-radio">
+      <h2 id="titulo-radio">prueba_de_radio.exe</h2>
+      <p>Pasa los videos de 66.6 EN VIVO por tres reproductores sin sonido y avisa cuáles no se pueden poner aquí. No cambia nada.</p>
+      <div class="mandos">
+        <button type="button" class="principal" id="probar">Probar todo</button>
+        <button type="button" id="detener" disabled>Detener</button>
+        <button type="button" id="copiar" disabled>Copiar la lista</button>
+      </div>
+      <ul class="puntaje" aria-live="polite">
+        <li>Revisados <b id="n-revisados">0</b></li>
+        <li class="bien">Bien <b id="n-bien">0</b></li>
+        <li class="mal">Con error <b id="n-error">0</b></li>
+        <li class="mal">No cargan <b id="n-nocarga">0</b></li>
+        <li>Duración distinta <b id="n-duracion">0</b></li>
+      </ul>
+      <progress id="avance" value="0" max="1" aria-label="Avance"></progress>
+      <p id="estado" role="status">Cargando la lista…</p>
+      <div class="reproductores" aria-hidden="true"></div>
+      <figure class="visor" id="visor" hidden>
+        <iframe id="visor-marco" title="Video con falla" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <figcaption id="visor-rotulo"></figcaption>
+      </figure>
+      <table>
+        <thead><tr><th>#</th><th>Canción</th><th>Qué pasa</th><th>Link</th><th><span class="vacio">Mirar</span></th></tr></thead>
+        <tbody id="fallas"><tr><td colspan="5" class="vacio">Todavía nada.</td></tr></tbody>
+      </table>
+      </section>
+      <section class="herramienta" id="tarjetas" aria-labelledby="titulo-tarjetas">
+      <h2 id="titulo-tarjetas">prueba_de_tarjetas.exe</h2>
+      <p>Elige una tarjeta y mírala en sus cinco rarezas. No se guarda nada: mirarla aquí no la reclama ni la desbloquea.</p>
+      <div class="mandos">
+        <label>Tarjeta <select id="cual"></select></label>
+        <button type="button" id="antes" aria-label="Tarjeta anterior">◀</button>
+        <button type="button" id="despues" aria-label="Tarjeta siguiente">▶</button>
+        <label><input type="checkbox" id="chica"> Tamaño inventario (chica)</label>
+        <label><input type="checkbox" id="quieto"> Menos movimiento</label>
+        <label><input type="checkbox" id="claro"> Fondo claro</label>
+      </div>
+      <p id="estado-tarjetas" role="status">Cargando…</p>
+      <ol class="rarezas" id="rarezas"></ol>
+      </section>
+      <section class="herramienta" id="rotacion" aria-labelledby="titulo-rotacion">
+        <h2 id="titulo-rotacion">prueba_de_rotacion.exe</h2>
+        <p>Elige el día en que parte la rotación y un día cualquiera: se ve qué semana sale al aire ese día, igual que en Warén FM (cambia cada 7 días desde el día de partida: si parte un lunes, cambia los lunes). «Abrir en la radio» muestra esa semana en la página de verdad, sin esperar.</p>
+        <div class="rot-mandos">
+          <label>Parte la rotación (rotacionInicio)<input type="date" id="rot-inicio"></label>
+          <label>Día de prueba<input type="date" id="rot-dia"></label>
+          <button type="button" id="rot-hoy">Hoy</button>
+        </div>
+        <p id="estado-rotacion" role="status">Cargando…</p>
+        <table>
+          <thead><tr><th>Semana</th><th>Desde</th><th>Temas</th><th><span class="vacio">Ver</span></th></tr></thead>
+          <tbody id="rot-semanas"></tbody>
+        </table>
+      </section>
+    </main>
+    <script>
+      (() => {
+        const PARALELO = 3, ESPERA = 2000, ESPERA_REPASO = 6000, MARGEN_DURACION = 5;
+        // Errores del reproductor de YouTube (onError)
+        const MOTIVOS = { 2: "Link inválido", 5: "Error del reproductor", 100: "No existe o es privado", 101: "No se puede poner fuera de YouTube", 150: "No se puede poner aquí (bloqueado fuera de YouTube, pide edad o ya no existe)", auth: "YouTube pide iniciar sesión (edad, región o link roto)" };
+        const $ = id => document.getElementById(id);
+        const caja = document.querySelector(".reproductores");
+        let temas = [], corriendo = false, cuenta = {}, mirando = null;
+        const fallas = [];
+        const minutos = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
+
+        // Un reproductor: prueba un video y contesta «bien» (con su duración), «error» (con el código) o «nocarga»
+        function reproductor(n) {
+          const figura = document.createElement("figure");
+          figura.className = "reproductor";
+          const marco = document.createElement("iframe");
+          marco.title = "Reproductor de prueba " + n;
+          marco.allow = "autoplay; encrypted-media";
+          marco.tabIndex = -1;
+          const rotulo = document.createElement("figcaption");
+          rotulo.textContent = "Reproductor " + n;
+          figura.append(marco, rotulo);
+          caja.append(figura);
+          let listo = false, actual = null;
+          const mandar = (func, args = []) => marco.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+          marco.addEventListener("load", () => marco.contentWindow.postMessage(JSON.stringify({ event: "listening", id: n, channel: "widget" }), "*"));
+          addEventListener("message", e => {
+            if (e.source !== marco.contentWindow || !actual) return;
+            let datos;
+            try { datos = JSON.parse(e.data); } catch { return; }
+            if (datos.event === "onReady" || datos.event === "infoDelivery" || datos.event === "initialDelivery") listo = true;
+            const info = datos.info || {};
+            if (info.videoData?.video_id && info.videoData.video_id !== actual.id) return;  // aviso atrasado del video anterior
+            if (info.duration > 0) actual.duracion = info.duration;
+            if ([-1, 3, 5].includes(info.playerState)) actual.empezo = true;  // un «suena» antes de esto es del video anterior
+            if (info.playerState === 1 && actual.empezo) actual.listo("bien");
+            if (datos.event === "onError") actual.listo("error", datos.info);
+            if (info.videoData?.errorCode) actual.listo("error", info.videoData.errorCode);  // links rotos: no llega onError
+          });
+          return tema => new Promise(resolver => {
+            let hecho = false;
+            const reloj = setTimeout(() => actual?.listo("nocarga"), tema.espera);
+            actual = { id: tema.id, duracion: 0, empezo: false, listo: (resultado, codigo) => {
+              if (hecho) return;
+              hecho = true;
+              clearTimeout(reloj);
+              const duracion = actual.duracion;
+              actual = null;
+              mandar("stopVideo");  // que no siga bajando el video
+              resolver({ resultado, codigo, duracion });
+            } };
+            if (listo) mandar("loadVideoById", [{ videoId: tema.id }]);
+            else if ((actual.empezo = true)) marco.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(tema.id) +
+              "?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+          });
+        }
+        const probadores = Array.from({ length: PARALELO }, (_, i) => reproductor(i + 1));
+
+        function pintar() {
+          for (const k of ["revisados", "bien", "error", "nocarga", "duracion"]) $("n-" + k).textContent = cuenta[k] || 0;
+          $("avance").max = temas.length || 1;
+          $("avance").value = cuenta.revisados || 0;
+          const filas = fallas.map(f => {
+            const tr = document.createElement("tr");
+            const link = document.createElement("a");
+            link.href = "https://www.youtube.com/watch?v=" + f.tema.id;
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = f.tema.id;
+            for (const texto of [String(f.tema.n), f.tema.titulo, f.motivo]) { const td = document.createElement("td"); td.textContent = texto; tr.append(td); }
+            const td = document.createElement("td"); td.append(link); tr.append(td);
+            const ver = document.createElement("button");
+            ver.type = "button";
+            ver.textContent = "Ver";
+            ver.setAttribute("aria-label", "Ver en el reproductor: " + f.tema.titulo);
+            ver.addEventListener("click", () => mirar(f));
+            const td2 = document.createElement("td"); td2.append(ver); tr.append(td2);
+            tr.classList.toggle("mirando", mirando === f.tema.id);
+            return tr;
+          });
+          if (!filas.length) { const tr = document.createElement("tr"); tr.innerHTML = '<td colspan="5" class="vacio">Ninguna falla.</td>'; filas.push(tr); }
+          $("fallas").replaceChildren(...filas);
+          $("copiar").disabled = !fallas.length;
+        }
+
+        // Una falla en un reproductor normal, como la vería alguien: con controles y el mensaje de YouTube a la vista
+        function mirar(f) {
+          mirando = f.tema.id;
+          $("visor-marco").src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(f.tema.id) + "?autoplay=1&playsinline=1&rel=0";
+          $("visor-rotulo").textContent = "#" + f.tema.n + " · " + f.tema.titulo + " · " + f.motivo;
+          $("visor").hidden = false;
+          $("visor").scrollIntoView({ block: "nearest" });
+          pintar();
+        }
+
+        // Reparte una lista entre los tres reproductores; devuelve los que no contestaron a tiempo
+        async function pasada(lista, espera) {
+          const cola = [...lista], apartados = [];
+          await Promise.all(probadores.map(async probar => {
+            while (corriendo && cola.length) {
+              const tema = cola.shift();
+              const { resultado, codigo, duracion } = await probar({ ...tema, espera });
+              if (resultado === "nocarga" && espera === ESPERA) { apartados.push(tema); continue; }
+              cuenta.revisados = (cuenta.revisados || 0) + 1;
+              cuenta[resultado] = (cuenta[resultado] || 0) + 1;
+              if (resultado === "error") fallas.push({ tema, motivo: MOTIVOS[codigo] || "Error " + (codigo || "sin código") });
+              else if (resultado === "nocarga") fallas.push({ tema, motivo: "No contestó en " + espera / 1000 + " s" });
+              else if (duracion && tema.segundos && Math.abs(duracion - tema.segundos) > MARGEN_DURACION) {
+                cuenta.duracion = (cuenta.duracion || 0) + 1;
+                fallas.push({ tema, motivo: "Duración distinta: la planilla dice " + minutos(tema.segundos) + ", dura " + minutos(duracion) });
+              }
+              pintar();
+            }
+          }));
+          return apartados;
+        }
+
+        $("probar").addEventListener("click", async () => {
+          corriendo = true;
+          cuenta = {};
+          fallas.length = 0;
+          pintar();
+          $("probar").disabled = true;
+          $("detener").disabled = false;
+          const t0 = performance.now();
+          $("estado").textContent = "Probando " + temas.length + " videos…";
+          const apartados = await pasada(temas, ESPERA);
+          if (corriendo && apartados.length) {
+            $("estado").textContent = "Repasando " + apartados.length + " que no contestaron en 2 s…";
+            await pasada(apartados, ESPERA_REPASO);
+          }
+          const segundos = Math.round((performance.now() - t0) / 1000);
+          $("estado").textContent = (corriendo ? "Listo" : "Detenido") + ": " + (cuenta.revisados || 0) + " de " + temas.length + " revisados en " + segundos + " s.";
+          corriendo = false;
+          $("probar").disabled = false;
+          $("detener").disabled = true;
+        });
+        $("detener").addEventListener("click", () => { corriendo = false; $("estado").textContent = "Deteniendo…"; });
+        $("copiar").addEventListener("click", async () => {
+          const texto = fallas.map(f => [f.tema.n, f.tema.titulo, f.motivo, "https://www.youtube.com/watch?v=" + f.tema.id].join("\t")).join("\n");
+          try { await navigator.clipboard.writeText(texto); $("estado").textContent = "Lista copiada: " + fallas.length + " filas (se pegan en la planilla)."; }
+          catch { $("estado").textContent = "No se pudo copiar: selecciona la tabla a mano."; }
+        });
+
+        fetch("data/radio.json").then(r => r.json()).then(d => {
+          temas = (d.enVivo?.temas || []).map((t, i) => ({ ...t, n: i + 1 }));
+          $("estado").textContent = temas.length + " videos en la lista. Aprieta «Probar todo».";
+          pintar();
+        }).catch(() => { $("estado").textContent = "No se pudo leer data/radio.json."; $("probar").disabled = true; });
+      })();
+    </script>
+    <script>
+      (() => {
+        // Igual que js/logros.js (RAREZAS): nombre de la clase, nombre y días equipada que pide
+        const RAREZAS = [["base", "Base", 0], ["laminada", "Laminada", 6], ["holografica", "Holográfica", 12], ["policroma", "Policroma", 30], ["negativa", "Negativa", 66]];
+        const $ = id => document.getElementById(id);
+        let lista = [], yaPinto = false;
+
+        // Lo mismo que arma tarjetaVisual() en js/logros.js: el dibujo y el brillo recortado con su forma
+        function tarjeta(id, rareza, chica) {
+          const caja = document.createElement("span");
+          caja.className = "tarjeta-bm";
+          caja.dataset.rareza = rareza;
+          const src = "assets/tarjetas/" + id + (chica ? "-chica" : "") + ".webp";
+          const img = Object.assign(document.createElement("img"), { src, alt: "", width: chica ? 448 : 1120, height: chica ? 320 : 800 });
+          const brillo = document.createElement("span");
+          brillo.className = "tarjeta-brillo";
+          caja.style.setProperty("--dibujo", `url("${new URL(src, document.baseURI).href}")`);
+          caja.append(img, brillo);
+          caja.addEventListener("pointermove", e => {
+            const r = caja.getBoundingClientRect();
+            caja.style.setProperty("--x", ((e.clientX - r.left) / r.width).toFixed(3));
+            caja.style.setProperty("--y", ((e.clientY - r.top) / r.height).toFixed(3));
+          });
+          caja.addEventListener("pointerleave", () => { caja.style.removeProperty("--x"); caja.style.removeProperty("--y"); });
+          return caja;
+        }
+
+        function pintar() {
+          const elegida = lista[$("cual").selectedIndex];
+          if (!elegida) return;
+          const chica = $("chica").checked;
+          document.documentElement.style.setProperty("--ancho", chica ? "220px" : "420px");
+          $("rarezas").replaceChildren(...RAREZAS.map(([clase, nombre, dias]) => {
+            const li = document.createElement("li"), figura = document.createElement("figure"), rotulo = document.createElement("figcaption");
+            const t = tarjeta(elegida.id, clase, chica);
+            t.setAttribute("role", "img");
+            t.setAttribute("aria-label", "Tarjeta de " + elegida.nombre + ", " + nombre.toLowerCase());
+            rotulo.append(nombre + " ", Object.assign(document.createElement("span"), { textContent: dias ? "(" + dias + " días equipada)" : "(al reclamarla)" }));
+            figura.append(t, rotulo);
+            li.append(figura);
+            return li;
+          }));
+          $("estado-tarjetas").textContent = elegida.nombre + (elegida.id === "placeholder" ? " (la de quien todavía no tiene dibujo)" : "") + " · " + ($("cual").selectedIndex + 1) + " de " + lista.length;
+          if (yaPinto || location.hash.startsWith("#tarjeta-")) history.replaceState(null, "", "#tarjeta-" + elegida.id);  // al cargar no se roba el ancla
+          yaPinto = true;
+        }
+        const mover = paso => { $("cual").selectedIndex = ($("cual").selectedIndex + paso + lista.length) % lista.length; pintar(); };
+
+        $("cual").addEventListener("change", pintar);
+        $("antes").addEventListener("click", () => mover(-1));
+        $("despues").addEventListener("click", () => mover(1));
+        $("chica").addEventListener("change", pintar);
+        $("quieto").addEventListener("change", e => document.documentElement.classList.toggle("quieto", e.target.checked));
+        $("claro").addEventListener("change", e => document.body.classList.toggle("fondo-claro", e.target.checked));
+
+        Promise.all([fetch("data/tarjetas.json").then(r => r.json()), fetch("data/artistas.json").then(r => r.json())]).then(([ids, datos]) => {
+          const artistas = Array.isArray(datos) ? datos : datos.artistas || [];
+          const nombre = new Map(artistas.map(a => [a.id, a.nombre]));
+          lista = ids.map(id => ({ id, nombre: nombre.get(id) || id })).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+          lista.push({ id: "placeholder", nombre: "Tarjeta de reserva" });
+          $("cual").replaceChildren(...lista.map(t => new Option(t.nombre, t.id)));
+          const pedida = lista.findIndex(t => t.id === decodeURIComponent(location.hash.replace(/^#tarjeta-/, "")));
+          if (pedida >= 0) $("cual").selectedIndex = pedida;
+          pintar();
+        }).catch(() => { $("estado-tarjetas").textContent = "No se pudo leer data/tarjetas.json o data/artistas.json."; });
+      })();
+    </script>
+    <script>
+      (() => {
+        // La misma cuenta que semanaAlAire() en js/comun.js: semana 1 el día de partida y una más cada 7 días.
+        const $ = id => document.getElementById(id);
+        const dia = f => new Date(f + "T12:00");
+        const hoy = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Santiago" }).format(new Date());
+        const sumar = (f, dias) => { const d = dia(f); d.setDate(d.getDate() + dias); return d.toISOString().slice(0, 10); };
+        const alAire = (inicio, fecha, total, fija) => {
+          const n = inicio ? Math.floor((dia(fecha) - dia(inicio)) / 6048e5) + 1 : fija || 1;
+          return Math.min(Math.max(n, 1), total);
+        };
+        let radio = null;
+        function pintar() {
+          const semanas = [...(radio.semanas || [])].sort((a, b) => a.semana - b.semana);
+          const inicio = $("rot-inicio").value, fecha = $("rot-dia").value || hoy();
+          const n = alAire(inicio, fecha, semanas.length, Number(radio.rotacionSemana));
+          const antes = inicio && fecha < inicio;
+          $("estado-rotacion").textContent = !semanas.length ? "No hay semanas en data/radio.json." :
+            (inicio ? "" : "Sin día de partida: queda fija en la semana " + (Number(radio.rotacionSemana) || 1) + ". ") +
+            (antes ? "Ese día todavía no parte: se ve la semana 1. " : "") +
+            "El " + fecha.split("-").reverse().join("-") + " sale al aire la semana " + n + " de " + semanas.length + "." +
+            (inicio && !antes && Math.floor((dia(fecha) - dia(inicio)) / 6048e5) + 1 > semanas.length ? " (Se acabaron las semanas: se queda en la última.)" : "");
+          $("rot-semanas").replaceChildren(...semanas.map(s => {
+            const tr = document.createElement("tr");
+            tr.className = "rot-semana" + (s.semana === n ? " al-aire" : "");
+            const a = document.createElement("td");
+            a.append("Semana " + s.semana + " ");
+            if (s.semana === n) a.append(Object.assign(document.createElement("span"), { className: "rot-estado", textContent: "AL AIRE" }));
+            const desde = document.createElement("td");
+            desde.textContent = inicio ? sumar(inicio, (s.semana - 1) * 7).split("-").reverse().join("-") : "—";
+            const temas = document.createElement("td"), ul = document.createElement("ul");
+            for (const d of (s.discos || []).filter(d => d && d.tema)) {
+              const li = document.createElement("li");
+              li.textContent = (d.banda ? d.banda + " — " : "") + d.tema + (d.youtube ? "" : " (sin YouTube)");
+              ul.append(li);
+            }
+            temas.append(ul.childElementCount ? ul : "Sin temas todavía");
+            const ver = document.createElement("td"), enlace = document.createElement("a");
+            enlace.href = "radio?debug_semana=" + s.semana + "#rotacion";
+            enlace.target = "_blank";
+            enlace.rel = "noopener";
+            enlace.textContent = "Abrir en la radio";
+            ver.append(enlace);
+            tr.append(a, desde, temas, ver);
+            return tr;
+          }));
+        }
+        $("rot-inicio").addEventListener("input", pintar);
+        $("rot-dia").addEventListener("input", pintar);
+        $("rot-hoy").addEventListener("click", () => { $("rot-dia").value = hoy(); pintar(); });
+        fetch("data/radio.json").then(r => r.json()).then(d => {
+          radio = d;
+          $("rot-inicio").value = /^\d{4}-\d{2}-\d{2}$/.test(d.rotacionInicio || "") ? d.rotacionInicio : "";
+          $("rot-dia").value = hoy();
+          pintar();
+        }).catch(() => { $("estado-rotacion").textContent = "No se pudo leer data/radio.json."; });
+      })();
+    </script>
+  </body>
+</html>

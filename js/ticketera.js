@@ -181,7 +181,8 @@ function fichaDeVenta(evento) {
   // 18.8: piezas sueltas para la grilla (css/paginas/ticketera.css): en computador, el afiche y los datos a la izquierda
   // y la compra a la derecha; en celular, en este orden: afiche, cuándo y dónde, la compra, el lineup y el mapa.
   const figura = nodo("figure", "venta-afiche");
-  if (evento.afiche) figura.append(imagen(evento.medio || evento.afiche, evento.alt || "Afiche de " + evento.titulo));
+  // 18.11: alto y ancho del afiche típico (1040×1300): reserva su lugar mientras carga; al llegar manda el real
+  if (evento.afiche) figura.append(Object.assign(imagen(evento.medio || evento.afiche, evento.alt || "Afiche de " + evento.titulo), { width: 1040, height: 1300 }));
   else figura.append(aficheTipografico(evento));
   const cabeza = nodo("div", "venta-cabeza");
   const codigo = codigoFicha("tocatas", evento.id);
@@ -197,7 +198,11 @@ function fichaDeVenta(evento) {
     for (const banda of evento.bandas) lineup.append(nodo("li", "", banda));
     mas.append(lineup);
   }
-  if (evento.descripcion) mas.append(nodo("p", "venta-descripcion", evento.descripcion));
+  if (evento.descripcion) mas.append(parrafoConCorchetes(evento.descripcion, "venta-descripcion"));
+  // 18.11: el aviso de fotos, también antes de comprar
+  const fotos = nodo("p", "aviso-fotos", "En esta tocata se sacan fotos para el archivo. Si no quieres salir, avisa en la puerta o escríbenos: ");
+  fotos.append(enlace("cómo pedir que saquemos una foto", "privacidad#fotos", ""), ".");
+  mas.append(fotos);
   const marco = nodo("div", "marco-mapa marco-mapa-local");
 
   const compra = nodo("div", "venta-compra");
@@ -217,6 +222,10 @@ function fichaDeVenta(evento) {
   const resultado = nodo("div", "resultado-compra");
   if (!evento.ventaEntradas && !urlExterna(evento.entrada)) {
     compra.append(evento.tramos?.length ? formularioDeCompra(evento, resultado) : nodo("p", "ticket-vacio", "Entradas por anunciar."));
+    // 18.11: la simulada es para que el colectivo pruebe la compra entera (pago, correo, QR y puerta)
+    if (evento.simulada) compra.append(nodo("p", "aviso-prueba", vendeDeVerdad(evento)
+      ? "Compra de prueba del colectivo: Flow cobra de verdad, llega el correo con el QR y la puerta la deja pasar cualquier día."
+      : "Tocata de prueba: aquí se arma una entrada de muestra y no se cobra nada. Para probar el pago de verdad, abre esta página con la clave de prueba del colectivo (?prueba=…)."));
   }
   ficha.append(figura, cabeza, compra);
   if (mas.childElementCount) ficha.append(mas);
@@ -298,14 +307,17 @@ window.datosListos.then(({ cartelera, sitio }) => {
   muestra.forEach(evento => {
     const realizada = evento.fecha < hoy && !evento.simulada, liberada = !realizada && evento.entradaLiberada;
     // 18.3: con entrada liberada no hay página de entradas: el afiche lleva a la ficha
-    const boton = enlace("", realizada || liberada ? fichaURL(evento.id) : "entradas/" + evento.id, realizada ? "afiche-venta realizada" : "afiche-venta");
+    // 18.11: la clave de prueba (?prueba=…) viaja a la página de entradas de la simulada, para comprar de verdad
+    const prueba = evento.simulada && parametros.get("prueba") ? "?prueba=" + encodeURIComponent(parametros.get("prueba")) : "";
+    const boton = enlace("", realizada || liberada ? fichaURL(evento.id) : "entradas/" + evento.id + prueba, realizada ? "afiche-venta realizada" : "afiche-venta");
     if (!realizada && !liberada) {
       boton.target = "_blank";
       boton.rel = "noopener";
     }
     pintarTonos(boton, evento);
+    // 18.11 (2.5.3): el nombre del enlace es lo que se lee en el talón; el afiche va sin texto alternativo aquí
     if (evento.afiche) {
-      const img = imagen(evento.medio || evento.afiche, evento.alt || "");
+      const img = Object.assign(imagen(evento.medio || evento.afiche, ""), { width: 1040, height: 1300 });  // 18.11: lugar reservado
       img.loading = "lazy";
       boton.append(img);
     } else boton.append(aficheTipografico(evento));
@@ -317,10 +329,8 @@ window.datosListos.then(({ cartelera, sitio }) => {
       const cinta = nodo("span", "afiche-venta-cinta", "REALIZADA ★ REALIZADA ★ REALIZADA");
       cinta.setAttribute("aria-hidden", "true");
       const talon = nodo("span", "afiche-venta-talon");
-      talon.setAttribute("aria-hidden", "true");
       talon.append(nodo("b", "afiche-venta-titulo", evento.titulo), nodo("span", "", cuando), nodo("span", "", donde),
         nodo("span", "afiche-venta-precio", "Realizada"), nodo("span", "afiche-venta-boton", "Ver la ficha →"));
-      boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + (evento.sala ? ", " + evento.sala : "") + ". Realizada. Ver su ficha en el archivo");
       boton.append(cinta, talon);
       fila.append(boton);
       return;
@@ -329,11 +339,10 @@ window.datosListos.then(({ cartelera, sitio }) => {
     const precio = liberada ? "Entrada liberada" : urlExterna(evento.entrada) || evento.ventaEntradas ? "Venta vía " + (evento.ventaEntradas || "otra boletería")
       : disponibles.length ? "Desde " + pesos(Math.min(...disponibles)) : evento.tramos?.length ? "Agotada" : "Entradas por anunciar";
     const talon = nodo("span", "afiche-venta-talon");
-    talon.setAttribute("aria-hidden", "true");  // lo dice la etiqueta del enlace; aquí es para ver
     talon.append(nodo("b", "afiche-venta-titulo", evento.titulo),
       nodo("span", "", cuando), nodo("span", "", donde),
       nodo("span", "afiche-venta-precio", precio), nodo("span", "afiche-venta-boton", liberada ? "Ver la ficha →" : "Comprar entradas ↗"));
-    boton.setAttribute("aria-label", evento.titulo + ", " + fechaCL(evento.fecha) + (evento.sala ? ", " + evento.sala : "") + ". " + precio + (liberada ? ". Ver su ficha" : ". Comprar entradas (se abre en otra pestaña)"));
+    if (!liberada) talon.append(nodo("span", "solo-lector", "(se abre en otra pestaña)"));
     boton.append(talon);
     fila.append(boton);
   });

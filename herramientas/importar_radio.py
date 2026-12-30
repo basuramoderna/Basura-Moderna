@@ -3,7 +3,7 @@
 18.6: la planilla manda (la lista de YouTube ya no se lee). Cada fila es una canción. Columnas: Vista (la miniatura,
 sale sola) · Título (como sale en la radio; con «Artista - Tema» la radio evita el mismo artista seguido) ·
 Link de YouTube · Duración (m:ss o h:mm:ss, como la muestra YouTube). Los títulos pasan en mayúsculas (18.7). Las filas sin link se saltan; un video repetido
-va una vez; una canción sin duración no suena hasta que se le ponga. El orden no importa: la radio mezcla.
+va una vez; una canción sin duración no suena hasta que se le ponga; «BORRAR» en COMENTARIOS la saca (18.11). El orden no importa: la radio mezcla.
 La construcción diaria (herramientas/en_vivo.py) marca las que YouTube bloquea fuera de su página.
 
     python3 herramientas/importar_radio.py Radio.csv
@@ -39,6 +39,10 @@ def temas(filas, conocidos):
     for f in filas:
         url, titulo = columna(f, "Link"), columna(f, "Título")
         if not url:
+            continue
+        # 18.11: «BORRAR» en los comentarios saca la canción de la radio sin tener que borrar la fila
+        if re.search(r"\bBORRAR\b", columna(f, "COMENTARIOS"), re.I):
+            print(f"radio: «{titulo or url}» dice BORRAR, se salta")
             continue
         v = video(url)
         if not v:

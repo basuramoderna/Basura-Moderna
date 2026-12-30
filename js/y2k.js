@@ -306,7 +306,7 @@
     ["Videoteca", "Radio", "radio#videoteca-seccion"],
     ["La cabina", "Radio", "radio#codec"],
     ["Ticketera", "Ticketera", "ticketera"],
-    ["Comprar entradas", "Ticketera", "ticketera#comprar"],
+    ["Comprar entradas", "Ticketera", "ticketera#a-la-venta"],
     ["Privacidad y uso de datos", "Sitio", "privacidad"]
   ];
   // Cómo se dice en la calle → cómo está escrito en el sitio (o la parte del sitio).
@@ -326,7 +326,10 @@
     indice = { datos: datos || {}, salas };
     return indice;
   }
-  const ICONOS_SECCION = { "Archivo de tocatas": "disco", "Artistas": "pintura", "Mapa del circuito": "globo", "Rotación semanal": "disco", "Videoteca": "disco", "Habla Basura": "chat" };
+  // 18.11: cada atajo con su ícono de escritorio (los del Drive que no se usaban: documentos, programas, red, iTunes, WMP…)
+  const ICONOS_SECCION = { "Archivo de tocatas": "disco", "Artistas": "pintura", "Mapa del circuito": "globo", "Rotación semanal": "disco", "Videoteca": "disco", "Habla Basura": "chat",
+    "Publicaciones": "documentos", "Tipografías": "documentos", "Haz tu fanzine": "programas", "Editorial Laucha": "programas", "66.6 En vivo": "nota", "Frecuencia modulada": "red",
+    "Warén XM": "wmp", "La cabina": "suspender", "Perfil basura": "encendido", "Privacidad y uso de datos": "windows" };
   function resultados(texto) {
     const original = plano(texto);
     if (original.length < 2 || !indice) return [];
@@ -490,7 +493,7 @@
         const a = enlace("", o.href || "#");
         a.tabIndex = -1;
         // 13.8: ícono de escritorio según qué es (recursos del colectivo, assets/drive)
-        const icono = o.accion ? "sonrisa" : o.ir ? "carpeta" : ICONOS_SECCION[o.seccion] || "carpeta";
+        const icono = o.accion ? "sonrisa" : ICONOS_SECCION[o.seccion] || (o.ir ? "ejecutar" : "carpeta");
         a.append(Object.assign(nodo("span", "buscador-icono buscador-icono-" + icono), { ariaHidden: "true" }));
         if (o.accion) {
           a.append(nodo("span", "buscador-que", o.titulo), nodo("small", "buscador-pagina", o.detalle || ""));
@@ -530,7 +533,7 @@
       if (/^bm#/i.test(campo.value.trim())) {
         if (!(await sintonizarFrecuencia(campo.value))) {
           lista.replaceChildren(Object.assign(nodo("li", "buscador-vacio"), { role: "presentation" }));
-          lista.firstChild.append(nodo("strong", "", "Estática. "), "Esa frecuencia no transmite nada.");
+          lista.firstChild.append(Object.assign(nodo("span", "buscador-icono-vacio"), { ariaHidden: "true" }), nodo("strong", "", "Estática. "), "Esa frecuencia no transmite nada.");
           lista.hidden = false;
         }
         return;

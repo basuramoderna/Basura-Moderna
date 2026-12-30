@@ -556,8 +556,8 @@
   }
   /* Nombres: grandes según cuántas veces han tocado, nunca cortados entre líneas */
   .renglon-cartel {
-    margin: 0;
-    line-height: 1.15;
+    margin: 0 0 .35em;  /* 18.11: más aire entre renglones («se ve apretado», feedback de la 18.8) */
+    line-height: 1.5;
     text-wrap: balance;
   }
   .nombre-cartel {
@@ -582,6 +582,7 @@
   }
   .separador-cartel {
     color: var(--rojo);
+    opacity: .6;
   }
   .renglon-cartel .nombre-cartel {
     font: 900 clamp(1rem, 1.7vw, 1.3rem)/1.4 var(--display);

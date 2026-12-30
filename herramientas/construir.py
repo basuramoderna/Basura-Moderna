@@ -14,6 +14,7 @@ Pasos:
   calendario   cartelera.ics para suscribirse                               calendario.py
   tipografias  versión web, licencia OFL y .zip de cada tipografía de Laucha  tipografias.py
   en_vivo      canciones de 66.6 EN VIVO bloqueadas fuera de YouTube (con internet)  en_vivo.py
+  sitemap      sitemap.xml y robots.txt (18.11)                              sitemap.py
 """
 import sys
 
@@ -24,6 +25,7 @@ import compartir
 import en_vivo
 import imagenes
 import paginas
+import sitemap
 import tipografias
 
 
@@ -37,6 +39,7 @@ def main():
     calendario.generar()
     tipografias.generar()
     en_vivo.generar(con_red)
+    sitemap.generar()
 
 
 if __name__ == "__main__":

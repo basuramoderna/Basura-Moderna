@@ -118,7 +118,7 @@
     () => {
       // Cinco caritas al azar de las 13 del recorte; cualquiera es la correcta
       const caras = barajar([...Array(13).keys()]).slice(0, 5);
-      return { titulo: "Elige un avatar", icono: "avatar", texto: "Haz clic en el avatar que te represente:",
+      return { titulo: "Elige un avatar", icono: "avatar", texto: "Toca el avatar que te represente:",
         acciones: caras.map(n => ["Carita " + (n + 1), ({ dice, botones }) => {
           dice.textContent = "Elegiste la carita número " + (n + 1) + ". Te representa perfectamente.";
           botones.replaceChildren(boton("OK"));

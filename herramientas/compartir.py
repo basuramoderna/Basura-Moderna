@@ -101,13 +101,15 @@ def _reemplazar_meta(texto, nombre, valor, atributo="property"):
     return patron.sub(lambda m: m.group(1) + valor + m.group(2), texto, count=1)
 
 
-def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen):
-    """Copia de tocata.html o artista.html con su dirección propia."""
+def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen, noindex=False):
+    """Copia de tocata.html o artista.html con su dirección propia. noindex: fuera de Google (la tocata simulada)."""
     e = lambda s: html.escape(s, quote=True)
     profundidad = ruta.count("/")
     texto = plantilla
     texto = texto.replace("<html lang=\"es-CL\"", f"<html lang=\"es-CL\" data-ficha=\"{e(id_)}\" data-codigo=\"{e(codigo)}\"", 1)
     texto = texto.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n    <base href="' + "../" * profundidad + '">', 1)
+    if noindex:
+        texto = texto.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n    <meta name="robots" content="noindex">', 1)
     texto = re.sub(r"<title>[^<]*</title>", lambda m: f"<title>{e(titulo)} · {e(codigo[:3])}#{e(codigo[3:])} — Basura Moderna</title>", texto, count=1)
     texto = _reemplazar_meta(texto, "description", e(descripcion), "name")
     texto = _reemplazar_meta(texto, "og:title", e(titulo))
@@ -115,6 +117,8 @@ def ficha(plantilla, ruta, id_, codigo, titulo, descripcion, alt, imagen):
     texto = _reemplazar_meta(texto, "og:image", e(imagen))
     texto = _reemplazar_meta(texto, "og:image:alt", e(alt))
     url = SITIO + ruta
+    # 18.11: la plantilla puede traer su propio canonical (ticketera.html, para las entradas): va el de esta página
+    texto = re.sub(r'\s*<meta property="og:url" content="[^"]*">|\s*<link rel="canonical" href="[^"]*">', "", texto)
     texto = texto.replace('<meta property="og:image"', f'<meta property="og:url" content="{e(url)}">\n    <link rel="canonical" href="{e(url)}">\n    <meta property="og:image"', 1)
     destino = RAIZ / (ruta + ".html")
     destino.parent.mkdir(parents=True, exist_ok=True)
@@ -180,7 +184,8 @@ def generar():
         descripcion = f"Entradas para {t['titulo']}, el {'-'.join(reversed(t['fecha'].split('-')))}" + (f" en {lugar}." if lugar else ".")
         jpg = RAIZ / "assets/compartir" / f"{t['id']}.jpg"
         imagen = SITIO + f"assets/compartir/{t['id']}.jpg" if jpg.exists() else imagen_general
-        ficha(plantilla_v, "entradas/" + t["id"], t["id"], codigo, "Entradas · " + t["titulo"], descripcion, t.get("alt") or "Afiche de " + t["titulo"], imagen)
+        ficha(plantilla_v, "entradas/" + t["id"], t["id"], codigo, "Entradas · " + t["titulo"], descripcion, t.get("alt") or "Afiche de " + t["titulo"], imagen,
+              noindex=bool(t.get("simulada")))
         n_entradas += 1
 
     print(f"compartir: {n_fichas} fichas con dirección propia y {n_entradas} páginas de entradas")

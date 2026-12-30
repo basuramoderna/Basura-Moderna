@@ -2,6 +2,26 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 18.11
+
+- **Cartelera:** las fechas con venta de entradas van antes que las de entrada liberada (Periodo Estival sobre Rock pesado, cerveza fría), en el inicio y en la cartelera de celular. La marquesina sigue anunciando la que viene primero en el calendario.
+- **La cartelera de la bio se publica sola:** la construcción diaria ahora guarda `cartelera/` (antes se quedaba pegada).
+- **debugeardo** (sin enlaces desde el sitio): junta la prueba de la radio, la de tarjetas y una nueva de la rotación semanal (qué semana sale en qué fecha; «Abrir en la radio» la muestra con `radio?debug_semana=N`). `prueba_de_radio` y `prueba_de_tarjetas` mandan ahí.
+- **Tocata Simulada:** con `ticketera?prueba=<clave>` la clave pasa a su página de entradas y se compra de verdad con Flow (correo, QR y puerta). Sin la clave arma la entrada de muestra, y la página lo explica. Queda fuera de Google (`noindex`) y del sitemap. No se borró, ni los fanzines de ejemplo.
+- **Privacidad:** fecha al día; «datos técnicos» de Feedback parte sin marcar; el registro dice que hoy llega por correo (no hay R2). Sección nueva «Fotos en las tocatas y cosas de otras personas»: cómo pedir que saquen una foto o algo de terceros. Las fichas de tocatas que vienen y las páginas de entradas avisan que se sacan fotos.
+- **Datos:** Artistas se comparte con su propio título; las fichas de artista marcan Artistas en el menú; «Comprar entradas» del buscador lleva a la Ticketera; la memory card dice «00 / 104» antes de cargar; Terraza Miaw entra al mapa (Almirante Montt 109B, Valparaíso).
+- **Textos** (planilla y sitio): erratas corregidas (hábito, médicos, al menos, aquí, así, vehículo, DE NUEVO, Talasofobia, haya, AQUÍ/CONSÍGUETE, disfraces, terrorífico, dándole, micrófono, Latinoamérica). «Haz clic» → «Toca» en logros, Paint, perfil, archivo y Artistas. TURISTA DE LA V pide ahora las seis páginas del menú. En la página de entradas, los [[ ]] salen en la letra verde.
+- **Puerta:** si el servidor rechaza la clave (401) dice «La clave del servidor no calza» y no marca la entrada (antes la tomaba como «sin internet»).
+- **Accesibilidad:** texto casi negro sobre el rojo en los botones de ciudad del mapa y en «AL AIRE»; el nombre accesible de cada botón empieza con lo que se ve (0 casos en las 14 páginas revisadas con axe); Artistas tiene título principal visible y títulos en orden; con teclado, «siguiente» en el mazo lleva el foco a la tocata nueva; el menú de abajo del celular a 13 px.
+- **Sonidos e íconos que no se usaban:** rasgar y pegar al abrir y cerrar una ficha en Tocatas; estuche al abrir y cerrar el cuadernillo; conectado al pasar a Contactos en Artistas; ding cuando sale el fanzine y al borrar todo en Privacidad. Los 10 íconos de escritorio sin uso van en el buscador.
+- **Radio:** 66.6 EN VIVO al día con la planilla (259 canciones); las filas con «BORRAR» no pasan. La ventanita de la señal suma minutos para OYENTE DE FONDO y las 66 horas.
+- **DJ TOLOZA:** los diálogos nuevos de la pestaña DJ (saludos, llamadas, pistas, anécdotas, cierres, correo, horóscopo y boletín), con tildes corregidas en la planilla.
+- **Importador de artistas:** lee las dos pestañas juntas; con una sola avisa y no escribe nada.
+- **Google:** `sitemap.xml` y `robots.txt` (los arma la construcción), y canonical y `og:url` en las seis secciones.
+- **Menos saltos al cargar:** lugar reservado para la barra de BM//OS, la cajita de frases, la cartelera, el estante de Laucha, el muro de Tocatas, el cartel de Artistas, la carta del artista, 66.6 EN VIVO y los afiches de la Ticketera. El barrido de señal se mueve con `transform`.
+- **Más liviano en celular:** el fondo de Noctanasia pesa 40 KB (antes 308, se ve igual) y los videos del banner quedan para computador.
+- **Panel de Pages CMS:** conoce todos los campos que hoy tienen los datos (antes podía borrarlos al guardar). README al día.
+
 ### Versión 18.10
 
 - **Tarjetas de artista, 18 nuevas:** Abducción, A Veces Millä, Chico Eléctrico, Distancia Crítica, El Significado de las Flores, Fabe, Fco. Chandía, Frucola Frappé, Gomitas Ácidas, itamaldita, Jota Ampuero, Mai Maj7, Monito Guitarra, Mora Lucay, Playa Gótica, Seba Encina, Siniestra Pandora y Trazo Elina. Son 24 con dibujo.

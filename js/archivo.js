@@ -203,8 +203,15 @@ function armarFicha(evento, tocatas, buscarArtista, { ir = null, idTitulo = "" }
 
   const librito = cuadernilloTocata(evento, buscarArtista);
   const pie = nodo("div", "pie-ficha");
-  const mandar = enlace("¿Tienes registro de esta tocata? Haz clic aquí para hacérnoslo llegar", "registro?tocata=" + encodeURIComponent(evento.id), "boton boton-secundario mandar-registro");
-  pie.append(mandar, navegacionTocatas(tocatas, evento, ir));
+  const mandar = enlace("¿Tienes registro de esta tocata? Toca aquí para hacérnoslo llegar", "registro?tocata=" + encodeURIComponent(evento.id), "boton boton-secundario mandar-registro");
+  pie.append(mandar);
+  // 18.11: en las que vienen, el aviso de fotos (y cómo pedir que te saquen), como en la puerta
+  if (evento.fecha >= hoy) {
+    const aviso = nodo("p", "aviso-fotos", "En esta tocata se sacan fotos para el archivo. Si no quieres salir, avisa en la puerta o escríbenos: ");
+    aviso.append(enlace("cómo pedir que saquemos una foto", "privacidad#fotos", ""), ".");
+    pie.append(aviso);
+  }
+  pie.append(navegacionTocatas(tocatas, evento, ir));
   return {
     nodos: [cabeza, librito.elemento, pie],
     montar() { recortar(titulo); librito.montar(); }

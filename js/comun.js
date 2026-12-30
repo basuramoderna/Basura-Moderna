@@ -226,6 +226,9 @@ function partesChile() {
 
 // Rotación semanal: la semana al aire (la usan Warén FM y el buscador). si hay fecha de la semana 1, se cuenta sola de lunes a lunes; si no, la que diga el panel.
 function semanaAlAire(radio, total) {
+  // 18.11: ?debug_semana=N (desde debugeardo) muestra esa semana sin esperar; no cambia nada guardado.
+  const pedida = Number(new URLSearchParams(location.search).get("debug_semana"));
+  if (pedida > 0) return Math.min(pedida, total);
   const inicio = /^\d{4}-\d{2}-\d{2}$/.test(radio.rotacionInicio || "") ? radio.rotacionInicio : "";
   const n = inicio ? Math.floor((new Date(hoyEnChile() + "T12:00") - new Date(inicio + "T12:00")) / 6048e5) + 1 : Number(radio.rotacionSemana) || 1;
   return Math.min(Math.max(n, 1), total);
@@ -494,7 +497,7 @@ const ARRIBA = matchMedia("(min-width: 1000px)");
 const lugarControles = () => document.querySelector(".cab-seccion, .portada, .poste-mandos") || (ARRIBA.matches ? document.querySelector('[data-ranura="controles"]') : null);
 const hayBanner = () => !!lugarControles();
 const interruptorLCD = (rotulo, si, icono) =>
-  '<span class="lcd-led" aria-hidden="true"></span><svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-texto" aria-hidden="true">' + rotulo + "<b>" + (si ? "ON" : "OFF") + "</b></span>";
+  '<span class="lcd-led" aria-hidden="true"></span><svg viewBox="34 3 23 25" aria-hidden="true">' + icono + '</svg><span class="lcd-texto" aria-hidden="true">' + rotulo + " <b>" + (si ? "ON" : "OFF") + "</b></span>";
 
 // Interruptores de sonido y movimiento (13.7): van en el banner de la página, arriba a la izquierda. En las
 // páginas sin banner (fichas, privacidad…) quedan donde estaban, al principio de la fila de botones del pie.
@@ -523,7 +526,8 @@ function iniciarBotonMovimiento() {
     boton.innerHTML = hayBanner() ? interruptorLCD("MOVIMIENTO", !quieto, quieto ? MONITO_QUIETO : MONITO_CAMINA) : svgSemaforo(quieto);
     boton.title = quieto ? "Movimiento: no" : "Movimiento: sí";
     boton.setAttribute("aria-pressed", String(!quieto));
-    boton.setAttribute("aria-label", quieto ? "Volver a activar el movimiento de la página" : "Detener carruseles y animaciones de la página");
+    boton.setAttribute("aria-label", hayBanner() ? (quieto ? "Movimiento OFF: volver a activar el movimiento de la página" : "Movimiento ON: detener carruseles y animaciones de la página")
+      : (quieto ? "Volver a activar el movimiento de la página" : "Detener carruseles y animaciones de la página"));  // 18.11: con el texto que se ve (2.5.3)
   };
   boton.addEventListener("click", () => { movimientoReducido.poner(!movimientoReducido.quieto); pintar(); });
   pintar();
@@ -774,7 +778,8 @@ const sonido = (() => {
       boton.innerHTML = hayBanner() ? interruptorLCD("SONIDO", !silenciado, SVG_NOTA + (silenciado ? SVG_TACHADO : "")) : boton88("#9a9a9a", SVG_NOTA + (silenciado ? SVG_TACHADO : ""));
       boton.title = silenciado ? "Sonido: no" : "Sonido: sí";
       boton.setAttribute("aria-pressed", String(!silenciado));
-      boton.setAttribute("aria-label", silenciado ? "Activar sonidos de la página" : "Silenciar sonidos de la página");
+      boton.setAttribute("aria-label", hayBanner() ? (silenciado ? "Sonido OFF: activar sonidos de la página" : "Sonido ON: silenciar sonidos de la página")
+        : (silenciado ? "Activar sonidos de la página" : "Silenciar sonidos de la página"));  // 18.11: con el texto que se ve (2.5.3)
     };
     boton.addEventListener("click", () => {
       silenciado = !silenciado;
@@ -901,7 +906,8 @@ function iniciarPantalla(pantalla, canales) {
   // Safari y Firefox no dicen cómo es la conexión: ahí los videos esperan unos segundos con la
   // pestaña abierta y el banner a la vista, así quien solo pasa no descarga nada.
   const conexion = navigator.connection;
-  const ahorro = Boolean(conexion && (conexion.saveData || /(^|-)2g|3g/.test(conexion.effectiveType || "")));
+  // 18.11: en celular tampoco (es lo más pesado de arriba): los videos de los canales quedan para computador
+  const ahorro = Boolean(conexion && (conexion.saveData || /(^|-)2g|3g/.test(conexion.effectiveType || ""))) || matchMedia("(max-width: 760px)").matches;
   let espera = conexion ? 0 : 4000;
   const lista = (canales || []).filter(c => c && c.video);
   let reproductores = [];
@@ -1142,7 +1148,7 @@ function enlaceParaCompartir(evento) {
 function botonCompartir(evento, { url = enlaceParaCompartir(evento) } = {}) {
   const boton = nodo("button", "boton boton-secundario boton-compartir", "Compartir");
   boton.type = "button";
-  boton.setAttribute("aria-label", "Copiar el enlace de " + (evento.titulo || evento.nombre));
+  boton.setAttribute("aria-label", "Compartir: copiar el enlace de " + (evento.titulo || evento.nombre));
   boton.addEventListener("click", () => copiar(url, boton, "¡Enlace copiado!"));
   return boton;
 }

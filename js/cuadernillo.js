@@ -248,7 +248,9 @@ function cuadernilloTocata(evento, buscarArtista) {
   function voltear(paso) {
     const destino = pos + paso;
     if (girando || destino < primero() || destino > ultimo()) return;
-    window.sonidoEfecto?.("hoja", { volumen: .1, largo: .3 });  // 18.8: más bajo y corto, como el clic general (-35 LUFS): cansaba al hojear
+    // 18.11: abrir o cerrar la tapa suena a estuche de CD; dar vuelta una hoja adentro, a hoja
+    if (pos === primero() || destino === primero()) window.sonidoEfecto?.("estuche", { volumen: .21 });
+    else window.sonidoEfecto?.("hoja", { volumen: .1, largo: .3 });  // 18.8: más bajo y corto, como el clic general (-35 LUFS): cansaba al hojear
     if (quieto()) { pos = destino; mostrar(); return; }
     girando = true;
     const volteo = nodo("div", "cuadernillo-volteo");

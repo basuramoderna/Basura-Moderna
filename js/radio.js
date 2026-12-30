@@ -750,7 +750,7 @@ function perillaVolumen(nombre, aplicar) {
   };
   perilla.addEventListener("input", () => { sonido.nivel = Number(perilla.value); sonido.mudo = false; pintar(); });
   silenciar.addEventListener("click", () => { sonido.mudo = !sonido.mudo; pintar(); });
-  caja.rotular = titulo => { silenciar.setAttribute("aria-label", "Silenciar " + titulo); perilla.setAttribute("aria-label", "Volumen de " + titulo); };
+  caja.rotular = titulo => { silenciar.setAttribute("aria-label", "VOL: silenciar " + titulo); perilla.setAttribute("aria-label", "Volumen de " + titulo); };
   caja.rotular(nombre);
   caja.aplicar = () => aplicar(sonido.nivel, sonido.mudo);
   if (esIOS) caja.hidden = true;
@@ -1292,15 +1292,15 @@ function iniciarVideos(caja, lista, { marca = "BASURA-VISIÓN", guia: conGuia = 
   const anterior = nodo("button", "boton-sistema tele-boton", "CH ▼");
   const siguiente = nodo("button", "boton-sistema tele-boton", "CH ▲");
   anterior.type = siguiente.type = "button";
-  anterior.setAttribute("aria-label", "Canal anterior");
-  siguiente.setAttribute("aria-label", "Canal siguiente");
+  anterior.setAttribute("aria-label", "CH ▼: canal anterior");
+  siguiente.setAttribute("aria-label", "CH ▲: canal siguiente");
   const led = nodo("i", "tele-led");
   led.setAttribute("aria-hidden", "true");
   panelTele.append(nodo("span", "tele-marca", marca), led, anterior, siguiente);
   if (azar && videos.length > 1) {
     const dado = nodo("button", "boton-sistema tele-boton tele-azar", "CH ?");
     dado.type = "button";
-    dado.setAttribute("aria-label", "Canal al azar");
+    dado.setAttribute("aria-label", "CH ?: canal al azar");
     dado.addEventListener("click", () => canalAlAzar());
     panelTele.append(dado);
   } else if (urlExterna(canal)) {
@@ -1514,7 +1514,7 @@ function discoDeRotacion(disco, artistas, eventos = {}) {
   const silenciar = nodo("button", "disco-silenciar", "VOL");
   silenciar.type = "button";
   silenciar.setAttribute("aria-pressed", "false");
-  silenciar.setAttribute("aria-label", "Silenciar " + titulo);
+  silenciar.setAttribute("aria-label", "VOL: silenciar " + titulo);
   const perilla = Object.assign(nodo("input", "disco-nivel"), { type: "range", min: 0, max: 100, step: 1, value: sonido.nivel });
   perilla.setAttribute("aria-label", "Volumen de " + titulo);
   const cifra = nodo("span", "disco-tiempo disco-cifra");

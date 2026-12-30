@@ -27,6 +27,8 @@ const servidor = () => (window.datosSitio?.ventas || "").replace(/\/$/, "") + "/
 const hora = ms => new Date(ms).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 // Habla con el Worker; si no contesta en 4 s, cuenta como sin conexión (null).
+// 18.11: si el Worker rechaza la clave (401) no es «sin conexión»: devuelve { claveMala: true }.
+const CLAVE_MALA = { claveMala: true };
 async function aServidor(metodo, cuerpo, codigo) {
   if (!window.datosSitio?.ventas) return null;
   try {
@@ -35,6 +37,7 @@ async function aServidor(metodo, cuerpo, codigo) {
       headers: { "Authorization": "Puerta " + clavePuerta, ...(cuerpo ? { "Content-Type": "application/json" } : {}) },
       body: cuerpo ? JSON.stringify(cuerpo) : undefined
     });
+    if (r.status === 401) return CLAVE_MALA;
     return r.ok ? r.json() : null;
   } catch { return null; }
 }
@@ -47,7 +50,7 @@ async function subirCola() {
   const quedan = [];
   for (const item of cola) {
     const r = await aServidor("POST", { codigo: item.texto, celular, hora: item.hora });
-    if (!r) quedan.push(item);
+    if (!r || r.claveMala) quedan.push(item);
     else if (r.estado === "usada" && r.otroCelular) choques++;
   }
   guardarCola(quedan);
@@ -97,6 +100,8 @@ async function revisar(texto, tocatas) {
   const registro = leerRegistro();
   const llave = version + "." + codigo + "." + serie;
   const r = await aServidor("POST", { codigo: texto.trim(), celular });
+  // No se marca ni va a la cola: con dos celulares, una entrada podría entrar dos veces.
+  if (r?.claveMala) return { ...base, estado: "revisar", motivo: "La clave del servidor no calza: revisa la clave de la puerta. Esta entrada no se marcó." };
   if (r) {
     if (r.estado === "valida" || r.estado === "usada") registro[llave] ??= r.hora || Date.now();
     guardarRegistro(registro);
@@ -140,7 +145,7 @@ async function abrirLector(tocatas) {
     if (!datos && codigoActual) datos = await aServidor("GET", null, codigoActual);
     const pendientes = leerCola().length;
     cuenta.textContent = [
-      datos?.vendidas !== undefined ? `Adentro: ${datos.dentro} de ${datos.vendidas} vendidas` : "Marcadas en este celular: " + Object.keys(leerRegistro()).length,
+      datos?.claveMala ? "La clave del servidor no calza" : datos?.vendidas !== undefined ? `Adentro: ${datos.dentro} de ${datos.vendidas} vendidas` : "Marcadas en este celular: " + Object.keys(leerRegistro()).length,
       pendientes ? `${pendientes} por subir (sin conexión)` : "",
       choques ? `${choques} ya habían entrado por otro celular` : ""
     ].filter(Boolean).join(" · ");

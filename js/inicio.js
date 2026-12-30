@@ -78,7 +78,9 @@ function mostrarCartelera(datos) {
   const hoy = hoyEnChile();
   const limite = Math.min(5, Math.max(1, parseInt(datos.sitio.limiteCartelera, 10) || 5));
   const agenda = agendaDe(datos.cartelera || datos.tocatas);
-  const futuras = agenda.filter(e => e.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  // 18.11: las fechas con venta de entradas van antes que las de entrada liberada; dentro de cada grupo, por fecha.
+  const conVenta = e => !e.entradaLiberada && !!(e.entrada || e.tramos?.length);
+  const futuras = agenda.filter(e => e.fecha >= hoy).sort((a, b) => (conVenta(b) - conVenta(a)) || a.fecha.localeCompare(b.fecha));
   const anteriores = agenda.filter(e => e.fecha < hoy).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const eventos = [...futuras, ...anteriores].slice(0, limite);
   lista.replaceChildren();
@@ -235,7 +237,8 @@ function mostrarCartelera(datos) {
       b.append(Object.assign(nodo("span", "", signo), { ariaHidden: "true" }));
       b.setAttribute("aria-label", rotulo);
       b.dataset.sonidoPropio = "";
-      b.addEventListener("click", () => pasar(paso));
+      // 18.11: con teclado (detail 0), el foco pasa a la tocata nueva para no tener que volver con Shift+Tab
+      b.addEventListener("click", e => { pasar(paso); if (e.detail === 0) cartas[actual].querySelector("a[href], button")?.focus({ preventScroll: true }); });
       flechas.append(b);
     }
     mazo.append(flechas);
@@ -258,7 +261,8 @@ function mostrarCartelera(datos) {
     }, { threshold: 1 });
     cartas.filter(c => c.classList.contains("pasada")).forEach(c => vigia.observe(c));
   }
-  return futuras[0];
+  // La marquesina sigue anunciando la que viene primero en el calendario.
+  return futuras.reduce((a, b) => (b.fecha < a.fecha ? b : a), futuras[0]);
 }
 
 window.datosListos.then(datos => {

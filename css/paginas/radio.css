@@ -971,7 +971,7 @@
   .en-vivo.al-aire .en-vivo-aire {
     border-color: #ff372f;
     background: #ff372f;
-    color: #fff;
+    color: var(--negro);  /* 18.11: AA sobre el rojo */
     box-shadow: inset 0 0 0 2px #000, 0 0 0 2px #000, 0 0 18px rgba(255, 55, 47, .6);
   }
   /* Barra de avance del tema: se llena hasta el final, sin decir cuánto dura */
@@ -1619,4 +1619,11 @@
     color: #000;
     font: 13px/1 var(--letra-pixel);
   }
+}
+
+@layer sitio {
+  /* 18.11: 66.6 EN VIVO guarda su lugar mientras se arma (antes empujaba lo de abajo). Lo que mide ya armado. */
+  html.js #en-vivo-radio:empty { min-height: 370px; }
+  @media (max-width: 999px) { html.js #en-vivo-radio:empty { min-height: 500px; } }
+  @media (max-width: 600px) { html.js #en-vivo-radio:empty { min-height: 565px; } }
 }

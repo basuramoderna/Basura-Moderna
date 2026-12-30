@@ -17,7 +17,12 @@
     ventana.dataset.vista = nombre;
     botonesVista.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.vista === nombre)));
   }
-  botonesVista.forEach(b => b.addEventListener("click", () => { vista(b.dataset.vista); window.sonidoEfecto?.("mensaje", { volumen: .142 }); }));
+  // 18.11: pasar a Contactos suena a «se conectó» de Messenger; volver al Cartel, a mensaje
+  botonesVista.forEach(b => b.addEventListener("click", () => {
+    vista(b.dataset.vista);
+    if (b.dataset.vista === "contactos") window.sonidoEfecto?.("conectado", { volumen: .119 });
+    else window.sonidoEfecto?.("mensaje", { volumen: .142 });
+  }));
   botonesVista.forEach(b => { b.dataset.sonidoPropio = ""; });
   vista("cartel");  // 18.3: se abre en el cartel
 
@@ -128,9 +133,9 @@
     else foto.append(nodo("span", "messenger-iniciales", c.a.nombre.replace(/[^\p{L}\p{N} ]/gu, "").split(/\s+/).slice(0, 2).map(p => p[0]).join("").toUpperCase()));
     const titulo = nodo("div", "messenger-para");
     if (c) {
-      titulo.append(nodo("p", "messenger-para-rotulo", "Para:"), nodo("h3", "", c.a.nombre), nodo("p", "messenger-para-estado estado-" + c.estado, "● " + ESTADOS[c.estado][0] + ([c.a.ciudad, c.a.region].filter(Boolean).length ? " · " + [c.a.ciudad, c.a.region].filter(Boolean).join(", ") : "")));
+      titulo.append(nodo("p", "messenger-para-rotulo", "Para:"), nodo("h2", "", c.a.nombre), nodo("p", "messenger-para-estado estado-" + c.estado, "● " + ESTADOS[c.estado][0] + ([c.a.ciudad, c.a.region].filter(Boolean).length ? " · " + [c.a.ciudad, c.a.region].filter(Boolean).join(", ") : "")));
     } else {
-      titulo.append(nodo("p", "messenger-para-rotulo", "Conversación con"), nodo("h3", "", "LA RATA"), nodo("p", "messenger-para-estado estado-en-linea", "● en línea"));
+      titulo.append(nodo("p", "messenger-para-rotulo", "Conversación con"), nodo("h2", "", "LA RATA"), nodo("p", "messenger-para-estado estado-en-linea", "● en línea"));
     }
     cabeza.append(foto, titulo);
     const charlaCuerpo = nodo("div", "messenger-transcripcion");

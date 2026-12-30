@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="18.10">
+<html lang="es-CL" data-version="18.11">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,6 +11,8 @@
     <meta property="og:site_name" content="Basura Moderna">
     <meta property="og:title" content="Basura Moderna">
     <meta property="og:description" content="Colectivo artístico de la región de Valparaíso. Tocatas, archivo de afiches, Warén FM y Editorial Laucha.">
+    <meta property="og:url" content="https://basuramoderna.cl/">
+    <link rel="canonical" href="https://basuramoderna.cl/">
     <meta property="og:image" content="https://basuramoderna.cl/assets/compartir.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -59,19 +61,19 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=f3072b1d76">
+    <link rel="stylesheet" href="css/todo.css?v=929b27b780">
     <!-- /comun -->
     <!-- comun:scripts inicio -->
-    <script src="js/textos.js?v=adaa87354e" defer></script>
+    <script src="js/textos.js?v=afadc5669d" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
-    <script src="js/comun.js?v=c5e8a56b85" defer></script>
-    <script src="js/inicio.js?v=3cb5b0688e" defer></script>
-    <script src="js/y2k.js?v=dab9af26f3" defer></script>
-    <script src="js/ps2.js?v=cb3075252c" defer></script>
+    <script src="js/comun.js?v=8a444a3792" defer></script>
+    <script src="js/inicio.js?v=28f113d47d" defer></script>
+    <script src="js/y2k.js?v=09eb6264c3" defer></script>
+    <script src="js/ps2.js?v=8e508386fc" defer></script>
     <script src="js/webcore.js?v=b3d9d6e415" defer></script>
-    <script src="js/ventanitas.js?v=003221040a" defer></script>
+    <script src="js/ventanitas.js?v=ff16ffb7ef" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
-    <script src="js/logros.js?v=d4a9775709" defer></script>
+    <script src="js/logros.js?v=045a581f34" defer></script>
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
@@ -134,7 +136,7 @@
         <!-- 16.0: un botón que va abriendo el manifiesto en ventanas, una cada 1,3 s, con fotos entremedio
              (textos y fotos de data/inicio.json) -->
         <div class="escritorio-manifiesto" id="escritorio-manifiesto">
-          <button class="boton-descubrir" type="button" aria-label="Descubrir qué es Basura Moderna" aria-describedby="estado-manifiesto"><span class="boton-descubrir-barra" aria-hidden="true">manifiesto_setup.exe</span><span class="boton-descubrir-texto"><span class="boton-descubrir-accion">Descubrir</span></span><span class="boton-descubrir-progreso" aria-hidden="true"></span></button>
+          <button class="boton-descubrir" type="button" aria-label="manifiesto_setup.exe: Descubrir qué es Basura Moderna" aria-describedby="estado-manifiesto"><span class="boton-descubrir-barra" aria-hidden="true">manifiesto_setup.exe</span> <span class="boton-descubrir-texto"><span class="boton-descubrir-accion">Descubrir</span></span><span class="boton-descubrir-progreso" aria-hidden="true"></span></button>
           <p class="solo-lector" id="estado-manifiesto" role="status"></p>
           <img class="pegatina mano-senala mano-izq" src="assets/drive/mano-1.webp" alt="" width="87" height="120" aria-hidden="true">
           <img class="pegatina mano-senala mano-der" src="assets/drive/mano-2.webp" alt="" width="87" height="120" aria-hidden="true">
@@ -167,7 +169,7 @@
           <div class="tarjeta-sd-marco">
           <div class="tarjeta-sd">
             <div class="sd-etiqueta">
-              <button class="nombre-partida sd-titulo" type="button" aria-label="Ponerle nombre a tu memory card"><span class="etiqueta-texto">[[MEMORYCARD]]</span></button>
+              <button class="nombre-partida sd-titulo" type="button" aria-label="MEMORYCARD: ponerle nombre a tu memory card"><span class="etiqueta-texto">[[MEMORYCARD]]</span></button>
               <p class="sd-ayuda">Presiona un nodo para ver sus logros</p>
               <div class="lista-logros" id="lista-logros"></div>
               <div class="sd-banda"><img src="assets/marcas/bm-letras-blanco-760.webp" alt="" width="760" height="230" loading="lazy" aria-hidden="true"></div>
@@ -184,14 +186,14 @@
             <button class="etiqueta-borrar" type="button" aria-label="Borrar lo dibujado en el sticker" hidden>✕ borrar rayas</button>
           </div>
           <div class="memoria-foto">
-            <button class="perfil-partida" type="button" aria-label="Elegir tu imagen de perfil" aria-expanded="false"><img src="assets/drive/perfil/rata.webp" alt="" width="64" height="64"><span class="perfil-ayuda" aria-hidden="true">Haz clic para cambiar tu foto</span></button>
+            <button class="perfil-partida" type="button" aria-label="Toca para cambiar tu foto de perfil" aria-expanded="false"><img src="assets/drive/perfil/rata.webp" alt="" width="64" height="64"><span class="perfil-ayuda" aria-hidden="true">Toca para cambiar tu foto</span></button>
           </div>
           <div class="memoria-datos">
             <div class="logros-cabeza">
               <canvas width="72" height="72" aria-hidden="true"></canvas>
               <div class="contador-logros" id="contador-logros">
                 <span class="contador-etiqueta">MEMORY CARD (BM1) / RANURA 6</span>
-                <span class="contador-numero">00 / 60</span>
+                <span class="contador-numero">00 / 104</span>
                 <span class="contador-barra" aria-hidden="true"><i></i></span>
               </div>
               <canvas class="torres-memoria" width="132" height="72" aria-hidden="true"></canvas>
