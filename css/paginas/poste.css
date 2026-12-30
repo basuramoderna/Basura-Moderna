@@ -34,16 +34,22 @@
     gap: 8px;
     min-width: 0;
     padding: 6px 10px;
+    /* 19.2: toda la consola es del cromo de la cápsula de los botones (css/componentes/botones.css), con su huincha */
     background:
       repeating-linear-gradient(-45deg, #0b0b0b 0 9px, var(--amarillo) 9px 18px) bottom / 100% 4px no-repeat,
-      linear-gradient(#1b1b1d, #0b0b0c);
+      linear-gradient(180deg, #fdfdfd 0%, #cfcfcf 38%, #7a7a7a 52%, #bdbdbd 100%);
     border-bottom: 2px solid #000;
+    box-shadow: inset 0 1px 0 #fff;
   }
   .poste-mandos .controles-banner {
     position: static;
     display: flex;
     gap: 6px;
     margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
     transform: none;
   }
   /* 19.1: en computador va arriba de la columna del plano, bajo el menú rojo (el menú queda igual que en las demás
@@ -54,7 +60,8 @@
       top: -12px;
       z-index: 3;
       margin: -12px -12px 12px;
-      padding: 6px 8px 9px;
+      padding: 6px 10px 9px;
+      justify-content: flex-end;  /* 19.2: a la derecha, que el «● REC» del visor quede libre a la izquierda */
     }
   }
 
@@ -122,6 +129,8 @@
   }
   .poste-plano .panel-local:not(.vacio) :is(h3, h4, p, time) { color: var(--hoja-tinta); }
   .poste-plano .panel-sigla { background: var(--acento); color: #fff; }
+  /* 19.2: en Noctanasia la dirección va en su franja negra: letra clara (quedaba negro sobre negro) */
+  :root:not([data-paleta]) .poste-plano .panel-local:not(.vacio) .panel-direccion { color: #f1f0e9; }
   :root:is(*, [data-paleta]) .poste-plano .panel-lista {
     background: color-mix(in srgb, var(--hoja-tinta) 6%, var(--hoja));
     color: var(--hoja-tinta);
@@ -211,7 +220,7 @@
     transform: translateX(calc(var(--i) * -100% / var(--n)));
   }
   .muro-panel {
-    --lado: clamp(24px, 5vw, 96px);  /* 19.1: más margen a los lados */
+    --lado: clamp(34px, 6.5vw, 124px);  /* 19.1: más margen a los lados */
     flex: 0 0 calc(100% / var(--n));
     min-width: 0;
     box-sizing: border-box;
@@ -311,10 +320,10 @@
     height: auto;
     pointer-events: none;
   }
-  /* el aviso del HUD, como etiqueta bajo el título, con su línea al año */
-  .muro-cabeza .anotacion { z-index: 4; }
-  .muro-cabeza .anotacion :is(svg, .anotacion-punto) { display: none; }  /* aquí es una etiqueta: sin la línea */
-  .muro-cabeza .anotacion-caja { display: flex; flex-wrap: wrap; gap: 0 .7em; max-width: 70%; padding: 3px 8px 2px; font-size: 13px; }
+  /* 19.2: el aviso del HUD, solo en XSIEMPRE: una etiqueta pegada abajo a la derecha del buscador, sin línea */
+  .muro-panel > .anotacion { position: relative; z-index: 4; inset: auto; display: flex; justify-content: flex-end; height: auto; margin: -10px 6px 22px 0; }
+  .muro-panel > .anotacion :is(svg, .anotacion-punto) { display: none; }
+  .muro-panel > .anotacion .anotacion-caja { position: static; display: flex; flex-wrap: wrap; gap: 0 .7em; max-width: 70%; padding: 3px 8px 2px; font-size: 13px; transform: rotate(-.5deg); }
 
   /* el buscador: un aviso fotocopiado pegado con scotch, con su etiqueta de sistema */
   .muro-ranura { position: relative; z-index: 3; }
@@ -456,11 +465,8 @@
   .poste .combo-lista li { padding: 6px 10px; cursor: var(--cursor-mano); }
   .poste .combo-lista li:is(:hover, [aria-selected="true"]) { background: var(--hoja-tinta); color: var(--hoja); }
   .poste .muro-buscador.copia .combo-lista { display: none; }
-  :root:is(*, [data-paleta]) .poste .filtros .enlace-linea {
-    color: var(--hoja-tinta);
-    font: 400 .95rem/1 "BM Plumon", var(--letra-texto);
-    text-decoration: underline wavy color-mix(in srgb, var(--acento) 80%, transparent);
-  }
+  /* 19.2: «Limpiar filtros» es un botón de sistema, del alto de los campos */
+  .poste .filtros .filtros-limpiar { align-self: end; min-height: 38px; margin-bottom: 1px; }
 
   /* ---- los afiches, de a 5 (19.1) ---- */
   :root:is(*, [data-paleta]) .poste .muro-afiches {
@@ -701,6 +707,22 @@
   .poste-marca small { font: 700 13px/1 var(--mono); opacity: .85; }
   .poste-marca[aria-current="true"] b { color: var(--acento); text-shadow: 1px 1px 0 #000; }
   .poste-marca:is(:hover, :focus-visible) b { text-decoration: underline 3px; }
+  /* 19.2: en Noctanasia (sin estilo elegido), más aire en la regla: las rayitas, el riel y la perilla más finos, los
+     años un poco más chicos y separados. La regla mide lo mismo. */
+  @media (min-width: 1000px) {
+    :root:not([data-paleta]) .poste-regla {
+      background:
+        repeating-linear-gradient(90deg, var(--hoja-tinta) 0 1px, transparent 1px 8px) 0 0 / 100% 4px no-repeat,
+        repeating-linear-gradient(90deg, var(--hoja-tinta) 0 2px, transparent 2px 40px) 0 0 / 100% 8px no-repeat,
+        linear-gradient(color-mix(in srgb, var(--amarillo) 70%, var(--hoja)), color-mix(in srgb, var(--amarillo) 45%, var(--hoja)));
+    }
+    :root:not([data-paleta]) .poste-regla::before { top: 5px; height: 4px; }
+    :root:not([data-paleta]) .poste-anios { --perilla: 22px; }
+    :root:not([data-paleta]) .poste-perilla { height: 15px; }
+    :root:not([data-paleta]) .poste-marca { gap: 4px; padding-bottom: 6px; }
+    :root:not([data-paleta]) .poste-marca b { font-size: clamp(.92rem, 1.1vw, 1.15rem); letter-spacing: .1em; }
+    :root:not([data-paleta]) .poste-marca small { font-weight: 400; opacity: .75; }
+  }
   .poste-deslizador {
     position: absolute;
     z-index: 2;
@@ -828,7 +850,7 @@
     .poste .muro-titulo { flex-direction: column; gap: 4px; padding: 14px 4% 8px; }
     .poste .muro-marca-caja { width: min(90cqw, 50cqh * 1400 / 454); }
     .poste .muro-anio { width: min(60cqw, 40cqh * 419 / 243); }
-    .poste .muro-cabeza .anotacion { display: none; }
+    .poste .muro-panel > .anotacion { display: none; }
     .poste .muro-cabeza .cinta-diagonal { top: 6px; right: -460px; width: 1000px; font-size: 9px; padding: 3px 0 2px; }
     .poste .muro-cabeza .estrella-cromo { display: none; }
     .poste-scan { display: none; }

@@ -333,6 +333,9 @@
   .pin-circuito.elegido b {
     transform: scale(1.12);
   }
+  /* 19.2: el punto exacto del local elegido también se pone ácido, que se vea a cuál apunta */
+  .pin-circuito.elegido .punto-exacto { background: var(--acido); border-color: var(--negro-profundo); }
+  .pin-circuito.elegido { z-index: 1000 !important; }
   /* Panel del local */
   .panel-local {
     display: flex;
