@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 19.5
+# BASURAMODERNA.CL VERSIÓN 19.6
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
