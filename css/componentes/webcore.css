@@ -671,13 +671,31 @@
     box-shadow: 0 0 0 3px #ffe14a, 10px 10px 0 3px #ff3b30, 0 20px 50px rgba(0, 0, 0, .6);
   }
   .basuraware-barra {
-    padding: 6px 10px 5px;
+    display: flex;  /* 19.9: con Pausa y Menú siempre a mano */
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px 4px 10px;
     border-radius: 6px 6px 0 0;
     background: var(--barra-ventana-xp);
     color: #fff;
     font: 700 14px/1.2 var(--letra-pixel);
     text-shadow: 1px 1px 0 var(--rojo-sombra);
   }
+  .basuraware-barra span { flex: 1; }
+  .basuraware-boton {
+    min-height: 28px;
+    padding: 2px 12px;
+    border: 2px solid #000;
+    background: #d4d0c8;
+    color: #000;
+    font: 700 14px/1 var(--letra-pixel);
+    text-shadow: none;
+    cursor: var(--cursor-mano);
+    box-shadow: inset -2px -2px 0 #808080, inset 2px 2px 0 #fff;
+  }
+  .basuraware-boton:active { box-shadow: inset 2px 2px 0 #808080; }
+  .basuraware-boton[aria-disabled="true"] { opacity: .55; }
+  .basuraware-boton:focus-visible { outline: 3px solid #ffe14a; outline-offset: 1px; }
   .basuraware-lienzo {
     display: block;
     width: 100%;
