@@ -22,15 +22,15 @@
         if (tema && tema.cursor && tema.cursor !== "basura") document.documentElement.setAttribute("data-cursor", tema.cursor);
       } catch (e) {}
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=e699e673c7">
+    <link rel="stylesheet" href="css/todo.css?v=09c80fd053">
     <script src="js/textos.js" defer></script>
-    <script src="js/senal.js?v=2d3268efe8" defer></script>
-    <script src="js/radio.js?v=beada4b7f1" defer></script>
+    <script src="js/senal.js?v=f42f958ded" defer></script>
+    <script src="js/radio.js?v=08f6057e70" defer></script>
   </head>
   <body class="pagina-senal">
     <main class="ipod" id="senal" aria-label="66.6 en vivo">
-      <!-- 19.7: el sticker de la rata es adorno -->
-      <img class="ipod-sticker" src="assets/decoracion/sticker-rata-roja.webp" alt="" width="58" height="64">
+      <!-- 19.7: los stickers son adorno; los pone js/senal.js según el estilo de BM//OS -->
+      <div class="ipod-stickers" aria-hidden="true"></div>
       <div class="ipod-pantalla">
         <p class="ipod-estado"><span class="ipod-en-vivo">EN VIVO</span><span class="ipod-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><img class="ipod-logo" src="assets/marcas/waren-blanco.webp" alt="" width="16" height="16"><span class="ipod-pila" aria-hidden="true"></span></p>
         <div class="ipod-video"></div>

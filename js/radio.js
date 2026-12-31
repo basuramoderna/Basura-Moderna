@@ -851,6 +851,7 @@ function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
       marco = document.createElement("iframe");
       listo = false;
       marco.title = "66.6 EN VIVO en YouTube";
+      marco.tabIndex = -1;  // 19.7: ni con el teclado se llega al video
       marco.allow = "autoplay; encrypted-media";
       // del mínimo de YouTube (200 × 200), y sin mouse (decisión del colectivo, 24-12): no se puede tocar ni
       // sale la info de YouTube al pasar encima

@@ -15,6 +15,50 @@ function externo(texto, destino, clase) {
   return Object.assign(nodo("a", clase, texto), { href: destino, target: "_blank", rel: "noopener noreferrer" });
 }
 
+// 19.7: los stickers del iPod, distintos para cada estilo de BM//OS. Van en cinco lugares fijos del cuerpo (a los
+// lados de la rueda y abajo a la derecha), nunca encima de la pantalla, la cinta ni las teclas.
+// Cada uno: [imagen, ancho, giro] o [{texto, clase}, ancho, giro]; clase = parche | sello | redondo | lcd.
+// «rect» al final: imagen rectangular (botón 88 × 31), con borde blanco recortado en vez del contorno.
+const D = "assets/drive/", DECO = "assets/decoracion/";
+const STICKERS = {
+  basura: [[DECO + "sticker-rata-roja.webp", 58, -12], [{ texto: "SANTIAGO NO ES CHILE", clase: "parche" }, 86, 8],
+    [D + "icono-avatar.webp", 56, 10], [DECO + "boton-valparaiso-antifascista.png", 72, -14, "rect"], [DECO + "estrella-cromo.png", 40, 0]],
+  aero: [[D + "icono-globo.webp", 62, -6], [D + "escritorio-arroba.webp", 58, 12],
+    [D + "escritorio-globo-chat.webp", 56, 8], [D + "email.webp", 60, -10], [D + "win-check.webp", 38, 6]],
+  mate: [[{ texto: ">_ sudo rm -rf /", clase: "lcd" }, 80, -6], [D + "win-computador.webp", 60, 8],
+    [D + "icono-error.webp", 50, -8], [DECO + "boton-sin-rastreo.png", 72, 10, "rect"], [{ texto: "C:\\>", clase: "lcd" }, 44, 4]],
+  w2k: [[D + "win-alerta.webp", 56, -8], [D + "win-cd.webp", 58, 14],
+    [D + "win-carpeta.webp", 60, 6], [D + "mano-1.webp", 52, -12], [D + "win-reloj-arena.webp", 30, 10]],
+  calico: [[D + "gato-brillo.webp", 72, -8], [D + "estrella-colores.webp", 60, 10],
+    [D + "icono-gato.webp", 56, 12], [{ texto: "miau", clase: "redondo" }, 58, -10], [D + "icono-sonrisa.webp", 36, 8]],
+  acido: [[D + "icono-biopeligro.webp", 62, -10], [D + "smiley-hipnotico.webp", 56, 8],
+    [D + "cabeza-alien.webp", 60, 10], [{ texto: "PELIGRO 7000 R", clase: "parche" }, 80, -8], [{ texto: "uwu", clase: "redondo" }, 42, 6]],
+  oro: [[D + "icono-dientes.webp", 62, -8], [DECO + "estrella-cromo-anillo.png", 60, 12],
+    [D + "win-llave.webp", 34, 24], [{ texto: "BLIN BLIN", clase: "parche" }, 72, -10], [D + "escritorio-disco.webp", 42, 6]],
+  sinte: [[D + "estrella-rayos.webp", 66, 0], [D + "dragon.webp", 74, -8, "rect"],
+    [D + "dragon-ese.webp", 76, 10], [{ texto: "1986", clase: "parche" }, 70, -12], [{ texto: "VHS", clase: "lcd" }, 42, 6]],
+  abisal: [[D + "pez.webp", 72, -10], [{ texto: "S.O.S.", clase: "parche" }, 62, 6],
+    [D + "icono-espiral.webp", 50, 10], [{ texto: "6666 m BAJO EL MAR", clase: "sello" }, 82, -8], [D + "icono-pregunta.webp", 34, 8]],
+  carton: [[DECO + "boton-diy.png", 72, -10, "rect"], [{ texto: "FRÁGIL", clase: "sello" }, 70, 12],
+    [DECO + "boton-laucha.png", 72, 8, "rect"], [{ texto: "ESTE LADO ARRIBA ↑", clase: "sello" }, 80, -8], [D + "mano-2.webp", 40, 10]],
+  fotocopia: [[DECO + "boton-basura-moderna.png", 72, -8, "rect"], [D + "texto-chino.webp", 62, 6],
+    [D + "icono-sonrisa.webp", 54, 10], [{ texto: "PROHIBIDO FOTOCOPIAR", clase: "sello" }, 88, -10], [DECO + "estrella-cromo.png", 36, 0]]
+};
+function pegarStickers() {
+  const caja = document.querySelector(".ipod-stickers");
+  if (!caja) return;
+  const lista = STICKERS[document.documentElement.dataset.paleta] || STICKERS.basura;
+  caja.replaceChildren(...lista.map(([que, ancho, giro, forma]) => {
+    const pieza = typeof que === "string"
+      ? Object.assign(nodo("img", "ipod-st" + (forma === "rect" ? " ipod-st-rect" : "")), { src: que, alt: "", decoding: "async" })
+      : nodo("span", "ipod-st ipod-st-" + que.clase, que.texto);
+    pieza.style.cssText = "--ancho:" + ancho + "px;--giro:" + giro + "deg";
+    return pieza;
+  }));
+}
+addEventListener("DOMContentLoaded", pegarStickers);
+new MutationObserver(pegarStickers).observe(document.documentElement, { attributes: true, attributeFilter: ["data-paleta"] });
+
 addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.json()).then(({ enVivo: vivo = {} }) => {
   const $ = s => document.querySelector(s);
   const pantalla = $(".ipod-video"), cinta = $(".ipod-cinta-texto"), relleno = $(".ipod-avance span"), avance = $(".ipod-avance");
@@ -41,7 +85,9 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
     if (cinta.dataset.largo === largo) return;
     cinta.dataset.largo = largo;
     cinta.textContent = largo + "  ·  " + largo + "  ·  ";
-    cinta.style.setProperty("--dura", Math.max(8, largo.length * .28) + "s");
+    const dura = Math.max(8, largo.length * .28);
+    cinta.style.setProperty("--dura", dura + "s");
+    cinta.style.setProperty("--pasos", Math.round(dura * 9));  // 19.7: a saltos, ~9 cuadros por segundo, como un LCD barato
     cinta.classList.add("corre");
   };
   setInterval(() => { pedazo++; if (quieto()) pintarCinta(); }, 3500);
