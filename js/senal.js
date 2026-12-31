@@ -65,7 +65,9 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   const play = $(".ipod-play"), freq = $(".ipod-freq"), mute = $(".ipod-mute");
   const listas = listasDeFrecuencia((vivo.temas || []).filter(t => t.id && t.segundos > 0 && !t.bloqueado));
   if (!listas.length || !Date.parse(vivo.inicio)) { cinta.textContent = "66.6 · SIN SEÑAL"; document.body.classList.add("sin-senal"); return; }
-  let k = 0, [letra, temas] = listas[0], nivel = VOLUMEN_INICIAL, mudo = false, aviso = null;
+  // 19.7: ?debug_frecuencia=B (desde debugeardo) parte en esa frecuencia
+  let k = Math.max(0, listas.findIndex(([f]) => f === new URLSearchParams(location.search).get("debug_frecuencia")));
+  let [letra, temas] = listas[k], nivel = VOLUMEN_INICIAL, mudo = false, aviso = null;
   const reproductor = reproductorEnVivo(temas, vivo.inicio, () => pintarPlay());
   // 19.7: el dial de letras bajo la franja roja: las frecuencias que hay, con la que suena prendida
   const dial = [...document.querySelectorAll(".ipod-dial li")];
@@ -167,7 +169,7 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   // 18.11: lo escuchado aquí también suma para OYENTE DE FONDO y las 66 horas. Esta ventana no carga los logros:
   // deja los minutos anotados (bm-senal-minutos, bm-senal-oyente30) y js/logros.js los suma en la página abierta.
   let segundos = 0;
-  setInterval(() => {
+  if (!document.documentElement.hasAttribute("data-prueba")) setInterval(() => {
     segundos = reproductor.reproduciendo ? segundos + 1 : 0;
     try {
       if (segundos && segundos % 60 === 0) localStorage.setItem("bm-senal-minutos", String((Number(localStorage.getItem("bm-senal-minutos")) || 0) + 1));

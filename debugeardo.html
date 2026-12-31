@@ -67,6 +67,9 @@
       .rot-semana td:first-child { white-space: nowrap; }
       .rot-semana.al-aire td { background: #1d2410; }
       .rot-semana ul { margin: 0; padding-left: 18px; }
+      h3 { margin: 24px 0 8px; color: var(--hueso); font: 400 20px/1.1 "BM Sistema", monospace; }
+      #frec-revisar li { margin-bottom: 4px; }
+      input[type="datetime-local"] { min-height: 40px; padding: 0 10px; border: 2px solid var(--hueso); background: #000; color: var(--hueso); font: 400 16px/1 "BM Sistema", monospace; color-scheme: dark; }
       .rot-estado { display: inline-block; padding: 2px 8px; background: var(--rojo); color: #101010; font: 400 14px/1.2 "BM Sistema", monospace; }
     </style>
   </head>
@@ -76,6 +79,7 @@
       <p>Herramientas de prueba del colectivo, todas en un lugar. No guardan nada ni cambian nada del sitio.</p>
       <ul class="indice">
         <li><a href="#radio">66.6 EN VIVO</a></li>
+        <li><a href="#frecuencias">Frecuencias e iPod</a></li>
         <li><a href="#tarjetas">Tarjetas</a></li>
         <li><a href="#rotacion">Rotación semanal</a></li>
       </ul>
@@ -86,6 +90,7 @@
         <button type="button" class="principal" id="probar">Probar todo</button>
         <button type="button" id="detener" disabled>Detener</button>
         <button type="button" id="copiar" disabled>Copiar la lista</button>
+        <label>Cuáles <select id="probar-frecuencia"><option value="">Todas</option></select></label>
       </div>
       <ul class="puntaje" aria-live="polite">
         <li>Revisados <b id="n-revisados">0</b></li>
@@ -102,9 +107,32 @@
         <figcaption id="visor-rotulo"></figcaption>
       </figure>
       <table>
-        <thead><tr><th>#</th><th>Canción</th><th>Qué pasa</th><th>Link</th><th><span class="vacio">Mirar</span></th></tr></thead>
-        <tbody id="fallas"><tr><td colspan="5" class="vacio">Todavía nada.</td></tr></tbody>
+        <thead><tr><th>#</th><th>Frec.</th><th>Canción</th><th>Qué pasa</th><th>Link</th><th><span class="vacio">Mirar</span></th></tr></thead>
+        <tbody id="fallas"><tr><td colspan="6" class="vacio">Todavía nada.</td></tr></tbody>
       </table>
+      </section>
+      <section class="herramienta" id="frecuencias" aria-labelledby="titulo-frecuencias">
+        <h2 id="titulo-frecuencias">prueba_de_frecuencias.exe</h2>
+        <p>Qué suena en cada frecuencia de la 66.6 a la hora que elijas, con la misma cuenta que usan la radio y el iPod (todxs oyen lo mismo a la misma hora). Abajo, lo que conviene revisar en la planilla y el iPod con cualquier estilo. No cambia nada guardado.</p>
+        <div class="rot-mandos">
+          <label>Hora (la de este computador)<input type="datetime-local" id="frec-hora" step="1"></label>
+          <button type="button" id="frec-ahora">Ahora</button>
+          <label><input type="checkbox" id="frec-vivo" checked> Seguir la hora</label>
+        </div>
+        <p id="estado-frecuencias" role="status">Cargando…</p>
+        <table>
+          <thead><tr><th>Frec.</th><th>Temas</th><th>Suena</th><th>Después</th></tr></thead>
+          <tbody id="frec-tabla"></tbody>
+        </table>
+        <h3>Revisar en la planilla</h3>
+        <ul id="frec-revisar"></ul>
+        <h3>El iPod</h3>
+        <div class="rot-mandos">
+          <label>Estilo <select id="ipod-estilo"></select></label>
+          <label>Frecuencia <select id="ipod-frecuencia"></select></label>
+          <button type="button" class="principal" id="ipod-abrir">Abrir el iPod</button>
+        </div>
+        <p>Se abre en su ventanita de siempre, con ese estilo y esa frecuencia, sin cambiar el estilo guardado ni sumar minutos escuchados.</p>
       </section>
       <section class="herramienta" id="tarjetas" aria-labelledby="titulo-tarjetas">
       <h2 id="titulo-tarjetas">prueba_de_tarjetas.exe</h2>
@@ -195,7 +223,6 @@
 
         function pintar() {
           for (const k of ["revisados", "bien", "error", "nocarga", "duracion"]) $("n-" + k).textContent = cuenta[k] || 0;
-          $("avance").max = temas.length || 1;
           $("avance").value = cuenta.revisados || 0;
           const filas = fallas.map(f => {
             const tr = document.createElement("tr");
@@ -204,7 +231,7 @@
             link.target = "_blank";
             link.rel = "noopener";
             link.textContent = f.tema.id;
-            for (const texto of [String(f.tema.n), f.tema.titulo, f.motivo]) { const td = document.createElement("td"); td.textContent = texto; tr.append(td); }
+            for (const texto of [String(f.tema.n), f.tema.frecuencia || "X", f.tema.titulo, f.motivo]) { const td = document.createElement("td"); td.textContent = texto; tr.append(td); }
             const td = document.createElement("td"); td.append(link); tr.append(td);
             const ver = document.createElement("button");
             ver.type = "button";
@@ -215,7 +242,7 @@
             tr.classList.toggle("mirando", mirando === f.tema.id);
             return tr;
           });
-          if (!filas.length) { const tr = document.createElement("tr"); tr.innerHTML = '<td colspan="5" class="vacio">Ninguna falla.</td>'; filas.push(tr); }
+          if (!filas.length) { const tr = document.createElement("tr"); tr.innerHTML = '<td colspan="6" class="vacio">Ninguna falla.</td>'; filas.push(tr); }
           $("fallas").replaceChildren(...filas);
           $("copiar").disabled = !fallas.length;
         }
@@ -252,7 +279,10 @@
           return apartados;
         }
 
+        // 19.7: probar todo o solo una frecuencia (las de la columna «Frecuencia» de la planilla)
+        const elegidos = () => temas.filter(t => !$("probar-frecuencia").value || t.frecuencia === $("probar-frecuencia").value);
         $("probar").addEventListener("click", async () => {
+          const lista = elegidos();
           corriendo = true;
           cuenta = {};
           fallas.length = 0;
@@ -260,27 +290,30 @@
           $("probar").disabled = true;
           $("detener").disabled = false;
           const t0 = performance.now();
-          $("estado").textContent = "Probando " + temas.length + " videos…";
-          const apartados = await pasada(temas, ESPERA);
+          $("avance").max = lista.length || 1;
+          $("estado").textContent = "Probando " + lista.length + " videos…";
+          const apartados = await pasada(lista, ESPERA);
           if (corriendo && apartados.length) {
             $("estado").textContent = "Repasando " + apartados.length + " que no contestaron en 2 s…";
             await pasada(apartados, ESPERA_REPASO);
           }
           const segundos = Math.round((performance.now() - t0) / 1000);
-          $("estado").textContent = (corriendo ? "Listo" : "Detenido") + ": " + (cuenta.revisados || 0) + " de " + temas.length + " revisados en " + segundos + " s.";
+          $("estado").textContent = (corriendo ? "Listo" : "Detenido") + ": " + (cuenta.revisados || 0) + " de " + lista.length + " revisados en " + segundos + " s.";
           corriendo = false;
           $("probar").disabled = false;
           $("detener").disabled = true;
         });
         $("detener").addEventListener("click", () => { corriendo = false; $("estado").textContent = "Deteniendo…"; });
         $("copiar").addEventListener("click", async () => {
-          const texto = fallas.map(f => [f.tema.n, f.tema.titulo, f.motivo, "https://www.youtube.com/watch?v=" + f.tema.id].join("\t")).join("\n");
+          const texto = fallas.map(f => [f.tema.n, f.tema.frecuencia || "X", f.tema.titulo, f.motivo, "https://www.youtube.com/watch?v=" + f.tema.id].join("\t")).join("\n");
           try { await navigator.clipboard.writeText(texto); $("estado").textContent = "Lista copiada: " + fallas.length + " filas (se pegan en la planilla)."; }
           catch { $("estado").textContent = "No se pudo copiar: selecciona la tabla a mano."; }
         });
 
         fetch("data/radio.json").then(r => r.json()).then(d => {
           temas = (d.enVivo?.temas || []).map((t, i) => ({ ...t, n: i + 1 }));
+          const letras = [...new Set(temas.map(t => t.frecuencia).filter(Boolean))].sort();
+          $("probar-frecuencia").append(...letras.map(f => new Option("66.6" + f + " (" + temas.filter(t => t.frecuencia === f).length + ")", f)));
           $("estado").textContent = temas.length + " videos en la lista. Aprieta «Probar todo».";
           pintar();
         }).catch(() => { $("estado").textContent = "No se pudo leer data/radio.json."; $("probar").disabled = true; });
@@ -409,6 +442,71 @@
           $("rot-dia").value = hoy();
           pintar();
         }).catch(() => { $("estado-rotacion").textContent = "No se pudo leer data/radio.json."; });
+      })();
+    </script>
+    <script src="js/textos.js"></script>
+    <script src="js/radio.js"></script>
+    <script>
+      (() => {
+        // 19.7: usa enElAire, listasDeFrecuencia y nombreFrecuencia de js/radio.js, con el mismo filtro que el iPod
+        const $ = id => document.getElementById(id);
+        const ESTILOS = ["basura", "aero", "mate", "w2k", "calico", "acido", "oro", "sinte", "abisal", "carton", "fotocopia"];
+        const reloj = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+        const local = ms => { const d = new Date(ms - new Date(ms).getTimezoneOffset() * 6e4); return d.toISOString().slice(0, 19); };
+        let vivo = null, listas = [];
+        function pintar() {
+          const ms = Date.parse($("frec-hora").value) || Date.now();
+          $("frec-tabla").replaceChildren(...listas.map(([f, temas]) => {
+            const tr = document.createElement("tr"), celdas = [0, 1, 2, 3].map(() => document.createElement("td"));
+            const total = temas.reduce((s, t) => s + t.segundos, 0);
+            celdas[0].textContent = "66.6" + f + " · " + nombreFrecuencia(f);
+            celdas[1].textContent = temas.length + " (" + Math.round(total / 3600 * 10) / 10 + " h)";
+            const ahora = enElAire(temas, vivo.inicio, ms);
+            celdas[2].textContent = temas[ahora.i].titulo + " · va en " + reloj(ahora.segundo) + " de " + reloj(temas[ahora.i].segundos);
+            const ul = document.createElement("ul");
+            for (let t = ms + ahora.queda * 1000 + 500, n = 0; n < 3; n++) {
+              const sigue = enElAire(temas, vivo.inicio, t);
+              ul.append(Object.assign(document.createElement("li"), { textContent: new Date(t).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }) + " · " + temas[sigue.i].titulo }));
+              t += sigue.queda * 1000 + 500;
+            }
+            celdas[3].append(ul);
+            tr.append(...celdas);
+            return tr;
+          }));
+          $("estado-frecuencias").textContent = "A las " + new Date(ms).toLocaleString("es-CL", { hourCycle: "h23" }) + ". La señal partió el " + new Date(vivo.inicio).toLocaleString("es-CL", { hourCycle: "h23" }) + ".";
+        }
+        function revisar(todos) {
+          const fuera = todos.filter(t => !(t.id && t.segundos > 0 && !t.bloqueado));
+          const sinLetra = todos.filter(t => !t.frecuencia).length;
+          const veces = new Map();
+          for (const t of todos) if (t.id) veces.set(t.id, (veces.get(t.id) || 0) + 1);
+          const repetidos = todos.filter((t, i) => veces.get(t.id) > 1 && todos.findIndex(u => u.id === t.id) === i);
+          const deArtista = new Map();
+          for (const t of todos) { const a = artistaDe(t); if (a && t.frecuencia) deArtista.set(a, new Set([...(deArtista.get(a) || []), t.frecuencia])); }
+          const mezclados = [...deArtista].filter(([, f]) => f.size > 1);
+          const puntos = [
+            fuera.length ? fuera.length + " no suenan (bloqueados, sin link o sin duración): " + fuera.map(t => t.titulo || t.id || "sin título").join(" · ") : "Todos los temas tienen link y duración.",
+            sinLetra + " temas sin frecuencia: solo suenan en la 66.6X.",
+            repetidos.length ? "Link repetido en más de una fila: " + repetidos.map(t => t.titulo).join(" · ") : "Ningún link repetido.",
+            mezclados.length ? "Artistas en más de una frecuencia (en la 66.6X pueden sonar más seguido, porque ahí se separan frecuencias y no artistas): " + mezclados.map(([a, f]) => a + " (" + [...f].sort().join(", ") + ")").join(" · ") : "Cada artista está en una sola frecuencia."
+          ];
+          $("frec-revisar").replaceChildren(...puntos.map(p => Object.assign(document.createElement("li"), { textContent: p })));
+        }
+        $("frec-hora").addEventListener("input", () => { $("frec-vivo").checked = false; pintar(); });
+        $("frec-ahora").addEventListener("click", () => { $("frec-hora").value = local(Date.now()); $("frec-vivo").checked = true; pintar(); });
+        setInterval(() => { if (vivo && $("frec-vivo").checked) { $("frec-hora").value = local(Date.now()); pintar(); } }, 1000);
+        $("ipod-abrir").addEventListener("click", () => open("senal.html?debug_estilo=" + $("ipod-estilo").value + "&debug_frecuencia=" + $("ipod-frecuencia").value, "senal666", VENTANA_IPOD));
+        $("ipod-estilo").append(...ESTILOS.map(e => new Option(window.BM_TEXTOS?.textos?.["estilo." + e + ".nombre"] || e, e)));
+        fetch("data/radio.json").then(r => r.json()).then(d => {
+          vivo = d.enVivo || {};
+          const todos = vivo.temas || [];
+          listas = listasDeFrecuencia(todos.filter(t => t.id && t.segundos > 0 && !t.bloqueado));
+          if (!listas.length || !Date.parse(vivo.inicio)) { $("estado-frecuencias").textContent = "data/radio.json no trae temas o inicio de la señal."; return; }
+          $("ipod-frecuencia").append(...listas.map(([f]) => new Option("66.6" + f + " · " + nombreFrecuencia(f), f)));
+          $("frec-hora").value = local(Date.now());
+          revisar(todos);
+          pintar();
+        }).catch(() => { $("estado-frecuencias").textContent = "No se pudo leer data/radio.json."; });
       })();
     </script>
   </body>

@@ -20,11 +20,19 @@
         var tema = JSON.parse(localStorage.getItem("bm-tema") || "null");
         if (tema && tema.paleta && tema.paleta !== "basura") document.documentElement.setAttribute("data-paleta", tema.paleta);
         if (tema && tema.cursor && tema.cursor !== "basura") document.documentElement.setAttribute("data-cursor", tema.cursor);
+        // 19.7: ?debug_estilo=aero (desde debugeardo) muestra el iPod con ese estilo sin cambiar el guardado;
+        // en modo prueba no se anotan minutos escuchados
+        var prueba = new URLSearchParams(location.search).get("debug_estilo");
+        if (prueba && /^[a-z0-9]+$/.test(prueba)) {
+          if (prueba === "basura") document.documentElement.removeAttribute("data-paleta");
+          else document.documentElement.setAttribute("data-paleta", prueba);
+        }
+        if (prueba || location.search.indexOf("debug_frecuencia=") >= 0) document.documentElement.setAttribute("data-prueba", "");
       } catch (e) {}
     </script>
     <link rel="stylesheet" href="css/todo.css?v=09c80fd053">
     <script src="js/textos.js" defer></script>
-    <script src="js/senal.js?v=f42f958ded" defer></script>
+    <script src="js/senal.js?v=7fa32ed8c5" defer></script>
     <script src="js/radio.js?v=08f6057e70" defer></script>
   </head>
   <body class="pagina-senal">
