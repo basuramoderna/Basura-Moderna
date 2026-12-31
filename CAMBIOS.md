@@ -2,6 +2,29 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.9
+
+- **BASURAWARE, rehecho otra vez, más fiel a MINDWAVE** (estudié de nuevo tu video cuadro a cuadro; ver el encabezado de `js/basuraware.js`):
+  - **Menú principal** con PARTIDA NORMAL, PARTIDA CUSTOM, CONFIGURACIÓN y TUTORIAL. Se maneja con el mouse, el dedo o las flechas.
+  - **Partida normal:** todos los microjuegos seguidos y sin fin. Cada uno sale con la mente que lo hizo, al azar, como el modo sin fin de MINDWAVE: es una sola línea de microjuegos, y cambia de mente con un corte en tiras.
+  - **Partida custom:** se elige una de las 6 mentes y se juega solo con sus microjuegos y su jefe. Se completa con 30 victorias: sale «¡MENTE COMPLETA!» y queda marcada en el menú.
+  - **6 mentes,** cada una con su paleta (todo lo que sale en pantalla se trama a esos pocos colores), su interludio, su anfitrión que reacciona, sus vidas, su letrero, su transición y su música:
+    - BM//OS: el escritorio de los 2000, en 16 colores, con un monitor con cara;
+    - WARÉN FM: neón y grilla, con el logo que late;
+    - TOCATAS: afiches fotocopiados sobre cartón, números recortados y el público que salta;
+    - NOCTANASIA: rojo y negro con grano de crayón, ratas y basura;
+    - LAUCHA: fotocopia en tinta negra y roja;
+    - ABISAL, nueva: lo más hondo del mar, con sonar y burbujas.
+  - **El flujo de MINDWAVE:** interludio (puntaje, vidas y anfitrión al pulso) → letrero si toca → primero la estrella con el control → después la orden encima → transición con la forma de la mente → microjuego → conclusión → transición de vuelta.
+  - **Conclusiones:** cada microjuego muestra cómo termina, al ganar y al perder: el auto que se va o que explota, la rata aplastada o que se escapa riéndose, el PC que se apaga o la pantalla azul, el afiche pegado o en el charco…
+  - **Los 86 microjuegos y los 6 jefes, redibujados** en el estilo de su mente, con contornos gruesos, caras que reaccionan y una pista corta cuando hace falta. ABISAL se armó con los microjuegos de agua que solo salían en el revoltijo, más algunos de otras zonas.
+  - **Música** por mente, hecha en el navegador: bombo, caja, platillo, bajo y melodía, cada una con su estilo (chiptune, synthwave, punk, d-beat, lo-fi y ambiente). Durante el microjuego suena más liviana, y en los últimos 4 pulsos suena la cuenta. Hay un remate al ganar y otro al perder, y todo sube de tono con «¡MÁS RÁPIDO!».
+  - **Pausa y Menú** siempre en la barra de la ventana. También se pausa con Escape o P, y solo cuando cambias de pestaña.
+  - **Configuración** (se guarda en este navegador; está anotado en /privacidad): volumen de la música, efectos, filtros de mente, guía de controles y temblor.
+  - **Tutorial:** cuatro tarjetas (el control, la orden, la bomba, y las vidas, la velocidad y los jefes) y 3 microjuegos de práctica, más lentos y sin perder vidas.
+  - **Curva:** más rápido antes del 6.º y del 11.º, jefe en el 15.º, después sube el nivel (3 niveles) y luego solo más rápido. Ganarle al jefe devuelve una vida.
+- **debugeardo:** la prueba de BASURAWARE agrupa por mente.
+
 ### Versión 19.8
 
 - **BASURAWARE, versión nueva** (inspirada en WarioWare y en MINDWAVE; ver el encabezado de `js/basuraware.js`):

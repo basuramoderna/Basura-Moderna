@@ -459,15 +459,14 @@
     <script src="js/basuraware.js"></script>
     <script>
       (() => {
-        // 19.8: la lista sale de js/basuraware.js (window.BM_BASURAWARE), agrupada por zona; el índice es el de basuraware.html?debug_juego=N
+        // 19.8: la lista sale de js/basuraware.js (window.BM_BASURAWARE), agrupada por mente (19.9); el índice es el de basuraware.html?debug_juego=N
         const $ = id => document.getElementById(id), bw = window.BM_BASURAWARE;
-        if (!bw?.ZONAS) { $("estado-basuraware").textContent = "No se pudo cargar js/basuraware.js."; return; }
-        const todos = [...bw.JUEGOS, ...bw.JEFES], zonaDe = new Map();
-        for (const z of bw.ZONAS) for (const v of [...z.juegos, z.jefe]) zonaDe.set(v, z.nombre);
+        if (!bw?.MENTES) { $("estado-basuraware").textContent = "No se pudo cargar js/basuraware.js."; return; }
+        const todos = [...bw.JUEGOS, ...bw.JEFES], nombre = Object.fromEntries(bw.MENTES.map(m => [m.id, m.nombre]));
         const grupos = new Map();
-        todos.forEach(([verbo, entrada], i) => { const g = zonaDe.get(verbo) || "Solo en el revoltijo"; if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(new Option(verbo + (entrada === "teclas" ? " (teclado)" : ""), i)); });
+        todos.forEach(([verbo, entrada, mente], i) => { const g = nombre[mente] || mente; if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(new Option(verbo + (entrada === "teclas" ? " (teclado)" : ""), i)); });
         $("bw-juego").replaceChildren(...[...grupos].map(([nombre, opciones]) => { const og = document.createElement("optgroup"); og.label = nombre; og.append(...opciones); return og; }));
-        $("estado-basuraware").textContent = bw.JUEGOS.length + " microjuegos y " + bw.JEFES.length + " jefes en " + bw.ZONAS.length + " zonas.";
+        $("estado-basuraware").textContent = bw.JUEGOS.length + " microjuegos y " + bw.JEFES.length + " jefes de " + bw.MENTES.length + " mentes.";
         $("bw-abrir").addEventListener("click", () => open("basuraware.html?debug_juego=" + $("bw-juego").value + "&debug_nivel=" + $("bw-nivel").value + "&debug_velocidad=" + $("bw-velocidad").value, "_blank", "noopener"));
       })();
     </script>
