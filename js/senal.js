@@ -1,6 +1,10 @@
-// 14.2: la ventana aparte de la señal (senal.html). Arma el mismo reproductor de la radio
-// (reproductorEnVivo y perillaVolumen, en js/radio.js) con el tema que suena, Sintonizar y el volumen.
-// js/comun.js no se carga aquí: estas dos son sus versiones mínimas.
+// 14.2: la ventana aparte de la señal (senal.html). 19.5: es un iPod. Arriba la pantallita con el video (sin
+// controles), «EN VIVO» y el logo de Warén girando; la franja roja es el avance del tema; la cinta negra pasa
+// «66.6X · NOMBRE DE LA FRECUENCIA · ARTISTA - TEMA»; la rueda: FREQ arriba (X → A → … → E), VOL − y VOL + a los
+// lados, MUTE abajo (se prende en rojo silenciado) y al centro sintonizar/apagar. Parte solo al abrirse; si el
+// navegador no deja sonar sin un toque, el botón del centro late hasta que lo toquen.
+// Usa el reproductor de js/radio.js (reproductorEnVivo, enElAire, frecuencias). js/comun.js no se carga aquí:
+// estas dos son sus versiones mínimas.
 function nodo(etiqueta, clase, texto) {
   const elemento = document.createElement(etiqueta);
   if (clase) elemento.className = clase;
@@ -12,31 +16,92 @@ function externo(texto, destino, clase) {
 }
 
 addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.json()).then(({ enVivo: vivo = {} }) => {
-  const cuerpo = document.querySelector(".senal-flotante-cuerpo");
-  const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0 && !t.bloqueado);
-  if (!temas.length || !Date.parse(vivo.inicio)) { cuerpo.append(nodo("p", "senal-tema", "Sin señal por ahora.")); return; }
-  const reproductor = reproductorEnVivo(temas, vivo.inicio);
-  const tema = nodo("p", "senal-tema");
-  tema.setAttribute("aria-live", "polite");
-  const boton = Object.assign(nodo("button", "en-vivo-sintonizar"), { type: "button" });
-  const rotulo = nodo("span", "en-vivo-sintonizar-rotulo", "Sintonizar");
-  boton.append(nodo("span", "en-vivo-sintonizar-luz"), nodo("span", "en-vivo-sintonizar-icono", "⏻"), rotulo);
-  boton.querySelectorAll(".en-vivo-sintonizar-luz, .en-vivo-sintonizar-icono").forEach(e => e.setAttribute("aria-hidden", "true"));
-  boton.setAttribute("aria-pressed", "false");
-  const volumen = perillaVolumen("66.6 en vivo", (n, m) => reproductor.volumen(n, m));
-  const mandos = nodo("div", "en-vivo-mandos");
-  mandos.append(boton, volumen);
-  cuerpo.append(reproductor.recorte, tema, mandos);
-  const pintar = () => { rotulo.textContent = reproductor.encendido ? "Apagar" : "Sintonizar"; boton.setAttribute("aria-pressed", String(reproductor.encendido)); };
-  boton.addEventListener("click", () => {
-    if (reproductor.encendido) reproductor.apagar();
-    else { reproductor.encender(); volumen.aplicar(); }
-    pintar();
+  const $ = s => document.querySelector(s);
+  const pantalla = $(".ipod-video"), cinta = $(".ipod-cinta-texto"), relleno = $(".ipod-avance span"), avance = $(".ipod-avance");
+  const play = $(".ipod-play"), freq = $(".ipod-freq"), mute = $(".ipod-mute");
+  const listas = listasDeFrecuencia((vivo.temas || []).filter(t => t.id && t.segundos > 0 && !t.bloqueado));
+  if (!listas.length || !Date.parse(vivo.inicio)) { cinta.textContent = "66.6 · SIN SEÑAL"; document.body.classList.add("sin-senal"); return; }
+  let k = 0, [letra, temas] = listas[0], nivel = VOLUMEN_INICIAL, mudo = false, aviso = null;
+  const reproductor = reproductorEnVivo(temas, vivo.inicio, () => pintarPlay());
+  pantalla.append(reproductor.recorte);
+
+  // La cinta: el texto pasa como un letrero; sin movimiento, va cambiando de a un pedazo
+  const quieto = () => document.documentElement.classList.contains("quieto") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let tema = "", pedazo = 0;
+  const pintarCinta = () => {
+    if (aviso) return;
+    const partes = ["66.6" + letra, nombreFrecuencia(letra), tema];
+    const largo = partes.join("  ·  ");
+    if (quieto()) { cinta.textContent = partes[pedazo % 3]; cinta.classList.remove("corre"); return; }
+    if (cinta.dataset.largo === largo) return;
+    cinta.dataset.largo = largo;
+    cinta.textContent = largo + "  ·  " + largo + "  ·  ";
+    cinta.style.setProperty("--dura", Math.max(8, largo.length * .28) + "s");
+    cinta.classList.add("corre");
+  };
+  setInterval(() => { pedazo++; if (quieto()) pintarCinta(); }, 3500);
+  // VOL y MUTE se muestran un momento en la cinta
+  const avisar = texto => {
+    clearTimeout(aviso);
+    cinta.classList.remove("corre");
+    cinta.dataset.largo = "";
+    cinta.textContent = texto;
+    aviso = setTimeout(() => { aviso = null; pintarCinta(); }, 1400);
+  };
+
+  const pintarPlay = () => {
+    const si = reproductor.encendido;
+    play.classList.toggle("sonando", si);
+    play.setAttribute("aria-pressed", String(si));
+    play.setAttribute("aria-label", si ? "Apagar la radio" : "Sintonizar la radio");
+  };
+  const encender = () => { reproductor.encender(); reproductor.volumen(nivel, mudo); play.classList.remove("esperando"); pintarPlay(); };
+  play.addEventListener("click", () => { if (reproductor.encendido) reproductor.apagar(); else encender(); pintarPlay(); });
+  freq.setAttribute("aria-label", "Cambiar de frecuencia (ahora 66.6" + letra + ")");
+  freq.addEventListener("click", () => {
+    k = (k + 1) % listas.length;
+    [letra, temas] = listas[k];
+    reproductor.cambiar(temas);
+    freq.setAttribute("aria-label", "Cambiar de frecuencia (ahora 66.6" + letra + ": " + nombreFrecuencia(letra) + ")");
+    tema = "";
+    revisar();
+    avisar("66.6" + letra);
   });
-  alSonarOtro("envivo", () => { reproductor.apagar(); pintar(); });  // sonó otra cosa en el sitio
-  const revisar = () => { const { i } = enElAire(temas, vivo.inicio); tema.textContent = temas[i].titulo; reproductor.revisar(i); };
+  const volumen = paso => {
+    nivel = Math.max(0, Math.min(100, nivel + paso));
+    mudo = false;
+    reproductor.volumen(nivel, mudo);
+    mute.setAttribute("aria-pressed", "false");
+    avisar("VOL " + "▮".repeat(Math.round(nivel / 10)) + "▯".repeat(10 - Math.round(nivel / 10)));
+  };
+  $(".ipod-menos").addEventListener("click", () => volumen(-10));
+  $(".ipod-mas").addEventListener("click", () => volumen(10));
+  // En iPhone y iPad la página no puede cambiar el volumen: ahí VOL queda apagado (se usan los botones del teléfono)
+  if (esIOS) $(".ipod-menos").disabled = $(".ipod-mas").disabled = true;
+  mute.addEventListener("click", () => {
+    mudo = !mudo;
+    reproductor.volumen(nivel, mudo);
+    mute.setAttribute("aria-pressed", String(mudo));
+    mute.setAttribute("aria-label", mudo ? "Quitar el silencio" : "Silenciar");
+    avisar(mudo ? "MUTE" : "VOL " + nivel);
+  });
+
+  const revisar = () => {
+    const { i, segundo } = enElAire(temas, vivo.inicio);
+    if (temas[i].titulo !== tema) { tema = temas[i].titulo; pintarCinta(); }
+    const pct = Math.min(100, segundo / temas[i].segundos * 100);
+    relleno.style.clipPath = "inset(0 " + (100 - pct).toFixed(2) + "% 0 0)";
+    avance.setAttribute("aria-valuenow", String(Math.round(pct)));
+    reproductor.revisar(i);
+  };
   revisar();
   setInterval(revisar, 1000);
+  alSonarOtro("envivo", () => { reproductor.apagar(); pintarPlay(); });  // sonó otra cosa en el sitio
+
+  // Parte solo. Si a los 6 s no suena (el navegador pide un toque primero), se apaga y el botón late
+  encender();
+  setTimeout(() => { if (reproductor.encendido && !reproductor.reproduciendo) { reproductor.apagar(); pintarPlay(); play.classList.add("esperando"); } }, 6000);
+
   // 18.11: lo escuchado aquí también suma para OYENTE DE FONDO y las 66 horas. Esta ventana no carga los logros:
   // deja los minutos anotados (bm-senal-minutos, bm-senal-oyente30) y js/logros.js los suma en la página abierta.
   let segundos = 0;
@@ -47,4 +112,4 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
       if (segundos === 1800) localStorage.setItem("bm-senal-oyente30", "1");
     } catch {}
   }, 1000);
-}).catch(() => document.querySelector(".senal-flotante-cuerpo")?.append(nodo("p", "senal-tema", "No se pudo cargar la señal."))));
+}).catch(() => { const c = document.querySelector(".ipod-cinta-texto"); if (c) c.textContent = "66.6 · NO SE PUDO CARGAR LA SEÑAL"; }));

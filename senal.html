@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="es-CL" class="js" data-version="19.4">
+<html lang="es-CL" class="js" data-version="19.5">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101010">
     <meta name="robots" content="noindex">
-    <title>señal_66.6.exe — Warén FM</title>
+    <title>66.6 en vivo — Warén FM</title>
     <!--
-      14.2: la señal de 66.6 EN VIVO en una ventana aparte. La abre el botón ⧉ de la ventanita del video en
-      radio.html, y sigue sonando aunque la página de atrás cambie. Usa el reproductor de js/radio.js; al
-      sintonizar aquí, la radio de la página se apaga sola (y al revés).
+      14.2: la señal de 66.6 EN VIVO en una ventana aparte. La abren el botón 66.6 de la barra negra y el ⧉ de la
+      radio, y sigue sonando aunque la página de atrás cambie. Usa el reproductor de js/radio.js; al sintonizar
+      aquí, la radio de la página se apaga sola (y al revés). 19.5: es un iPod (js/senal.js) con las seis
+      frecuencias, y parte solo.
     -->
     <link rel="icon" href="assets/marcas/icono-rajon.png" type="image/png">
     <link rel="preload" href="assets/fuentes/dotgothic16-gruesa.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,14 +22,27 @@
         if (tema && tema.cursor && tema.cursor !== "basura") document.documentElement.setAttribute("data-cursor", tema.cursor);
       } catch (e) {}
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=772ef3140f">
-    <script src="js/senal.js?v=b5eebd3ed0" defer></script>
-    <script src="js/radio.js?v=72a76173fd" defer></script>
+    <link rel="stylesheet" href="css/todo.css?v=b5d7ac3673">
+    <script src="js/textos.js" defer></script>
+    <script src="js/senal.js?v=448eb0544f" defer></script>
+    <script src="js/radio.js?v=00fb1f59a2" defer></script>
   </head>
   <body class="pagina-senal">
-    <main class="senal-flotante senal-suelta" id="senal" aria-label="66.6 en vivo">
-      <div class="senal-flotante-barra">señal_66.6.exe</div>
-      <div class="senal-flotante-cuerpo"></div>
+    <main class="ipod" id="senal" aria-label="66.6 en vivo">
+      <div class="ipod-pantalla">
+        <p class="ipod-estado"><span class="ipod-en-vivo">● EN VIVO</span><span class="ipod-pila" aria-hidden="true"></span></p>
+        <div class="ipod-video"></div>
+        <img class="ipod-logo" src="assets/marcas/waren-blanco.webp" alt="" width="40" height="40">
+      </div>
+      <div class="ipod-avance" role="progressbar" aria-label="Avance del tema" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+      <div class="ipod-cinta"><p class="ipod-cinta-texto" aria-live="polite"></p></div>
+      <div class="ipod-rueda">
+        <button class="ipod-tecla ipod-freq" type="button">FREQ</button>
+        <button class="ipod-tecla ipod-menos" type="button" aria-label="Bajar el volumen">VOL −</button>
+        <button class="ipod-tecla ipod-mas" type="button" aria-label="Subir el volumen">VOL +</button>
+        <button class="ipod-tecla ipod-mute" type="button" aria-pressed="false" aria-label="Silenciar">MUTE</button>
+        <button class="ipod-play" type="button" aria-pressed="false" aria-label="Sintonizar"><span class="ipod-play-icono" aria-hidden="true"></span></button>
+      </div>
     </main>
   </body>
 </html>

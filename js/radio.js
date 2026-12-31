@@ -68,7 +68,10 @@ function enElAire(temas, inicio, ahora = Date.now()) {
   const total = temas.reduce((s, t) => s + t.segundos, 0);
   const pasado = (ahora - Date.parse(inicio)) / 1000, ciclo = Math.floor(pasado / total);
   let segundo = pasado - ciclo * total;
-  for (const i of ordenDelCiclo(ciclo, temas.length, temas.map(artistaDe))) {
+  // 19.5: en la 66.6X (temas de varias frecuencias) se separan las frecuencias en vez de los artistas: no sale una
+  // misma frecuencia en 3 temas seguidos (y un artista es de una sola frecuencia, así que tampoco se repite)
+  const mezcla = new Set(temas.map(t => t.frecuencia)).size > 1;
+  for (const i of ordenDelCiclo(ciclo, temas.length, temas.map(t => mezcla ? t.frecuencia || null : artistaDe(t)))) {
     if (segundo < temas[i].segundos) return { i, segundo, queda: temas[i].segundos - segundo };
     segundo -= temas[i].segundos;
   }
@@ -764,6 +767,13 @@ function perillaVolumen(nombre, aplicar) {
 // 19.4: el botón 66.6 de la barra negra (js/y2k.js) tintinea mientras la 66.6 suena, aquí o en su ventana aparte
 // (senal.html usa este mismo reproductor): se le cuenta por el canal «bm-senal» y contesta cuando pregunta.
 const canalSenal = "BroadcastChannel" in window ? new BroadcastChannel("bm-senal") : null;
+// 19.5: seis frecuencias. La 66.6X mezcla todos los temas (intercalando frecuencias, ver enElAire); de la A a la E,
+// cada tema según su columna «Frecuencia» de la planilla. Los nombres salen de la pestaña «Textos».
+const FRECUENCIAS = ["X", "A", "B", "C", "D", "E"];
+const NOMBRES_FRECUENCIA = { X: "WARÉN TERMOMIX", A: "TOLOZA SOUNDSYSTEMS", B: "JAHSURA CLASSICS", C: "RADIO MEMZ", D: "JUAN COLTREIN FM", E: "BASURISTÁN SUNSET" };
+const nombreFrecuencia = f => window.BM_TEXTOS?.textos?.["radio.frecuencia." + f] || NOMBRES_FRECUENCIA[f];
+// [[letra, temas]] de las que tienen algo que sonar (la X primero)
+const listasDeFrecuencia = temas => FRECUENCIAS.map(f => [f, f === "X" ? temas : temas.filter(t => t.frecuencia === f)]).filter(([, l]) => l.length);
 function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
   const contar = () => canalSenal?.postMessage({ sonando: !!marco, tema: marco && sonando >= 0 ? temas[sonando].titulo : "" });
   canalSenal?.addEventListener("message", e => { if (e.data?.pregunta && marco) contar(); });
@@ -843,17 +853,21 @@ function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
     apagar() { const habia = !!marco; marco?.remove(); marco = null; reproduciendo = false; bloqueado.hidden = true; alCambiar(); if (habia) contar(); },
     // cada segundo: si el tema cambió (terminó, o el navegador se quedó dormido), se carga el que toca
     revisar(i) { if (marco && i !== sonando) poner(); if (!marco) sonando = i; },
-    volumen(n, m) { nivel = n; mudo = m; volumen(); }
+    volumen(n, m) { nivel = n; mudo = m; volumen(); },
+    // 19.5: otra frecuencia: misma hora, otra lista; si estaba sonando, salta al tema y segundo que toca ahí
+    cambiar(lista) { temas = lista; sonando = -1; if (marco) poner(); }
   };
 }
 
 function iniciarEnVivo(vivo = {}) {
   const caja = document.getElementById("en-vivo-radio");
   if (!caja) return;
-  const temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0 && !t.bloqueado);  // 18.6: sin duración o bloqueadas fuera de YouTube, no suenan
+  let temas = (vivo.temas || []).filter(t => t.id && t.segundos > 0 && !t.bloqueado);  // 18.6: sin duración o bloqueadas fuera de YouTube, no suenan
+  const listas = listasDeFrecuencia(temas);
   const letrero = nodo("div", "en-vivo-letrero");
   letrero.setAttribute("aria-hidden", "true");
-  letrero.append(nodo("span", "en-vivo-aire", "AL AIRE"), nodo("span", "en-vivo-dial", "66.6"));
+  const dial = nodo("span", "en-vivo-dial", "66.6X");
+  letrero.append(nodo("span", "en-vivo-aire", "AL AIRE"), dial);
   const texto = nodo("div", "en-vivo-texto");
   if (!temas.length || !Date.parse(vivo.inicio)) {
     texto.append(
@@ -953,15 +967,33 @@ function iniciarEnVivo(vivo = {}) {
   const reproductor = reproductorEnVivo(temas, vivo.inicio);
   const volumen = perillaVolumen("66.6 en vivo", (n, m) => reproductor.volumen(n, m));
   volumen.classList.add("en-vivo-volumen");
+  // 19.5: el selector de frecuencia (provisorio: la página de la radio tendrá su remake)
+  const frecuencias = nodo("div", "en-vivo-frecuencias");
+  frecuencias.setAttribute("role", "group");
+  frecuencias.setAttribute("aria-label", "Frecuencia");
+  listas.forEach(([f, lista]) => {
+    const b = Object.assign(nodo("button", "en-vivo-frecuencia", "66.6" + f), { type: "button", title: nombreFrecuencia(f) });
+    b.setAttribute("aria-label", "66.6" + f + ": " + nombreFrecuencia(f));
+    b.setAttribute("aria-pressed", String(f === "X"));
+    b.addEventListener("click", () => {
+      temas = lista;
+      reproductor.cambiar(lista);
+      dial.textContent = "66.6" + f;
+      sonando = -1;
+      frecuencias.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      pintar();
+    });
+    frecuencias.append(b);
+  });
   const mandosVivo = nodo("div", "en-vivo-mandos");
-  mandosVivo.append(sintonizar, volumen);
+  mandosVivo.append(sintonizar, volumen, frecuencias);
   caja.append(letrero, texto, mandosVivo, pantallaVisual, pie);
   const flotante = ventanaFlotante("señal_66.6.exe");
   // 14.2: sacar la señal a una ventana aparte (senal.html), que sigue sonando al cambiar de página
   const sacar = Object.assign(nodo("button", "senal-flotante-sacar", "⧉"), { type: "button", title: "Sacar a una ventana aparte (sigue sonando al cambiar de página)" });
   sacar.setAttribute("aria-label", "Sacar la señal a una ventana aparte");
   // Aquí sigue sonando hasta que se sintoniza allá (entonces avisa y esta se apaga sola)
-  sacar.addEventListener("click", () => { open("senal.html", "senal666", "popup,width=236,height=280"); pedirLogro("magia"); });  // 15.4: SHADOW WIZARD MONEY GANG
+  sacar.addEventListener("click", () => { open("senal.html", "senal666", VENTANA_IPOD); pedirLogro("magia"); });  // 15.4: SHADOW WIZARD MONEY GANG
   flotante.caja.querySelector(".senal-flotante-barra").append(sacar);
   flotante.cuerpo.append(reproductor.recorte);
 
@@ -1468,6 +1500,7 @@ function giroDeCd(cd) {
 // barra de avance que se puede arrastrar y botones de las plataformas con pictogramas.
 // Volumen (11.2): cada disco tiene el suyo. Empieza en 80 y no se guarda entre visitas.
 const VOLUMEN_INICIAL = 80;
+const VENTANA_IPOD = "popup,width=340,height=620";  // 19.5: el iPod de senal.html cabe entero, sin barra
 function discoDeRotacion(disco, artistas, eventos = {}) {
   const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
   const youtube = idDeYoutube(urlExterna(disco.youtube) || "");

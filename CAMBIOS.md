@@ -2,6 +2,13 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.5
+
+- **Seis frecuencias de la 66.6:** 66.6A TOLOZA SOUNDSYSTEMS, 66.6B JAHSURA CLASSICS, 66.6C RADIO MEMZ, 66.6D JUAN COLTREIN FM y 66.6E BASURISTÁN SUNSET, según la nueva columna «Frecuencia» de la pestaña Radio (vale la letra de la celda; vacía = solo en la X), y la 66.6X WARÉN TERMOMIX, que mezcla todas intercalando frecuencias: no sale la misma en 3 temas seguidos. Cada una tiene su propio orden al azar, que cambia en cada vuelta, y sigue siendo la misma para todxs a la misma hora. Los nombres se cambian en la pestaña Textos (radio.frecuencia.X…E).
+- **El reproductor aparte es un iPod** (senal.html): la pantallita con el video sin controles, «EN VIVO» y el logo de Warén girando; la franja roja es el avance del tema; la cinta en letras LCD pasa «66.6X · WARÉN TERMOMIX · ARTISTA - TEMA»; la rueda tiene FREQ (X → A → … → E), VOL − y VOL +, MUTE (rojo cuando está silenciado) y al centro sintonizar/apagar (verde con triángulo o rojo con dos barras). Parte solo al abrirse; si el navegador pide un toque primero, el botón del centro late. Negro por defecto, del color de cada estilo de BM//OS. La ventana es más grande (340 × 620) y sin barra. En iPhone y iPad, VOL queda apagado (Safari no deja cambiar el volumen).
+- **Página Radio:** el «66.6 EN VIVO» tiene el selector de las seis frecuencias (provisorio, hasta el remake de la página).
+- **Barra negra:** sin la línea vertical gris a la izquierda de sonido y movimiento.
+
 ### Versión 19.4
 
 - **Sonido y movimiento** en la barra negra son pantallitas LCD como la del 66.6: el ícono y ON en ácido; apagados, OFF en rojo apagado (en celular, solo el ícono). Se fue la cápsula de cromo de los banners.

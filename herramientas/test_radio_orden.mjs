@@ -54,3 +54,16 @@ test("18.3: con artistas, sigue sin repetir temas y separa los del mismo artista
   // sin separar serían ~430; quedan unos pocos al final de un ciclo, donde ya no hay con qué cambiar
   assert.ok(juntos <= 40, `${juntos} veces un artista repitió a menos de ${SEPARAR_ARTISTA} temas`);
 });
+
+test("19.5: en la 66.6X las frecuencias van intercaladas (sin la misma en 3 temas seguidos)", () => {
+  const letras = "ABCDE", temas = Array.from({ length: 351 }, (_, i) => ({ id: "t" + i, titulo: "ARTISTA" + i + " - X", segundos: 150 + (i * 37) % 200, frecuencia: letras[i % 5] }));
+  const inicio = "2026-12-31T00:00:00-03:00";
+  let t = Date.parse("2027-01-05T10:00:00-03:00"), previas = [], choques = 0, n = 0;
+  for (let k = 0; k < 700; k++) {
+    const { i, queda } = enElAire(temas, inicio, t);
+    if (previas.slice(-SEPARAR_ARTISTA).includes(temas[i].frecuencia)) choques++;
+    previas.push(temas[i].frecuencia); n++;
+    t += (queda + 0.5) * 1000;
+  }
+  assert.ok(choques / n < 0.02, `${choques} de ${n} temas con su frecuencia repetida muy cerca`);
+});
