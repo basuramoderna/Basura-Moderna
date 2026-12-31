@@ -35,7 +35,7 @@
     };
     pintar(false);
     boton.addEventListener("click", () => {
-      open("senal.html", "senal666", "popup,width=236,height=280");
+      open("senal.html", "senal666", "popup,width=340,height=620");  // 19.5: el iPod (js/senal.js)
       document.dispatchEvent(new CustomEvent("bm:logro", { detail: { id: "magia" } }));  // como el ⧉ de la radio
     });
     if ("BroadcastChannel" in window) {

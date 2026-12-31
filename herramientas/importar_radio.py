@@ -17,6 +17,7 @@ from importar_textos import columna
 
 VIDEO = re.compile(r"(?:[?&]v=|youtu\.be/|/shorts/|/embed/|/live/)([A-Za-z0-9_-]{11})")
 DURACION = re.compile(r"^(?:(\d+):)?(\d{1,2}):(\d{2})$")
+FRECUENCIAS = "ABCDE"  # 19.5: 66.6A a 66.6E; la 66.6X es la mezcla
 
 
 def video(url):
@@ -59,6 +60,11 @@ def temas(filas, conocidos):
             tema["segundos"] = s
         else:
             print(f"radio: «{tema['titulo']}» no tiene duración (m:ss): no suena hasta que se la pongas")
+        # 19.5: la frecuencia (A a E): de la celda se toma solo la letra («A · TOLOZA SOUNDSYSTEMS» → A), así un cambio
+        # de nombre no pierde las ya asignadas. Sin letra, suena solo en la 66.6X (la mezcla de todas).
+        letra = columna(f, "Frecuencia")[:1].upper()
+        if letra and letra in FRECUENCIAS:
+            tema["frecuencia"] = letra
         if antes.get("bloqueado"):
             tema["bloqueado"] = True  # lo revisa de nuevo la construcción diaria
         lista.append(tema)

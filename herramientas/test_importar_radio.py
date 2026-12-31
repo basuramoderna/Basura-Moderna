@@ -38,5 +38,11 @@ class Radio(unittest.TestCase):
                  {T: "Queda", L: "https://youtu.be/EEEEEEEEEEE", D: "1:00", "COMENTARIOS RANDOM": "REVISAR SI NO GUEBEA"}]
         self.assertEqual([t["id"] for t in temas(filas, {})], ["EEEEEEEEEEE"])
 
+    def test_frecuencia(self):  # 19.5: de la celda vale la letra; vacía o rara, solo en la 66.6X
+        filas = [{T: "a", L: "https://youtu.be/AAAAAAAAAAA", D: "1:00", "Frecuencia (A, B, C, D o E)": "C · RADIO MEMZ"},
+                 {T: "b", L: "https://youtu.be/BBBBBBBBBBB", D: "1:00", "Frecuencia (A, B, C, D o E)": ""},
+                 {T: "c", L: "https://youtu.be/CCCCCCCCCCC", D: "1:00", "Frecuencia (A, B, C, D o E)": "z"}]
+        self.assertEqual([t.get("frecuencia") for t in temas(filas, {})], ["C", None, None])
+
 if __name__ == "__main__":
     unittest.main()
