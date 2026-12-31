@@ -2,6 +2,13 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.7
+
+- **El iPod, rehecho:** cuerpo de plástico negro con grano de fotocopia y bisel de cromo; la pantallita es un monitor de la señal (miras ácidas en las esquinas, líneas de barrido, brillo del vidrio, «● EN VIVO» y un ecualizador que se mueve mientras suena); la franja roja tiene rayitas y debajo un dial X A B C D E con la frecuencia prendida; la rueda con textura de surcos y el botón del centro con anillo de cromo; encima, lo punk: una huincha amarilla, un imperdible, el sticker de la rata y «warén fm · 66.6» en plumón. Va sobre papel negro arrugado. Con otro estilo de BM//OS toma su color. Ventana de 350 × 640.
+- **Barra negra:** «BM//OS» dice la versión del sitio al lado (hoy «BM//OS 19.7»; cambia sola con cada versión). Sonido y movimiento van juntos en una consola de metal oscuro, cada uno con su luz (ácida prendido, roja apagado). El 66.6 es de cromo, con su pantallita LCD adentro.
+- **«HAZ CLIC AQUÍ»:** además del logro, cada clic mientras la alerta lo pide hace estallar la explosión de Deltarune en un lugar al azar de la pantalla; se puede repetir todas las veces. Con «Movimiento: no» suena pero no se ve, como las otras explosiones.
+- **Laucha:** el banner va sobre papel negro arrugado con grano de fotocopia, con un dejo del color del estilo elegido, en vez de la pantalla con estática.
+
 ### Versión 19.6
 
 - **Cambiar de frecuencia** ya no hace partir el tema de cero: YouTube recibe el segundo que toca (antes lo ignoraba), y si al empezar a sonar quedó corrido más de 4 s, se corre al segundo de la señal.

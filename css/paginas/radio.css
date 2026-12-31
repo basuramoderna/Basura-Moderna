@@ -1410,98 +1410,217 @@
   .en-vivo-frecuencia[aria-pressed="true"] { color: var(--acido); text-shadow: 0 0 6px var(--acido); box-shadow: inset 0 0 0 1px var(--acido), 2px 2px 0 var(--rojo); }
   .en-vivo-frecuencia:focus-visible { outline: 2px solid var(--acido); outline-offset: 2px; }
 
-  /* ---- 19.5: el iPod de la 66.6 (senal.html, js/senal.js) ----
-     Negro por defecto; con otro estilo de BM//OS cambia de color (y de textura, suave) con su --acento. La ventana
-     es del tamaño del iPod: sin barra de desplazamiento. */
+  /* ---- 19.7: el iPod de la 66.6 (senal.html, js/senal.js), rehecho ----
+     Un reproductor con piel de los 2000 intervenido a mano: cuerpo de plástico negro con grano de fotocopia y
+     bisel de cromo, la pantallita como un monitor de la señal (miras, líneas de barrido, brillo, «EN VIVO» y un
+     ecualizador), la franja roja de avance con el dial de letras, la cinta LCD y la rueda; encima, lo punk: una
+     huincha, un imperdible, el sticker de la rata y la firma en plumón. Sobre papel negro arrugado. Negro por
+     defecto; con otro estilo de BM//OS toma su --acento (cuerpo y rueda) y el grano sigue igual. */
   .pagina-senal {
     display: grid;
     place-items: center;
     height: 100vh;
     margin: 0;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 35%, #26262a, #07070a 70%);
+    background:
+      url("../../assets/decoracion/fotocopia-oscura.webp") center / 300px,
+      radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--acento) 12%, #1f1d1b), #070707 72%);
+  }
+  .pagina-senal::before {  /* las arrugas del papel */
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 280px;
+    opacity: .07;
+    pointer-events: none;
   }
   .ipod {
-    --ipod-cuerpo: #1c1c1e;
-    --ipod-borde: #050505;
-    --ipod-rueda: #0b0b0c;
-    --ipod-tecla: #f2f0ea;
+    --ipod-cuerpo: #1b1b1d;
+    --ipod-rueda: #0c0c0d;
+    --ipod-tecla: #efece4;
     position: relative;
     display: grid;
     justify-items: center;
-    gap: 10px;
-    width: 300px;
-    height: 576px;
-    padding: 18px 16px 0;
-    border: 2px solid var(--ipod-borde);
-    border-radius: 34px;
+    align-content: start;
+    width: 304px;
+    height: 588px;
+    padding: 16px 16px 0;
+    border-radius: 36px;
     background:
-      repeating-linear-gradient(90deg, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px),
-      linear-gradient(160deg, color-mix(in srgb, var(--ipod-cuerpo) 80%, #fff), var(--ipod-cuerpo) 40%, color-mix(in srgb, var(--ipod-cuerpo) 70%, #000));
-    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .14), inset 0 -3px 0 rgba(0, 0, 0, .5), 0 18px 40px rgba(0, 0, 0, .6);
+      url("../../assets/decoracion/fotocopia-oscura.webp") center / 220px,
+      linear-gradient(155deg, color-mix(in srgb, var(--ipod-cuerpo) 78%, #fff) 0%, var(--ipod-cuerpo) 34%, color-mix(in srgb, var(--ipod-cuerpo) 72%, #000) 100%);
+    background-blend-mode: overlay, normal;
+    /* el bisel de cromo: un anillo claro-oscuro-claro por fuera, y el borde negro */
+    box-shadow:
+      0 0 0 2px #050505,
+      0 0 0 5px #9aa0a8,
+      0 0 0 6px #30343a,
+      0 0 0 7px #d7dbe0,
+      inset 0 2px 0 rgba(255, 255, 255, .16),
+      inset 0 -4px 0 rgba(0, 0, 0, .55),
+      0 22px 44px rgba(0, 0, 0, .7);
     color: var(--ipod-tecla);
     font-family: var(--letra-sistema);
   }
   :root[data-paleta] .ipod {
-    --ipod-cuerpo: color-mix(in srgb, var(--acento) 55%, #1c1c1e);
-    --ipod-rueda: color-mix(in srgb, var(--acento) 18%, #0b0b0c);
+    --ipod-cuerpo: color-mix(in srgb, var(--acento) 55%, #1b1b1d);
+    --ipod-rueda: color-mix(in srgb, var(--acento) 18%, #0c0c0d);
   }
-  /* La pantallita: el video sin controles, EN VIVO arriba y el logo de Warén girando en una esquina */
+  /* lo punk de encima */
+  .ipod-huincha {
+    position: absolute;
+    z-index: 3;
+    top: -12px;
+    right: 38px;
+    width: 96px;
+    height: 26px;
+    background: url("../../assets/decoracion/cinta-amarilla.webp") center / 100% 100%;
+    opacity: .9;
+    transform: rotate(6deg);
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .5));
+  }
+  .ipod-imperdible {
+    position: absolute;
+    z-index: 3;
+    top: -10px;
+    left: -4px;
+    width: 60px;
+    height: auto;
+    transform: rotate(-28deg);
+    filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, .6));
+    pointer-events: none;
+  }
+  .ipod-sticker {
+    position: absolute;
+    z-index: 2;
+    right: -14px;
+    bottom: 92px;
+    width: 54px;
+    height: auto;
+    transform: rotate(14deg);
+    filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, .55));
+    pointer-events: none;
+  }
+  .ipod-firma {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    margin: 0;
+    color: color-mix(in srgb, var(--ipod-tecla) 55%, transparent);
+    font: 15px/1 "BM Plumon", var(--letra-sistema);
+    text-align: center;
+    transform: rotate(-2deg);
+  }
+  /* La pantallita: un monitor de la señal */
   .ipod-pantalla {
     position: relative;
-    width: 264px;
-    padding: 4px 6px 6px;
+    width: 268px;
+    padding: 5px 6px 7px;
     border: 3px solid #000;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #ddd9cf, #c9c4b8);
-    box-shadow: inset 0 0 12px rgba(0, 0, 0, .35);
+    border-radius: 12px;
+    background: linear-gradient(180deg, #e2ded3, #c6c1b5);
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, .4), 0 1px 0 rgba(255, 255, 255, .18);
+  }
+  .ipod-pantalla::before,
+  .ipod-pantalla::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .ipod-pantalla::before {  /* líneas de barrido y el brillo del vidrio */
+    z-index: 2;
+    inset: 0;
+    border-radius: 9px;
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, .28) 0 22%, transparent 22.5%),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px);
+  }
+  .ipod-pantalla::after {  /* las miras de las esquinas, sobre el video */
+    z-index: 2;
+    inset: 24px 12px 12px;
+    background:
+      linear-gradient(var(--acido), var(--acido)) 0 0 / 12px 2px no-repeat,
+      linear-gradient(var(--acido), var(--acido)) 0 0 / 2px 12px no-repeat,
+      linear-gradient(var(--acido), var(--acido)) 100% 0 / 12px 2px no-repeat,
+      linear-gradient(var(--acido), var(--acido)) 100% 0 / 2px 12px no-repeat,
+      linear-gradient(var(--acido), var(--acido)) 0 100% / 12px 2px no-repeat,
+      linear-gradient(var(--acido), var(--acido)) 0 100% / 2px 12px no-repeat;
+    opacity: .85;
   }
   .ipod-estado {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 8px;
     margin: 0 0 4px;
     color: #111;
     font: 700 11px/1 var(--letra-pixel);
   }
-  .ipod-en-vivo { color: #c4110a; letter-spacing: .08em; }
+  .ipod-en-vivo { display: inline-flex; align-items: center; gap: 4px; color: #b40f08; letter-spacing: .1em; }
+  .ipod-en-vivo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e3150b; box-shadow: 0 0 4px #e3150b; }
+  .ipod-eq { display: inline-flex; align-items: flex-end; gap: 1px; height: 10px; margin-left: auto; }
+  .ipod-eq i { width: 3px; height: 30%; background: #222; }
+  .sonando .ipod-eq i { animation: ipod-eq .9s steps(4) infinite alternate; }
+  .sonando .ipod-eq i:nth-child(2) { animation-duration: .7s; }
+  .sonando .ipod-eq i:nth-child(3) { animation-duration: 1.1s; }
+  .sonando .ipod-eq i:nth-child(4) { animation-duration: .6s; }
+  @keyframes ipod-eq { to { height: 100%; } }
   .ipod-pila { width: 20px; height: 9px; border: 1px solid #111; background: linear-gradient(90deg, #3a9b2a 80%, transparent 0); }
-  .ipod-video { display: grid; place-items: center; }
-  .ipod-video .senal-recorte { width: 246px; height: 138px; border: 1px solid #000; }
-  .ipod-video .senal-recorte iframe { width: 246px; height: 246px; margin-top: -54px; }
-  .ipod-video .en-vivo-bloqueado { width: 246px; height: 138px; }
+  .ipod-video { position: relative; display: grid; place-items: center; }
+  .ipod-video .senal-recorte { width: 252px; height: 142px; border: 1px solid #000; }
+  .ipod-video .senal-recorte iframe { width: 252px; height: 252px; margin-top: -55px; }
+  .ipod-video .en-vivo-bloqueado { width: 252px; height: 142px; }
   .ipod-logo {
     position: absolute;
-    right: 10px;
-    bottom: 10px;
+    z-index: 3;
+    right: 12px;
+    bottom: 12px;
     width: 30px;
     height: 30px;
-    opacity: .85;
+    opacity: .9;
     filter: drop-shadow(1px 1px 0 #000);
     animation: ipod-logo 6s linear infinite;
     pointer-events: none;
   }
   @keyframes ipod-logo { to { transform: rotate(360deg); } }
-  /* La franja roja: el avance del tema */
+  /* La franja roja (avance) y el dial de letras */
   .ipod-avance {
-    width: 264px;
+    width: 268px;
     height: 12px;
+    margin-top: 12px;
     border: 2px solid #000;
-    background: #4a0705;
+    background: #3d0604;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .1);
   }
   .ipod-avance span {
     display: block;
     height: 100%;
-    background: linear-gradient(180deg, #ff6a5c, var(--rojo) 55%, #a3150f);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 6px, rgba(0, 0, 0, .25) 6px 7px),
+      linear-gradient(180deg, #ff7a6c, var(--rojo) 55%, #a3150f);
   }
-  /* La cinta: letras de segmentos como el tuner de la radio */
+  .ipod-dial {
+    display: flex;
+    justify-content: space-between;
+    width: 252px;
+    margin: 5px 0 0;
+    padding: 0;
+    list-style: none;
+    color: color-mix(in srgb, var(--ipod-tecla) 35%, transparent);
+    font: 700 11px/1 var(--letra-pixel);
+  }
+  .ipod-dial li.en-esta { color: var(--acido); text-shadow: 0 0 6px var(--acido); }
+  .ipod-dial li.en-esta::before { content: "▸"; }
+  /* La cinta LCD */
   .ipod-cinta {
-    width: 264px;
+    width: 268px;
     height: 40px;
+    margin-top: 6px;
     overflow: hidden;
     border: 2px solid #000;
-    background: #050805;
-    box-shadow: inset 0 0 10px #000, inset 0 0 0 1px #1d2b0c;
+    border-radius: 3px;
+    background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(200, 255, 0, .04) 2px 3px), #040704;
+    box-shadow: inset 0 0 12px #000, inset 0 0 0 1px #1d2b0c, 0 1px 0 rgba(255, 255, 255, .1);
   }
   .ipod-cinta-texto {
     margin: 0;
@@ -1519,18 +1638,20 @@
     animation: ipod-cinta var(--dura, 14s) linear infinite;
   }
   @keyframes ipod-cinta { to { transform: translateX(-50%); } }
-  :root.quieto :is(.ipod-logo, .ipod-cinta-texto) { animation: none; }
-  @media (prefers-reduced-motion: reduce) { :is(.ipod-logo, .ipod-cinta-texto) { animation: none; } }
+  :root.quieto :is(.ipod-logo, .ipod-cinta-texto, .ipod-eq i) { animation: none !important; }
+  @media (prefers-reduced-motion: reduce) { :is(.ipod-logo, .ipod-cinta-texto, .ipod-eq i) { animation: none !important; } }
   /* La rueda: FREQ arriba, VOL a los lados, MUTE abajo y sintonizar al centro */
   .ipod-rueda {
     position: relative;
-    width: 228px;
-    height: 228px;
-    margin-top: 12px;
+    width: 222px;
+    height: 222px;
+    margin-top: 16px;
     border: 2px solid #000;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--ipod-rueda) 75%, #fff) 0, var(--ipod-rueda) 60%);
-    box-shadow: inset 0 3px 0 rgba(255, 255, 255, .1), inset 0 -4px 8px rgba(0, 0, 0, .6), 0 2px 0 rgba(255, 255, 255, .08);
+    background:
+      repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .025) 0 2deg, transparent 2deg 4deg),
+      radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--ipod-rueda) 72%, #fff) 0, var(--ipod-rueda) 62%);
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, .12), inset 0 -5px 10px rgba(0, 0, 0, .65), 0 0 0 3px color-mix(in srgb, var(--ipod-cuerpo) 70%, #000), 0 2px 0 3px rgba(255, 255, 255, .08);
   }
   .ipod-tecla {
     position: absolute;
@@ -1547,28 +1668,30 @@
     letter-spacing: .06em;
     cursor: var(--cursor-mano);
   }
-  .ipod-tecla:is(:hover, :focus-visible) { color: var(--acido); background: rgba(255, 255, 255, .06); }
+  .ipod-tecla:is(:hover, :focus-visible) { color: var(--acido); background: rgba(255, 255, 255, .07); }
+  .ipod-tecla:active { transform: translate(var(--tx, 0), var(--ty, 0)) scale(.94); }
   .ipod-tecla:focus-visible { outline: 2px solid var(--acido); }
   .ipod-tecla:disabled { opacity: .35; cursor: default; }
-  .ipod-freq { top: 12px; left: 50%; transform: translateX(-50%); }
-  .ipod-menos { left: 6px; top: 50%; transform: translateY(-50%); }
-  .ipod-mas { right: 6px; top: 50%; transform: translateY(-50%); }
-  .ipod-mute { bottom: 12px; left: 50%; transform: translateX(-50%); }
+  .ipod-freq { --tx: -50%; top: 12px; left: 50%; transform: translateX(-50%); }
+  .ipod-menos { --ty: -50%; left: 6px; top: 50%; transform: translateY(-50%); }
+  .ipod-mas { --ty: -50%; right: 6px; top: 50%; transform: translateY(-50%); }
+  .ipod-mute { --tx: -50%; bottom: 12px; left: 50%; transform: translateX(-50%); }
   .ipod-mute[aria-pressed="true"] { color: #ff3b2f; text-shadow: 0 0 8px #ff3b2f; }
-  /* Al centro: verde con triángulo (apagada) o rojo con dos barras (sonando) */
+  /* Al centro: verde con triángulo (apagada) o rojo con dos barras (sonando), con su anillo de cromo */
   .ipod-play {
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 84px;
-    height: 84px;
+    width: 86px;
+    height: 86px;
     border: 4px solid #2bff4a;
     border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #3d3d40, #1a1a1c);
-    box-shadow: 0 0 10px rgba(43, 255, 74, .45), inset 0 2px 0 rgba(255, 255, 255, .15);
+    background: radial-gradient(circle at 50% 32%, #47474b, #18181a 70%);
+    box-shadow: 0 0 0 3px #0a0a0a, 0 0 0 5px #8e949b, 0 0 12px 5px rgba(43, 255, 74, .35), inset 0 2px 0 rgba(255, 255, 255, .18);
     transform: translate(-50%, -50%);
     cursor: var(--cursor-mano);
   }
+  .ipod-play:active { transform: translate(-50%, -50%) scale(.95); }
   .ipod-play-icono {
     display: block;
     width: 0;
@@ -1576,19 +1699,21 @@
     margin: 0 auto 0 34px;
     border-block: 15px solid transparent;
     border-left: 24px solid #2bff4a;
+    filter: drop-shadow(0 0 4px rgba(43, 255, 74, .7));
   }
-  .ipod-play.sonando { border-color: #ff3b2f; box-shadow: 0 0 10px rgba(255, 59, 47, .5), inset 0 2px 0 rgba(255, 255, 255, .15); }
+  .ipod-play.sonando { border-color: #ff3b2f; box-shadow: 0 0 0 3px #0a0a0a, 0 0 0 5px #8e949b, 0 0 12px 5px rgba(255, 59, 47, .4), inset 0 2px 0 rgba(255, 255, 255, .18); }
   .ipod-play.sonando .ipod-play-icono {
     width: 26px;
     height: 30px;
     margin: 0 auto;
     border: 0;
     background: linear-gradient(90deg, #ff3b2f 0 9px, transparent 9px 17px, #ff3b2f 17px);
+    filter: drop-shadow(0 0 4px rgba(255, 59, 47, .7));
   }
-  .ipod-play:focus-visible { outline: 3px solid var(--acido); outline-offset: 3px; }
+  .ipod-play:focus-visible { outline: 3px solid var(--acido); outline-offset: 6px; }
   /* el navegador no dejó partir solo: late hasta que lo toquen (una vez por segundo) */
   .ipod-play.esperando { animation: ipod-espera 1s steps(2) infinite; }
-  @keyframes ipod-espera { 50% { box-shadow: 0 0 22px #2bff4a, inset 0 2px 0 rgba(255, 255, 255, .15); } }
+  @keyframes ipod-espera { 50% { box-shadow: 0 0 0 3px #0a0a0a, 0 0 0 5px #8e949b, 0 0 24px 8px #2bff4a, inset 0 2px 0 rgba(255, 255, 255, .18); } }
   :root.quieto .ipod-play.esperando { animation: none; }
 
   /* Frecuencia modulada: el reproductor a la izquierda, las transmisiones a la derecha */

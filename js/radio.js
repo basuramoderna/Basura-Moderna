@@ -1512,7 +1512,7 @@ function giroDeCd(cd) {
 // barra de avance que se puede arrastrar y botones de las plataformas con pictogramas.
 // Volumen (11.2): cada disco tiene el suyo. Empieza en 80 y no se guarda entre visitas.
 const VOLUMEN_INICIAL = 80;
-const VENTANA_IPOD = "popup,width=340,height=620";  // 19.5: el iPod de senal.html cabe entero, sin barra
+const VENTANA_IPOD = "popup,width=350,height=640";  // 19.5: el iPod de senal.html cabe entero, sin barra
 function discoDeRotacion(disco, artistas, eventos = {}) {
   const titulo = disco.tema + (disco.banda ? " de " + disco.banda : "");
   const youtube = idDeYoutube(urlExterna(disco.youtube) || "");

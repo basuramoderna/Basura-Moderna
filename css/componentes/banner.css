@@ -452,6 +452,32 @@
     opacity: 1;
   }
 
+  /* 19.7: el banner de Laucha va sobre papel negro arrugado con grano de fotocopia (en vez de la estática), con un
+     dejo del color del estilo elegido; no se mueve */
+  .papel-negro {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      url("../../assets/decoracion/fotocopia-oscura.webp") center / 340px,
+      radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--acento) 14%, #1c1a18), color-mix(in srgb, var(--acento) 6%, #0b0a09) 75%);
+  }
+  .papel-negro::before {  /* las arrugas */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../../assets/decoracion/arrugas-engrudo.webp") 0 0 / 320px;
+    opacity: .09;
+  }
+  .papel-negro::after {  /* el borde más oscuro, como una hoja bajo una luz */
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 80px rgba(0, 0, 0, .75);
+  }
+
   /* Portada: logo en letras a la izquierda, la rata a la derecha */
   /* Mismo alto que los banners de las otras páginas (--alto-banner) */
   .portada.portada-zapping {

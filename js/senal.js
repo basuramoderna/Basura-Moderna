@@ -23,6 +23,11 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   if (!listas.length || !Date.parse(vivo.inicio)) { cinta.textContent = "66.6 · SIN SEÑAL"; document.body.classList.add("sin-senal"); return; }
   let k = 0, [letra, temas] = listas[0], nivel = VOLUMEN_INICIAL, mudo = false, aviso = null;
   const reproductor = reproductorEnVivo(temas, vivo.inicio, () => pintarPlay());
+  // 19.7: el dial de letras bajo la franja roja: las frecuencias que hay, con la que suena prendida
+  const dial = [...document.querySelectorAll(".ipod-dial li")];
+  dial.forEach(li => { li.hidden = !listas.some(([f]) => f === li.textContent); });
+  const pintarDial = () => dial.forEach(li => li.classList.toggle("en-esta", li.textContent === letra));
+  pintarDial();
   pantalla.append(reproductor.recorte);
 
   // La cinta: el texto pasa como un letrero; sin movimiento, va cambiando de a un pedazo
@@ -54,6 +59,7 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   const pintarPlay = () => {
     const si = reproductor.reproduciendo;
     if (si) play.classList.remove("esperando");
+    document.body.classList.toggle("sonando", si);  // 19.7: el ecualizador de la pantallita se mueve
     play.classList.toggle("sonando", si);
     play.setAttribute("aria-pressed", String(si));
     play.setAttribute("aria-label", si ? "Apagar la radio" : "Sintonizar la radio");
@@ -69,6 +75,7 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
     k = (k + 1) % listas.length;
     [letra, temas] = listas[k];
     reproductor.cambiar(temas);
+    pintarDial();
     freq.setAttribute("aria-label", "Cambiar de frecuencia (ahora 66.6" + letra + ": " + nombreFrecuencia(letra) + ")");
     tema = "";
     revisar();

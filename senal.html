@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" class="js" data-version="19.6">
+<html lang="es-CL" class="js" data-version="19.7">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,19 +22,24 @@
         if (tema && tema.cursor && tema.cursor !== "basura") document.documentElement.setAttribute("data-cursor", tema.cursor);
       } catch (e) {}
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=e8cfa20aec">
+    <link rel="stylesheet" href="css/todo.css?v=65c9f098a5">
     <script src="js/textos.js" defer></script>
-    <script src="js/senal.js?v=e0656cc637" defer></script>
-    <script src="js/radio.js?v=c4d752b588" defer></script>
+    <script src="js/senal.js?v=2d3268efe8" defer></script>
+    <script src="js/radio.js?v=81d48f3d23" defer></script>
   </head>
   <body class="pagina-senal">
     <main class="ipod" id="senal" aria-label="66.6 en vivo">
+      <!-- 19.7: lo de punk encima (huincha, imperdible y el sticker de la rata) es adorno -->
+      <span class="ipod-huincha" aria-hidden="true"></span>
+      <img class="ipod-imperdible" src="assets/decoracion/imperdible.webp" alt="" width="73" height="47">
+      <img class="ipod-sticker" src="assets/decoracion/sticker-rata-roja.webp" alt="" width="58" height="64">
       <div class="ipod-pantalla">
-        <p class="ipod-estado"><span class="ipod-en-vivo">● EN VIVO</span><span class="ipod-pila" aria-hidden="true"></span></p>
+        <p class="ipod-estado"><span class="ipod-en-vivo">EN VIVO</span><span class="ipod-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="ipod-pila" aria-hidden="true"></span></p>
         <div class="ipod-video"></div>
         <img class="ipod-logo" src="assets/marcas/waren-blanco.webp" alt="" width="40" height="40">
       </div>
       <div class="ipod-avance" role="progressbar" aria-label="Avance del tema" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+      <ol class="ipod-dial" aria-hidden="true"><li>X</li><li>A</li><li>B</li><li>C</li><li>D</li><li>E</li></ol>
       <div class="ipod-cinta"><p class="ipod-cinta-texto" aria-live="polite"></p></div>
       <div class="ipod-rueda">
         <button class="ipod-tecla ipod-freq" type="button">FREQ</button>
@@ -43,6 +48,7 @@
         <button class="ipod-tecla ipod-mute" type="button" aria-pressed="false" aria-label="Silenciar">MUTE</button>
         <button class="ipod-play" type="button" aria-pressed="false" aria-label="Sintonizar"><span class="ipod-play-icono" aria-hidden="true"></span></button>
       </div>
+      <p class="ipod-firma" aria-hidden="true">warén fm · 66.6</p>
     </main>
   </body>
 </html>
