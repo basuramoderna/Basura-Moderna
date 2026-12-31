@@ -81,6 +81,7 @@
         <li><a href="#radio">66.6 EN VIVO</a></li>
         <li><a href="#frecuencias">Frecuencias e iPod</a></li>
         <li><a href="#tarjetas">Tarjetas</a></li>
+        <li><a href="#basuraware">BASURAWARE</a></li>
         <li><a href="#rotacion">Rotación semanal</a></li>
       </ul>
       <section class="herramienta" id="radio" aria-labelledby="titulo-radio">
@@ -147,6 +148,17 @@
       </div>
       <p id="estado-tarjetas" role="status">Cargando…</p>
       <ol class="rarezas" id="rarezas"></ol>
+      </section>
+      <section class="herramienta" id="basuraware" aria-labelledby="titulo-basuraware">
+        <h2 id="titulo-basuraware">prueba_de_basuraware.exe</h2>
+        <p>Elige un microjuego o un jefe de BASURAWARE y ábrelo solo, una y otra vez, en el nivel y la velocidad que quieras. Sin vidas que perder; no guarda puntajes ni da logros.</p>
+        <div class="rot-mandos">
+          <label>Microjuego <select id="bw-juego"></select></label>
+          <label>Nivel <select id="bw-nivel"><option value="0">1</option><option value="1">2</option><option value="2">3</option></select></label>
+          <label>Velocidad <select id="bw-velocidad"><option value="1">×1</option><option value="1.32">×1,32 (dos «más rápido»)</option><option value="1.75">×1,75</option><option value="2.2">×2,2 (la máxima)</option></select></label>
+          <button type="button" class="principal" id="bw-abrir">Abrir</button>
+        </div>
+        <p id="estado-basuraware" role="status">Cargando…</p>
       </section>
       <section class="herramienta" id="rotacion" aria-labelledby="titulo-rotacion">
         <h2 id="titulo-rotacion">prueba_de_rotacion.exe</h2>
@@ -442,6 +454,21 @@
           $("rot-dia").value = hoy();
           pintar();
         }).catch(() => { $("estado-rotacion").textContent = "No se pudo leer data/radio.json."; });
+      })();
+    </script>
+    <script src="js/basuraware.js"></script>
+    <script>
+      (() => {
+        // 19.8: la lista sale de js/basuraware.js (window.BM_BASURAWARE), agrupada por zona; el índice es el de basuraware.html?debug_juego=N
+        const $ = id => document.getElementById(id), bw = window.BM_BASURAWARE;
+        if (!bw?.ZONAS) { $("estado-basuraware").textContent = "No se pudo cargar js/basuraware.js."; return; }
+        const todos = [...bw.JUEGOS, ...bw.JEFES], zonaDe = new Map();
+        for (const z of bw.ZONAS) for (const v of [...z.juegos, z.jefe]) zonaDe.set(v, z.nombre);
+        const grupos = new Map();
+        todos.forEach(([verbo, entrada], i) => { const g = zonaDe.get(verbo) || "Solo en el revoltijo"; if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(new Option(verbo + (entrada === "teclas" ? " (teclado)" : ""), i)); });
+        $("bw-juego").replaceChildren(...[...grupos].map(([nombre, opciones]) => { const og = document.createElement("optgroup"); og.label = nombre; og.append(...opciones); return og; }));
+        $("estado-basuraware").textContent = bw.JUEGOS.length + " microjuegos y " + bw.JEFES.length + " jefes en " + bw.ZONAS.length + " zonas.";
+        $("bw-abrir").addEventListener("click", () => open("basuraware.html?debug_juego=" + $("bw-juego").value + "&debug_nivel=" + $("bw-nivel").value + "&debug_velocidad=" + $("bw-velocidad").value, "_blank", "noopener"));
       })();
     </script>
     <script src="js/textos.js"></script>
