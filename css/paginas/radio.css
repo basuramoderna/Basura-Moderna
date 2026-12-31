@@ -1413,8 +1413,9 @@
   /* ---- 19.7: el iPod de la 66.6 (senal.html, js/senal.js), rehecho ----
      Un reproductor con piel de los 2000 intervenido a mano: cuerpo de plástico negro con grano de fotocopia y
      bisel de cromo, la pantallita como un monitor de la señal (miras, líneas de barrido, brillo, «EN VIVO» y un
-     ecualizador), la franja roja de avance con el dial de letras, la cinta LCD y la rueda; encima, lo punk: una
-     huincha, un imperdible, el sticker de la rata y la firma en plumón. Sobre papel negro arrugado. Negro por
+     ecualizador), la franja roja de avance con el dial de letras, la cinta LCD y la rueda; encima, el sticker de
+     la rata y la firma en plumón. El video se ve entero a 356 × 200 (16:9 y el alto mínimo de YouTube), sin nada
+     encima: las miras y el brillo quedan en el marco. Sobre papel negro arrugado. Negro por
      defecto; con otro estilo de BM//OS toma su --acento (cuerpo y rueda) y el grano sigue igual. */
   .pagina-senal {
     display: grid;
@@ -1442,10 +1443,10 @@
     display: grid;
     justify-items: center;
     align-content: start;
-    width: 304px;
-    height: 588px;
+    width: 404px;
+    height: 652px;
     padding: 16px 16px 0;
-    border-radius: 36px;
+    border-radius: 40px;
     background:
       url("../../assets/decoracion/fotocopia-oscura.webp") center / 220px,
       linear-gradient(155deg, color-mix(in srgb, var(--ipod-cuerpo) 78%, #fff) 0%, var(--ipod-cuerpo) 34%, color-mix(in srgb, var(--ipod-cuerpo) 72%, #000) 100%);
@@ -1467,29 +1468,6 @@
     --ipod-rueda: color-mix(in srgb, var(--acento) 18%, #0c0c0d);
   }
   /* lo punk de encima */
-  .ipod-huincha {
-    position: absolute;
-    z-index: 3;
-    top: -12px;
-    right: 38px;
-    width: 96px;
-    height: 26px;
-    background: url("../../assets/decoracion/cinta-amarilla.webp") center / 100% 100%;
-    opacity: .9;
-    transform: rotate(6deg);
-    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .5));
-  }
-  .ipod-imperdible {
-    position: absolute;
-    z-index: 3;
-    top: -10px;
-    left: -4px;
-    width: 60px;
-    height: auto;
-    transform: rotate(-28deg);
-    filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, .6));
-    pointer-events: none;
-  }
   .ipod-sticker {
     position: absolute;
     z-index: 2;
@@ -1515,8 +1493,8 @@
   /* La pantallita: un monitor de la señal */
   .ipod-pantalla {
     position: relative;
-    width: 268px;
-    padding: 5px 6px 7px;
+    width: 372px;
+    padding: 5px 5px 7px;
     border: 3px solid #000;
     border-radius: 12px;
     background: linear-gradient(180deg, #e2ded3, #c6c1b5);
@@ -1528,17 +1506,17 @@
     position: absolute;
     pointer-events: none;
   }
-  .ipod-pantalla::before {  /* líneas de barrido y el brillo del vidrio */
-    z-index: 2;
+  .ipod-pantalla::before {  /* líneas de barrido y el brillo del vidrio, en el marco (el video va encima) */
+    z-index: 0;
     inset: 0;
     border-radius: 9px;
     background:
       linear-gradient(160deg, rgba(255, 255, 255, .28) 0 22%, transparent 22.5%),
       repeating-linear-gradient(0deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px);
   }
-  .ipod-pantalla::after {  /* las miras de las esquinas, sobre el video */
-    z-index: 2;
-    inset: 24px 12px 12px;
+  .ipod-pantalla::after {  /* las miras de las esquinas, alrededor del video (en el marco, sin taparlo) */
+    z-index: 0;
+    inset: 20px 1px 2px;
     background:
       linear-gradient(var(--acido), var(--acido)) 0 0 / 12px 2px no-repeat,
       linear-gradient(var(--acido), var(--acido)) 0 0 / 2px 12px no-repeat,
@@ -1549,6 +1527,8 @@
     opacity: .85;
   }
   .ipod-estado {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -1566,26 +1546,21 @@
   .sonando .ipod-eq i:nth-child(4) { animation-duration: .6s; }
   @keyframes ipod-eq { to { height: 100%; } }
   .ipod-pila { width: 20px; height: 9px; border: 1px solid #111; background: linear-gradient(90deg, #3a9b2a 80%, transparent 0); }
-  .ipod-video { position: relative; display: grid; place-items: center; }
-  .ipod-video .senal-recorte { width: 252px; height: 142px; border: 1px solid #000; }
-  .ipod-video .senal-recorte iframe { width: 252px; height: 252px; margin-top: -55px; }
-  .ipod-video .en-vivo-bloqueado { width: 252px; height: 142px; }
+  .ipod-video { position: relative; z-index: 1; display: grid; place-items: center; }
+  .ipod-video .senal-recorte { width: 356px; height: 200px; }
+  .ipod-video .senal-recorte iframe { width: 356px; height: 200px; margin-top: 0; }
+  .ipod-video .en-vivo-bloqueado { width: 356px; height: 200px; }
   .ipod-logo {
-    position: absolute;
-    z-index: 3;
-    right: 12px;
-    bottom: 12px;
-    width: 30px;
-    height: 30px;
-    opacity: .9;
-    filter: drop-shadow(1px 1px 0 #000);
+    width: 16px;
+    height: 16px;
+    filter: invert(1) drop-shadow(0 0 0 #000);
     animation: ipod-logo 6s linear infinite;
     pointer-events: none;
   }
   @keyframes ipod-logo { to { transform: rotate(360deg); } }
   /* La franja roja (avance) y el dial de letras */
   .ipod-avance {
-    width: 268px;
+    width: 372px;
     height: 12px;
     margin-top: 12px;
     border: 2px solid #000;
@@ -1602,7 +1577,7 @@
   .ipod-dial {
     display: flex;
     justify-content: space-between;
-    width: 252px;
+    width: 356px;
     margin: 5px 0 0;
     padding: 0;
     list-style: none;
@@ -1613,7 +1588,7 @@
   .ipod-dial li.en-esta::before { content: "▸"; }
   /* La cinta LCD */
   .ipod-cinta {
-    width: 268px;
+    width: 372px;
     height: 40px;
     margin-top: 6px;
     overflow: hidden;
@@ -1640,12 +1615,14 @@
   @keyframes ipod-cinta { to { transform: translateX(-50%); } }
   :root.quieto :is(.ipod-logo, .ipod-cinta-texto, .ipod-eq i) { animation: none !important; }
   @media (prefers-reduced-motion: reduce) { :is(.ipod-logo, .ipod-cinta-texto, .ipod-eq i) { animation: none !important; } }
+  @media (max-width: 440px) { .ipod { zoom: .85; } }  /* 19.7: el iPod mide 404 de ancho; en celular se achica entero */
+  @media (max-width: 350px) { .ipod { zoom: .74; } }
   /* La rueda: FREQ arriba, VOL a los lados, MUTE abajo y sintonizar al centro */
   .ipod-rueda {
     position: relative;
-    width: 222px;
-    height: 222px;
-    margin-top: 16px;
+    width: 232px;
+    height: 232px;
+    margin-top: 14px;
     border: 2px solid #000;
     border-radius: 50%;
     background:
@@ -1682,6 +1659,9 @@
     position: absolute;
     top: 50%;
     left: 50%;
+    display: grid;
+    place-items: center;
+    padding: 0;
     width: 86px;
     height: 86px;
     border: 4px solid #2bff4a;
@@ -1696,7 +1676,7 @@
     display: block;
     width: 0;
     height: 0;
-    margin: 0 auto 0 34px;
+    margin: 0 0 0 7px;  /* el triángulo se corre un poco a la derecha para verse centrado */
     border-block: 15px solid transparent;
     border-left: 24px solid #2bff4a;
     filter: drop-shadow(0 0 4px rgba(43, 255, 74, .7));
@@ -1705,7 +1685,7 @@
   .ipod-play.sonando .ipod-play-icono {
     width: 26px;
     height: 30px;
-    margin: 0 auto;
+    margin: 0;
     border: 0;
     background: linear-gradient(90deg, #ff3b2f 0 9px, transparent 9px 17px, #ff3b2f 17px);
     filter: drop-shadow(0 0 4px rgba(255, 59, 47, .7));

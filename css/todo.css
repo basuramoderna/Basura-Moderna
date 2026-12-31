@@ -12228,10 +12228,10 @@ position: relative;
 display: grid;
 justify-items: center;
 align-content: start;
-width: 304px;
-height: 588px;
+width: 404px;
+height: 652px;
 padding: 16px 16px 0;
-border-radius: 36px;
+border-radius: 40px;
 background:
 url("../assets/decoracion/fotocopia-oscura.webp") center / 220px,
 linear-gradient(155deg, color-mix(in srgb, var(--ipod-cuerpo) 78%, #fff) 0%, var(--ipod-cuerpo) 34%, color-mix(in srgb, var(--ipod-cuerpo) 72%, #000) 100%);
@@ -12250,29 +12250,6 @@ font-family: var(--letra-sistema);
 :root[data-paleta] .ipod {
 --ipod-cuerpo: color-mix(in srgb, var(--acento) 55%, #1b1b1d);
 --ipod-rueda: color-mix(in srgb, var(--acento) 18%, #0c0c0d);
-}
-.ipod-huincha {
-position: absolute;
-z-index: 3;
-top: -12px;
-right: 38px;
-width: 96px;
-height: 26px;
-background: url("../assets/decoracion/cinta-amarilla.webp") center / 100% 100%;
-opacity: .9;
-transform: rotate(6deg);
-filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .5));
-}
-.ipod-imperdible {
-position: absolute;
-z-index: 3;
-top: -10px;
-left: -4px;
-width: 60px;
-height: auto;
-transform: rotate(-28deg);
-filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, .6));
-pointer-events: none;
 }
 .ipod-sticker {
 position: absolute;
@@ -12298,8 +12275,8 @@ transform: rotate(-2deg);
 }
 .ipod-pantalla {
 position: relative;
-width: 268px;
-padding: 5px 6px 7px;
+width: 372px;
+padding: 5px 5px 7px;
 border: 3px solid #000;
 border-radius: 12px;
 background: linear-gradient(180deg, #e2ded3, #c6c1b5);
@@ -12312,7 +12289,7 @@ position: absolute;
 pointer-events: none;
 }
 .ipod-pantalla::before {  
-z-index: 2;
+z-index: 0;
 inset: 0;
 border-radius: 9px;
 background:
@@ -12320,8 +12297,8 @@ linear-gradient(160deg, rgba(255, 255, 255, .28) 0 22%, transparent 22.5%),
 repeating-linear-gradient(0deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px);
 }
 .ipod-pantalla::after {  
-z-index: 2;
-inset: 24px 12px 12px;
+z-index: 0;
+inset: 20px 1px 2px;
 background:
 linear-gradient(var(--acido), var(--acido)) 0 0 / 12px 2px no-repeat,
 linear-gradient(var(--acido), var(--acido)) 0 0 / 2px 12px no-repeat,
@@ -12332,6 +12309,8 @@ linear-gradient(var(--acido), var(--acido)) 0 100% / 2px 12px no-repeat;
 opacity: .85;
 }
 .ipod-estado {
+position: relative;
+z-index: 1;
 display: flex;
 align-items: center;
 gap: 8px;
@@ -12349,25 +12328,20 @@ font: 700 11px/1 var(--letra-pixel);
 .sonando .ipod-eq i:nth-child(4) { animation-duration: .6s; }
 @keyframes ipod-eq { to { height: 100%; } }
 .ipod-pila { width: 20px; height: 9px; border: 1px solid #111; background: linear-gradient(90deg, #3a9b2a 80%, transparent 0); }
-.ipod-video { position: relative; display: grid; place-items: center; }
-.ipod-video .senal-recorte { width: 252px; height: 142px; border: 1px solid #000; }
-.ipod-video .senal-recorte iframe { width: 252px; height: 252px; margin-top: -55px; }
-.ipod-video .en-vivo-bloqueado { width: 252px; height: 142px; }
+.ipod-video { position: relative; z-index: 1; display: grid; place-items: center; }
+.ipod-video .senal-recorte { width: 356px; height: 200px; }
+.ipod-video .senal-recorte iframe { width: 356px; height: 200px; margin-top: 0; }
+.ipod-video .en-vivo-bloqueado { width: 356px; height: 200px; }
 .ipod-logo {
-position: absolute;
-z-index: 3;
-right: 12px;
-bottom: 12px;
-width: 30px;
-height: 30px;
-opacity: .9;
-filter: drop-shadow(1px 1px 0 #000);
+width: 16px;
+height: 16px;
+filter: invert(1) drop-shadow(0 0 0 #000);
 animation: ipod-logo 6s linear infinite;
 pointer-events: none;
 }
 @keyframes ipod-logo { to { transform: rotate(360deg); } }
 .ipod-avance {
-width: 268px;
+width: 372px;
 height: 12px;
 margin-top: 12px;
 border: 2px solid #000;
@@ -12384,7 +12358,7 @@ linear-gradient(180deg, #ff7a6c, var(--rojo) 55%, #a3150f);
 .ipod-dial {
 display: flex;
 justify-content: space-between;
-width: 252px;
+width: 356px;
 margin: 5px 0 0;
 padding: 0;
 list-style: none;
@@ -12394,7 +12368,7 @@ font: 700 11px/1 var(--letra-pixel);
 .ipod-dial li.en-esta { color: var(--acido); text-shadow: 0 0 6px var(--acido); }
 .ipod-dial li.en-esta::before { content: "▸"; }
 .ipod-cinta {
-width: 268px;
+width: 372px;
 height: 40px;
 margin-top: 6px;
 overflow: hidden;
@@ -12421,11 +12395,13 @@ animation: ipod-cinta var(--dura, 14s) linear infinite;
 @keyframes ipod-cinta { to { transform: translateX(-50%); } }
 :root.quieto :is(.ipod-logo, .ipod-cinta-texto, .ipod-eq i) { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { :is(.ipod-logo, .ipod-cinta-texto, .ipod-eq i) { animation: none !important; } }
+@media (max-width: 440px) { .ipod { zoom: .85; } }  
+@media (max-width: 350px) { .ipod { zoom: .74; } }
 .ipod-rueda {
 position: relative;
-width: 222px;
-height: 222px;
-margin-top: 16px;
+width: 232px;
+height: 232px;
+margin-top: 14px;
 border: 2px solid #000;
 border-radius: 50%;
 background:
@@ -12461,6 +12437,9 @@ cursor: var(--cursor-mano);
 position: absolute;
 top: 50%;
 left: 50%;
+display: grid;
+place-items: center;
+padding: 0;
 width: 86px;
 height: 86px;
 border: 4px solid #2bff4a;
@@ -12475,7 +12454,7 @@ cursor: var(--cursor-mano);
 display: block;
 width: 0;
 height: 0;
-margin: 0 auto 0 34px;
+margin: 0 0 0 7px;  
 border-block: 15px solid transparent;
 border-left: 24px solid #2bff4a;
 filter: drop-shadow(0 0 4px rgba(43, 255, 74, .7));
@@ -12484,7 +12463,7 @@ filter: drop-shadow(0 0 4px rgba(43, 255, 74, .7));
 .ipod-play.sonando .ipod-play-icono {
 width: 26px;
 height: 30px;
-margin: 0 auto;
+margin: 0;
 border: 0;
 background: linear-gradient(90deg, #ff3b2f 0 9px, transparent 9px 17px, #ff3b2f 17px);
 filter: drop-shadow(0 0 4px rgba(255, 59, 47, .7));
