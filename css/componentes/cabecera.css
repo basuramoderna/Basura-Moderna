@@ -146,6 +146,51 @@
   :root.quieto .barra-sistema-radio.sonando { animation: none; background: var(--rojo); color: #fff; }
   @media (prefers-reduced-motion: reduce) { .barra-sistema-radio.sonando { animation: none; background: var(--rojo); color: #fff; } }
   .barra-sistema-campana { padding: 0 7px; }
+  /* 19.7: sonido y movimiento, juntos en una consola de metal oscuro con sus luces (distintos del resto), y el 66.6
+     de cromo con su pantallita LCD adentro */
+  .barra-sistema .controles-banner {
+    gap: 3px;
+    padding: 3px 4px;
+    border: 1px solid #000;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #4a4e55, #1c1e22 60%, #2b2e33);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 2px 2px 0 var(--rojo);
+  }
+  .barra-sistema .controles-banner .boton-sonido {
+    height: 28px;
+    padding: 0 8px 0 6px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px #24380f, inset 0 2px 4px rgba(0, 0, 0, .7);
+  }
+  .barra-sistema .controles-banner .boton-sonido[aria-pressed="false"] { box-shadow: inset 0 0 0 1px #3a1410, inset 0 2px 4px rgba(0, 0, 0, .7); }
+  .barra-sistema .controles-banner .boton-sonido::before {  /* la luz de cada uno */
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--acido);
+    box-shadow: 0 0 5px var(--acido);
+  }
+  .barra-sistema .controles-banner .boton-sonido[aria-pressed="false"]::before { background: #7a1d14; box-shadow: none; }
+  .barra-sistema-radio {
+    padding: 0 4px 0 7px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #f6f7f9 0%, #c9cdd2 42%, #868c94 52%, #b9bec4 78%, #e4e7ea 100%);
+    color: #111;
+    box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0, 0, 0, .35), 2px 2px 0 var(--rojo);
+  }
+  .barra-sistema-radio:is(:hover, :focus-visible) { background: linear-gradient(180deg, #fff 0%, #dfe2e6 42%, #9aa0a8 52%, #cdd1d6 78%, #f2f4f6 100%); }
+  .barra-sistema-radio-luz { background: #5a1610; box-shadow: inset 0 1px 1px rgba(0, 0, 0, .6); }
+  .barra-sistema-radio-rotulo {
+    padding: 3px 6px 2px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: #0c1505;
+    color: var(--acido);
+    font: 15px/1 "BM Letrero", var(--mono);
+    text-shadow: 0 0 5px color-mix(in srgb, var(--acido) 70%, transparent);
+    box-shadow: inset 0 2px 3px rgba(0, 0, 0, .8);
+  }
   .barra-sistema-avisos { position: relative; }
   .barra-sistema-desplegable {
     position: absolute;
@@ -620,7 +665,8 @@
     }
   }
 
-  @media (max-width: 380px) { .barra-sistema-radio-rotulo { display: none; } }  /* 19.3: en los más angostos, la radio es su luz */
+  @media (max-width: 380px) { .barra-sistema-radio-rotulo { display: none; } }
+  @media (max-width: 420px) { .barra-sistema-os { font-size: 12px; padding-inline: 5px; } }  /* 19.7: con la versión al lado */  /* 19.3: en los más angostos, la radio es su luz */
 
   /* ---- Celular ---- */
   @media (max-width: 760px) {

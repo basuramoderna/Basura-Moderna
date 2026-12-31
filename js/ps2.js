@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 19.6
+// CAPA PS2 — versión 19.7
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -227,7 +227,12 @@
       textoAlerta.textContent = texto;
       alerta.classList.toggle("pidiendo", texto === PIDE);
     };
-    alerta.addEventListener("click", () => { if (textoAlerta.textContent === PIDE) logro("obediencia"); });
+    // 19.7: y cada clic, mientras la pide, hace estallar la explosión de Deltarune en un lugar al azar de la pantalla
+    alerta.addEventListener("click", () => {
+      if (textoAlerta.textContent !== PIDE) return;
+      logro("obediencia");
+      window.explotar?.(80 + Math.random() * Math.max(0, innerWidth - 160), 140 + Math.random() * Math.max(0, innerHeight - 280));
+    });
     setInterval(() => {
       if (document.hidden) return;
       // Con movimiento reducido no hay parpadeo, pero el texto igual cambia (más lento) para que la alerta aparezca.
