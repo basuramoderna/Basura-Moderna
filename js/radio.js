@@ -775,7 +775,9 @@ const nombreFrecuencia = f => window.BM_TEXTOS?.textos?.["radio.frecuencia." + f
 // [[letra, temas]] de las que tienen algo que sonar (la X primero)
 const listasDeFrecuencia = temas => FRECUENCIAS.map(f => [f, f === "X" ? temas : temas.filter(t => t.frecuencia === f)]).filter(([, l]) => l.length);
 function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
-  const contar = () => canalSenal?.postMessage({ sonando: !!marco, tema: marco && sonando >= 0 ? temas[sonando].titulo : "" });
+  // 19.6: cuenta que suena solo cuando YouTube de verdad está sonando (antes bastaba con el reproductor armado,
+  // y si el navegador no dejaba partir solo, el 66.6 tintineaba en silencio)
+  const contar = () => canalSenal?.postMessage({ sonando: !!marco && reproduciendo, tema: marco && sonando >= 0 ? temas[sonando].titulo : "" });
   canalSenal?.addEventListener("message", e => { if (e.data?.pregunta && marco) contar(); });
   addEventListener("pagehide", () => { if (marco) canalSenal?.postMessage({ sonando: false }); });
   const recorte = nodo("div", "senal-recorte");
@@ -793,7 +795,9 @@ function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
     contar();
     marco.hidden = false;
     bloqueado.hidden = true;
-    if (listo) { mandar("loadVideoById", [{ videoId: temas[i].id, startSeconds: Math.floor(segundo) }]); return; }
+    // 19.6: con la lista de argumentos (id, segundo): con el objeto, YouTube por mensaje ignoraba el segundo y el tema
+    // partía de cero (se notaba al cambiar de frecuencia; entre temas parte de cero igual)
+    if (listo) { mandar("loadVideoById", [temas[i].id, Math.floor(segundo)]); return; }
     reproduciendo = false;
     marco.src = "https://www.youtube-nocookie.com/embed/" + temas[i].id + "?autoplay=1&start=" + Math.floor(segundo) +
       "&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&playsinline=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
@@ -807,7 +811,15 @@ function reproductorEnVivo(temas, inicio, alCambiar = () => {}) {
     const estado = datos.info?.playerState;
     if ((datos.event === "infoDelivery" || datos.event === "onReady") && !listo) { listo = true; volumen(); }
     if (datos.event === "infoDelivery" && estado !== undefined) {
+      const antes = reproduciendo;
       reproduciendo = estado === 1;
+      if (antes !== reproduciendo) contar();
+      // 19.6: al empezar a sonar, si YouTube no quedó en el segundo que toca (al cambiar de frecuencia partía de
+      // cero), se corre al segundo de la señal; así todxs siguen en el mismo
+      if (reproduciendo && !antes && typeof datos.info.currentTime === "number") {
+        const vivo = enElAire(temas, inicio);
+        if (vivo.i === sonando && Math.abs(datos.info.currentTime - vivo.segundo) > 4) mandar("seekTo", [Math.floor(vivo.segundo), true]);
+      }
       alCambiar();
       if (estado === 2) { mandar("seekTo", [Math.floor(enElAire(temas, inicio).segundo), true]); mandar("playVideo"); }
       // 14.1: terminó el video → el siguiente al tiro. El aviso del reproductor llega aunque la pestaña esté

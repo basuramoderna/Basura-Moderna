@@ -49,14 +49,21 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
     aviso = setTimeout(() => { aviso = null; pintarCinta(); }, 1400);
   };
 
+  // 19.6: el botón dice lo que de verdad pasa: rojo solo si YouTube está sonando. Si el navegador no dejó partir
+  // solo, queda verde latiendo, y el primer toque la prende (antes ese toque la apagaba: parecía que no prendía).
   const pintarPlay = () => {
-    const si = reproductor.encendido;
+    const si = reproductor.reproduciendo;
+    if (si) play.classList.remove("esperando");
     play.classList.toggle("sonando", si);
     play.setAttribute("aria-pressed", String(si));
     play.setAttribute("aria-label", si ? "Apagar la radio" : "Sintonizar la radio");
   };
-  const encender = () => { reproductor.encender(); reproductor.volumen(nivel, mudo); play.classList.remove("esperando"); pintarPlay(); };
-  play.addEventListener("click", () => { if (reproductor.encendido) reproductor.apagar(); else encender(); pintarPlay(); });
+  const encender = () => { if (reproductor.encendido) reproductor.apagar(); reproductor.encender(); reproductor.volumen(nivel, mudo); pintarPlay(); };
+  play.addEventListener("click", () => {
+    if (reproductor.reproduciendo) { reproductor.apagar(); play.classList.remove("esperando"); }
+    else encender();
+    pintarPlay();
+  });
   freq.setAttribute("aria-label", "Cambiar de frecuencia (ahora 66.6" + letra + ")");
   freq.addEventListener("click", () => {
     k = (k + 1) % listas.length;
@@ -98,9 +105,11 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   setInterval(revisar, 1000);
   alSonarOtro("envivo", () => { reproductor.apagar(); pintarPlay(); });  // sonó otra cosa en el sitio
 
-  // Parte solo. Si a los 6 s no suena (el navegador pide un toque primero), se apaga y el botón late
+  // Parte solo; mientras no suene, el botón late. Si a los 8 s sigue sin sonar (el navegador pide un toque primero),
+  // se desarma para que no parta de sorpresa más tarde, y el botón sigue latiendo.
+  play.classList.add("esperando");
   encender();
-  setTimeout(() => { if (reproductor.encendido && !reproductor.reproduciendo) { reproductor.apagar(); pintarPlay(); play.classList.add("esperando"); } }, 6000);
+  setTimeout(() => { if (reproductor.encendido && !reproductor.reproduciendo) { reproductor.apagar(); pintarPlay(); } }, 8000);
 
   // 18.11: lo escuchado aquí también suma para OYENTE DE FONDO y las 66 horas. Esta ventana no carga los logros:
   // deja los minutos anotados (bm-senal-minutos, bm-senal-oyente30) y js/logros.js los suma en la página abierta.

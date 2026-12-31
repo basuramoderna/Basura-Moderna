@@ -2,6 +2,12 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.6
+
+- **Cambiar de frecuencia** ya no hace partir el tema de cero: YouTube recibe el segundo que toca (antes lo ignoraba), y si al empezar a sonar quedó corrido más de 4 s, se corre al segundo de la señal.
+- **El iPod prende al primer toque:** si el navegador no dejaba partir solo, el reproductor quedaba armado en silencio y el primer toque lo *apagaba*. Ahora el botón del centro dice lo que de verdad pasa (rojo solo si suena; verde latiendo mientras no) y el primer toque la prende.
+- **El 66.6 de la barra negra** tintinea solo cuando la radio suena de verdad, no cuando el reproductor está armado pero el navegador no lo dejó partir.
+
 ### Versión 19.5
 
 - **Seis frecuencias de la 66.6:** 66.6A TOLOZA SOUNDSYSTEMS, 66.6B JAHSURA CLASSICS, 66.6C RADIO MEMZ, 66.6D JUAN COLTREIN FM y 66.6E BASURISTÁN SUNSET, según la nueva columna «Frecuencia» de la pestaña Radio (vale la letra de la celda; vacía = solo en la X), y la 66.6X WARÉN TERMOMIX, que mezcla todas intercalando frecuencias: no sale la misma en 3 temas seguidos. Cada una tiene su propio orden al azar, que cambia en cada vuelta, y sigue siendo la misma para todxs a la misma hora. Los nombres se cambian en la pestaña Textos (radio.frecuencia.X…E).
