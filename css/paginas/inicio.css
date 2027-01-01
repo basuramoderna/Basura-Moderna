@@ -1707,3 +1707,7 @@
     }
   }
 }
+
+  /* 20.0: la anotación del banner («DESDE 2022») como bloque ácido, encima del chorreo del título */
+  .pagina-inicio .anotacion-caja { background: var(--acido); color: #050505; border-color: #050505; box-shadow: 3px 3px 0 #050505; }
+  .pagina-inicio .anotacion-caja .anotacion-titulo { color: #050505; font-weight: 700; }

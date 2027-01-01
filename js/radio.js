@@ -976,7 +976,7 @@ function iniciarEnVivo(vivo = {}) {
   const pie = nodo("div", "en-vivo-pie");
   pie.append(modos, perilla, historial);
 
-  let sonando = -1, energia = 0, senal = senalDeTema(temas[0].id);
+  let sonando = -1, energia = 0, senal = senalDeTema(temas[0].id), letraVivo = listas[0][0];
   const reproductor = reproductorEnVivo(temas, vivo.inicio);
   const volumen = perillaVolumen("66.6 en vivo", (n, m) => reproductor.volumen(n, m));
   volumen.classList.add("en-vivo-volumen");
@@ -990,6 +990,7 @@ function iniciarEnVivo(vivo = {}) {
     b.setAttribute("aria-pressed", String(f === "X"));
     b.addEventListener("click", () => {
       temas = lista;
+      letraVivo = f;
       reproductor.cambiar(lista);
       dial.textContent = "66.6" + f;
       sonando = -1;
@@ -1067,7 +1068,7 @@ function iniciarEnVivo(vivo = {}) {
   setInterval(() => {
     segundosOyendo = reproductor.reproduciendo ? segundosOyendo + 1 : 0;
     if (segundosOyendo === 1800) pedirLogro("oyente30");
-    if (segundosOyendo && segundosOyendo % 60 === 0) document.dispatchEvent(new CustomEvent("bm:minuto-en-vivo"));  // 15.4: las 66 horas
+    if (segundosOyendo && segundosOyendo % 60 === 0) document.dispatchEvent(new CustomEvent("bm:minuto-en-vivo", { detail: { frecuencia: letraVivo } }));  // 15.4: las 66 horas
   }, 1000);
   pintar();
   dibujarUna();

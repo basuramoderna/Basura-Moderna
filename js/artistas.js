@@ -22,6 +22,7 @@ function iniciarCartel(artistas) {
     enlaceArtista.dataset.busqueda = normalizar([a.nombre, ...a.alias, a.ciudad, a.region, ...a.generos].join(" "));
     enlaceArtista.dataset.generos = "|" + a.generos.join("|") + "|";
     enlaceArtista.dataset.anio = llego(a);
+    enlaceArtista.dataset.id = a.id;  // 20.0: js/messenger.js muestra su conversación al señalarlo
     if (extra) enlaceArtista.title = extra;
     return enlaceArtista;
   };
@@ -57,7 +58,7 @@ function iniciarCartel(artistas) {
         if (i) renglon.append(nodo("span", "separador-cartel", " ✶ "));
         const n = nombre(a, plural(a.tocatas.length, "tocata", "tocatas"));
         n.classList.add("nivel-" + nivelEnCartel(a.tocatas.length));
-        // 18.13: punto verde junto a quien toca pronto (antes solo se veía en Contactos)
+        // 18.13: quien toca pronto (20.0: su nombre en verde, sin el punto)
         const pronto = a.tocatas.map(t => t.fecha).filter(f => f >= hoy).sort()[0];
         if (pronto) {
           n.classList.add("toca-pronto");
@@ -313,6 +314,16 @@ function armarFichaArtista(artistas, artista, { ir, idTitulo } = {}) {
   window.BM_TARJETAS?.ficha(tarjeta);
 
   const cuerpo = nodo("div", "cuerpo-artista");
+  // 20.0: bajo la tarjeta, la próxima tocata en que participa, con su afiche
+  const hoy = hoyEnChile();
+  const proximas = [...artista.tocatas, ...artista.afiches].filter(t => t.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha));
+  if (proximas.length) {
+    const pronto = nodo("section", "seccion-artista proximamente-artista");
+    const grilla = nodo("div", "proximamente-afiches");
+    [...new Set(proximas)].forEach(t => grilla.append(tarjetaTocataArtista(t)));
+    pronto.append(tituloCinta("PRÓXIMAMENTE:"), grilla);
+    cuerpo.append(pronto);
+  }
   if (artista.descripcion) {
     const sobre = nodo("section", "seccion-artista sobre-artista");
     sobre.append(tituloCinta("Sobre " + artista.nombre), parrafoConCorchetes(artista.descripcion, "papel-artista"));

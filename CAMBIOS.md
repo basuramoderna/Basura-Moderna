@@ -2,6 +2,17 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 20.0
+
+- **Banner del inicio:** el bloque «DESDE 2022» quedaba debajo del chorreo del título y se veía azul apagado: el filtro que tiñe la rata (LA RATA ES UN REPTIL) también lo teñía. Ahora va en una capa aparte, encima del chorreo, como bloque ácido.
+- **Perfil basura rehecho, por jerarquía** (según tu maqueta): sin la ventana de antes.
+  - Arriba, la tarjeta «HOLA, MI NOMBRE ES» y la foto, chuecas, a los lados de la memory card, que es lo único derecho.
+  - Abajo, las tarjetas equipadas, tiradas en la mesa (cada una chueca y a su altura).
+  - Después, los logros en slides. **El platino tiene su propia ventana**, entre los rojos y los secretos: plateada, con borde tornasol que gira, la medalla sola al centro y el contorno multicolor. El platino ya no es amarillo en ninguna parte.
+  - Al final, el último logro y, al lado, **la frecuencia más escuchada** (66.6X, A, B…), con una barrita por frecuencia. Cuenta los minutos de 66.6 EN VIVO y de la ventanita del iPod (explicado en /privacidad).
+- **Fichas de artista:** la tarjeta de la cabecera mide lo mismo en todas (antes el ancho dependía del texto) y ya no se asoma el fondo tornasol en las esquinas. Si el artista toca pronto, bajo la tarjeta dice «PRÓXIMAMENTE:» con el afiche de la tocata.
+- **Página de Artistas, solo el cartel:** arriba «Amigos, vecinos, parientes» como nombre del festival, con el chorreo y el temblor de los otros títulos. A la izquierda, tu memory card (nombre y foto), los filtros y la conversación con el artista que señalas; abajo, abrir su ficha o pasar al anterior o al siguiente. Sin zumbido, sin contactos y sin el banner de publicidad. Quien toca pronto tiene el nombre en verde (antes, un punto).
+
 ### Versión 19.10
 
 - **Tarjetas de artista con las ediciones y el vuelo de las cartas de Balatro** (miré tu video carta por carta; cómo se arma cada una está en el encabezado de `js/ediciones.js`). Ahora las pinta un shader de WebGL, hecho aquí, en el mismo orden:
