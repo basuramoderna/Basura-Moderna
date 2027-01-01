@@ -1207,3 +1207,10 @@
     opacity: .75;
   }
 }
+
+@layer sitio {
+  /* 20.0: bajo la tarjeta del artista, la próxima tocata con su afiche */
+  .proximamente-afiches { display: flex; flex-wrap: wrap; gap: 18px; }
+  .proximamente-afiches .tarjeta-tocata-artista { width: 240px; }
+  .proximamente-artista .titulo-cinta { color: #0a5c14; }
+}

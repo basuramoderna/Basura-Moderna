@@ -167,12 +167,17 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   setTimeout(() => { if (reproductor.encendido && !reproductor.reproduciendo) { reproductor.apagar(); pintarPlay(); } }, 8000);
 
   // 18.11: lo escuchado aquí también suma para OYENTE DE FONDO y las 66 horas. Esta ventana no carga los logros:
-  // deja los minutos anotados (bm-senal-minutos, bm-senal-oyente30) y js/logros.js los suma en la página abierta.
+  // deja los minutos anotados (bm-senal-minutos, bm-senal-oyente30, bm-senal-frecuencias) y js/logros.js los suma en la página abierta.
   let segundos = 0;
   if (!document.documentElement.hasAttribute("data-prueba")) setInterval(() => {
     segundos = reproductor.reproduciendo ? segundos + 1 : 0;
     try {
       if (segundos && segundos % 60 === 0) localStorage.setItem("bm-senal-minutos", String((Number(localStorage.getItem("bm-senal-minutos")) || 0) + 1));
+      if (segundos && segundos % 60 === 0) {  // 20.0: y en qué frecuencia, para la más escuchada del perfil
+        const f = JSON.parse(localStorage.getItem("bm-senal-frecuencias") || "{}");
+        f[letra] = (f[letra] || 0) + 1;
+        localStorage.setItem("bm-senal-frecuencias", JSON.stringify(f));
+      }
       if (segundos === 1800) localStorage.setItem("bm-senal-oyente30", "1");
     } catch {}
   }, 1000);

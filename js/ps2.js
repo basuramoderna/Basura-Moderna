@@ -1,5 +1,5 @@
 // ==========================================================================
-// CAPA PS2 — versión 19.10
+// CAPA PS2 — versión 20.0
 // Interfaz de juego dosmilero sobre el sitio: HUD en los banners, cintas,
 // anotaciones, 3D low poly dibujado a mano y filtros de relieve.
 // Los logros y la memory card viven en js/logros.js (usan el motor 3D de aquí).
@@ -293,7 +293,17 @@
     // Anotación con línea que apunta al dibujo
     const dibujo = banner.querySelector(".raton-portada, .banner-arte");
     const anotacion = ANOTACIONES[pagina];
-    if (dibujo && anotacion) dibujo.append(crearAnotacion(anotacion));
+    if (!dibujo || !anotacion) return;
+    const nota = crearAnotacion(anotacion);
+    if (!dibujo.classList.contains("raton-portada")) return dibujo.append(nota);
+    // 20.0: la rata del inicio se tiñe con un filtro en su contenedor (js/logros.js) que también teñía la caja;
+    // la anotación va en una capa hermana que calza con la rata, encima del chorreo del título
+    const capa = decorativo(crear("div", "anotacion-capa"));
+    dibujo.after(capa);
+    capa.append(nota);
+    const calzar = () => { capa.style.cssText = `left:${dibujo.offsetLeft}px;top:${dibujo.offsetTop}px;width:${dibujo.offsetWidth}px;height:${dibujo.offsetHeight}px`; };
+    const mirar = new ResizeObserver(calzar);
+    mirar.observe(dibujo); mirar.observe(dibujo.parentElement);
   }
   document.querySelectorAll(".portada, .cab-seccion").forEach(montarHUD);
   // 18.1: Tocatas no tiene banner. La alerta va arriba del mapa, el BM-SCAN en la línea de tiempo y la cinta, el aviso

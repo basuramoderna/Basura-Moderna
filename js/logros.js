@@ -322,7 +322,7 @@
   // drop-shadow encadenados. Cada filtro engorda la silueta (feMorphology), la pinta y le pone sombra.
   // Los colores son los de --borde y --nivel-1…5 en tokens.css (un filtro no puede leer variables CSS).
   {
-    const ARO = ["#484843", "#35e05a", "#3a7bff", "#ff2b2b", "#ffd400", "#a944ff"];
+    const ARO = ["#484843", "#35e05a", "#3a7bff", "#ff2b2b", "#e3e9f4", "#a944ff"];  // 20.0: el platino, plateado
     const filtro = (id, color, r, dx, dy) => `<filter id="${id}" x="-15%" y="-15%" width="140%" height="140%" color-interpolation-filters="sRGB">
       <feMorphology in="SourceAlpha" operator="dilate" radius="${r}" result="borde"/>
       <feFlood flood-color="${color}"/><feComposite in2="borde" operator="in" result="aro"/>
@@ -526,8 +526,9 @@
       contador.querySelector(".contador-barra").dataset.porcentaje = Math.floor(hechos / total * 100) + " %";  // 16.3: progreso general
     }
     pintarUltimo();
+    pintarFrecuencia();
     // 13.9: una «ventana» por color (verdes, azules, rojos y, si ya hay alguno, secretos), de 36 medallas
-    // en 3 filas de 12, que se pasan con flechas. El platino queda siempre abajo, fuera de las ventanas.
+    // en 3 filas de 12, que se pasan con flechas.
     const item = logro => {
       const hecho = estado.logros[logro.id];
       const li = nodo("li", "logro nivel-" + logro.nivel + (hecho ? " hecho" : "") + (logro.proximamente && !hecho ? " proximamente" : ""));
@@ -563,7 +564,7 @@
       return li;
     };
     // 19.4: vuelven los slides de la 15.4: una ventana por color (verdes, azules, rojos y, si ya hay alguno, secretos)
-    // que se pasan con flechas; el platino queda siempre abajo. (De la 16.0 a la 19.3 era una tarjeta SD con nodos.)
+    // que se pasan con flechas; desde la 20.0 el platino va en su ventana. (De la 16.0 a la 19.3 era una tarjeta SD con nodos.)
     const hayPorVer = LOGROS.some(l => secreto(l) && estado.logros[l.id]);
     const tandas = NIVELES_PANEL.filter(([nivel]) => nivel !== 5 || hayPorVer);
     if (slidePanel >= tandas.length) slidePanel = 0;
@@ -606,13 +607,12 @@
     };
     const vista = nodo("div", "logros-vista");
     vista.append(pista);
-    const platino = nodo("ul", "logros-platino");
-    platino.append(item(porId("platino")));
-    lista.replaceChildren(flecha(-1, "Ver los logros del color anterior"), vista, flecha(1, "Ver los logros del color siguiente"), platino);
+    lista.replaceChildren(flecha(-1, "Ver los logros del color anterior"), vista, flecha(1, "Ver los logros del color siguiente"));
   }
   // 1 verde · 2 azul · 3 rojo · 5 morado (secretos); el slide que se ve sobrevive a los repintados.
   // 14.1: en pantalla, rótulos crípticos (DF, DM, DD, DS); el lector de pantalla oye la dificultad.
-  const NIVELES_PANEL = [[1, "verde", "DF", "dificultad fácil"], [2, "azul", "DM", "dificultad media"], [3, "rojo", "DD", "dificultad difícil"], [5, "morado", "DS", "dificultad secreta"]];
+  // 20.0: el platino tiene su propia ventana, entre los rojos y los secretos
+  const NIVELES_PANEL = [[1, "verde", "DF", "dificultad fácil"], [2, "azul", "DM", "dificultad media"], [3, "rojo", "DD", "dificultad difícil"], [4, "platino", "PT", "platino"], [5, "morado", "DS", "dificultad secreta"]];
   let slidePanel = 0;
 
   // 16.5: la pista sale flotando sobre todo, sin quedar cortada por su ventana (19.4: la de los slides, que recortan).
@@ -754,6 +754,35 @@
     info.append(nodo("small", "", "Último logro desbloqueado"), nodo("strong", "", logro.nombre), nodo("em", "", logro.texto),
       nodo("span", "", logro.como), nodo("small", "", estado.logros[logro.id].split("-").reverse().join("/")));
     cuerpo.replaceChildren(dibujo, info);
+  }
+
+  // 20.0: la frecuencia más escuchada (minutos por frecuencia de 66.6 en vivo y de la ventanita del iPod)
+  function pintarFrecuencia() {
+    const cuerpo = document.querySelector(".frecuencia-favorita-cuerpo");
+    if (!cuerpo) return;
+    const minutos = Object.entries(estado.frecuencias || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+    if (!minutos.length) {
+      const vacio = nodo("p", "ultimo-logro-vacio", "Todavía no escuchas la radio. ");
+      vacio.append(Object.assign(nodo("a", "", "Sintoniza la 66.6"), { href: "radio.html" }), ".");
+      cuerpo.replaceChildren(vacio);
+      return;
+    }
+    const [letra, n] = minutos[0], total = minutos.reduce((a, [, m]) => a + m, 0);
+    const horas = m => m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min";
+    const dial = nodo("div", "frecuencia-dial", "66.6" + letra);
+    const info = nodo("div", "ultimo-logro-info");
+    info.append(nodo("small", "", "Frecuencia más escuchada"), nodo("strong", "", window.BM_TEXTOS?.textos?.["radio.frecuencia." + letra] || "66.6" + letra),
+      nodo("span", "", horas(n) + " escuchados" + (minutos.length > 1 ? " de " + horas(total) + " en total" : "")));
+    const barras = nodo("ol", "frecuencia-barras");
+    barras.setAttribute("aria-label", "Minutos por frecuencia");
+    for (const [l, m] of minutos) {
+      const li = nodo("li", l === letra ? "esta" : "", l);
+      li.style.setProperty("--parte", (m / n).toFixed(3));
+      li.setAttribute("aria-label", "66.6" + l + ": " + horas(m));
+      barras.append(li);
+    }
+    info.append(barras);
+    cuerpo.replaceChildren(dial, info);
   }
 
   function montarPanel() {
@@ -1115,8 +1144,16 @@
     if (estado.semanasRotacion.some(l => [1, 2, 3, 4, 5].every(k => lunes.has(new Date(Date.parse(l) + k * 7 * 864e5).toISOString().slice(0, 10))))) desbloquear("consumidor");
   });
   // DAÑO NEUROLÓGICO IRREVERSIBLE (15.4): 66 horas en total con 66.6 EN VIVO sonando (js/radio.js avisa cada minuto)
-  document.addEventListener("bm:minuto-en-vivo", () => {
+  // 20.0: los minutos de cada frecuencia, para «frecuencia más escuchada» del perfil
+  const sumarFrecuencia = (letra, minutos) => {
+    if (!/^[A-Z]$/.test(letra) || !(minutos > 0)) return;
+    estado.frecuencias = estado.frecuencias || {};
+    estado.frecuencias[letra] = (estado.frecuencias[letra] || 0) + minutos;
+  };
+  document.addEventListener("bm:minuto-en-vivo", e => {
+    sumarFrecuencia(e.detail?.frecuencia, 1);
     estado.minutosEnVivo = (estado.minutosEnVivo || 0) + 1;
+    pintarFrecuencia();
     guardar();
     if (estado.minutosEnVivo >= 66 * 60) desbloquear("secreto13");
   });
@@ -1128,16 +1165,19 @@
       media = localStorage.getItem("bm-senal-oyente30") === "1";
       localStorage.removeItem("bm-senal-minutos");
       localStorage.removeItem("bm-senal-oyente30");
+      for (const [letra, n] of Object.entries(JSON.parse(localStorage.getItem("bm-senal-frecuencias") || "{}"))) sumarFrecuencia(letra, Number(n));
+      localStorage.removeItem("bm-senal-frecuencias");
     } catch {}
     if (minutos > 0) {
       estado.minutosEnVivo = (estado.minutosEnVivo || 0) + minutos;
       guardar();
+      pintarFrecuencia();
       if (estado.minutosEnVivo >= 66 * 60) desbloquear("secreto13");
     }
     if (media) desbloquear("oyente30");
   }
   setTimeout(sumarSenal, 1200);  // como los otros de la carga: después de que se arma la página
-  addEventListener("storage", e => { if (e.key === "bm-senal-minutos" || e.key === "bm-senal-oyente30") sumarSenal(); });
+  addEventListener("storage", e => { if (["bm-senal-minutos", "bm-senal-oyente30", "bm-senal-frecuencias"].includes(e.key)) sumarSenal(); });
   document.addEventListener("bm:fanzine", () => {
     estado.fanzines = (estado.fanzines || 0) + 1;
     guardar();

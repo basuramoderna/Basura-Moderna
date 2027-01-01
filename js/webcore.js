@@ -209,7 +209,7 @@
     };
     if (img.complete && img.naturalWidth) armar(); else img.addEventListener("load", armar, { once: true });
   }
-  document.querySelectorAll(".cab-seccion .titulo-marca img, .logo-portada img").forEach(chorrearLogo);
+  document.querySelectorAll(".cab-seccion .titulo-marca img, .logo-portada img, .cartel-titulo img").forEach(chorrearLogo);  // 20.0: y el título del cartel de Artistas
   window.bmChorrear = chorrearLogo;
   // Los logos ya tiemblan dentro del chorreo; el filtro SVG queda para cosas chicas, como el afiche roto
   // del 404 (no para el dibujo de la rata de la portada: lleva adentro una anotación que se tiene que leer)

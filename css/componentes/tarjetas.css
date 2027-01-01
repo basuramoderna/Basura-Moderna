@@ -111,15 +111,19 @@
 
   /* ---- En la ficha del artista (18.10): la tarjeta es la cabecera; el nombre y los datos van encima y en la
      esquina queda solo el botón. Mide 7:5 como el dibujo; si el texto no cabe (celular), crece y el dibujo se recorta. ---- */
-  :root:is(*, [data-paleta]) .hero-artista:has(> .tarjeta-ficha) {
+  /* 20.0: :is(.carpeta-cartas, *) le gana a la carta holográfica de carta.css (su fondo tornasol se asomaba en las
+     esquinas) y el ancho es fijo: con margen automático y aspect-ratio, cada ficha medía distinto según su texto */
+  :root:is(*, [data-paleta]) :is(.carpeta-cartas, *) .hero-artista:has(> .tarjeta-ficha) {
+    width: min(100%, 860px);
+    box-sizing: border-box;
     aspect-ratio: 7 / 5;
     padding: clamp(14px, 3vw, 30px);
     padding-top: clamp(52px, 6vw, 64px);
     border: 0;
     overflow: visible;  /* con overflow escondido, aspect-ratio no deja crecer la cabecera cuando el texto no cabe */
-    border-radius: 5.5% / 7.7%;
+    border-radius: 5.5% / 7.7%;  /* las esquinas redondeadas que ya trae el dibujo */
     background: var(--hoja, #e9e6dc);
-    box-shadow: 0 0 0 3px #0b0b0b, 0 22px 38px rgba(0, 0, 0, .55);
+    box-shadow: 0 22px 38px rgba(0, 0, 0, .55);
   }
   .hero-artista:has(> .tarjeta-ficha)::before, .hero-artista:has(> .tarjeta-ficha)::after { display: none; }
   .tarjeta-ficha {
@@ -162,6 +166,12 @@
     padding: 0;
     list-style: none;
   }
+  /* 20.0: tiradas en la mesa: cada una chueca y a su altura (el vuelo de la tarjeta va encima) */
+  .fila-equipadas { padding-block: 12px 18px; column-gap: clamp(14px, 2.6vw, 34px); }
+  .fila-equipadas > .ranura-tarjeta:nth-child(4n + 1) { transform: translateY(14px) rotate(-2deg); }
+  .fila-equipadas > .ranura-tarjeta:nth-child(4n + 2) { transform: translateY(-10px) rotate(3.5deg); }
+  .fila-equipadas > .ranura-tarjeta:nth-child(4n + 3) { transform: translateY(22px) rotate(-3deg); }
+  .fila-equipadas > .ranura-tarjeta:nth-child(4n + 4) { transform: translateY(2px) rotate(1.5deg); }
   .ranura-tarjeta { display: grid; gap: 6px; align-content: start; }
   .ranura-boton { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
   .ranura-boton:focus-visible, .inventario-tarjeta:focus-visible { outline: 3px solid var(--acido); outline-offset: 3px; }
@@ -213,7 +223,7 @@
 
   @media (max-width: 760px) {
     .hero-artista:has(> .tarjeta-ficha) .codigo-ficha { position: static; justify-self: start; }
-    .fila-equipadas { gap: 6px; }
+    .fila-equipadas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
     .tarjeta-rareza { font-size: 13px; overflow-wrap: anywhere; }
   }
 }

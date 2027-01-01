@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="19.10">
+<html lang="es-CL" data-version="20.0">
   <head>
     <meta charset="utf-8">
     <base href="../">
@@ -62,22 +62,22 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=4ce4bba787">
+    <link rel="stylesheet" href="css/todo.css?v=08fff45c47">
     <!-- /comun -->
     <link rel="stylesheet" href="css/mapa-vendor.css?v=a1029a0773">
     <!-- comun:scripts artistas messenger ventana-ficha -->
     <script src="js/textos.js?v=b663298d8b" defer></script>
     <script src="js/datos.js?v=22da855a66" defer></script>
     <script src="js/comun.js?v=19c8babf32" defer></script>
-    <script src="js/artistas.js?v=d4e17780cb" defer></script>
-    <script src="js/messenger.js?v=fc7ab7469e" defer></script>
+    <script src="js/artistas.js?v=376480dae0" defer></script>
+    <script src="js/messenger.js?v=552873642f" defer></script>
     <script src="js/ventana-ficha.js?v=74fabe5abd" defer></script>
     <script src="js/y2k.js?v=14e60bc9f4" defer></script>
-    <script src="js/ps2.js?v=3118e80314" defer></script>
-    <script src="js/webcore.js?v=b3d9d6e415" defer></script>
+    <script src="js/ps2.js?v=3b6e668b35" defer></script>
+    <script src="js/webcore.js?v=16ba5aedb7" defer></script>
     <script src="js/ventanitas.js?v=8c712f37ad" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
-    <script src="js/logros.js?v=c3b1333a19" defer></script>
+    <script src="js/logros.js?v=90d6d833c1" defer></script>
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
@@ -105,26 +105,19 @@
     <!-- /comun -->
     <main id="principal" class="messenger" data-programa="messenger">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar el cartel. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <!-- 18.0: Artistas es BM Messenger (js/messenger.js, css/paginas/messenger.css): contactos por región con un estado
-           sacado del archivo (verde: toca pronto; amarillo: tocó en el último año; gris: hace más), una ventana de
-           conversación con sus datos y, en la otra vista, el cartel de siempre. En celular, como app de chat. -->
-      <section id="artistas" class="ancho seccion artistas messenger-ventana" aria-labelledby="titulo-artistas">
+      <!-- 18.0: Artistas es BM Messenger (js/messenger.js, css/paginas/messenger.css). 20.0: solo el cartel, como un festival
+           con «Amigos, vecinos, parientes» arriba; a la izquierda tu memory card (nombre y foto), los filtros, la
+           conversación con el artista que tocas o señalas, y abrir su ficha o pasar al anterior o al siguiente. -->
+      <section id="artistas" class="ancho seccion artistas messenger-ventana" data-vista="cartel" aria-labelledby="titulo-artistas">
         <div class="messenger-titulo" aria-hidden="true"><span class="messenger-icono"></span><span>BM Messenger</span><i></i><i></i><i></i></div>
-        <div class="messenger-herramientas" role="toolbar" aria-label="Vista del messenger">
-          <span class="messenger-rotulo">Ver:</span>
-          <button type="button" class="messenger-vista" data-vista="contactos" aria-pressed="false">☻ Contactos</button>
-          <button type="button" class="messenger-vista" data-vista="cartel" aria-pressed="true">✶ Cartel</button>
-          <span class="messenger-sep" aria-hidden="true"></span>
-          <span class="messenger-leyenda" aria-hidden="true"><i class="estado-en-linea"></i>toca pronto <i class="estado-ausente"></i>tocó en el último año <i class="estado-desconectado"></i>hace más</span>
-        </div>
         <div class="messenger-cuerpo">
           <div class="messenger-lista">
             <div class="messenger-yo">
-              <img class="messenger-yo-foto" src="assets/marcas/icono-180.png" alt="" width="64" height="64">
+              <img class="messenger-yo-foto" src="assets/drive/perfil/rata.webp" alt="" width="64" height="64">
               <div>
-                <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h1 class="caja-titulo" id="titulo-artistas">ARTISTAS</h1><span class="cinta-titulo" aria-hidden="true"></span></div>
-                <p class="messenger-yo-nombre">Basura Moderna</p>
-                <p class="messenger-yo-mensaje"><b>(en línea)</b> — amigos, vecinos, parientes</p>
+                <h1 class="solo-lector" id="titulo-artistas">Artistas</h1>
+                <p class="messenger-yo-nombre">Basurita anónima</p>
+                <p class="messenger-yo-mensaje"><b>(en línea)</b> — viendo el cartel</p>
               </div>
             </div>
             <div class="ventana ventana-filtros">
@@ -148,37 +141,13 @@
               </div>
             </div>
             <p id="cuenta-cartel" class="cuenta cuenta-cartel" role="status"></p>
-            <div id="messenger-contactos" class="messenger-contactos" aria-label="Contactos por región"></div>
-          </div>
-          <div class="messenger-charla">
-            <div class="messenger-conversacion" id="messenger-conversacion" aria-live="polite"></div>
-            <div class="messenger-publicidad">
-              <span class="messenger-publicidad-rotulo" aria-hidden="true">PUBLICIDAD</span>
-          <section class="cab-seccion banner">
-            <div class="pantalla-fondo" aria-hidden="true"><canvas></canvas></div>
-            <div class="ancho interior-cab">
-              <div class="nombre-banner">
-                <div class="caja-frases" aria-hidden="true"></div>
-                <p class="titulo-marca"><img class="logo-alto" src="assets/marcas/amigos-vecinos-parientes-blanco.webp" srcset="assets/marcas/amigos-vecinos-parientes-blanco-760.webp 760w, assets/marcas/amigos-vecinos-parientes-blanco.webp 1400w" sizes="(max-width: 760px) 92vw, 480px" alt="Amigos, vecinos, parientes" width="1400" height="587"></p>
-              </div>
-              <div class="banner-arte collage collage-colectivo collage-artistas" aria-hidden="true">
-                <div class="plancha">
-                  <span class="polvo"></span>
-                  <span class="explosion"></span>
-                  <span class="parlante"><i></i></span>
-                  <span class="orbita o-uno"></span>
-                  <span class="orbita o-dos"></span>
-                  <span class="rata-grabado"></span>
-                  <i class="destello sol-uno"></i>
-                  <i class="destello sol-tres"></i>
-                </div>
-                <img class="gif-estrella" src="assets/decoracion/estrella-gira.gif" alt="" width="64" height="64">
-              </div>
-            </div>
-          </section>
+            <div class="messenger-charla">
+              <div class="messenger-conversacion" id="messenger-conversacion" aria-live="polite"></div>
             </div>
           </div>
           <div class="cartel-festival">
+            <p class="cartel-titulo"><img src="assets/marcas/amigos-vecinos-parientes-blanco.webp" srcset="assets/marcas/amigos-vecinos-parientes-blanco-760.webp 760w, assets/marcas/amigos-vecinos-parientes-blanco.webp 1400w" sizes="(max-width: 760px) 86vw, 640px" alt="Amigos, vecinos, parientes" width="1400" height="587"></p>
+            <p class="cartel-leyenda">En <b class="cartel-leyenda-verde">verde</b>, lxs que tocan pronto.</p>
             <div class="cuerpo-cartel" id="cartel-musicales" aria-label="Artistas por región"></div>
           </div>
         </div>
