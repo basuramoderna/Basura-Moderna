@@ -1,4 +1,4 @@
-# BASURAMODERNA.CL VERSIÓN 19.9
+# BASURAMODERNA.CL VERSIÓN 19.10
 
 Portal del colectivo artístico Basura Moderna, región de Valparaíso: archivo de tocatas y artistas,
 Editorial Laucha y la radio Warén FM. Sitio estático hecho con HTML, CSS y JavaScript, publicado
@@ -34,7 +34,7 @@ El historial de cambios, versión por versión, está en [CAMBIOS.md](CAMBIOS.md
 | `senal.html` | 66.6 EN VIVO en una ventanita aparte (botón ⧉ de la radio), para seguir oyendo mientras se recorre el sitio. |
 | `colectivo.html`, `editorial-laucha.html`, `waren-fm.html`, `foro.html` | Redirecciones de direcciones antiguas, para que los enlaces viejos sigan funcionando. |
 | `data/` | Todo el contenido en JSON: tocatas, artistas, radio, editorial, frases, códigos. Se edita desde el panel. |
-| `js/` | Un archivo por página (`inicio`, `archivo`, `artistas`, `editorial`, `fanzine`, `radio`, `mapa`) más los compartidos: `datos` (carga data/), `comun` (utilidades), `y2k` (barra de sistema, buscador, sub-barra, temas), `ps2` (HUD y efectos), `logros`, `juegos`. |
+| `js/` | Un archivo por página (`inicio`, `archivo`, `artistas`, `editorial`, `fanzine`, `radio`, `mapa`) más los compartidos: `datos` (carga data/), `comun` (utilidades), `y2k` (barra de sistema, buscador, sub-barra, temas), `ps2` (HUD y efectos), `logros`, `juegos`, y `ediciones` (19.10: las ediciones de las tarjetas de artista pintadas con un shader y su vuelo de carta; se baja sola con la primera tarjeta). |
 | `css/sitio.css` | Hoja principal: importa todo en orden. `base/` (fuentes, variables, reglas base), `componentes/` (piezas que se repiten), `paginas/` (lo propio de cada página), `movil.css` y `estados.css` (movimiento reducido, impresión). Las páginas cargan `css/todo.css`, que la construcción arma con todas esas partes juntas y sin comentarios: se edita en las partes, nunca en `todo.css`. |
 | `assets/` | Imágenes, afiches, fotos, audio, fuentes, cursores, medallas y tipografías para descargar. `assets/drive/` son los recursos visuales de la carpeta del colectivo, recortados y livianos (íconos de las ventanitas, del buscador y de las barras de ventana, imágenes de perfil, la ratita y sus patitas, la 404). `assets/drive/terceros/` guarda lo que trae logos de marcas o personajes con dueño (Spotify, Instagram, YouTube, Windows, iTunes, MSN, Trollface, Tails…), usado por decisión del colectivo; está aparte para poder sacarlo rápido si alguien lo pide. `assets/compartir/` y `assets/espejo/` los genera la construcción. |
 | `herramientas/` | Scripts en Python que construyen lo generado (ver abajo) y el servidor de prueba. |

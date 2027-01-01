@@ -1476,7 +1476,7 @@
     for (const id of estado.equipadas) if (id) juntas[id].desde = ahora;
   }
 
-  // Una tarjeta dibujada, con el brillo de su rareza (css/componentes/tarjetas.css). El brillo sigue al mouse.
+  // Una tarjeta dibujada, con el brillo de su rareza (js/ediciones.js; sin WebGL, css/componentes/tarjetas.css). Sigue al mouse.
   function tarjetaVisual(id, { chica = false, rareza = rarezaDe(id), zona = null } = {}) {
     const caja = nodo("span", "tarjeta-bm");
     caja.dataset.rareza = RAREZAS[rareza][0];
@@ -1493,6 +1493,8 @@
       caja.style.setProperty("--y", ((e.clientY - r.top) / r.height).toFixed(3));
     });
     (zona || caja).addEventListener("pointerleave", () => { caja.style.removeProperty("--x"); caja.style.removeProperty("--y"); });
+    // la edición en WebGL y el vuelo de carta (js/ediciones.js, 19.10); si no carga, queda el brillo de CSS
+    cargarScript("js/ediciones.js").then(() => { window.BM_EDICION.aplicar(caja); window.BM_EDICION.vuelo(caja, { zona, inclina: !zona }); }, () => {});
     return caja;
   }
   const describir = (id, nombre) => { const d = Math.floor(diasDe(id)); return "Tarjeta de " + (nombre || id) + ", " + RAREZAS[rarezaDe(id)][1].toLowerCase() + ", " + d + (d === 1 ? " día" : " días") + " equipada"; };
