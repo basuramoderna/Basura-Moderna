@@ -145,6 +145,7 @@
         <label><input type="checkbox" id="chica"> Tamaño inventario (chica)</label>
         <label><input type="checkbox" id="quieto"> Menos movimiento</label>
         <label><input type="checkbox" id="claro"> Fondo claro</label>
+        <label><input type="checkbox" id="sin-webgl"> Sin WebGL (el brillo de CSS de respaldo)</label>
       </div>
       <p id="estado-tarjetas" role="status">Cargando…</p>
       <ol class="rarezas" id="rarezas"></ol>
@@ -331,6 +332,7 @@
         }).catch(() => { $("estado").textContent = "No se pudo leer data/radio.json."; $("probar").disabled = true; });
       })();
     </script>
+    <script src="js/ediciones.js"></script>
     <script>
       (() => {
         // Igual que js/logros.js (RAREZAS): nombre de la clase, nombre y días equipada que pide
@@ -355,6 +357,7 @@
             caja.style.setProperty("--y", ((e.clientY - r.top) / r.height).toFixed(3));
           });
           caja.addEventListener("pointerleave", () => { caja.style.removeProperty("--x"); caja.style.removeProperty("--y"); });
+          if (!$("sin-webgl")?.checked && window.BM_EDICION) { window.BM_EDICION.aplicar(caja); window.BM_EDICION.vuelo(caja); }
           return caja;
         }
 
@@ -383,6 +386,7 @@
         $("antes").addEventListener("click", () => mover(-1));
         $("despues").addEventListener("click", () => mover(1));
         $("chica").addEventListener("change", pintar);
+        $("sin-webgl").addEventListener("change", pintar);
         $("quieto").addEventListener("change", e => document.documentElement.classList.toggle("quieto", e.target.checked));
         $("claro").addEventListener("change", e => document.body.classList.toggle("fondo-claro", e.target.checked));
 

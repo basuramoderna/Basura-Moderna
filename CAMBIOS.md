@@ -2,6 +2,19 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 19.10
+
+- **Tarjetas de artista con las ediciones y el vuelo de las cartas de Balatro** (miré tu video carta por carta; cómo se arma cada una está en el encabezado de `js/ediciones.js`). Ahora las pinta un shader de WebGL, hecho aquí, en el mismo orden:
+  - **Base:** el dibujo tal cual, con un reflejo suave donde está el mouse.
+  - **Laminada:** el color se apaga hacia lavanda (el rojo pasa a magenta), con anillos finos y rayos que salen de arriba a la derecha y una franja de luz que cruza en diagonal.
+  - **Holográfica:** tinte rosado pálido y una trama de triángulos; cada celda corre un poco el color del dibujo y las líneas brillan en tornasol.
+  - **Policroma:** el tono de cada punto gira según dónde está y con el tiempo, más saturado; lo blanco queda casi blanco.
+  - **Negativa:** la luz se invierte pero el color se conserva corrido (rojo → dorado, azul → violeta), con un brillo tornasol que pasa.
+  - Todo se mueve despacio y sigue al mouse (el ángulo cambia los anillos, el tornasol y el arcoíris).
+- **El vuelo:** en el perfil, elegir_tarjeta y el visor, la tarjeta se mece quieta; al pasar el mouse salta con un golpecito, crece, sube y se inclina hacia el mouse, con la sombra corrida. En la cabecera de la ficha no se mueve (tiene texto encima): solo la luz sigue al mouse.
+- Un solo WebGL para toda la página; solo se pintan las tarjetas que se ven. Sin WebGL queda el brillo de CSS de antes. Con «Movimiento: no» o reducir movimiento, no se mecen ni saltan ni se inclinan, y la edición queda quieta.
+- **debugeardo:** la prueba de tarjetas usa el shader y tiene «Sin WebGL» para ver el respaldo.
+
 ### Versión 19.9
 
 - **BASURAWARE, rehecho otra vez, más fiel a MINDWAVE** (estudié de nuevo tu video cuadro a cuadro; ver el encabezado de `js/basuraware.js`):

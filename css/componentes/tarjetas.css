@@ -2,8 +2,9 @@
    Tarjetas de artista (18.9, js/logros.js «8. Tarjetas»). El dibujo (assets/tarjetas) con el brillo de su rareza,
    a la manera de las cartas de Balatro, hecho aquí: BASE (el dibujo), LAMINADA (metal azulado en ondas),
    HOLOGRÁFICA (diamantes tornasol), POLICROMA (el arcoíris le gira por encima) y NEGATIVA (en negativo, con brillo
-   frío). El brillo se recorta con la forma del dibujo (--dibujo) y sigue al mouse (--x, --y). Sin destellos;
-   quietas con movimiento reducido.
+   frío). Desde la 19.10 las pinta un shader (js/ediciones.js, cómo se arma cada una está ahí) y se mueven como
+   cartas en la mano; este brillo de CSS, recortado con la forma del dibujo (--dibujo) y que sigue al mouse
+   (--x, --y), queda de respaldo sin WebGL. Sin destellos; quietas con movimiento reducido.
    ========================================================================== */
 @layer sitio {
   .tarjeta-bm {
@@ -69,6 +70,44 @@
   }
   :root.quieto .tarjeta-brillo { animation: none; transition: none; }
   @media (prefers-reduced-motion: reduce) { .tarjeta-brillo { animation: none; transition: none; } }
+
+  /* ---- 19.10: la edición pintada en WebGL (js/ediciones.js) encima del dibujo. El <img> queda para el tamaño
+     y el texto alternativo; el lienzo se acomoda igual que él (object-fit). Sin WebGL, sigue lo de arriba. ---- */
+  .tarjeta-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+  .tarjeta-ficha .tarjeta-lienzo { object-fit: cover; }
+  .tarjeta-bm.con-edicion .tarjeta-brillo { display: none; }
+  .tarjeta-bm.edicion-lista img { visibility: hidden; }
+  /* El vuelo de carta: se mece quieta (rotate), al entrar el mouse salta (scale y rotate, un golpe corto),
+     y se inclina hacia él (transform), con la sombra corrida al otro lado. Cada una en su propiedad: no se pisan. */
+  .tarjeta-bm.con-vuelo {
+    --rx: 0deg;
+    --ry: 0deg;
+    --sx: 0px;
+    transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform .14s ease-out, scale .18s cubic-bezier(.3, 1.6, .5, 1), translate .18s ease-out, filter .18s;
+    animation: tarjeta-mece 5.2s ease-in-out var(--fase, 0s) infinite;
+    will-change: transform;
+  }
+  .tarjeta-bm.con-vuelo.sobre {
+    z-index: 2;
+    scale: 1.07;
+    translate: 0 -4%;
+    rotate: 0deg;
+    animation: none;
+    filter: drop-shadow(var(--sx) 12px 10px rgba(0, 0, 0, .5));
+  }
+  .tarjeta-bm.con-vuelo.salta { animation: tarjeta-salta .3s ease-out; }
+  @keyframes tarjeta-mece { 0%, 100% { rotate: -1.1deg; } 50% { rotate: 1.1deg; } }
+  @keyframes tarjeta-salta {
+    0% { scale: 1; rotate: 0deg; }
+    35% { scale: 1.13; rotate: -2.4deg; }
+    65% { scale: 1.05; rotate: 1.4deg; }
+    100% { scale: 1.07; rotate: 0deg; }
+  }
+  :is(.ranura-boton, .inventario-tarjeta):focus-visible .tarjeta-bm.con-vuelo { scale: 1.06; animation: none; rotate: 0deg; }
+  .tarjeta-grande .tarjeta-bm.con-vuelo.sobre { scale: 1.02; translate: 0 -1%; }
+  :root.quieto .tarjeta-bm.con-vuelo { animation: none; transition: none; transform: none; }
+  @media (prefers-reduced-motion: reduce) { :root:not(.movimiento-elegido) .tarjeta-bm.con-vuelo { animation: none; transition: none; transform: none; } }
 
   /* ---- En la ficha del artista (18.10): la tarjeta es la cabecera; el nombre y los datos van encima y en la
      esquina queda solo el botón. Mide 7:5 como el dibujo; si el texto no cabe (celular), crece y el dibujo se recorta. ---- */
@@ -147,7 +186,7 @@
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 14px;
     max-height: min(70dvh, 620px);
-    padding: 4px;
+    padding: 12px;  /* lugar para que la tarjeta se meza y crezca sin cortarse */
     overflow: auto;
   }
   .inventario-tarjeta { position: relative; padding: 0; border: 0; background: none; cursor: pointer; }
