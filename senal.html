@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" class="js" data-version="20.0">
+<html lang="es-CL" class="js" data-version="20.1">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,9 +30,9 @@
         if (prueba || location.search.indexOf("debug_frecuencia=") >= 0) document.documentElement.setAttribute("data-prueba", "");
       } catch (e) {}
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=d37f562b57">
+    <link rel="stylesheet" href="css/todo.css?v=fd975bbd4f">
     <script src="js/textos.js" defer></script>
-    <script src="js/senal.js?v=d695117dc4" defer></script>
+    <script src="js/senal.js?v=f4a8bacefe" defer></script>
     <script src="js/radio.js?v=a6559bfbcf" defer></script>
   </head>
   <body class="pagina-senal">
@@ -47,11 +47,11 @@
       <ol class="ipod-dial" aria-hidden="true"><li>X</li><li>A</li><li>B</li><li>C</li><li>D</li><li>E</li></ol>
       <div class="ipod-cinta"><p class="ipod-cinta-texto" aria-live="polite"></p></div>
       <div class="ipod-rueda">
-        <button class="ipod-tecla ipod-freq" type="button">FREQ</button>
-        <button class="ipod-tecla ipod-menos" type="button" aria-label="Bajar el volumen">VOL −</button>
         <button class="ipod-tecla ipod-mas" type="button" aria-label="Subir el volumen">VOL +</button>
-        <button class="ipod-tecla ipod-mute" type="button" aria-pressed="false" aria-label="Silenciar">MUTE</button>
-        <button class="ipod-play" type="button" aria-pressed="false" aria-label="Sintonizar"><span class="ipod-play-icono" aria-hidden="true"></span></button>
+        <button class="ipod-tecla ipod-freq-menos" type="button" aria-label="Frecuencia anterior">←FREQ</button>
+        <button class="ipod-tecla ipod-freq" type="button" aria-label="Frecuencia siguiente">FREQ→</button>
+        <button class="ipod-tecla ipod-menos" type="button" aria-label="Bajar el volumen">VOL −</button>
+        <button class="ipod-play" type="button" aria-pressed="false" aria-label="Sintonizar"><span class="ipod-play-icono" aria-hidden="true"></span><span class="ipod-play-frecuencia" aria-hidden="true"></span></button>
       </div>
       <p class="ipod-firma" aria-hidden="true">warén fm · 66.6</p>
     </main>

@@ -1,8 +1,9 @@
 // 14.2: la ventana aparte de la señal (senal.html). 19.5: es un iPod. Arriba la pantallita con el video (sin
 // controles), «EN VIVO» y el logo de Warén girando; la franja roja es el avance del tema; la cinta negra pasa
-// «66.6X · NOMBRE DE LA FRECUENCIA · ARTISTA - TEMA»; la rueda: FREQ arriba (X → A → … → E), VOL − y VOL + a los
-// lados, MUTE abajo (se prende en rojo silenciado) y al centro sintonizar/apagar. Parte solo al abrirse; si el
-// navegador no deja sonar sin un toque, el botón del centro late hasta que lo toquen.
+// «[[NOMBRE DE LA FRECUENCIA]]: ARTISTA - TEMA» (el nombre con la luz de su color) y se para 4 s cada vez que vuelve
+// al principio; la rueda (20.1): ←FREQ y FREQ→ a los lados, VOL + arriba y VOL − abajo (de 0 a 100), y al centro
+// sintonizar/apagar: rojo apagada, verde sonando (con la frecuencia al medio) y amarillo con puntos que giran
+// mientras carga o se queda pegada. Parte solo al abrirse; si el navegador no deja sonar sin un toque, late en rojo.
 // Usa el reproductor de js/radio.js (reproductorEnVivo, enElAire, frecuencias). js/comun.js no se carga aquí:
 // estas dos son sus versiones mínimas.
 function nodo(etiqueta, clase, texto) {
@@ -62,12 +63,14 @@ new MutationObserver(pegarStickers).observe(document.documentElement, { attribut
 addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.json()).then(({ enVivo: vivo = {} }) => {
   const $ = s => document.querySelector(s);
   const pantalla = $(".ipod-video"), cinta = $(".ipod-cinta-texto"), relleno = $(".ipod-avance span"), avance = $(".ipod-avance");
-  const play = $(".ipod-play"), freq = $(".ipod-freq"), mute = $(".ipod-mute");
+  const play = $(".ipod-play"), freq = $(".ipod-freq"), freqAtras = $(".ipod-freq-menos"), rotulo = $(".ipod-play-frecuencia");
+  // 20.1: la luz de cada frecuencia, como en la planilla
+  const LUZ = { X: "#f4f4f0", A: "#ff3b2f", B: "#ffd400", C: "#3d8bff", D: "#2bff4a", E: "#b45cff" };
   const listas = listasDeFrecuencia((vivo.temas || []).filter(t => t.id && t.segundos > 0 && !t.bloqueado));
   if (!listas.length || !Date.parse(vivo.inicio)) { cinta.textContent = "66.6 · SIN SEÑAL"; document.body.classList.add("sin-senal"); return; }
   // 19.7: ?debug_frecuencia=B (desde debugeardo) parte en esa frecuencia
   let k = Math.max(0, listas.findIndex(([f]) => f === new URLSearchParams(location.search).get("debug_frecuencia")));
-  let [letra, temas] = listas[k], nivel = VOLUMEN_INICIAL, mudo = false, aviso = null;
+  let [letra, temas] = listas[k], nivel = VOLUMEN_INICIAL, aviso = null;
   const reproductor = reproductorEnVivo(temas, vivo.inicio, () => pintarPlay());
   // 19.7: el dial de letras bajo la franja roja: las frecuencias que hay, con la que suena prendida
   const dial = [...document.querySelectorAll(".ipod-dial li")];
@@ -76,24 +79,41 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
   pintarDial();
   pantalla.append(reproductor.recorte);
 
-  // La cinta: el texto pasa como un letrero; sin movimiento, va cambiando de a un pedazo
+  // La cinta: el texto pasa como un letrero; sin movimiento, va cambiando de a un pedazo.
+  // 20.1: «[[NOMBRE]]: AUTOR - TEMA», y al volver al principio se queda 4 s quieta
   const quieto = () => document.documentElement.classList.contains("quieto") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let tema = "", pedazo = 0;
+  let tema = "", pedazo = 0, pausa = null;
+  const rotuloCinta = () => {
+    const n = document.createElement("span");
+    n.className = "ipod-cinta-nombre";
+    n.style.setProperty("--luz", LUZ[letra] || LUZ.X);
+    n.textContent = "[[" + nombreFrecuencia(letra) + "]]";
+    return n;
+  };
+  const pararCuatro = () => {
+    clearTimeout(pausa);
+    cinta.style.animationPlayState = "paused";
+    pausa = setTimeout(() => { cinta.style.animationPlayState = ""; }, 4000);
+  };
+  cinta.addEventListener("animationiteration", pararCuatro);
   const pintarCinta = () => {
     if (aviso) return;
-    const partes = ["66.6" + letra, nombreFrecuencia(letra), tema];
-    const largo = partes.join("  ·  ");
-    if (quieto()) { cinta.textContent = partes[pedazo % 3]; cinta.classList.remove("corre"); return; }
+    const largo = letra + "|" + tema;
+    if (quieto()) { cinta.replaceChildren(pedazo % 2 ? tema : rotuloCinta()); cinta.classList.remove("corre"); cinta.dataset.largo = ""; return; }
     if (cinta.dataset.largo === largo) return;
     cinta.dataset.largo = largo;
-    cinta.textContent = largo + "  ·  " + largo + "  ·  ";
-    const dura = Math.max(8, largo.length * .28);
+    const vuelta = () => [rotuloCinta(), ": " + tema + "     "];
+    cinta.replaceChildren(...vuelta(), ...vuelta());
+    const dura = Math.max(8, (nombreFrecuencia(letra).length + tema.length + 10) * .28);
     cinta.style.setProperty("--dura", dura + "s");
     cinta.style.setProperty("--pasos", Math.round(dura * 9));  // 19.7: a saltos, ~9 cuadros por segundo, como un LCD barato
+    cinta.classList.remove("corre");
+    void cinta.offsetWidth;  // reinicia la animación: parte del nombre
     cinta.classList.add("corre");
+    pararCuatro();
   };
   setInterval(() => { pedazo++; if (quieto()) pintarCinta(); }, 3500);
-  // VOL y MUTE se muestran un momento en la cinta
+  // VOL se muestra un momento en la cinta
   const avisar = texto => {
     clearTimeout(aviso);
     cinta.classList.remove("corre");
@@ -104,49 +124,47 @@ addEventListener("DOMContentLoaded", () => fetch("data/radio.json").then(r => r.
 
   // 19.6: el botón dice lo que de verdad pasa: rojo solo si YouTube está sonando. Si el navegador no dejó partir
   // solo, queda verde latiendo, y el primer toque la prende (antes ese toque la apagaba: parecía que no prendía).
+  // 20.1: rojo apagada; amarillo (puntos girando) encendida pero sin sonar todavía, o pegada; verde sonando, con la
+  // frecuencia al medio
   const pintarPlay = () => {
-    const si = reproductor.reproduciendo;
+    const si = reproductor.reproduciendo, cargando = reproductor.encendido && !si;
     if (si) play.classList.remove("esperando");
     document.body.classList.toggle("sonando", si);  // 19.7: el ecualizador de la pantallita se mueve
     play.classList.toggle("sonando", si);
-    play.setAttribute("aria-pressed", String(si));
-    play.setAttribute("aria-label", si ? "Apagar la radio" : "Sintonizar la radio");
+    play.classList.toggle("cargando", cargando);
+    rotulo.textContent = "66.6" + letra;
+    play.setAttribute("aria-pressed", String(si || cargando));
+    play.setAttribute("aria-label", si ? "Apagar la radio (66.6" + letra + ")" : cargando ? "Cargando la señal; toca para apagar" : "Sintonizar la radio");
   };
-  const encender = () => { if (reproductor.encendido) reproductor.apagar(); reproductor.encender(); reproductor.volumen(nivel, mudo); pintarPlay(); };
+  const encender = () => { if (reproductor.encendido) reproductor.apagar(); reproductor.encender(); reproductor.volumen(nivel, nivel === 0); pintarPlay(); };
   play.addEventListener("click", () => {
-    if (reproductor.reproduciendo) { reproductor.apagar(); play.classList.remove("esperando"); }
+    if (reproductor.encendido && !play.classList.contains("esperando")) reproductor.apagar();
     else encender();
+    play.classList.remove("esperando");
     pintarPlay();
   });
-  freq.setAttribute("aria-label", "Cambiar de frecuencia (ahora 66.6" + letra + ")");
-  freq.addEventListener("click", () => {
-    k = (k + 1) % listas.length;
+  const sintonizar = paso => {
+    k = (k + paso + listas.length) % listas.length;
     [letra, temas] = listas[k];
     reproductor.cambiar(temas);
     pintarDial();
-    freq.setAttribute("aria-label", "Cambiar de frecuencia (ahora 66.6" + letra + ": " + nombreFrecuencia(letra) + ")");
+    pintarPlay();
     tema = "";
     revisar();
     avisar("66.6" + letra);
-  });
+  };
+  freq.addEventListener("click", () => sintonizar(1));
+  freqAtras.addEventListener("click", () => sintonizar(-1));
+  // 20.1: de 10 en 10, hasta 0 (silencio de verdad: también mute) y hasta 100
   const volumen = paso => {
-    nivel = Math.max(0, Math.min(100, nivel + paso));
-    mudo = false;
-    reproductor.volumen(nivel, mudo);
-    mute.setAttribute("aria-pressed", "false");
-    avisar("VOL " + "▮".repeat(Math.round(nivel / 10)) + "▯".repeat(10 - Math.round(nivel / 10)));
+    nivel = Math.max(0, Math.min(100, Math.round((nivel + paso) / 10) * 10));
+    reproductor.volumen(nivel, nivel === 0);
+    avisar("VOL " + String(nivel).padStart(3, " ") + " " + "▮".repeat(nivel / 10) + "▯".repeat(10 - nivel / 10));
   };
   $(".ipod-menos").addEventListener("click", () => volumen(-10));
   $(".ipod-mas").addEventListener("click", () => volumen(10));
   // En iPhone y iPad la página no puede cambiar el volumen: ahí VOL queda apagado (se usan los botones del teléfono)
   if (esIOS) $(".ipod-menos").disabled = $(".ipod-mas").disabled = true;
-  mute.addEventListener("click", () => {
-    mudo = !mudo;
-    reproductor.volumen(nivel, mudo);
-    mute.setAttribute("aria-pressed", String(mudo));
-    mute.setAttribute("aria-label", mudo ? "Quitar el silencio" : "Silenciar");
-    avisar(mudo ? "MUTE" : "VOL " + nivel);
-  });
 
   const revisar = () => {
     const { i, segundo } = enElAire(temas, vivo.inicio);

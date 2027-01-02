@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="20.0">
+<html lang="es-CL" data-version="20.1">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -61,7 +61,7 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=d37f562b57">
+    <link rel="stylesheet" href="css/todo.css?v=fd975bbd4f">
     <!-- /comun -->
     <!-- comun:scripts editorial fanzine paint accesorios -->
     <script src="js/textos.js?v=b663298d8b" defer></script>
@@ -71,12 +71,13 @@
     <script src="js/fanzine.js?v=01437dbbc2" defer></script>
     <script src="js/paint.js?v=6279008a1c" defer></script>
     <script src="js/accesorios.js?v=0b182f372d" defer></script>
+    <script src="js/privacidad.js?v=9e2cdcb6da" defer></script>
     <script src="js/y2k.js?v=14e60bc9f4" defer></script>
-    <script src="js/ps2.js?v=3b6e668b35" defer></script>
+    <script src="js/ps2.js?v=f163cffd26" defer></script>
     <script src="js/webcore.js?v=16ba5aedb7" defer></script>
     <script src="js/ventanitas.js?v=8c712f37ad" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
-    <script src="js/logros.js?v=90d6d833c1" defer></script>
+    <script src="js/logros.js?v=b947a4f6d7" defer></script>
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
@@ -109,12 +110,11 @@
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
       <nav class="paint-secciones" aria-label="Secciones de la Editorial">
         <img class="paint-logo" src="assets/marcas/laucha-negro.webp" alt="" width="160" height="160">
-        <a class="paint-boton" href="#editorial">Editorial</a>
-        <a class="paint-boton" href="#publicaciones">Publicaciones</a>
-        <!-- 18.3: Habla Basura está clausurado hasta que abra: el botón no se puede apretar y su pantalla no existe -->
-        <span class="paint-boton clausurado" aria-disabled="true">Habla Basura <small>Próximamente</small></span>
-        <a class="paint-boton" href="#haz-tu-fanzine">Haz tu fanzine</a>
-        <a class="paint-boton" href="#tipografias">Tipografías</a>
+        <!-- 20.1: botones dibujados (Noctan); el de la sección abierta queda hundido y parpadea -->
+        <a class="paint-boton con-dibujo" href="#editorial"><img src="assets/marcas/boton-editorial-laucha.webp" alt="Editorial Laucha" width="560" height="156"></a>
+        <a class="paint-boton con-dibujo" href="#publicaciones"><img src="assets/marcas/boton-editorial-publicaciones.webp" alt="Publicaciones" width="560" height="156"></a>
+        <a class="paint-boton con-dibujo" href="#haz-tu-fanzine"><img src="assets/marcas/boton-editorial-fanzine.webp" alt="Haz tu fanzine" width="560" height="156"></a>
+        <a class="paint-boton con-dibujo" href="#tipografias"><img src="assets/marcas/boton-editorial-tipografias.webp" alt="Tipografías" width="560" height="156"></a>
       </nav>
       <div class="paint-lienzo">
         <div class="paint-hoja">
@@ -180,7 +180,7 @@
         <a href="./"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
         <a href="editorial"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
         <a href="radio"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
-        <a class="boton-88 boton-sin-rastreo" href="privacidad" target="_blank" rel="noopener"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas: privacidad y uso de datos (se abre en una pestaña nueva)" width="88" height="31"></a>
+        <a class="boton-88 boton-sin-rastreo" href="privacidad"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas: privacidad y uso de datos" width="88" height="31"></a>
         <button type="button" class="boton-88 boton-texto" data-texto="diy"><img src="assets/decoracion/boton-diy.png" alt="D.I.Y., hazlo tú mismx" width="88" height="31"></button>
         <button type="button" class="boton-88 boton-texto" data-texto="antifascista"><img src="assets/decoracion/boton-valparaiso-antifascista.png" alt="Valparaíso antifascista" width="88" height="31"></button>
         <a class="boton-88" href="feedback" target="_blank" rel="noopener"><img src="assets/decoracion/boton-feedback.png" alt="Feedback y reporte de errores (se abre en una pestaña nueva)" width="88" height="31"></a>

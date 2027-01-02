@@ -187,3 +187,17 @@
   .pantalla-error .error-404 { max-width: 900px; margin-inline: auto; }
   .pantalla-error .escritorio-404 a { color: #fff; }
 }
+
+@layer sitio {
+  /* 20.1: la política en su ventanita (js/privacidad.js): el panel de control entero adentro, con su propio scroll */
+  .ventanita.ventanita-privacidad { width: min(1000px, calc(100vw - 28px)); height: min(calc(100dvh - 130px), 820px); }
+  .ventanita-privacidad .ventanita-ficha-cuerpo { overflow: hidden; }
+  .ventanita-privacidad .panel-ventana { display: grid; grid-template-rows: minmax(0, 1fr); height: 100%; box-sizing: border-box; margin: 0; }
+  .ventanita-privacidad .panel-cuerpo { min-height: 0; }
+  .ventanita-privacidad :is(.panel-lado, .panel-contenido) { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+  .ventanita-privacidad .panel-cargando { margin: 0; padding: 18px; color: var(--marco-tinta); font: 400 15px/1.4 Tahoma, sans-serif; }
+  @media (max-width: 760px) {
+    .ventanita-privacidad .panel-cuerpo { grid-template-columns: minmax(0, 1fr); }
+    .ventanita-privacidad .panel-lado { display: none; }
+  }
+}
