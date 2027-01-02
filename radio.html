@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CL" data-version="20.0">
+<html lang="es-CL" data-version="20.1">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -61,7 +61,7 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="css/todo.css?v=d37f562b57">
+    <link rel="stylesheet" href="css/todo.css?v=fd975bbd4f">
     <!-- /comun -->
     <!-- comun:scripts radio equipo -->
     <script src="js/textos.js?v=b663298d8b" defer></script>
@@ -69,12 +69,13 @@
     <script src="js/comun.js?v=19c8babf32" defer></script>
     <script src="js/radio.js?v=a6559bfbcf" defer></script>
     <script src="js/equipo.js?v=3fa410ee1d" defer></script>
+    <script src="js/privacidad.js?v=9e2cdcb6da" defer></script>
     <script src="js/y2k.js?v=14e60bc9f4" defer></script>
-    <script src="js/ps2.js?v=3b6e668b35" defer></script>
+    <script src="js/ps2.js?v=f163cffd26" defer></script>
     <script src="js/webcore.js?v=16ba5aedb7" defer></script>
     <script src="js/ventanitas.js?v=8c712f37ad" defer></script>
     <script src="js/poligonos.js?v=1366aa891b" defer></script>
-    <script src="js/logros.js?v=90d6d833c1" defer></script>
+    <script src="js/logros.js?v=b947a4f6d7" defer></script>
     <script src="js/juegos.js?v=bf846e9c06" defer></script>
     <!-- /comun -->
   </head>
@@ -102,9 +103,9 @@
     <!-- /comun -->
     <main id="principal" class="minicomponente" data-programa="minicomponente">
       <noscript><p class="aviso-sin-js">Este sitio necesita JavaScript para mostrar la cartelera, el archivo y las fichas. Actívalo en tu navegador para ver todo el contenido.</p></noscript>
-      <!-- 18.0: Radio es un minicomponente (js/equipo.js, css/paginas/minicomponente.css): parlantes a los lados, el frente con
-           la pantalla y los botones de función, y el rack con una unidad por sección (todas montadas: lo que suena no se
-           corta al cambiar). La rotación semanal va enmarcada en el cambiador de discos, igual por dentro. -->
+      <!-- 18.0: Radio es un minicomponente (js/equipo.js, css/paginas/minicomponente.css): el frente con la pantalla y los
+           botones de función, y todas las secciones montadas (lo que suena no se corta al cambiar). 20.1: cada sección es su
+           propio aparato en un mueble: sintonizador, radio antigua, tele de tubo, cambiador de discos y monitor de la cabina. -->
       <div class="altavoz altavoz-izq" aria-hidden="true"><span class="altavoz-tweeter"></span><span class="altavoz-woofer"><i></i></span><span class="altavoz-placa">WARÉN</span></div>
       <div class="equipo-centro">
         <div class="equipo-frente">
@@ -154,7 +155,7 @@
               </div>
             </div>
           </section>
-          <section class="ancho seccion unidad" data-modelo="AMPLIFICADOR · VISUAL REACTIVO · WFM-666A" id="reproductor" aria-labelledby="titulo-fm">
+          <section class="ancho seccion unidad" data-modelo="RADIO A TUBOS · FRECUENCIA MODULADA · WFM-666R" id="reproductor" aria-labelledby="titulo-fm">
             <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-fm">FRECUENCIA MODULADA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
             <div class="fm-compacta">
               <div class="ventana ventana-radio">
@@ -171,7 +172,7 @@
               </div>
             </div>
           </section>
-          <section class="ancho seccion unidad" data-modelo="VIDEO · DOBLE ENTRADA · WFM-666V" id="videoteca-seccion" aria-labelledby="titulo-videoteca">
+          <section class="ancho seccion unidad" data-modelo="TELEVISOR · DOBLE ENTRADA · WFM-666V" id="videoteca-seccion" aria-labelledby="titulo-videoteca">
             <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-videoteca">VIDEOTECA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
             <div class="selector-tele" role="group" aria-label="Canal de la tele">
               <p class="selector-tele-rotulo" aria-hidden="true">▼ ELIGE LA SEÑAL ▼</p>
@@ -186,7 +187,7 @@
             <div class="rotaciones" id="rotaciones"></div>
             <div class="archivo-semanal" id="archivo-semanal"></div>
           </section>
-          <section class="ancho seccion unidad" data-modelo="CABINA · LÍNEA DIRECTA · WFM-666X" id="codec" aria-labelledby="titulo-codec">
+          <section class="ancho seccion unidad" data-modelo="MONITOR · LÍNEA DIRECTA · WFM-666X" id="codec" aria-labelledby="titulo-codec">
             <div class="titular titular-obra"><span class="cinta-titulo" aria-hidden="true"></span><h2 class="caja-titulo" id="titulo-codec">LA CABINA</h2><span class="cinta-titulo" aria-hidden="true"></span></div>
             <div class="ventana ventana-codec">
               <div class="ventana-barra"><span>dj_toloza.exe</span></div>
@@ -209,7 +210,7 @@
         <a href="./"><img src="assets/decoracion/boton-basura-moderna.png" alt="Basura Moderna" width="88" height="31"></a>
         <a href="editorial"><img src="assets/decoracion/boton-laucha.png" alt="Editorial Laucha" width="88" height="31"></a>
         <a href="radio"><img src="assets/decoracion/boton-waren-fm.png" alt="66.6 Warén FM" width="88" height="31"></a>
-        <a class="boton-88 boton-sin-rastreo" href="privacidad" target="_blank" rel="noopener"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas: privacidad y uso de datos (se abre en una pestaña nueva)" width="88" height="31"></a>
+        <a class="boton-88 boton-sin-rastreo" href="privacidad"><img src="assets/decoracion/boton-sin-rastreo.png" alt="Sitio sin rastreo de visitas: privacidad y uso de datos" width="88" height="31"></a>
         <button type="button" class="boton-88 boton-texto" data-texto="diy"><img src="assets/decoracion/boton-diy.png" alt="D.I.Y., hazlo tú mismx" width="88" height="31"></button>
         <button type="button" class="boton-88 boton-texto" data-texto="antifascista"><img src="assets/decoracion/boton-valparaiso-antifascista.png" alt="Valparaíso antifascista" width="88" height="31"></button>
         <a class="boton-88" href="feedback" target="_blank" rel="noopener"><img src="assets/decoracion/boton-feedback.png" alt="Feedback y reporte de errores (se abre en una pestaña nueva)" width="88" height="31"></a>

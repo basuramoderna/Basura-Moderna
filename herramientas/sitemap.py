@@ -8,7 +8,7 @@ from xml.sax.saxutils import escape
 
 from comun import RAIZ, SITIO, leer_json
 
-SECCIONES = ["", "tocatas/", "artistas/", "editorial", "radio", "ticketera", "cartelera/", "privacidad", "feedback", "registro"]
+SECCIONES = ["", "tocatas/", "artistas/", "editorial", "radio", "ticketera", "cartelera/", "feedback", "registro"]
 
 
 def direcciones():

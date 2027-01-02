@@ -1199,6 +1199,7 @@
     if (estado.dias.length >= 66) desbloquear("secreto16");  // PASTA BASURA (15.4)
     if (hora >= 3 && hora < 6 && agregarA("madrugadas36", hoy) >= 6) desbloquear("secreto14");  // HORARIO DE CAMPEONES (15.4)
     if (document.body.classList.contains("pagina-privacidad")) desbloquear("etica");  // CLASES DE ÉTICA (15.4)
+    // 20.1: la política ahora es una ventanita (js/privacidad.js): al abrirla, el logro y su huevo de cromo
     if (document.body.classList.contains("pagina-juego")) desbloquear("gamer");  // GAMER (15.4)
   }, 900);
   // SEIS SEIS: se mira al entrar y luego cada 20 segundos (6:06 o 18:06, hora de Chile)
@@ -1366,6 +1367,7 @@
     "ficha:2026-09-05-festival-basura": [".figura-afiche", "left:-8px;top:10px;--giro:-35deg"]
   };
   const TOTAL_HUEVOS = Object.keys(NIDOS).length;
+  document.addEventListener("bm:privacidad", e => { desbloquear("etica"); esconderHuevo(0, "otra:pagina-privacidad", e.detail.raiz); });
   // 18.1: «raiz» es dónde buscar el nido: la página, o la ventanita de una ficha abierta en Tocatas (bm:ficha)
   function esconderHuevo(intento = 0, clave = pagina === "ficha" || pagina === "artista" ? pagina + ":" + idDeFicha()
     : pagina === "otra" ? "otra:" + (document.body.className.match(/pagina-[\w-]+/)?.[0] || "") : pagina, raiz = document) {

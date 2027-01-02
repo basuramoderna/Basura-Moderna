@@ -38,7 +38,7 @@
       flex: 1 1 auto;
       min-height: 0;
       display: grid;
-      grid-template-columns: clamp(140px, 9.5vw, 184px) minmax(0, 1fr);
+      grid-template-columns: clamp(190px, 14vw, 270px) minmax(0, 1fr);  /* 20.1: más ancha, para los botones dibujados */
       grid-template-rows: minmax(0, 1fr) auto auto auto;
       grid-template-areas: "secciones lienzo" "controles lienzo" "capas abajo" "estado estado";
       /* sin fondo propio: el lienzo deja ver el fondo del estilo; cada parte del marco pinta el suyo */
@@ -911,5 +911,37 @@
       text-shadow: none;
       box-shadow: var(--hundido);
     }
+  }
+
+  .paint-boton.con-dibujo img { display: block; width: 100%; max-width: 320px; height: auto; margin-inline: auto; }
+  /* 20.1: los botones dibujados. Salen en relieve; al apretarlos se hunden, y el de la sección abierta queda hundido
+     y parpadea: 1 s prendido y 1 s apagado (sin movimiento, queda prendido) */
+  @media (min-width: 1000px) {
+    :root:is(*, [data-paleta]) .paint-boton.con-dibujo {
+      flex: none;  /* sin aplastarse: si no caben, la columna se desplaza */
+      display: block;
+      max-height: none;
+      min-height: 0;
+      padding: 0;
+      background: #000;
+      box-shadow: 0 0 0 2px #000, 4px 4px 0 2px rgba(0, 0, 0, .6);
+      outline: 0;
+      translate: 0 0;
+      transition: translate .06s, box-shadow .06s;
+    }
+    .paint-boton.con-dibujo:is(:hover, :focus-visible) img { filter: brightness(1.08); }
+    .paint-boton.con-dibujo:focus-visible { outline: 3px solid var(--acido); outline-offset: 3px; }
+    :root:is(*, [data-paleta]) .paint-boton.con-dibujo:is(:active, [aria-current="true"]) {
+      translate: 4px 4px;
+      box-shadow: 0 0 0 2px #000, inset 3px 3px 0 rgba(0, 0, 0, .55);
+    }
+    .paint-boton.con-dibujo[aria-current="true"]::before { content: none; }
+    .paint-boton.con-dibujo[aria-current="true"] img { animation: boton-titila 2s steps(1) infinite; }
+    @keyframes boton-titila {
+      0% { filter: brightness(1.22) saturate(1.15) drop-shadow(0 0 6px rgba(255, 255, 255, .55)); }
+      50% { filter: brightness(.62) saturate(.8); }
+    }
+    :root.quieto .paint-boton.con-dibujo[aria-current="true"] img { animation: none; filter: brightness(1.15); }
+    @media (prefers-reduced-motion: reduce) { .paint-boton.con-dibujo[aria-current="true"] img { animation: none; filter: brightness(1.15); } }
   }
 }

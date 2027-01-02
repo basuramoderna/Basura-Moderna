@@ -2,6 +2,23 @@
 
 Cada versión es un PR con su número («X.Y»): X es el día de trabajo, Y la entrega de ese día. La más nueva va arriba.
 
+### Versión 20.1
+
+- **Warén FM, un aparato por sección** (lo conversado en la guía 18, 3.4, con tu cambio: no todas teles, cada una con su aparato). Mismo contenido, otra presentación, en un mueble de madera con repisas y sin los parlantes a los lados:
+  - 66.6 EN VIVO es el **sintonizador** de metal (los 24 modos del visualizador ahora en tres filas de 8, con sus nombres enteros).
+  - FRECUENCIA MODULADA es una **radio antigua** de madera, con tela de parlante y dos perillas.
+  - VIDEOTECA es una **tele de tubo** de plástico gris, con su columna de perillas y la luz roja de encendido.
+  - ROTACIÓN SEMANAL sigue en el **cambiador de discos**, igual por dentro.
+  - LA CABINA es un **monitor chico** de fósforo verde, con su pie.
+  - En computador van de a dos por repisa; en pantallas medianas y en celular, uno bajo otro.
+- **Privacidad es una ventanita**: se abre en cualquier página desde «Sin rastreo» o desde cualquier enlace a la política; se arrastra, se minimiza, se agranda y se cierra con ✕ o Esc, como las otras. /privacidad (para los correos y Flow) lleva al inicio con la ventanita abierta. CLASES DE ÉTICA y su huevo siguen funcionando.
+- **Laucha:** la columna de la izquierda más ancha, con tus botones dibujados. Se hunden al apretarlos, y el de la sección abierta queda hundido y parpadea: 1 s prendido, 1 s apagado (con movimiento apagado queda prendido). Habla Basura, que estaba clausurado, ya no sale en la columna.
+- **Artistas:** el cartel sin la barra horizontal y la columna izquierda sin barra de desplazamiento (más compacta). El chat dice «M.BASURA_666 COMENTÓ:» y solo trae dos comentarios: cuántas tocatas con el colectivo y la última. Las fotos de perfil que eran afiches ya no se salen del marco.
+- **iPod de la radio:**
+  - La rueda: ←FREQ y FREQ→ a los lados, VOL + arriba y VOL − abajo, de 10 en 10 hasta 0 (silencio de verdad) y 100. Se fue MUTE.
+  - El botón del centro: rojo apagado, amarillo con ocho puntos que giran mientras carga o se queda pegado, y verde sonando, con la frecuencia al medio (66.6X, 66.6A…).
+  - La cinta dice «[[NOMBRE DE LA FRECUENCIA]]: AUTOR - TEMA», con el nombre en su color (X blanco, A rojo, B amarillo, C azul, D verde, E morado), y cada vez que vuelve al principio se queda 4 s quieta.
+
 ### Versión 20.0
 
 - **Banner del inicio:** el bloque «DESDE 2022» quedaba debajo del chorreo del título y se veía azul apagado: el filtro que tiñe la rata (LA RATA ES UN REPTIL) también lo teñía. Ahora va en una capa aparte, encima del chorreo, como bloque ácido.

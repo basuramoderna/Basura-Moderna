@@ -76,7 +76,7 @@
   let actual;
   function linea(quien, ...partes) {
     const p = nodo("p", "messenger-linea");
-    if (quien) p.append(nodo("b", "messenger-quien", quien + " dice:"));
+    if (quien) p.append(nodo("b", "messenger-quien", quien + " COMENTÓ:"));
     const cuerpo = nodo("span", "messenger-dicho");
     cuerpo.append(...partes);
     p.append(cuerpo);
@@ -103,7 +103,7 @@
     charlaCuerpo.tabIndex = 0;  // se scrollea: también con el teclado
     charlaCuerpo.setAttribute("role", "region");
     charlaCuerpo.setAttribute("aria-label", "Conversación");
-    const RATA = "LA RATA";
+    const RATA = "M.BASURA_666";  // 20.1: antes «LA RATA dice»
     if (!c) {
       charlaCuerpo.append(
         linea(RATA, "Bienvenidx a BM Messenger."),
@@ -114,25 +114,14 @@
     } else {
       const a = c.a;
       if (c.estado === "en-linea") charlaCuerpo.append(nodo("p", "messenger-aviso", "* " + a.nombre + " se conectó."));
+      // 20.1: solo dos comentarios: cuántas tocatas con el colectivo y la última fecha (lo demás está en su ficha)
       if (c.musical) {
         charlaCuerpo.append(linea(RATA, a.nombre + " tocó en " + plural(a.tocatas.length, "tocata", "tocatas") + " de Basura Moderna" + (c.primera ? ", desde " + c.primera.slice(0, 4) : "") + "."));
-        if (c.proximas.length) charlaCuerpo.append(linea(RATA, "La próxima: ", enlace("«" + c.proximas[0].titulo + "»", fichaURL(c.proximas[0].id)), ", el " + fecha(c.proximas[0].fecha) + (c.proximas[0].sala ? " en " + c.proximas[0].sala : "") + "."));
         if (c.ultima) charlaCuerpo.append(linea(RATA, "La última: ", enlace("«" + c.ultima.titulo + "»", fichaURL(c.ultima.id)), " (" + fecha(c.ultima.fecha) + ")."));
-      }
-      if (a.afiches.length || a.fotos.length) charlaCuerpo.append(linea(RATA, [a.afiches.length && "Hizo " + plural(a.afiches.length, "afiche", "afiches"), a.fotos.length && "sacó fotos en " + plural(a.fotos.length, "tocata", "tocatas")].filter(Boolean).join(" y ") + "."));
-      if (a.generos.length) charlaCuerpo.append(linea(RATA, "Suena a " + a.generos.join(", ").toLowerCase() + "."));
-      if (a.ciudad || a.region) charlaCuerpo.append(linea(RATA, "Es de " + [a.ciudad, a.region].filter(Boolean).join(", ") + "."));
-      for (const d of (a.discografia || []).slice(0, 3)) {
-        const copia = (window.datosEspejo || {})["disco:" + d.url];
-        const archivo = nodo("span", "messenger-archivo");
-        if (copia) archivo.append(imagen(copia, ""));
-        archivo.append(urlExterna(d.url) ? externo(d.titulo + (d.anio ? " (" + d.anio + ")" : ""), d.url) : nodo("span", "", d.titulo));
-        charlaCuerpo.append(nodo("p", "messenger-aviso", a.nombre + " te envió un disco:"), archivo);
-      }
-      if ((a.redes || []).length) {
-        const redes = nodo("span", "messenger-redes");
-        for (const r of a.redes) if (urlExterna(r.url)) { const e = externo("", r.url, "messenger-red"); const [tipo, nombre] = tipoDeRed(r.red, r.url); e.insertAdjacentHTML("afterbegin", iconoRed(tipo)); e.append(nombre); redes.append(e); }
-        if (redes.childElementCount) charlaCuerpo.append(linea(RATA, "Agrégalo: ", redes));
+      } else if (a.afiches.length || a.fotos.length) {
+        charlaCuerpo.append(linea(RATA, [a.afiches.length && "Hizo " + plural(a.afiches.length, "afiche", "afiches"), a.fotos.length && "sacó fotos en " + plural(a.fotos.length, "tocata", "tocatas")].filter(Boolean).join(" y ") + "."));
+        const ult = [...a.afiches, ...a.fotos].filter(t => t.fecha < hoy).sort((x, y) => y.fecha.localeCompare(x.fecha))[0];
+        if (ult) charlaCuerpo.append(linea(RATA, "La última: ", enlace("«" + ult.titulo + "»", fichaURL(ult.id)), " (" + fecha(ult.fecha) + ")."));
       }
     }
     const acciones = nodo("div", "messenger-acciones");

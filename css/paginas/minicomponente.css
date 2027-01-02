@@ -354,4 +354,122 @@
   @media (min-width: 761px) and (max-width: 999px) {
     .equipo-frente { top: 50px; }  /* debajo del menú, que en tablet va pegado arriba */
   }
+
+  /* ================= 20.1: un aparato por sección, en un mueble =================
+     Ya no es un solo minicomponente con las unidades apiladas: cada sección es su propio aparato, de su tamaño,
+     sobre una repisa del mueble. 66.6 EN VIVO es el sintonizador (metal, como antes); FRECUENCIA MODULADA, una radio
+     antigua de madera con su tela de parlante; VIDEOTECA, una tele de tubo con sus perillas; ROTACIÓN SEMANAL, el
+     cambiador de discos de siempre; LA CABINA, un monitor chico de fósforo verde con su pie. Mismo contenido adentro. */
+  .minicomponente {
+    --madera: color-mix(in srgb, #5b3a22 86%, var(--aparato));
+    --madera-oscura: color-mix(in srgb, #2b180c 88%, var(--aparato-sombra));
+    --veta: repeating-linear-gradient(92deg, rgba(0, 0, 0, .12) 0 2px, transparent 2px 9px, rgba(255, 255, 255, .04) 9px 10px, transparent 10px 17px);
+    --repisa: 0 22px 0 -6px var(--madera-oscura), 0 26px 14px -6px rgba(0, 0, 0, .6);
+  }
+  .equipo-rack {
+    background: var(--veta), linear-gradient(90deg, var(--madera-oscura), color-mix(in srgb, var(--madera-oscura) 80%, #000) 50%, var(--madera-oscura));
+  }
+  .minicomponente .unidad { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--aparato-luz) 70%, transparent), inset 0 -2px 0 var(--aparato-sombra), var(--repisa); }
+
+  /* la radio antigua: caja de madera con las esquinas de arriba redondas y una franja de tela de parlante */
+  .minicomponente #reproductor.unidad {
+    padding-top: 74px;
+    border: 3px solid var(--madera-oscura);
+    border-radius: 34px 34px 10px 10px;
+    background:
+      linear-gradient(90deg, transparent 0 26px, rgba(0, 0, 0, .45) 26px 27px, transparent 27px calc(100% - 27px), rgba(0, 0, 0, .45) calc(100% - 27px) calc(100% - 26px), transparent 0) 0 20px / 100% 40px no-repeat,
+      repeating-linear-gradient(45deg, color-mix(in srgb, #c9b48a 90%, var(--aparato-luz)) 0 2px, color-mix(in srgb, #8c7650 90%, var(--aparato)) 2px 4px) 26px 20px / calc(100% - 52px) 40px no-repeat,
+      var(--veta), linear-gradient(var(--madera), color-mix(in srgb, var(--madera) 70%, #000));
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .16), inset 0 -4px 0 rgba(0, 0, 0, .35), var(--repisa);
+  }
+  .minicomponente #reproductor.unidad::before { top: 64px; left: 30px; color: #f2dfb4; }
+  .minicomponente #reproductor.unidad::after {  /* las dos perillas de baquelita */
+    top: 24px;
+    right: auto;
+    left: 50%;
+    width: 86px;
+    height: 32px;
+    transform: translateX(-50%);
+    border-radius: 0;
+    background: radial-gradient(circle at 35% 35%, #6b4a2f, #1b0f07 62%) 0 0 / 32px 32px no-repeat, radial-gradient(circle at 35% 35%, #6b4a2f, #1b0f07 62%) 100% 0 / 32px 32px no-repeat;
+    box-shadow: none;
+  }
+
+  /* la tele de tubo: carcasa gruesa de plástico, esquinas muy redondas y una columna de perillas a la derecha */
+  .minicomponente #videoteca-seccion.unidad {
+    padding: 44px 84px 30px 28px;
+    border-radius: 30px;
+    background:
+      radial-gradient(circle, #1a1a1a 0 13px, #4a4a46 14px 17px, transparent 18px) calc(100% - 22px) 46px / 40px 40px no-repeat,
+      radial-gradient(circle, #1a1a1a 0 13px, #4a4a46 14px 17px, transparent 18px) calc(100% - 22px) 100px / 40px 40px no-repeat,
+      repeating-linear-gradient(0deg, #1a1a1a 0 2px, transparent 2px 6px) calc(100% - 26px) 162px / 32px 70px no-repeat,
+      linear-gradient(color-mix(in srgb, #d8d2c2 80%, var(--aparato-luz)), color-mix(in srgb, #a39c8a 80%, var(--aparato)));
+    color: #1a1a1a;
+    box-shadow: inset 0 3px 0 rgba(255, 255, 255, .5), inset 0 -6px 10px rgba(0, 0, 0, .25), var(--repisa);
+  }
+  .minicomponente #videoteca-seccion.unidad::before { color: #3a3630; left: 34px; top: 16px; }
+  .minicomponente #videoteca-seccion.unidad::after { top: auto; bottom: 16px; right: 30px; width: 22px; height: 8px; border-radius: 4px; background: #ff3b2f; box-shadow: 0 0 6px #ff3b2f; }
+
+  /* el monitor chico de la cabina: carcasa negra, pantalla verde y su pie */
+  .minicomponente #codec.unidad {
+    margin-bottom: 52px;
+    padding: 40px 22px 24px;
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(80, 255, 120, .08), transparent 60%), linear-gradient(#262a26, #0d0f0d);
+    box-shadow: inset 0 0 0 3px #050505, inset 0 2px 0 rgba(255, 255, 255, .1), 0 32px 0 -16px #1b1d1b, 0 38px 0 -12px #0c0d0c, 0 44px 18px -10px rgba(0, 0, 0, .6);
+  }
+  .minicomponente #codec.unidad::before { color: #6dff8a; }
+  .minicomponente #codec.unidad::after { background: #2bff4a; box-shadow: 0 0 8px #2bff4a; width: 10px; height: 10px; border-radius: 50%; }
+
+  /* el sintonizador: el metal de siempre, con una perilla grande al costado */
+  .minicomponente #en-vivo.unidad { border-radius: 8px; }
+
+  /* ---- computador: sin parlantes, el mueble a lo ancho, los aparatos en repisas ---- */
+  @media (min-width: 1000px) {
+    html.en-programa .minicomponente {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "centro" "barra";
+      padding-inline: clamp(10px, 2vw, 30px);
+    }
+    html.en-programa .minicomponente .altavoz { display: none; }
+    html.en-programa .equipo-rack {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-areas: "banner banner" "tuner radio" "tele monitor" "cd cd";
+      align-items: start;
+      gap: 40px 34px;
+      padding: 22px clamp(22px, 2.6vw, 44px) 40px;
+    }
+    html.en-programa .equipo-rack > * { margin: 0; min-width: 0; }
+    html.en-programa .equipo-rack > .cab-seccion.banner { grid-area: banner; }
+    html.en-programa .equipo-rack > #en-vivo { grid-area: tuner; }
+    html.en-programa .equipo-rack > #reproductor { grid-area: radio; }
+    html.en-programa .equipo-rack > #videoteca-seccion { grid-area: tele; }
+    html.en-programa .equipo-rack > #codec { grid-area: monitor; justify-self: center; width: min(100%, 560px); }
+    html.en-programa .equipo-rack > #rotacion { grid-area: cd; }
+    /* en la radio antigua no caben dos columnas: el reproductor arriba y las transmisiones abajo */
+    .minicomponente #reproductor .fm-compacta { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (min-width: 1000px) and (max-width: 1279px) {
+    html.en-programa .equipo-rack { grid-template-columns: minmax(0, 1fr); grid-template-areas: "banner" "tuner" "radio" "tele" "monitor" "cd"; }
+  }
+}
+
+@layer sitio {
+  /* 20.1: en el sintonizador, los 24 modos del visualizador en tres filas de 8 (en doce no cabían sus nombres) */
+  @media (min-width: 1000px) {
+    .minicomponente #en-vivo .en-vivo-modos { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  }
+}
+
+@layer sitio {
+  /* 20.1: en celular, la tele con la columna de perillas más angosta */
+  @media (max-width: 999px) {
+    .minicomponente #videoteca-seccion.unidad {
+      padding: 40px 50px 24px 12px;
+      background-position: calc(100% - 6px) 46px, calc(100% - 6px) 100px, calc(100% - 10px) 162px, 0 0;
+    }
+    .minicomponente #reproductor.unidad { padding-inline: 12px; }
+    .minicomponente #codec.unidad { padding-inline: 12px; }
+  }
 }
